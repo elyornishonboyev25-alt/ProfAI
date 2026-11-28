@@ -6,6 +6,11 @@ evidence explaining each band, corrections, and a coaching rewrite all arrive
 together. There is no corrected-text grading pass or second potential band.
 Task 1 and Task 2 are separate essays; a full mock assesses each once.
 
+For direct Anthropic access without Google Cloud billing, use
+[Anthropic Writing setup](ANTHROPIC_WRITING.md) instead. If both providers have
+credentials, `WRITING_AI_PROVIDER=auto` prefers direct Anthropic. Set
+`WRITING_AI_PROVIDER=vertex` to explicitly select this Vertex integration.
+
 The server computes the overall band and rewards, validates every field, and
 only applies language corrections quoting the submitted essay exactly. The
 review shows the original error struck through in red, an arrow, and the
@@ -28,7 +33,7 @@ exact duplicate submissions within that configuration reuse the same job.
 
 | Backend setting | Value |
 | --- | --- |
-| `VERTEX_WRITING_PROJECT_ID` | The Google Cloud project ID. A non-empty value enables Sonnet for Writing. |
+| `VERTEX_WRITING_PROJECT_ID` | The Google Cloud project ID. Enables Vertex in auto mode when no Anthropic key is set. |
 | `VERTEX_WRITING_LOCATION` | `global` (default), `us`, or `eu`. Global uses the global model tariff. |
 | `VERTEX_WRITING_CREDENTIALS_JSON` | Optional **secret** containing service-account JSON for hosting outside Google Cloud. |
 
@@ -53,9 +58,9 @@ does not enable Google Cloud billing or models.
 ## Scope and failures
 
 Only `writing_evaluation` selects Sonnet. Chat, Speaking, audio and other AI
-features retain their existing providers. Leaving the project ID empty retains
-the existing Writing provider configuration. Once Sonnet is selected, failures
-do not silently fall back to Gemini or another assessor.
+features retain their existing providers. In auto mode, leaving both the project
+ID and Anthropic key empty retains the existing Writing configuration. Once
+Sonnet is selected, failures do not silently fall back to another assessor.
 
 Structured JSON output and adaptive thinking at `high` effort are used.
 Truncation, refusal and invalid reports cannot become a valid band. The durable

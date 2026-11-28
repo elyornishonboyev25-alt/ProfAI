@@ -2,6 +2,8 @@ import assert from 'node:assert/strict'
 import test from 'node:test'
 
 process.env.NODE_ENV = 'test'
+process.env.WRITING_AI_PROVIDER = 'auto'
+process.env.ANTHROPIC_API_KEY = ''
 process.env.DATABASE_URL = 'postgresql://test:test@localhost:5432/test'
 process.env.ACCESS_TOKEN_SECRET = 'vertex-writing-test-access-000'
 process.env.REFRESH_TOKEN_SECRET = 'vertex-writing-test-refresh-000'

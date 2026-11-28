@@ -49,7 +49,9 @@ const envSchema = z.object({
   GEMINI_ASSESSMENT_FALLBACK_MODELS: z.string().default(''),
   OPENAI_ASSESSMENT_MODEL: z.string().trim().default(''),
   HF_ASSESSMENT_MODEL: z.string().trim().default(''),
-  // A project opts Writing into Sonnet only; other AI features keep their providers.
+  // Writing-only providers. Explicit selection never changes assessor on failure.
+  WRITING_AI_PROVIDER: z.enum(['auto', 'anthropic', 'vertex']).default('auto'),
+  ANTHROPIC_API_KEY: z.string().trim().default(''),
   VERTEX_WRITING_PROJECT_ID: z.string().trim().default(''),
   VERTEX_WRITING_LOCATION: z.enum(['global', 'us', 'eu']).default('global'),
   VERTEX_WRITING_CREDENTIALS_JSON: z.string().default(''),
@@ -101,6 +103,8 @@ const hasGeminiKey = [
 if (
   env.NODE_ENV === 'production' &&
   !hasGeminiKey &&
+  !env.ANTHROPIC_API_KEY &&
+  env.WRITING_AI_PROVIDER !== 'anthropic' &&
   !env.VERTEX_WRITING_PROJECT_ID &&
   !env.OPENAI_API_KEY.trim() &&
   !env.HF_ACCESS_TOKEN.trim()

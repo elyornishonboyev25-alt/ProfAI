@@ -1,15 +1,10 @@
 import { GoogleAuth } from 'google-auth-library'
 import { env } from '../config/env.js'
 import type { GenerateAiTextInput } from './aiProvider.service.js'
+import { CLAUDE_WRITING_MODEL, ClaudeWritingError as VertexWritingError, requestClaudeWriting, type ClaudeWritingRequest } from './claudeWritingProtocol.js'
 
-export const VERTEX_WRITING_MODEL = 'claude-sonnet-5-5'
-
-export class VertexWritingError extends Error {
-  constructor(public code: string, public retryAfterMs = 0) {
-    super('The Writing model is temporarily unavailable.')
-    this.name = 'VertexWritingError'
-  }
-}
+export const VERTEX_WRITING_MODEL = CLAUDE_WRITING_MODEL
+export { VertexWritingError }
 
 let cachedAuth: { project: string; credentialsJson: string; auth: GoogleAuth } | undefined
 
@@ -37,26 +32,6 @@ function getAuth() {
   return auth
 }
 
-// Writing currently describes its response using Gemini's upper-case type names.
-// Claude requires standard JSON Schema and closed objects at every nesting level.
-function toClaudeSchema(schema: Record<string, unknown>): Record<string, unknown> {
-  const type = typeof schema.type === 'string' ? schema.type.toLowerCase() : undefined
-  const properties = schema.properties as Record<string, Record<string, unknown>> | undefined
-  return {
-    ...(type ? { type } : {}),
-    ...(typeof schema.description === 'string' ? { description: schema.description } : {}),
-    ...(Array.isArray(schema.enum) ? { enum: schema.enum } : {}),
-    ...(properties ? {
-      properties: Object.fromEntries(Object.entries(properties).map(([key, value]) => [key, toClaudeSchema(value)])),
-      required: Array.isArray(schema.required) ? schema.required : Object.keys(properties),
-      additionalProperties: false,
-    } : {}),
-    ...(schema.items ? { items: toClaudeSchema(schema.items as Record<string, unknown>) } : {}),
-  }
-}
-
-type Request = (url: string, init: RequestInit, timeoutMs: number) => Promise<Response>
-
 async function authenticate(url: string, signal?: AbortSignal) {
   const getHeaders = async () => (await getAuth().getClient()).getRequestHeaders(url)
   if (!signal) return getHeaders()
@@ -71,7 +46,7 @@ async function authenticate(url: string, signal?: AbortSignal) {
   finally { signal.removeEventListener('abort', abort) }
 }
 
-export async function requestVertexWriting(input: GenerateAiTextInput, request: Request) {
+export async function requestVertexWriting(input: GenerateAiTextInput, request: ClaudeWritingRequest) {
   if (input.purpose !== 'writing_evaluation' || input.audio?.length) throw new VertexWritingError('VERTEX_WRITING_UNSUPPORTED')
   if (!env.VERTEX_WRITING_PROJECT_ID) throw new VertexWritingError('VERTEX_WRITING_NOT_CONFIGURED')
   input.signal?.throwIfAborted()
@@ -89,55 +64,7 @@ export async function requestVertexWriting(input: GenerateAiTextInput, request: 
   }
   input.signal?.throwIfAborted()
 
-  const images = (input.images ?? []).map(image => {
-    const match = /^data:(image\/(?:png|jpeg|webp));base64,([A-Za-z0-9+/=]+)$/.exec(image)
-    if (!match) throw new VertexWritingError('INVALID_IMAGE')
-    return { type: 'image', source: { type: 'base64', media_type: match[1], data: match[2] } }
+  return requestClaudeWriting(input, request, {
+    url, headers: { ...headers }, errorPrefix: 'VERTEX_WRITING', vertex: true,
   })
-  input.onModelRequest?.()
-  const response = await request(url, {
-    method: 'POST', signal: input.signal,
-    headers: { ...headers, 'Content-Type': 'application/json' },
-    body: JSON.stringify({
-      anthropic_version: 'vertex-2023-10-16',
-      max_tokens: input.maxOutputTokens,
-      stream: false,
-      system: input.systemPrompt,
-      messages: [{ role: 'user', content: [{ type: 'text', text: input.userMessage }, ...images] }],
-      // Sonnet 5.5 rejects temperature and manual thinking budgets.
-      thinking: { type: 'adaptive' },
-      output_config: {
-        effort: 'high',
-        ...(input.jsonMode !== false && input.geminiResponseSchema ? {
-          format: { type: 'json_schema', schema: toClaudeSchema(input.geminiResponseSchema) },
-        } : {}),
-      },
-    }),
-  }, Math.max(env.AI_PROVIDER_TIMEOUT_MS, 65_000))
-
-  if (!response.ok) {
-    const retry = response.headers.get('retry-after')
-    const retryMs = retry ? (/^\d+(?:\.\d+)?$/.test(retry) ? Number(retry) * 1000 : Date.parse(retry) - Date.now()) : 0
-    await response.body?.cancel().catch(() => {})
-    throw new VertexWritingError(`VERTEX_WRITING_${response.status}`, Number.isFinite(retryMs) ? Math.max(0, Math.min(3_600_000, retryMs)) : 0)
-  }
-  const payload = await response.json().catch(() => null) as {
-    model?: string
-    content?: Array<{ type?: string; text?: string }>
-    stop_reason?: string
-    usage?: { input_tokens?: number; output_tokens?: number; cache_creation_input_tokens?: number; cache_read_input_tokens?: number }
-  } | null
-  if (payload?.stop_reason === 'refusal') throw new VertexWritingError('VERTEX_WRITING_REFUSED')
-  if (payload?.stop_reason !== 'end_turn') throw new VertexWritingError('VERTEX_WRITING_INCOMPLETE')
-  const text = Array.isArray(payload.content) ? payload.content.filter(block => block.type === 'text' && typeof block.text === 'string').map(block => block.text).join('').trim() : ''
-  if (!text) throw new VertexWritingError('VERTEX_WRITING_EMPTY')
-  input.onText?.(text)
-  const usage = payload.usage
-  return {
-    text, model: payload.model || VERTEX_WRITING_MODEL,
-    inputTokens: typeof usage?.input_tokens === 'number'
-      ? usage.input_tokens + (usage.cache_creation_input_tokens ?? 0) + (usage.cache_read_input_tokens ?? 0) : null,
-    // Claude's output_tokens already includes billed thinking tokens.
-    outputTokens: usage?.output_tokens ?? null,
-  }
 }

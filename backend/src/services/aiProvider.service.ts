@@ -3,9 +3,11 @@ import { prisma } from '../lib/prisma.js'
 import { readEventStream } from '../utils/eventStream.js'
 import { setTimeout as delay } from 'node:timers/promises'
 import { configuredGeminiKeys, geminiKeyPool, readGeminiFailure } from './geminiKeyPool.js'
-import { requestVertexWriting, VertexWritingError } from './vertexWritingProvider.js'
+import { requestVertexWriting } from './vertexWritingProvider.js'
+import { requestAnthropicWriting } from './anthropicWritingProvider.js'
+import { ClaudeWritingError } from './claudeWritingProtocol.js'
 
-export type AiProviderName = 'gemini' | 'openai' | 'hf' | 'vertex'
+export type AiProviderName = 'gemini' | 'openai' | 'hf' | 'vertex' | 'anthropic'
 
 export type AiGenerationPurpose =
   | 'assistant_chat'
@@ -97,6 +99,12 @@ export async function geminiFailure(response: Response) {
 
 export function isAssessmentPurpose(purpose: AiGenerationPurpose) {
   return purpose === 'writing_evaluation' || purpose === 'speaking_evaluation'
+}
+
+export function selectedWritingProvider(): 'anthropic' | 'vertex' | undefined {
+  if (env.WRITING_AI_PROVIDER !== 'auto') return env.WRITING_AI_PROVIDER
+  if (env.ANTHROPIC_API_KEY) return 'anthropic'
+  if (env.VERTEX_WRITING_PROJECT_ID) return 'vertex'
 }
 
 export function assessmentThinkingConfig(model: string, purpose: AiGenerationPurpose) {
@@ -384,7 +392,7 @@ async function recordUsage(data: {
 }
 
 export function generateAiText(input: GenerateAiTextInput & { purpose: 'writing_evaluation' }): Promise<AiGenerationResult>
-export function generateAiText(input: GenerateAiTextInput & { purpose: Exclude<AiGenerationPurpose, 'writing_evaluation'> }): Promise<Omit<AiGenerationResult, 'provider'> & { provider: Exclude<AiProviderName, 'vertex'> }>
+export function generateAiText(input: GenerateAiTextInput & { purpose: Exclude<AiGenerationPurpose, 'writing_evaluation'> }): Promise<Omit<AiGenerationResult, 'provider'> & { provider: Exclude<AiProviderName, 'vertex' | 'anthropic'> }>
 export function generateAiText(input: GenerateAiTextInput): Promise<AiGenerationResult>
 export async function generateAiText(input: GenerateAiTextInput): Promise<AiGenerationResult> {
   input = { ...input, signal: AbortSignal.any([AbortSignal.timeout(Math.max(isAssessmentPurpose(input.purpose) ? 110_000 : 60_000, env.AI_PROVIDER_TIMEOUT_MS)), ...(input.signal ? [input.signal] : [])]) }
@@ -398,9 +406,10 @@ export async function generateAiText(input: GenerateAiTextInput): Promise<AiGene
   })
   // Selecting Sonnet for Writing must not silently grade with a different model.
   // Chat, Speaking, audio and every other purpose retain their existing routing.
-  if (input.purpose === 'writing_evaluation' && env.VERTEX_WRITING_PROJECT_ID) order = ['vertex']
+  const writingProvider = selectedWritingProvider()
+  if (input.purpose === 'writing_evaluation' && writingProvider) order = [writingProvider]
   if (input.audio?.length) order = order.filter((provider) => provider === 'gemini')
-  if (isAssessmentPurpose(input.purpose)) order = order.filter((provider) => provider === 'gemini' || provider === 'vertex'
+  if (isAssessmentPurpose(input.purpose)) order = order.filter((provider) => provider === 'gemini' || provider === 'vertex' || provider === 'anthropic'
     || (provider === 'openai' && Boolean(env.OPENAI_ASSESSMENT_MODEL)) || (provider === 'hf' && Boolean(env.HF_ASSESSMENT_MODEL)))
   if (input.purpose === 'assistant_chat' && env.AI_CHAT_PROVIDER !== 'auto') {
     const preferred = env.AI_CHAT_PROVIDER
@@ -431,13 +440,15 @@ export async function generateAiText(input: GenerateAiTextInput): Promise<AiGene
     attemptedProvider = provider; attemptedIndex = index
     input.signal?.throwIfAborted()
     try {
-      const response = provider === 'vertex'
-        ? await requestVertexWriting(providerInput, fetchWithTimeout)
-        : provider === 'gemini'
-          ? await requestGemini(providerInput)
-          : provider === 'openai'
-            ? await requestOpenAi(providerInput)
-            : await requestHuggingFace(providerInput)
+      const response = provider === 'anthropic'
+        ? await requestAnthropicWriting(providerInput, fetchWithTimeout)
+        : provider === 'vertex'
+          ? await requestVertexWriting(providerInput, fetchWithTimeout)
+          : provider === 'gemini'
+            ? await requestGemini(providerInput)
+            : provider === 'openai'
+              ? await requestOpenAi(providerInput)
+              : await requestHuggingFace(providerInput)
       const result: AiGenerationResult = {
         ...response,
         provider,
@@ -461,7 +472,7 @@ export async function generateAiText(input: GenerateAiTextInput): Promise<AiGene
       if (input.signal?.aborted) throw error
       lastError = error instanceof ProviderRequestError
         ? error
-        : error instanceof VertexWritingError
+        : error instanceof ClaudeWritingError
           ? new ProviderRequestError(error.code, error.message, error.retryAfterMs)
           : new ProviderRequestError('AI_PROVIDER_FAILED', 'AI provider request failed.')
       if (isAssessmentPurpose(input.purpose)) {

@@ -2,14 +2,20 @@
 
 Phase 1 moves every browser-originated generative AI request behind the
 authenticated API boundary. The browser bundle must never contain Gemini,
-OpenAI or Hugging Face credentials.
+OpenAI, Anthropic or Hugging Face credentials.
 
 ## Provider order
 
-When `VERTEX_WRITING_PROJECT_ID` is set, Writing alone uses Claude Sonnet 5.5
-through Vertex AI, without silently changing assessors on failure. It returns
-bands, reasons and corrections in a single assessment. See
-[Vertex Writing setup](VERTEX_WRITING.md) for backend-only credentials and access.
+For direct Claude access, set `WRITING_AI_PROVIDER=anthropic` and the backend
+secret `ANTHROPIC_API_KEY`. Writing alone uses Claude Sonnet 5.5, with bands,
+reasons and corrections in a single assessment. Missing credentials, exhausted
+credits and provider failures never silently select a different assessor. See
+[Anthropic Writing setup](ANTHROPIC_WRITING.md).
+
+With `WRITING_AI_PROVIDER=auto` (default), an Anthropic key selects direct Claude;
+otherwise a non-empty `VERTEX_WRITING_PROJECT_ID` selects Vertex. Explicit
+`WRITING_AI_PROVIDER=vertex` selects Vertex even if an Anthropic key exists.
+See [Vertex Writing setup](VERTEX_WRITING.md) for Google Cloud authentication.
 
 The backend tries providers in this order:
 
@@ -31,6 +37,7 @@ Gemini is the primary production default:
 - `GEMINI_API_KEY_2` through `GEMINI_API_KEY_5` (optional)
 - `GEMINI_MODELS` (ordered, comma-separated model list)
 - `OPENAI_API_KEY` (optional fallback)
+- `ANTHROPIC_API_KEY` (optional, Writing only; see setup above)
 - `HF_ACCESS_TOKEN` (optional text-only fallback)
 - `AI_PROVIDER_TIMEOUT_MS` (default `30000`)
 - `AI_RATE_LIMIT_MAX` (authenticated requests per minute, default `30`)

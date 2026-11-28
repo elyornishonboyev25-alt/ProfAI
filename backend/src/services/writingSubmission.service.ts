@@ -2,14 +2,15 @@ import { createHash, randomUUID } from 'node:crypto'
 import { Prisma, type WritingSubmission } from '@prisma/client'
 import { prisma } from '../lib/prisma.js'
 import { env } from '../config/env.js'
-import { AiGenerationError } from './aiProvider.service.js'
+import { AiGenerationError, selectedWritingProvider } from './aiProvider.service.js'
 import { assessWriting, writingRequestSchema, type WritingCheckpoint } from './writingAssessment.service.js'
 
 const RUBRIC_VERSION = 'ielts-public-2023-writing-v3-single-pass'
 type Input = ReturnType<typeof writingRequestSchema.parse>
 
 export function writingFingerprint(input: Input) {
-  const assessor = env.VERTEX_WRITING_PROJECT_ID ? 'vertex:claude-sonnet-5-5' : 'configured-assessor'
+  const provider = selectedWritingProvider()
+  const assessor = provider ? `${provider}:claude-sonnet-5-5` : 'configured-assessor'
   return createHash('sha256').update(JSON.stringify([RUBRIC_VERSION, assessor, input.taskType, input.prompt, input.response, input.visualContext ?? ''])).digest('hex')
 }
 
@@ -18,7 +19,9 @@ export function writingRetry(error: unknown, attempts: number) {
   const configuration = ['AI_NOT_CONFIGURED', 'GEMINI_QUOTA_UNAVAILABLE', 'GEMINI_400', 'GEMINI_401', 'GEMINI_403', 'GEMINI_404', 'OPENAI_401', 'OPENAI_402', 'OPENAI_403', 'HF_401', 'HF_402', 'HF_403', 'VERTEX_WRITING_AUTH', 'VERTEX_WRITING_NOT_CONFIGURED', 'VERTEX_WRITING_400', 'VERTEX_WRITING_401', 'VERTEX_WRITING_402', 'VERTEX_WRITING_403', 'VERTEX_WRITING_404'].includes(code)
   const wait = Math.min(900_000, 5000 * 2 ** Math.min(attempts - 1, 8))
   const retryAfter = error instanceof AiGenerationError ? error.retryAfterMs : 0
-  return { code, status: configuration ? 'WAITING_CONFIGURATION' : 'QUEUED', delayMs: Math.max(configuration ? 300_000 : wait, retryAfter) + Math.round(Math.random() * 1000) }
+  const anthropicSetup = /^ANTHROPIC_WRITING_(?:NOT_CONFIGURED|400|401|402|403|404)$/.test(code)
+  const waiting = configuration || anthropicSetup
+  return { code, status: waiting ? 'WAITING_CONFIGURATION' : 'QUEUED', delayMs: Math.max(waiting ? 300_000 : wait, retryAfter) + Math.round(Math.random() * 1000) }
 }
 
 export function publicWritingSubmission(row: WritingSubmission) {

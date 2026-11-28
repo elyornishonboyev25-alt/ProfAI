@@ -332,7 +332,7 @@ function App() {
     !isPublicStandalone &&
     !isClassWorkspaceMode &&
     !isTestMode &&
-    !isFocusContentMode &&
+    (!isFocusContentMode || isSatLibrary) &&
     !isIeltsMockMode
   const isAiTutorMode = pathname === '/ai-tutor'
   const isVocabularyPracticeMode = /^\/vocabulary\/my-words\/?$/.test(pathname) || /^\/vocabulary\/(?:ielts\/[^/]+\/[^/]+\/[^/]+|sat\/[^/]+\/[^/]+|articles\/[^/]+|my-words\/[^/]+\/(?:flashcards|matching|quiz|typing))(?:\/(?:flashcards|matching|quiz|typing))?\/?$/.test(pathname)
@@ -340,7 +340,7 @@ function App() {
     !isPublicStandalone &&
     !isClassWorkspaceMode &&
     !isTestMode &&
-    !isFocusContentMode &&
+    (!isFocusContentMode || isSatLibrary) &&
     !isIeltsMockMode &&
     pathname !== '/onboarding' && pathname !== '/focus' &&
     !isLiveCommunityMode

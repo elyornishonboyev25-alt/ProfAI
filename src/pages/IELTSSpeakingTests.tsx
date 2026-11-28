@@ -26,7 +26,7 @@ export default function IELTSSpeakingTests({ embedded = false }: { embedded?: bo
   const speakingTrial = useFeatureTrial('speakingDaily')
   const [showTrialGate, setShowTrialGate] = useState(false)
   const [searchTerm, setSearchTerm] = useState('')
-  const [activeFilter, setActiveFilter] = useState(navigationState?.catalogSkill === 'speaking' ? navigationState.catalogFilter ?? 'full' : 'full')
+  const [activeFilter, setActiveFilter] = useState(embedded ? 'full' : navigationState?.catalogSkill === 'speaking' ? navigationState.catalogFilter ?? 'full' : 'full')
   const deferredSearchTerm = useDeferredValue(searchTerm)
   const revision = useAccountDataRevision()
   const completedTestIds = useMemo(() => getCompletedSpeakingTestIds(user?.id), [user?.id, revision])

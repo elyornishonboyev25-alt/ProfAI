@@ -28,7 +28,7 @@ export async function run() {
     await mount()
     assert.ok(container.querySelector('[role="dialog"]'))
     assert.equal(container.querySelector('.reading-toolbar'), null, 'Selecting Part 2 cannot start an exam')
-    assert.ok(container.textContent?.includes('20 Minutes'))
+    assert.equal(container.querySelector<HTMLInputElement>('[aria-label="Reading practice time in minutes"]')?.value, '20', 'The selected passage keeps its suggested practice duration')
     await act(async () => container.querySelector<HTMLButtonElement>('[role="switch"]')!.click())
     assert.equal(storage.getItem('ielts:ask-ai-enabled'), 'false')
     await click('Start Training Session')

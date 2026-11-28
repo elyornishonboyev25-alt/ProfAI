@@ -34,7 +34,7 @@ export default function IELTSSectionTests({ sectionOverride, embedded = false }:
   const [showTrialGate, setShowTrialGate] = useState(false)
   const [searchTerm, setSearchTerm] = useState('')
   const navigationState = location.state as { entry?: string; from?: string; catalogFilter?: string; catalogSkill?: string } | null
-  const [activeFilter, setActiveFilter] = useState(navigationState?.catalogSkill === track ? navigationState.catalogFilter ?? 'full' : 'full')
+  const [activeFilter, setActiveFilter] = useState(embedded ? 'full' : navigationState?.catalogSkill === track ? navigationState.catalogFilter ?? 'full' : 'full')
   const deferredSearchTerm = useDeferredValue(searchTerm)
   const fromMock = navigationState?.entry === 'mock-ielts'
   const revision = useAccountDataRevision()
@@ -108,7 +108,7 @@ export default function IELTSSectionTests({ sectionOverride, embedded = false }:
     navigate(`/test/${track}/${row.id}`, {
       state: partNumber
         ? { ...context, launchPreset: { mode: 'practice', partIndex: partNumber, ...(track === 'reading' ? { durationMinutes: 20 } : {}) } }
-        : context,
+        : { ...context, launchPreset: { mode: 'practice', setupOnly: true } },
     })
   }
 

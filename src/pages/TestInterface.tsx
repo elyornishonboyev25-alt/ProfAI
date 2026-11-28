@@ -40,6 +40,7 @@ import { saveReviewState } from '@/utils/resultsReviewState'
 import { fullMockAfterSection, fullMockLaunchState, getFullMockPendingSection, getFullMockSectionRedirect, saveFullMockSectionResult, type MockSectionKey } from '@/utils/ieltsMockCatalog'
 
 type TestLaunchPreset = {
+  setupOnly?: boolean
   mode: 'practice' | 'simulation' | 'full-test'
   partIndex?: number
   durationMinutes?: number
@@ -119,6 +120,7 @@ function TestInterfaceContent() {
       mode: mode ?? (trackType === 'listening' ? 'full-test' : 'simulation'),
       partIndex,
       durationMinutes,
+      setupOnly: statePreset?.setupOnly === true,
     } as TestLaunchPreset
   }, [location.search, routeState?.launchPreset, trackType])
 
@@ -355,6 +357,7 @@ function TestInterfaceContent() {
                 mode: launchPreset.mode === 'full-test' ? 'simulation' : launchPreset.mode,
                 partIndex: launchPreset.partIndex,
                 durationMinutes: launchPreset.durationMinutes,
+                setupOnly: launchPreset.setupOnly,
               }
             : undefined
         }
@@ -379,6 +382,7 @@ function TestInterfaceContent() {
                 mode: launchPreset.mode === 'full-test' ? 'simulation' : launchPreset.mode,
                 partIndex: launchPreset.partIndex,
                 durationMinutes: launchPreset.durationMinutes,
+                setupOnly: launchPreset.setupOnly,
               }
             : undefined
         }

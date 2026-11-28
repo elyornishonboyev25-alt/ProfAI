@@ -41,6 +41,7 @@ import { IELTSTest, TestResult, Section, Question, ListeningGroup, ListeningBloc
 // Components
 import SplitScreen from './SplitScreen'
 import AnswerEvidencePane from './ielts/AnswerEvidencePane'
+import IELTSPracticeSetup from './ielts/IELTSPracticeSetup'
 import SourceQuestionLayout, { sanitizeSourcePaper } from './ielts/SourceQuestionLayout'
 import Timer from './Timer'
 import { useListeningAutoSubmit } from '../hooks/useListeningAutoSubmit'
@@ -72,6 +73,7 @@ import { isCompleteIeltsObjectiveSection } from '@/components/achievements/badge
 import { useAuthStore, type AuthState } from '@/store/authStore'
 import '@/styles/reading-exam-typography.css'
 import '@/styles/ielts-focused-workspace.css'
+import '@/styles/test-library-responsive.css'
 
 interface IELTSReadingInterfaceProps {
   startAccess?: { busy: boolean; ready?: boolean; error: string; unlock: () => Promise<boolean> }
@@ -85,6 +87,7 @@ interface IELTSReadingInterfaceProps {
     initialQuestionId?: string
   }
   launchPreset?: {
+    setupOnly?: boolean
     mode?: 'practice' | 'simulation'
     partIndex?: number
     durationMinutes?: number
@@ -263,7 +266,6 @@ export default function IELTSReadingInterface({
   // "Ask AI about this word" lookup (Reading + Listening). Saved words land in My Words.
   const [aiLookup, setAiLookup] = useState<{ word: string; sentence: string } | null>(null)
   const [lastActiveQuestionIndex, setLastActiveQuestionIndex] = useState(0)
-  const [isDropdownOpen, setIsDropdownOpen] = useState(false)
   const [showReviewModal, setShowReviewModal] = useState(false)
   const [isFullscreen, setIsFullscreen] = useState(false)
   const [showOptionsModal, setShowOptionsModal] = useState(false)
@@ -1638,12 +1640,12 @@ export default function IELTSReadingInterface({
         : undefined
 
     launchPresetAppliedRef.current = true
-    if (!fullMockId && desiredPart) {
+    if (!fullMockId && (desiredPart || launchPreset?.setupOnly)) {
       // Catalog part selections are setup defaults. Starting requires the learner's choice.
       setTestMode(desiredMode)
-      setSimulationPart(desiredPart - 1)
-      setSelectedParts([desiredPart - 1])
-      setCustomTime(desiredDuration ?? (isListening ? test.duration : 20))
+      setSimulationPart(desiredPart ? desiredPart - 1 : null)
+      setSelectedParts(desiredPart ? [desiredPart - 1] : sanitizeSelectedParts(undefined, test.sections.length))
+      setCustomTime(desiredDuration ?? (desiredPart && !isListening ? 20 : test.duration))
       setShowModeModal(true)
       return
     }
@@ -6814,134 +6816,19 @@ export default function IELTSReadingInterface({
         )}
       </AnimatePresence>
 
-      {/* CUSTOM PRACTICE SETUP MODAL */}
+      {/* Practice settings belong to the selected paper. */}
       <AnimatePresence>
-        {showModeModal && (
-          <div className="fixed inset-0 z-[100] flex items-center justify-center p-4">
-            <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="absolute inset-0 bg-[linear-gradient(160deg,#fff7f7_0%,#fee2e2_52%,#fff_100%)]/80 backdrop-blur-md" onClick={() => setShowModeModal(false)} />
-            <motion.div data-ielts-dialog role="dialog" aria-modal="true" aria-labelledby="ielts-setup-title" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className="ielts-setup-dialog relative max-h-[90dvh] w-full max-w-[44rem] overflow-y-auto rounded-2xl border border-slate-200 bg-white shadow-xl">
-              <div className="p-6 sm:p-7 lg:p-8">
-                <div className="mb-8 flex items-center justify-between border-b border-red-100 pb-5">
-                  <div>
-                    <h2 id="ielts-setup-title" className="flex items-center gap-3 text-2xl font-bold tracking-tight text-slate-800">
-                      <div className="p-2 bg-red-600 rounded-xl"><LightBulbIcon className="w-6 h-6 text-white" /></div>
-                      <UiText text={"Test Setup"} />
-                    </h2>
-                    <p className="text-slate-500 text-sm mt-1 font-medium">{focusedPart !== null ? <UiText text={"Part {{value1}} · Review your timing before starting."} values={{ value1: String(focusedPart + 1) }} /> : <UiText text={"Choose your parts and timing before starting."} />}</p>
-                  </div>
-                  <button type="button" aria-label={uiCopy("Close test setup")} onClick={() => setShowModeModal(false)} className="rounded-full p-2 transition-all group hover:bg-red-500/10">
-                    <XMarkIcon className="w-7 h-7 text-slate-400 group-hover:text-red-500" />
-                  </button>
-                </div>
-
-                <div className="space-y-8">
-                  {/* Select Parts */}
-                  {testMode === 'practice' && <div>
-                    <div className="mb-5 flex items-center justify-between">
-                      <span className="text-xs font-bold text-slate-500 uppercase tracking-[0.12em]"><UiText text={"Select"} /> {isListening ? <UiText text={"Parts"} /> : <UiText text={"Passages"} />}</span>
-                      <span className="text-[10px] font-black bg-red-500/10 text-red-500 px-2 py-0.5 rounded uppercase">{selectedParts.length} <UiText text={"Selected"} /></span>
-                    </div>
-                    <div className="grid grid-cols-1 gap-2.5">
-                      {test.sections.map((s, i) => {
-                        const isSelected = selectedParts.includes(i);
-                        return (
-                          <button type="button"
-                            key={i}
-                            aria-pressed={isSelected}
-                            onClick={() => {
-                              if (isSelected) {
-                                if (selectedParts.length > 1) setSelectedParts(selectedParts.filter(p => p !== i))
-                              } else {
-                                setSelectedParts([...selectedParts, i].sort())
-                              }
-                            }}
-                            className={`
-                              w-full flex items-center justify-between rounded-2xl border-2 p-4 transition-all
-                              ${isSelected
-                                ? 'bg-red-50 border-red-400 text-red-700 shadow-[0_12px_24px_rgba(220,38,38,0.12)]'
-                                : 'bg-white border-red-100 text-slate-600 hover:border-red-300 hover:bg-red-50/40'}
-                            `}
-                          >
-                            <div className="flex items-center gap-4">
-                              <div className={`w-8 h-8 rounded-lg flex items-center justify-center font-black text-sm ${isSelected ? 'bg-red-600 text-white' : 'bg-slate-100 text-slate-400'}`}>
-                                {i + 1}
-                              </div>
-                              <div className="text-left">
-                                <div className="font-black text-[15px]">{s.title.split(':')[0]}</div>
-                                <div className="text-[11px] opacity-60 font-bold uppercase tracking-wider">{s.questions.reduce((count, question) => count + getQuestionSlotCount(question), 0)} <UiText text={"Questions"} /></div>
-                              </div>
-                            </div>
-                            {isSelected && <CheckIcon className="w-6 h-6" />}
-                          </button>
-                        );
-                      })}
-                    </div>
-                  </div>}
-
-                  {/* Reading-only wall-clock duration. Listening follows its audio. */}
-                  {!isListening && testMode === 'practice' && <div>
-                    <span className="mb-5 block text-xs font-black uppercase tracking-[0.2em] text-slate-400"><UiText text={"2. Session Duration"} /></span>
-                    <div className="relative">
-                      <button type="button"
-                        onClick={() => setIsDropdownOpen(!isDropdownOpen)}
-                        className="group flex w-full items-center justify-between rounded-2xl border-2 border-red-100 bg-white p-4 transition-all hover:border-red-300 hover:bg-red-50/40"
-                      >
-                        <div className="flex items-center gap-4">
-                          <div className="p-2 bg-red-500/10 rounded-lg"><ClockIcon className="w-6 h-6 text-red-500" /></div>
-                          <div className="text-left">
-                            <div className="text-xs font-black text-slate-400 uppercase tracking-wider"><UiText text={"Current Limit"} /></div>
-                            <div className="text-lg font-black text-slate-800">
-                              {customTime === -1 ? <UiText text={"Unlimited Time"} /> : <UiText text={"{{value1}} Minutes"} values={{ value1: String(customTime) }} />}
-                            </div>
-                          </div>
-                        </div>
-                        <ChevronDownIcon className={`w-6 h-6 text-slate-400 transition-transform duration-300 ${isDropdownOpen ? 'rotate-180' : ''}`} />
-                      </button>
-
-                      <AnimatePresence>
-                        {isDropdownOpen && (
-                          <motion.div
-                            initial={{ opacity: 0, y: 10 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            exit={{ opacity: 0, y: 10 }}
-                            className="absolute bottom-full left-0 right-0 z-[110] mb-3 overflow-hidden rounded-2xl border-2 border-red-100 bg-white shadow-2xl"
-                          >
-                            <div className="grid grid-cols-3 gap-1 p-2">
-                              {[-1, 20, 25, 30, 35, 40, 45, 50, 55, 60].map(t => (
-                                <button type="button"
-                                  key={t}
-                                  onClick={() => { setCustomTime(t); setIsDropdownOpen(false); }}
-                                  className={`py-3 rounded-xl text-sm font-black transition-all ${customTime === t ? 'bg-red-600 text-white shadow-lg shadow-red-500/20' : 'text-slate-500 hover:bg-red-50'}`}
-                                >
-                                  {t === -1 ? 'inf' : `${t}m`}
-                                </button>
-                              ))}
-                            </div>
-                          </motion.div>
-                        )}
-                      </AnimatePresence>
-                    </div>
-                  </div>}
-                  {testMode === 'simulation' && <p className="text-sm leading-6 text-slate-600">{simulationPart !== null ? <UiText text={"Part {{value1}}"} values={{ value1: String(simulationPart + 1) }} /> : <UiText text={"Full test"} />} · {isListening ? <UiText text={"Audio followed by 2 minutes to check answers."} /> : <UiText text={"{{value1}} minutes. Answers submit automatically when time expires."} values={{ value1: String(examDurationMinutes) }} />}</p>}
-                  {testMode === 'practice' && !isReviewMode && <button type="button" role="switch" aria-checked={askAiEnabled} onClick={toggleAskAi} className="ielts-preference-row">
-                    <span><strong><UiText text={"Ask AI"} /></strong><small><UiText text={"Word explanations in Practice Mode"} /></small></span><span className="ielts-switch" data-enabled={askAiEnabled} />
-                  </button>}
-
-                  <button type="button"
-                    onClick={() => handleStartTest()}
-                    disabled={startAccess?.busy}
-                    aria-busy={startAccess?.busy}
-                    className="flex w-full items-center justify-center gap-3 rounded-3xl border border-red-700/20 bg-gradient-to-r from-red-600 via-rose-600 to-red-500 py-5 text-lg font-black text-white shadow-2xl shadow-red-500/30 transition-all hover:scale-[1.01] hover:from-red-500 hover:via-rose-500 hover:to-red-400 active:scale-[0.98]"
-                  >
-                    {testMode === 'practice' ? <UiText text={"Start Training Session"} /> : <UiText text={"Start Simulation"} />}
-                    <CheckIcon className="w-6 h-6" />
-                  </button>
-                  {startAccess?.error && <p role="alert" className="mt-3 text-sm text-red-600"><UiText text={startAccess.error} /></p>}
-                </div>
-              </div>
-            </motion.div>
-          </div>
-        )}
+        {showModeModal && <div className="ip-modal">
+          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="ip-backdrop" onClick={() => setShowModeModal(false)} />
+          <IELTSPracticeSetup test={test} listening={isListening} mode={testMode} selectedParts={selectedParts}
+            simulationPart={simulationPart} customTime={customTime} officialMinutes={examDurationMinutes}
+            askAiEnabled={askAiEnabled} showAi={!isReviewMode} busy={startAccess?.busy} error={startAccess?.error}
+            onTogglePart={index => setSelectedParts(current => current.includes(index)
+              ? current.length > 1 ? current.filter(part => part !== index) : current
+              : [...current, index].sort((a, b) => a - b))}
+            onSelectAll={() => setSelectedParts(test.sections.map((_, index) => index))}
+            onChangeTime={setCustomTime} onToggleAi={toggleAskAi} onStart={() => handleStartTest()} onClose={() => setShowModeModal(false)} />
+        </div>}
       </AnimatePresence>
 
       <AnimatePresence>

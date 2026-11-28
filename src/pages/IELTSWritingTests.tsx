@@ -16,7 +16,7 @@ export default function IELTSWritingTests({ embedded = false }: { embedded?: boo
   const navigationState = location.state as { entry?: string; from?: string; catalogFilter?: string; catalogSkill?: string; mock?: { id: string; section: string } } | null
   const fromMock = navigationState?.entry === 'mock-ielts'
   const [searchTerm, setSearchTerm] = useState('')
-  const [activeFilter, setActiveFilter] = useState(navigationState?.catalogSkill === 'writing' ? navigationState.catalogFilter ?? 'full' : 'full')
+  const [activeFilter, setActiveFilter] = useState(embedded ? 'full' : navigationState?.catalogSkill === 'writing' ? navigationState.catalogFilter ?? 'full' : 'full')
   const deferredSearchTerm = useDeferredValue(searchTerm)
   const revision = useAccountDataRevision()
   const history = useMemo(

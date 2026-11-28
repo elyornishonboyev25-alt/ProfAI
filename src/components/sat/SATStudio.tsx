@@ -3,15 +3,14 @@ import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { ArrowUpRight, ChartNoAxesCombined, ChevronDown, CircleHelp, Settings, ShieldCheck } from 'lucide-react'
 import ConfirmDialog from '@/components/common/ConfirmDialog'
-import { BrandLogo } from '@/components/brand/BrandLogo'
 import UiText from '@/components/common/UiText'
 import '@/styles/sat-studio.css'
+import '@/styles/test-library-responsive.css'
 
 export function SATGlobalHeader({ setup = false }: { setup?: boolean }) {
   const { i18n } = useTranslation()
   const [security, setSecurity] = useState(false)
   return <><header className={`ss-header${setup ? ' ss-header--setup' : ''}`}>
-    <Link to="/sat/mocks" className="ss-brand" aria-label="ivyGoo Digital SAT"><BrandLogo height={44} /><span>Digital SAT</span></Link>
     <div className="ss-utilities">
       <button className="ss-icon" aria-label="Help" onClick={() => window.dispatchEvent(new Event('profai:report-issue'))}><CircleHelp size={21} /></button>
       <button className="ss-icon" aria-label="Test security" onClick={() => setSecurity(true)}><ShieldCheck size={21} /></button>

@@ -10269,5 +10269,129 @@
   "Your results could not be saved. Free up browser storage, then try again.": {
     "uz": "Natijalaringizni saqlab bo‘lmadi. Brauzer xotirasidan joy bo‘shatib, qayta urinib ko‘ring.",
     "ru": "Не удалось сохранить результаты. Освободите место в хранилище браузера и попробуйте снова."
+  },
+  "Select all": {
+    "uz": "Barchasini tanlash",
+    "ru": "\u0412\u044b\u0431\u0440\u0430\u0442\u044c \u0432\u0441\u0451"
+  },
+  "Answers submit automatically when time expires.": {
+    "uz": "Vaqt tugaganda javoblar avtomatik topshiriladi.",
+    "ru": "\u041f\u043e \u0438\u0441\u0442\u0435\u0447\u0435\u043d\u0438\u0438 \u0432\u0440\u0435\u043c\u0435\u043d\u0438 \u043e\u0442\u0432\u0435\u0442\u044b \u043e\u0442\u043f\u0440\u0430\u0432\u043b\u044f\u044e\u0442\u0441\u044f \u0430\u0432\u0442\u043e\u043c\u0430\u0442\u0438\u0447\u0435\u0441\u043a\u0438."
+  },
+  "Preparing\u2026": {
+    "uz": "Tayyorlanmoqda\u2026",
+    "ru": "\u041f\u043e\u0434\u0433\u043e\u0442\u043e\u0432\u043a\u0430\u2026"
+  },
+  "Make this session yours": {
+    "uz": "Mashg\u2018ulotni sozlang",
+    "ru": "\u041d\u0430\u0441\u0442\u0440\u043e\u0439\u0442\u0435 \u0437\u0430\u043d\u044f\u0442\u0438\u0435"
+  },
+  "Ready for your simulation?": {
+    "uz": "Sinovga tayyormisiz?",
+    "ru": "\u0413\u043e\u0442\u043e\u0432\u044b \u043a \u043f\u0440\u043e\u0431\u043d\u043e\u043c\u0443 \u044d\u043a\u0437\u0430\u043c\u0435\u043d\u0443?"
+  },
+  "Choose your parts": {
+    "uz": "Qismlarni tanlang",
+    "ru": "\u0412\u044b\u0431\u0435\u0440\u0438\u0442\u0435 \u0447\u0430\u0441\u0442\u0438"
+  },
+  "Choose your passages": {
+    "uz": "Matnlarni tanlang",
+    "ru": "\u0412\u044b\u0431\u0435\u0440\u0438\u0442\u0435 \u0442\u0435\u043a\u0441\u0442\u044b"
+  },
+  "Focus on one, or practise the full test.": {
+    "uz": "Bitta qismni yoki butun testni bajaring.",
+    "ru": "\u041e\u0442\u0440\u0430\u0431\u043e\u0442\u0430\u0439\u0442\u0435 \u043e\u0434\u043d\u0443 \u0447\u0430\u0441\u0442\u044c \u0438\u043b\u0438 \u043f\u0440\u043e\u0439\u0434\u0438\u0442\u0435 \u0432\u0435\u0441\u044c \u0442\u0435\u0441\u0442."
+  },
+  "Set your pace": {
+    "uz": "Vaqtni belgilang",
+    "ru": "\u0412\u044b\u0431\u0435\u0440\u0438\u0442\u0435 \u0441\u0432\u043e\u0439 \u0442\u0435\u043c\u043f"
+  },
+  "Timing follows your selected audio.": {
+    "uz": "Vaqt tanlangan audio davomiyligiga mos bo\u2018ladi.",
+    "ru": "\u0412\u0440\u0435\u043c\u044f \u0437\u0430\u0432\u0438\u0441\u0438\u0442 \u043e\u0442 \u0432\u044b\u0431\u0440\u0430\u043d\u043d\u044b\u0445 \u0430\u0443\u0434\u0438\u043e\u0437\u0430\u043f\u0438\u0441\u0435\u0439."
+  },
+  "Choose a time limit that works for you.": {
+    "uz": "O\u2018zingizga qulay vaqt chegarasini belgilang.",
+    "ru": "\u0423\u0441\u0442\u0430\u043d\u043e\u0432\u0438\u0442\u0435 \u0443\u0434\u043e\u0431\u043d\u043e\u0435 \u043e\u0433\u0440\u0430\u043d\u0438\u0447\u0435\u043d\u0438\u0435 \u043f\u043e \u0432\u0440\u0435\u043c\u0435\u043d\u0438."
+  },
+  "Official IELTS timing applies.": {
+    "uz": "IELTS rasmiy vaqt chegarasi qo\u2018llanadi.",
+    "ru": "\u0414\u0435\u0439\u0441\u0442\u0432\u0443\u0435\u0442 \u043e\u0444\u0438\u0446\u0438\u0430\u043b\u044c\u043d\u044b\u0439 \u0440\u0435\u0433\u043b\u0430\u043c\u0435\u043d\u0442 IELTS."
+  },
+  "Session timing": {
+    "uz": "Mashg\u2018ulot vaqti",
+    "ru": "\u0412\u0440\u0435\u043c\u044f \u0437\u0430\u043d\u044f\u0442\u0438\u044f"
+  },
+  "Timed practice": {
+    "uz": "Vaqt bilan mashq",
+    "ru": "\u041f\u0440\u0430\u043a\u0442\u0438\u043a\u0430 \u0441 \u0442\u0430\u0439\u043c\u0435\u0440\u043e\u043c"
+  },
+  "A focused session with a countdown": {
+    "uz": "Taymer bilan diqqatni jamlab mashq qiling",
+    "ru": "\u0421\u043e\u0441\u0440\u0435\u0434\u043e\u0442\u043e\u0447\u0435\u043d\u043d\u0430\u044f \u0440\u0430\u0431\u043e\u0442\u0430 \u0441 \u043e\u0431\u0440\u0430\u0442\u043d\u044b\u043c \u043e\u0442\u0441\u0447\u0451\u0442\u043e\u043c"
+  },
+  "Take your time to understand each answer": {
+    "uz": "Har bir javobni shoshilmay tushunib oling",
+    "ru": "\u0420\u0430\u0437\u0431\u0435\u0440\u0438\u0442\u0435\u0441\u044c \u0432 \u043a\u0430\u0436\u0434\u043e\u043c \u043e\u0442\u0432\u0435\u0442\u0435 \u0431\u0435\u0437 \u0441\u043f\u0435\u0448\u043a\u0438"
+  },
+  "Original audio + answer review": {
+    "uz": "Asl audio va javoblarni tekshirish",
+    "ru": "\u041e\u0440\u0438\u0433\u0438\u043d\u0430\u043b\u044c\u043d\u043e\u0435 \u0430\u0443\u0434\u0438\u043e \u0438 \u043f\u0440\u043e\u0432\u0435\u0440\u043a\u0430 \u043e\u0442\u0432\u0435\u0442\u043e\u0432"
+  },
+  "Your 2-minute answer review begins after the final audio track ends.": {
+    "uz": "Oxirgi audio tugagach, javoblarni tekshirish uchun 2 daqiqa beriladi.",
+    "ru": "\u041f\u043e\u0441\u043b\u0435 \u043f\u043e\u0441\u043b\u0435\u0434\u043d\u0435\u0439 \u0430\u0443\u0434\u0438\u043e\u0437\u0430\u043f\u0438\u0441\u0438 \u0443 \u0432\u0430\u0441 \u0431\u0443\u0434\u0435\u0442 2 \u043c\u0438\u043d\u0443\u0442\u044b \u043d\u0430 \u043f\u0440\u043e\u0432\u0435\u0440\u043a\u0443 \u043e\u0442\u0432\u0435\u0442\u043e\u0432."
+  },
+  "Get word explanations as you practise": {
+    "uz": "Mashq davomida so\u2018zlar izohini oling",
+    "ru": "\u041f\u043e\u043b\u0443\u0447\u0430\u0439\u0442\u0435 \u043e\u0431\u044a\u044f\u0441\u043d\u0435\u043d\u0438\u044f \u0441\u043b\u043e\u0432 \u0432\u043e \u0432\u0440\u0435\u043c\u044f \u043f\u0440\u0430\u043a\u0442\u0438\u043a\u0438"
+  },
+  "Your session summary": {
+    "uz": "Mashg\u2018ulot xulosasi",
+    "ru": "\u041f\u0430\u0440\u0430\u043c\u0435\u0442\u0440\u044b \u0437\u0430\u043d\u044f\u0442\u0438\u044f"
+  },
+  "Your session": {
+    "uz": "Mashg\u2018ulotingiz",
+    "ru": "\u0412\u0430\u0448\u0435 \u0437\u0430\u043d\u044f\u0442\u0438\u0435"
+  },
+  "Audio-led": {
+    "uz": "Audio bo\u2018yicha",
+    "ru": "\u041f\u043e \u0430\u0443\u0434\u0438\u043e"
+  },
+  "At your pace": {
+    "uz": "O\u2018z sur\u2019atingizda",
+    "ru": "\u0412 \u0441\u0432\u043e\u0451\u043c \u0442\u0435\u043c\u043f\u0435"
+  },
+  "Your progress is saved as you go. Return whenever you\u2019re ready.": {
+    "uz": "Natijalaringiz saqlanib boradi. Istalgan vaqtda davom eting.",
+    "ru": "\u0412\u0430\u0448 \u043f\u0440\u043e\u0433\u0440\u0435\u0441\u0441 \u0441\u043e\u0445\u0440\u0430\u043d\u044f\u0435\u0442\u0441\u044f. \u041f\u0440\u043e\u0434\u043e\u043b\u0436\u0430\u0439\u0442\u0435 \u0432 \u0443\u0434\u043e\u0431\u043d\u043e\u0435 \u0432\u0440\u0435\u043c\u044f."
+  },
+  "Your answers are saved throughout the test.": {
+    "uz": "Javoblaringiz test davomida saqlanib boradi.",
+    "ru": "\u041e\u0442\u0432\u0435\u0442\u044b \u0441\u043e\u0445\u0440\u0430\u043d\u044f\u044e\u0442\u0441\u044f \u0432 \u0442\u0435\u0447\u0435\u043d\u0438\u0435 \u0432\u0441\u0435\u0433\u043e \u0442\u0435\u0441\u0442\u0430."
+  },
+  "Your session starts when you are ready.": {
+    "uz": "Mashg\u2018ulotni tayyor bo\u2018lganingizda boshlang.",
+    "ru": "\u041d\u0430\u0447\u043d\u0438\u0442\u0435 \u0437\u0430\u043d\u044f\u0442\u0438\u0435, \u043a\u043e\u0433\u0434\u0430 \u0431\u0443\u0434\u0435\u0442\u0435 \u0433\u043e\u0442\u043e\u0432\u044b."
+  },
+  "Reading practice time in minutes": {
+    "uz": "Reading mashg\u2018uloti vaqti, daqiqada",
+    "ru": "\u0412\u0440\u0435\u043c\u044f \u043f\u0440\u0430\u043a\u0442\u0438\u043a\u0438 Reading \u0432 \u043c\u0438\u043d\u0443\u0442\u0430\u0445"
+  },
+  "Enter a whole number from 5 to 180 minutes.": {
+    "uz": "5 dan 180 gacha butun daqiqa kiriting.",
+    "ru": "\u0412\u0432\u0435\u0434\u0438\u0442\u0435 \u0446\u0435\u043b\u043e\u0435 \u0447\u0438\u0441\u043b\u043e \u043e\u0442 5 \u0434\u043e 180 \u043c\u0438\u043d\u0443\u0442."
+  },
+  "Test status": {
+    "uz": "Test holati",
+    "ru": "\u0421\u0442\u0430\u0442\u0443\u0441 \u0442\u0435\u0441\u0442\u0430"
+  },
+  "Practice content": {
+    "uz": "Mashq tarkibi",
+    "ru": "\u0421\u043e\u0434\u0435\u0440\u0436\u0430\u043d\u0438\u0435 \u043f\u0440\u0430\u043a\u0442\u0438\u043a\u0438"
+  },
+  "In Progress": {
+    "uz": "Jarayonda",
+    "ru": "\u0412 \u043f\u0440\u043e\u0446\u0435\u0441\u0441\u0435"
   }
 }

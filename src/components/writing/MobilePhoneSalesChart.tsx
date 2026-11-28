@@ -3,7 +3,7 @@ export default function MobilePhoneSalesChart({ className = '' }: { className?: 
   const x = (i: number) => 92 + i * 49.7
   const y = (value: number) => 323 - value * 5.75
   const series = [
-    { name: 'Motorola', color: '#ff1010', values: [32, 31, 27, 24, 21, 19, 14, 15, 17, 16, 18], marker: 'diamond', dashed: true },
+    { name: 'Motorola', color: 'rgb(var(--ivy-primary-500-rgb)/1)', values: [32, 31, 27, 24, 21, 19, 14, 15, 17, 16, 18], marker: 'diamond', dashed: true },
     { name: 'Nokia', color: '#075cff', values: [21, 23, 20, 19, 22, 28, 31, 35, 37, 36, 30], marker: 'square', dashed: false },
     { name: 'Sony Ericsson', color: '#139b0b', values: [11, 10, 12, 14, 15, 11, 10, 9, 8, 7, 10], marker: 'triangle', dashed: false },
   ]

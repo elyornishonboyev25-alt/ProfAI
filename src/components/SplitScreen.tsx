@@ -107,7 +107,7 @@ export default function SplitScreen({
     >
       <div
         ref={leftPaneRef}
-        className="ielts-split-pane min-h-0 min-w-0 h-1/2 overflow-hidden border-b border-red-100 bg-white lg:h-full lg:border-b-0"
+        className="ielts-split-pane min-h-0 min-w-0 h-1/2 overflow-hidden border-b border-ivy-100 bg-white lg:h-full lg:border-b-0"
       >
         {left}
       </div>

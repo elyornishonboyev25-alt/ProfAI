@@ -20,9 +20,9 @@ export default function ProgressRing({
   value,
   size = 96,
   stroke = 9,
-  from = '#EF4444',
-  to = '#B91C1C',
-  trackColor = 'rgba(248,113,113,0.16)',
+  from = 'rgb(var(--ivy-primary-500-rgb)/1)',
+  to = 'rgb(var(--ivy-primary-700-rgb)/1)',
+  trackColor = 'rgb(var(--ivy-primary-400-rgb)/0.16)',
   className = '',
   children,
 }: ProgressRingProps) {

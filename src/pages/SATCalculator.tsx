@@ -48,7 +48,7 @@ export default function SATCalculator() {
       </motion.section>
 
       <section className="mt-6 grid gap-6 lg:grid-cols-[1.2fr_0.8fr]">
-        <div className="rounded-3xl border border-blue-100 bg-gradient-to-br from-white via-blue-50/50 to-indigo-100/60 p-6 shadow-[0_16px_34px_rgba(37,99,235,0.12)]">
+        <div className="rounded-3xl border border-blue-100 bg-gradient-to-br from-white via-blue-50/50 to-ivy-100/60 p-6 shadow-[0_16px_34px_rgba(37,99,235,0.12)]">
           <div className="space-y-6">
             <div>
               <div className="mb-2 flex items-center justify-between">
@@ -98,7 +98,7 @@ export default function SATCalculator() {
           </div>
         </div>
 
-        <div className="rounded-3xl border border-blue-100 bg-gradient-to-br from-white via-blue-50/50 to-indigo-100/60 p-6 shadow-[0_16px_34px_rgba(37,99,235,0.12)]">
+        <div className="rounded-3xl border border-blue-100 bg-gradient-to-br from-white via-blue-50/50 to-ivy-100/60 p-6 shadow-[0_16px_34px_rgba(37,99,235,0.12)]">
           <h2 className="text-lg font-semibold text-slate-900"><UiText text={"Score Breakdown"} /></h2>
           <div className="mt-4 space-y-3 text-sm">
             <div className="flex items-center justify-between rounded-xl border border-blue-100 bg-blue-50/60 px-3 py-2">
@@ -109,7 +109,7 @@ export default function SATCalculator() {
               <span className="font-medium text-slate-700"> <UiText text={"Math"} /> </span>
               <span className="font-bold text-blue-700">{mathScore}</span>
             </div>
-            <div className="flex items-center justify-between rounded-xl border border-blue-200 bg-gradient-to-r from-blue-50 to-indigo-50 px-3 py-2">
+            <div className="flex items-center justify-between rounded-xl border border-blue-200 bg-gradient-to-r from-blue-50 to-ivy-50 px-3 py-2">
               <span className="font-semibold text-slate-900"> <UiText text={"Total"} /> </span>
               <span className="text-lg font-black text-blue-700">{calculateTotal()}</span>
             </div>

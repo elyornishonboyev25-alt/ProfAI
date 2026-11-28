@@ -153,7 +153,7 @@ export function FloatingAIAssistant() {
             <X className="h-5 w-5" />
           ) : (
             <motion.span
-              className="flex drop-shadow-[0_7px_9px_rgba(220,38,38,0.24)]"
+              className="flex drop-shadow-[0_7px_9px_rgb(var(--ivy-primary-600-rgb)/0.24)]"
               animate={reduceMotion ? undefined : { y: [0, -1.5, 0], scale: [1, 1.025, 1] }}
               transition={{ duration: 3.2, ease: 'easeInOut', repeat: Infinity }}
             >

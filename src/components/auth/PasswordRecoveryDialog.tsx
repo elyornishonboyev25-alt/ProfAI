@@ -120,7 +120,7 @@ export default function PasswordRecoveryDialog({ open, initialEmail = '', onClos
             transition={{ duration: 0.2 }}
             className="panel-surface relative w-full max-w-lg overflow-hidden rounded-[2rem] border border-white bg-white p-6 shadow-[0_32px_90px_rgba(15,23,42,.3)] sm:p-8"
           >
-            <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-blue-600 via-red-500 to-red-700" />
+            <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-blue-600 via-ivy-500 to-ivy-700" />
             <button type="button" onClick={onClose} className="absolute right-4 top-4 rounded-xl p-2 text-slate-400 hover:bg-slate-100 hover:text-slate-700" aria-label={uiCopy("Close")}>
               <X className="h-5 w-5" />
             </button>
@@ -172,7 +172,7 @@ export default function PasswordRecoveryDialog({ open, initialEmail = '', onClos
               type="button"
               disabled={busy}
               onClick={() => void (codeSent ? resetPassword() : requestCode())}
-              className="cta-sheen mt-6 flex h-12 w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-blue-700 via-blue-600 to-red-600 text-sm font-black text-white shadow-[0_16px_34px_rgba(37,99,235,.28)] disabled:opacity-60"
+              className="cta-sheen mt-6 flex h-12 w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-blue-700 via-blue-600 to-ivy-600 text-sm font-black text-white shadow-[0_16px_34px_rgba(37,99,235,.28)] disabled:opacity-60"
             >
               {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : codeSent ? <CheckCircle2 className="h-4 w-4" /> : <Mail className="h-4 w-4" />}
               {busy ? <UiText text={"Please wait..."} /> : codeSent ? <UiText text={"Set new password"} /> : <UiText text={"Send verification code"} />}

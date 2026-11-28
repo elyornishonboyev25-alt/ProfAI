@@ -17,7 +17,7 @@ export default function BrandPageLoader({
         <BrandMark size={36} />
         <p className="text-sm font-semibold text-slate-700 dark:text-slate-200">{c(label)}</p>
         {detail ? <p className="text-xs text-slate-500">{c(detail)}</p> : null}
-        <span aria-hidden="true" className="h-4 w-4 animate-spin rounded-full border-2 border-slate-200 border-t-red-600 motion-reduce:animate-none" />
+        <span aria-hidden="true" className="h-4 w-4 animate-spin rounded-full border-2 border-slate-200 border-t-ivy-600 motion-reduce:animate-none" />
       </div>
     </div>
   )

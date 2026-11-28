@@ -407,7 +407,7 @@ export default function ShadowingPlayer({ video, onBack }: Props) {
           const selected = activeAudio === index
           const audioPlaying = selected && playing && playback.current.kind === 'audio'
           const progress = selected ? Math.max(0, Math.min(1, (audioPosition - section.startSec) / (section.endSec - section.startSec))) : 0
-          return <article data-testid="shadowing-section" key={`${section.startSec}:${section.endSec}`} className={`shadowing-phrase rounded-xl border p-3 ${selected ? 'border-red-300 bg-red-50' : 'border-slate-200'}`}>
+          return <article data-testid="shadowing-section" key={`${section.startSec}:${section.endSec}`} className={`shadowing-phrase rounded-xl border p-3 ${selected ? 'border-ivy-300 bg-ivy-50' : 'border-slate-200'}`}>
             <div ref={node => { sectionHosts.current[index] = node }} className={`shadowing-phrase-preview relative mb-3 aspect-video overflow-hidden rounded-lg bg-black ${selected ? 'is-selected' : ''}`}>
               <img src={video.thumbnailUrl || `https://i.ytimg.com/vi/${video.youtubeId}/hqdefault.jpg`} alt="" className="h-full w-full object-cover" />
               <button type="button" aria-label={`${c(audioPlaying ? 'Pause video' : 'Play video')} ${index + 1}`} disabled={!ready.audio || errors.audio || recording || requestingMicrophone} onClick={() => playSection(index)} className="absolute inset-0 z-20 flex items-center justify-center text-white disabled:opacity-40">
@@ -418,7 +418,7 @@ export default function ShadowingPlayer({ video, onBack }: Props) {
             <p className="text-sm leading-6 text-slate-800">{section.text}</p>
             {selected && <div className="shadowing-phrase-actions"><button type="button" disabled={recording || requestingMicrophone || !ready.audio || errors.audio} onClick={() => playSection(index, true)}><RotateCcw size={14} />{c('Replay section')}</button><button type="button" disabled={index + 1 >= lesson.segments.length || recording || requestingMicrophone || !ready.audio || errors.audio} onClick={() => playSection(index + 1)}>{c('Next section')}<ArrowRight size={14} /></button></div>}
             {section.textTimingEstimated && <p className="mt-2 text-xs text-slate-500">{c('Subtitle timing is approximate for this section.')}</p>}
-            {selected && <div role="progressbar" aria-label={c('Audio progress')} aria-valuenow={Math.round(progress * 100)} aria-valuemin={0} aria-valuemax={100} className="mt-3 h-1 overflow-hidden rounded bg-red-100"><div className="h-full bg-red-500" style={{ width: `${progress * 100}%` }} /></div>}
+            {selected && <div role="progressbar" aria-label={c('Audio progress')} aria-valuenow={Math.round(progress * 100)} aria-valuemin={0} aria-valuemax={100} className="mt-3 h-1 overflow-hidden rounded bg-ivy-100"><div className="h-full bg-ivy-500" style={{ width: `${progress * 100}%` }} /></div>}
           </article>
         })}</div>
       </section>

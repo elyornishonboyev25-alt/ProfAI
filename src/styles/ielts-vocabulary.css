@@ -80,7 +80,7 @@
 }
 
 .ielts-vocab-test.is-open {
-  border-color: var(--vocab-accent-border, #fecaca);
+  border-color: var(--vocab-accent-border, rgb(var(--ivy-primary-200-rgb) / 1));
   box-shadow: 0 8px 24px rgb(15 23 42 / 5%);
 }
 
@@ -90,7 +90,7 @@
 }
 
 .ielts-vocab-test.is-open .ielts-vocab-test-toggle {
-  background: var(--vocab-accent-surface, #fff8f8);
+  background: var(--vocab-accent-surface, rgb(var(--ivy-primary-50-rgb) / 1));
 }
 
 .ielts-vocab-chevron,
@@ -102,8 +102,8 @@
   width: 32px;
   height: 32px;
   border-radius: 50%;
-  color: var(--vocab-accent, #dc2626);
-  background: var(--vocab-accent-soft, #fef2f2);
+  color: var(--vocab-accent, rgb(var(--ivy-primary-600-rgb) / 1));
+  background: var(--vocab-accent-soft, rgb(var(--ivy-primary-100-rgb) / 1));
   transition: transform 240ms ease, background-color 240ms ease, color 240ms ease;
 }
 
@@ -112,7 +112,7 @@
 }
 
 .ielts-vocab-parts {
-  border-top: 1px solid var(--vocab-accent-divider, #fee2e2);
+  border-top: 1px solid var(--vocab-accent-divider, rgb(var(--ivy-primary-100-rgb) / 1));
   background: linear-gradient(135deg, #fff, #f8fafc);
 }
 
@@ -125,9 +125,9 @@
 
 .ielts-vocab-part-label {
   border-radius: 7px;
-  background: var(--vocab-accent-soft, #fef2f2);
+  background: var(--vocab-accent-soft, rgb(var(--ivy-primary-100-rgb) / 1));
   padding: 3px 7px;
-  color: var(--vocab-accent-text, #b91c1c);
+  color: var(--vocab-accent-text, rgb(var(--ivy-primary-700-rgb) / 1));
   font-size: 11px;
   font-weight: 700;
   line-height: 16px;
@@ -205,22 +205,22 @@
 }
 
 .ielts-vocab-word:focus-within {
-  border-color: #fca5a5;
+  border-color: rgb(var(--ivy-primary-300-rgb) / 1);
 }
 
 .ielts-vocab-synonym {
   display: flex;
   align-items: baseline;
   gap: 8px;
-  border: 1px solid #fee2e2;
+  border: 1px solid rgb(var(--ivy-primary-100-rgb) / 1);
   border-radius: 12px;
   padding: 8px 10px;
-  background: #fff7f7;
+  background: rgb(var(--ivy-primary-50-rgb) / 1);
 }
 
 .ielts-vocab-label {
   flex-shrink: 0;
-  color: #b91c1c;
+  color: rgb(var(--ivy-primary-700-rgb) / 1);
   font-size: 10px;
   font-weight: 800;
   letter-spacing: 0.06em;
@@ -229,7 +229,7 @@
 }
 
 .ielts-vocab-example {
-  border-left: 2px solid #fca5a5;
+  border-left: 2px solid rgb(var(--ivy-primary-300-rgb) / 1);
   border-radius: 0 12px 12px 0;
   padding: 8px 12px;
   background: #f8fafc;
@@ -246,26 +246,26 @@
 
 @media (hover: hover) and (pointer: fine) {
   .ielts-vocab-test:hover {
-    border-color: var(--vocab-accent-border, #fecaca);
+    border-color: var(--vocab-accent-border, rgb(var(--ivy-primary-200-rgb) / 1));
     box-shadow: 0 8px 24px rgb(15 23 42 / 6%);
   }
 
   .ielts-vocab-test-toggle:hover {
-    background: var(--vocab-accent-surface, #fff8f8);
+    background: var(--vocab-accent-surface, rgb(var(--ivy-primary-50-rgb) / 1));
   }
 
   .ielts-vocab-part:hover,
   .ielts-vocab-word:hover,
   .ielts-vocab-skill:hover {
     transform: translateY(-3px);
-    border-color: var(--vocab-accent-border, #fecaca);
+    border-color: var(--vocab-accent-border, rgb(var(--ivy-primary-200-rgb) / 1));
     box-shadow: 0 10px 24px rgb(15 23 42 / 7%);
   }
 
   .ielts-vocab-part:hover .ielts-vocab-part-arrow {
     transform: translateX(2px);
     color: white;
-    background: var(--vocab-accent, #dc2626);
+    background: var(--vocab-accent, rgb(var(--ivy-primary-600-rgb) / 1));
   }
 }
 

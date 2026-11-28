@@ -8,14 +8,14 @@
   border-radius: 34px;
   background:
     radial-gradient(circle at 96% 8%, rgba(190, 217, 255, .39), transparent 35%),
-    radial-gradient(circle at 4% 95%, rgba(255, 231, 235, .5), transparent 39%),
-    linear-gradient(125deg, #fffdfd 12%, #f8faff 58%, #edf4ff 100%);
+    radial-gradient(circle at 4% 95%, rgb(var(--ivy-primary-100-rgb) / 0.5), transparent 39%),
+    linear-gradient(125deg, rgb(var(--ivy-primary-50-rgb) / 1) 12%, #f8faff 58%, #edf4ff 100%);
   box-shadow: 0 22px 58px rgba(40, 62, 96, .11), inset 0 1px 0 #fff;
 }
 
 .account-profile-page .premium-top-chip {
-  border-color: #f1d6dc;
-  color: #ad2637;
+  border-color: rgb(var(--ivy-primary-200-rgb) / 1);
+  color: rgb(var(--ivy-primary-700-rgb) / 1);
   background: rgba(255, 255, 255, .85);
   box-shadow: inset 0 1px 0 #fff;
   font-size: 11px;
@@ -30,8 +30,8 @@
 }
 
 .account-profile-page .account-profile-logout:hover {
-  border-color: #eac4cc;
-  color: #ad2637;
+  border-color: rgb(var(--ivy-primary-300-rgb) / 1);
+  color: rgb(var(--ivy-primary-700-rgb) / 1);
   background: #fff;
 }
 
@@ -55,10 +55,10 @@
 }
 
 .account-profile-page .arena-primary-btn {
-  border: 1px solid #c92f3e;
+  border: 1px solid rgb(var(--ivy-primary-600-rgb) / 1);
   border-radius: 16px;
-  background: linear-gradient(115deg, #af2636, #d53646 70%, #e7505b);
-  box-shadow: 0 12px 26px rgba(180, 38, 55, .2), inset 0 1px 0 rgba(255, 255, 255, .35);
+  background: linear-gradient(115deg, rgb(var(--ivy-primary-700-rgb) / 1), rgb(var(--ivy-primary-600-rgb) / 1) 70%, rgb(var(--ivy-primary-500-rgb) / 1));
+  box-shadow: 0 12px 26px rgb(var(--ivy-primary-600-rgb) / 0.2), inset 0 1px 0 rgba(255, 255, 255, .35);
   font-size: 14px;
   font-weight: 750;
 }
@@ -75,7 +75,7 @@
 
 .account-profile-page .arena-secondary-btn:hover {
   border-color: #c6d7ea;
-  color: #a82435;
+  color: rgb(var(--ivy-primary-700-rgb) / 1);
   background: #fff;
 }
 
@@ -96,15 +96,15 @@
 }
 
 .account-profile-page .account-profile-tabs a:hover {
-  color: #a82435;
+  color: rgb(var(--ivy-primary-700-rgb) / 1);
   background: #fff;
 }
 
 .account-profile-page .account-profile-tabs a.is-active {
-  border-color: #f2d6da;
-  color: #a82435;
-  background: linear-gradient(145deg, #fff, #fff4f5);
-  box-shadow: 0 4px 12px rgba(174, 45, 61, .08);
+  border-color: rgb(var(--ivy-primary-200-rgb) / 1);
+  color: rgb(var(--ivy-primary-700-rgb) / 1);
+  background: linear-gradient(145deg, #fff, rgb(var(--ivy-primary-50-rgb) / 1));
+  box-shadow: 0 4px 12px rgb(var(--ivy-primary-600-rgb) / 0.08);
 }
 
 .app-shell .account-profile-page .account-profile-card {
@@ -121,7 +121,7 @@
 }
 
 .account-profile-page .account-profile-card h2 > svg {
-  color: #c02b3b;
+  color: rgb(var(--ivy-primary-600-rgb) / 1);
 }
 
 .account-profile-page .input,
@@ -134,15 +134,15 @@
 
 .account-profile-page .input:focus,
 .account-profile-page .account-profile-nickname-field:focus-within {
-  border-color: #d36572;
-  outline: 2px solid rgba(215, 72, 89, .13);
+  border-color: rgb(var(--ivy-primary-500-rgb) / 1);
+  outline: 2px solid rgb(var(--ivy-primary-500-rgb) / 0.13);
   outline-offset: 1px;
 }
 
 .account-profile-page #identity p button {
   min-height: 0;
   padding: 0;
-  color: #a82435;
+  color: rgb(var(--ivy-primary-700-rgb) / 1);
 }
 
 .account-profile-page .account-profile-privacy-toggle {
@@ -158,8 +158,8 @@
 }
 
 .account-profile-page .account-profile-privacy-toggle[aria-pressed='true'] > span {
-  border-color: #e9aeb7;
-  background: #ffe4e8;
+  border-color: rgb(var(--ivy-primary-300-rgb) / 1);
+  background: rgb(var(--ivy-primary-100-rgb) / 1);
 }
 
 .account-profile-page .account-profile-privacy-toggle[aria-pressed='false'] > span {
@@ -184,7 +184,7 @@
 }
 
 .account-profile-page .account-profile-summary .text-blue-700 {
-  color: #aa2b3b;
+  color: rgb(var(--ivy-primary-700-rgb) / 1);
 }
 
 @media (max-width: 767px) {

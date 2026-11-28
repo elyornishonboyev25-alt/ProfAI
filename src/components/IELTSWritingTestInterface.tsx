@@ -466,7 +466,7 @@ export default function IELTSWritingTestInterface({
           ) : null}
         </AnimatePresence>
         <div className="pointer-events-none absolute inset-0">
-          <div className="absolute -left-32 -top-32 h-96 w-96 rounded-full bg-rose-200/40 blur-3xl" />
+          <div className="absolute -left-32 -top-32 h-96 w-96 rounded-full bg-ivy-200/40 blur-3xl" />
           <div className="absolute -bottom-32 -right-32 h-96 w-96 rounded-full bg-orange-200/30 blur-3xl" />
         </div>
 
@@ -476,7 +476,7 @@ export default function IELTSWritingTestInterface({
             animate={{ opacity: 1, y: 0 }}
             className="text-center mb-12"
           >
-            <h1 className="text-4xl lg:text-5xl font-black mb-4 tracking-tight bg-gradient-to-r from-red-600 via-rose-500 to-orange-400 bg-clip-text text-transparent">
+            <h1 className="text-4xl lg:text-5xl font-black mb-4 tracking-tight bg-gradient-to-r from-ivy-600 via-ivy-500 to-orange-400 bg-clip-text text-transparent">
               IELTS Writing {task.taskType === 'task1' ? 'Task 1' : 'Task 2'}
             </h1>
             <p className="text-slate-500 text-base font-light max-w-xl mx-auto">
@@ -495,17 +495,17 @@ export default function IELTSWritingTestInterface({
               whileHover={{ y: -4, scale: 1.01 }}
               whileTap={{ scale: 0.98 }}
               onClick={() => handleStart(true)}
-              className="group relative overflow-hidden rounded-3xl border border-red-100 bg-white/95 p-8 text-left shadow-[0_24px_55px_-36px_rgba(239,68,68,0.45)] backdrop-blur-xl transition-all cursor-pointer"
+              className="group relative overflow-hidden rounded-3xl border border-ivy-100 bg-white/95 p-8 text-left shadow-[0_24px_55px_-36px_rgb(var(--ivy-primary-500-rgb)/0.45)] backdrop-blur-xl transition-all cursor-pointer"
             >
-              <div className="absolute inset-0 bg-gradient-to-br from-red-600 to-rose-600 opacity-0 group-hover:opacity-5 transition-opacity duration-500" />
+              <div className="absolute inset-0 bg-gradient-to-br from-ivy-600 to-ivy-600 opacity-0 group-hover:opacity-5 transition-opacity duration-500" />
               <div className="relative z-10">
                 <div className="flex items-center gap-3 mb-6">
-                  <div className="w-12 h-12 bg-gradient-to-br from-red-500 to-rose-500 rounded-2xl flex items-center justify-center shadow-lg shadow-red-500/20 group-hover:scale-110 transition-transform">
+                  <div className="w-12 h-12 bg-gradient-to-br from-ivy-500 to-ivy-500 rounded-2xl flex items-center justify-center shadow-lg shadow-ivy-500/20 group-hover:scale-110 transition-transform">
                     <Timer className="w-6 h-6 text-white" />
                   </div>
                   <div>
                     <h3 className="text-xl font-bold text-slate-900"><UiText text={"Simulation Mode"} /></h3>
-                    <span className="text-[10px] font-bold text-red-500 uppercase tracking-widest">
+                    <span className="text-[10px] font-bold text-ivy-500 uppercase tracking-widest">
                       <UiText text={"Exam Simulation"} />
                     </span>
                   </div>
@@ -514,16 +514,16 @@ export default function IELTSWritingTestInterface({
                   <UiText text={"Practice under real exam conditions with a"} /> {task.durationMinutes}<UiText text={"-minute countdown timer. Build your time management skills."} />
                 </p>
                 <div className="space-y-3 mb-8">
-                  <div className="flex items-center gap-2 text-xs font-semibold text-rose-400">
-                    <div className="w-1.5 h-1.5 rounded-full bg-rose-500 animate-pulse" />
+                  <div className="flex items-center gap-2 text-xs font-semibold text-ivy-400">
+                    <div className="w-1.5 h-1.5 rounded-full bg-ivy-500 animate-pulse" />
                     <UiText text={"Strict"} /> {task.durationMinutes}<UiText text={"-minute limit"} />
                   </div>
                   <div className="flex items-center gap-2 text-xs font-semibold text-slate-500">
-                    <div className="w-1.5 h-1.5 rounded-full bg-red-500" />
+                    <div className="w-1.5 h-1.5 rounded-full bg-ivy-500" />
                     <UiText text={"Real-time word counter"} />
                   </div>
                 </div>
-                <div className="w-full py-3.5 bg-gradient-to-r from-red-600 to-rose-600 rounded-2xl text-white text-sm font-bold flex items-center justify-center shadow-lg shadow-red-500/25 group-hover:from-red-500 group-hover:to-rose-500 transition-all">
+                <div className="w-full py-3.5 bg-gradient-to-r from-ivy-600 to-ivy-600 rounded-2xl text-white text-sm font-bold flex items-center justify-center shadow-lg shadow-ivy-500/25 group-hover:from-ivy-500 group-hover:to-ivy-500 transition-all">
                   <UiText text={"Start Simulation"} />
                 </div>
               </div>
@@ -537,7 +537,7 @@ export default function IELTSWritingTestInterface({
               whileHover={{ y: -4, scale: 1.01 }}
               whileTap={{ scale: 0.98 }}
               onClick={() => handleStart(false)}
-              className="group relative overflow-hidden rounded-3xl border border-red-100 bg-white/95 p-8 text-left shadow-[0_24px_55px_-36px_rgba(239,68,68,0.35)] backdrop-blur-xl transition-all cursor-pointer"
+              className="group relative overflow-hidden rounded-3xl border border-ivy-100 bg-white/95 p-8 text-left shadow-[0_24px_55px_-36px_rgb(var(--ivy-primary-500-rgb)/0.35)] backdrop-blur-xl transition-all cursor-pointer"
             >
               <div className="absolute inset-0 bg-gradient-to-br from-orange-500 to-amber-500 opacity-0 group-hover:opacity-5 transition-opacity duration-500" />
               <div className="relative z-10">
@@ -581,7 +581,7 @@ export default function IELTSWritingTestInterface({
             <button
               type="button"
               onClick={onExit}
-              className="text-sm text-slate-500 hover:text-red-600 transition-colors flex items-center gap-2 mx-auto px-6 py-2 rounded-full border border-slate-200 hover:border-red-200 hover:bg-red-50/30"
+              className="text-sm text-slate-500 hover:text-ivy-600 transition-colors flex items-center gap-2 mx-auto px-6 py-2 rounded-full border border-slate-200 hover:border-ivy-200 hover:bg-ivy-50/30"
             >
               <ArrowLeft className="w-4 h-4" /> <UiText text={"Return to Writing Tests"} />
             </button>
@@ -603,9 +603,9 @@ export default function IELTSWritingTestInterface({
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            className="relative z-10 w-full max-w-md rounded-3xl border border-red-200 bg-white p-8 text-center shadow-[0_30px_60px_rgba(220,38,38,0.15)]"
+            className="relative z-10 w-full max-w-md rounded-3xl border border-ivy-200 bg-white p-8 text-center shadow-[0_30px_60px_rgb(var(--ivy-primary-600-rgb)/0.15)]"
           >
-            <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-red-100 text-red-600">
+            <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-ivy-100 text-ivy-600">
               <AlertCircle className="h-8 w-8" />
             </div>
             <h2 className="mt-5 text-2xl font-black text-slate-900"><UiText text={"Evaluation Failed"} /></h2>
@@ -615,7 +615,7 @@ export default function IELTSWritingTestInterface({
               <button
                 type="button"
                 onClick={() => void handleSubmit()}
-                className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-red-600 to-rose-600 px-5 py-2.5 text-sm font-bold text-white shadow-lg shadow-red-500/20 hover:brightness-105 transition"
+                className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-ivy-600 to-ivy-600 px-5 py-2.5 text-sm font-bold text-white shadow-lg shadow-ivy-500/20 hover:brightness-105 transition"
               >
                 <RotateCcw className="h-4 w-4" />
                 <UiText text={"Retry Evaluation"} />
@@ -642,7 +642,7 @@ export default function IELTSWritingTestInterface({
     return (
       <div className="workspace-page ielts-writing-review min-h-screen relative overflow-hidden">
         <div className="pointer-events-none absolute inset-0">
-          <div className="absolute -left-32 -top-32 h-96 w-96 rounded-full bg-rose-200/30 blur-3xl" />
+          <div className="absolute -left-32 -top-32 h-96 w-96 rounded-full bg-ivy-200/30 blur-3xl" />
           <div className="absolute -bottom-32 -right-32 h-96 w-96 rounded-full bg-orange-200/20 blur-3xl" />
         </div>
 
@@ -652,7 +652,7 @@ export default function IELTSWritingTestInterface({
             <button
               type="button"
               onClick={onExit}
-              className="inline-flex items-center gap-2 rounded-xl border border-red-200 bg-white px-4 py-2 text-sm font-bold text-slate-700 shadow-sm hover:bg-red-50 transition"
+              className="inline-flex items-center gap-2 rounded-xl border border-ivy-200 bg-white px-4 py-2 text-sm font-bold text-slate-700 shadow-sm hover:bg-ivy-50 transition"
             >
               <ArrowLeft className="h-4 w-4" />
               <UiText text={"Back to Tests"} />
@@ -671,7 +671,7 @@ export default function IELTSWritingTestInterface({
                   accountStorageFor(user?.id ?? 'guest').removeItem(sessionKey)
                   clearActiveTestPaper(sessionKey, user?.id ?? 'guest')
                 }}
-                className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-red-600 to-rose-600 px-4 py-2 text-sm font-bold text-white shadow-lg shadow-red-500/20 hover:brightness-105 transition"
+                className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-ivy-600 to-ivy-600 px-4 py-2 text-sm font-bold text-white shadow-lg shadow-ivy-500/20 hover:brightness-105 transition"
               >
                 <RotateCcw className="h-4 w-4" />
                 <UiText text={"Try Again"} />
@@ -688,12 +688,12 @@ export default function IELTSWritingTestInterface({
               <details className="ir-glass p-5"><summary className="cursor-pointer font-bold"><UiText text={"Test leaderboard"} /></summary><div className="mt-5"><TestLeaderboard testId={task.id} title={task.title} /></div></details>
               {/* Hero: overall band + XP */}
               <div className="grid gap-4 lg:grid-cols-[1.4fr_1fr]">
-                <div className="relative overflow-hidden rounded-3xl border border-red-100 bg-white p-6 shadow-[0_24px_55px_-36px_rgba(239,68,68,0.45)]">
+                <div className="relative overflow-hidden rounded-3xl border border-ivy-100 bg-white p-6 shadow-[0_24px_55px_-36px_rgb(var(--ivy-primary-500-rgb)/0.45)]">
                   <div className={`absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r ${bandColor(ev.overallBand)}`} />
                   <div className="flex items-center gap-6">
                     <BandScoreRing score={ev.overallBand} label={uiCopy("Estimated task band")} size="lg" />
                     <div className="flex-1">
-                      <div className="inline-flex items-center gap-1.5 rounded-full border border-red-200 bg-red-50 px-3 py-1 text-[11px] font-bold uppercase tracking-widest text-red-700">
+                      <div className="inline-flex items-center gap-1.5 rounded-full border border-ivy-200 bg-ivy-50 px-3 py-1 text-[11px] font-bold uppercase tracking-widest text-ivy-700">
                         <Sparkles className="h-3 w-3" />
                         <UiText text={"AI Evaluation"} />
                       </div>
@@ -728,7 +728,7 @@ export default function IELTSWritingTestInterface({
               {/* Criteria breakdown */}
               <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
                 <h3 className="flex items-center gap-2 text-sm font-bold uppercase tracking-widest text-slate-500 mb-4">
-                  <Target className="h-4 w-4 text-red-500" />
+                  <Target className="h-4 w-4 text-ivy-500" />
                   <UiText text={"Band Breakdown"} />
                 </h3>
                 <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
@@ -746,7 +746,7 @@ export default function IELTSWritingTestInterface({
 
               <WritingScoreExplanation feedback={ev.criterionFeedback} taskType={task.taskType} />
               {/* Strengths + Improvements */}
-              <details className="rounded-3xl border border-red-100 bg-white p-5 shadow-sm">
+              <details className="rounded-3xl border border-ivy-100 bg-white p-5 shadow-sm">
                 <summary className="cursor-pointer text-sm font-bold text-slate-800"><UiText text={"Review task prompt"} /></summary>
                 <p className="mt-4 whitespace-pre-line text-sm leading-7 text-slate-700">{task.prompt}</p>
               </details>
@@ -861,9 +861,9 @@ export default function IELTSWritingTestInterface({
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: 10, scale: 0.97 }}
               transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-              className="relative w-full max-w-md overflow-hidden rounded-[1.6rem] border border-amber-200 bg-white p-7 text-center shadow-[0_34px_78px_rgba(127,29,29,0.28)]"
+              className="relative w-full max-w-md overflow-hidden rounded-[1.6rem] border border-amber-200 bg-white p-7 text-center shadow-[0_34px_78px_rgb(var(--ivy-primary-800-rgb)/0.28)]"
             >
-              <div className="absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-amber-400 via-red-500 to-rose-500" />
+              <div className="absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-amber-400 via-ivy-500 to-ivy-500" />
               <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-amber-400 via-amber-500 to-orange-500 text-white shadow-[0_16px_32px_rgba(245,158,11,0.4)]">
                 <Crown className="h-8 w-8" />
               </div>
@@ -878,7 +878,7 @@ export default function IELTSWritingTestInterface({
               <div className="mt-6 flex flex-wrap items-center justify-center gap-2">
                 <a
                   href="/premium"
-                  className="cta-sheen inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#DC2626] via-[#EF4444] to-[#B91C1C] px-5 py-2.5 text-sm font-bold text-white shadow-[0_12px_28px_rgba(220,38,38,0.34)]"
+                  className="cta-sheen inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[rgb(var(--ivy-primary-600-rgb)/1)] via-[rgb(var(--ivy-primary-500-rgb)/1)] to-[rgb(var(--ivy-primary-700-rgb)/1)] px-5 py-2.5 text-sm font-bold text-white shadow-[0_12px_28px_rgb(var(--ivy-primary-600-rgb)/0.34)]"
                 >
                   <Crown className="h-4 w-4" />
                   <UiText text={"Subscribe to Premium"} />

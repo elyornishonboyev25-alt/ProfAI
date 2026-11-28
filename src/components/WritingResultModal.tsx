@@ -64,19 +64,19 @@ export default function WritingResultModal({
           initial={{ opacity: 0, y: 16, scale: 0.97 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
           onClick={(e) => e.stopPropagation()}
-          className="w-full max-w-3xl rounded-[1.8rem] border border-red-200/85 bg-white shadow-[0_34px_80px_rgba(15,23,42,0.32)] overflow-hidden"
+          className="w-full max-w-3xl rounded-[1.8rem] border border-ivy-200/85 bg-white shadow-[0_34px_80px_rgba(15,23,42,0.32)] overflow-hidden"
         >
           {/* Header */}
           <div className="relative border-b border-slate-100 px-6 py-4">
             <div className={`absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r ${bandColor(entry.overallBand)}`} />
             <div className="flex items-start justify-between gap-3">
               <div>
-                <div className="inline-flex items-center gap-1.5 rounded-full border border-red-200 bg-red-50 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-widest text-red-700">
+                <div className="inline-flex items-center gap-1.5 rounded-full border border-ivy-200 bg-ivy-50 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-widest text-ivy-700">
                   <Sparkles className="h-3 w-3" />
                   {entry.taskType === 'task1' ? 'Task 1' : 'Task 2'} <UiText text={"· Writing review"} />
                 </div>
                 <h3 className="mt-1.5 text-xl font-black text-slate-900">{entry.testTitle}</h3>
-                {entry.fullTest ? <p className="mt-1 text-xs font-semibold text-red-700"><UiText text={"Full test estimated band"} /> {entry.fullTest.overallBand.toFixed(1)} <UiText text={"· Task 2 weighted twice"} /></p> : null}
+                {entry.fullTest ? <p className="mt-1 text-xs font-semibold text-ivy-700"><UiText text={"Full test estimated band"} /> {entry.fullTest.overallBand.toFixed(1)} <UiText text={"· Task 2 weighted twice"} /></p> : null}
                 <p className="text-xs text-slate-500">
                   {new Date(entry.savedAt).toLocaleString('en-US', { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' })}
                   {' · '}{entry.wordCount} <UiText text={"words"} />
@@ -85,7 +85,7 @@ export default function WritingResultModal({
               <button
                 type="button"
                 onClick={onClose}
-                className="rounded-xl border border-red-100 bg-white p-2 text-slate-500 hover:bg-red-50 hover:text-red-700 transition"
+                className="rounded-xl border border-ivy-100 bg-white p-2 text-slate-500 hover:bg-ivy-50 hover:text-ivy-700 transition"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -153,7 +153,7 @@ export default function WritingResultModal({
             ) : null}
             <div className="rounded-2xl border border-slate-200 bg-white p-4">
               <h4 className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-slate-500 mb-3">
-                <Target className="h-3.5 w-3.5 text-red-500" /> <UiText text={"Band Breakdown"} />
+                <Target className="h-3.5 w-3.5 text-ivy-500" /> <UiText text={"Band Breakdown"} />
               </h4>
               <div className="grid grid-cols-4 gap-3">
                 <MiniRing score={entry.taskAchievement} label={entry.taskType === 'task1' ? 'Task Achievement' : 'Task Response'} />

@@ -57,7 +57,7 @@ export default function SpeakerDirectory() {
   if (!user) {
     return (
       <div className="surface-card flex flex-col items-center p-8 text-center">
-        <UserRound className="h-10 w-10 text-red-300" />
+        <UserRound className="h-10 w-10 text-ivy-300" />
         <h3 className="mt-3 text-lg font-black text-slate-900"><UiText text={"Discover speakers"} /></h3>
         <p className="mt-1 max-w-sm text-sm text-slate-600"><UiText text={"Sign in to find other learners by nickname, see who’s online and view their speaking profiles."} /></p>
         <button onClick={() => navigate('/login')} className="arena-primary-btn mt-4"><UiText text={"Sign in"} /></button>
@@ -69,7 +69,7 @@ export default function SpeakerDirectory() {
     <div className="surface-card p-5 sm:p-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h2 className="inline-flex items-center gap-2 text-xl font-black text-slate-900">
-          <UserRound className="h-5 w-5 text-red-600" /> <UiText text={"Community Speakers"} />
+          <UserRound className="h-5 w-5 text-ivy-600" /> <UiText text={"Community Speakers"} />
         </h2>
         <button
           onClick={() => navigate(user.nickname ? `/speaker/${user.nickname}` : '/speaker/me', { state: { from: '/speaking-community' } })}
@@ -99,9 +99,9 @@ export default function SpeakerDirectory() {
             key={s.id}
             onClick={() => openProfile(s)}
             disabled={!s.nickname}
-            className="flex items-center gap-3 rounded-2xl border border-red-50 bg-white p-3 text-left transition hover:border-red-200 hover:shadow-[0_10px_24px_rgba(220,38,38,0.1)] disabled:cursor-default disabled:opacity-70"
+            className="flex items-center gap-3 rounded-2xl border border-ivy-50 bg-white p-3 text-left transition hover:border-ivy-200 hover:shadow-[0_10px_24px_rgb(var(--ivy-primary-600-rgb)/0.1)] disabled:cursor-default disabled:opacity-70"
           >
-            <div className={`${s.premium ? 'premium-member-avatar' : ''} relative flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-red-50 to-rose-100 text-sm font-bold text-red-700`}>
+            <div className={`${s.premium ? 'premium-member-avatar' : ''} relative flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-ivy-50 to-ivy-100 text-sm font-bold text-ivy-700`}>
               <ProfileAvatar src={s.avatarUrl} name={s.displayName} className="rounded-full" />
               <span
                 className={`absolute -bottom-0.5 -right-0.5 h-3.5 w-3.5 rounded-full border-2 border-white ${s.online ? 'bg-emerald-500' : 'bg-slate-300'}`}
@@ -112,13 +112,13 @@ export default function SpeakerDirectory() {
               <p className="truncate text-sm font-bold text-slate-900">
                 {s.displayName}
                 {user.nickname && s.nickname === user.nickname ? (
-                  <span className="ml-1.5 rounded-full bg-red-100 px-1.5 py-0.5 text-[9px] font-bold text-red-700"><UiText text={"YOU"} /></span>
+                  <span className="ml-1.5 rounded-full bg-ivy-100 px-1.5 py-0.5 text-[9px] font-bold text-ivy-700"><UiText text={"YOU"} /></span>
                 ) : null}
               </p>
               {s.premium ? <CrownBadge size="sm" className="my-1" /> : null}
               <p className="flex flex-wrap items-center gap-2 text-[11px] font-medium text-slate-500">
-                <span className="inline-flex items-center gap-0.5"><Gauge className="h-3 w-3 text-red-500" />{s.averageBand.toFixed(1)}</span>
-                <span className="inline-flex items-center gap-0.5"><Mic className="h-3 w-3 text-rose-500" />{s.totalMinutes}m</span>
+                <span className="inline-flex items-center gap-0.5"><Gauge className="h-3 w-3 text-ivy-500" />{s.averageBand.toFixed(1)}</span>
+                <span className="inline-flex items-center gap-0.5"><Mic className="h-3 w-3 text-ivy-500" />{s.totalMinutes}m</span>
                 {s.streak > 0 ? <span className="inline-flex items-center gap-0.5"><Flame className="h-3 w-3 text-orange-500" />{s.streak}d</span> : null}
                 <span className={s.online ? 'text-emerald-600' : 'text-slate-400'}>{s.online ? '● online' : lastSeenLabel(s.lastSeen)}</span>
               </p>

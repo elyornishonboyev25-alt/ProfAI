@@ -544,7 +544,7 @@ export default function Profile() {
 
       {speakingView ? createPortal(
         <div className="fixed inset-0 z-[250] overflow-y-auto bg-slate-950/60 p-3 backdrop-blur-sm sm:p-6" role="dialog" aria-modal="true" aria-label={c('Speaking review')}>
-          <div className="mx-auto max-w-5xl rounded-3xl bg-gradient-to-br from-white via-red-50 to-white py-6 shadow-2xl">
+          <div className="mx-auto max-w-5xl rounded-3xl bg-gradient-to-br from-white via-ivy-50 to-white py-6 shadow-2xl">
             <SpeakingResult
               evaluation={speakingView.evaluation}
               transcript={speakingView.transcript}

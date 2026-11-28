@@ -1,6 +1,6 @@
 /* Google first, with a separate, focused email step. Both fit one viewport. */
 .app-shell .auth-access-page {
-  background: radial-gradient(ellipse at 8% 80%, #c7203a12, transparent 46%), linear-gradient(135deg, #f6f7fa, #dce1e8) !important;
+  background: radial-gradient(ellipse at 8% 80%, rgb(var(--ivy-primary-600-rgb) / 0.071), transparent 46%), linear-gradient(135deg, #f6f7fa, #dce1e8) !important;
 }
 .auth-access-page .auth-cinema-form-side { background: linear-gradient(145deg, #ffffffc9, #e5e9f099); }
 .auth-access-page .auth-cinema-intro { margin: 24px 0; }
@@ -10,7 +10,7 @@
   background: linear-gradient(135deg, #ffffffc9, #e5e9f0a6); box-shadow: inset 0 1px 0 #fff;
   color: #303847; font-size: 14px; font-weight: 650;
 }
-.auth-email-choice > svg:first-child { color: #b51d35; }
+.auth-email-choice > svg:first-child { color: rgb(var(--ivy-primary-700-rgb) / 1); }
 .auth-email-choice > svg:last-child { margin-left: auto; }
 .auth-email-choice > span { flex: 1; text-align: left; }
 .auth-email-dialog {
@@ -31,7 +31,7 @@
 .auth-email-dialog .gmail-code-input-wrap input:focus-visible { outline: none; }
 .auth-email-dialog .gmail-code-recipient { gap: 8px; flex-wrap: wrap; }
 .auth-email-dialog .gmail-code-recipient strong { overflow-wrap: anywhere; }
-.auth-email-dialog :is(button, input):focus-visible { outline: 2px solid #b51d35; outline-offset: 3px; }
+.auth-email-dialog :is(button, input):focus-visible { outline: 2px solid rgb(var(--ivy-primary-700-rgb) / 1); outline-offset: 3px; }
 @keyframes auth-sheet-enter { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: translateY(0); } }
 @media (max-width: 900px) {
   .app-shell .auth-access-page { display: grid; place-items: center; padding: max(16px, env(safe-area-inset-top)) 16px max(16px, env(safe-area-inset-bottom)); }

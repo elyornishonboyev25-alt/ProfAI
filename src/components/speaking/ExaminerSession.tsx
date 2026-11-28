@@ -1130,16 +1130,16 @@ export default function ExaminerSession({
 
         {phase === 'thinking' ? (
           <div className="flex justify-start">
-            <div className="inline-flex items-center gap-2 rounded-2xl rounded-tl-sm border border-red-100 bg-white px-4 py-2.5 text-sm text-slate-500">
-              <Loader2 className="h-4 w-4 animate-spin text-red-500" /> <UiText text={"Examiner is thinking…"} />
+            <div className="inline-flex items-center gap-2 rounded-2xl rounded-tl-sm border border-ivy-100 bg-white px-4 py-2.5 text-sm text-slate-500">
+              <Loader2 className="h-4 w-4 animate-spin text-ivy-500" /> <UiText text={"Examiner is thinking…"} />
             </div>
           </div>
         ) : null}
 
         {phase === 'evaluating' ? (
           <div className="flex justify-center py-6">
-            <div className="inline-flex items-center gap-2 rounded-full border border-red-100 bg-white px-4 py-2 text-sm font-semibold text-slate-600">
-              <Loader2 className="h-4 w-4 animate-spin text-red-500" /> <UiText text={"Grading your speaking…"} />
+            <div className="inline-flex items-center gap-2 rounded-full border border-ivy-100 bg-white px-4 py-2 text-sm font-semibold text-slate-600">
+              <Loader2 className="h-4 w-4 animate-spin text-ivy-500" /> <UiText text={"Grading your speaking…"} />
             </div>
           </div>
         ) : null}

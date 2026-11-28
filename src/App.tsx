@@ -421,7 +421,7 @@ function App() {
   }
 
   return (
-    <div data-material={!isTestMode && !isFocusContentMode && !isExamModeActive ? 'silver-glass' : undefined} className={`app-shell relative min-h-screen text-[#1E293B] selection:bg-red-100 ${pathname === '/dashboard' || (pathname === '/' && user) ? 'app-shell-dashboard' : ''} ${pathname === '/account' || isGuestLanding ? 'app-shell-sticky-content' : ''} ${isAiTutorMode ? 'app-shell-ai-tutor' : ''} ${isCommunityPeopleMode ? 'app-shell-community-people' : ''}`}>
+    <div data-material={!isTestMode && !isFocusContentMode && !isExamModeActive ? 'silver-glass' : undefined} className={`app-shell relative min-h-screen text-[#1E293B] selection:bg-ivy-100 ${pathname === '/dashboard' || (pathname === '/' && user) ? 'app-shell-dashboard' : ''} ${pathname === '/account' || isGuestLanding ? 'app-shell-sticky-content' : ''} ${isAiTutorMode ? 'app-shell-ai-tutor' : ''} ${isCommunityPeopleMode ? 'app-shell-community-people' : ''}`}>
       {showAmbientBackground ? <AnimatedBackground /> : null}
       <ToastViewport />
       <XpNotification deferActivityRewards={isTestMode || isExamModeActive} />

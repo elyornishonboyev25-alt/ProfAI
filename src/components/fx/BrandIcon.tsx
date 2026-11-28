@@ -14,9 +14,9 @@ const sizes: Record<Size, { box: string; icon: string }> = {
 }
 
 const tones: Record<Tone, string> = {
-  red: 'from-[#DC2626] to-[#B91C1C]',
-  rose: 'from-[#FB7185] to-[#E11D48]',
-  deep: 'from-[#B91C1C] to-[#7F1D1D]',
+  red: 'from-[rgb(var(--ivy-primary-600-rgb)/1)] to-[rgb(var(--ivy-primary-700-rgb)/1)]',
+  rose: 'from-[rgb(var(--ivy-primary-400-rgb)/1)] to-[rgb(var(--ivy-primary-600-rgb)/1)]',
+  deep: 'from-[rgb(var(--ivy-primary-700-rgb)/1)] to-[rgb(var(--ivy-primary-800-rgb)/1)]',
   blue: 'from-[#2563EB] to-[#1D4ED8]',
 }
 
@@ -42,7 +42,7 @@ export default function BrandIcon({ icon: Icon, size = 'md', tone = 'red', soft 
     const softCls =
       tone === 'blue'
         ? 'from-white to-blue-50 text-blue-600 ring-blue-100'
-        : 'from-white to-red-50 text-red-600 ring-red-100'
+        : 'from-white to-ivy-50 text-ivy-600 ring-ivy-100'
     return (
       <span
         className={`inline-flex items-center justify-center ${s.box} bg-gradient-to-br ${softCls} ring-1 shadow-[0_6px_14px_rgba(15,23,42,0.06)] ${className}`}
@@ -55,7 +55,7 @@ export default function BrandIcon({ icon: Icon, size = 'md', tone = 'red', soft 
   const shadow = glow
     ? tone === 'blue'
       ? 'shadow-[0_10px_22px_rgba(37,99,235,0.32)]'
-      : 'shadow-[0_10px_22px_rgba(220,38,38,0.32)]'
+      : 'shadow-[0_10px_22px_rgb(var(--ivy-primary-600-rgb)/0.32)]'
     : 'shadow-sm'
 
   return (

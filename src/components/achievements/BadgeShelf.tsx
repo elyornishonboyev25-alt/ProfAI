@@ -99,7 +99,7 @@ export default function BadgeShelf() {
   if (badges.length === 0) {
     return (
       <div className="achievement-glass flex flex-col items-center justify-center rounded-3xl px-4 py-10 text-center">
-        <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-red-50 text-red-600">
+        <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-ivy-50 text-ivy-600">
           <Sparkles className="h-6 w-6" />
         </span>
         <p className="mt-3 text-sm font-bold text-slate-700"><UiText text={"Your first honor awaits"} /></p>
@@ -114,7 +114,7 @@ export default function BadgeShelf() {
     <div className="achievement-collection">
       <div className="mb-5 flex flex-wrap items-start justify-between gap-3 px-1">
         <div>
-          <p className="flex items-center gap-2 text-sm font-black text-slate-900"><Sparkles className="h-4 w-4 text-red-600" /> <UiText text={"Your honors collection"} /></p>
+          <p className="flex items-center gap-2 text-sm font-black text-slate-900"><Sparkles className="h-4 w-4 text-ivy-600" /> <UiText text={"Your honors collection"} /></p>
           <p className="mt-1 max-w-md text-xs leading-5 text-slate-600"><UiText text={"Real results. Lasting recognition. All earned medals appear on your public profile. Pin your favorites to highlight them."} /></p>
         </div>
         <span className="rounded-full border border-white bg-white/60 px-3 py-1.5 text-[11px] font-bold text-slate-600">{badges.length} <UiText text={"earned"} /></span>

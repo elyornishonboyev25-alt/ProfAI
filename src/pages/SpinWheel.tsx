@@ -236,7 +236,7 @@ export default function SpinWheel() {
     const C = 120
     return <svg viewBox="0 0 240 240" className="spin-svg" aria-hidden="true">
       <defs>
-        <linearGradient id="seg-red" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#ff4a5b" /><stop offset=".55" stopColor="#d61c33" /><stop offset="1" stopColor="#8e0d20" /></linearGradient>
+        <linearGradient id="seg-red" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="rgb(var(--ivy-primary-500-rgb)/1)" /><stop offset=".55" stopColor="rgb(var(--ivy-primary-600-rgb)/1)" /><stop offset="1" stopColor="rgb(var(--ivy-primary-800-rgb)/1)" /></linearGradient>
         <linearGradient id="seg-a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#ffffff" /><stop offset="1" stopColor="#e3e7ed" /></linearGradient>
         <linearGradient id="seg-b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#eef1f5" /><stop offset="1" stopColor="#c7ced8" /></linearGradient>
       </defs>
@@ -303,7 +303,7 @@ export default function SpinWheel() {
         </button>
       </div>
       <div ref={pointerRef} className="spin-pointer" aria-hidden="true" onAnimationEnd={event => event.currentTarget.classList.remove('is-tick')}>
-        <svg viewBox="0 0 40 52"><defs><linearGradient id="ptr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#ff5868" /><stop offset="1" stopColor="#9b1022" /></linearGradient></defs>
+        <svg viewBox="0 0 40 52"><defs><linearGradient id="ptr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="rgb(var(--ivy-primary-400-rgb)/1)" /><stop offset="1" stopColor="rgb(var(--ivy-primary-700-rgb)/1)" /></linearGradient></defs>
           <path d="M20 50 L4 16 A16 16 0 1 1 36 16 Z" fill="url(#ptr)" stroke="#fff" strokeWidth="2.5" strokeLinejoin="round" /><circle cx="20" cy="16" r="5.5" fill="#fff" opacity=".92" /></svg>
       </div>
       <div className="spin-shadow" aria-hidden="true" />

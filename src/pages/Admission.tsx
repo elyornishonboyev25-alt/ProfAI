@@ -60,7 +60,7 @@ export default function Admission() {
                 <div className="admission-home-card-top relative flex items-center justify-between">
                   <span
                     className="inline-flex h-16 w-16 items-center justify-center rounded-2xl text-white shadow-lg"
-                    style={{ background: 'linear-gradient(135deg,#7f1d1d,#2563eb)' }}
+                    style={{ background: 'linear-gradient(135deg,rgb(var(--ivy-primary-800-rgb)/1),#2563eb)' }}
                   >
                     <Trophy className="h-8 w-8" />
                   </span>
@@ -121,7 +121,7 @@ export default function Admission() {
                   >
                     <GraduationCap className="h-8 w-8" />
                   </span>
-                  <span className="rounded-full border border-indigo-200 bg-indigo-50 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.12em] text-indigo-700">
+                  <span className="rounded-full border border-ivy-200 bg-ivy-50 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.12em] text-ivy-700">
                     {LESSON_COUNT} <UiText text={"lessons · 5 phases"} />
                   </span>
                 </div>
@@ -152,7 +152,7 @@ export default function Admission() {
                     <Compass className="h-4 w-4" />
                     {completedLessonCount ? <UiText text={"{{value1}}/{{value2}} lessons completed"} values={{ value1: String(completedLessonCount), value2: String(LESSON_COUNT) }} /> : <UiText text={"Start from Lesson 1"} />}
                   </span>
-                  <span className="inline-flex items-center gap-1 text-sm font-bold text-indigo-600 transition group-hover:gap-2">
+                  <span className="inline-flex items-center gap-1 text-sm font-bold text-ivy-600 transition group-hover:gap-2">
                     {resumeLesson ? <UiText text={"Continue lesson"} /> : <UiText text={"Open lessons"} />}
                     <ArrowRight className="h-4 w-4" />
                   </span>

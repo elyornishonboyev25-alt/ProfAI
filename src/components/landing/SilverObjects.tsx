@@ -54,7 +54,7 @@ function Defs({ ids }: { ids: Record<string, string> }) {
       <stop offset="0" stopColor="#ffffff" /><stop offset=".3" stopColor="#eef0f3" /><stop offset=".72" stopColor="#b8bec8" /><stop offset="1" stopColor="#7f8794" />
     </radialGradient>
     <radialGradient id={ids.glow} cx=".5" cy=".5" r=".5">
-      <stop offset="0" stopColor="rgba(225,29,52,.5)" /><stop offset="1" stopColor="rgba(225,29,52,0)" />
+      <stop offset="0" stopColor="rgb(var(--ivy-primary-600-rgb)/0.5)" /><stop offset="1" stopColor="rgb(var(--ivy-primary-600-rgb)/0)" />
     </radialGradient>
     <linearGradient id={ids.pen} x1="0" y1="0" x2="1" y2="0">
       <stop offset="0" stopColor="#8e95a1" /><stop offset=".45" stopColor="#ffffff" /><stop offset="1" stopColor="#9aa1ad" />
@@ -76,7 +76,7 @@ export function SilverIeltsObject() {
     <Book ox={150} oy={62} w={138} d={90} h={28} label="IELTS" ids={ids} />
     <g transform="translate(212 58)">
       <ellipse cx="0" cy="58" rx="40" ry="9" fill="rgba(60,66,78,.2)" />
-      <path d="M-46 -6 A50 50 0 0 0 30 44" fill="none" stroke="#d91e36" strokeWidth="5" strokeLinecap="round" />
+      <path d="M-46 -6 A50 50 0 0 0 30 44" fill="none" stroke="rgb(var(--ivy-primary-600-rgb)/1)" strokeWidth="5" strokeLinecap="round" />
       <circle cx="0" cy="0" r="44" fill={`url(#${ids.globe})`} stroke="rgba(255,255,255,.95)" strokeWidth="1.2" />
       {[-22, 0, 22].map(y => <ellipse key={y} cx="0" cy={y} rx={Math.sqrt(44 * 44 - y * y)} ry={4 + Math.abs(y) / 10} fill="none" stroke="rgba(255,255,255,.75)" strokeWidth="1" />)}
       {[12, 26, 38].map(rx => <ellipse key={rx} cx="0" cy="0" rx={rx} ry="44" fill="none" stroke="rgba(255,255,255,.6)" strokeWidth="1" />)}
@@ -98,8 +98,8 @@ export function SilverSatObject() {
     const side = [p(u + 20, v, 0), p(u + 20, v + 20, 0), p(u + 20, v + 20, height), p(u + 20, v, height)]
     return <g key={index} transform="translate(0 -28)">
       <polygon points={poly(front)} fill={`url(#${ids.barSide})`} stroke="rgba(255,255,255,.7)" strokeWidth=".7" />
-      <polygon points={poly(side)} fill={index === 3 ? '#c51f35' : `url(#${ids.bar})`} stroke="rgba(255,255,255,.7)" strokeWidth=".7" />
-      <polygon points={poly(top)} fill={index === 3 ? '#ef4458' : '#fbfbfc'} stroke="rgba(255,255,255,.9)" strokeWidth=".7" />
+      <polygon points={poly(side)} fill={index === 3 ? 'rgb(var(--ivy-primary-600-rgb)/1)' : `url(#${ids.bar})`} stroke="rgba(255,255,255,.7)" strokeWidth=".7" />
+      <polygon points={poly(top)} fill={index === 3 ? 'rgb(var(--ivy-primary-500-rgb)/1)' : '#fbfbfc'} stroke="rgba(255,255,255,.9)" strokeWidth=".7" />
     </g>
   })
   return <svg className="lx-silver-object" viewBox="0 0 340 260" aria-hidden="true">
@@ -111,7 +111,7 @@ export function SilverSatObject() {
     <g transform="translate(266 34) rotate(58)">
       <rect x="0" y="-5" width="138" height="10" rx="5" fill={`url(#${ids.pen})`} stroke="rgba(255,255,255,.8)" strokeWidth=".6" />
       <path d="M138 -5 L156 0 L138 5 Z" fill="#8b929e" />
-      <rect x="18" y="-5" width="6" height="10" fill="#c51f35" />
+      <rect x="18" y="-5" width="6" height="10" fill="rgb(var(--ivy-primary-600-rgb)/1)" />
     </g>
   </svg>
 }

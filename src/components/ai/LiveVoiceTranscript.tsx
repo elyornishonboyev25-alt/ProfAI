@@ -19,7 +19,7 @@ export default function LiveVoiceTranscript({ messages, caption, language }: {
       const node = panel.current
       if (node) follow.current = node.scrollHeight - node.scrollTop - node.clientHeight < 60
     }}>
-    {turns.length ? turns.map(turn => <div key={turn.id} className={`rounded-2xl px-4 py-3 ${turn.role === 'user' ? 'ml-8 bg-white/10' : 'mr-8 bg-rose-400/10'}`}>
+    {turns.length ? turns.map(turn => <div key={turn.id} className={`rounded-2xl px-4 py-3 ${turn.role === 'user' ? 'ml-8 bg-white/10' : 'mr-8 bg-ivy-400/10'}`}>
       <span className="mb-1 block text-xs font-semibold text-slate-400">{turn.role === 'user' ? text('You', 'Siz', 'Вы') : 'Nova'}</span>
       <p className="whitespace-pre-wrap text-base leading-7 text-slate-200">{turn.content}</p>
     </div>) : <p className="text-center text-base leading-7 text-slate-200">{caption || text('What would you like to work on?', 'Nima ustida ishlaymiz?', 'Над чем поработаем?')}</p>}

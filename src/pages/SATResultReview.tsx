@@ -35,7 +35,7 @@ export default function SATResultReview() {
 
   return (
     <>
-    {diagnostic && <div role="status" className="mx-auto max-w-6xl px-6 pt-4 text-sm text-slate-600"><UiText text={baselineStatus === 'saving' ? 'Saving your starting SAT score...' : baselineStatus === 'saved' ? 'Your starting SAT score is saved. Review your mistakes below, then practise the skills you missed.' : 'Your mock is saved, but your profile score could not sync. Please retry.'} />{baselineStatus === 'error' && <button type="button" onClick={() => setRetry(value => value + 1)} className="ml-3 font-bold text-red-700"><UiText text="Try again" /></button>}</div>}
+    {diagnostic && <div role="status" className="mx-auto max-w-6xl px-6 pt-4 text-sm text-slate-600"><UiText text={baselineStatus === 'saving' ? 'Saving your starting SAT score...' : baselineStatus === 'saved' ? 'Your starting SAT score is saved. Review your mistakes below, then practise the skills you missed.' : 'Your mock is saved, but your profile score could not sync. Please retry.'} />{baselineStatus === 'error' && <button type="button" onClick={() => setRetry(value => value + 1)} className="ml-3 font-bold text-ivy-700"><UiText text="Try again" /></button>}</div>}
     <SATReview
       key={entry.id}
       attempt={entry.attempt}

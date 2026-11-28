@@ -136,9 +136,9 @@ function ScoreField({ label, value, onChange, min, max, step = 1, optional }: { 
 function JourneySignal({ step, reduceMotion }: { step: StepId; reduceMotion: boolean }) {
   return (
     <div className="relative mx-auto h-[250px] w-full max-w-md overflow-hidden rounded-[2rem] border border-white/80 bg-white/35 shadow-[inset_0_1px_0_rgba(255,255,255,0.95),0_24px_70px_rgba(30,64,175,0.12)] backdrop-blur-2xl lg:h-[320px]">
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_25%_25%,rgba(248,113,113,0.24),transparent_35%),radial-gradient(circle_at_78%_70%,rgba(59,130,246,0.25),transparent_38%)]" />
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_25%_25%,rgb(var(--ivy-primary-400-rgb)/0.24),transparent_35%),radial-gradient(circle_at_78%_70%,rgba(59,130,246,0.25),transparent_38%)]" />
       <svg className="absolute inset-0 h-full w-full opacity-60" viewBox="0 0 430 320" aria-hidden="true"><path d="M55 220 C120 75 290 260 380 80" fill="none" stroke="rgba(100,116,139,.28)" strokeWidth="2" strokeDasharray="7 9" /></svg>
-      <motion.div className="absolute left-[10%] top-[56%] grid h-16 w-16 place-items-center rounded-2xl border border-white bg-white/75 text-red-500 shadow-xl backdrop-blur-xl" animate={reduceMotion ? undefined : { y: [0, -8, 0], rotate: [-2, 2, -2] }} transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut' }}><Target className="h-7 w-7" /></motion.div>
+      <motion.div className="absolute left-[10%] top-[56%] grid h-16 w-16 place-items-center rounded-2xl border border-white bg-white/75 text-ivy-500 shadow-xl backdrop-blur-xl" animate={reduceMotion ? undefined : { y: [0, -8, 0], rotate: [-2, 2, -2] }} transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut' }}><Target className="h-7 w-7" /></motion.div>
       <motion.div className="absolute right-[10%] top-[15%] grid h-16 w-16 place-items-center rounded-2xl border border-white bg-white/75 text-blue-600 shadow-xl backdrop-blur-xl" animate={reduceMotion ? undefined : { y: [0, 8, 0], rotate: [2, -2, 2] }} transition={{ duration: 5.8, repeat: Infinity, ease: 'easeInOut' }}><GraduationCap className="h-7 w-7" /></motion.div>
       <div className="absolute left-1/2 top-1/2 grid h-28 w-28 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border border-white bg-slate-950 text-white shadow-[0_24px_65px_rgba(15,23,42,0.26)]"><div className="text-center"><b className="block text-3xl font-black">0{step}</b><span className="text-[9px] font-black uppercase tracking-[0.18em] text-blue-200"><UiText text={"of 05"} /></span></div><motion.span className="absolute inset-[-12px] rounded-full border border-blue-300/50" animate={reduceMotion ? undefined : { scale: [0.94, 1.08, 0.94], opacity: [.7, .2, .7] }} transition={{ duration: 4, repeat: Infinity }} /></div>
       <div className="absolute bottom-5 left-5 right-5 flex items-center justify-between rounded-2xl border border-white bg-white/60 px-4 py-3 backdrop-blur-xl"><span className="text-[10px] font-black uppercase tracking-[0.15em] text-slate-500"><UiText text={"Personal readiness map"} /></span><span className="flex items-center gap-1.5 text-[10px] font-black text-emerald-700"><ShieldCheck className="h-3.5 w-3.5" /> <UiText text={"Private"} /></span></div>
@@ -270,7 +270,7 @@ export default function GuestDiagnostic() {
   }
 
   if (status === 'loading') {
-    return <main className="grid min-h-screen place-items-center bg-[radial-gradient(circle_at_10%_15%,#fee2e2,transparent_35%),radial-gradient(circle_at_90%_20%,#dbeafe,transparent_38%),#f8fafc]"><div className="text-center"><BrandMark size={64} /><Loader2 className="mx-auto mt-5 h-6 w-6 animate-spin text-blue-600" /><p className="mt-3 text-sm font-bold text-slate-600"><UiText text={"Opening your private diagnostic…"} /></p></div></main>
+    return <main className="grid min-h-screen place-items-center bg-[radial-gradient(circle_at_10%_15%,rgb(var(--ivy-primary-100-rgb)/1),transparent_35%),radial-gradient(circle_at_90%_20%,#dbeafe,transparent_38%),#f8fafc]"><div className="text-center"><BrandMark size={64} /><Loader2 className="mx-auto mt-5 h-6 w-6 animate-spin text-blue-600" /><p className="mt-3 text-sm font-bold text-slate-600"><UiText text={"Opening your private diagnostic…"} /></p></div></main>
   }
 
   if (status === 'error') {
@@ -279,8 +279,8 @@ export default function GuestDiagnostic() {
 
   return (
     <main className="relative min-h-screen overflow-x-hidden bg-[#f7f9fd] text-slate-950">
-      <div className="fixed inset-0 bg-[radial-gradient(circle_at_5%_15%,rgba(248,113,113,.24),transparent_34%),radial-gradient(circle_at_94%_18%,rgba(59,130,246,.25),transparent_38%),linear-gradient(135deg,#fff_0%,#f8fafc_46%,#eff6ff_100%)]" aria-hidden="true" />
-      <motion.div className="fixed -left-20 top-[34%] h-64 w-64 rounded-full bg-red-200/35 blur-3xl" animate={reduceMotion ? undefined : { y: [0, 32, 0], scale: [1, 1.08, 1] }} transition={{ duration: 10, repeat: Infinity, ease: 'easeInOut' }} />
+      <div className="fixed inset-0 bg-[radial-gradient(circle_at_5%_15%,rgb(var(--ivy-primary-400-rgb)/0.24),transparent_34%),radial-gradient(circle_at_94%_18%,rgba(59,130,246,.25),transparent_38%),linear-gradient(135deg,#fff_0%,#f8fafc_46%,#eff6ff_100%)]" aria-hidden="true" />
+      <motion.div className="fixed -left-20 top-[34%] h-64 w-64 rounded-full bg-ivy-200/35 blur-3xl" animate={reduceMotion ? undefined : { y: [0, 32, 0], scale: [1, 1.08, 1] }} transition={{ duration: 10, repeat: Infinity, ease: 'easeInOut' }} />
       <motion.div className="fixed -right-24 bottom-[8%] h-80 w-80 rounded-full bg-blue-200/45 blur-3xl" animate={reduceMotion ? undefined : { y: [0, -38, 0], scale: [1.06, .96, 1.06] }} transition={{ duration: 12, repeat: Infinity, ease: 'easeInOut' }} />
 
       <header className="relative z-20 px-3 pt-3 sm:px-6 sm:pt-5">
@@ -293,8 +293,8 @@ export default function GuestDiagnostic() {
 
       <div className="relative z-10 mx-auto max-w-7xl px-4 pb-10 pt-7 sm:px-6 sm:pb-16 sm:pt-10">
         <div className="mb-7 grid gap-4 lg:grid-cols-[1fr_auto] lg:items-end">
-          <div><span className="inline-flex items-center gap-2 rounded-full border border-white bg-white/55 px-3.5 py-2 text-[10px] font-black uppercase tracking-[.18em] text-blue-700 backdrop-blur-xl"><Sparkles className="h-3.5 w-3.5" /> <UiText text={"University readiness diagnostic"} /></span><h1 className="mt-4 max-w-3xl text-3xl font-black leading-[1.02] tracking-[-.045em] sm:text-5xl"><UiText text={"Find the next right move in your"} /> <span className="text-red-500"><UiText text={"university journey."} /></span></h1><p className="mt-4 max-w-2xl text-sm leading-6 text-slate-600 sm:text-base"><UiText text={"Five focused steps. No account required. Your preview uses transparent readiness rules—not invented admission odds."} /></p></div>
-          <div className="rounded-2xl border border-white bg-white/55 px-4 py-3 shadow-sm backdrop-blur-xl"><div className="flex items-center justify-between gap-12 text-xs font-black"><span>{result ? <UiText text={"Assessment complete"} /> : <UiText text={"Step {{value1}} of 5"} values={{ value1: String(step) }} />}</span><span className="text-blue-700">{progress}%</span></div><div className="mt-2 h-1.5 w-56 overflow-hidden rounded-full bg-slate-200/70"><motion.div className="h-full rounded-full bg-gradient-to-r from-red-500 via-blue-600 to-blue-500" animate={{ width: `${progress}%` }} transition={{ duration: reduceMotion ? 0 : .45, ease: EASE }} /></div></div>
+          <div><span className="inline-flex items-center gap-2 rounded-full border border-white bg-white/55 px-3.5 py-2 text-[10px] font-black uppercase tracking-[.18em] text-blue-700 backdrop-blur-xl"><Sparkles className="h-3.5 w-3.5" /> <UiText text={"University readiness diagnostic"} /></span><h1 className="mt-4 max-w-3xl text-3xl font-black leading-[1.02] tracking-[-.045em] sm:text-5xl"><UiText text={"Find the next right move in your"} /> <span className="text-ivy-500"><UiText text={"university journey."} /></span></h1><p className="mt-4 max-w-2xl text-sm leading-6 text-slate-600 sm:text-base"><UiText text={"Five focused steps. No account required. Your preview uses transparent readiness rules—not invented admission odds."} /></p></div>
+          <div className="rounded-2xl border border-white bg-white/55 px-4 py-3 shadow-sm backdrop-blur-xl"><div className="flex items-center justify-between gap-12 text-xs font-black"><span>{result ? <UiText text={"Assessment complete"} /> : <UiText text={"Step {{value1}} of 5"} values={{ value1: String(step) }} />}</span><span className="text-blue-700">{progress}%</span></div><div className="mt-2 h-1.5 w-56 overflow-hidden rounded-full bg-slate-200/70"><motion.div className="h-full rounded-full bg-gradient-to-r from-ivy-500 via-blue-600 to-blue-500" animate={{ width: `${progress}%` }} transition={{ duration: reduceMotion ? 0 : .45, ease: EASE }} /></div></div>
         </div>
 
         {!result ? (
@@ -325,7 +325,7 @@ export default function GuestDiagnostic() {
         ) : (
           <div className="grid gap-5 lg:grid-cols-[minmax(0,1.22fr)_minmax(300px,.78fr)]">
             <section className="overflow-hidden rounded-[2.2rem] border border-white/90 bg-white/55 shadow-[0_30px_90px_rgba(30,64,175,0.14)] backdrop-blur-2xl">
-              <div className="border-b border-white/80 bg-white/30 px-5 py-5 sm:px-8"><div className="flex items-start gap-4"><span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-slate-950 text-white shadow-lg"><meta.icon className="h-5 w-5" /></span><div><p className="text-[10px] font-black uppercase tracking-[.18em] text-red-500">0{step} · <UiText text={meta.short} /></p><h2 className="mt-1 text-xl font-black tracking-tight sm:text-2xl"><UiText text={meta.title} /></h2><p className="mt-1.5 max-w-2xl text-sm leading-6 text-slate-500"><UiText text={meta.description} /></p></div></div></div>
+              <div className="border-b border-white/80 bg-white/30 px-5 py-5 sm:px-8"><div className="flex items-start gap-4"><span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-slate-950 text-white shadow-lg"><meta.icon className="h-5 w-5" /></span><div><p className="text-[10px] font-black uppercase tracking-[.18em] text-ivy-500">0{step} · <UiText text={meta.short} /></p><h2 className="mt-1 text-xl font-black tracking-tight sm:text-2xl"><UiText text={meta.title} /></h2><p className="mt-1.5 max-w-2xl text-sm leading-6 text-slate-500"><UiText text={meta.description} /></p></div></div></div>
               <div className="min-h-[390px] p-5 sm:p-8">
                 <AnimatePresence mode="wait" initial={false}>
                   <motion.div key={step} initial={reduceMotion ? false : { opacity: 0, x: direction * 24 }} animate={{ opacity: 1, x: 0 }} exit={reduceMotion ? undefined : { opacity: 0, x: direction * -18 }} transition={{ duration: reduceMotion ? 0 : .28, ease: EASE }}>
@@ -384,7 +384,7 @@ function ResultView({ result, onEdit, onSave, saving, error }: { result: GuestDi
           <p className="mt-3 max-w-2xl text-sm leading-6 text-slate-600 sm:text-base">{result.summary}</p>
         </div>
         <div className="flex flex-col gap-2">
-          <button type="button" disabled={saving} onClick={onSave} className="group inline-flex min-h-12 items-center justify-center gap-2 rounded-2xl bg-red-500 px-5 text-sm font-black text-white shadow-[0_16px_38px_rgba(239,68,68,.25)] transition hover:-translate-y-0.5 hover:bg-red-600 disabled:cursor-wait disabled:opacity-70">
+          <button type="button" disabled={saving} onClick={onSave} className="group inline-flex min-h-12 items-center justify-center gap-2 rounded-2xl bg-ivy-500 px-5 text-sm font-black text-white shadow-[0_16px_38px_rgb(var(--ivy-primary-500-rgb)/0.25)] transition hover:-translate-y-0.5 hover:bg-ivy-600 disabled:cursor-wait disabled:opacity-70">
             {saving ? <Loader2 className="h-4 w-4 animate-spin" /> : null}
             {saving ? <UiText text={"Saving your results…"} /> : <UiText text={"Save & see my dashboard"} />}
             {!saving ? <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" /> : null}
@@ -406,11 +406,11 @@ function ResultView({ result, onEdit, onSave, saving, error }: { result: GuestDi
       </div>
 
       <div className="border-t border-white/80 bg-white/30 p-6 sm:p-9">
-        <div className="flex items-center gap-3"><Target className="h-5 w-5 text-red-500" /><h3 className="text-xl font-black"><UiText text={"Your next three priorities"} /></h3></div>
+        <div className="flex items-center gap-3"><Target className="h-5 w-5 text-ivy-500" /><h3 className="text-xl font-black"><UiText text={"Your next three priorities"} /></h3></div>
         <div className="mt-5 grid gap-4 lg:grid-cols-3">
           {result.priorities.map((priority, index) => (
             <article key={priority.key} className="rounded-[1.5rem] border border-white bg-white/65 p-5 shadow-[0_12px_35px_rgba(15,23,42,.05)]">
-              <span className="text-[10px] font-black uppercase tracking-[.18em] text-red-500"><UiText text={"Priority 0"} />{index + 1}</span>
+              <span className="text-[10px] font-black uppercase tracking-[.18em] text-ivy-500"><UiText text={"Priority 0"} />{index + 1}</span>
               <h4 className="mt-3 text-base font-black">{priority.title}</h4>
               <p className="mt-2 text-xs leading-5 text-slate-600">{priority.body}</p>
             </article>

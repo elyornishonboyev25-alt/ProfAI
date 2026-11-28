@@ -41,9 +41,9 @@ export default function CoachMascot({ state = 'idle', level = 0, size = 160, cla
       <svg viewBox="0 0 240 240" focusable="false">
         <defs>
           <linearGradient id={`${id}-metal`} x1=".2" y1="0" x2=".8" y2="1"><stop stopColor="#fff"/><stop offset=".35" stopColor="#eef0f3"/><stop offset=".65" stopColor="#c8ced7"/><stop offset="1" stopColor="#f5f6f8"/></linearGradient>
-          <linearGradient id={`${id}-red`} x2=".7" y2="1"><stop stopColor="#f45565"/><stop offset=".6" stopColor="#cf1834"/><stop offset="1" stopColor="#9d102b"/></linearGradient>
+          <linearGradient id={`${id}-red`} x2=".7" y2="1"><stop stopColor="rgb(var(--ivy-primary-500-rgb)/1)"/><stop offset=".6" stopColor="rgb(var(--ivy-primary-600-rgb)/1)"/><stop offset="1" stopColor="rgb(var(--ivy-primary-700-rgb)/1)"/></linearGradient>
           <linearGradient id={`${id}-glass`} x2=".5" y2="1"><stop stopColor="#343644"/><stop offset="1" stopColor="#151522"/></linearGradient>
-          <radialGradient id={`${id}-halo`}><stop stopColor="#dc2443" stopOpacity=".13"/><stop offset="1" stopColor="#dc2443" stopOpacity="0"/></radialGradient>
+          <radialGradient id={`${id}-halo`}><stop stopColor="rgb(var(--ivy-primary-600-rgb)/1)" stopOpacity=".13"/><stop offset="1" stopColor="rgb(var(--ivy-primary-600-rgb)/1)" stopOpacity="0"/></radialGradient>
         </defs>
         <circle cx="120" cy="122" r="116" fill={`url(#${id}-halo)`}/>
         <ellipse className="nova-shadow" cx="120" cy="216" rx="56" ry="9" fill="#374151" opacity=".12"/>
@@ -65,19 +65,19 @@ export default function CoachMascot({ state = 'idle', level = 0, size = 160, cla
             <rect x="59" y="76" width="122" height="73" rx="30" fill={`url(#${id}-glass)`} stroke="#a5a8b4"/>
             <path d="M72 89 Q104 79 152 86" fill="none" stroke="#fff" strokeWidth="2" opacity=".1"/>
             <g className="nova-eyes" style={{ transform: `translate(${look.x + (state === 'thinking' ? 2 : 0)}px, ${look.y + (state === 'thinking' ? -2 : 0)}px)` }}>
-              <g className="nova-blink">{[79, 144].map(x => <motion.rect key={x} x={x} initial={false} animate={{ y: 110 - eyeHeight / 2, height: eyeHeight }} transition={{ duration: reducedMotion ? 0 : .22 }} width="17" rx="8.5" fill="#fbf4f5"/>)}
+              <g className="nova-blink">{[79, 144].map(x => <motion.rect key={x} x={x} initial={false} animate={{ y: 110 - eyeHeight / 2, height: eyeHeight }} transition={{ duration: reducedMotion ? 0 : .22 }} width="17" rx="8.5" fill="rgb(var(--ivy-primary-100-rgb)/1)"/>)}
               <circle cx="90" cy="104" r="3" fill="#fff"/><circle cx="155" cy="104" r="3" fill="#fff"/></g>
-              <motion.path className="nova-brow" initial={false} animate={{ d: brow }} transition={{ duration: reducedMotion ? 0 : .24 }} fill="none" stroke="#fa6d82" strokeWidth="2.5" strokeLinecap="round"/>
+              <motion.path className="nova-brow" initial={false} animate={{ d: brow }} transition={{ duration: reducedMotion ? 0 : .24 }} fill="none" stroke="rgb(var(--ivy-primary-400-rgb)/1)" strokeWidth="2.5" strokeLinecap="round"/>
             </g>
-            <ellipse cx="73" cy="127" rx="8" ry="3" fill="#e24a62" opacity=".45"/><ellipse cx="167" cy="127" rx="8" ry="3" fill="#e24a62" opacity=".45"/>
-            {state === 'speaking' ? <g><ellipse className="nova-mouth" data-mouth-open={mouth.toFixed(2)} cx="120" cy="130" rx={8 + amplitude * 4} ry={mouth} fill="#faeff1"/><ellipse cx="120" cy={130 + mouth * .45} rx={5 + amplitude * 2} ry={mouth * .33} fill="#eb6379"/></g>
-              : <path className="nova-smile" d={expression === 'neutral' || expression === 'unimpressed' || expression === 'focused' ? 'M111 132 L129 132' : expression === 'playful_angry' ? 'M109 132 Q119 126 131 130' : expression === 'thinking' ? 'M112 132 L127 130' : expression === 'surprised' ? 'M115 126 Q120 120 125 126 Q130 138 120 138 Q110 138 115 126' : expression === 'delighted' ? 'M105 125 Q120 148 135 125' : expression === 'happy' ? 'M109 128 Q120 140 131 128' : 'M110 128 Q120 138 130 128'} fill="none" stroke="#fdf2f4" strokeWidth="3" strokeLinecap="round"/>}
+            <ellipse cx="73" cy="127" rx="8" ry="3" fill="rgb(var(--ivy-primary-500-rgb)/1)" opacity=".45"/><ellipse cx="167" cy="127" rx="8" ry="3" fill="rgb(var(--ivy-primary-500-rgb)/1)" opacity=".45"/>
+            {state === 'speaking' ? <g><ellipse className="nova-mouth" data-mouth-open={mouth.toFixed(2)} cx="120" cy="130" rx={8 + amplitude * 4} ry={mouth} fill="rgb(var(--ivy-primary-100-rgb)/1)"/><ellipse cx="120" cy={130 + mouth * .45} rx={5 + amplitude * 2} ry={mouth * .33} fill="rgb(var(--ivy-primary-400-rgb)/1)"/></g>
+              : <path className="nova-smile" d={expression === 'neutral' || expression === 'unimpressed' || expression === 'focused' ? 'M111 132 L129 132' : expression === 'playful_angry' ? 'M109 132 Q119 126 131 130' : expression === 'thinking' ? 'M112 132 L127 130' : expression === 'surprised' ? 'M115 126 Q120 120 125 126 Q130 138 120 138 Q110 138 115 126' : expression === 'delighted' ? 'M105 125 Q120 148 135 125' : expression === 'happy' ? 'M109 128 Q120 140 131 128' : 'M110 128 Q120 138 130 128'} fill="none" stroke="rgb(var(--ivy-primary-100-rgb)/1)" strokeWidth="3" strokeLinecap="round"/>}
             <path d="M116 58 L120 52 L124 58" fill={`url(#${id}-red)`}/>
           </motion.g>
         </g>
-        {state === 'thinking' || expression === 'thinking' ? <g className="nova-thought"><circle cx="197" cy="54" r="4" fill="#cf1834"/><circle cx="209" cy="43" r="3" fill="#cf1834" opacity=".5"/><circle cx="217" cy="31" r="2" fill="#cf1834" opacity=".3"/></g> : null}
-        {expression === 'delighted' && <path className="nova-celebration" d="M200 63 L203 71 L211 74 L203 77 L200 85 L197 77 L189 74 L197 71Z" fill="#eb6379"/>}
-        {expression === 'affectionate' && <g className="nova-affection" fill="#d73761"><path d="M192 62 C181 52 188 42 195 48 C204 40 212 52 192 62Z"/><path d="M43 151 C34 143 39 135 45 140 C52 134 58 143 43 151Z"/></g>}
+        {state === 'thinking' || expression === 'thinking' ? <g className="nova-thought"><circle cx="197" cy="54" r="4" fill="rgb(var(--ivy-primary-600-rgb)/1)"/><circle cx="209" cy="43" r="3" fill="rgb(var(--ivy-primary-600-rgb)/1)" opacity=".5"/><circle cx="217" cy="31" r="2" fill="rgb(var(--ivy-primary-600-rgb)/1)" opacity=".3"/></g> : null}
+        {expression === 'delighted' && <path className="nova-celebration" d="M200 63 L203 71 L211 74 L203 77 L200 85 L197 77 L189 74 L197 71Z" fill="rgb(var(--ivy-primary-400-rgb)/1)"/>}
+        {expression === 'affectionate' && <g className="nova-affection" fill="rgb(var(--ivy-primary-600-rgb)/1)"><path d="M192 62 C181 52 188 42 195 48 C204 40 212 52 192 62Z"/><path d="M43 151 C34 143 39 135 45 140 C52 134 58 143 43 151Z"/></g>}
       </svg>
     </span>
   )

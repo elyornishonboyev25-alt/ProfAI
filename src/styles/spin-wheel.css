@@ -1,13 +1,13 @@
 /* Telegram Mini App discount wheel — silver glass, metal rim, Ivygoo red. */
-.spin-page{--red:#d61c33;--red-deep:#8e0d20;--ink:#1d232d;--muted:#667181;--glass:linear-gradient(140deg,#ffffffeb,#eef1f5c7);
+.spin-page{--red:rgb(var(--ivy-primary-600-rgb) / 1);--red-deep:rgb(var(--ivy-primary-800-rgb) / 1);--ink:#1d232d;--muted:#667181;--glass:linear-gradient(140deg,#ffffffeb,#eef1f5c7);
   position:relative;min-height:100dvh;display:flex;flex-direction:column;align-items:center;gap:16px;padding:14px 16px 24px;box-sizing:border-box;overflow-x:hidden;color:var(--ink);
   font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-tap-highlight-color:transparent;
-  background:radial-gradient(ellipse at 85% -5%,#fde2e7 0,transparent 42%),radial-gradient(ellipse at -10% 55%,#dde3ec 0,transparent 55%),linear-gradient(180deg,#f3f5f8,#e6eaf0)}
+  background:radial-gradient(ellipse at 85% -5%,rgb(var(--ivy-primary-100-rgb) / 1) 0,transparent 42%),radial-gradient(ellipse at -10% 55%,#dde3ec 0,transparent 55%),linear-gradient(180deg,#f3f5f8,#e6eaf0)}
 .spin-page *{box-sizing:border-box}
 .spin-aura{position:absolute;left:50%;top:150px;width:520px;height:520px;transform:translateX(-50%);pointer-events:none;border-radius:50%;opacity:.0;
-  background:conic-gradient(from 0deg,#ffffff00,#ffd9df80,#ffffff00 18%,#ffffff00 50%,#ffd9df66,#ffffff00 68%);filter:blur(6px);transition:opacity .6s}
+  background:conic-gradient(from 0deg,#ffffff00,rgb(var(--ivy-primary-200-rgb) / 0.502),#ffffff00 18%,#ffffff00 50%,rgb(var(--ivy-primary-200-rgb) / 0.4),#ffffff00 68%);filter:blur(6px);transition:opacity .6s}
 .spin-page.is-spinning .spin-aura{opacity:1;animation:spin-aura 3s linear infinite}
-.spin-page.is-jackpot .spin-aura{opacity:1;background:conic-gradient(from 0deg,#ff3b4d00,#ff3b4d55,#ff3b4d00 20%,#ff3b4d00 50%,#ff3b4d44,#ff3b4d00 70%);animation:spin-aura 6s linear infinite}
+.spin-page.is-jackpot .spin-aura{opacity:1;background:conic-gradient(from 0deg,rgb(var(--ivy-primary-500-rgb) / 0),rgb(var(--ivy-primary-500-rgb) / 0.333),rgb(var(--ivy-primary-500-rgb) / 0) 20%,rgb(var(--ivy-primary-500-rgb) / 0) 50%,rgb(var(--ivy-primary-500-rgb) / 0.267),rgb(var(--ivy-primary-500-rgb) / 0) 70%);animation:spin-aura 6s linear infinite}
 
 /* Header */
 .spin-top{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;width:100%;max-width:420px}
@@ -23,7 +23,7 @@
 .spin-mute-x{stroke:var(--red)}
 
 .spin-hero{position:relative;z-index:2;display:grid;justify-items:center;gap:6px;text-align:center;max-width:420px}
-.spin-eyebrow{padding:5px 11px;border-radius:999px;font-size:10px;font-weight:800;letter-spacing:.14em;color:var(--red);background:#fff;border:1px solid #f3cdd3;box-shadow:0 4px 12px #c1263514}
+.spin-eyebrow{padding:5px 11px;border-radius:999px;font-size:10px;font-weight:800;letter-spacing:.14em;color:var(--red);background:#fff;border:1px solid rgb(var(--ivy-primary-200-rgb) / 1);box-shadow:0 4px 12px rgb(var(--ivy-primary-600-rgb) / 0.078)}
 .spin-hero h1{margin:4px 0 0;font-size:clamp(26px,7.5vw,32px);font-weight:900;letter-spacing:-.035em;line-height:1.05}
 .spin-hero p{margin:0;font-size:13.5px;line-height:1.5;color:var(--muted);max-width:300px}
 
@@ -37,8 +37,8 @@
 .spin-svg{display:block;width:100%;height:100%}
 .spin-label{font:900 19px/1 Inter,system-ui,sans-serif;fill:#333b48;letter-spacing:-.03em}
 .spin-label-pct{font-size:11px;font-weight:800;fill:#6b7584}
-.spin-label.is-jackpot{fill:#fff;font-size:24px;filter:drop-shadow(0 1px 1.2px #5b0a14)}
-.spin-label.is-jackpot .spin-label-pct{fill:#ffe1e6}
+.spin-label.is-jackpot{fill:#fff;font-size:24px;filter:drop-shadow(0 1px 1.2px rgb(var(--ivy-primary-900-rgb) / 1))}
+.spin-label.is-jackpot .spin-label-pct{fill:rgb(var(--ivy-primary-100-rgb) / 1)}
 .spin-star{font-size:13px;fill:#ffe08a;filter:drop-shadow(0 0 3px #ffcc4d)}
 .spin-peg{fill:#fff;stroke:#a7b0bd;stroke-width:1;filter:drop-shadow(0 1px 1px #3c465640)}
 .spin-gloss{position:absolute;inset:5.5%;z-index:2;border-radius:50%;pointer-events:none;
@@ -46,45 +46,45 @@
 
 /* Rim lights: idle shimmer, a chase while spinning, a flash on the jackpot */
 .spin-bulb{position:absolute;z-index:3;width:3.2%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;
-  background:radial-gradient(circle at 35% 30%,#fff,#ffe7ea 45%,#f3a3ae);box-shadow:0 0 4px #ff5a6a66,inset 0 -1px 1px #c1263555;
+  background:radial-gradient(circle at 35% 30%,#fff,rgb(var(--ivy-primary-100-rgb) / 1) 45%,rgb(var(--ivy-primary-300-rgb) / 1));box-shadow:0 0 4px rgb(var(--ivy-primary-400-rgb) / 0.4),inset 0 -1px 1px rgb(var(--ivy-primary-600-rgb) / 0.333);
   animation:spin-bulb-idle 2.4s ease-in-out infinite;animation-delay:calc(var(--i) * 120ms)}
 .spin-page.is-spinning .spin-bulb,.spin-page.is-windup .spin-bulb{animation:spin-bulb-chase .6s linear infinite;animation-delay:calc(var(--i) * 30ms)}
 .spin-page.is-settled .spin-bulb{animation:spin-bulb-flash .5s ease-in-out 4;animation-delay:0s}
 .spin-page.is-jackpot .spin-bulb{animation:spin-bulb-flash .38s ease-in-out infinite;animation-delay:calc(var(--i) % 2 * 190ms)}
 
-.spin-pointer{position:absolute;z-index:5;top:-5.5%;left:50%;width:12%;transform:translateX(-50%);transform-origin:50% 30%;filter:drop-shadow(0 6px 6px #7a0b1a55)}
+.spin-pointer{position:absolute;z-index:5;top:-5.5%;left:50%;width:12%;transform:translateX(-50%);transform-origin:50% 30%;filter:drop-shadow(0 6px 6px rgb(var(--ivy-primary-800-rgb) / 0.333))}
 .spin-pointer svg{display:block;width:100%;height:auto}
 .spin-pointer.is-tick{animation:spin-flick .14s cubic-bezier(.2,.8,.3,1)}
 .spin-shadow{position:absolute;left:12%;right:12%;bottom:-7%;height:7%;border-radius:50%;background:radial-gradient(ellipse,#2d354540,transparent 70%);filter:blur(4px)}
 
 .spin-hub{position:absolute;z-index:4;top:50%;left:50%;width:27%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;cursor:pointer;padding:0;
-  border:4px solid #fff;color:#fff;background:radial-gradient(circle at 35% 28%,#ff6676,#d61c33 48%,#8e0d20);
-  box-shadow:0 0 0 5px #dfe3e9,0 0 0 6px #b8c0cc,0 12px 26px #8e0d2066,inset 0 3px 4px #ffffff70,inset 0 -4px 8px #5b0a1466;transition:transform .18s cubic-bezier(.3,1.6,.5,1)}
-.spin-hub span{font:900 clamp(11px,3.4vw,13px)/1 Inter,system-ui,sans-serif;letter-spacing:.08em;text-shadow:0 1px 1px #5b0a1488}
+  border:4px solid #fff;color:#fff;background:radial-gradient(circle at 35% 28%,rgb(var(--ivy-primary-400-rgb) / 1),rgb(var(--ivy-primary-600-rgb) / 1) 48%,rgb(var(--ivy-primary-800-rgb) / 1));
+  box-shadow:0 0 0 5px #dfe3e9,0 0 0 6px #b8c0cc,0 12px 26px rgb(var(--ivy-primary-800-rgb) / 0.4),inset 0 3px 4px #ffffff70,inset 0 -4px 8px rgb(var(--ivy-primary-900-rgb) / 0.4);transition:transform .18s cubic-bezier(.3,1.6,.5,1)}
+.spin-hub span{font:900 clamp(11px,3.4vw,13px)/1 Inter,system-ui,sans-serif;letter-spacing:.08em;text-shadow:0 1px 1px rgb(var(--ivy-primary-900-rgb) / 0.533)}
 .spin-hub:not(:disabled){animation:spin-hub-pulse 2s ease-in-out infinite}
 .spin-hub:not(:disabled):hover{transform:translate(-50%,-50%) scale(1.04)}
 .spin-hub:not(:disabled):active{transform:translate(-50%,-50%) scale(.93)}
 .spin-hub:disabled{cursor:default}
-.spin-page.is-spinning .spin-hub,.spin-page.is-windup .spin-hub{background:radial-gradient(circle at 35% 28%,#ff6676,#d61c33 48%,#8e0d20)}
+.spin-page.is-spinning .spin-hub,.spin-page.is-windup .spin-hub{background:radial-gradient(circle at 35% 28%,rgb(var(--ivy-primary-400-rgb) / 1),rgb(var(--ivy-primary-600-rgb) / 1) 48%,rgb(var(--ivy-primary-800-rgb) / 1))}
 .spin-page.is-spinning .spin-hub::after,.spin-page.is-windup .spin-hub::after{content:"";position:absolute;inset:26%;border-radius:50%;border:3px solid #ffffff55;border-top-color:#fff;animation:spin-rotate .8s linear infinite}
 
 /* Prize legend */
 .spin-prizes{position:relative;z-index:2;display:flex;flex-wrap:wrap;justify-content:center;gap:6px;max-width:360px}
 .spin-prizes span{padding:7px 11px;border-radius:11px;font-size:12px;font-weight:800;color:#3a4352;background:var(--glass);border:1px solid #fff;box-shadow:inset 0 1px #fff,0 3px 10px #3c465614}
-.spin-prizes span.is-jackpot{color:#fff;border-color:#e2485a;background:linear-gradient(135deg,#ff4a5b,#a3132a);box-shadow:0 6px 16px #c1263540}
+.spin-prizes span.is-jackpot{color:#fff;border-color:rgb(var(--ivy-primary-500-rgb) / 1);background:linear-gradient(135deg,rgb(var(--ivy-primary-500-rgb) / 1),rgb(var(--ivy-primary-700-rgb) / 1));box-shadow:0 6px 16px rgb(var(--ivy-primary-600-rgb) / 0.251)}
 
 /* Cards */
 .spin-card,.spin-result{position:relative;z-index:2;width:100%;max-width:420px;display:grid;justify-items:center;gap:10px;padding:22px 20px;text-align:center;border-radius:24px;
   border:1px solid #fff;background:var(--glass);backdrop-filter:blur(20px);box-shadow:inset 0 1px 1px #fff,0 18px 40px #3c465621}
 .spin-card h1,.spin-card h2{margin:0;font-size:19px;font-weight:850;letter-spacing:-.02em}
 .spin-card p{margin:0;font-size:13.5px;line-height:1.6;color:var(--muted)}
-.spin-card-icon{display:grid;place-items:center;width:52px;height:52px;border-radius:17px;font-size:24px;background:linear-gradient(145deg,#fff,#f7dce2);box-shadow:inset 0 1px #fff,0 8px 18px #ac25352e}
+.spin-card-icon{display:grid;place-items:center;width:52px;height:52px;border-radius:17px;font-size:24px;background:linear-gradient(145deg,#fff,rgb(var(--ivy-primary-200-rgb) / 1));box-shadow:inset 0 1px #fff,0 8px 18px rgb(var(--ivy-primary-700-rgb) / 0.18)}
 .spin-card-logo{width:56px;height:56px;border-radius:16px;background:#fff;box-shadow:0 8px 18px #3c46562e}
 .spin-actions{display:flex;gap:10px;width:100%}
 .spin-actions>*{flex:1}
 .spin-primary,.spin-secondary{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;width:100%;padding:0 18px;border-radius:15px;
   font:800 15px/1 Inter,system-ui,sans-serif;text-decoration:none;cursor:pointer;transition:transform .12s,box-shadow .2s}
-.spin-primary{border:1px solid #b01b2a;color:#fff;background:linear-gradient(130deg,#e8394a,#b2192b);box-shadow:0 12px 24px #c1263544,inset 0 1px #ffffff40}
+.spin-primary{border:1px solid rgb(var(--ivy-primary-700-rgb) / 1);color:#fff;background:linear-gradient(130deg,rgb(var(--ivy-primary-500-rgb) / 1),rgb(var(--ivy-primary-700-rgb) / 1));box-shadow:0 12px 24px rgb(var(--ivy-primary-600-rgb) / 0.267),inset 0 1px #ffffff40}
 .spin-secondary{border:1px solid #d4d9e0;color:#303846;background:linear-gradient(140deg,#fff,#e9edf2);box-shadow:inset 0 1px #fff}
 .spin-primary:active,.spin-secondary:active{transform:scale(.97)}
 
@@ -92,15 +92,15 @@
 .spin-result.is-new{animation:spin-pop .7s cubic-bezier(.2,1.35,.4,1) both}
 .spin-result-eyebrow{font-size:11px;font-weight:850;letter-spacing:.16em;color:var(--red)}
 .spin-result-value{display:inline-flex;align-items:flex-start;font-size:68px;font-weight:950;letter-spacing:-.05em;line-height:.95;font-variant-numeric:tabular-nums;
-  background:linear-gradient(140deg,#ff4253,#a3132a);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 8px 14px #c1263530)}
+  background:linear-gradient(140deg,rgb(var(--ivy-primary-500-rgb) / 1),rgb(var(--ivy-primary-700-rgb) / 1));-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 8px 14px rgb(var(--ivy-primary-600-rgb) / 0.188))}
 .spin-result-value small{font-size:.45em;margin-top:.18em}
 .spin-result-label{font-size:13px;font-weight:700;color:#4a5361}
-.spin-result.is-jackpot{border-color:#f5bcc4;background:radial-gradient(ellipse at 50% -10%,#ffd2d9,transparent 65%),linear-gradient(140deg,#fff,#fdecef)}
+.spin-result.is-jackpot{border-color:rgb(var(--ivy-primary-300-rgb) / 1);background:radial-gradient(ellipse at 50% -10%,rgb(var(--ivy-primary-200-rgb) / 1),transparent 65%),linear-gradient(140deg,#fff,rgb(var(--ivy-primary-100-rgb) / 1))}
 .spin-result.is-jackpot .spin-result-value{font-size:84px;animation:spin-glow 1.6s ease-in-out infinite}
-.spin-result.is-jackpot::before{content:"";position:absolute;inset:-40%;background:conic-gradient(from 0deg,transparent,#ff3b4d22,transparent 25%,transparent 50%,#ff3b4d1a,transparent 75%);animation:spin-rotate 7s linear infinite;pointer-events:none}
-.spin-timer{display:inline-flex;align-items:center;gap:8px;margin:4px 0 6px;padding:9px 14px;border-radius:13px;font-size:12.5px;font-weight:700;color:#5b1520;background:#fff;border:1px solid #f0c3c9}
-.spin-timer b{font:850 17px/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#a8192a;font-variant-numeric:tabular-nums}
-.spin-timer i{width:8px;height:8px;border-radius:50%;background:var(--red);box-shadow:0 0 0 0 #d61c3366;animation:spin-live 1.4s ease-out infinite}
+.spin-result.is-jackpot::before{content:"";position:absolute;inset:-40%;background:conic-gradient(from 0deg,transparent,rgb(var(--ivy-primary-500-rgb) / 0.133),transparent 25%,transparent 50%,rgb(var(--ivy-primary-500-rgb) / 0.102),transparent 75%);animation:spin-rotate 7s linear infinite;pointer-events:none}
+.spin-timer{display:inline-flex;align-items:center;gap:8px;margin:4px 0 6px;padding:9px 14px;border-radius:13px;font-size:12.5px;font-weight:700;color:rgb(var(--ivy-primary-900-rgb) / 1);background:#fff;border:1px solid rgb(var(--ivy-primary-300-rgb) / 1)}
+.spin-timer b{font:850 17px/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:rgb(var(--ivy-primary-700-rgb) / 1);font-variant-numeric:tabular-nums}
+.spin-timer i{width:8px;height:8px;border-radius:50%;background:var(--red);box-shadow:0 0 0 0 rgb(var(--ivy-primary-600-rgb) / 0.4);animation:spin-live 1.4s ease-out infinite}
 .spin-result-note{margin:2px 0 0;font-size:12px;line-height:1.55;color:#7a8492;max-width:320px}
 
 .spin-confetti{position:absolute;inset:0;pointer-events:none;z-index:0}
@@ -118,14 +118,14 @@
 @keyframes spin-aura{to{transform:translateX(-50%) rotate(360deg)}}
 @keyframes spin-rotate{to{transform:rotate(360deg)}}
 @keyframes spin-bulb-idle{0%,100%{opacity:.55;filter:brightness(.95)}50%{opacity:1;filter:brightness(1.15)}}
-@keyframes spin-bulb-chase{0%,100%{opacity:.35}12%{opacity:1;box-shadow:0 0 9px #ff3b4dcc,inset 0 -1px 1px #c1263555}}
-@keyframes spin-bulb-flash{0%,100%{opacity:.4}50%{opacity:1;box-shadow:0 0 12px #ff3b4d,inset 0 -1px 1px #c1263555}}
+@keyframes spin-bulb-chase{0%,100%{opacity:.35}12%{opacity:1;box-shadow:0 0 9px rgb(var(--ivy-primary-500-rgb) / 0.8),inset 0 -1px 1px rgb(var(--ivy-primary-600-rgb) / 0.333)}}
+@keyframes spin-bulb-flash{0%,100%{opacity:.4}50%{opacity:1;box-shadow:0 0 12px rgb(var(--ivy-primary-500-rgb) / 1),inset 0 -1px 1px rgb(var(--ivy-primary-600-rgb) / 0.333)}}
 @keyframes spin-flick{0%{transform:translateX(-50%) rotate(0)}30%{transform:translateX(-50%) rotate(-18deg)}100%{transform:translateX(-50%) rotate(0)}}
-@keyframes spin-hub-pulse{0%,100%{box-shadow:0 0 0 5px #dfe3e9,0 0 0 6px #b8c0cc,0 12px 26px #8e0d2066,0 0 0 0 #d61c3355,inset 0 3px 4px #ffffff70,inset 0 -4px 8px #5b0a1466}
-  50%{box-shadow:0 0 0 5px #dfe3e9,0 0 0 6px #b8c0cc,0 12px 26px #8e0d2066,0 0 0 16px #d61c3300,inset 0 3px 4px #ffffff70,inset 0 -4px 8px #5b0a1466}}
+@keyframes spin-hub-pulse{0%,100%{box-shadow:0 0 0 5px #dfe3e9,0 0 0 6px #b8c0cc,0 12px 26px rgb(var(--ivy-primary-800-rgb) / 0.4),0 0 0 0 rgb(var(--ivy-primary-600-rgb) / 0.333),inset 0 3px 4px #ffffff70,inset 0 -4px 8px rgb(var(--ivy-primary-900-rgb) / 0.4)}
+  50%{box-shadow:0 0 0 5px #dfe3e9,0 0 0 6px #b8c0cc,0 12px 26px rgb(var(--ivy-primary-800-rgb) / 0.4),0 0 0 16px rgb(var(--ivy-primary-600-rgb) / 0),inset 0 3px 4px #ffffff70,inset 0 -4px 8px rgb(var(--ivy-primary-900-rgb) / 0.4)}}
 @keyframes spin-pop{0%{opacity:0;transform:translateY(24px) scale(.9)}100%{opacity:1;transform:none}}
-@keyframes spin-glow{0%,100%{filter:drop-shadow(0 8px 14px #c1263530)}50%{filter:drop-shadow(0 8px 26px #ff3b4d80)}}
-@keyframes spin-live{0%{box-shadow:0 0 0 0 #d61c3366}100%{box-shadow:0 0 0 9px #d61c3300}}
+@keyframes spin-glow{0%,100%{filter:drop-shadow(0 8px 14px rgb(var(--ivy-primary-600-rgb) / 0.188))}50%{filter:drop-shadow(0 8px 26px rgb(var(--ivy-primary-500-rgb) / 0.502))}}
+@keyframes spin-live{0%{box-shadow:0 0 0 0 rgb(var(--ivy-primary-600-rgb) / 0.4)}100%{box-shadow:0 0 0 9px rgb(var(--ivy-primary-600-rgb) / 0)}}
 @keyframes spin-confetti{0%{opacity:1;transform:translateY(0) rotate(0)}100%{opacity:0;transform:translateY(300px) rotate(calc(var(--i) * 53deg))}}
 @media(prefers-reduced-motion:reduce){.spin-bulb,.spin-hub,.spin-aura,.spin-result,.spin-confetti i,.spin-pointer.is-tick,.spin-result-value{animation:none!important}}
 .spin-test-badge{margin-left:6px;padding:3px 7px;border-radius:7px;font-size:9.5px;font-style:normal;font-weight:900;letter-spacing:.12em;color:#fff;background:#2a303b}

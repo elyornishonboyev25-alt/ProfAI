@@ -2,7 +2,7 @@ import { useMemo } from 'react'
 import { motion } from 'framer-motion'
 import { useMotionPreferences } from '@/hooks/useMotionPreferences'
 
-const COLORS = ['#DC2626', '#EF4444', '#FB7185', '#F97316', '#FBBF24']
+const COLORS = ['rgb(var(--ivy-primary-600-rgb)/1)', 'rgb(var(--ivy-primary-500-rgb)/1)', 'rgb(var(--ivy-primary-400-rgb)/1)', '#F97316', '#FBBF24']
 
 interface BurstProps {
   count?: number

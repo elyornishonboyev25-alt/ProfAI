@@ -34,8 +34,8 @@ export default defineConfig({
         id: '/',
         start_url: '/',
         scope: '/',
-        theme_color: '#df0030',
-        background_color: '#ffffff',
+        theme_color: '#152236',
+        background_color: '#e4ebf8',
         display: 'standalone',
         icons: [
           { src: '/ivygoo-icon-192.png?v=20261027', sizes: '192x192', type: 'image/png', purpose: 'any maskable' },

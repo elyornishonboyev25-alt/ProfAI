@@ -18,13 +18,13 @@
 .membership-plans .billing-plan-featured{transform:none}
 .membership-plans .billing-plan-recommendation{font-size:10px;padding:5px 12px;top:-13px}
 .membership-included{display:flex;align-items:flex-start;gap:9px;margin-top:20px;padding:0 4px;color:#667181}
-.membership-included>svg{color:#af2439;flex:none;margin-top:2px}
+.membership-included>svg{color:rgb(var(--ivy-primary-700-rgb) / 1);flex:none;margin-top:2px}
 .membership-included p{font-size:12px;line-height:1.7;margin:0;max-width:78ch}
 .membership-offers{padding:0 22px}
 .membership-offers>summary{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:62px;list-style:none;cursor:pointer;font-size:13px;font-weight:700;color:#394252}
 .membership-offers>summary::-webkit-details-marker{display:none}
 .membership-offers>summary>span{display:flex;gap:12px;align-items:center}
-.membership-offers>summary small{color:#ae2438;background:#f9e6ea;border-radius:6px;padding:3px 7px;font-size:11px}
+.membership-offers>summary small{color:rgb(var(--ivy-primary-700-rgb) / 1);background:rgb(var(--ivy-primary-100-rgb) / 1);border-radius:6px;padding:3px 7px;font-size:11px}
 .membership-offers>summary>svg{color:#7a8493;transition:transform .2s}
 .membership-offers[open]>summary>svg{transform:rotate(180deg)}
 .membership-offers-content{padding:0 0 22px;border-top:1px solid #dbe0e8}
@@ -34,10 +34,10 @@
 .membership-offers .promo-tile{padding:20px;border-radius:16px;box-shadow:inset 0 1px #fff;background:#ffffff70}
 .billing-checkout-promo{display:grid;gap:9px;margin-top:20px}
 .billing-checkout-promo>label{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:700;color:#394252}
-.billing-checkout-promo>label svg{color:#af2439}
+.billing-checkout-promo>label svg{color:rgb(var(--ivy-primary-700-rgb) / 1)}
 .billing-checkout-promo-input{display:flex;gap:8px}
 .billing-checkout-promo-input input{flex:1;min-width:0;min-height:44px;padding:10px 13px;border:1px solid #cdd4de;border-radius:12px;background:#ffffffb8;color:#202631;font-size:13px;font-weight:600;letter-spacing:.04em}
-.billing-checkout-promo-input input:focus-visible{outline:2px solid #b42533;outline-offset:2px}
+.billing-checkout-promo-input input:focus-visible{outline:2px solid rgb(var(--ivy-primary-600-rgb) / 1);outline-offset:2px}
 .billing-checkout-promo-input input[aria-invalid=true]{border-color:#b42533}
 .billing-checkout-promo-input .billing-secondary{flex-shrink:0;min-height:44px;padding:10px 17px;font-size:12px}
 .billing-checkout-promo-applied{display:flex;align-items:center;gap:7px;color:#286844;font-size:11px;overflow-wrap:anywhere}

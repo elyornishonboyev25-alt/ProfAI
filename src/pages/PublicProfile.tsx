@@ -177,7 +177,7 @@ export default function PublicProfile() {
         <section className={`premium-hero p-6 sm:p-8 ${p.premium ? 'premium-member-hero' : ''}`}>
           <div className="flex flex-col gap-5 sm:flex-row sm:items-center">
             <div className="relative">
-              <div className={`${p.premium ? 'premium-member-avatar' : ''} flex h-24 w-24 items-center justify-center overflow-hidden rounded-3xl bg-gradient-to-br from-blue-600 to-indigo-600 text-3xl font-black text-white shadow-[0_16px_36px_rgba(37,99,235,0.32)]`}>
+              <div className={`${p.premium ? 'premium-member-avatar' : ''} flex h-24 w-24 items-center justify-center overflow-hidden rounded-3xl bg-gradient-to-br from-blue-600 to-ivy-600 text-3xl font-black text-white shadow-[0_16px_36px_rgba(37,99,235,0.32)]`}>
                 <ProfileAvatar src={p.avatarUrl} name={p.displayName} alt="" />
               </div>
               <span className={`absolute -bottom-1 -right-1 h-6 w-6 rounded-full border-4 border-white ${p.online ? 'bg-emerald-500' : 'bg-slate-300'}`} />
@@ -343,11 +343,11 @@ export default function PublicProfile() {
         <Reveal>
           <article className="surface-card p-6">
             <h3 className="inline-flex items-center gap-2 text-base font-black text-slate-900">
-              <Award className="h-4 w-4 text-red-600" />  <UiText text={"Achievement badges"} /> </h3>
+              <Award className="h-4 w-4 text-ivy-600" />  <UiText text={"Achievement badges"} /> </h3>
             <div className="achievement-collection mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
               {showcaseBadges.map((b) => (
                 <AchievementCard key={b.id} track={b.track} band={b.band} tier={b.tier} pinned={b.pinned} compact>
-                  {b.pinned ? <span className="mt-3 inline-flex items-center gap-1 text-[10px] font-bold text-red-700"><Star className="h-3 w-3 fill-current" /> <UiText text={"Pinned"} /></span> : null}
+                  {b.pinned ? <span className="mt-3 inline-flex items-center gap-1 text-[10px] font-bold text-ivy-700"><Star className="h-3 w-3 fill-current" /> <UiText text={"Pinned"} /></span> : null}
                 </AchievementCard>
               ))}
             </div>

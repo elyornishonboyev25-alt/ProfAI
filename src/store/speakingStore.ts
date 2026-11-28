@@ -212,9 +212,9 @@ export function computeCriteriaBreakdown(
   const avg = (pick: (s: SpeakingSessionRecord) => number) =>
     recent.length ? Math.round((recent.reduce((a, s) => a + pick(s), 0) / recent.length) * 10) / 10 : 0
   return [
-    { criterion: 'Fluency', band: avg((s) => s.fluencyBand), fill: '#ef4444' },
+    { criterion: 'Fluency', band: avg((s) => s.fluencyBand), fill: 'rgb(var(--ivy-primary-500-rgb)/1)' },
     { criterion: 'Lexical', band: avg((s) => s.lexicalBand), fill: '#f97316' },
-    { criterion: 'Grammar', band: avg((s) => s.grammarBand), fill: '#e11d48' },
-    { criterion: 'Pronunc.', band: avg((s) => s.pronunciationBand), fill: '#fb7185' },
+    { criterion: 'Grammar', band: avg((s) => s.grammarBand), fill: 'rgb(var(--ivy-primary-600-rgb)/1)' },
+    { criterion: 'Pronunc.', band: avg((s) => s.pronunciationBand), fill: 'rgb(var(--ivy-primary-400-rgb)/1)' },
   ]
 }

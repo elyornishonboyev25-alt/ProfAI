@@ -54,8 +54,8 @@ export function XpNotification({ deferActivityRewards = false }: { deferActivity
             transition={{ duration: minimalMotion ? 0 : 0.18 }}
             className="flex items-center gap-3 rounded-2xl border border-white bg-gradient-to-br from-white to-slate-100 px-5 py-3 text-slate-900 shadow-xl"
           >
-            <span aria-hidden="true" className="flex h-9 w-9 items-center justify-center rounded-xl bg-red-700 text-white"><Zap className="h-5 w-5" fill="currentColor" /></span>
-            <span className="text-base font-extrabold tabular-nums">{current.levelUp ? <span className="block text-sm text-red-700"><UiText text="Level up" /> · <UiText text="Level" /> {current.levelUp}</span> : null}+{current.amount} XP</span>
+            <span aria-hidden="true" className="flex h-9 w-9 items-center justify-center rounded-xl bg-ivy-700 text-white"><Zap className="h-5 w-5" fill="currentColor" /></span>
+            <span className="text-base font-extrabold tabular-nums">{current.levelUp ? <span className="block text-sm text-ivy-700"><UiText text="Level up" /> · <UiText text="Level" /> {current.levelUp}</span> : null}+{current.amount} XP</span>
           </motion.div>
         ) : null}
       </AnimatePresence>

@@ -24,7 +24,7 @@ export default function NovaLearningNotes({ userId, onPractice }: { userId: stri
       <p className="mt-1 text-xs text-slate-600">{skill.status === 'consistent' ? t('Consistent recent practice', 'Oxirgi mashqlarda barqaror natija', 'Стабильные последние попытки') : skill.status === 'needs_practice' ? t('A recurring error to revisit', 'Takrorlangan xatoni qayta ko‘rib chiqamiz', 'Вернёмся к повторяющейся ошибке') : t('Still gathering evidence', 'Hali dalil to‘playapmiz', 'Пока собираем наблюдения')}</p>
       <p className="mt-1 text-[11px] text-slate-500">{t('Attempts', 'Urinishlar', 'Попытки')}: {skill.evidenceCount}; {t('independent', 'mustaqil', 'самостоятельно')}: {skill.independentAttempts}</p>
       <blockquote className="mt-2 text-xs italic text-slate-600">“{skill.lastPractice.quote}”</blockquote>
-      {skill.nextExercise && <button type="button" className="mt-2 min-h-10 text-xs text-red-700 underline" onClick={() => onPractice(skill.nextExercise!)}>{t('Try the next exercise', 'Keyingi mashqni bajarish', 'Попробовать следующее упражнение')}</button>}
+      {skill.nextExercise && <button type="button" className="mt-2 min-h-10 text-xs text-ivy-700 underline" onClick={() => onPractice(skill.nextExercise!)}>{t('Try the next exercise', 'Keyingi mashqni bajarish', 'Попробовать следующее упражнение')}</button>}
     </article>)}
   </section>
 }

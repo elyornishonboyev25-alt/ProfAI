@@ -97,7 +97,7 @@ function StandardTalkOverlay({ tutor }: { tutor: AiTutorController }) {
       <motion.button
         type="button"
         onClick={() => setDocked(false)}
-        className="fixed bottom-5 right-5 z-[200] inline-flex items-center gap-2 rounded-full border border-red-200 bg-white/90 py-2 pl-2 pr-4 shadow-[0_18px_40px_rgba(220,38,38,0.3)] backdrop-blur"
+        className="fixed bottom-5 right-5 z-[200] inline-flex items-center gap-2 rounded-full border border-ivy-200 bg-white/90 py-2 pl-2 pr-4 shadow-[0_18px_40px_rgb(var(--ivy-primary-600-rgb)/0.3)] backdrop-blur"
         initial={{ opacity: 0, scale: 0.8 }}
         animate={{ opacity: 1, scale: 1 }}
         whileHover={{ y: -2 }}
@@ -107,7 +107,7 @@ function StandardTalkOverlay({ tutor }: { tutor: AiTutorController }) {
         </motion.span>
         <span className="text-left">
           <span className="block text-xs font-black text-slate-900">Nova · Ivygoo</span>
-          <span className="block text-[10px] font-semibold text-red-500">{status}</span>
+          <span className="block text-[10px] font-semibold text-ivy-500">{status}</span>
         </span>
         <span
           role="button"
@@ -122,7 +122,7 @@ function StandardTalkOverlay({ tutor }: { tutor: AiTutorController }) {
               endTalk()
             }
           }}
-          className="ml-1 inline-flex h-6 w-6 items-center justify-center rounded-full text-slate-400 hover:bg-red-50 hover:text-red-600"
+          className="ml-1 inline-flex h-6 w-6 items-center justify-center rounded-full text-slate-400 hover:bg-ivy-50 hover:text-ivy-600"
           aria-label={c('End voice')}
         >
           <X className="h-3.5 w-3.5" />
@@ -144,7 +144,7 @@ function StandardTalkOverlay({ tutor }: { tutor: AiTutorController }) {
         animate={{ opacity: 1 }}
         exit={{ opacity: 0 }}
       >
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_30%,rgba(30,10,20,0.7),rgba(2,6,12,0.92))] backdrop-blur-xl" />
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_30%,rgb(var(--ivy-primary-950-rgb)/0.7),rgba(2,6,12,0.92))] backdrop-blur-xl" />
 
         {/* Top controls */}
         <div className="absolute right-5 top-5 z-10 flex items-center gap-2">
@@ -210,7 +210,7 @@ function StandardTalkOverlay({ tutor }: { tutor: AiTutorController }) {
               className={`mt-10 inline-flex h-20 w-20 items-center justify-center rounded-full text-white shadow-2xl transition ${
                 isListening
                   ? 'bg-gradient-to-br from-emerald-500 to-teal-600'
-                  : 'bg-gradient-to-br from-red-500 to-rose-600 hover:brightness-110'
+                  : 'bg-gradient-to-br from-ivy-500 to-ivy-600 hover:brightness-110'
               }`}
               aria-label={c(isListening ? 'Stop' : 'Speak')}
             >
@@ -318,7 +318,7 @@ export function TalkOverlay() {
   </div>
 
   return <div ref={dialog} tabIndex={-1} role="dialog" aria-modal="true" aria-label={uiCopy("Ivygoo voice")} className="coach-voice-stage fixed inset-0 z-[200] overflow-y-auto bg-slate-950 text-white">
-    <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(159,18,57,.28),transparent_65%)]" />
+    <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgb(var(--ivy-primary-700-rgb)/0.28),transparent_65%)]" />
     <div className="relative mx-auto flex min-h-full max-w-3xl flex-col items-center px-5 pb-10 pt-5 text-center">
       <div className="flex w-full items-center justify-between gap-3">
         <span className="text-sm font-bold">Nova · Ivygoo <span className="ml-1 text-slate-400">{t('Voice', 'Ovozli suhbat', 'Голосовой чат')}</span></span>
@@ -334,7 +334,7 @@ export function TalkOverlay() {
         {live.error || capabilityError || available === false || !live.supported ? <div className="rounded-2xl border border-amber-300/30 bg-amber-300/10 p-4 text-sm leading-6 text-amber-100"><p>{!live.supported ? t('This browser cannot start natural voice. Try an updated browser or type in chat.', 'Bu brauzer tabiiy ovozli suhbatni ocholmaydi. Yangilangan brauzer yoki yozma chatdan foydalaning.', 'Этот браузер не поддерживает голосовой чат. Обновите браузер или используйте текстовый чат.') : live.error ?? (capabilityError ? t('Voice could not connect. Retry or use standard voice.', 'Ovozli ulanish amalga oshmadi. Qayta urining yoki oddiy ovozdan foydalaning.', 'Не удалось подключить голос. Повторите попытку или используйте обычный голос.') : t('Natural voice is not connected yet. You can continue with standard voice or text chat.', 'Tabiiy ovozli suhbat hali ulanmagan. Oddiy ovoz yoki yozma chatdan foydalanishingiz mumkin.', 'Естественный голос пока не подключён. Используйте обычный голос или текстовый чат.'))}</p><div className="mt-3 flex flex-wrap justify-center gap-2"><button onClick={() => { if (available === true && !capabilityError) live.reconnect(); else setCapabilityRetry(value => value + 1) }} className="inline-flex min-h-11 items-center gap-2 rounded-full border border-amber-200/40 px-4"><RotateCcw size={15} />{t('Retry', 'Qayta urinish', 'Повторить')}</button>{tutor.voiceSupported && (spokenReplies || capabilityError) ? <button onClick={() => { live.stop(); setStandard(true) }} className="min-h-11 rounded-full bg-white px-4 font-semibold text-slate-950">{t('Use standard voice', 'Oddiy ovozdan foydalanish', 'Обычный голос')}</button> : null}</div></div> : <LiveVoiceTranscript messages={tutor.activeThread?.messages ?? []} caption={live.caption} language={uiLanguage} />}
       </div>
       {available !== false && !live.error ? <div className="mt-6 flex gap-3"><button onClick={live.toggleMute} aria-pressed={live.muted} aria-label={t('Mute microphone', 'Mikrofonni o‘chirish', 'Выключить микрофон')} className={`flex h-14 w-14 items-center justify-center rounded-full ${live.muted ? 'bg-slate-700' : 'bg-red-600 hover:bg-red-500'}`}>{live.muted ? <MicOff /> : <Mic />}</button><button onClick={live.interrupt} aria-label={t('Stop speaking', 'Javobni to‘xtatish', 'Остановить ответ')} className="flex h-14 w-14 items-center justify-center rounded-full border border-white/25 hover:bg-white/10"><Square size={20} /></button></div> : null}
-      {tutor.pendingActions.map((pending) => <div key={pending.id} className="mt-4 flex w-full max-w-xl flex-wrap items-center justify-between gap-3 rounded-2xl border border-white/20 bg-white/5 p-4 text-left"><p className="text-sm">{pending.label}</p><div className="flex gap-2"><button onClick={() => tutor.approveAction(pending.id)} className="min-h-11 rounded-full bg-red-600 px-4 text-xs font-bold">{t('Allow', 'Ruxsat berish', 'Разрешить')}</button><button onClick={() => tutor.dismissAction(pending.id)} className="min-h-11 rounded-full border border-white/25 px-4 text-xs">{t('Dismiss', 'Bekor qilish', 'Отклонить')}</button></div></div>)}
+      {tutor.pendingActions.map((pending) => <div key={pending.id} className="mt-4 flex w-full max-w-xl flex-wrap items-center justify-between gap-3 rounded-2xl border border-white/20 bg-white/5 p-4 text-left"><p className="text-sm">{pending.label}</p><div className="flex gap-2"><button onClick={() => tutor.approveAction(pending.id)} className="min-h-11 rounded-full bg-ivy-600 px-4 text-xs font-bold">{t('Allow', 'Ruxsat berish', 'Разрешить')}</button><button onClick={() => tutor.dismissAction(pending.id)} className="min-h-11 rounded-full border border-white/25 px-4 text-xs">{t('Dismiss', 'Bekor qilish', 'Отклонить')}</button></div></div>)}
       {mode === 'examiner' && available !== false && !live.error ? <button onClick={live.requestFeedback} className="mt-5 min-h-11 rounded-full border border-white/25 px-5 text-sm font-semibold">{t('Finish practice and get feedback', 'Mashqni tugatib, tahlil olish', 'Завершить практику и получить отзыв')}</button> : null}
       <button onClick={end} className="mt-7 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-slate-300 hover:text-white"><AudioLines size={16} />{t('Return to chat', 'Chatga qaytish', 'Вернуться в чат')}</button>
     </div>

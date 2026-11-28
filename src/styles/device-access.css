@@ -7,7 +7,7 @@
   justify-content: center;
   padding: 32px 16px;
   background:
-    radial-gradient(circle at 12% 10%, rgba(244, 34, 75, .14), transparent 34%),
+    radial-gradient(circle at 12% 10%, rgb(var(--ivy-primary-500-rgb) / 0.14), transparent 34%),
     radial-gradient(circle at 88% 86%, rgba(37, 99, 235, .12), transparent 36%),
     var(--app-bg, #f7f9ff);
 }
@@ -44,7 +44,7 @@
   position: absolute;
   inset: 0 0 auto;
   height: 4px;
-  background: var(--brand-gradient, linear-gradient(135deg, #f4224b, #df0030 55%, #b60025));
+  background: var(--brand-gradient, linear-gradient(135deg, rgb(var(--ivy-primary-500-rgb) / 1), rgb(var(--ivy-primary-600-rgb) / 1) 55%, rgb(var(--ivy-primary-700-rgb) / 1)));
 }
 
 .device-access-header { display: flex; flex-direction: column; align-items: center; text-align: center; }
@@ -53,11 +53,11 @@
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  border: 1px solid rgba(223, 0, 48, .14);
+  border: 1px solid rgb(var(--ivy-primary-600-rgb) / 0.14);
   border-radius: 999px;
   padding: 5px 12px 5px 8px;
-  color: var(--brand-red-deep, #b60025);
-  background: var(--brand-red-soft, #fff0f3);
+  color: var(--brand-red-deep, rgb(var(--ivy-primary-700-rgb) / 1));
+  background: var(--brand-red-soft, rgb(var(--ivy-primary-100-rgb) / 1));
   font-size: 12px;
   font-weight: 800;
   letter-spacing: .02em;
@@ -67,7 +67,7 @@
 .device-access-emblem-screen { fill: #e2e8f0; }
 .device-access-emblem-glass { fill: #fff; stroke: #cbd5e1; stroke-width: 1.2; }
 .device-access-emblem-link { fill: none; stroke: #94a3b8; stroke-width: 2; stroke-dasharray: 3 3; stroke-linecap: round; }
-.device-access-emblem-shield { filter: drop-shadow(0 8px 14px rgba(223, 0, 48, .32)); }
+.device-access-emblem-shield { filter: drop-shadow(0 8px 14px rgb(var(--ivy-primary-600-rgb) / 0.32)); }
 .device-access-emblem-mark { fill: none; stroke: #fff; stroke-width: 2.4; stroke-linecap: round; }
 
 .device-access-card h1 {
@@ -101,7 +101,7 @@
 .device-access-active { margin-top: 22px; box-shadow: var(--app-shadow-soft, 0 12px 28px rgba(30, 41, 59, .075)); }
 .device-access-active > div,
 .device-access-devices li > div { display: flex; min-width: 0; flex-direction: column; gap: 2px; }
-.device-access-active small { font-size: 11.5px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; color: var(--brand-red, #df0030); }
+.device-access-active small { font-size: 11.5px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; color: var(--brand-red, rgb(var(--ivy-primary-600-rgb) / 1)); }
 .device-access-active strong,
 .device-access-devices strong { overflow: hidden; font-size: 15px; font-weight: 800; text-overflow: ellipsis; white-space: nowrap; color: var(--brand-ink, #22272d); }
 .device-access-active span,
@@ -116,8 +116,8 @@
   align-items: center;
   justify-content: center;
   border-radius: 14px;
-  color: var(--brand-red-deep, #b60025);
-  background: var(--brand-red-soft, #fff0f3);
+  color: var(--brand-red-deep, rgb(var(--ivy-primary-700-rgb) / 1));
+  background: var(--brand-red-soft, rgb(var(--ivy-primary-100-rgb) / 1));
 }
 
 .device-access-active .device-access-device-icon i {
@@ -139,7 +139,7 @@
 
 .device-access-slots { display: flex; align-items: center; gap: 6px; }
 .device-access-slots > span { width: 30px; height: 7px; border-radius: 99px; background: #e2e8f0; }
-.device-access-slots > span.is-used { background: var(--brand-gradient, #df0030); }
+.device-access-slots > span.is-used { background: var(--brand-gradient, rgb(var(--ivy-primary-600-rgb) / 1)); }
 .device-access-slots strong { margin-left: 6px; font-size: 14px; font-weight: 900; color: var(--brand-ink, #22272d); }
 .device-access-slots small { font-size: 12.5px; color: var(--ui-muted, #64748b); }
 
@@ -159,9 +159,9 @@
 .device-access-countdown-track,
 .device-access-countdown-value { fill: none; stroke-width: 3.2; }
 .device-access-countdown-track { stroke: #e2e8f0; }
-.device-access-countdown-value { stroke: var(--brand-red, #df0030); stroke-dasharray: 97.4; stroke-linecap: round; transition: stroke-dashoffset .25s linear; }
+.device-access-countdown-value { stroke: var(--brand-red, rgb(var(--ivy-primary-600-rgb) / 1)); stroke-dasharray: 97.4; stroke-linecap: round; transition: stroke-dashoffset .25s linear; }
 .device-access-countdown strong { margin-left: auto; font-variant-numeric: tabular-nums; font-weight: 900; color: var(--brand-ink, #22272d); }
-.device-access-countdown.is-checking { color: var(--brand-red-deep, #b60025); font-weight: 700; }
+.device-access-countdown.is-checking { color: var(--brand-red-deep, rgb(var(--ivy-primary-700-rgb) / 1)); font-weight: 700; }
 .device-access-spin { animation: device-access-spin 1s linear infinite; }
 
 .device-access-note { margin: 12px 0 0; font-size: 13px; line-height: 1.55; color: var(--ui-muted, #64748b); }
@@ -182,21 +182,21 @@
 }
 .device-access-actions button:disabled { cursor: not-allowed; opacity: .6; }
 .device-access-actions button:not(:disabled):hover { transform: translateY(-1px); }
-.device-access-actions button:focus-visible { outline: 3px solid rgba(223, 0, 48, .3); outline-offset: 2px; }
-.device-access-primary { color: #fff; background: var(--brand-gradient, #df0030); box-shadow: 0 12px 26px rgba(223, 0, 48, .26); }
+.device-access-actions button:focus-visible { outline: 3px solid rgb(var(--ivy-primary-600-rgb) / 0.3); outline-offset: 2px; }
+.device-access-primary { color: #fff; background: var(--brand-gradient, rgb(var(--ivy-primary-600-rgb) / 1)); box-shadow: 0 12px 26px rgb(var(--ivy-primary-600-rgb) / 0.26); }
 .device-access-secondary { border: 1px solid var(--ui-border, #dbe5f2); color: #334155; background: #fff; }
 .device-access-secondary:not(:disabled):hover { background: #f8fafc; }
 
 /* Profile → Devices */
 .account-devices-list { display: grid; gap: 10px; margin: 16px 0 0; padding: 0; list-style: none; }
 .account-devices-list li { display: flex; align-items: center; gap: 14px; border: 1px solid var(--ui-border, #dbe5f2); border-radius: 18px; padding: 12px 14px; background: rgba(255, 255, 255, .9); }
-.account-devices-list li.is-current { border-color: rgba(223, 0, 48, .28); background: linear-gradient(135deg, #fff, var(--brand-red-soft, #fff0f3)); }
+.account-devices-list li.is-current { border-color: rgb(var(--ivy-primary-600-rgb) / 0.28); background: linear-gradient(135deg, #fff, var(--brand-red-soft, rgb(var(--ivy-primary-100-rgb) / 1))); }
 .account-devices-list li > div { display: flex; min-width: 0; flex: 1; flex-direction: column; gap: 2px; }
 .account-devices-list strong { overflow: hidden; font-size: 14.5px; font-weight: 800; text-overflow: ellipsis; white-space: nowrap; color: var(--brand-ink, #22272d); }
 .account-devices-list span { font-size: 12.5px; color: var(--ui-muted, #64748b); }
-.account-devices-list em { display: inline-flex; width: fit-content; border-radius: 99px; padding: 2px 9px; font-size: 11px; font-style: normal; font-weight: 800; color: var(--brand-red-deep, #b60025); background: var(--brand-red-soft, #fff0f3); }
-.account-devices-list button { flex: none; min-height: 36px; border: 1px solid var(--ui-border, #dbe5f2); border-radius: 12px; padding: 0 14px; font-size: 12.5px; font-weight: 800; color: #b91c1c; background: #fff; transition: background var(--app-duration, 160ms) ease; }
-.account-devices-list button:hover:not(:disabled) { background: #fef2f2; }
+.account-devices-list em { display: inline-flex; width: fit-content; border-radius: 99px; padding: 2px 9px; font-size: 11px; font-style: normal; font-weight: 800; color: var(--brand-red-deep, rgb(var(--ivy-primary-700-rgb) / 1)); background: var(--brand-red-soft, rgb(var(--ivy-primary-100-rgb) / 1)); }
+.account-devices-list button { flex: none; min-height: 36px; border: 1px solid var(--ui-border, #dbe5f2); border-radius: 12px; padding: 0 14px; font-size: 12.5px; font-weight: 800; color: rgb(var(--ivy-primary-700-rgb) / 1); background: #fff; transition: background var(--app-duration, 160ms) ease; }
+.account-devices-list button:hover:not(:disabled) { background: rgb(var(--ivy-primary-100-rgb) / 1); }
 .account-devices-list button:disabled { opacity: .6; }
 
 .dark .device-access-page { background: #020617; }

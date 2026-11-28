@@ -1,7 +1,7 @@
 /* Page-owned surfaces preserve the original palette independently of workspace materials. */
 .academic-study-card {
-  --skill-accent: #ba3448;
-  --skill-tint: #fbe5e9;
+  --skill-accent: rgb(var(--ivy-primary-600-rgb) / 1);
+  --skill-tint: rgb(var(--ivy-primary-100-rgb) / 1);
   position: relative;
   display: flex;
   flex-direction: column;
@@ -16,7 +16,7 @@
 }
 
 .academic-study-card--blue { --skill-accent: #4268b1; --skill-tint: #e3edff; }
-.academic-study-card--violet { --skill-accent: #7a58ad; --skill-tint: #eee5fb; }
+.academic-study-card--violet { --skill-accent: rgb(var(--ivy-primary-600-rgb) / 1); --skill-tint: rgb(var(--ivy-primary-100-rgb) / 1); }
 .academic-study-card--teal { --skill-accent: #277c70; --skill-tint: #dff2ec; }
 
 .academic-study-art {

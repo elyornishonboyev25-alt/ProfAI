@@ -180,7 +180,7 @@ export default function AdmissionUniversity() {
                   type="button"
                   onClick={handleShortlist}
                   aria-pressed={shortlisted}
-                  className={`inline-flex min-h-10 items-center gap-2 rounded-full border border-white/80 bg-white px-4 py-2 text-xs font-black uppercase tracking-[0.08em] shadow-lg backdrop-blur transition hover:-translate-y-0.5 hover:bg-white/90 ${shortlisted ? 'text-red-600' : 'text-slate-900'}`}
+                  className={`inline-flex min-h-10 items-center gap-2 rounded-full border border-white/80 bg-white px-4 py-2 text-xs font-black uppercase tracking-[0.08em] shadow-lg backdrop-blur transition hover:-translate-y-0.5 hover:bg-white/90 ${shortlisted ? 'text-ivy-600' : 'text-slate-900'}`}
                 >
                   <Heart className="h-4 w-4" fill={shortlisted ? 'currentColor' : 'none'} />
                   {shortlisted ? <UiText text={"Shortlisted"} /> : <UiText text={"Add to shortlist"} />}
@@ -401,7 +401,7 @@ export default function AdmissionUniversity() {
                     <p className="mt-1.5 text-base font-black leading-snug text-slate-900">{req.value}</p>
                     {req.detail ? <p className="mt-1 text-[10px] leading-4 text-slate-500"><UiText text={req.detail} /></p> : null}
                     {req.sourceUrl ? (
-                      <a href={req.sourceUrl} target="_blank" rel="noreferrer noopener" className="mt-2 inline-flex items-center gap-1 text-[10px] font-bold text-red-600 hover:underline">
+                      <a href={req.sourceUrl} target="_blank" rel="noreferrer noopener" className="mt-2 inline-flex items-center gap-1 text-[10px] font-bold text-ivy-600 hover:underline">
                          <UiText text={"Official source"} /> <ExternalLink className="h-3 w-3" />
                       </a>
                     ) : null}
@@ -437,13 +437,13 @@ export default function AdmissionUniversity() {
               <div className="mt-4 flex flex-wrap items-center gap-4 text-[12px] font-semibold">
                 {u.ieltsDirectory ? (
                   <>
-                    <a href={u.ieltsDirectory.sourceUrl} target="_blank" rel="noreferrer noopener" className="inline-flex items-center gap-1 text-red-600 hover:underline"><UiText text={"IELTS official directory"} /> <ExternalLink className="h-3 w-3" /></a>
+                    <a href={u.ieltsDirectory.sourceUrl} target="_blank" rel="noreferrer noopener" className="inline-flex items-center gap-1 text-ivy-600 hover:underline"><UiText text={"IELTS official directory"} /> <ExternalLink className="h-3 w-3" /></a>
                     <span className="text-slate-400"><UiText text={"Checked"} /> {u.ieltsDirectory.checkedAt}</span>
                   </>
                 ) : (
-                  <a href={`https://ielts.org/take-a-test/why-choose-ielts/who-accepts-ielts?q=${encodeURIComponent(u.name)}`} target="_blank" rel="noreferrer noopener" className="inline-flex items-center gap-1 text-red-600 hover:underline"><UiText text={"Find in IELTS directory"} /> <ExternalLink className="h-3 w-3" /></a>
+                  <a href={`https://ielts.org/take-a-test/why-choose-ielts/who-accepts-ielts?q=${encodeURIComponent(u.name)}`} target="_blank" rel="noreferrer noopener" className="inline-flex items-center gap-1 text-ivy-600 hover:underline"><UiText text={"Find in IELTS directory"} /> <ExternalLink className="h-3 w-3" /></a>
                 )}
-                {u.website ? <a href={u.website} target="_blank" rel="noreferrer noopener" className="inline-flex items-center gap-1 text-red-600 hover:underline"><UiText text={"University website"} /> <ExternalLink className="h-3 w-3" /></a> : null}
+                {u.website ? <a href={u.website} target="_blank" rel="noreferrer noopener" className="inline-flex items-center gap-1 text-ivy-600 hover:underline"><UiText text={"University website"} /> <ExternalLink className="h-3 w-3" /></a> : null}
               </div>
             </section>
           </Reveal>
@@ -476,7 +476,7 @@ export default function AdmissionUniversity() {
                 </div>
                 <div className="mt-4 flex flex-wrap items-center justify-between gap-2 text-[11px] font-semibold text-slate-400">
                   <span>{cost.academicYear ? <UiText text={"Published period: {{value1}}"} values={{ value1: String(cost.academicYear) }} /> : <UiText text={"Current official published figure"} />} <UiText text={"· Verified"} /> {cost.verifiedAt}</span>
-                  <a href={cost.sourceUrl} target="_blank" rel="noreferrer noopener" className="inline-flex items-center gap-1 font-bold text-red-600 hover:underline">
+                  <a href={cost.sourceUrl} target="_blank" rel="noreferrer noopener" className="inline-flex items-center gap-1 font-bold text-ivy-600 hover:underline">
                      <UiText text={"Official cost source"} /> <ExternalLink className="h-3 w-3" />
                   </a>
                 </div>
@@ -487,7 +487,7 @@ export default function AdmissionUniversity() {
               <section className="h-full rounded-[1.6rem] border border-slate-200 bg-white p-6 sm:p-8">
                 <h2 className="flex items-center gap-2 text-xl font-black text-slate-900"><CircleDollarSign className="h-5 w-5" style={{ color: accent }} /> <UiText text={"Cost of Living"} /></h2>
                 <p className="mt-3 text-[13px] leading-5 text-slate-500"><UiText text={"A current living-cost budget has not yet been verified for this profile. Check accommodation, food, transport, insurance and tuition separately when planning your budget."} /></p>
-                {u.website ? <a href={u.website} target="_blank" rel="noreferrer noopener" className="mt-4 inline-flex items-center gap-1 text-[12px] font-bold text-red-600 hover:underline"><UiText text={"University website"} /> <ExternalLink className="h-3 w-3" /></a> : null}
+                {u.website ? <a href={u.website} target="_blank" rel="noreferrer noopener" className="mt-4 inline-flex items-center gap-1 text-[12px] font-bold text-ivy-600 hover:underline"><UiText text={"University website"} /> <ExternalLink className="h-3 w-3" /></a> : null}
               </section>
             </Reveal>
           )}
@@ -567,7 +567,7 @@ export default function AdmissionUniversity() {
                  <UiText text={"Official sources"} /> </h2>
               <div className="mt-4 grid gap-2 sm:grid-cols-2">
                 {u.sources.map((source) => (
-                  <a key={source.url} href={source.url} target="_blank" rel="noreferrer noopener" className="flex items-center justify-between gap-3 rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm font-bold text-slate-700 transition hover:border-red-200 hover:text-red-700">
+                  <a key={source.url} href={source.url} target="_blank" rel="noreferrer noopener" className="flex items-center justify-between gap-3 rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm font-bold text-slate-700 transition hover:border-ivy-200 hover:text-ivy-700">
                     {source.label}<ExternalLink className="h-4 w-4 shrink-0" />
                   </a>
                 ))}

@@ -418,7 +418,7 @@ export default function IELTSWritingFullTestInterface({
   }, [handleSubmit, phase, timeRemaining, timerEnabled])
 
   if (phase === 'landing') {
-    if (inFullMock) return <div className="flex min-h-dvh items-center justify-center bg-white p-6 text-center" role="status"><h1 className="text-2xl font-black text-slate-900"><UiText text={"Preparing your"} /> <span className="text-red-600"><UiText text={"Writing test"} /></span></h1></div>
+    if (inFullMock) return <div className="flex min-h-dvh items-center justify-center bg-white p-6 text-center" role="status"><h1 className="text-2xl font-black text-slate-900"><UiText text={"Preparing your"} /> <span className="text-ivy-600"><UiText text={"Writing test"} /></span></h1></div>
     return (
       <div className="relative flex min-h-screen w-full items-center justify-center overflow-hidden bg-[linear-gradient(160deg,#fff7f7_0%,#fee2e2_52%,#fff_100%)] p-6">
         <AnimatedBackground />
@@ -432,7 +432,7 @@ export default function IELTSWritingFullTestInterface({
         </AnimatePresence>
         <div className="relative z-10 w-full max-w-5xl">
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="mb-16 text-center">
-            <h1 className="mb-6 bg-gradient-to-r from-red-600 via-rose-500 to-orange-400 bg-clip-text text-5xl font-black tracking-tight text-transparent lg:text-6xl">
+            <h1 className="mb-6 bg-gradient-to-r from-ivy-600 via-ivy-500 to-orange-400 bg-clip-text text-5xl font-black tracking-tight text-transparent lg:text-6xl">
               {fullTest.title}
             </h1>
             <p className="mx-auto max-w-2xl text-lg font-light italic text-slate-600">
@@ -463,7 +463,7 @@ export default function IELTSWritingFullTestInterface({
           </div>
 
           <motion.div className="mt-16 text-center" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.4 }}>
-            <button type="button" onClick={onExit} className="mx-auto flex items-center gap-2 rounded-full border border-white/5 px-6 py-2 text-sm text-slate-500 transition-colors hover:bg-white/5 hover:text-red-600">
+            <button type="button" onClick={onExit} className="mx-auto flex items-center gap-2 rounded-full border border-white/5 px-6 py-2 text-sm text-slate-500 transition-colors hover:bg-white/5 hover:text-ivy-600">
               <ArrowLeft className="h-4 w-4" /> <UiText text={"Return to Writing Tests"} />
             </button>
           </motion.div>
@@ -483,7 +483,7 @@ export default function IELTSWritingFullTestInterface({
             <h2 className="mt-4 text-2xl font-black text-slate-900"><UiText text={"Evaluation failed"} /></h2>
             <p className="mt-2 text-sm text-slate-600">{evalError}</p>
             <div className="mt-6 flex justify-center gap-2">
-              <button type="button" onClick={() => void handleSubmit()} className="rounded-xl bg-red-600 px-4 py-2 text-sm font-bold text-white"><UiText text={"Retry"} /></button>
+              <button type="button" onClick={() => void handleSubmit()} className="rounded-xl bg-ivy-600 px-4 py-2 text-sm font-bold text-white"><UiText text={"Retry"} /></button>
               <button type="button" onClick={() => setPhase('writing')} className="rounded-xl border border-slate-200 px-4 py-2 text-sm font-bold text-slate-700"><UiText text={"Back to editing"} /></button>
             </div>
           </div>
@@ -499,15 +499,15 @@ export default function IELTSWritingFullTestInterface({
       <div className="workspace-page ielts-writing-review min-h-screen px-4 py-6 sm:px-6 lg:py-10">
         <div className="mx-auto max-w-5xl">
           <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
-            <button type="button" onClick={onExit} className="inline-flex items-center gap-2 rounded-xl border border-red-200 bg-white px-4 py-2 text-sm font-bold text-slate-700 shadow-sm">
+            <button type="button" onClick={onExit} className="inline-flex items-center gap-2 rounded-xl border border-ivy-200 bg-white px-4 py-2 text-sm font-bold text-slate-700 shadow-sm">
               <ArrowLeft className="h-4 w-4" /> <UiText text={"Back to Tests"} />
             </button>
-            <button type="button" onClick={resetTest} className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-red-600 to-rose-600 px-4 py-2 text-sm font-bold text-white shadow-lg shadow-red-500/20">
+            <button type="button" onClick={resetTest} className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-ivy-600 to-ivy-600 px-4 py-2 text-sm font-bold text-white shadow-lg shadow-ivy-500/20">
               <RotateCcw className="h-4 w-4" /> <UiText text={"Try Again"} />
             </button>
           </div>
 
-          <div className="rounded-3xl border border-red-100 bg-white p-6 shadow-[0_24px_55px_-36px_rgba(239,68,68,0.45)]">
+          <div className="rounded-3xl border border-ivy-100 bg-white p-6 shadow-[0_24px_55px_-36px_rgb(var(--ivy-primary-500-rgb)/0.45)]">
             <div className="flex flex-wrap items-center justify-between gap-4">
               <div>
                 <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-[11px] font-black uppercase tracking-widest text-emerald-700">
@@ -517,8 +517,8 @@ export default function IELTSWritingFullTestInterface({
                 {correctedOverall !== null && <p className="mt-2 text-sm font-semibold text-emerald-700">{language.startsWith('uz') ? 'Tuzatilgan ikkala javob uchun umumiy taxminiy band' : language.startsWith('ru') ? 'Общая оценка исправленных ответов' : 'Estimated overall with both answers corrected'}: {correctedOverall.toFixed(1)}</p>}
                 <p className="mt-1 text-sm text-slate-500"><UiText text={"Task 2 carries twice the weight of Task 1. This AI estimate is not an official IELTS result."} /></p>
               </div>
-              <div className="rounded-2xl bg-gradient-to-br from-red-600 to-rose-500 px-6 py-4 text-center text-white shadow-lg shadow-red-500/20">
-                <p className="text-[10px] font-bold uppercase tracking-widest text-red-100"><UiText text={"Total words"} /></p>
+              <div className="rounded-2xl bg-gradient-to-br from-ivy-600 to-ivy-500 px-6 py-4 text-center text-white shadow-lg shadow-ivy-500/20">
+                <p className="text-[10px] font-bold uppercase tracking-widest text-ivy-100"><UiText text={"Total words"} /></p>
                 <p className="text-3xl font-black">{totalWordCount}</p>
               </div>
             </div>
@@ -533,7 +533,7 @@ export default function IELTSWritingFullTestInterface({
                 <section key={task.id} className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
                   <div className="flex flex-wrap items-start justify-between gap-3">
                     <div>
-                      <p className="text-[11px] font-black uppercase tracking-[0.16em] text-red-500"><UiText text={"Task"} /> {index + 1}</p>
+                      <p className="text-[11px] font-black uppercase tracking-[0.16em] text-ivy-500"><UiText text={"Task"} /> {index + 1}</p>
                       <h2 className="mt-1 text-xl font-black text-slate-900"><UiText text={"Band"} /> {evaluation.overallBand.toFixed(1)}</h2>
                       <p className="mt-1 max-w-3xl text-sm leading-6 text-slate-600">{evaluation.summary}</p>
                     </div>
@@ -564,7 +564,7 @@ export default function IELTSWritingFullTestInterface({
                       <WritingTaskImage task={task} className="mx-auto mt-4 h-auto max-w-full object-contain" />
                     </details>
                   ) : null}
-                  <details className="mt-4 rounded-2xl border border-red-100 bg-red-50/30 p-4">
+                  <details className="mt-4 rounded-2xl border border-ivy-100 bg-ivy-50/30 p-4">
                     <summary className="cursor-pointer text-sm font-bold text-slate-800"><UiText text={"Task prompt"} /></summary>
                     <p className="mt-3 whitespace-pre-line text-sm leading-6 text-slate-700">{task.promptLead ?? task.prompt}</p>
                     {task.promptQuestion ? <p className="mt-3 whitespace-pre-line text-sm font-semibold leading-6 text-slate-800">{task.promptQuestion}</p> : null}
@@ -601,7 +601,7 @@ export default function IELTSWritingFullTestInterface({
               <h2 className="mt-4 text-2xl font-black text-slate-900"><UiText text={"Free AI checks used up"} /></h2>
               <p className="mt-2 text-sm leading-6 text-slate-600"><UiText text={"Upgrade to Premium to evaluate both full-test responses and receive detailed band feedback."} /></p>
               <div className="mt-5 flex justify-center gap-2">
-                <a href="/premium" className="rounded-xl bg-gradient-to-r from-red-600 to-rose-600 px-5 py-2.5 text-sm font-bold text-white"><UiText text={"View Premium"} /></a>
+                <a href="/premium" className="rounded-xl bg-gradient-to-r from-ivy-600 to-ivy-600 px-5 py-2.5 text-sm font-bold text-white"><UiText text={"View Premium"} /></a>
                 <button type="button" onClick={() => setShowWritingGate(false)} className="rounded-xl border border-slate-200 px-5 py-2.5 text-sm font-bold text-slate-700"><UiText text={"Maybe later"} /></button>
               </div>
             </motion.div>
@@ -671,26 +671,26 @@ export default function IELTSWritingFullTestInterface({
 function ModeCard({ icon, title, eyebrow, description, features, buttonLabel, simulation = false, onClick }: { icon: React.ReactNode; title: string; eyebrow: string; description: string; features: string[]; buttonLabel: string; simulation?: boolean; onClick: () => void }) {
   const { reducedMotion, allowHoverMotion } = useMotionPreferences()
   return (
-    <motion.div initial={reducedMotion ? false : { opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.45, delay: simulation ? 0.12 : 0.06 }} whileHover={allowHoverMotion ? { y: -5 } : undefined} className={`group relative flex h-full flex-col overflow-hidden rounded-3xl border bg-white/95 p-6 text-left shadow-[0_24px_55px_-36px_rgba(239,68,68,0.45)] backdrop-blur-xl transition-all duration-300 sm:p-10 ${simulation ? 'border-red-200' : 'border-red-100'}`}>
-      <div className={`pointer-events-none absolute inset-0 bg-gradient-to-br opacity-0 transition-opacity duration-500 group-hover:opacity-5 ${simulation ? 'from-red-700 to-rose-600' : 'from-red-600 to-rose-600'}`} />
+    <motion.div initial={reducedMotion ? false : { opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.45, delay: simulation ? 0.12 : 0.06 }} whileHover={allowHoverMotion ? { y: -5 } : undefined} className={`group relative flex h-full flex-col overflow-hidden rounded-3xl border bg-white/95 p-6 text-left shadow-[0_24px_55px_-36px_rgb(var(--ivy-primary-500-rgb)/0.45)] backdrop-blur-xl transition-all duration-300 sm:p-10 ${simulation ? 'border-ivy-200' : 'border-ivy-100'}`}>
+      <div className={`pointer-events-none absolute inset-0 bg-gradient-to-br opacity-0 transition-opacity duration-500 group-hover:opacity-5 ${simulation ? 'from-ivy-700 to-ivy-600' : 'from-ivy-600 to-ivy-600'}`} />
       <div className="relative z-10 flex h-full w-full flex-col">
         <div className="mb-8 flex items-center gap-4">
-          <span className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br to-rose-500 text-white shadow-lg shadow-red-500/20 transition-transform group-hover:scale-110 ${simulation ? 'from-red-600' : 'from-red-500'}`}>{icon}</span>
+          <span className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br to-ivy-500 text-white shadow-lg shadow-ivy-500/20 transition-transform group-hover:scale-110 ${simulation ? 'from-ivy-600' : 'from-ivy-500'}`}>{icon}</span>
           <div>
             <h2 className="text-2xl font-bold text-slate-900"><UiText text={title} /></h2>
-            <p className={`text-xs font-bold uppercase tracking-widest ${simulation ? 'text-red-600' : 'text-red-500'}`}><UiText text={eyebrow} /></p>
+            <p className={`text-xs font-bold uppercase tracking-widest ${simulation ? 'text-ivy-600' : 'text-ivy-500'}`}><UiText text={eyebrow} /></p>
           </div>
         </div>
         <p className="mb-8 flex-1 text-[15px] italic leading-relaxed text-slate-600 transition-colors group-hover:text-slate-700"><UiText text={description} /></p>
         <ul className="mb-10 space-y-4">
           {features.map((feature, index) => (
-            <li key={feature} className={`flex items-center gap-3 text-xs ${simulation && index === 0 ? 'font-bold text-rose-400' : 'font-semibold text-slate-500'}`}>
-              <span className={`h-1.5 w-1.5 shrink-0 rounded-full ${index === 0 && simulation ? 'animate-pulse bg-rose-500' : index === 1 && !simulation ? 'bg-rose-500' : 'bg-red-500'}`} />
+            <li key={feature} className={`flex items-center gap-3 text-xs ${simulation && index === 0 ? 'font-bold text-ivy-400' : 'font-semibold text-slate-500'}`}>
+              <span className={`h-1.5 w-1.5 shrink-0 rounded-full ${index === 0 && simulation ? 'animate-pulse bg-ivy-500' : index === 1 && !simulation ? 'bg-ivy-500' : 'bg-ivy-500'}`} />
               <UiText text={feature} />
             </li>
           ))}
         </ul>
-        <button type="button" onClick={onClick} className={`flex w-full items-center justify-center rounded-2xl bg-gradient-to-r from-red-600 to-rose-600 py-4 text-center text-sm font-bold text-white shadow-lg transition-all ${simulation ? 'shadow-red-500/20 group-hover:scale-[1.02]' : 'border border-red-500 shadow-red-500/25 group-hover:from-red-500 group-hover:to-rose-500'}`}><UiText text={buttonLabel} /></button>
+        <button type="button" onClick={onClick} className={`flex w-full items-center justify-center rounded-2xl bg-gradient-to-r from-ivy-600 to-ivy-600 py-4 text-center text-sm font-bold text-white shadow-lg transition-all ${simulation ? 'shadow-ivy-500/20 group-hover:scale-[1.02]' : 'border border-ivy-500 shadow-ivy-500/25 group-hover:from-ivy-500 group-hover:to-ivy-500'}`}><UiText text={buttonLabel} /></button>
       </div>
     </motion.div>
   )
@@ -703,13 +703,13 @@ function ConfirmModal({ open, icon, title, description, cancelLabel, confirmLabe
       {open ? (
         <div className="fixed inset-0 z-[200] flex items-center justify-center p-4">
           <motion.button type="button" aria-label={uiCopy("Close confirmation")} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="absolute inset-0 bg-slate-950/50 backdrop-blur-md" onClick={onCancel} />
-          <motion.div initial={{ opacity: 0, y: 14, scale: 0.97 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 10, scale: 0.97 }} className="relative w-full max-w-md rounded-3xl border border-red-100 bg-white p-6 text-center shadow-2xl">
+          <motion.div initial={{ opacity: 0, y: 14, scale: 0.97 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 10, scale: 0.97 }} className="relative w-full max-w-md rounded-3xl border border-ivy-100 bg-white p-6 text-center shadow-2xl">
             <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-amber-100 text-amber-700">{icon}</div>
             <h2 className="mt-4 text-xl font-black text-slate-900"><UiText text={title} /></h2>
             <p className="mt-2 text-sm text-slate-600"><UiText text={description} /></p>
             <div className="mt-5 flex justify-center gap-2">
               <button type="button" onClick={onCancel} className="rounded-xl border border-slate-200 px-4 py-2.5 text-sm font-bold text-slate-700"><UiText text={cancelLabel} /></button>
-              <button type="button" onClick={onConfirm} className={`rounded-xl px-4 py-2.5 text-sm font-bold text-white ${confirmTone === 'emerald' ? 'bg-emerald-600' : 'bg-red-600'}`}><UiText text={confirmLabel} /></button>
+              <button type="button" onClick={onConfirm} className={`rounded-xl px-4 py-2.5 text-sm font-bold text-white ${confirmTone === 'emerald' ? 'bg-emerald-600' : 'bg-ivy-600'}`}><UiText text={confirmLabel} /></button>
             </div>
           </motion.div>
         </div>

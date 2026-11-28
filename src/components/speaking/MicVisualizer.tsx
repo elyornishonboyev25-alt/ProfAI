@@ -82,7 +82,7 @@ export default function MicVisualizer({
             barRefs.current[index] = element
           }}
           className={`w-[3px] rounded-full transition-[height,background-color] duration-75 ${
-            active ? 'bg-gradient-to-t from-red-500 to-rose-400' : 'bg-slate-300'
+            active ? 'bg-gradient-to-t from-ivy-500 to-ivy-400' : 'bg-slate-300'
           }`}
           style={{ height: '8%', minHeight: 4 }}
         />

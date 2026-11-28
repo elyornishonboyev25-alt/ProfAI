@@ -51,7 +51,7 @@ const QuestionNavigation = memo(function QuestionNavigation({
         [sections])
 
     return (
-        <div className="ielts-question-navigation border-t border-red-100 bg-white p-3">
+        <div className="ielts-question-navigation border-t border-ivy-100 bg-white p-3">
             <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 md:flex-row">
                 <div className="mask-linear-fade no-scrollbar flex w-full flex-1 items-center gap-3 overflow-x-auto overflow-y-hidden pb-1">
                     {sections.map((section, idx) => {
@@ -83,12 +83,12 @@ const QuestionNavigation = memo(function QuestionNavigation({
                                 className={`
                                     flex shrink-0 cursor-pointer items-center overflow-hidden rounded-xl border transition-all duration-300 ease-in-out
                                     ${isActive
-                                        ? 'flex-grow border-red-400 bg-white shadow-[0_10px_22px_rgba(220,38,38,0.12)] ring-1 ring-red-500/20'
-                                        : 'w-auto border-red-100 text-slate-500 hover:bg-red-50/60'}
+                                        ? 'flex-grow border-ivy-400 bg-white shadow-[0_10px_22px_rgb(var(--ivy-primary-600-rgb)/0.12)] ring-1 ring-ivy-500/20'
+                                        : 'w-auto border-ivy-100 text-slate-500 hover:bg-ivy-50/60'}
                                 `}
                                 onClick={() => !isActive && onSectionChange(idx)}
                             >
-                                <button type="button" aria-label={uiCopy("Go to Part {{value1}}", { value1: String(section.partNumber) })} aria-pressed={isActive} onClick={event => { event.stopPropagation(); onSectionChange(idx) }} className={`flex items-center gap-2 whitespace-nowrap px-4 py-2.5 ${isActive ? 'border-r border-red-100 bg-red-50/50' : ''}`}>
+                                <button type="button" aria-label={uiCopy("Go to Part {{value1}}", { value1: String(section.partNumber) })} aria-pressed={isActive} onClick={event => { event.stopPropagation(); onSectionChange(idx) }} className={`flex items-center gap-2 whitespace-nowrap px-4 py-2.5 ${isActive ? 'border-r border-ivy-100 bg-ivy-50/50' : ''}`}>
                                     <span className={`text-sm font-bold ${isActive ? 'text-slate-900' : 'text-slate-500'}`}>
                                         <UiText text={"Part"} /> <UiText text={section.partNumber} />
                                     </span>
@@ -134,10 +134,10 @@ const QuestionNavigation = memo(function QuestionNavigation({
                                                     className={`
                                                         relative flex h-7 w-7 shrink-0 items-center justify-center rounded-full border text-[10px] font-bold transition-all
                                                         ${isCurrent
-                                                            ? 'z-10 border-red-600 bg-red-600 text-white'
+                                                            ? 'z-10 border-ivy-600 bg-ivy-600 text-white'
                                                             : isAnswered
-                                                                ? 'border-red-200 bg-red-50 text-red-600'
-                                                                : 'border-red-100 bg-white text-slate-500 hover:border-red-300'}
+                                                                ? 'border-ivy-200 bg-ivy-50 text-ivy-600'
+                                                                : 'border-ivy-100 bg-white text-slate-500 hover:border-ivy-300'}
                                                     `}
                                                 >
                                                     {questionNumber}
@@ -154,13 +154,13 @@ const QuestionNavigation = memo(function QuestionNavigation({
                     })}
                 </div>
 
-                <div className="flex shrink-0 items-center gap-2 border-l border-red-100 pl-4">
+                <div className="flex shrink-0 items-center gap-2 border-l border-ivy-100 pl-4">
                     {onFlag && (
                         <button type="button"
                             onClick={() => onFlag(currentQuestionIndex)}
                             className={`flex h-9 w-9 items-center justify-center rounded-lg border shadow-sm transition-colors ${flagged.includes(currentQuestionIndex)
                                 ? 'border-amber-200 bg-amber-50 text-amber-600'
-                                : 'border-red-100 bg-white text-slate-400 hover:bg-red-50 hover:text-red-500'
+                                : 'border-ivy-100 bg-white text-slate-400 hover:bg-ivy-50 hover:text-ivy-500'
                                 }`}
                             title={uiCopy("Flag Question")}
                             aria-label={uiCopy("Bookmark current question")}
@@ -174,7 +174,7 @@ const QuestionNavigation = memo(function QuestionNavigation({
                         onClick={() => onNavigate(Math.max(0, currentQuestionIndex - 1))}
                         disabled={currentQuestionIndex === 0}
                         aria-label={uiCopy("Previous question")}
-                        className="flex h-9 w-9 items-center justify-center rounded-lg border border-red-100 bg-white text-slate-600 shadow-sm hover:bg-red-50 disabled:cursor-not-allowed disabled:opacity-50"
+                        className="flex h-9 w-9 items-center justify-center rounded-lg border border-ivy-100 bg-white text-slate-600 shadow-sm hover:bg-ivy-50 disabled:cursor-not-allowed disabled:opacity-50"
                     >
                         <ChevronLeftIcon className="h-4 w-4" />
                     </button>
@@ -183,7 +183,7 @@ const QuestionNavigation = memo(function QuestionNavigation({
                         onClick={() => onNavigate(Math.min(totalQuestions - 1, currentQuestionIndex + 1))}
                         disabled={currentQuestionIndex >= totalQuestions - 1}
                         aria-label={uiCopy("Next question")}
-                        className="flex h-9 items-center gap-1 rounded-lg bg-gradient-to-r from-red-600 to-rose-600 px-4 text-sm font-semibold text-white shadow-[0_10px_20px_rgba(220,38,38,0.3)] transition-colors hover:from-red-500 hover:to-rose-500 disabled:cursor-not-allowed disabled:opacity-50"
+                        className="flex h-9 items-center gap-1 rounded-lg bg-gradient-to-r from-ivy-600 to-ivy-600 px-4 text-sm font-semibold text-white shadow-[0_10px_20px_rgb(var(--ivy-primary-600-rgb)/0.3)] transition-colors hover:from-ivy-500 hover:to-ivy-500 disabled:cursor-not-allowed disabled:opacity-50"
                     >
                         <span><UiText text={"Next"} /></span>
                         <ChevronRightIcon className="h-4 w-4" />

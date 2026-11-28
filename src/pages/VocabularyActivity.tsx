@@ -252,7 +252,7 @@ export default function VocabularyActivity() {
           <BookOpenCheck className="mx-auto h-10 w-10 text-blue-500" />
           <h3 className="mt-3 text-2xl font-black text-slate-900">{title}</h3>
           <p className="mt-2 text-sm text-slate-600"><UiText text={"No words here yet. Select a word while studying and tap “Ask AI”, or add one manually."} /></p>
-          <Link to={trackPath} state={navigationState} className="mt-5 inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 px-4 py-2 text-sm font-semibold text-white">
+          <Link to={trackPath} state={navigationState} className="mt-5 inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-blue-600 to-ivy-600 px-4 py-2 text-sm font-semibold text-white">
             <ArrowLeft className="h-4 w-4" />  <UiText text={"Back"} /> </Link>
         </div>
       </div>

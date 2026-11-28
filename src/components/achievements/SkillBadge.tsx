@@ -63,7 +63,7 @@ export default function SkillBadge({ track, band, size = 120, showBand = true, s
           <radialGradient id={id('core')} cx=".42" cy=".32" r=".9"><stop stopColor="#fff" stopOpacity=".95" /><stop offset="45%" stopColor={face} /><stop offset="100%" stopColor={mid} /></radialGradient>
           <linearGradient id={id('ribbonL')} gradientUnits="userSpaceOnUse" x1="56" y1="0" x2="95.5" y2="-13.4">
             <stop offset="0" stopColor="#141c31" /><stop offset=".1" stopColor="#1d2843" /><stop offset=".1" stopColor="#f4f6fa" /><stop offset=".15" stopColor="#f4f6fa" /><stop offset=".15" stopColor="#1d2843" />
-            <stop offset=".38" stopColor="#1d2843" /><stop offset=".38" stopColor="#c81e2c" /><stop offset=".62" stopColor="#e2313e" /><stop offset=".62" stopColor="#1d2843" />
+            <stop offset=".38" stopColor="#1d2843" /><stop offset=".38" stopColor="rgb(var(--ivy-primary-600-rgb)/1)" /><stop offset=".62" stopColor="rgb(var(--ivy-primary-500-rgb)/1)" /><stop offset=".62" stopColor="#1d2843" />
             <stop offset=".85" stopColor="#1d2843" /><stop offset=".85" stopColor="#f4f6fa" /><stop offset=".9" stopColor="#f4f6fa" /><stop offset=".9" stopColor="#1d2843" /><stop offset="1" stopColor="#141c31" />
           </linearGradient>
           <linearGradient id={id('ribbonR')} gradientUnits="userSpaceOnUse" x1="140" y1="0" x2="179.5" y2="13.4" href={`#${id('ribbonL')}`} />

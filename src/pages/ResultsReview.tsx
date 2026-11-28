@@ -163,7 +163,7 @@ function ResultsReviewContent() {
   if (!result || !test) {
     return (
       <div className="flex min-h-screen items-center justify-center bg-[linear-gradient(155deg,#fff_0%,#fff5f5_55%,#fffaf8_100%)] px-4">
-        <div className="w-full max-w-xl rounded-3xl border border-red-200 bg-white p-8 text-center shadow-[0_20px_46px_rgba(220,38,38,0.16)]">
+        <div className="w-full max-w-xl rounded-3xl border border-ivy-200 bg-white p-8 text-center shadow-[0_20px_46px_rgb(var(--ivy-primary-600-rgb)/0.16)]">
           <h1 className="text-3xl font-black text-slate-900"> <UiText text={"Review Data Not Found"} /> </h1>
           <p className="mt-2 text-sm text-slate-600">
              <UiText text={"This attempt is not available right now. Open it from Results or Analyze Mistakes."} /> </p>
@@ -181,7 +181,7 @@ function ResultsReviewContent() {
 
   return (
     <div className="workspace-page ielts-review-page min-h-screen">
-      <header className="sticky top-0 z-30 border-b border-red-100 bg-white/95 backdrop-blur-md">
+      <header className="sticky top-0 z-30 border-b border-ivy-100 bg-white/95 backdrop-blur-md">
         <div className="mx-auto flex w-full max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
           <div className="flex flex-wrap items-center gap-2">
             <button type="button"
@@ -194,7 +194,7 @@ function ResultsReviewContent() {
               className="premium-back-btn-sm normal-case tracking-normal text-slate-700"
             >
                {skill === 'listening' ? <UiText text={"Listening"} /> : <UiText text={"Reading"} />} <UiText text={"Catalog"} /> </button>
-            <span className="rounded-md bg-red-600 px-3 py-1.5 text-sm font-black tracking-wide text-white">
+            <span className="rounded-md bg-ivy-600 px-3 py-1.5 text-sm font-black tracking-wide text-white">
                <UiText text={"FULL REVIEW"} /> </span>
           </div>
 
@@ -204,7 +204,7 @@ function ResultsReviewContent() {
               aria-pressed={showCorrectAnswers}
               className={`inline-flex items-center gap-2 rounded-xl border px-3 py-2 text-xs font-semibold ${
                 showCorrectAnswers
-                  ? 'border-red-300 bg-red-50 text-red-700'
+                  ? 'border-ivy-300 bg-ivy-50 text-ivy-700'
                   : 'border-slate-200 bg-white text-slate-700'
               }`}
             >
@@ -213,7 +213,7 @@ function ResultsReviewContent() {
             </button>
             <button type="button"
               onClick={startRetake}
-              className="inline-flex items-center gap-2 rounded-xl border border-red-200 bg-red-50 px-3 py-2 text-xs font-semibold text-red-700 hover:bg-red-100"
+              className="inline-flex items-center gap-2 rounded-xl border border-ivy-200 bg-ivy-50 px-3 py-2 text-xs font-semibold text-ivy-700 hover:bg-ivy-100"
             >
               <RotateCcw className="h-4 w-4" />
                <UiText text={"Re-Do Test"} /> </button>
@@ -225,7 +225,7 @@ function ResultsReviewContent() {
         <section className="surface-card p-4 sm:p-5">
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-red-600">
+              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-ivy-600">
                  <UiText text={"Worked Test Window"} /> </p>
               <h1 className="mt-1 text-2xl font-black text-slate-900 sm:text-3xl">{test.title}</h1>
               <p className="mt-1 text-sm text-slate-500">
@@ -237,7 +237,7 @@ function ResultsReviewContent() {
                 onClick={() => setSelectedPart('all')}
                 className={`rounded-xl border px-3 py-1.5 text-xs font-semibold ${
                   selectedPart === 'all'
-                    ? 'border-red-300 bg-red-100 text-red-700'
+                    ? 'border-ivy-300 bg-ivy-100 text-ivy-700'
                     : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
                 }`}
               >
@@ -248,7 +248,7 @@ function ResultsReviewContent() {
                   onClick={() => setSelectedPart(summary.partNumber)}
                   className={`rounded-xl border px-3 py-1.5 text-xs font-semibold ${
                     selectedPart === summary.partNumber
-                      ? 'border-red-300 bg-red-100 text-red-700'
+                      ? 'border-ivy-300 bg-ivy-100 text-ivy-700'
                       : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
                   }`}
                 >
@@ -271,8 +271,8 @@ function ResultsReviewContent() {
               <p className="text-[10px] font-bold uppercase tracking-[0.1em] text-slate-600"> <UiText text={"Skipped"} /> </p>
               <p className="mt-1 text-xl font-black text-slate-700">{selectedSummary.skippedAnswers}</p>
             </article>
-            <article className="rounded-xl border border-red-200 bg-white px-3 py-2">
-              <p className="text-[10px] font-bold uppercase tracking-[0.1em] text-red-700"> <UiText text={"Questions"} /> </p>
+            <article className="rounded-xl border border-ivy-200 bg-white px-3 py-2">
+              <p className="text-[10px] font-bold uppercase tracking-[0.1em] text-ivy-700"> <UiText text={"Questions"} /> </p>
               <p className="mt-1 text-xl font-black text-slate-900">{selectedSummary.totalQuestions}</p>
             </article>
           </div>
@@ -321,7 +321,7 @@ function ResultsReviewContent() {
                   tabIndex={0}
                   aria-pressed={focusedQuestionId === question.questionId}
                   className={`cursor-pointer rounded-xl border p-3 ${questionCardTone(question.status)} ${
-                    focusedQuestionId === question.questionId ? 'ring-2 ring-red-200' : ''
+                    focusedQuestionId === question.questionId ? 'ring-2 ring-ivy-200' : ''
                   }`}
                 >
                   <div className="flex items-center justify-between gap-2">

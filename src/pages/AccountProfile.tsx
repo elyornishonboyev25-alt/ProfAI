@@ -591,7 +591,7 @@ export default function AccountProfile() {
             {/* Avatar */}
             <div className="flex flex-col items-center gap-2">
               <div className="relative">
-                <div className={`${premiumMember ? 'premium-member-avatar' : ''} account-profile-avatar-frame relative isolate flex h-32 w-32 shrink-0 items-center justify-center overflow-hidden rounded-full border-[6px] border-white bg-gradient-to-br from-blue-600 to-indigo-600 text-3xl font-black text-white shadow-[0_0_0_4px_rgba(59,130,246,0.82),0_20px_44px_rgba(37,99,235,0.34)]`}>
+                <div className={`${premiumMember ? 'premium-member-avatar' : ''} account-profile-avatar-frame relative isolate flex h-32 w-32 shrink-0 items-center justify-center overflow-hidden rounded-full border-[6px] border-white bg-gradient-to-br from-blue-600 to-ivy-600 text-3xl font-black text-white shadow-[0_0_0_4px_rgba(59,130,246,0.82),0_20px_44px_rgba(37,99,235,0.34)]`}>
                   <ProfileAvatar src={avatarUrl} name={user?.fullName} alt={uiCopy("Profile")} className="profile-avatar-media--hero" />
                 </div>
                 <button
@@ -893,7 +893,7 @@ export default function AccountProfile() {
           <section id="achievements" className="account-profile-card mt-6 scroll-mt-24 surface-card p-6">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <h2 className="inline-flex items-center gap-2 text-xl font-semibold text-slate-900">
-                <Sparkles className="h-5 w-5 text-red-600" />
+                <Sparkles className="h-5 w-5 text-ivy-600" />
                  <UiText text={"Achievement badges"} /> </h2>
               <span className="soft-chip"> <UiText text={"Earned from mock / exam results"} /> </span>
             </div>
@@ -904,7 +904,7 @@ export default function AccountProfile() {
 
           <section
             id="danger"
-            className="account-profile-danger relative mt-6 scroll-mt-24 overflow-hidden rounded-[1.75rem] border border-error-200/90 bg-[linear-gradient(135deg,rgba(255,255,255,.94),rgba(254,242,242,.9))] p-5 shadow-[0_20px_48px_rgba(127,29,29,.08)] sm:p-6"
+            className="account-profile-danger relative mt-6 scroll-mt-24 overflow-hidden rounded-[1.75rem] border border-error-200/90 bg-[linear-gradient(135deg,rgba(255,255,255,.94),rgb(var(--ivy-primary-100-rgb)/0.9))] p-5 shadow-[0_20px_48px_rgb(var(--ivy-primary-800-rgb)/0.08)] sm:p-6"
           >
             <div className="pointer-events-none absolute -right-10 -top-12 h-36 w-36 rounded-full bg-blue-200/45 blur-3xl" />
             <div className="relative flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">

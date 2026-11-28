@@ -38,7 +38,7 @@ export default function AdmissionLessons() {
             </div>
           </div>
           <div className="lessons-progress-panel" role="status" aria-live="polite">
-            <ProgressRing value={progress} size={112} stroke={8} from="#e34b59" to="#b72336" trackColor="rgba(150,165,187,.22)">
+            <ProgressRing value={progress} size={112} stroke={8} from="rgb(var(--ivy-primary-500-rgb)/1)" to="rgb(var(--ivy-primary-600-rgb)/1)" trackColor="rgba(150,165,187,.22)">
               <strong className="lessons-progress-value">{progress}%</strong>
             </ProgressRing>
             <div>

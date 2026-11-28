@@ -3,8 +3,8 @@ type StickerTone = 'amber' | 'red' | 'rose' | 'emerald' | 'blue'
 
 const tones: Record<StickerTone, string> = {
   amber: 'border-amber-200 bg-amber-50 text-amber-700 shadow-[0_8px_20px_rgba(217,119,6,.1)]',
-  red: 'border-red-200 bg-red-50 text-red-700 shadow-[0_8px_20px_rgba(220,38,38,.1)]',
-  rose: 'border-rose-200 bg-rose-50 text-rose-700 shadow-[0_8px_20px_rgba(225,29,72,.1)]',
+  red: 'border-ivy-200 bg-ivy-50 text-ivy-700 shadow-[0_8px_20px_rgb(var(--ivy-primary-600-rgb)/0.1)]',
+  rose: 'border-ivy-200 bg-ivy-50 text-ivy-700 shadow-[0_8px_20px_rgb(var(--ivy-primary-600-rgb)/0.1)]',
   emerald: 'border-emerald-200 bg-emerald-50 text-emerald-700 shadow-[0_8px_20px_rgba(5,150,105,.1)]',
   blue: 'border-blue-200 bg-blue-50 text-blue-700 shadow-[0_8px_20px_rgba(37,99,235,.1)]',
 }

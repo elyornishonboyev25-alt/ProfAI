@@ -18,7 +18,7 @@ export default function LoadingSpinner({ size = 'md', className = '' }: LoadingS
       role="status"
       aria-label={uiCopy("Loading")}
     >
-      <span className="absolute inset-0 animate-spin rounded-full border-2 border-red-100 border-t-red-600" />
+      <span className="absolute inset-0 animate-spin rounded-full border-2 border-ivy-100 border-t-ivy-600" />
       {size === 'lg' ? <BrandMark size={26} /> : null}
     </span>
   )

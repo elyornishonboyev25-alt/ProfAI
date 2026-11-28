@@ -1,0 +1,248 @@
+{
+  "source": "User-provided previously generated mountain panorama sheet, 2026-11-28",
+  "sourceSha256": "74b638374235acb4d4205e2daca89b6e881f926af521adf6fd6af91ca5d1b911",
+  "columns": 6,
+  "rows": 8,
+  "images": [
+    {
+      "file": "mountain-01.webp",
+      "sourceTile": 1,
+      "sha256": "4d7842f4a2fe8f3b8853864dbefc29fb1adb2cbdeceb06f44ab29726be1b47cf"
+    },
+    {
+      "file": "mountain-02.webp",
+      "sourceTile": 3,
+      "sha256": "652ab5832e4c157117cdaf23d873f3b55d5948f76443702f747f76455927ca5d"
+    },
+    {
+      "file": "mountain-03.webp",
+      "sourceTile": 2,
+      "sha256": "e2feb26cb0c8c30edad7d72dc8db38c988abe2ac8496aa28d5baf1a7313a34e3"
+    },
+    {
+      "file": "mountain-04.webp",
+      "sourceTile": 4,
+      "sha256": "61b547f3da962e3cd9f7d4df65861a41e3dfef2b854252bb9264c0a3336198c4"
+    },
+    {
+      "file": "mountain-05.webp",
+      "sourceTile": 5,
+      "sha256": "1c51d4a8b87db70c71e85dbbc5b40a1e73b9cd7c08046ca21e4698569476a6ff"
+    },
+    {
+      "file": "mountain-06.webp",
+      "sourceTile": 6,
+      "sha256": "f58afb2cdf74a8f2f56eb791f413b3fff70c18ff45fc235bdff06ee02c89df46"
+    },
+    {
+      "file": "mountain-07.webp",
+      "sourceTile": 7,
+      "sha256": "5a9ec9ce352925bb3ebd324593adfae02b57fc6189dfdfffaa6dfffbde45c289"
+    },
+    {
+      "file": "mountain-08.webp",
+      "sourceTile": 8,
+      "sha256": "9f442bf68c55729f6574d675f0356431f32d750b1675770659b75b6c8e0e0ccf"
+    },
+    {
+      "file": "mountain-09.webp",
+      "sourceTile": 9,
+      "sha256": "b950a01dce33c1dfd5cb5c283661d0cdacfb698a63593e733edd066812109064"
+    },
+    {
+      "file": "mountain-10.webp",
+      "sourceTile": 10,
+      "sha256": "69be33528fdde471b345253e0fd08fa1e712a498c4582e3a5724cdea52c859e0"
+    },
+    {
+      "file": "mountain-11.webp",
+      "sourceTile": 11,
+      "sha256": "fded1ae232e99bb3366cc5b36033a04910fa898e55c8810b17f249e760e29744"
+    },
+    {
+      "file": "mountain-12.webp",
+      "sourceTile": 12,
+      "sha256": "5dd6a7a07ed93978d05801c813e80bb85e98f4f72c5af59e20d01e95f79406fd"
+    },
+    {
+      "file": "mountain-13.webp",
+      "sourceTile": 13,
+      "sha256": "7f4642c534c1b8783ddf94b23cbed2529010dac4dae42e73112a6e3d43860d96"
+    },
+    {
+      "file": "mountain-14.webp",
+      "sourceTile": 14,
+      "sha256": "e1dc176c2306154cff1c89ef5fc852f60020feb7971cdc3d00a2b0c4a0581648"
+    },
+    {
+      "file": "mountain-15.webp",
+      "sourceTile": 15,
+      "sha256": "efd78e064b80e10afe34ac0045cfcf913fb0021c117cee9441afb031b2b48848"
+    },
+    {
+      "file": "mountain-16.webp",
+      "sourceTile": 16,
+      "sha256": "a3db182ad6470b357983d6637fc5daf19000c38812441761d3f2e5c3afbdf3ed"
+    },
+    {
+      "file": "mountain-17.webp",
+      "sourceTile": 17,
+      "sha256": "fcf132417997b023d5f3165f062eaef73dd958b30574a0c2a460b8ab78bc2200"
+    },
+    {
+      "file": "mountain-18.webp",
+      "sourceTile": 18,
+      "sha256": "139aec5d302fc5353ec8028ec45b519eaafa4d65bab17685d56e1f845a561aa5"
+    },
+    {
+      "file": "mountain-19.webp",
+      "sourceTile": 19,
+      "sha256": "6e30f8a02627b816f220dc6f02d065fe4d2192b7e79eeec5887ba598b32a439b"
+    },
+    {
+      "file": "mountain-20.webp",
+      "sourceTile": 20,
+      "sha256": "43068a52f47cd59f1249dd3eb77babf284e89bdd466672f221a14a4654ef29b4"
+    },
+    {
+      "file": "mountain-21.webp",
+      "sourceTile": 21,
+      "sha256": "67d212752df58446f8cef340b1f4d05b189e8b949322e24c28af85091dfaf694"
+    },
+    {
+      "file": "mountain-22.webp",
+      "sourceTile": 22,
+      "sha256": "308203d51372193ebf1caa123e6b88642575ed1c0bd9d5fef27a92d7342badc0"
+    },
+    {
+      "file": "mountain-23.webp",
+      "sourceTile": 23,
+      "sha256": "232d94e97a073aa5daf9387377c0f9e029c8b1d3da4731232115dd276139d726"
+    },
+    {
+      "file": "mountain-24.webp",
+      "sourceTile": 24,
+      "sha256": "b3c4a890cc69c835e119481eff024db68c5d05ea1117dd089fc4fc6712580b89"
+    },
+    {
+      "file": "mountain-25.webp",
+      "sourceTile": 25,
+      "sha256": "144a7078a802daacf009bcd90c56611395575b0a0aa2309e2e8e44e3a2770449"
+    },
+    {
+      "file": "mountain-26.webp",
+      "sourceTile": 26,
+      "sha256": "6710dcfad2301a9c61b1c6024fa11e872a567bfe423a9b4484a8d424934d0ae9"
+    },
+    {
+      "file": "mountain-27.webp",
+      "sourceTile": 27,
+      "sha256": "58a077bc0d9f84320b43718b4fe7dd232fec7f51183389471293d69c72a0c594"
+    },
+    {
+      "file": "mountain-28.webp",
+      "sourceTile": 28,
+      "sha256": "83bece7caa20c6874349944bf226c0d796e471f70832426b875ee53e0fa7e927"
+    },
+    {
+      "file": "mountain-29.webp",
+      "sourceTile": 29,
+      "sha256": "4d3497f309f6c634ae969af2865c3599071dfdad5d0911f5eafc48c6d7632674"
+    },
+    {
+      "file": "mountain-30.webp",
+      "sourceTile": 30,
+      "sha256": "838ae8dad7111cfef658222c66eebd9e727ad930372bb6a6819872a7dbfd5fd6"
+    },
+    {
+      "file": "mountain-31.webp",
+      "sourceTile": 31,
+      "sha256": "ee4d603cc371b71134f67476749f7f0e67140c88a829819b3f07ee40d4448fb0"
+    },
+    {
+      "file": "mountain-32.webp",
+      "sourceTile": 32,
+      "sha256": "9046044a68fcfc7cbcd130f66840ed8282d718f3cf5c32f12d96ec4509324244"
+    },
+    {
+      "file": "mountain-33.webp",
+      "sourceTile": 33,
+      "sha256": "b17df41a57e3bc3b7e659077064db079472127712f7ee1864a74dcaa2e8ff14d"
+    },
+    {
+      "file": "mountain-34.webp",
+      "sourceTile": 34,
+      "sha256": "5177bf80cc225cacc6a2bd8e4bb251f884661f50eebf96baa0953793588320a6"
+    },
+    {
+      "file": "mountain-35.webp",
+      "sourceTile": 35,
+      "sha256": "46a052c24527aa3d1a0a63c9550553b8c122cd9fc0195c97f20ffe5a2cd40c2c"
+    },
+    {
+      "file": "mountain-36.webp",
+      "sourceTile": 36,
+      "sha256": "9addabe48cdc04f50506dd457e7125f95c9b0089fac779251edb2107f36c3fd5"
+    },
+    {
+      "file": "mountain-37.webp",
+      "sourceTile": 37,
+      "sha256": "5a21b5e919582f0fbe7299be77fac517b693901dc66eecd8dd20b6f24760d971"
+    },
+    {
+      "file": "mountain-38.webp",
+      "sourceTile": 38,
+      "sha256": "da506d491910787854c791197b88888c04ae42cb97f3026112faf5da00742020"
+    },
+    {
+      "file": "mountain-39.webp",
+      "sourceTile": 39,
+      "sha256": "c5110b64d161043b794bdbd2757d92b251ae8bf73957913992ae81720488f123"
+    },
+    {
+      "file": "mountain-40.webp",
+      "sourceTile": 40,
+      "sha256": "feb19e92dfb9608f136079980f221fa0b5f37d1147242d5a6522ca41c52de157"
+    },
+    {
+      "file": "mountain-41.webp",
+      "sourceTile": 41,
+      "sha256": "0c397e360533dd2f1d37c1af405ad12818c7e42aae24550384efff07613eaf05"
+    },
+    {
+      "file": "mountain-42.webp",
+      "sourceTile": 42,
+      "sha256": "12df7c08d9561ac2897bfc44a37eb9adbb1da72798ca325bc501839904aa4a26"
+    },
+    {
+      "file": "mountain-43.webp",
+      "sourceTile": 43,
+      "sha256": "b51467088f82abfea9352b4a7829456bf0202f4d439ad77a8329dced2bf498b9"
+    },
+    {
+      "file": "mountain-44.webp",
+      "sourceTile": 44,
+      "sha256": "d1dc2db2117ddf40a91c0a9543c484abbbc1435c64e080ce3a3fed1fb331418d"
+    },
+    {
+      "file": "mountain-45.webp",
+      "sourceTile": 45,
+      "sha256": "5f934d2a70e833868499a90dcb65c216491052da256b330a5af36763d346b618"
+    },
+    {
+      "file": "mountain-46.webp",
+      "sourceTile": 46,
+      "sha256": "fe21f239f8bc9aa371d400918141666e9ca75ce9197a76e7c17a5db32b71853e"
+    },
+    {
+      "file": "mountain-47.webp",
+      "sourceTile": 47,
+      "sha256": "34d9f350d85335779e1bf9577f6469fe2673033cb6078b41bcf2f90b87bcef3d"
+    },
+    {
+      "file": "mountain-48.webp",
+      "sourceTile": 48,
+      "sha256": "b523e61593d6a993931c201427291780e6b2b9311df99261c7287f3a314491cd"
+    }
+  ]
+}

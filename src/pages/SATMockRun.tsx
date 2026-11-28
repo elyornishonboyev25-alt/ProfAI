@@ -1,4 +1,5 @@
 import { useCopy } from '@/i18n/interface'
+import { hasSATCountdown } from '@/features/sat/configuration'
 import { isSATLeaderboardEligible } from '@/features/sat/leaderboardEligibility'
 import AttemptEntryBoundary from '@/components/tests/AttemptEntryBoundary'
 import ConfirmDialog from '@/components/common/ConfirmDialog'
@@ -331,7 +332,7 @@ function SATMockRunContent() {
       return
     }
     if (
-      attempt.mode !== 'exam' ||
+      !hasSATCountdown(attempt) ||
       attempt.pausedModuleSeconds !== undefined
     ) return
     if (attempt.sectionBreak) {

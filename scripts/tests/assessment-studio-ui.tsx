@@ -45,7 +45,9 @@ export async function run() {
     assert.deepEqual(saved.correctedAssessment, evaluation.correctedAssessment)
     assert.equal(saved.assessment?.model, evaluation.assessment?.model)
     await render(<WritingReviewWorkbench evaluation={{ ...evaluation, correctedAssessment: undefined }} original={original} />)
-    assert.ok(host.textContent?.includes('predates separate corrected-text scoring'))
+    assert.ok(host.textContent?.includes('one assessment of your original response'))
+    assert.equal(host.querySelectorAll('.assessment-comparison strong').length, 1)
+    assert.equal(host.textContent?.includes('With these corrections'), false)
 
     const history = [{ role: 'examiner' as const, text: 'What do you enjoy?' }, { role: 'candidate' as const, text: 'I like read books.' }, { role: 'examiner' as const, text: 'Where do you read?' }, { role: 'candidate' as const, text: 'At home.' }]
     const speaking = { overallBand: 6, fluencyBand: 6, lexicalBand: 6, grammarBand: 6, pronunciationBand: 6, summary: 'Audio estimate.', strengths: [], weaknesses: [], improvementPriorities: [], source: 'ai' as const, assessmentMode: 'audio' as const, stats: analyseTranscript('I like read books. At home.', 10), improvedAnswers: history.filter(turn => turn.role === 'candidate').map((turn, answerIndex) => ({ answerIndex, original: turn.text, improved: `Improved ${turn.text}` })), answerFeedback: [{ answerIndex: 0, summary: 'Check the verb pattern.', corrections: [{ original: 'like read', corrected: 'like reading', explanation: 'Use the gerund after like here.' }] }, { answerIndex: 1, summary: 'Natural short answer.', corrections: [] }], pronunciationTargets: [] }

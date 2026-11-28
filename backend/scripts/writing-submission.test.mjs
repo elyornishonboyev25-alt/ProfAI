@@ -4,11 +4,12 @@ process.env.NODE_ENV = 'test'
 process.env.DATABASE_URL = 'postgresql://test:test@localhost:5432/test'
 process.env.ACCESS_TOKEN_SECRET = 'writing-queue-test-access-0000'
 process.env.REFRESH_TOKEN_SECRET = 'writing-queue-test-refresh-000'
-for (const key of ['GEMINI_API_KEY', 'GEMINI_API_KEY_2', 'GEMINI_API_KEY_3', 'GEMINI_API_KEY_4', 'GEMINI_API_KEY_5', 'OPENAI_API_KEY', 'HF_ACCESS_TOKEN']) process.env[key] = ''
+for (const key of ['GEMINI_API_KEY', 'GEMINI_API_KEY_2', 'GEMINI_API_KEY_3', 'GEMINI_API_KEY_4', 'GEMINI_API_KEY_5', 'OPENAI_API_KEY', 'HF_ACCESS_TOKEN', 'VERTEX_WRITING_PROJECT_ID']) process.env[key] = ''
 const { prisma } = await import('../dist/lib/prisma.js')
 const { env } = await import('../dist/config/env.js')
 const { AiGenerationError, geminiFailure } = await import('../dist/services/aiProvider.service.js')
 const { submitWriting, getWritingSubmission, drainWritingSubmissions, writingRetry } = await import('../dist/services/writingSubmission.service.js')
+const { validateWritingAssessment } = await import('../dist/services/writingAssessment.service.js')
 
 const input = { taskType: 'task2', prompt: 'Why is learning English useful?', response: 'These student learns English. They practise every day because English helps them communicate with people from different countries and gives them access to useful information about the world.' }
 const feedback = { taskAchievement: 'The position is clear but needs development.', coherenceCohesion: 'The ideas progress logically.', lexicalResource: 'Vocabulary is appropriate.', grammaticalRange: 'Agreement needs correction.' }
@@ -67,29 +68,21 @@ test('zero quota waits for configuration without fabricating a band or losing th
   assert.equal((await getWritingSubmission('student-a', submitted.id)).result, undefined)
 })
 
-test('a corrected-score outage resumes from the original checkpoint, including after an expired worker lease', async t => {
+test('a complete single-pass checkpoint finishes after an expired lease without another paid model call', async t => {
   const rows = database(t)
-  let originals = 0, corrected = 0, available = false
-  t.mock.method(globalThis, 'fetch', async (_url, options) => {
-    const sent = JSON.parse(JSON.parse(options.body).contents[0].parts[0].text)
-    if (sent.response === input.response) originals++
-    else { corrected++; if (!available) return Response.json({ error: { message: 'limit: 0' } }, { status: 429 }) }
-    return Response.json({ candidates: [{ content: { parts: [{ text: JSON.stringify(result) }] } }] })
-  })
+  let requests = 0
+  t.mock.method(globalThis, 'fetch', async () => { requests++; throw new Error('A saved checkpoint must not be regraded') })
   const job = await submitWriting('student-a', input)
-  await drainWritingSubmissions()
-  await until(() => rows.get(job.id).status === 'WAITING_CONFIGURATION')
   const row = rows.get(job.id)
-  assert.equal(row.checkpoint.assessment.overallBand, 6)
-  assert.equal(row.result, null, 'The original is not presented as a complete two-score report')
-  available = true
-  Object.assign(row, { status: 'PROCESSING', lockToken: 'dead-process', leaseUntil: new Date(0) })
+  Object.assign(row, { status: 'PROCESSING', lockToken: 'dead-process', leaseUntil: new Date(0), checkpoint: {
+    assessment: validateWritingAssessment(JSON.stringify(result), input.response), provider: 'vertex', model: 'claude-sonnet-5-5',
+  } })
   await Promise.all([drainWritingSubmissions(), drainWritingSubmissions()])
   await until(() => row.status === 'COMPLETED')
-  assert.equal(originals, 1, 'A restart must not pay for the original assessment again')
-  assert.equal(corrected, 2)
+  assert.equal(requests, 0)
   assert.equal(row.result.correctedVersion, input.response.replace('These student learns', 'These students learn'))
-  assert.equal(row.result.correctedAssessment.overallBand, 6)
+  assert.equal(row.result.correctedAssessment, undefined)
+  assert.equal(row.result.assessment.model, 'claude-sonnet-5-5')
   assert.equal(row.lockToken, null)
 })
 

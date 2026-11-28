@@ -4,7 +4,7 @@ process.env.NODE_ENV = 'test'
 process.env.DATABASE_URL = 'postgresql://test:test@localhost:5432/test'
 process.env.ACCESS_TOKEN_SECRET = 'writing-test-access-secret-000'
 process.env.REFRESH_TOKEN_SECRET = 'writing-test-refresh-secret-000'
-for (const key of ['GEMINI_API_KEY', 'GEMINI_API_KEY_2', 'GEMINI_API_KEY_3', 'GEMINI_API_KEY_4', 'GEMINI_API_KEY_5', 'OPENAI_API_KEY', 'HF_ACCESS_TOKEN']) process.env[key] = ''
+for (const key of ['GEMINI_API_KEY', 'GEMINI_API_KEY_2', 'GEMINI_API_KEY_3', 'GEMINI_API_KEY_4', 'GEMINI_API_KEY_5', 'OPENAI_API_KEY', 'HF_ACCESS_TOKEN', 'VERTEX_WRITING_PROJECT_ID']) process.env[key] = ''
 const { validateWritingAssessment, writingRequestSchema, assessWriting } = await import('../dist/services/writingAssessment.service.js')
 const { coachPreferencesSchema, assistantContextSchema, buildCoachPrompt, coachPersonality, parseAssistantReply } = await import('../dist/services/assistantPolicy.js')
 const { voiceInstructions } = await import('../dist/services/realtimeCoach.service.js')
@@ -54,7 +54,7 @@ test('the same personality and teaching approach reach text and voice; examinati
   assert.doesNotMatch(coachPersonality(exam), /opted into mild banter/)
 })
 
-test('Writing uses Gemini Pro, deep reasoning and an independent blind corrected-text assessment', async (t) => {
+test('Writing returns original bands, reasons and grounded corrections in one model response', async (t) => {
   const originalUsage = prisma.aiUsageEvent.create
   env.GEMINI_API_KEY = 'fake-writing-key'
   prisma.aiUsageEvent.create = async ({ data }) => data
@@ -81,15 +81,17 @@ test('Writing uses Gemini Pro, deep reasoning and an independent blind corrected
     return Response.json({ candidates: [{ content: { parts: [{ text: JSON.stringify(output) }] } }] })
   })
   const checked = await assessWriting('test-user', { taskType: 'task1', prompt: 'Describe the chart.', response, visualContext: '2000: 10; 2010: 20' })
-  assert.equal(requests.length, 2)
+  assert.equal(requests.length, 1)
   assert.equal(checked.overallBand, 6)
-  assert.equal(checked.correctedAssessment.overallBand, 6.5)
+  assert.equal(checked.correctedAssessment, undefined)
+  assert.deepEqual(checked.criterionFeedback, result.criterionFeedback)
+  assert.equal(checked.assessment.analysisVersion, 'single-pass-v1')
   assert.equal(checked.correctedVersion, response.replace('These student learns', 'These students learn'), 'Model rewrites cannot silently replace the corrected original')
   assert.equal(checked.xpAwarded, 60, 'Corrected potential never inflates original rewards')
   assert.equal(checked.assessment.model, 'gemini-3.1-pro-preview')
 })
 
-test('Writing retries incomplete originals and tolerates a provider rejecting the response schema', async (t) => {
+test('Writing tolerates a provider rejecting the response schema without a second grading pass', async (t) => {
   const originalUsage = prisma.aiUsageEvent.create
   env.GEMINI_API_KEY = 'fake-writing-key'
   prisma.aiUsageEvent.create = async ({ data }) => data
@@ -101,12 +103,11 @@ test('Writing retries incomplete originals and tolerates a provider rejecting th
     const body = JSON.parse(options.body)
     assert.equal(body.generationConfig.responseMimeType, 'application/json')
     if (calls === 1) return Response.json({ error: {} }, { status: 400 })
-    if (calls === 2) { assert.equal(body.generationConfig.responseSchema, undefined); return Response.json({ candidates: [{ content: { parts: [{ text: '{}' }] } }] }) }
-    const output = calls === 3 ? result : { ...result, grammaticalRange: 7 }
-    return Response.json({ candidates: [{ content: { parts: [{ text: JSON.stringify(output) }] } }] })
+    assert.equal(body.generationConfig.responseSchema, undefined)
+    return Response.json({ candidates: [{ content: { parts: [{ text: JSON.stringify(result) }] } }] })
   })
   assert.equal((await assessWriting('test-user', { taskType: 'task2', prompt: 'Discuss practice.', response })).overallBand, 6)
-  assert.equal(calls, 4)
+  assert.equal(calls, 2, 'Only the rejected request is retried; a successful result is never regraded')
 })
 
 test('assessment failures never silently downgrade to Flash, OpenAI or a fabricated potential band', async (t) => {
@@ -153,7 +154,7 @@ test('an unchanged corrected text retains the same band without a redundant mode
   })
   const checked = await assessWriting('test-user', { taskType: 'task2', prompt: 'Discuss practice.', response })
   assert.equal(checked.correctedVersion, response)
-  assert.equal(checked.correctedAssessment.overallBand, checked.overallBand)
+  assert.equal(checked.correctedAssessment, undefined)
   assert.equal(calls, 1)
 })
 

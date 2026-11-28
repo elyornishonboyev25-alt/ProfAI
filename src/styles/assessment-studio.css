@@ -19,6 +19,9 @@
   gap: 8px;
   padding: 24px 28px 18px
 }
+.assessment-comparison.assessment-comparison--single {
+  grid-template-columns: minmax(0, 1fr);
+}
 .assessment-comparison>div {
   display: grid;
   grid-template-columns: 38px 1fr;
@@ -122,6 +125,7 @@
   margin: 0
 }
 .assessment-edit {
+  font-weight: 650;
   box-decoration-break: clone;
   -webkit-box-decoration-break: clone
 }

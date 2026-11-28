@@ -49,6 +49,10 @@ const envSchema = z.object({
   GEMINI_ASSESSMENT_FALLBACK_MODELS: z.string().default(''),
   OPENAI_ASSESSMENT_MODEL: z.string().trim().default(''),
   HF_ASSESSMENT_MODEL: z.string().trim().default(''),
+  // A project opts Writing into Sonnet only; other AI features keep their providers.
+  VERTEX_WRITING_PROJECT_ID: z.string().trim().default(''),
+  VERTEX_WRITING_LOCATION: z.enum(['global', 'us', 'eu']).default('global'),
+  VERTEX_WRITING_CREDENTIALS_JSON: z.string().default(''),
   WRITING_WORKER_CONCURRENCY: z.coerce.number().int().min(1).max(16).default(2),
   GEMINI_TTS_MODEL: z.string().default('gemini-3.8-flash-tts'),
   GEMINI_LIVE_MODEL: z.string().trim().min(1).default('gemini-3.8-live'),
@@ -97,10 +101,11 @@ const hasGeminiKey = [
 if (
   env.NODE_ENV === 'production' &&
   !hasGeminiKey &&
+  !env.VERTEX_WRITING_PROJECT_ID &&
   !env.OPENAI_API_KEY.trim() &&
   !env.HF_ACCESS_TOKEN.trim()
 ) {
-  throw new Error('At least one backend AI provider key is required in production.')
+  throw new Error('At least one backend AI provider must be configured in production.')
 }
 
 export const isProduction = env.NODE_ENV === 'production'

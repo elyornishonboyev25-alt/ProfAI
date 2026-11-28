@@ -31,7 +31,7 @@ export interface WritingEvaluation {
   correctedVersion: string
   improvedVersion?: string
   correctedAssessment?: { overallBand: number; taskAchievement: number; coherenceCohesion: number; lexicalResource: number; grammaticalRange: number; criterionFeedback: NonNullable<WritingEvaluation['criterionFeedback']>; summary: string }
-  assessment?: { provider: string; model: string; correctedModel?: string; assessedAt: string; rubricVersion: string }
+  assessment?: { provider: string; model: string; correctedModel?: string; assessedAt: string; rubricVersion: string; analysisVersion?: string }
   xpAwarded: number
 }
 

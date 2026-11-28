@@ -6,6 +6,11 @@ OpenAI or Hugging Face credentials.
 
 ## Provider order
 
+When `VERTEX_WRITING_PROJECT_ID` is set, Writing alone uses Claude Sonnet 5.5
+through Vertex AI, without silently changing assessors on failure. It returns
+bands, reasons and corrections in a single assessment. See
+[Vertex Writing setup](VERTEX_WRITING.md) for backend-only credentials and access.
+
 The backend tries providers in this order:
 
 1. Gemini, rotating through configured models and keys.

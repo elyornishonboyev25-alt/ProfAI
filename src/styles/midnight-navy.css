@@ -1,5 +1,13 @@
 /* ivyGoo's material foundation. Semantic red, green and medal gold stay independent. */
 :root {
+  --ivy-arctic-700: #254c80;
+  --ivy-arctic-600: #37659c;
+  --ivy-arctic-500: #527eb5;
+  --ivy-arctic-400: #7ea4d4;
+  --ivy-arctic-300: #a9c3e5;
+  --ivy-arctic-200: #ceddf1;
+  --ivy-arctic-100: #e4ebf8;
+  --ivy-arctic-50: #f1f5fc;
   --ivy-primary-50-rgb: 241 245 252;
   --ivy-primary-100-rgb: 228 235 248;
   --ivy-primary-200-rgb: 206 219 240;
@@ -18,11 +26,11 @@
   --ivy-navy-700: #263b53;
   --ivy-navy-600: #354e6b;
   --ivy-navy-500: #425b76;
-  --ivy-blue-700: #254c80;
-  --ivy-blue-600: #37659c;
-  --ivy-blue-500: #527eb5;
-  --ivy-blue-400: #7ea4d4;
-  --ivy-blue-300: #a9c3e5;
+  --ivy-blue-700: var(--ivy-arctic-700);
+  --ivy-blue-600: var(--ivy-arctic-600);
+  --ivy-blue-500: var(--ivy-arctic-500);
+  --ivy-blue-400: var(--ivy-arctic-400);
+  --ivy-blue-300: var(--ivy-arctic-300);
   --ivy-background: #e4ebf8;
   --ivy-background-light: #f1f5fc;
   --ivy-background-medium: #dce5f5;
@@ -55,11 +63,11 @@
   --ivy-elevated: linear-gradient(155deg, #fffffff2, #edf3fcdf);
   --ivy-control: linear-gradient(145deg, #ffffffb8, #eff5ff8f);
   --ivy-navy-material:
-    radial-gradient(ellipse at 18% 0%, #a7c7ed3d, transparent 55%),
-    linear-gradient(155deg, #425b76, #263b53 30%, #152236 65%, #101a2b);
+    radial-gradient(ellipse at 18% 0%, #7eaee75c, transparent 60%),
+    linear-gradient(155deg, #425f89, #263f66 30%, #152d50 65%, #101a2b);
   --ivy-navy-panel:
-    radial-gradient(ellipse at 10% 0%, #91b4e040, transparent 55%),
-    linear-gradient(145deg, #3a567a, #263f60 35%, #172c49 70%, #101e34);
+    radial-gradient(ellipse at 10% 0%, #91b4e054, transparent 55%),
+    linear-gradient(145deg, #3b6094, #294a7a 35%, #19365e 70%, #101e34);
   --ivy-progress: linear-gradient(90deg, #152236, #37659c, #7ea4d4);
   --ivy-shadow: inset 0 1px 1px #fffffff2, inset 0 -1px 2px #ffffff40, 0 8px 24px #233b6112, 0 18px 48px #233b610d;
   --ivy-shadow-hover: inset 0 1px 1px #fff, 0 12px 30px #233b611c, 0 22px 48px #233b6112;
@@ -251,19 +259,19 @@ html body .app-shell.app-shell :is(.liquid-sidebar .liquid-nav-item.is-current, 
   background: var(--ivy-navy-material); box-shadow: var(--ivy-shadow-navy);
 }
 html body .app-shell.app-shell .liquid-nav-item.is-current svg { color: inherit; }
-html body .app-shell.app-shell .profai-dashboard.dashboard-material .dashboard-target-card {
+html body .app-shell.app-shell .profai-dashboard .dashboard-target-card {
   color: var(--ivy-text-inverse); border-color: #b5cff299;
   background: var(--ivy-navy-panel); box-shadow: inset 0 2px 3px #ffffff2e, 0 12px 32px #172c492e;
 }
-html body .app-shell.app-shell .profai-dashboard.dashboard-material .dashboard-target-card::before {
+html body .app-shell.app-shell .profai-dashboard .dashboard-target-card::before {
   background: linear-gradient(125deg, #ffffff1f, transparent 35% 65%, #ffffff08);
   pointer-events: none;
 }
-html body .app-shell.app-shell .profai-dashboard.dashboard-material .dashboard-progress-orbit {
+html body .app-shell.app-shell .profai-dashboard .dashboard-progress-orbit {
   background: #ffffff0d; border-color: #ffffff38; box-shadow: inset 0 2px 8px #08122233, 0 1px 0 #ffffff2e;
 }
 html body .app-shell.app-shell .profai-dashboard .dashboard-target-card .dashboard-target-cta {
-  color: var(--ivy-navy-900); background: var(--ivy-control); border-color: #ffffffa6;
+  color: var(--ivy-navy-900); background: linear-gradient(145deg, #fff, #eef4ff); border-color: #ffffffa6;
   box-shadow: inset 0 1px 0 #fff, 0 5px 12px #08122226;
 }
 html body .app-shell.app-shell .profai-dashboard .dashboard-target-card .dashboard-target-cta svg { color: inherit; }
@@ -311,6 +319,7 @@ html body .app-shell.app-shell :where(button, a, input, textarea, select, summar
 html body .app-shell.app-shell :is(.ui-action-danger, .flow-button.is-danger) { color: #fff; background: var(--ivy-error); border-color: var(--ivy-error); }
 
 @media (max-width: 768px) { :root { --ivy-blur-card: none; --ivy-blur-nav: blur(16px); --ivy-blur-elevated: blur(18px); } }
+@media (min-width: 1280px) { html body .app-shell.app-shell .liquid-sidebar:not(.liquid-sidebar-collapsed) { width: 288px; } }
 html[data-effects='reduced'] { --ivy-blur-card: none; --ivy-blur-nav: none; --ivy-blur-elevated: none; --ivy-frost: linear-gradient(145deg, #f1f5fc, #dce5f5); }
 @media (prefers-reduced-motion: reduce) {
   .app-shell :is(button, a, input, textarea, select, summary), .ivy-progress-fill { transition: none !important; }

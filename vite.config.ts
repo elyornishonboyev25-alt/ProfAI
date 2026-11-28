@@ -10,7 +10,7 @@ export default defineConfig({
     VitePWA({
       registerType: 'prompt',
       injectRegister: 'script-defer',
-      includeAssets: ['logo.svg', 'favicon.svg', 'apple-touch-icon.png', 'brand/*.svg', 'brand/*.png', 'ivygoo-icon-*.png'],
+      includeAssets: ['logo.svg', 'favicon.svg', 'favicon.ico', 'favicon-*.png', 'apple-touch-icon.png', 'brand/*.svg', 'brand/ivygoo-logo*.png', 'icon-*.png', 'ivygoo-icon-*.png'],
       workbox: {
         // HTML must always come from the server. Precaching index.html can leave
         // an older deployment pointing at JavaScript chunks that no longer
@@ -38,8 +38,9 @@ export default defineConfig({
         background_color: '#e4ebf8',
         display: 'standalone',
         icons: [
-          { src: '/ivygoo-icon-192.png?v=20261027', sizes: '192x192', type: 'image/png', purpose: 'any maskable' },
-          { src: '/ivygoo-icon-512.png?v=20261027', sizes: '512x512', type: 'image/png', purpose: 'any maskable' },
+          { src: '/icon-192x192.png?v=20261128-arctic', sizes: '192x192', type: 'image/png', purpose: 'any' },
+          { src: '/icon-512x512.png?v=20261128-arctic', sizes: '512x512', type: 'image/png', purpose: 'any' },
+          { src: '/icon-maskable-512x512.png?v=20261128-arctic', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
         ]
       }
     })

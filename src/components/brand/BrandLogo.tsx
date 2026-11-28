@@ -20,7 +20,7 @@ type BrandLockupProps = {
   iconSize?: number
 }
 
-// The official horizontal artwork has a transparent canvas and its own viewBox.
+// Arctic variants retain the original artwork's canvas and container size.
 export function BrandLogo({ height = 48, className }: BrandLogoProps) {
   return (
     <span
@@ -31,7 +31,7 @@ export function BrandLogo({ height = 48, className }: BrandLogoProps) {
     >
       <img
         className="brand-logo-artwork"
-        src="/brand/ivygoo-horizontal.svg"
+        src="/brand/ivygoo-logo.svg?v=20261128-arctic"
         width={844}
         height={310}
         alt=""
@@ -39,12 +39,13 @@ export function BrandLogo({ height = 48, className }: BrandLogoProps) {
         decoding="async"
         draggable={false}
       />
+      <img className="brand-logo-artwork brand-logo-artwork--light" src="/brand/ivygoo-logo-light.svg?v=20261128-arctic" width={844} height={310} alt="" aria-hidden="true" decoding="async" draggable={false} />
     </span>
   )
 }
 
 export function BrandMark({ size = 44, className }: BrandMarkProps) {
-  return <img src="/logo.svg?v=20261027" width={size} height={size} alt="" aria-hidden="true" className={cn('brand-mark inline-block shrink-0 object-contain', className)} />
+  return <img src="/brand/ivygoo-symbol.svg?v=20261128-arctic" width={size} height={size} alt="" aria-hidden="true" className={cn('brand-mark inline-block shrink-0 object-contain', className)} />
 }
 
 export function BrandLockup({

@@ -110,7 +110,7 @@ The supplied attachment contained the written brief, but no reference images wer
 
 Pre-existing and concurrent unrelated workspace edits are preserved. For overlapping files, only matching presentation changes were reconstructed against HEAD; unrelated user changes and untracked legacy theme files are not included in this commit.
 
-The completed task is committed locally. A normal push to `origin/main` was rejected as non-fast-forward. Fetching showed diverged histories with additional unrelated changes on both sides. No force push, branch reset or broad merge was performed; publication remains blocked by that divergence.
+The initial normal push was rejected because branch histories diverged. Publication was subsequently prepared by replaying only the two design commits onto the latest remote main in an isolated checkout, retaining remote functionality and excluding unrelated local history. This avoids force pushing or changing the original working files.
 
 ## Files created or modified for this task
 

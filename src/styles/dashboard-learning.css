@@ -2,3 +2,39 @@
 .profai-dashboard .dashboard-entrance-learning > div:first-child {
   padding-inline: 1rem;
 }
+
+/* The approved dashboard keeps its existing three columns and real data.
+   Align the desktop density with the reference; compact breakpoints stay intact. */
+@media (min-width: 1280px) {
+  html body .app-shell.app-shell.app-shell-dashboard .workspace-toolbar {
+    position: absolute; z-index: 40; top: 20px; right: 176px;
+    min-height: 44px; padding: 0;
+  }
+  html body .app-shell.app-shell .profai-dashboard { padding-top: 16px; }
+  html body .app-shell.app-shell .profai-dashboard .dashboard-main-shell { padding-top: 0; }
+  html body .app-shell.app-shell .profai-dashboard .dashboard-target-card {
+    display: flex; flex-direction: column; min-height: 540px;
+  }
+  html body .app-shell.app-shell .profai-dashboard .dashboard-target-card > div:nth-last-of-type(1) { margin-top: auto; }
+  html body .app-shell.app-shell .profai-dashboard .dashboard-progress-orbit {
+    width: min(220px, 100%); height: auto; aspect-ratio: 1; margin: 22px auto;
+  }
+  html body .app-shell.app-shell .profai-dashboard .dashboard-stat-card { min-height: 132px; padding: 14px; }
+  html body .app-shell.app-shell .profai-dashboard .dashboard-stat-label { min-height: 0; margin-top: 8px; font-size: 11px; line-height: 1.35; }
+  html body .app-shell.app-shell .profai-dashboard .dashboard-stat-value { margin-top: 3px; }
+  html body .app-shell.app-shell .profai-dashboard .dashboard-stat-note { margin-top: 4px; }
+  html body .app-shell.app-shell .profai-dashboard .dashboard-stat-icon { width: 34px; height: 34px; }
+  html body .app-shell.app-shell .profai-dashboard .dashboard-activity .h-52 { height: 164px; }
+  html body .app-shell.app-shell .profai-dashboard .dashboard-learning-card h3 { font-size: 18px; }
+  html body .app-shell.app-shell .profai-dashboard .dashboard-learning-card > p { font-size: 12px; }
+  html body .app-shell.app-shell .profai-dashboard .dashboard-learning-card > div:first-child > span:last-child {
+    border: 1px solid #fff; border-radius: 999px; padding: 3px 8px;
+    color: var(--ivy-blue-700); background: #e5efff; font-size: 12px; line-height: 1.2;
+  }
+}
+@media (min-width: 1280px) and (max-width: 1439px) {
+  html body .app-shell.app-shell.app-shell-dashboard .workspace-toolbar { position: static; min-height: 58px; padding: 16px 36px 0; }
+}
+html body .app-shell.app-shell .profai-dashboard #dashboardBars stop:first-child { stop-color: #183c70; }
+html body .app-shell.app-shell .profai-dashboard #dashboardBars stop:nth-child(2) { stop-color: #37659c; }
+html body .app-shell.app-shell .profai-dashboard #dashboardBars stop:last-child { stop-color: #9dbce6; }

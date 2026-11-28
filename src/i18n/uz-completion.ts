@@ -1,5 +1,7 @@
 /** Interface strings that are not in the original Uzbek catalog. */
 export const uzbekCompletion: Record<string, string> = {
+  'Passage': 'Matn',
+  'Untimed': 'Vaqt cheklovisiz',
   'Nature sounds': 'Tabiat sadolari',
   'Quiet stream at night': 'Tungi sokin suv shildirashi',
   'Moving to Module 2': '2-modulga o‘tilmoqda',

@@ -1,4 +1,3 @@
-import UiText from '@/components/common/UiText'
 import LandingPlans from '@/features/billing/LandingPlans'
 import { type CSSProperties, type ReactNode, useEffect, useRef, useState } from 'react'
 import { motion, useInView, useMotionValue, useReducedMotion, useSpring } from 'framer-motion'
@@ -6,12 +5,10 @@ import { useNavigate } from 'react-router-dom'
 import Lenis from 'lenis'
 import 'lenis/dist/lenis.css'
 import { useTranslation } from 'react-i18next'
-import { ArrowRight, ArrowUpRight, Check, ChevronDown, Menu, Send, ShieldCheck, Sparkles, X } from 'lucide-react'
-import { BrandLogo } from '@/components/brand/BrandLogo'
+import { ArrowRight, ArrowUpRight, ChevronDown, Menu, Send, ShieldCheck, Sparkles, X } from 'lucide-react'
 import LanguageSelector from '@/components/layout/LanguageSelector'
 import GoogleOneTap from '@/components/auth/GoogleOneTap'
 import Testimonials from '@/components/landing/Testimonials'
-import { SilverIeltsObject, SilverSatObject } from '@/components/landing/SilverObjects'
 import { tourFeatures, type Copy, type TourFeature } from '@/components/landing/productTour'
 import { useCopy } from '@/i18n/interface'
 import '@/styles/landing-arena.css'
@@ -76,47 +73,27 @@ function BrowserFrame({ src, alt, address, className = '', children, eager = fal
   </div>
 }
 
-function Hero({ onStart, onExplore }: { onStart: () => void; onExplore: () => void }) {
+function Hero() {
   const t = useLandingText()
-  const navigate = useNavigate()
-  const reducedMotion = useReducedMotion()
-  const rise = (delay: number) => reducedMotion ? {} : { initial: { opacity: 0, y: 26 }, animate: { opacity: 1, y: 0 }, transition: { duration: .8, delay, ease: EASE } }
   return <Screen id="top" label={t(['Home', 'Bosh sahifa', 'Главная'])} className="lx-hero">
-    <div className="lx-hero-grid">
-      <picture className="lx-hero-scene" aria-hidden="true">
-        <source media="(max-width: 640px)" srcSet="/assets/landing/penguin-mountain-hero-960.jpg" />
-        <img src="/assets/landing/penguin-mountain-hero.jpg" alt="" width={1672} height={941} loading="eager" fetchPriority="high" decoding="async" draggable={false} />
-      </picture>
-      <div className="lx-hero-copy">
-        <motion.span className="lx-kicker lx-kicker-spaced" {...rise(0)}>{t(['PREPARE WITH PURPOSE', 'MAQSAD BILAN TAYYORLANING', 'ГОТОВЬТЕСЬ С ЦЕЛЬЮ'])}</motion.span>
-        <motion.h1 {...rise(.08)}>{t(['Your next score.', 'Keyingi balingiz.', 'Ваш следующий балл.'])}<br />{t(['Your next', 'Keyingi', 'Ваша следующая'])} <em>{t(['chapter.', 'bosqichingiz.', 'глава.'])}</em></motion.h1>
-        <motion.p {...rise(.16)}>{t(['IELTS and SAT preparation, in one clear workspace.', 'IELTS va SATga tayyorgarlik — bitta qulay platformada.', 'Подготовка к IELTS и SAT — в одном понятном пространстве.'])}</motion.p>
-        <motion.div className="lx-hero-actions" {...rise(.24)}>
-          <button type="button" className="lx-btn lx-btn-red" onClick={onStart}>{t(['Start free', 'Bepul boshlash', 'Начать бесплатно'])} <ArrowRight size={19} /></button>
-          <button type="button" className="lx-btn lx-btn-glass" onClick={onExplore}>{t(['Explore IELTS & SAT', 'IELTS va SATni ko‘rish', 'Смотреть IELTS и SAT'])} <ArrowRight size={19} /></button>
-        </motion.div>
-        <motion.div className="lx-hero-trust" {...rise(.32)}>
-          <span><Check size={15} /> {t(['IELTS Academic & General', 'IELTS Academic va General', 'IELTS Academic и General'])}</span>
-          <span><Check size={15} /> <UiText text={"Digital SAT"} /></span>
-          <span><Check size={15} /> {t(['Free plan · $0', 'Bepul tarif · $0', 'Бесплатный тариф · $0'])}</span>
-        </motion.div>
-      </div>
-    </div>
-    <div className="lx-exam-cards">
-      {[
-        { key: 'ielts', kicker: ['GLOBAL OPPORTUNITIES', 'GLOBAL IMKONIYATLAR', 'ГЛОБАЛЬНЫЕ ВОЗМОЖНОСТИ'] as Copy, title: 'IELTS', body: ['Build the skills, strategy and confidence for a higher IELTS score.', 'Yuqori IELTS bali uchun ko‘nikma, strategiya va ishonch hosil qiling.', 'Навыки, стратегия и уверенность для высокого балла IELTS.'] as Copy, cta: ['Explore IELTS', 'IELTSni ko‘rish', 'Смотреть IELTS'] as Copy, path: '/ielts', visual: <SilverIeltsObject /> },
-        { key: 'sat', kicker: ['TOP UNIVERSITY PATHWAYS', 'NUFUZLI UNIVERSITETLARGA YO‘L', 'ПУТЬ В ТОП-УНИВЕРСИТЕТЫ'] as Copy, title: 'Digital SAT', body: ['Practice smarter. Build the reasoning skills for what’s next.', 'Aqlli mashq qiling. Kelajak uchun mantiqiy fikrlashni kuchaytiring.', 'Тренируйтесь умнее. Развивайте мышление для следующего шага.'] as Copy, cta: ['Explore Digital SAT', 'Digital SATni ko‘rish', 'Смотреть Digital SAT'] as Copy, path: '/sat', visual: <SilverSatObject /> },
-      ].map((card, index) => <motion.article key={card.key} className="lx-glass lx-exam-card" initial={reducedMotion ? false : { opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .8, delay: .42 + index * .1, ease: EASE }}>
-        <div className="lx-exam-card-copy">
-          <span className="lx-kicker lx-kicker-line">{t(card.kicker)}</span>
-          <h2>{card.title}</h2>
-          <p>{t(card.body)}</p>
-          <button type="button" className="lx-btn lx-btn-red lx-btn-compact" onClick={() => navigate(card.path)}>{t(card.cta)} <ArrowRight size={17} /></button>
-        </div>
-        <div className="lx-exam-card-visual">{card.visual}</div>
-      </motion.article>)}
-    </div>
-    <button type="button" className="lx-scroll-cue" onClick={onExplore} aria-label={t(['Scroll to the product tour', 'Platforma bo‘ylab sayohatga o‘tish', 'Перейти к обзору платформы'])}><span /></button>
+    <h1 className="sr-only">BUT WHY?</h1>
+    <picture className="lx-hero-scene">
+      <source media="(max-width: 640px)" srcSet="/assets/landing/but-why-winter-mobile.jpg" width={941} height={1672} />
+      <img
+        src="/assets/landing/but-why-winter-hero.jpg"
+        alt={t([
+          'BUT WHY? Huge ice letters stand in the snow as a lone penguin walks through a freezing Antarctic storm toward the IvyGoo logo beyond the mountains.',
+          'BUT WHY? Qor ustidagi ulkan muz harflari yonidan yolg‘iz pengvin qahraton bo‘ronda tog‘lar ortidagi IvyGoo logosi tomon yurmoqda.',
+          'BUT WHY? Огромные ледяные буквы стоят в снегу, а одинокий пингвин идёт сквозь антарктическую метель к логотипу IvyGoo за горами.',
+        ])}
+        width={1672}
+        height={941}
+        loading="eager"
+        fetchPriority="high"
+        decoding="async"
+        draggable={false}
+      />
+    </picture>
   </Screen>
 }
 
@@ -314,7 +291,7 @@ export default function Landing() {
     <div className="lx-backdrop" aria-hidden="true"><i /><i /><i /></div>
     <header className={`lx-header ${scrolled ? 'is-scrolled' : ''}`}>
       <div className="lx-nav">
-        <button type="button" className="lx-logo" aria-label={c('Ivygoo home')} onClick={() => scrollTo('top')}><BrandLogo height={44} /></button>
+        <button type="button" className="lx-logo" aria-label={c('Ivygoo home')} onClick={() => scrollTo('top')}><img className="lx-arctic-logo" src="/brand/ivygoo-hero-logo.svg" width={844} height={310} alt="" /></button>
         <nav className="lx-nav-links" aria-label={c('Main navigation')}>{navItems.map(({ label, id }) => <button type="button" key={id} onClick={() => scrollTo(id)}>{label}</button>)}</nav>
         <div className="lx-nav-actions">
           <div className="lx-language"><LanguageSelector /></div>
@@ -328,7 +305,7 @@ export default function Landing() {
     <ScrollRail label={t(["Page sections", "Sahifa bo‘limlari", "Разделы страницы"])} />
 
     <main>
-      <Hero onStart={start} onExplore={() => scrollTo('inside')} />
+      <Hero />
       <Inside />
       {tourFeatures.map((feature, index) => <FeatureScreen key={feature.id} feature={feature} index={index} onStart={start} />)}
 
@@ -353,7 +330,7 @@ export default function Landing() {
           <button type="button" onClick={start} className="lx-btn lx-btn-light">{c('Get started free')} <ArrowRight size={19} /></button>
         </div>
         <footer className="lx-footer">
-          <div className="lx-footer-brand"><BrandLogo height={42} /><small>{c('Preparation and planning for the journey ahead.')}</small></div>
+          <div className="lx-footer-brand"><img className="lx-arctic-logo" src="/brand/ivygoo-hero-logo.svg" width={844} height={310} alt="IvyGoo" /><small>{c('Preparation and planning for the journey ahead.')}</small></div>
           <nav aria-label={c('Footer navigation')}>{navItems.map(({ label, id }) => <button type="button" key={id} onClick={() => scrollTo(id)}>{label}</button>)}<a href={SUPPORT_TELEGRAM} target="_blank" rel="noopener noreferrer">Telegram</a></nav>
           <p>© {new Date().getFullYear()} Ivygoo. {c('All rights reserved.')} · {c('Independent platform · Not affiliated with IELTS, College Board or any university.')}</p>
         </footer>

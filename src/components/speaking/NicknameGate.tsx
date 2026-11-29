@@ -69,7 +69,7 @@ export default function NicknameGate() {
   if (!needsNickname) return null
   return <dialog ref={dialog} className="liquid-nickname-dialog" aria-labelledby="nickname-heading" aria-describedby="nickname-description" onCancel={event => { event.preventDefault(); defer() }}>
     <button type="button" disabled={saving} onClick={defer} className="liquid-icon-button ml-auto" aria-label={c('Later')}><X size={18} /></button>
-    <AtSign size={32} className="text-red-700 mb-4" />
+    <AtSign size={32} className="text-ivy-700 mb-4" />
     <h2 id="nickname-heading">{c('Choose your nickname')}</h2>
     <p id="nickname-description">{c('A unique public name for the community. Your email stays private.')}</p>
     <form onSubmit={event => void submit(event)}>

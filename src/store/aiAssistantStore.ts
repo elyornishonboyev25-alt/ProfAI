@@ -16,8 +16,18 @@ export type AiAssistantMessage = {
   createdAt: string
   /** Optional image attachments remain local and are not uploaded to chat history. */
   images?: string[]
+  pendingSync?: boolean
+  locale?: 'en' | 'uz' | 'ru'
   status?: 'streaming' | 'interrupted'
   delivery?: 'text' | 'voice'
+  expression?: import('@/lib/novaPersona').NovaExpression
+  performance?: import('@/lib/novaPersona').NovaPerformance
+  understanding?: import('@/lib/novaLearning').TurnUnderstanding
+  deliverySegments?: import('@/lib/novaLearning').DeliverySegment[]
+  performanceTimeline?: import('@/lib/novaLearning').PerformanceCue[]
+  lesson?: import('@/lib/novaLesson').NovaLesson
+  lessonProgress?: import('@/lib/novaLesson').LessonProgress
+  language?: { selection: import('@/lib/novaLanguage').NovaLanguageChoice; response: SpeechLang; lastReliable: SpeechLang }
 }
 
 export type AiAssistantThread = {
@@ -38,12 +48,17 @@ export type AiMemoryItem = {
   value: string
   createdAt: string
   updatedAt: string
+  revision?: number
+  origin?: string
+  category?: string
+  sourceQuote?: string | null
 }
 
 // Drives the animated voice orb everywhere it appears.
 export type AiVoiceState = 'idle' | 'listening' | 'thinking' | 'speaking'
 
 type AiAssistantState = {
+  conversationLanguages: Record<string, { selection: import('@/lib/novaLanguage').NovaLanguageChoice; lastReliable: SpeechLang }>
   isOpen: boolean
   isSending: boolean
   error: string | null
@@ -55,6 +70,8 @@ type AiAssistantState = {
   reportSnapshot: AiReportResponse | null
   reportUpdatedAt: string | null
   talkOpen: boolean
+  voicePresentation: { owner: string; threadId: string; responseId: string; performance: import('@/lib/novaPersona').NovaPerformance } | null
+  setVoicePresentation: (presentation: AiAssistantState['voicePresentation']) => void
   voiceState: AiVoiceState
   voiceLevel: number
   voiceLang: SpeechLang
@@ -153,9 +170,12 @@ export const useAiAssistantStore = create<AiAssistantState>()(
       reportSnapshot: null,
       reportUpdatedAt: null,
       talkOpen: false,
+      voicePresentation: null,
+      setVoicePresentation: (voicePresentation) => set({ voicePresentation }),
       voiceState: 'idle',
       voiceLevel: 0,
       voiceLang: 'en',
+      conversationLanguages: {},
       activeWorkspace: 'general',
       coachPreferencesByOwner: {},
       setCoachPreferences: (owner, preferences) => set((state) => ({ coachPreferencesByOwner: {
@@ -194,6 +214,7 @@ export const useAiAssistantStore = create<AiAssistantState>()(
                 isExamModeActive: true,
                 isOpen: false,
                 talkOpen: false,
+                voicePresentation: null,
                 voiceState: 'idle',
                 voiceLevel: 0,
               }
@@ -210,9 +231,12 @@ export const useAiAssistantStore = create<AiAssistantState>()(
       setThreads: (ownerKey, serverThreads) =>
         set((state) => {
           const localOnly = (state.threadsByOwner[ownerKey] ?? []).filter(
-            (thread) => !thread.synced && (thread.messages.length > 0 || thread.id === state.activeThreadIds[ownerKey]) && !serverThreads.some((server) => server.id === thread.id),
+            (thread) => (!thread.synced || thread.messages.some(message => message.pendingSync)) && (thread.messages.length > 0 || thread.id === state.activeThreadIds[ownerKey]) && !serverThreads.some((server) => server.id === thread.id),
           )
-          const threads = sortThreads([...localOnly, ...serverThreads.filter((thread) => thread.messages.length > 0)])
+          const threads = sortThreads([...localOnly, ...serverThreads.filter((thread) => thread.messages.length > 0).map(thread => {
+            const local = state.threadsByOwner[ownerKey]?.find(item => item.id === thread.id)
+            return { ...thread, messages: [...thread.messages, ...(local?.messages.filter(message => message.pendingSync && !thread.messages.some(saved => saved.id === message.id)) ?? [])] }
+          })])
           const currentActive = state.activeThreadIds[ownerKey]
           const activeThreadId = threads.some((thread) => thread.id === currentActive)
             ? currentActive ?? null
@@ -270,6 +294,8 @@ export const useAiAssistantStore = create<AiAssistantState>()(
               : thread),
           },
           activeThreadIds: { ...state.activeThreadIds, [ownerKey]: state.activeThreadIds[ownerKey] === draftId ? savedThread.id : state.activeThreadIds[ownerKey] ?? null },
+          voicePresentation: state.voicePresentation?.owner === ownerKey && state.voicePresentation.threadId === draftId
+            ? { ...state.voicePresentation, threadId: savedThread.id } : state.voicePresentation,
         }
       }),
       pushMessage: (ownerKey, threadId, message) =>
@@ -391,6 +417,7 @@ export const useAiAssistantStore = create<AiAssistantState>()(
         talkOpen: false,
         isExamModeActive: false,
         pendingActions: [],
+        voicePresentation: null,
         voiceState: 'idle',
         voiceLevel: 0,
         threadsLoading: {},

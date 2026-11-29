@@ -48,7 +48,7 @@ export default function AnswerEvidencePane({ section, question, showAnswers, sho
       <div data-evidence-header className="sticky -top-4 z-10 -mx-4 -mt-4 mb-5 border-b border-slate-200 bg-white px-4 py-3 sm:-top-5 sm:-mx-5 sm:-mt-5 sm:px-5 lg:-top-6 lg:-mx-6 lg:-mt-6 lg:px-6">
         <div className="flex items-center justify-between gap-3">
           <p className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.12em] text-slate-500">
-            <BookOpen className="h-4 w-4 text-red-600" /> <UiText text={"Reading passage"} />{passageNumber ? ` ${passageNumber}` : ''}
+            <BookOpen className="h-4 w-4 text-ivy-600" /> <UiText text={"Reading passage"} />{passageNumber ? ` ${passageNumber}` : ''}
           </p>
           {showAnswers && question && <span className="shrink-0 rounded border border-amber-200 bg-amber-50 px-2 py-0.5 text-[11px] font-semibold text-amber-900"><UiText text={"Evidence · Q"} />{number}</span>}
         </div>
@@ -84,7 +84,7 @@ export default function AnswerEvidencePane({ section, question, showAnswers, sho
             const before = block.text.slice(cursor, range.start)
             cursor = range.end
             return [before, <mark key={`${block.id}-${index}`} data-answer-evidence={question?.id} className="reading-answer-evidence rounded-sm bg-amber-100 px-0.5 py-0.5 text-slate-950 decoration-amber-500 underline decoration-2 underline-offset-4">
-              <span data-question-number={marker} className="mr-1.5 inline-flex min-w-5 items-center justify-center rounded bg-red-600 px-1 align-baseline text-[11px] font-bold leading-5 text-white no-underline before:content-[attr(data-question-number)]" aria-label={uiCopy("Question {{value1}}", { value1: String(marker) })} />
+              <span data-question-number={marker} className="mr-1.5 inline-flex min-w-5 items-center justify-center rounded bg-ivy-600 px-1 align-baseline text-[11px] font-bold leading-5 text-white no-underline before:content-[attr(data-question-number)]" aria-label={uiCopy("Question {{value1}}", { value1: String(marker) })} />
               {block.text.slice(range.start, range.end)}
             </mark>]
           })

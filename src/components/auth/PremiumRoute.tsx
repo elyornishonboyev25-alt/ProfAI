@@ -40,7 +40,7 @@ export default function PremiumRoute({ children, showGuestBanner = false }: Prem
           initial={minimalMotion ? false : { opacity: 0, y: -8 }}
           animate={{ opacity: 1, y: 0 }}
           transition={minimalMotion ? { duration: 0.12 } : { duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
-          className="sticky top-0 z-[45] border-b border-blue-200/70 bg-[linear-gradient(92deg,rgba(254,226,226,0.9),rgba(255,244,245,0.92),rgba(254,226,226,0.9))] shadow-[0_8px_20px_rgba(37,99,235,0.12)]"
+          className="sticky top-0 z-[45] border-b border-blue-200/70 bg-[linear-gradient(92deg,rgb(var(--ivy-primary-100-rgb)/0.9),rgb(var(--ivy-primary-50-rgb)/0.92),rgb(var(--ivy-primary-100-rgb)/0.9))] shadow-[0_8px_20px_rgba(37,99,235,0.12)]"
         >
           <div className="mx-auto flex w-full max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:px-8">
             <div>

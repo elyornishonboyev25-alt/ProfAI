@@ -458,7 +458,7 @@ export default function Onboarding() {
                   <span
                     className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-[11px] font-black transition-all ${
                       active
-                        ? 'bg-gradient-to-br from-blue-600 to-indigo-600 text-white shadow-[0_6px_14px_rgba(37,99,235,0.4)]'
+                        ? 'bg-gradient-to-br from-blue-600 to-ivy-600 text-white shadow-[0_6px_14px_rgba(37,99,235,0.4)]'
                         : done
                           ? 'bg-blue-100 text-blue-600'
                           : 'bg-white text-slate-400 ring-1 ring-slate-200'
@@ -490,7 +490,7 @@ export default function Onboarding() {
           <div className="px-6 pb-6 pt-7 sm:px-9 sm:pb-9">
             {/* Heading */}
             <div className="flex items-start gap-3">
-              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-blue-50 to-indigo-100 text-blue-600">
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-blue-50 to-ivy-100 text-blue-600">
                 {step === 1 ? (
                   <User className="h-5 w-5" />
                 ) : step === 2 ? (
@@ -527,10 +527,10 @@ export default function Onboarding() {
                 >
                   {step === 1 ? (
                     <div className="grid gap-4 sm:grid-cols-2">
-                      <div className="sm:col-span-2 rounded-[1.5rem] border border-blue-100 bg-gradient-to-br from-white via-indigo-50/60 to-blue-50 p-4">
+                      <div className="sm:col-span-2 rounded-[1.5rem] border border-blue-100 bg-gradient-to-br from-white via-ivy-50/60 to-blue-50 p-4">
                         <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
                           <div className="relative mx-auto shrink-0 sm:mx-0">
-                            <div className="flex h-24 w-24 items-center justify-center overflow-hidden rounded-full border-[5px] border-white bg-gradient-to-br from-blue-500 to-indigo-700 text-2xl font-black text-white shadow-[0_14px_30px_rgba(37,99,235,0.3)] ring-4 ring-blue-200">
+                            <div className="flex h-24 w-24 items-center justify-center overflow-hidden rounded-full border-[5px] border-white bg-gradient-to-br from-blue-500 to-ivy-700 text-2xl font-black text-white shadow-[0_14px_30px_rgba(37,99,235,0.3)] ring-4 ring-blue-200">
                               <ProfileAvatar src={avatarPreview} name={`${firstName} ${lastName}`} alt={uiCopy("Selected avatar")} />
                             </div>
                             <span className="absolute bottom-1 right-0 flex h-7 w-7 items-center justify-center rounded-full bg-emerald-500 text-white ring-4 ring-white">
@@ -680,7 +680,7 @@ export default function Onboarding() {
                             onClick={() => setTargetExam(card.key)}
                             className={`group relative overflow-hidden rounded-2xl border-2 p-4 text-left transition-all duration-200 ${
                               selected
-                                ? 'border-blue-500 bg-gradient-to-br from-blue-600 to-indigo-600 shadow-[0_12px_28px_rgba(37,99,235,0.32)]'
+                                ? 'border-blue-500 bg-gradient-to-br from-blue-600 to-ivy-600 shadow-[0_12px_28px_rgba(37,99,235,0.32)]'
                                 : 'border-slate-200 bg-white hover:border-blue-200 hover:shadow-md'
                             }`}
                           >
@@ -944,7 +944,7 @@ export default function Onboarding() {
                   {step === 6 ? (
                     <div>
                       <div className="overflow-hidden rounded-2xl border border-slate-100 bg-gradient-to-br from-slate-50 to-white shadow-sm">
-                        <div className="h-1 w-full bg-gradient-to-r from-blue-600 to-indigo-500" />
+                        <div className="h-1 w-full bg-gradient-to-r from-blue-600 to-ivy-500" />
                         <div className="grid gap-3 p-5 sm:grid-cols-2">
                           <div className="rounded-xl border border-slate-200 bg-white px-4 py-3">
                             <p className="text-[10px] font-bold uppercase tracking-widest text-slate-400"><UiText text={"Learner"} /></p>

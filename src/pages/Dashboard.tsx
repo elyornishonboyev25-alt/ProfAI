@@ -16,6 +16,7 @@ import {
   GraduationCap,
   Mic2,
   Settings,
+  ShieldCheck,
   RefreshCw,
   Sparkles,
   Target,
@@ -23,9 +24,11 @@ import {
 } from 'lucide-react'
 import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
 import NotificationsBell from '@/components/layout/NotificationsBell'
+import { hasOwnerAccess } from '@/utils/ownerAccess'
 import { Skeleton } from '@/components/common/Skeleton'
 import { ProfileAvatar } from '@/components/profile/ProfileAvatar'
 import { useAsyncData } from '@/hooks/useAsyncData'
+import { useAccountDataRevision } from '@/hooks/useAccountDataRevision'
 import { apiClient } from '@/lib/apiClient'
 import { useAuthStore, type AuthState } from '@/store/authStore'
 import type { DashboardOverview } from '@/types/platform'
@@ -67,7 +70,7 @@ const dashboardOverviewCache = new Map<string, DashboardOverview>()
 
 const learningCards = [
   { key: 'ielts', title: 'IELTS Mock', path: '/ielts/tests#mocks', icon: BookOpen },
-  { key: 'sat', title: 'SAT Mock', path: '/sat', icon: CheckCircle2 },
+  { key: 'sat', title: 'SAT Mock', path: '/sat/mocks', icon: CheckCircle2 },
   { key: 'admission', title: 'Admission Hub', path: '/admission/lessons', icon: GraduationCap },
   { key: 'speaking', title: 'Speaking Practice', path: '/community?mode=ai', icon: Mic2 },
   { key: 'vocabulary', title: 'Vocabulary', path: '/vocabulary', icon: Sparkles },
@@ -125,6 +128,7 @@ export default function Dashboard() {
   const { c: uiCopy } = useCopy()
   const navigate = useNavigate()
   const user = useAuthStore((state: AuthState) => state.user)
+  const accountRevision = useAccountDataRevision()
   const [siteTimeRevision, setSiteTimeRevision] = useState(0)
   useEffect(() => {
     const refreshSiteTime = () => setSiteTimeRevision((revision) => revision + 1)
@@ -171,11 +175,11 @@ export default function Dashboard() {
   }, [refetch])
   const localMetrics = useMemo(
     () => user ? getDashboardLearningMetrics(user.id) : null,
-    [overview, user],
+    [overview, user, accountRevision],
   )
   const measuredScores = useMemo(
     () => user ? getDashboardExamScores(user.id) : { ielts: null, sat: null },
-    [overview, user],
+    [overview, user, accountRevision],
   )
   const nextAchievement = useMemo(() => getNextDashboardAchievement(overview), [overview])
   const ieltsCurrent = bestAvailableScore(
@@ -192,11 +196,11 @@ export default function Dashboard() {
   const satTarget = overview.targets?.targetSatScore ?? profile?.targetSatScore
   const examTargets = [
     ...(ieltsTarget != null ? [{ label: 'IELTS' as const, current: ieltsCurrent, target: ieltsTarget, path: '/ielts/tests#mocks' }] : []),
-    ...(satTarget != null ? [{ label: 'SAT' as const, current: satCurrent, target: satTarget, path: '/sat' }] : []),
+    ...(satTarget != null ? [{ label: 'SAT' as const, current: satCurrent, target: satTarget, path: '/sat/mocks' }] : []),
   ]
   const practiceCards = [
     { label: 'IELTS' as const, current: ieltsCurrent, target: ieltsTarget, path: '/ielts/tests#mocks' },
-    { label: 'SAT' as const, current: satCurrent, target: satTarget, path: '/sat' },
+    { label: 'SAT' as const, current: satCurrent, target: satTarget, path: '/sat/mocks' },
   ]
   const targetProgress = Math.max(0, Math.min(100, Math.round(
     examTargets.reduce((sum, exam) => sum + exam.current / Math.max(1, exam.target), 0) / Math.max(1, examTargets.length) * 100,
@@ -231,13 +235,13 @@ export default function Dashboard() {
         <header className="dashboard-entrance-header flex flex-wrap items-center justify-between gap-4 px-1 pb-5">
           <div className="flex min-w-0 items-center gap-4">
             <div className="dashboard-avatar-ring">
-              <div className="flex h-full w-full items-center justify-center overflow-hidden rounded-full bg-gradient-to-br from-red-50 to-rose-100 text-sm font-black text-red-700">
+              <div className="flex h-full w-full items-center justify-center overflow-hidden rounded-full bg-gradient-to-br from-ivy-50 to-ivy-100 text-sm font-black text-ivy-700">
                 <ProfileAvatar src={user?.avatarUrl} name={user?.fullName} />
               </div>
               <span className="absolute bottom-0 right-0 h-3.5 w-3.5 rounded-full border-[3px] border-white bg-emerald-500" />
             </div>
             <div className="min-w-0">
-              <p className="text-[10px] font-black uppercase tracking-[0.18em] text-red-700"> <UiText text={"Your learning dashboard"} /> </p>
+              <p className="text-[10px] font-black uppercase tracking-[0.18em] text-ivy-700"> <UiText text={"Your learning dashboard"} /> </p>
               <h1 className="truncate text-2xl font-black tracking-[-0.04em] text-[#101222] sm:text-4xl">
                  <UiText text={"Welcome back,"} /> {firstName}
               </h1>
@@ -245,12 +249,15 @@ export default function Dashboard() {
             </div>
             <span className="dashboard-streak hidden sm:inline-flex" title={uiCopy("Current streak")}>
               <Flame className="h-5 w-5 fill-current" />
-              <strong>{overview.metrics.currentStreak}</strong>
+              <strong>{Math.max(overview.metrics.currentStreak, user?.currentStreak ?? 0)}</strong>
             </span>
           </div>
 
           <div className="flex items-center gap-2.5">
             <NotificationsBell />
+            {hasOwnerAccess(user?.email, user?.nickname) && <button type="button" onClick={() => navigate('/owner')} aria-label={uiCopy('Owner dashboard')} title={uiCopy('Owner dashboard')} className="dashboard-icon-button">
+              <ShieldCheck className="h-5 w-5" />
+            </button>}
             <button type="button" onClick={() => navigate('/account')} aria-label={uiCopy("Profile settings")} className="dashboard-icon-button">
               <Settings className="h-5 w-5" />
             </button>
@@ -304,7 +311,7 @@ export default function Dashboard() {
             {examTargets.length > 0 && <button
               type="button"
               onClick={() => navigate(examTargets[0].path)}
-              className="dashboard-target-cta relative z-10 mt-3 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-white px-4 py-2.5 text-xs font-black text-red-950 shadow-lg transition hover:-translate-y-0.5"
+              className="dashboard-target-cta relative z-10 mt-3 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-white px-4 py-2.5 text-xs font-black text-ivy-950 shadow-lg transition hover:-translate-y-0.5"
             >
                <UiText text="Continue preparing" /> <ArrowRight className="h-3.5 w-3.5" />
             </button>}
@@ -323,10 +330,10 @@ export default function Dashboard() {
           <div className="dashboard-study-main min-w-0 space-y-4">
             <div className="dashboard-practice-links grid gap-3 sm:grid-cols-2">
               {practiceCards.map(exam => <button key={exam.label} type="button" onClick={() => navigate(exam.path)} className="dashboard-glass-card flex items-start gap-3 p-4 text-left transition hover:-translate-y-0.5 hover:shadow-lg">
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-red-50 text-red-600"><Target className="h-5 w-5" /></span>
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-ivy-50 text-ivy-600"><Target className="h-5 w-5" /></span>
                 <span className="min-w-0"><strong className="block text-sm font-black text-slate-900">{exam.label}</strong>
                   <span className="mt-1 block text-xs leading-5 text-slate-600"><UiText text={exam.target != null ? scoreRecommendation(exam.label, exam.current, exam.target) : exam.current ? 'Review mistakes and practice the areas that need a final push.' : 'Start with a full mock to find your current level.'} /></span>
-                  <span className="mt-2 inline-flex items-center gap-1 text-xs font-bold text-red-700"><UiText text={exam.label === 'IELTS' ? 'Open IELTS practice' : 'Open SAT practice'} /> <ArrowRight className="h-3.5 w-3.5" /></span>
+                  <span className="mt-2 inline-flex items-center gap-1 text-xs font-bold text-ivy-700"><UiText text={exam.label === 'IELTS' ? 'Open IELTS practice' : 'Open SAT practice'} /> <ArrowRight className="h-3.5 w-3.5" /></span>
                 </span>
               </button>)}
             </div>
@@ -345,10 +352,10 @@ export default function Dashboard() {
             <article className="dashboard-glass-card dashboard-activity p-5">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div>
-                  <p className="text-[10px] font-black uppercase tracking-[0.17em] text-red-600"> <UiText text={"Weekly activity"} /> </p>
+                  <p className="text-[10px] font-black uppercase tracking-[0.17em] text-ivy-600"> <UiText text={"Weekly activity"} /> </p>
                   <h2 className="mt-1 text-lg font-black text-slate-950"> <UiText text={"Your study rhythm"} /> </h2>
                 </div>
-                <button type="button" onClick={() => navigate('/profile')} className="inline-flex items-center gap-1 text-xs font-black text-red-600 hover:text-red-700">
+                <button type="button" onClick={() => navigate('/profile')} className="inline-flex items-center gap-1 text-xs font-black text-ivy-600 hover:text-ivy-700">
                    <UiText text={"Full performance"} /> <ArrowRight className="h-3.5 w-3.5" />
                 </button>
               </div>
@@ -360,25 +367,25 @@ export default function Dashboard() {
                     <BarChart data={chartData} margin={{ top: 8, right: 2, left: 0, bottom: 0 }}>
                       <defs>
                         <linearGradient id="dashboardBars" x1="0" y1="0" x2="0" y2="1">
-                          <stop offset="0%" stopColor="#9f2436" />
-                          <stop offset="55%" stopColor="#d73549" />
-                          <stop offset="100%" stopColor="#fb9ba4" />
+                          <stop offset="0%" stopColor="rgb(var(--ivy-primary-700-rgb)/1)" />
+                          <stop offset="55%" stopColor="rgb(var(--ivy-primary-600-rgb)/1)" />
+                          <stop offset="100%" stopColor="rgb(var(--ivy-primary-300-rgb)/1)" />
                         </linearGradient>
                       </defs>
-                      <CartesianGrid vertical={false} stroke="#e8dfe1" strokeDasharray="4 4" />
+                      <CartesianGrid vertical={false} stroke="rgb(var(--ivy-primary-200-rgb)/1)" strokeDasharray="4 4" />
                       <XAxis dataKey="label" tickFormatter={(label: string) => uiCopy(label)} axisLine={false} tickLine={false} tick={{ fill: '#64748b', fontSize: 11, fontWeight: 700 }} />
                       <YAxis
+                        width={72}
+                        domain={[0, (maximum: number) => Math.max(300, maximum)]}
                         axisLine={false}
                         tickLine={false}
                         tick={{ fill: '#94a3b8', fontSize: 10 }}
-                        tickFormatter={(value: number) => value < 3600
-                          ? `${Number((value / 60).toFixed(2))}m`
-                          : `${Number((value / 3600).toFixed(2))}h`}
+                        tickFormatter={formatStudyTime}
                       />
                       <Tooltip
                         formatter={(value) => [formatStudyTime(Number(value)), 'Study time']}
                         contentStyle={{ border: '1px solid #bfdbfe', borderRadius: 14, fontSize: 12 }}
-                        cursor={{ fill: 'rgba(207,40,54,.06)' }}
+                        cursor={{ fill: 'rgb(var(--ivy-primary-600-rgb)/0.06)' }}
                       />
                       <Bar
                         dataKey="activity"
@@ -409,10 +416,10 @@ export default function Dashboard() {
             >
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-[10px] font-black uppercase tracking-[0.17em] text-red-600"> <UiText text={"Leaderboard"} /> </p>
+                  <p className="text-[10px] font-black uppercase tracking-[0.17em] text-ivy-600"> <UiText text={"Leaderboard"} /> </p>
                   <h2 className="mt-1 text-lg font-black text-slate-950"> <UiText text={"Top learners"} /> </h2>
                 </div>
-                <span className="flex items-center gap-1 text-[10px] font-black text-red-700">
+                <span className="flex items-center gap-1 text-[10px] font-black text-ivy-700">
                    <UiText text={"View all"} /> <ArrowRight className="h-3.5 w-3.5" />
                 </span>
               </div>
@@ -462,7 +469,7 @@ export default function Dashboard() {
               <div className="mt-4 h-2 overflow-hidden rounded-full bg-slate-200/75">
                 <div
                   style={{ transform: `scaleX(${nextAchievement.progress / 100})` }}
-                  className="h-full w-full origin-left rounded-full bg-gradient-to-r from-rose-900 via-red-600 to-rose-300"
+                  className="h-full w-full origin-left rounded-full bg-gradient-to-r from-ivy-900 via-ivy-600 to-ivy-300"
                 />
               </div>
               <p className="mt-2 text-right text-[10px] font-bold text-slate-400">
@@ -475,7 +482,7 @@ export default function Dashboard() {
         <section className="dashboard-entrance-learning dashboard-glass-card mt-4 p-5">
           <div className="flex flex-wrap items-end justify-between gap-3">
             <div>
-              <p className="text-[10px] font-black uppercase tracking-[0.17em] text-red-600"> <UiText text={"Continue learning"} /> </p>
+              <p className="text-[10px] font-black uppercase tracking-[0.17em] text-ivy-600"> <UiText text={"Continue learning"} /> </p>
               <h2 className="mt-1 text-xl font-black text-slate-950"> <UiText text={"Pick up where you left off"} /> </h2>
             </div>
           </div>
@@ -491,15 +498,15 @@ export default function Dashboard() {
               return (
                 <button key={card.title} type="button" onClick={() => navigate(card.path)} className="dashboard-learning-card group">
                   <div className="flex items-start justify-between">
-                    <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-red-100 bg-red-50 text-red-700"><Icon className="h-4 w-4" /></span>
-                    <span className="text-[10px] font-black text-red-600">{metric.progress}%</span>
+                    <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-ivy-100 bg-ivy-50 text-ivy-700"><Icon className="h-4 w-4" /></span>
+                    <span className="text-[10px] font-black text-ivy-600">{metric.progress}%</span>
                   </div>
                   <h3 id={`learning-${card.key}`} className="mt-3 text-sm font-black text-slate-900"><UiText text={card.title} /></h3>
                   <p className="mt-0.5 text-[11px] font-medium text-slate-500"><UiText text={metric.detail} /></p>
                   <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-slate-200/75" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={metric.progress} aria-labelledby={`learning-${card.key}`}>
-                    <div className="h-full rounded-full bg-gradient-to-r from-rose-900 via-red-600 to-rose-300" style={{ width: `${metric.progress}%` }} />
+                    <div className="h-full rounded-full bg-gradient-to-r from-ivy-900 via-ivy-600 to-ivy-300" style={{ width: `${metric.progress}%` }} />
                   </div>
-                  <span className="mt-3 inline-flex items-center gap-1 text-[11px] font-black text-slate-700 transition group-hover:text-red-700">
+                  <span className="mt-3 inline-flex items-center gap-1 text-[11px] font-black text-slate-700 transition group-hover:text-ivy-700">
                      <UiText text={"Continue"} /> <ArrowRight className="h-3 w-3" />
                   </span>
                 </button>

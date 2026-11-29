@@ -1,0 +1,429 @@
+/* ivyGoo's material foundation. Semantic red, green and medal gold stay independent. */
+:root {
+  --ivy-arctic-700: #254c80;
+  --ivy-arctic-600: #37659c;
+  --ivy-arctic-500: #527eb5;
+  --ivy-arctic-400: #7ea4d4;
+  --ivy-arctic-300: #a9c3e5;
+  --ivy-arctic-200: #ceddf1;
+  --ivy-arctic-100: #e4ebf8;
+  --ivy-arctic-50: #f1f5fc;
+  --ivy-primary-50-rgb: 241 245 252;
+  --ivy-primary-100-rgb: 228 235 248;
+  --ivy-primary-200-rgb: 206 219 240;
+  --ivy-primary-300-rgb: 169 195 229;
+  --ivy-primary-400-rgb: 126 164 212;
+  --ivy-primary-500-rgb: 66 91 118;
+  --ivy-primary-600-rgb: 38 59 83;
+  --ivy-primary-700-rgb: 27 43 67;
+  --ivy-primary-800-rgb: 21 34 54;
+  --ivy-primary-900-rgb: 16 26 43;
+  --ivy-primary-950-rgb: 11 20 36;
+  --ivy-navy-950: #0b1424;
+  --ivy-navy-900: #101a2b;
+  --ivy-navy-850: #152236;
+  --ivy-navy-800: #1b2b43;
+  --ivy-navy-700: #263b53;
+  --ivy-navy-600: #354e6b;
+  --ivy-navy-500: #425b76;
+  --ivy-study-action: linear-gradient(160deg, #536c89 0%, #293c56 25%, #17243c 66%, #101a2d 100%);
+  --ivy-study-action-shadow: inset 0 2px 4px #ffffff85, inset 0 0 14px #93c4ff33, 0 10px 21px #24416d2e;
+  --ivy-blue-700: var(--ivy-arctic-700);
+  --ivy-blue-600: var(--ivy-arctic-600);
+  --ivy-blue-500: var(--ivy-arctic-500);
+  --ivy-blue-400: var(--ivy-arctic-400);
+  --ivy-blue-300: var(--ivy-arctic-300);
+  --ivy-background: #e4ebf8;
+  --ivy-background-light: #f1f5fc;
+  --ivy-background-medium: #dce5f5;
+  --ivy-background-deep: #cedbf0;
+  --ivy-text-primary: #0b1428;
+  --ivy-text-secondary: #344968;
+  --ivy-text-muted: #586d89;
+  --ivy-text-inverse: #fff;
+  --ivy-glass-light: rgb(255 255 255 / .58);
+  --ivy-glass-medium: rgb(255 255 255 / .32);
+  --ivy-glass-subtle: rgb(255 255 255 / .18);
+  --ivy-glass-border: rgb(255 255 255 / .85);
+  --ivy-line: rgb(101 120 147 / .32);
+  --ivy-input-line: #7c8fa9;
+  --ivy-success: #16835d;
+  --ivy-warning: #c58a25;
+  --ivy-error: #c83c48;
+  --ivy-info: #37659c;
+  --ivy-radius-xs: 8px;
+  --ivy-radius-sm: 12px;
+  --ivy-radius-md: 16px;
+  --ivy-radius-lg: 24px;
+  --ivy-radius-xl: 30px;
+  --ivy-radius-full: 9999px;
+  --ivy-canvas:
+    radial-gradient(ellipse at 5% 0%, #ffffffc7, transparent 48%),
+    radial-gradient(ellipse at 96% 82%, #a9c3e552, transparent 46%),
+    linear-gradient(135deg, var(--ivy-background-light), var(--ivy-background) 45%, var(--ivy-background-deep));
+  --ivy-frost: linear-gradient(145deg, #ffffff94, #ffffff47 55%, #dee8fa3d);
+  --ivy-elevated: linear-gradient(155deg, #fffffff2, #edf3fcdf);
+  --ivy-control: linear-gradient(145deg, #ffffffb8, #eff5ff8f);
+  --ivy-navy-material:
+    radial-gradient(ellipse at 18% 0%, #7eaee75c, transparent 60%),
+    linear-gradient(155deg, #425f89, #263f66 30%, #152d50 65%, #101a2b);
+  --ivy-navy-panel:
+    radial-gradient(ellipse at 10% 0%, #91b4e054, transparent 55%),
+    linear-gradient(145deg, #3b6094, #294a7a 35%, #19365e 70%, #101e34);
+  --ivy-progress: linear-gradient(90deg, #152236, #37659c, #7ea4d4);
+  --ivy-shadow: inset 0 1px 1px #fffffff2, inset 0 -1px 2px #ffffff40, 0 8px 24px #233b6112, 0 18px 48px #233b610d;
+  --ivy-shadow-hover: inset 0 1px 1px #fff, 0 12px 30px #233b611c, 0 22px 48px #233b6112;
+  --ivy-shadow-elevated: inset 0 1px 2px #fff, inset 0 -1px 1px #ffffff66, 0 12px 32px #263e661a, 0 24px 60px #263e6612;
+  --ivy-shadow-navy: inset 0 2px 4px #ffffff3b, inset 0 -2px 5px #0812223d, inset 0 0 12px #91b5e11a, 0 6px 16px #1426422e;
+  --ivy-blur-card: blur(16px) saturate(135%);
+  --ivy-blur-nav: blur(28px) saturate(145%);
+  --ivy-blur-elevated: blur(30px) saturate(145%);
+  --ivy-ease: cubic-bezier(.22, 1, .36, 1);
+}
+
+/* Keep older component APIs on the same materials during route lazy loading.
+   Repeating the existing shell class matches the legacy theme's specificity. */
+:root, .app-shell.app-shell[data-material='silver-glass'] {
+  --brand-red: var(--ivy-navy-700);
+  --brand-red-deep: var(--ivy-navy-900);
+  --brand-red-soft: var(--ivy-background-light);
+  --brand-ink: var(--ivy-text-primary);
+  --brand-gradient: var(--ivy-navy-material);
+  --app-bg: var(--ivy-background);
+  --app-bg-soft: var(--ivy-background-light);
+  --workspace-canvas: var(--ivy-canvas);
+  --app-text: var(--ivy-text-primary);
+  --app-red: var(--ivy-navy-700);
+  --app-red-deep: var(--ivy-navy-900);
+  --app-rose: var(--ivy-blue-600);
+  --app-border: var(--ivy-line);
+  --app-shadow: var(--ivy-shadow);
+  --app-shadow-soft: var(--ivy-shadow);
+  --app-shadow-premium: var(--ivy-shadow-elevated);
+  --ui-primary: var(--ivy-navy-700);
+  --ui-primary-strong: var(--ivy-navy-900);
+  --ui-primary-soft: var(--ivy-background-light);
+  --ui-indigo: var(--ivy-blue-600);
+  --ui-border: var(--ivy-line);
+  --ui-surface: var(--ivy-glass-light);
+  --ui-muted: var(--ivy-text-muted);
+  --arena-blue: var(--ivy-blue-600);
+  --arena-indigo: var(--ivy-blue-700);
+  --arena-red: var(--ivy-navy-700);
+  --arena-red-deep: var(--ivy-navy-900);
+  --arena-glass: var(--ivy-glass-light);
+  --arena-glass-strong: #ffffffe6;
+  --arena-border: var(--ivy-glass-border);
+  --arena-shadow: var(--ivy-shadow);
+  --liquid-ink: var(--ivy-text-primary);
+  --liquid-muted: var(--ivy-text-muted);
+  --liquid-red: var(--ivy-navy-700);
+  --liquid-line: var(--ivy-line);
+  --liquid-control: var(--ivy-control);
+  --liquid-shadow: var(--ivy-shadow);
+  --silver-ink: var(--ivy-text-primary);
+  --silver-muted: var(--ivy-text-muted);
+  --silver-line: var(--ivy-line);
+  --silver-edge: var(--ivy-glass-border);
+  --silver-red: var(--ivy-navy-700);
+  --silver-red-deep: var(--ivy-navy-900);
+  --silver-canvas: var(--ivy-canvas);
+  --silver-surface: var(--ivy-frost);
+  --silver-control: var(--ivy-control);
+  --silver-shadow: var(--ivy-shadow);
+  --silver-shadow-hover: var(--ivy-shadow-hover);
+  --silver-crimson: var(--ivy-navy-material);
+  --silver-red-shadow: var(--ivy-shadow-navy);
+  --workspace-ink: var(--ivy-text-primary);
+  --workspace-muted: var(--ivy-text-muted);
+  --workspace-red: var(--ivy-navy-700);
+  --workspace-red-deep: var(--ivy-navy-900);
+  --workspace-edge: var(--ivy-glass-border);
+  --workspace-line: var(--ivy-line);
+  --workspace-panel: var(--ivy-frost);
+  --workspace-card: var(--ivy-frost);
+  --workspace-control: var(--ivy-control);
+  --workspace-crimson: var(--ivy-navy-material);
+  --workspace-glass-shadow: var(--ivy-shadow);
+  --workspace-glass-hover: var(--ivy-shadow-hover);
+  --workspace-backdrop-card: var(--ivy-blur-card);
+  --workspace-backdrop-hero: var(--ivy-blur-nav);
+  --workspace-backdrop-nav: var(--ivy-blur-nav);
+  --workspace-backdrop-compact: none;
+}
+
+body { color: var(--ivy-text-primary); background: var(--ivy-background); }
+::selection { color: var(--ivy-navy-950); background: var(--ivy-blue-300); }
+.ivy-glass, .ivy-glass-elevated {
+  border: 1px solid var(--ivy-glass-border);
+  border-radius: var(--ivy-radius-lg);
+  background: var(--ivy-frost);
+  box-shadow: var(--ivy-shadow);
+  -webkit-backdrop-filter: var(--ivy-blur-card);
+  backdrop-filter: var(--ivy-blur-card);
+}
+.ivy-glass-elevated {
+  background: var(--ivy-elevated);
+  box-shadow: var(--ivy-shadow-elevated);
+  -webkit-backdrop-filter: var(--ivy-blur-elevated);
+  backdrop-filter: var(--ivy-blur-elevated);
+}
+.ivy-glass-navy, .ivy-glass-navy-panel {
+  color: var(--ivy-text-inverse);
+  background: var(--ivy-navy-material);
+  border: 1px solid #aec9eba6;
+  box-shadow: var(--ivy-shadow-navy);
+}
+.ivy-glass-navy-panel { background: var(--ivy-navy-panel); }
+.ivy-glass-reflection { background-image: linear-gradient(125deg, #ffffff2e, transparent 35% 65%, #ffffff0f), var(--ivy-frost); }
+.ivy-progress-fill { border-radius: var(--ivy-radius-full); background: var(--ivy-progress); box-shadow: inset 0 1px 1px #ffffff38; }
+
+/* No new stacking contexts or pointer layers are needed for optical reflections. */
+html body .app-shell.app-shell .workspace-background { background: var(--ivy-canvas); }
+html body .app-shell.app-shell .workspace-background .ambient-mesh {
+  background: radial-gradient(ellipse at 8% 14%, #ffffff70, transparent 45%), radial-gradient(ellipse at 86% 76%, #7ea4d426, transparent 48%);
+}
+html body .app-shell.app-shell .workspace-background .ambient-grid { opacity: .035; }
+html body .app-shell.app-shell .workspace-background .ambient-sphere {
+  border-color: #ffffff94;
+  border-radius: 48% 52% 62% 38% / 44% 35% 65% 56%;
+  background: linear-gradient(145deg, #ffffff40, #a9c3e514 58%, #ffffff52);
+  box-shadow: inset 0 2px 3px #ffffffa1, inset -10px -12px 32px #7ea4d414;
+  opacity: .2;
+  animation: none;
+}
+html body .app-shell.app-shell .workspace-background .ambient-sphere::after { background: linear-gradient(125deg, transparent 35%, #ffffff78 48%, transparent 64%); }
+
+html body .app-shell.app-shell :is(.ivygoo-button-primary, .silver-button-primary, .liquid-button.primary,
+  .ui-action-primary, .btn-primary, .arena-primary-btn, .arena-primary-button,
+  .landing-button-primary, .landing-arena-button, .billing-primary, .lc-primary-button,
+  .lc-portal-button-primary, .coach-primary-button, .flow-button.is-primary,
+  .upgrade-action, .liquid-upgrade-link, .exam-catalog-action, .ss-primary) {
+  color: var(--ivy-text-inverse);
+  border: 1px solid #aec9eba6;
+  background: var(--ivy-navy-material);
+  box-shadow: var(--ivy-shadow-navy);
+  transition: box-shadow 180ms var(--ivy-ease), filter 180ms var(--ivy-ease), border-color 180ms var(--ivy-ease);
+}
+html body .app-shell.app-shell :is(.ivygoo-button-primary, .silver-button-primary, .liquid-button.primary,
+  .ui-action-primary, .btn-primary, .billing-primary):hover:not(:disabled) {
+  border-color: #c7dcf5d9;
+  filter: brightness(1.09);
+  box-shadow: var(--ivy-shadow-navy), 0 10px 24px #1426421f;
+}
+html body .app-shell.app-shell :is(.ivygoo-button-secondary, .ivygoo-button-outline, .ivygoo-button-glass) {
+  color: var(--ivy-text-secondary); border: 1px solid var(--ivy-line);
+  background: var(--ivy-control); box-shadow: inset 0 1px 1px #fff, 0 4px 12px #233b610a;
+}
+html body .app-shell.app-shell .ivygoo-button-ghost { color: var(--ivy-text-secondary); background: transparent; box-shadow: none; }
+html body .app-shell.app-shell .ivygoo-button-ghost:hover:not(:disabled) { background: #a9c3e529; }
+html body .app-shell.app-shell .ivygoo-button:disabled { filter: none; box-shadow: none; }
+
+/* Older feature controls already declare their role with an accent utility.
+   Only opaque primary controls receive the dark material; answer/error colours
+   and pale selection backgrounds remain independently styled. */
+html body .app-shell.app-shell :is(button, a):is(.bg-ivy-500, .bg-ivy-600, .bg-ivy-700,
+  .bg-primary-500, .bg-primary-600, .bg-primary-700) {
+  color: var(--ivy-text-inverse);
+  background: var(--ivy-navy-material);
+  box-shadow: var(--ivy-shadow-navy);
+}
+html body .app-shell.app-shell :is(.exam-section-tabs > button[aria-selected='true'],
+  .ielts-catalog-filters button[aria-pressed='true'], .ss-tabs button[aria-selected='true']) {
+  color: var(--ivy-text-inverse);
+  border-color: #aec9eba6;
+  background: var(--ivy-navy-material);
+  box-shadow: var(--ivy-shadow-navy);
+}
+html body .app-shell.app-shell .profai-dashboard.dashboard-material .dashboard-target-card::before,
+html body .app-shell.app-shell .profai-dashboard.dashboard-material .dashboard-target-card::after {
+  animation: none;
+}
+/* Catalog cards sit over an atmospheric canvas, so their optical gradients
+   supply depth without dozens of independent backdrop sampling passes. */
+html body .app-shell.app-shell :is(.tl-card, .ss-mock-card, .ss-card,
+  .exam-catalog-card, .dashboard-target-card) {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+html body .app-shell.app-shell .workspace-main :is(.glass-surface, .ivygoo-card,
+  .panel-surface, .dashboard-glass-card) :is(.glass-surface, .ivygoo-card,
+  .panel-surface, .dashboard-stat-card, .dashboard-learning-card) {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+html body .app-shell.app-shell .liquid-sidebar { background: var(--ivy-frost); box-shadow: var(--ivy-shadow-elevated); }
+html body .app-shell.app-shell .liquid-sidebar .liquid-nav-item { color: var(--ivy-text-secondary); }
+html body .app-shell.app-shell .liquid-sidebar .liquid-nav-item:not(.is-current):hover { background: #ffffff70; color: var(--ivy-text-primary); }
+html body .app-shell.app-shell :is(.liquid-sidebar .liquid-nav-item.is-current, .liquid-mobile-nav a.is-current) {
+  color: var(--ivy-text-inverse); border-color: #aec9eba6;
+  background: var(--ivy-navy-material); box-shadow: var(--ivy-shadow-navy);
+}
+html body .app-shell.app-shell .liquid-nav-item.is-current svg { color: inherit; }
+html body .app-shell.app-shell .profai-dashboard .dashboard-target-card {
+  color: var(--ivy-text-inverse); border-color: #b5cff299;
+  background: var(--ivy-navy-panel); box-shadow: inset 0 2px 3px #ffffff2e, 0 12px 32px #172c492e;
+}
+html body .app-shell.app-shell .profai-dashboard .dashboard-target-card::before {
+  background: linear-gradient(125deg, #ffffff1f, transparent 35% 65%, #ffffff08);
+  pointer-events: none;
+}
+html body .app-shell.app-shell .profai-dashboard .dashboard-progress-orbit {
+  background: #ffffff0d; border-color: #ffffff38; box-shadow: inset 0 2px 8px #08122233, 0 1px 0 #ffffff2e;
+}
+html body .app-shell.app-shell .profai-dashboard .dashboard-target-card .dashboard-target-cta {
+  color: var(--ivy-navy-900); background: linear-gradient(145deg, #fff, #eef4ff); border-color: #ffffffa6;
+  box-shadow: inset 0 1px 0 #fff, 0 5px 12px #08122226;
+}
+html body .app-shell.app-shell .profai-dashboard .dashboard-target-card .dashboard-target-cta svg { color: inherit; }
+html body .app-shell.app-shell :is(.dashboard-avatar-ring, .dashboard-loader-avatar) { background: linear-gradient(145deg, #a9c3e5, #354e6b); box-shadow: inset 0 1px 0 #fff, 0 8px 22px #233b6126; }
+html body .app-shell.app-shell :is(.dashboard-streak, .dashboard-stat-icon) { color: var(--ivy-blue-700); }
+
+html body .app-shell.app-shell :is(.auth-cinema-page, .auth-access-page) { background: var(--ivy-canvas) !important; }
+html body .app-shell.app-shell .auth-cinema-shell .auth-showcase-v2 {
+  background: radial-gradient(ellipse at -9% 93%, #7ea4d440, transparent 45%), radial-gradient(ellipse at 105% -4%, #ffffffa6, transparent 48%), linear-gradient(145deg, #f1f5fc, #dce5f5 70%, #cedbf0);
+}
+html body .app-shell.app-shell .language-trigger { color: var(--ivy-text-secondary); border-color: var(--ivy-glass-border); }
+html body .app-shell.app-shell .liquid-language .language-trigger.language-trigger--globe {
+  color: var(--ivy-blue-700); background: var(--ivy-control);
+  border-color: var(--ivy-glass-border); box-shadow: inset 0 1px 0 #fff, 0 5px 16px #233b610d;
+}
+.language-menu { color: var(--ivy-text-primary); background: var(--ivy-elevated); border-color: var(--ivy-glass-border); box-shadow: var(--ivy-shadow-elevated); }
+.language-menu > button[aria-checked='true'] { color: #fff; background: var(--ivy-navy-material); }
+html body .app-shell.app-shell .language-globe { color: var(--ivy-blue-700); }
+html body .app-shell.app-shell .language-trigger.language-trigger--globe .language-globe {
+  color: var(--ivy-blue-700);
+  background: var(--ivy-control);
+  border-color: var(--ivy-glass-border);
+  box-shadow: inset 0 1px 0 #fff, 0 3px 8px #233b610d;
+}
+html body .app-shell.app-shell .auth-cinema-tabs a.is-active {
+  color: var(--ivy-text-inverse);
+  background: var(--ivy-navy-material);
+  box-shadow: var(--ivy-shadow-navy);
+}
+html body .app-shell.app-shell :is(.language-trigger:hover, .language-trigger[aria-expanded='true']) { color: var(--ivy-navy-800); border-color: var(--ivy-blue-300); }
+
+:is(.mrp-dialog, .lc-modal, .tutor-sheet, .flow-dialog, .upgrade-prompt, .language-menu,
+  .profai-notifications-panel, .ielts-note-composer, .ielts-answer-overview) {
+  background: var(--ivy-elevated); border-color: var(--ivy-glass-border); box-shadow: var(--ivy-shadow-elevated);
+  -webkit-backdrop-filter: var(--ivy-blur-elevated); backdrop-filter: var(--ivy-blur-elevated);
+}
+html body .app-shell.app-shell :where(input:not([type='checkbox']):not([type='radio']):not([type='range']):not([type='file']), textarea, select) {
+  border-color: var(--ivy-input-line);
+  accent-color: var(--ivy-navy-700);
+}
+html body .app-shell.app-shell :where(input[type='checkbox'], input[type='radio'], input[type='range'], progress) { accent-color: var(--ivy-navy-700); }
+html body .app-shell.app-shell :where(button, a, input, textarea, select, summary, [tabindex]):focus-visible,
+.language-menu button:focus-visible { outline: 3px solid var(--ivy-blue-600); outline-offset: 3px; }
+/* Native validation and semantic actions keep their red presentation. */
+html body .app-shell.app-shell :is(.ui-action-danger, .flow-button.is-danger) { color: #fff; background: var(--ivy-error); border-color: var(--ivy-error); }
+
+@media (max-width: 768px) { :root { --ivy-blur-card: none; --ivy-blur-nav: blur(16px); --ivy-blur-elevated: blur(18px); } }
+/* Keep the approved Dashboard rail dimensions on every workspace route.
+   These shared rules must not depend on Dashboard's lazy-loaded stylesheet. */
+@media (min-width: 1280px) {
+  html body .app-shell.app-shell .liquid-sidebar:not(.liquid-sidebar-collapsed) {
+    width: 288px; top: 20px; left: 20px; bottom: 24px; padding: 18px 14px 16px;
+  }
+}
+/* Reserve all eleven navigation rows even while Study tools is closed.
+   Rows size against the available menu height, so opening never shifts chrome
+   and every tool remains visible without a nested scrolling region. */
+html body .app-shell.app-shell .liquid-sidebar .liquid-sidebar-heading,
+html body .app-shell.app-shell .liquid-sidebar .liquid-sidebar-footer { flex: 0 0 auto; }
+html body .app-shell.app-shell .liquid-sidebar .liquid-nav {
+  --sidebar-row: clamp(22px, calc((100cqh - 24px) / 11), 46px);
+  container-type: size; flex: 1 1 0; min-height: 0;
+  overflow: visible; padding: 0;
+}
+html body .app-shell.app-shell .liquid-sidebar:not(.liquid-sidebar-collapsed) .liquid-nav-item {
+  height: var(--sidebar-row); min-height: var(--sidebar-row); margin: 0 0 2px; padding: 0 12px;
+  font-size: clamp(12px, calc(var(--sidebar-row) * .34), 15px); line-height: 1.2;
+}
+html body .app-shell.app-shell .liquid-sidebar:not(.liquid-sidebar-collapsed) .liquid-secondary-nav {
+  margin-top: 6px; padding-top: 4px; max-height: none; overflow: visible;
+}
+html body .app-shell.app-shell .liquid-sidebar .liquid-secondary-nav summary {
+  height: var(--sidebar-row); min-height: var(--sidebar-row); align-items: center; padding: 0 12px;
+  font-size: clamp(12px, calc(var(--sidebar-row) * .34), 14px);
+}
+html body .app-shell.app-shell .liquid-sidebar .liquid-secondary-nav a {
+  height: var(--sidebar-row); min-height: var(--sidebar-row); padding: 0 12px;
+  font-size: clamp(12px, calc(var(--sidebar-row) * .34), 14px); font-weight: 600; line-height: 1.2;
+}
+html body .app-shell.app-shell .liquid-sidebar .liquid-secondary-nav a svg {
+  flex-shrink: 0; width: clamp(16px, calc(var(--sidebar-row) * .5), 20px); height: clamp(16px, calc(var(--sidebar-row) * .5), 20px);
+}
+html body .app-shell.app-shell .liquid-sidebar .liquid-nav :is(a, summary):focus-visible { outline-offset: -3px; }
+html body .app-shell.app-shell .liquid-sidebar:not(.liquid-sidebar-collapsed) .liquid-sidebar-footer {
+  --sidebar-control: clamp(28px, 5dvh, 43px);
+  display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px;
+  margin-top: 6px; padding: 6px 0 0;
+}
+html body .app-shell.app-shell .liquid-sidebar:not(.liquid-sidebar-collapsed) :is(.liquid-support-link, .liquid-upgrade-link) {
+  min-height: var(--sidebar-control); height: var(--sidebar-control); margin: 0; padding: 4px 12px; font-size: 12px;
+}
+html body .app-shell.app-shell .liquid-sidebar:not(.liquid-sidebar-collapsed) .language-trigger {
+  min-height: var(--sidebar-control); height: var(--sidebar-control); padding: 4px 10px; font-size: 12px;
+}
+html body .app-shell.app-shell .liquid-sidebar:not(.liquid-sidebar-collapsed) .liquid-account { margin: 0; padding: 6px; }
+@media (min-width: 1024px) and (max-height: 700px) {
+  html body .app-shell.app-shell .liquid-sidebar:not(.liquid-sidebar-collapsed) { padding-top: 10px; padding-bottom: 10px; }
+  html body .app-shell.app-shell .liquid-sidebar .liquid-sidebar-heading { min-height: 0; }
+  html body .app-shell.app-shell .liquid-sidebar .liquid-brand-link { margin-bottom: 6px; }
+}
+html[data-effects='reduced'] { --ivy-blur-card: none; --ivy-blur-nav: none; --ivy-blur-elevated: none; --ivy-frost: linear-gradient(145deg, #f1f5fc, #dce5f5); }
+@media (prefers-reduced-motion: reduce) {
+  .app-shell :is(button, a, input, textarea, select, summary), .ivy-progress-fill { transition: none !important; }
+  .workspace-background *, .app-shell .animate-pulse { animation: none !important; }
+}
+@media (prefers-reduced-transparency: reduce) { :root { --ivy-blur-card: none; --ivy-blur-nav: none; --ivy-blur-elevated: none; --ivy-frost: #eaf0fa; --ivy-elevated: #f1f5fc; --ivy-control: #f1f5fc; } }
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  :root { --ivy-frost: #eaf0fa; --ivy-elevated: #f1f5fc; --ivy-control: #f1f5fc; }
+}
+.dark {
+  --ivy-background: #0b1424; --ivy-background-light: #152236; --ivy-background-medium: #1b2b43; --ivy-background-deep: #101a2b;
+  --ivy-text-primary: #edf3fc; --ivy-text-secondary: #c5d4e9; --ivy-text-muted: #a9bdd7;
+  --ivy-glass-border: #a9c3e533; --ivy-line: #a9c3e54d;
+  --ivy-frost: linear-gradient(145deg, #263b53d9, #152236e6);
+  --ivy-control: linear-gradient(145deg, #354e6be6, #1b2b43e6);
+  --ivy-elevated: linear-gradient(155deg, #263b53fa, #152236f5);
+  --ivy-canvas: radial-gradient(ellipse at 10% 0%, #354e6b40, transparent 48%), linear-gradient(135deg, #101a2b, #0b1424);
+  --ivy-shadow: inset 0 1px 0 #a9c3e526, 0 8px 24px #0003;
+  --ivy-shadow-elevated: inset 0 1px 0 #a9c3e52e, 0 16px 40px #0005;
+}
+html.dark body .app-shell.app-shell {
+  --dash-ink: var(--ivy-text-primary); --dash-muted: var(--ivy-text-secondary);
+  --ivy-blue-700: #afcff5;
+}
+html.dark body .app-shell.app-shell :is(.liquid-sidebar, .liquid-mobile-nav,
+  .liquid-mobile-header, .liquid-account, .glass-surface, .ivygoo-card,
+  .dashboard-glass-card, .dashboard-stat-card, .dashboard-learning-card,
+  .panel-surface, .premium-panel) {
+  color: var(--ivy-text-primary); background: var(--ivy-frost);
+  border-color: var(--ivy-line);
+}
+html.dark body .app-shell.app-shell .workspace-main :is(h1, h2, h3, h4,
+  .text-slate-950, .text-slate-900, .text-slate-800, .text-gray-950,
+  .text-gray-900, .text-gray-800, .text-ivy-700, .text-ivy-600,
+  .dashboard-stat-value, .dashboard-learning-title) { color: var(--ivy-text-primary); }
+html.dark body .app-shell.app-shell :is(.text-slate-700, .text-slate-600,
+  .text-slate-500, .text-slate-400, .text-gray-700, .text-gray-600, .text-gray-500,
+  .liquid-sidebar .liquid-nav-item:not(.is-current), .liquid-sidebar .liquid-account,
+  .liquid-sidebar .liquid-section-toggle, .dashboard-stat-label,
+  .dashboard-streak, .dashboard-stat-icon) { color: var(--ivy-text-secondary); }
+html.dark body .app-shell.app-shell .workspace-main :is(.bg-white,
+  .bg-slate-50, .bg-slate-100, .bg-gray-50, .bg-gray-100, .bg-ivy-50,
+  [class~='bg-white/80'], [class~='bg-white/70'], [class~='bg-white/60'],
+  .dashboard-exam-emblem) { background: var(--ivy-control); }
+html.dark body .app-shell.app-shell .recharts-cartesian-axis-tick-value { fill: var(--ivy-text-muted); }
+html.dark body .app-shell.app-shell .liquid-sidebar button { color: var(--ivy-text-secondary); }
+html.dark body .app-shell.app-shell .workspace-main :is(.dashboard-glass-card,
+  .dashboard-stat-card, .dashboard-learning-card)::before { opacity: .12; }
+@media (forced-colors: active) {
+  :root, .app-shell.app-shell[data-material='silver-glass'] { --ivy-text-primary: CanvasText; --ivy-text-secondary: CanvasText; --ivy-text-muted: CanvasText; --ivy-line: CanvasText; --ivy-glass-border: CanvasText; --ivy-frost: Canvas; --ivy-elevated: Canvas; --ivy-control: Canvas; --ivy-canvas: Canvas; --ivy-navy-material: ButtonFace; --ivy-navy-panel: Canvas; --ivy-text-inverse: ButtonText; --ivy-shadow: none; --ivy-shadow-navy: none; }
+  html body .app-shell.app-shell :where(button, a, input, textarea, select, summary):focus-visible { outline-color: Highlight; }
+  html body .app-shell.app-shell :is(.liquid-nav-item.is-current, .liquid-mobile-nav a.is-current) { outline: 2px solid Highlight; }
+}

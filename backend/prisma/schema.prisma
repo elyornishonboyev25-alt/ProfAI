@@ -136,15 +136,19 @@ model User {
   refreshTokens                       RefreshToken[]
   authSessions                        AuthSession[]
   dailyActivities                     DailyActivity[]
+  streakRestoration                   LearningStreakRestoration?
   leaderboardStates                   LeaderboardState[]
   tasks                               UserTask[]
   focusPlans                          FocusPlan[]
   focusDailyAnalytics                 FocusDailyAnalytics[]
   focusTaskLogs                       FocusTaskLog[]
   aiPreference                        UserAiPreference?
+  novaSkillEvidence                   NovaSkillEvidence[]
+  novaSessionDiagnostics              NovaSessionDiagnostics[]
   aiMemories                          AiMemory[]
   aiConversationThreads               AiConversationThread[]
   aiUsageEvents                       AiUsageEvent[]
+  writingSubmissions                  WritingSubmission[]
   vocabularyNotebooks                 VocabularyNotebook[]
   speakingEvaluations                 SpeakingEvaluation[]
   speakingSessions                    SpeakingSession[]
@@ -172,6 +176,7 @@ model User {
   issueReports                        IssueReport[]
   studyPlan                           StudyPlan?
   premiumGrant                        PremiumGrant?
+  premiumEvents                       PremiumEvent[]
   paymentRequests                     PaymentRequest[]
   billingSubscriptions                BillingSubscription[]
   referralCode                        String?                              @unique
@@ -227,6 +232,35 @@ model PremiumGrant {
   @@index([expiresAt])
 }
 
+// Immutable source snapshots survive renewals and revocation of current access.
+model PremiumEvent {
+  id              String   @id @default(cuid())
+  userId          String
+  originKey       String?  @unique
+  source          String
+  plan            String
+  months          Int?
+  days            Int?
+  startsAt        DateTime
+  expiresAt       DateTime?
+  createdAt       DateTime @default(now())
+  actorId         String?
+  actorName       String?
+  actorEmail      String?
+  promoCode       String?
+  giftRank        Int?
+  discountPercent Int?
+  promoDiscountMinor Int?
+  wheelSpinId     String?
+  currency        String?
+  amountMinor     Int?
+  method          String?
+  revokedAt       DateTime?
+  user            User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt])
+}
+
 model PaymentRequest {
   id            String   @id @default(cuid())
   userId        String
@@ -247,6 +281,7 @@ model PaymentRequest {
   status        String   @default("PENDING")
   method        String   @default("CARD_TRANSFER")
   discountPercent Int    @default(0)
+  promoDiscountMinor Int?
   wheelSpinId   String?
   reference     String?
   reviewedBy    String?
@@ -280,11 +315,31 @@ model IssueReport {
   description String
   pagePath    String?
   status      String   @default("OPEN")
+  needsReply  Boolean  @default(true)
+  lastActivityAt DateTime @default(now())
   createdAt   DateTime @default(now())
   user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  messages    IssueReportMessage[]
 
   @@index([userId, createdAt])
   @@index([status, createdAt])
+  @@index([needsReply, lastActivityAt])
+}
+
+model IssueReportMessage {
+  id             String   @id @default(cuid())
+  reportId       String
+  kind           String
+  authorId       String?
+  authorName     String?
+  authorEmail    String?
+  title          String?
+  message        String
+  notificationId String?
+  createdAt      DateTime @default(now())
+  report         IssueReport @relation(fields: [reportId], references: [id], onDelete: Cascade)
+
+  @@index([reportId, createdAt, id])
 }
 
 // A tenant workspace for an IELTS/SAT school. Product permissions are scoped
@@ -716,6 +771,14 @@ model UserAiPreference {
 }
 
 model AiMemory {
+  category       String    @default("fact")
+  origin         String    @default("legacy")
+  sourceThreadId String?
+  sourceQuote    String?
+  revision       Int       @default(1)
+  expiresAt      DateTime?
+  supersededAt   DateTime?
+  previousValues Json?
   id        String   @id @default(cuid())
   userId    String
   key       String
@@ -793,6 +856,7 @@ model AiConversationThread {
 }
 
 model AiConversationMessage {
+  metadata  Json?
   id        String               @id @default(cuid())
   threadId  String
   role      String
@@ -1042,6 +1106,7 @@ model TestAttempt {
   levelBefore        Int
   levelAfter         Int
   streakAtCompletion Int
+  breakdown          Json?
   answers            AttemptAnswer[]
   user               User            @relation(fields: [userId], references: [id], onDelete: Cascade)
   test               Test            @relation(fields: [testId], references: [id], onDelete: Cascade)
@@ -1067,6 +1132,15 @@ model AttemptAnswer {
   @@unique([attemptId, questionId])
   @@index([attemptId])
   @@index([questionId])
+}
+
+model LearningStreakRestoration {
+  userId          String   @id
+  previousCurrent Int
+  previousLongest Int
+  restoredStreak  Int
+  restoredAt      DateTime @default(now())
+  user            User     @relation(fields: [userId], references: [id], onDelete: Cascade)
 }
 
 model DailyActivity {
@@ -1239,6 +1313,30 @@ model Review {
   @@index([approved, createdAt])
 }
 
+// Durable, account-owned assessment work. A browser disconnect never cancels it.
+model WritingSubmission {
+  id             String   @id @default(cuid())
+  userId         String
+  fingerprint    String
+  input          Json
+  status         String   @default("QUEUED")
+  result         Json?
+  checkpoint     Json?
+  attempts       Int      @default(0)
+  nextAttemptAt  DateTime @default(now())
+  leaseUntil     DateTime?
+  lockToken      String?
+  lastErrorCode  String?
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+  completedAt    DateTime?
+  user           User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, fingerprint])
+  @@index([status, nextAttemptAt])
+  @@index([leaseUntil])
+}
+
 model AccountLearningData {
   userId    String
   key       String
@@ -1331,6 +1429,8 @@ model VoiceAllowanceSession {
   id              String    @id
   userId          String
   providerCallId  String?
+  clientId        String?
+  leaseExpiresAt  DateTime?
   startedAt       DateTime  @default(now())
   expiresAt       DateTime
   endedAt         DateTime?
@@ -1453,4 +1553,37 @@ model LaunchGift {
   extended  Boolean   @default(false)
   createdAt DateTime  @default(now())
   user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model NovaSkillEvidence {
+  id             String   @id @default(cuid())
+  userId         String
+  sourceTurnId   String
+  sourceThreadId String?
+  topicKey       String
+  topic          String
+  quote          String
+  outcome        String
+  assistance     String
+  misconception  String?
+  nextExercise   String?
+  confidence     Float
+  observedAt     DateTime @default(now())
+  user           User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  @@unique([userId, sourceTurnId, topicKey])
+  @@index([userId, observedAt])
+}
+
+model NovaSessionDiagnostics {
+  id           String   @id @default(cuid())
+  sessionId    String
+  userId       String
+  side         String
+  provider     String
+  model        String
+  snapshot     Json
+  updatedAt    DateTime @updatedAt
+  user         User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  @@unique([sessionId, side])
+  @@index([userId, updatedAt])
 }

@@ -48,8 +48,8 @@ type ArticleCoverProps = {
 export function ArticleCover({ article, variant = 'card', className = '', appearance = 'original' }: ArticleCoverProps) {
   const palette = appearance === 'silver' ? {
     gradient: 'linear-gradient(125deg, #f8fafc 0%, #e3e8ef 48%, #c5ceda 100%)',
-    glow: 'radial-gradient(ellipse at 88% 18%, rgba(255,255,255,.9), transparent 55%), radial-gradient(ellipse at 10% 100%, rgba(220,38,38,.09), transparent 60%)',
-    accent: '#c52b3e', kicker: '#9f2639', ink: '#202633',
+    glow: 'radial-gradient(ellipse at 88% 18%, rgba(255,255,255,.9), transparent 55%), radial-gradient(ellipse at 10% 100%, rgb(var(--ivy-primary-600-rgb)/0.09), transparent 60%)',
+    accent: 'rgb(var(--ivy-primary-600-rgb)/1)', kicker: 'rgb(var(--ivy-primary-700-rgb)/1)', ink: '#202633',
   } : coverPalettes[article.cover.theme]
   const Icon = ICONS[article.cover.icon] ?? BookOpen
   const isHero = variant === 'hero'

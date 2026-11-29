@@ -45,11 +45,11 @@ export class ErrorBoundary extends React.Component<ErrorBoundaryProps, ErrorBoun
     if (this.state.hasError) {
       if (this.props.fallback) return this.props.fallback
       return (
-        <div className="mx-auto my-16 w-full max-w-2xl rounded-2xl border border-red-200 bg-red-50 p-8 text-center">
-          <h2 className="text-2xl font-semibold text-red-700">
+        <div className="mx-auto my-16 w-full max-w-2xl rounded-2xl border border-ivy-200 bg-ivy-50 p-8 text-center">
+          <h2 className="text-2xl font-semibold text-ivy-700">
             <UiText text={this.state.staleBuild ? 'Updating Ivygoo' : 'Something went wrong'} />
           </h2>
-          <p className="mt-3 text-sm text-red-600">
+          <p className="mt-3 text-sm text-ivy-600">
             <UiText text={this.state.staleBuild
               ? 'The latest version is being loaded. This page will refresh automatically.'
               : 'We could not display this page. Reload it to try again.'} />

@@ -8,7 +8,7 @@ import { miniAppDocument } from './middleware/miniAppDocument.js'
 import morgan from 'morgan'
 import cookieParser from 'cookie-parser'
 import { env, isProduction } from './config/env.js'
-import { aiRateLimit, apiRateLimit, speakingAssessmentRateLimit, speakingMediaRateLimit } from './middleware/rateLimit.js'
+import { aiRateLimit, apiRateLimit, speakingAssessmentRateLimit, speakingMediaRateLimit, voiceRequestRateLimit } from './middleware/rateLimit.js'
 import { requireAuth } from './middleware/auth.js'
 import { enforceStudyAccess } from './middleware/studyAccess.js'
 import { errorHandler, notFoundHandler } from './middleware/error.js'
@@ -35,6 +35,7 @@ import learningCentersRoutes from './routes/learningCenters.routes.js'
 import supportRoutes from './routes/support.routes.js'
 import billingRoutes from './routes/billing.routes.js'
 import launchGiftRoutes from './routes/launchGift.routes.js'
+import productReleaseRoutes from './routes/productRelease.routes.js'
 import { promoRoutes, referralRoutes, telegramRoutes, telegramWebhookRoutes, wheelRoutes } from './routes/telegram.routes.js'
 import { paymentCallbacks, stripeCallback } from './routes/paymentCallbacks.routes.js'
 
@@ -72,7 +73,7 @@ app.use(
   '/api/v1/ai/generate',
   requireAuth,
   enforceStudyAccess,
-  aiRateLimit,
+  (req, res, next) => req.method === 'GET' && /^\/writing\/submissions\/[^/]+$/.test(req.path) ? next() : aiRateLimit(req, res, next),
   express.json({ limit: '6mb' }),
   aiGenerationRoutes,
 )
@@ -80,7 +81,10 @@ app.use('/api/v1/ai/speaking-audio', requireAuth, enforceStudyAccess,
   (req, res, next) => (['/voice', '/transcribe'].includes(req.path) ? speakingMediaRateLimit : speakingAssessmentRateLimit)(req, res, next),
   express.json({ limit: '12mb' }), speakingAudioRoutes)
 app.use('/api/v1/ai/assistant', requireAuth, enforceStudyAccess, aiRateLimit, express.json({ limit: '6mb' }), assistantRoutes)
-app.use('/api/v1/ai/voice', requireAuth, enforceStudyAccess, aiRateLimit, express.json({ limit: '384kb' }), realtimeCoachRoutes)
+app.use('/api/v1/ai/voice', requireAuth,
+  (req, res, next) => ['/end', '/heartbeat'].includes(req.path) ? next() : enforceStudyAccess(req, res, next),
+  voiceRequestRateLimit,
+  express.json({ limit: '384kb' }), realtimeCoachRoutes)
 
 // Authenticate and bound voice uploads before accepting the larger JSON body.
 app.post('/api/v1/shadowing-recordings', requireAuth, shadowingUploadLimit, express.json({ limit: '5mb' }))
@@ -111,6 +115,7 @@ app.use('/api/v1/learning-centers', learningCentersRoutes)
 app.use('/api/v1/support', supportRoutes)
 app.use('/api/v1/billing', billingRoutes)
 app.use('/api/v1/launch-gift', launchGiftRoutes)
+app.use('/api/v1/releases', productReleaseRoutes)
 app.use('/api/v1/billing/callbacks', paymentCallbacks)
 app.use('/api/v1/telegram', telegramRoutes)
 app.use('/api/v1/referrals', referralRoutes)

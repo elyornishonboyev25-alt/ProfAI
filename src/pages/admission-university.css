@@ -17,7 +17,7 @@
   background: linear-gradient(135deg,rgba(255,255,255,.7),rgba(225,230,237,.54));
   box-shadow: inset 0 1px 0 #fff;
 }
-.admission-university-page :is(button,a):focus-visible { outline: 3px solid #c9243b; outline-offset: 4px; }
+.admission-university-page :is(button,a):focus-visible { outline: 3px solid rgb(var(--ivy-primary-600-rgb) / 1); outline-offset: 4px; }
 .admission-university-page .admission-university-hero h1 { letter-spacing: -.045em; }
 .admission-university-page section h2 { letter-spacing: -.035em; }
 @media (max-width: 520px) {

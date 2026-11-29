@@ -5,7 +5,7 @@ import { createPortal } from 'react-dom'
 import { useNavigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { AnimatePresence, motion } from 'framer-motion'
-import { Bell, CheckCheck, ChevronRight, ClipboardCheck, Flame, Loader2, MessageSquareText, RefreshCw, Sparkles, X } from 'lucide-react'
+import { Bell, CheckCheck, ChevronRight, ClipboardCheck, Flame, Loader2, MessageSquareText, RefreshCw, Reply, Sparkles, X } from 'lucide-react'
 import { apiClient } from '@/lib/apiClient'
 import { fetchBadges, type SkillBadgeRecord } from '@/lib/profileApi'
 import { useAuthStore, type AuthState } from '@/store/authStore'
@@ -17,6 +17,7 @@ import { premiumLanguage } from '@/i18n/premium'
 import { classText } from '@/features/learningCenter/messages'
 import SkillBadge from '@/components/achievements/SkillBadge'
 import { TRACK_META, formatAchievementScore } from '@/components/achievements/badgeMeta'
+import UserReportReply from '@/components/support/UserReportReply'
 
 type NotificationItem = {
   id: string
@@ -55,6 +56,7 @@ export default function NotificationsBell() {
   const [badges, setBadges] = useState<SkillBadgeRecord[]>([])
   const [notifications, setNotifications] = useState<NotificationItem[]>([])
   const [expandedReply, setExpandedReply] = useState<string | null>(null)
+  const [replyingTo, setReplyingTo] = useState<string | null>(null)
   const [unreadCount, setUnreadCount] = useState(0)
   const [loaded, setLoaded] = useState(false)
   const [loadError, setLoadError] = useState(false)
@@ -94,7 +96,7 @@ export default function NotificationsBell() {
 
   useEffect(() => {
     setNotifications([]); setUnreadCount(0); setWeek([]); setBadges([])
-    setLoaded(false); setLoadError(false); setReadError(false); setExpandedReply(null); setOpen(false)
+    setLoaded(false); setLoadError(false); setReadError(false); setExpandedReply(null); setReplyingTo(null); setOpen(false)
     setMarkingAll(false); readingIds.current.clear(); revision.current++
   }, [userId])
 
@@ -138,7 +140,7 @@ export default function NotificationsBell() {
     const onKey = (event: KeyboardEvent) => {
       if (event.key === 'Escape') setOpen(false)
       if (event.key === 'Tab') {
-        const items = Array.from(dialogRef.current?.querySelectorAll<HTMLElement>('button:not(:disabled), a[href], [tabindex="0"]') ?? [])
+        const items = Array.from(dialogRef.current?.querySelectorAll<HTMLElement>('button:not(:disabled), textarea:not(:disabled), select:not(:disabled), a[href], [tabindex="0"]') ?? [])
         const first = items[0], last = items[items.length - 1]
         if (!first) { event.preventDefault(); return }
         if (event.shiftKey && (document.activeElement === first || !dialogRef.current?.contains(document.activeElement))) { event.preventDefault(); last.focus() }
@@ -208,7 +210,7 @@ export default function NotificationsBell() {
         aria-label={uiCopy("Notifications")}
         title={unreadCount > 0 ? uiCopy("{{value1}} unread notifications", { value1: String(unreadCount) }) : 'No unread notifications'}
         aria-expanded={open}
-        className="profai-notifications-bell interactive-lift relative rounded-xl border border-slate-200 bg-white/90 p-2 text-slate-700 transition hover:bg-red-50 hover:text-red-700"
+        className="profai-notifications-bell interactive-lift relative rounded-xl border border-slate-200 bg-white/90 p-2 text-slate-700 transition hover:bg-ivy-50 hover:text-ivy-700"
       >
         <Bell className="h-4 w-4" />
         {unreadCount > 0 ? (
@@ -243,7 +245,7 @@ export default function NotificationsBell() {
             >
             <div className="profai-notifications-header flex shrink-0 flex-wrap items-center justify-between gap-3 px-5 pb-4 pt-5">
               <div>
-                <p className="mb-1 text-[9px] font-bold uppercase tracking-[.2em] text-red-700">{textFor('Student inbox')}</p>
+                <p className="mb-1 text-[9px] font-bold uppercase tracking-[.2em] text-ivy-700">{textFor('Student inbox')}</p>
                 <h2 className="text-2xl font-black tracking-tight text-slate-950">{textFor('Notifications')}</h2>
                 <p className="mt-1 text-xs font-semibold text-slate-600">{unreadCount ? `${unreadCount} ${language === 'uz' ? 'o‘qilmagan' : language === 'ru' ? 'непрочитанных' : 'unread'}` : textFor('You are all caught up')}</p>
               </div>
@@ -252,7 +254,7 @@ export default function NotificationsBell() {
                 <button
                   disabled={markingAll}
                   onClick={() => void markAllRead()}
-                  className="profai-notifications-action inline-flex items-center gap-1 rounded-full px-3 py-2 text-xs font-bold text-red-700 transition hover:bg-red-50"
+                  className="profai-notifications-action inline-flex items-center gap-1 rounded-full px-3 py-2 text-xs font-bold text-ivy-700 transition hover:bg-ivy-50"
                 >
                   {markingAll ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <CheckCheck className="h-3.5 w-3.5" />}
                   {textFor('Mark all read')}
@@ -261,7 +263,7 @@ export default function NotificationsBell() {
               <button
                 onClick={() => setOpen(false)}
                 aria-label={uiCopy("Close notifications")}
-                className="profai-notifications-close rounded-full p-2 text-slate-500 transition hover:bg-white hover:text-red-700"
+                className="profai-notifications-close rounded-full p-2 text-slate-500 transition hover:bg-white hover:text-ivy-700"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -277,32 +279,37 @@ export default function NotificationsBell() {
                   <p className="mb-3 text-[10px] font-bold uppercase tracking-[0.16em] text-slate-600">{textFor('Latest updates')}</p>
                   <div className="space-y-2">
                     {notifications.map((notification) => (
+                      <div key={notification.id}>
                       <button
-                        key={notification.id}
                         aria-expanded={['ISSUE_REPORT_REPLY', 'TEACHER_NOTE'].includes(String(notification.metadata?.kind)) ? expandedReply === notification.id : undefined}
                         onClick={() => void openNotification(notification)}
                         className={`profai-notification-row relative flex w-full items-start gap-3 rounded-2xl border px-3 py-3 text-left transition ${
                           notification.readAt
                             ? 'border-white/80 bg-white/50'
-                            : 'profai-notification-unread border-red-100 bg-white/75'
+                            : 'profai-notification-unread border-ivy-100 bg-white/75'
                         }`}
                       >
-                        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white bg-red-50 text-red-600 shadow-[0_6px_14px_rgba(190,35,52,.12)]">
+                        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white bg-ivy-50 text-ivy-600 shadow-[0_6px_14px_rgb(var(--ivy-primary-600-rgb)/0.12)]">
                           {notification.metadata?.kind === 'CLASS_ASSIGNMENT' ? <ClipboardCheck className="h-4 w-4" /> : ['ISSUE_REPORT_REPLY', 'TEACHER_NOTE'].includes(String(notification.metadata?.kind)) ? <MessageSquareText className="h-4 w-4" /> : <Bell className="h-4 w-4" />}
                         </span>
                         <span className="min-w-0 flex-1">
-                          {notification.metadata?.kind === 'ISSUE_REPORT_REPLY' && <span className="mb-1 block text-[9px] font-bold uppercase tracking-wide text-red-700"><UiText text={supportLabel} /></span>}
-                          {notification.metadata?.kind === 'TEACHER_NOTE' && <span className="mb-1 block text-[10px] font-bold text-red-700">{textFor('Teacher note')}{typeof notification.metadata.authorName === 'string' ? ` · ${notification.metadata.authorName}` : ''}</span>}
-                          {notification.metadata?.kind === 'CLASS_ASSIGNMENT' && <span className="mb-1 block text-[10px] font-bold text-red-700">{textFor('Class assignment')}{typeof notification.metadata.examTrack === 'string' ? ` · ${notification.metadata.examTrack}` : ''}</span>}
+                          {notification.metadata?.kind === 'ISSUE_REPORT_REPLY' && <span className="mb-1 block text-[9px] font-bold uppercase tracking-wide text-ivy-700"><UiText text={supportLabel} /></span>}
+                          {notification.metadata?.kind === 'TEACHER_NOTE' && <span className="mb-1 block text-[10px] font-bold text-ivy-700">{textFor('Teacher note')}{typeof notification.metadata.authorName === 'string' ? ` · ${notification.metadata.authorName}` : ''}</span>}
+                          {notification.metadata?.kind === 'CLASS_ASSIGNMENT' && <span className="mb-1 block text-[10px] font-bold text-ivy-700">{textFor('Class assignment')}{typeof notification.metadata.examTrack === 'string' ? ` · ${notification.metadata.examTrack}` : ''}</span>}
                           <span className={`block text-[13px] font-black text-slate-900 ${expandedReply === notification.id ? 'break-words' : 'truncate'}`}>{notification.title}</span>
                           <span className={`mt-0.5 text-[11px] leading-5 text-slate-600 ${expandedReply === notification.id ? 'block whitespace-pre-wrap break-words' : 'line-clamp-2'}`}>{notification.message}</span>
                           <span className="mt-1 block text-[10px] font-semibold text-slate-500">{relativeTime(notification.createdAt, language)}</span>
-                          {notification.metadata?.kind === 'ISSUE_REPORT_REPLY' && <span className="mt-2 inline-flex items-center gap-1 text-[10px] font-bold text-red-700">{ownerText(expandedReply === notification.id ? 'Collapse message' : 'Read full message', language)}<ChevronRight className={`h-3 w-3 ${expandedReply === notification.id ? '-rotate-90' : 'rotate-90'}`} /></span>}
-                          {notification.metadata?.kind === 'TEACHER_NOTE' && <span className="mt-2 inline-flex items-center gap-1 text-[11px] font-bold text-red-700">{textFor(expandedReply === notification.id ? 'Collapse message' : 'Read full message')}<ChevronRight className={`h-3 w-3 ${expandedReply === notification.id ? '-rotate-90' : 'rotate-90'}`} /></span>}
-                          {notification.metadata?.kind === 'CLASS_ASSIGNMENT' && <span className="mt-2 inline-flex items-center gap-1 text-[11px] font-bold text-red-700">{textFor('Open assignment')}<ChevronRight className="h-3 w-3" /></span>}
+                          {notification.metadata?.kind === 'ISSUE_REPORT_REPLY' && <span className="mt-2 inline-flex items-center gap-1 text-[10px] font-bold text-ivy-700">{ownerText(expandedReply === notification.id ? 'Collapse message' : 'Read full message', language)}<ChevronRight className={`h-3 w-3 ${expandedReply === notification.id ? '-rotate-90' : 'rotate-90'}`} /></span>}
+                          {notification.metadata?.kind === 'TEACHER_NOTE' && <span className="mt-2 inline-flex items-center gap-1 text-[11px] font-bold text-ivy-700">{textFor(expandedReply === notification.id ? 'Collapse message' : 'Read full message')}<ChevronRight className={`h-3 w-3 ${expandedReply === notification.id ? '-rotate-90' : 'rotate-90'}`} /></span>}
+                          {notification.metadata?.kind === 'CLASS_ASSIGNMENT' && <span className="mt-2 inline-flex items-center gap-1 text-[11px] font-bold text-ivy-700">{textFor('Open assignment')}<ChevronRight className="h-3 w-3" /></span>}
                         </span>
-                        {!notification.readAt ? <span className="mt-2 h-2 w-2 shrink-0 rounded-full bg-red-500" /> : null}
+                        {!notification.readAt ? <span className="mt-2 h-2 w-2 shrink-0 rounded-full bg-ivy-500" /> : null}
                       </button>
+                      {notification.metadata?.kind === 'ISSUE_REPORT_REPLY' && <div className="px-3 pb-2">
+                        <button type="button" aria-expanded={replyingTo === notification.id} onClick={() => { void markRead(notification.id); setExpandedReply(notification.id); setReplyingTo(current => current === notification.id ? null : notification.id) }} className="mt-1 inline-flex min-h-10 items-center gap-2 rounded-lg px-2 text-xs font-bold text-ivy-700 hover:bg-ivy-50"><Reply size={15} />{ownerText(replyingTo === notification.id ? 'Close conversation' : 'Reply', language)}</button>
+                        {replyingTo === notification.id && <UserReportReply key={`${userId}-${notification.id}`} notificationId={notification.id} language={language} />}
+                      </div>}
+                      </div>
                     ))}
                   </div>
                 </div>
@@ -319,7 +326,7 @@ export default function NotificationsBell() {
                 </div>
                 <p className="mt-1 text-[12px] leading-5 text-white/90">
                   {streak > 0 && !todayActive
-                    ? <UiText text={"Practice today to keep it alive!"} />
+                    ? <UiText text={"Your streak is saved. Practice today to add another day."} />
                     : streak > 0
                       ? <UiText text={"Today is done — see you tomorrow."} />
                       : <UiText text={"One session a day builds the habit."} />}
@@ -355,7 +362,7 @@ export default function NotificationsBell() {
                           setOpen(false)
                           navigate('/account#achievements')
                         }}
-                        className="profai-notification-row flex w-full items-center gap-3 rounded-2xl border border-white bg-white/65 px-3 py-3 text-left transition hover:border-red-200 hover:bg-white"
+                        className="profai-notification-row flex w-full items-center gap-3 rounded-2xl border border-white bg-white/65 px-3 py-3 text-left transition hover:border-ivy-200 hover:bg-white"
                       >
                         <SkillBadge track={badge.track} band={badge.band} size={46} showBand={false} />
                         <span className="min-w-0 flex-1">
@@ -380,9 +387,9 @@ export default function NotificationsBell() {
                   setOpen(false)
                   navigate('/ielts/tests#mocks')
                 }}
-                className="profai-notification-row flex w-full items-center gap-3 rounded-2xl border border-white bg-white/65 px-3 py-3 text-left transition hover:border-red-200 hover:bg-white"
+                className="profai-notification-row flex w-full items-center gap-3 rounded-2xl border border-white bg-white/65 px-3 py-3 text-left transition hover:border-ivy-200 hover:bg-white"
               >
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-red-500 to-red-700 text-white">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-ivy-500 to-ivy-700 text-white">
                   <Sparkles className="h-4 w-4" />
                 </span>
                 <span className="min-w-0 flex-1">

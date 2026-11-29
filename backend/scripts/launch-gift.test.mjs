@@ -5,10 +5,14 @@ process.env.DATABASE_URL = 'postgresql://fixture:fixture@127.0.0.1:1/launch_gift
 process.env.ACCESS_TOKEN_SECRET = 'launch-gift-test-access-secret-only'
 process.env.REFRESH_TOKEN_SECRET = 'launch-gift-test-refresh-secret-only'
 const { prisma } = await import('../dist/lib/prisma.js')
-const { launchGiftStats, launchGiftFor, reserveLaunchGiftAtSignup } = await import('../dist/services/launchGift.service.js')
+const { launchGiftStats, launchGiftFor, claimLaunchGift } = await import('../dist/services/launchGift.service.js')
+const { accountOverview } = await import('../dist/services/billing.service.js')
 
-let gifts
-function reset(count = 75) {
+const NOW = new Date('2026-11-26T10:00:00.000Z')
+let gifts, subscriptions, events, transactions
+function reset(t, count = 75) {
+  t.mock.timers.enable({ apis: ['Date'], now: NOW })
+  subscriptions = []; events = []; transactions = 0
   gifts = new Map(Array.from({ length: count }, (_, index) => {
     const userId = `existing-${index + 1}`
     return [userId, { userId, rank: index + 1, claimedAt: null, expiresAt: null, extended: false }]
@@ -16,84 +20,135 @@ function reset(count = 75) {
 }
 const tx = {
   $queryRaw: async () => [],
+  user: {
+    findUnique: async () => ({ referralCode: 'FRIENDCODE' }),
+    findUniqueOrThrow: async () => ({ role: 'USER', email: 'learner@example.test', nickname: null }),
+  },
+  premiumGrant: { findUnique: async () => null },
+  premiumEvent: { create: async ({ data }) => { events.push(data); return data } },
+  billingSubscription: {
+    findMany: async ({ where }) => subscriptions.filter(row => row.userId === where.userId && row.startsAt <= where.startsAt.lte && row.expiresAt > where.expiresAt.gt),
+    findUnique: async ({ where: { userId_audience: key } }) => subscriptions.find(row => row.userId === key.userId && row.audience === key.audience) ?? null,
+    update: async ({ where, data }) => Object.assign(subscriptions.find(row => row.id === where.id), data),
+    upsert: async ({ where: { userId_audience: key }, create, update }) => {
+      const current = subscriptions.find(row => row.userId === key.userId && row.audience === key.audience)
+      if (current) return Object.assign(current, update)
+      const row = { id: `subscription-${subscriptions.length}`, ...create }
+      subscriptions.push(row)
+      return row
+    },
+  },
   launchGift: {
     count: async () => gifts.size,
     aggregate: async () => ({ _max: { rank: gifts.size ? Math.max(...Array.from(gifts.values(), gift => gift.rank)) : null } }),
     findUnique: async ({ where }) => gifts.get(where.userId) ?? null,
-    create: async ({ data }) => {
-      assert.ok(!gifts.has(data.userId))
-      assert.ok(!Array.from(gifts.values()).some(gift => gift.rank === data.rank))
-      const gift = { ...data, claimedAt: null, expiresAt: null, extended: false }
-      gifts.set(data.userId, gift)
-      return gift
-    },
+    findUniqueOrThrow: async ({ where }) => { assert.ok(gifts.has(where.userId)); return gifts.get(where.userId) },
+    create: async () => assert.fail('The closed launch campaign cannot issue new gifts'),
+    update: async ({ where, data }) => Object.assign(gifts.get(where.userId), data),
   },
 }
-Object.assign(prisma.launchGift, tx.launchGift)
-prisma.user.findUnique = async () => ({ referralCode: 'FRIENDCODE' })
+for (const model of ['launchGift', 'user', 'premiumGrant', 'billingSubscription']) Object.assign(prisma[model], tx[model])
 let queue = Promise.resolve()
 prisma.$transaction = work => {
+  transactions += 1
   const result = queue.then(() => work(tx))
   queue = result.catch(() => {})
   return result
 }
 
-test('guest statistics resume at 180 issued and 20 remaining, including an empty catalog', async () => {
-  for (const count of [0, 75, 180]) {
-    reset(count)
-    assert.deepEqual(await launchGiftStats(), { capacity: 200, issued: 180, remaining: 20, valueUsd: 6, months: 1 })
+test('the closed campaign advertises no available gifts while preserving historical issued counts', async t => {
+  reset(t, 208)
+  const allGifts = new Map(gifts)
+  for (const count of [0, 75, 180, 200, 207, 208]) {
+    gifts = new Map(Array.from(allGifts).slice(0, count))
+    assert.deepEqual(await launchGiftStats(), { capacity: 300, issued: 208, remaining: 0, valueUsd: 6, months: 1 })
     assert.equal(gifts.size, count, 'reading the counter does not create gifts')
   }
+  assert.equal(transactions, 0)
 })
 
-test('new reservations advance to 181/19 and 182/18 and revisits keep their original place', async () => {
-  reset()
-  const first = await launchGiftFor('new-1')
-  assert.equal(first.rank, 181)
-  assert.equal(first.issued, 181)
-  assert.equal(first.remaining, 19)
-  assert.equal(first.referralCode, 'FRIENDCODE')
-  const second = await launchGiftFor('new-2')
-  assert.equal(second.rank, 182)
-  assert.equal(second.issued, 182)
-  assert.equal(second.remaining, 18)
-  const revisit = await launchGiftFor('new-1')
-  assert.equal(revisit.rank, 181)
-  assert.equal(revisit.issued, 182)
-  assert.equal(revisit.remaining, 18)
-  assert.equal(gifts.size, 77)
+test('new accounts remain ineligible on repeated visits even below the old capacity', async t => {
+  reset(t, 200)
+  const before = structuredClone(gifts)
+  for (const userId of ['new-1', 'new-2', 'new-1']) {
+    const result = await launchGiftFor(userId)
+    assert.deepEqual(result, { capacity: 300, issued: 208, remaining: 0, valueUsd: 6, months: 1,
+      eligible: false, rank: null, claimedAt: null, expiresAt: null, extended: false, referralCode: null })
+  }
+  assert.deepEqual(gifts, before)
+  assert.equal(transactions, 0)
 })
 
-test('only 20 further signup reservations fit and the counter stops at 200/0', async () => {
-  reset()
-  await Promise.all(Array.from({ length: 25 }, (_, index) => reserveLaunchGiftAtSignup(`new-${index}`)))
-  assert.equal(gifts.size, 95)
-  assert.equal(gifts.get('new-19').rank, 200)
-  assert.deepEqual(await launchGiftStats(), { capacity: 200, issued: 200, remaining: 0, valueUsd: 6, months: 1 })
-  const unavailable = await launchGiftFor('too-late')
-  assert.equal(unavailable.eligible, false)
-  assert.equal(unavailable.rank, null)
-  assert.equal(unavailable.remaining, 0)
-  assert.equal(gifts.size, 95)
-  assert.equal((await launchGiftFor('new-0')).rank, 181)
+test('direct and concurrent claims cannot grant Premium to accounts without an existing gift', async t => {
+  reset(t)
+  const before = structuredClone(gifts)
+  const results = await Promise.all(Array.from({ length: 10 }, () => claimLaunchGift('new-account')))
+  assert.ok(results.every(result => !result.eligible && result.rank === null && result.remaining === 0))
+  assert.deepEqual(gifts, before)
+  assert.deepEqual(subscriptions, [])
+  assert.deepEqual(events, [])
+  assert.equal((await accountOverview('new-account')).tier, 'FREE')
+  assert.equal(transactions, 0)
 })
 
-test('existing unclaimed gifts retain their eligibility and rank after all new places fill', async () => {
-  reset()
+test('existing unclaimed gifts retain their eligibility and original rank after closure', async t => {
+  reset(t)
   const original = structuredClone(gifts.get('existing-1'))
-  gifts.set('last-place', { userId: 'last-place', rank: 200, claimedAt: null, expiresAt: null, extended: false })
   const result = await launchGiftFor('existing-1')
   assert.equal(result.eligible, true)
   assert.equal(result.rank, 1)
   assert.equal(result.claimedAt, null)
   assert.equal(result.remaining, 0)
+  assert.equal(result.referralCode, 'FRIENDCODE')
   assert.deepEqual(gifts.get('existing-1'), original)
 })
 
-test('existing progress above the baseline is preserved, including historical ranks beyond the cap', async () => {
-  for (const count of [181, 199, 200, 205]) {
-    reset(count)
-    assert.deepEqual(await launchGiftStats(), { capacity: Math.max(200, count), issued: count,
-      remaining: Math.max(0, 200 - count), valueUsd: 6, months: 1 })
+test('an existing reservation still activates one month of PRO exactly once', async t => {
+  reset(t)
+  const results = await Promise.all([claimLaunchGift('existing-1'), claimLaunchGift('existing-1')])
+  assert.ok(results.every(result => result.eligible && result.rank === 1 && result.claimedAt === NOW.toISOString()))
+  assert.equal(results[0].expiresAt, '2026-12-26T10:00:00.000Z')
+  assert.equal(subscriptions.length, 1)
+  assert.equal((await accountOverview('existing-1')).tier, 'PRO')
+  assert.equal(events.length, 1)
+  assert.equal(events[0].source, 'LAUNCH_GIFT')
+})
+
+test('claimed gifts and their active Premium subscriptions keep their original expiry', async t => {
+  reset(t)
+  const claimedAt = new Date('2026-11-10T10:00:00.000Z')
+  const expiresAt = new Date('2026-12-10T10:00:00.000Z')
+  Object.assign(gifts.get('existing-1'), { claimedAt, expiresAt })
+  subscriptions.push({ id: 'old-premium', userId: 'existing-1', audience: 'PRO', plan: 'PRO_1', startsAt: claimedAt, expiresAt })
+  const before = structuredClone({ gifts, subscriptions })
+  assert.equal((await launchGiftFor('existing-1')).expiresAt, expiresAt.toISOString())
+  assert.equal((await claimLaunchGift('existing-1')).expiresAt, expiresAt.toISOString())
+  assert.equal((await accountOverview('existing-1')).tier, 'PRO')
+  assert.deepEqual({ gifts, subscriptions }, before)
+  assert.deepEqual(events, [])
+})
+
+test('previously claimed expired gifts do not restart when revisited or claimed again', async t => {
+  reset(t)
+  const claimedAt = new Date('2026-10-01T10:00:00.000Z')
+  const expiresAt = new Date('2026-11-01T10:00:00.000Z')
+  Object.assign(gifts.get('existing-1'), { claimedAt, expiresAt })
+  subscriptions.push({ id: 'expired-premium', userId: 'existing-1', audience: 'PRO', plan: 'PRO_1', startsAt: claimedAt, expiresAt })
+  const before = structuredClone({ gifts, subscriptions })
+  await launchGiftFor('existing-1')
+  await claimLaunchGift('existing-1')
+  assert.deepEqual({ gifts, subscriptions }, before)
+  assert.equal((await accountOverview('existing-1')).tier, 'FREE')
+  assert.deepEqual(events, [])
+})
+
+test('historical ranks beyond the old cap remain visible without reopening issuance', async t => {
+  reset(t, 305)
+  const allGifts = new Map(gifts)
+  for (const count of [209, 299, 300, 305]) {
+    gifts = new Map(Array.from(allGifts).slice(0, count))
+    assert.deepEqual(await launchGiftStats(), { capacity: Math.max(300, count), issued: count,
+      remaining: 0, valueUsd: 6, months: 1 })
   }
+  assert.equal((await launchGiftFor('existing-305')).rank, 305)
 })

@@ -21,7 +21,7 @@ export default function NotFound() {
         <div className="ambient-mesh" />
         <div className="ambient-grid" />
         <div className="absolute -left-20 top-10 h-72 w-72 rounded-full bg-blue-200/45 blur-3xl" />
-        <div className="absolute -right-16 bottom-0 h-80 w-80 rounded-full bg-indigo-200/35 blur-3xl" />
+        <div className="absolute -right-16 bottom-0 h-80 w-80 rounded-full bg-ivy-200/35 blur-3xl" />
         {/* drifting paper planes (concept: 33-404-Page) */}
         {paperPlanes.map((plane) => (
             <span
@@ -46,7 +46,7 @@ export default function NotFound() {
           initial={minimalMotion ? false : { opacity: 0, scale: 0.85, y: 8 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           transition={minimalMotion ? { duration: 0.14 } : { duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-          className={`relative mt-6 flex h-28 w-28 items-center justify-center rounded-[2rem] border border-white/70 bg-gradient-to-br from-blue-100 via-white to-indigo-100 shadow-[0_24px_55px_rgba(37,99,235,0.28)] ${minimalMotion ? '' : 'fx-float'}`}
+          className={`relative mt-6 flex h-28 w-28 items-center justify-center rounded-[2rem] border border-white/70 bg-gradient-to-br from-blue-100 via-white to-ivy-100 shadow-[0_24px_55px_rgba(37,99,235,0.28)] ${minimalMotion ? '' : 'fx-float'}`}
         >
           <span className="absolute inset-2 rounded-[1.5rem] bg-blue-500/15 blur-xl" />
           <BrandMark size={78} className="relative" />

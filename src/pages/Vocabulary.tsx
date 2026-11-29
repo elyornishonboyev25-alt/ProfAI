@@ -123,14 +123,14 @@ export default function Vocabulary() {
                        <UiText text={"Vocabulary Arena"} /> </span>
                   </div>
                   <h1 className="mt-4 text-4xl font-black leading-tight text-[#0f172a] sm:text-5xl">
-                     <UiText text={"Build a stronger"} /> <span className="bg-gradient-to-r from-blue-700 via-indigo-600 to-red-500 bg-clip-text text-transparent"> <UiText text={"vocabulary."} /> </span>
+                     <UiText text={"Build a stronger"} /> <span className="bg-gradient-to-r from-blue-700 via-ivy-600 to-ivy-500 bg-clip-text text-transparent"> <UiText text={"vocabulary."} /> </span>
                   </h1>
                   <p className="mt-3 max-w-2xl text-sm leading-6 text-slate-600 sm:text-base">
                      <UiText text={"Four focused tracks. Choose one and start practising."} /> </p>
                 </div>
-                <div className="vocabulary-metric relative overflow-hidden rounded-3xl border border-blue-200 bg-gradient-to-br from-white via-indigo-50/70 to-blue-100/65 px-5 py-4 text-right shadow-[0_18px_38px_rgba(37,99,235,0.18)]">
+                <div className="vocabulary-metric relative overflow-hidden rounded-3xl border border-blue-200 bg-gradient-to-br from-white via-ivy-50/70 to-blue-100/65 px-5 py-4 text-right shadow-[0_18px_38px_rgba(37,99,235,0.18)]">
                   <div className="pointer-events-none absolute -right-8 -top-8 h-24 w-24 rounded-full bg-blue-200/55 blur-2xl" />
-                  <div className="pointer-events-none absolute -left-8 bottom-0 h-20 w-20 rounded-full bg-red-200/45 blur-2xl" />
+                  <div className="pointer-events-none absolute -left-8 bottom-0 h-20 w-20 rounded-full bg-ivy-200/45 blur-2xl" />
                   <p className="text-xs font-semibold uppercase tracking-[0.18em] text-blue-600"> <UiText text={"Total Terms"} /> </p>
                   <p className="mt-1 text-4xl font-black text-slate-900">
                     <CountUp value={ieltsStats.words + satStats.words} />
@@ -149,7 +149,7 @@ export default function Vocabulary() {
               <Tilt3D className="h-full rounded-[1.8rem]" max={6}>
                 <button
                   onClick={() => navigate('/vocabulary/ielts')}
-                  className="vocabulary-track-card interactive-lift group h-full w-full rounded-[1.8rem] border border-blue-200 bg-gradient-to-br from-white via-indigo-50 to-blue-100/70 p-6 text-left shadow-[0_18px_36px_rgba(99,102,241,0.16)]"
+                  className="vocabulary-track-card interactive-lift group h-full w-full rounded-[1.8rem] border border-blue-200 bg-gradient-to-br from-white via-ivy-50 to-blue-100/70 p-6 text-left shadow-[0_18px_36px_rgba(99,102,241,0.16)]"
                 >
                   <div className="inline-flex items-center gap-2 rounded-full border border-blue-200 bg-white px-3 py-1 text-xs font-semibold text-blue-700">
                     <BookOpen className="h-3.5 w-3.5" />
@@ -171,7 +171,7 @@ export default function Vocabulary() {
               <Tilt3D className="h-full rounded-[1.8rem]" max={6}>
                 <button
                   onClick={() => navigate('/vocabulary/sat')}
-                  className="vocabulary-track-card interactive-lift group h-full w-full rounded-[1.8rem] border border-blue-200 bg-gradient-to-br from-white via-blue-50 to-indigo-100/75 p-6 text-left shadow-[0_18px_36px_rgba(59,130,246,0.16)]"
+                  className="vocabulary-track-card interactive-lift group h-full w-full rounded-[1.8rem] border border-blue-200 bg-gradient-to-br from-white via-blue-50 to-ivy-100/75 p-6 text-left shadow-[0_18px_36px_rgba(59,130,246,0.16)]"
                 >
                   <div className="inline-flex items-center gap-2 rounded-full border border-blue-200 bg-white px-3 py-1 text-xs font-semibold text-blue-700">
                     <Star className="h-3.5 w-3.5" />
@@ -194,9 +194,9 @@ export default function Vocabulary() {
               <Tilt3D className="h-full rounded-[1.8rem]" max={6}>
                 <button
                   onClick={() => navigate('/vocabulary/articles')}
-                  className="vocabulary-track-card interactive-lift group h-full w-full rounded-[1.8rem] border border-red-200 bg-gradient-to-br from-white via-red-50/60 to-blue-100/55 p-6 text-left shadow-[0_18px_36px_rgba(220,38,38,0.12)]"
+                  className="vocabulary-track-card interactive-lift group h-full w-full rounded-[1.8rem] border border-ivy-200 bg-gradient-to-br from-white via-ivy-50/60 to-blue-100/55 p-6 text-left shadow-[0_18px_36px_rgb(var(--ivy-primary-600-rgb)/0.12)]"
                 >
-                  <div className="inline-flex items-center gap-2 rounded-full border border-red-200 bg-white px-3 py-1 text-xs font-semibold text-red-700">
+                  <div className="inline-flex items-center gap-2 rounded-full border border-ivy-200 bg-white px-3 py-1 text-xs font-semibold text-ivy-700">
                     <BookOpenCheck className="h-3.5 w-3.5" />
                      <UiText text={"Articles Track"} /> </div>
                   <h2 className="mt-4 text-3xl font-black text-slate-900"> <UiText text={"Articles Vocabulary"} /> </h2>
@@ -206,7 +206,7 @@ export default function Vocabulary() {
                     <span className="rounded-full bg-white px-3 py-1 text-slate-700">{articles.length}  <UiText text={"articles"} /> </span>
                     <span className="rounded-full bg-white px-3 py-1 text-slate-700">{articles.reduce((s, a) => s + a.vocabulary.length, 0)}  <UiText text={"terms"} /> </span>
                   </div>
-                  <p className="mt-6 text-sm font-semibold text-red-700 transition group-hover:translate-x-1"> <UiText text={"Open Articles page ->"} /> </p>
+                  <p className="mt-6 text-sm font-semibold text-ivy-700 transition group-hover:translate-x-1"> <UiText text={"Open Articles page ->"} /> </p>
                 </button>
               </Tilt3D>
             </StaggerItem>
@@ -215,7 +215,7 @@ export default function Vocabulary() {
               <Tilt3D className="h-full rounded-[1.8rem]" max={6}>
                 <button
                   onClick={() => navigate('/vocabulary/my-words')}
-                  className="vocabulary-track-card interactive-lift group h-full w-full rounded-[1.8rem] border border-blue-200 bg-gradient-to-br from-white via-blue-50 to-red-100/45 p-6 text-left shadow-[0_18px_36px_rgba(37,99,235,0.13)]"
+                  className="vocabulary-track-card interactive-lift group h-full w-full rounded-[1.8rem] border border-blue-200 bg-gradient-to-br from-white via-blue-50 to-ivy-100/45 p-6 text-left shadow-[0_18px_36px_rgba(37,99,235,0.13)]"
                 >
                   <div className="inline-flex items-center gap-2 rounded-full border border-blue-200 bg-white px-3 py-1 text-xs font-semibold text-blue-700">
                     <Bookmark className="h-3.5 w-3.5" />

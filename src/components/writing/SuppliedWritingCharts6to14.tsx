@@ -30,7 +30,7 @@ function EnergyPie({ x, year, percentages }: { x: number; year: number; percenta
   const total = percentages.reduce((sum, p) => sum + Number(p), 0)
   let angle = -Number(percentages[0]) / total * 360
   const point = (degrees: number) => [x + 69 * Math.cos(degrees * Math.PI / 180), 325 + 69 * Math.sin(degrees * Math.PI / 180)]
-  const colours = ['black', '#bdbdbd', '#ffa500', '#ff0000', '#008000']
+  const colours = ['black', '#bdbdbd', '#ffa500', 'rgb(var(--ivy-primary-600-rgb)/1)', '#008000']
   return <g>
     <text x={x} y="217" textAnchor="middle" fontSize="13" fontWeight="700">{year}</text>
     {ordered.map(i => {
@@ -98,7 +98,7 @@ export function NewZealandLeisureCharts() {
 
 export function TouristOfficeChart() {
   const values = [[450, 600, 800, 1250, 1550, 1900], [750, 700, 700, 550, 350, 350], [900, 800, 1000, 1000, 1400, 1600]]
-  const colours = ['#74add0', '#c4544c', '#9fc458']
+  const colours = ['#74add0', 'rgb(var(--ivy-primary-500-rgb)/1)', '#9fc458']
   const x = (i: number) => 95 + i * 49.6
   const y = (value: number) => 306 - value * 232 / 2000
   const marker = (series: number, cx: number, cy: number) => series === 0
@@ -113,7 +113,7 @@ export function TouristOfficeChart() {
       {Array.from({ length: 11 }, (_, i) => i * 200).map(value => <g key={value}><line x1="71" x2="368" y1={y(value)} y2={y(value)} stroke="#aaa" strokeWidth=".7" /><line x1="67" x2="71" y1={y(value)} y2={y(value)} stroke="#aaa" /><text x="62" y={y(value) + 4} textAnchor="end" fontFamily="Georgia, 'Times New Roman', serif" fontSize="12">{value}</text></g>)}
       <path d="M71 74V306H368" fill="none" stroke="#aaa" strokeWidth=".7" />
       {['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'].map((month, i) => <g key={month}><line x1={x(i)} x2={x(i)} y1="306" y2="310" stroke="#aaa" /><text x={x(i)} y="323" textAnchor="middle" fontFamily="Georgia, 'Times New Roman', serif" fontSize="12">{month}</text></g>)}
-      {values.map((series, i) => <g key={i}><path d={series.map((value, j) => `${j ? 'L' : 'M'}${x(j)} ${y(value)}`).join(' ')} fill="none" stroke="#111" strokeWidth="1.6" />{series.map((value, j) => <g key={j} fill={colours[i]} stroke={['#3d789d', '#923c37', '#789642'][i]} strokeWidth=".5">{marker(i, x(j), y(value))}</g>)}</g>)}
+      {values.map((series, i) => <g key={i}><path d={series.map((value, j) => `${j ? 'L' : 'M'}${x(j)} ${y(value)}`).join(' ')} fill="none" stroke="#111" strokeWidth="1.6" />{series.map((value, j) => <g key={j} fill={colours[i]} stroke={['#3d789d', 'rgb(var(--ivy-primary-700-rgb)/1)', '#789642'][i]} strokeWidth=".5">{marker(i, x(j), y(value))}</g>)}</g>)}
       {['in person', 'by letter/email', 'by telephone'].map((label, i) => <g key={label}><line x1="385" x2="407" y1={177 + i * 20} y2={177 + i * 20} stroke="#111" strokeWidth="1.3" /><g fill={colours[i]} stroke="#777" strokeWidth=".4">{marker(i, 396, 177 + i * 20)}</g><text x="410" y={181 + i * 20} fontFamily="Georgia, 'Times New Roman', serif" fontSize="12">{label}</text></g>)}
     </g>
   </svg>

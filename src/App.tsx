@@ -1,17 +1,18 @@
 import { useCopy } from '@/i18n/interface'
+import '@/styles/catalog-glass-finish.css'
 import { useAccountDataSync } from '@/hooks/useAccountDataSync'
 import { Suspense, useEffect, useState, type ReactNode } from 'react'
 import { Navigate, Routes, Route, useLocation, useNavigate } from 'react-router-dom'
 import ClassAssignmentContext from '@/features/learningCenter/ClassAssignmentContext'
 
 import MobileBottomNav from '@/components/layout/MobileBottomNav'
-import WorkspaceToolbar from '@/components/layout/WorkspaceToolbar'
 import LanguageSelector from '@/components/layout/LanguageSelector'
 import BrandPageLoader from '@/components/common/BrandPageLoader'
 import { Sidebar } from '@/components/layout/Sidebar'
 import { AnimatedBackground } from '@/components/AnimatedBackground'
 import Footer from '@/components/Footer'
 import ProtectedRoute from '@/components/auth/ProtectedRoute'
+import OwnerRoute from '@/components/auth/OwnerRoute'
 import AccountUsageBoundary from '@/components/auth/AccountUsageBoundary'
 import { isPublicAccountRoute } from '@/utils/accountAccess'
 import { isRetiredPagePath } from '../shared/retiredPages.mjs'
@@ -20,6 +21,7 @@ import SATBrowserExitGuard from '@/components/sat/SATBrowserExitGuard'
 import BillingBoundary from '@/features/billing/BillingBoundary'
 import BillingNotice from '@/features/billing/BillingNotice'
 import LaunchGift from '@/features/launchGift/LaunchGift'
+import NovaReleaseAnnouncement from '@/features/productRelease/NovaReleaseAnnouncement'
 import CompanionPrompts from '@/features/companion/CompanionPrompts'
 import { useTelegramApp } from '@/hooks/useTelegramApp'
 import { telegramLaunch } from '@/lib/telegramWebApp'
@@ -29,6 +31,7 @@ import { XpNotification } from '@/components/common/XpNotification'
 import { ErrorBoundary } from '@/components/common/ErrorBoundary'
 import WordLookupLayer from '@/components/vocab/WordLookupLayer'
 import { sendHeartbeat } from '@/lib/speakingApi'
+import { startLearningHeartbeat } from '@/lib/learningHeartbeat'
 import { recordXpActivity, type XpActivitySource } from '@/lib/xpApi'
 import { useAiAssistantStore } from '@/store/aiAssistantStore'
 import { useAuthStore, type AuthState } from '@/store/authStore'
@@ -43,13 +46,14 @@ import '@/styles/responsive-workspace.css'
 
 const AchievementCelebration = lazy(() => import('@/components/achievements/AchievementCelebration'))
 const TalkOverlay = lazy(() => import('@/components/ai/TalkOverlay'))
+const NovaStudyDock = lazy(() => import('@/components/ai/NovaStudyDock'))
 const Landing = lazy(() => import('@/pages/Landing'))
 const SpinWheel = lazy(() => import('@/pages/SpinWheel'))
 const Dashboard = lazy(() => import('@/pages/Dashboard'))
 const OwnerDashboard = lazy(() => import('@/pages/OwnerDashboard'))
 const AcademicSkills = lazy(() => import('@/pages/AcademicSkills'))
 const SAT = lazy(() => import('@/pages/SAT'))
-const SATSection = lazy(() => import('@/pages/SATSection'))
+const SATSection = lazy(() => import('@/pages/SATLibrary'))
 const SATQuestionBankRun = lazy(() => import('@/pages/SATQuestionBankRun'))
 const SATHardQuestions = lazy(() => import('@/pages/SATHardQuestions'))
 const SATQuestionBank = lazy(() => import('@/pages/SATQuestionBank'))
@@ -59,7 +63,7 @@ const SATCalculator = lazy(() => import('@/pages/SATCalculator'))
 const SATMockRun = lazy(() => import('@/pages/SATMockRun'))
 const IELTS = lazy(() => import('@/pages/IELTS'))
 const IELTSSection = lazy(() => import('@/pages/IELTSSection'))
-const IELTSTestLibrary = lazy(() => import('@/pages/IELTSTestLibrary'))
+const IELTSTestLibrary = lazy(() => import('@/pages/IELTSTestLibraryPremium'))
 const Vocabulary = lazy(() => import('@/pages/Vocabulary'))
 const VocabularyActivity = lazy(() => import('@/pages/VocabularyActivity'))
 const ArticlesVocabulary = lazy(() => import('@/pages/ArticlesVocabulary'))
@@ -300,7 +304,9 @@ function App() {
   }, [pathname, user])
 
   const pathParts = pathname.split('/').filter(Boolean)
+  const isSatLibrary = /^\/sat(?:\/(?:mocks|math|reading-writing|question-bank|hard-questions|in-process))?\/?$/.test(pathname)
   const isFocusContentMode =
+    isSatLibrary ||
     (pathname === '/onboarding' || pathname === '/focus') ||
     (pathname.startsWith('/ielts/') && !/^\/ielts\/(?:tests|(?:listening|reading|writing|speaking)\/tests)$/.test(pathname)) ||
     pathname.startsWith('/ielts/speaking/test/') ||
@@ -326,7 +332,7 @@ function App() {
     !isPublicStandalone &&
     !isClassWorkspaceMode &&
     !isTestMode &&
-    !isFocusContentMode &&
+    (!isFocusContentMode || isSatLibrary) &&
     !isIeltsMockMode
   const isAiTutorMode = pathname === '/ai-tutor'
   const isVocabularyPracticeMode = /^\/vocabulary\/my-words\/?$/.test(pathname) || /^\/vocabulary\/(?:ielts\/[^/]+\/[^/]+\/[^/]+|sat\/[^/]+\/[^/]+|articles\/[^/]+|my-words\/[^/]+\/(?:flashcards|matching|quiz|typing))(?:\/(?:flashcards|matching|quiz|typing))?\/?$/.test(pathname)
@@ -334,7 +340,7 @@ function App() {
     !isPublicStandalone &&
     !isClassWorkspaceMode &&
     !isTestMode &&
-    !isFocusContentMode &&
+    (!isFocusContentMode || isSatLibrary) &&
     !isIeltsMockMode &&
     pathname !== '/onboarding' && pathname !== '/focus' &&
     !isLiveCommunityMode
@@ -383,16 +389,10 @@ function App() {
   // Presence heartbeat — keeps "online now" / "last seen" accurate for the community.
   useEffect(() => {
     if (!user) return
-    const heartbeat = (recalculateStreak = false) => {
-      void sendHeartbeat(recalculateStreak).then((reward) => {
-        if (reward) updateUserProgress({ xp: reward.totalXp, level: reward.level, currentStreak: reward.currentStreak })
-      })
-    }
-    heartbeat(true)
-    const id = window.setInterval(() => {
-      if (!document.hidden) heartbeat()
-    }, 60000)
-    return () => window.clearInterval(id)
+    return startLearningHeartbeat(sendHeartbeat, reward => {
+      if (useAuthStore.getState().user?.id !== user.id) return
+      updateUserProgress({ xp: reward.totalXp, level: reward.level, currentStreak: reward.currentStreak })
+    })
   }, [updateUserProgress, user?.id])
 
   // Persisted auth hydrates asynchronously. Rendering a route before that
@@ -421,12 +421,13 @@ function App() {
   }
 
   return (
-    <div data-material={!isTestMode && !isFocusContentMode && !isExamModeActive ? 'silver-glass' : undefined} className={`app-shell relative min-h-screen text-[#1E293B] selection:bg-red-100 ${pathname === '/dashboard' || (pathname === '/' && user) ? 'app-shell-dashboard' : ''} ${pathname === '/account' || isGuestLanding ? 'app-shell-sticky-content' : ''} ${isAiTutorMode ? 'app-shell-ai-tutor' : ''} ${isCommunityPeopleMode ? 'app-shell-community-people' : ''}`}>
+    <div data-material={!isTestMode && !isFocusContentMode && !isExamModeActive ? 'silver-glass' : undefined} className={`app-shell relative min-h-screen text-[#1E293B] selection:bg-ivy-100 ${pathname === '/dashboard' || (pathname === '/' && user) ? 'app-shell-dashboard' : ''} ${pathname === '/account' || isGuestLanding ? 'app-shell-sticky-content' : ''} ${isAiTutorMode ? 'app-shell-ai-tutor' : ''} ${isCommunityPeopleMode ? 'app-shell-community-people' : ''}`}>
       {showAmbientBackground ? <AnimatedBackground /> : null}
       <ToastViewport />
       <XpNotification deferActivityRewards={isTestMode || isExamModeActive} />
       <BillingNotice />
       <LaunchGift enabled={!telegramLaunch && !isTestMode && !isExamModeActive && !isAuthPage && !isLearningCenterMode && pathname !== '/onboarding' && pathname !== '/focus'} />
+      <NovaReleaseAnnouncement enabled={accountData.ready && !isTestMode && !isExamModeActive && !isAuthPage && !isLearningCenterMode && pathname !== '/onboarding' && pathname !== '/focus' && !pathname.startsWith('/shared/')} />
       <CompanionPrompts enabled={!isAuthPage && !isTestMode && !isExamModeActive && !isGuestDiagnostic && !isLearningCenterMode && pathname !== '/onboarding' && pathname !== '/focus' && pathname !== '/spin' && !pathname.startsWith('/shared/')} />
       <ClassAssignmentContext />
       {isAuthPage && <div className="liquid-auth-language glass-control"><LanguageSelector /></div>}
@@ -434,14 +435,13 @@ function App() {
       <DeferredAchievementCelebration />
       {!isTestMode ? (
         <>
-          {!isExamModeActive && !isAuthPage && !isGuestExperience && !isLearningCenterMode ? <DeferredTalkOverlay /> : null}
+          {!isExamModeActive && !isAuthPage && !isGuestExperience && !isLearningCenterMode ? <><DeferredTalkOverlay /><Suspense fallback={null}><NovaStudyDock /></Suspense></> : null}
           {!isLearningCenterMode ? <WordLookupLayer /> : null}
         </>
       ) : null}
 
       <div className={`relative z-10 flex min-h-screen flex-col ${isAiTutorMode || isVocabularyPracticeMode ? 'h-dvh overflow-hidden' : ''}`}>
         <WorkspaceFrame showSidebar={showSidebar} isAiTutorMode={isAiTutorMode} isVocabularyPracticeMode={isVocabularyPracticeMode}>
-            {!isGuestExperience && !isTestMode && !isAuthPage && !isLearningCenterMode && pathname !== '/onboarding' && pathname !== '/focus' && <WorkspaceToolbar />}
             <div
               className={`flex flex-col ${isFullMockExam ? 'full-mock-exam-shell' : ''} ${isAiTutorMode || isVocabularyPracticeMode
                 ? 'min-h-0 flex-1 overflow-hidden'
@@ -459,7 +459,7 @@ function App() {
                       <Route path="/diagnostic" element={<Navigate to="/register" replace />} />
                       <Route path="/dashboard" element={<AnimatedRoute dashboardEntrance><Dashboard /></AnimatedRoute>} />
                       <Route path="/journey-plan" element={<Navigate to="/dashboard" replace />} />
-                      <Route path="/owner" element={<ProtectedRoute><AnimatedRoute><OwnerDashboard /></AnimatedRoute></ProtectedRoute>} />
+                      <Route path="/owner" element={<ProtectedRoute><OwnerRoute><AnimatedRoute><OwnerDashboard /></AnimatedRoute></OwnerRoute></ProtectedRoute>} />
                       <Route path="/about" element={<AnimatedRoute dashboardEntrance><Dashboard /></AnimatedRoute>} />
                       <Route
                         path="/academic-skills"

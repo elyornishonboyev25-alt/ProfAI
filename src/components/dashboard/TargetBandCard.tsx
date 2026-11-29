@@ -54,7 +54,7 @@ export default function TargetBandCard({ metrics, weeklyProgress }: TargetBandCa
   }, [user])
 
   const progress = Math.max(0, Math.min(100, metrics.averageScore ?? 0))
-  const streak = Math.max(0, metrics.currentStreak ?? 0)
+  const streak = Math.max(0, metrics.currentStreak ?? 0, user?.currentStreak ?? 0)
 
   return (
     <motion.section
@@ -66,7 +66,7 @@ export default function TargetBandCard({ metrics, weeklyProgress }: TargetBandCa
     >
       {/* ambient glow orbs */}
       <div className="pointer-events-none absolute -right-20 -top-20 h-56 w-56 rounded-full bg-white/10 blur-3xl" />
-      <div className="pointer-events-none absolute -bottom-16 -left-10 h-44 w-44 rounded-full bg-indigo-300/20 blur-3xl" />
+      <div className="pointer-events-none absolute -bottom-16 -left-10 h-44 w-44 rounded-full bg-ivy-300/20 blur-3xl" />
       <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/40 to-transparent" />
 
       <div className="relative z-10 flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
@@ -77,7 +77,7 @@ export default function TargetBandCard({ metrics, weeklyProgress }: TargetBandCa
           </p>
           <h2 className="mt-3 text-3xl font-black tracking-tight sm:text-4xl">{targetLabel ?? 'IELTS 7.5'}</h2>
           <p className="mt-1.5 max-w-md text-sm font-medium text-blue-50/90">
-            <UiText text={"Keep your streak alive — every practice session moves this ring forward."} />
+            <UiText text={"Your streak is saved. Active days add to it; missed days never reset it."} />
           </p>
 
           {/* 7-day streak strip */}

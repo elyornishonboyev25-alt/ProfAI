@@ -1,0 +1,247 @@
+/* Shared IELTS / SAT catalog rhythm. Viewport breakpoints keep tablets at three
+   columns; container queries only adapt the controls to the sidebar's space. */
+.tl-page.tl-page,
+.ss-page.ss-library {
+  --library-ink: #101a2b;
+  --library-muted: #526078;
+  border: 1px solid #ffffffa6;
+  border-radius: 28px;
+  padding: 22px clamp(16px, 2vw, 28px) 28px;
+  overflow: clip;
+}
+
+.tl-page.tl-page .tl-content { max-width: 1600px; }
+.tl-page.tl-page .tl-page-header,
+.library-sat-header {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 14px 24px; padding: 0 2px 18px;
+}
+.tl-page.tl-page .tl-page-title,
+.library-sat-title { flex: 1 1 340px; min-width: 0; }
+.tl-page.tl-page .tl-page-title > span,
+.library-sat-title > span { display: block; margin-bottom: 4px; font-size: 12px; line-height: 1.4; font-weight: 650; }
+.tl-page.tl-page .tl-page-title h1,
+.library-sat-title h1 { margin: 0; color: #0d1524; font-size: clamp(28px, 2.7vw, 36px); line-height: 1.15; font-weight: 800; letter-spacing: -.05em; }
+.tl-page.tl-page .tl-page-title p,
+.library-sat-title p { max-width: 65ch; margin: 6px 0 0; color: var(--library-muted, #526078); font-size: 13px; line-height: 1.5; }
+.tl-page.tl-page .tl-header-tools,
+.library-sat-tools { display: flex; flex: 1 1 430px; min-width: 0; max-width: 100%; align-items: center; justify-content: flex-end; gap: 12px; }
+.tl-page.tl-page .tl-search,
+.library-sat-search { display: flex; flex: 1 1 240px; align-items: center; gap: 10px; width: auto; min-width: 0; max-width: 420px; height: 44px; padding: 0 14px; border-radius: 15px; }
+.library-sat-search input { width: 100%; min-width: 0; border: 0; outline: none; background: transparent; color: var(--library-ink, #101a2b); font: inherit; font-size: 13px; }
+.library-sat-search input::placeholder { color: #40516d; opacity: 1; }
+.library-sat-search:focus-within { outline: 2px solid #61799c; outline-offset: 3px; }
+.library-sat-search input:focus-visible { outline: none; }
+.library-sat-search > svg { flex-shrink: 0; }
+.library-sat-search kbd { flex-shrink: 0; padding: 3px 6px; border-radius: 6px; background: #aebbd833; color: #42506c; font-family: inherit; font-size: 11px; line-height: 1.4; white-space: nowrap; }
+.tl-page.tl-page .tl-results,
+.library-sat-results { display: inline-flex; flex-shrink: 0; align-items: center; justify-content: center; gap: 9px; min-height: 44px; padding: 9px 16px; border-radius: 15px; font-size: 13px; font-weight: 700; text-decoration: none; white-space: nowrap; }
+
+.tl-page.tl-page .tl-nav,
+.library-sat-nav.ss-primary-nav.ss-primary-nav { margin: 0; padding: 6px; border-radius: 22px; }
+.tl-page.tl-page #ielts-skill-tabs .tl-skill-tabs[role="tablist"],
+.library-sat-nav.ss-primary-nav.ss-primary-nav .ss-primary-tabs { display: grid; min-width: 0; gap: 5px; overflow-x: auto; }
+.tl-page.tl-page #ielts-skill-tabs .tl-skill-tabs[role="tablist"] { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.library-sat-nav.ss-primary-nav.ss-primary-nav .ss-primary-tabs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.tl-page.tl-page #ielts-skill-tabs .tl-skill-tabs[role="tablist"] > button,
+.library-sat-nav.ss-primary-nav.ss-primary-nav .ss-primary-tabs > button { flex: 1 1 0; width: auto; min-width: 0; min-height: 58px; padding: 9px 12px; gap: 11px; flex-direction: row; justify-content: center; border-radius: 16px; text-align: left; }
+.tl-page.tl-page .tl-skill-tabs strong,
+.library-sat-nav .ss-primary-tabs.ss-primary-tabs strong { font-size: 14px; line-height: 1.35; overflow-wrap: normal; }
+.tl-page.tl-page .tl-skill-tabs small,
+.library-sat-nav .ss-primary-tabs.ss-primary-tabs small { margin-top: 2px; font-size: 11px; line-height: 1.4; white-space: normal; }
+.tl-page.tl-page #ielts-skill-tabs .tl-skill-tabs[role="tablist"] > button > svg,
+.library-sat-nav.ss-primary-nav.ss-primary-nav .ss-primary-tabs > button > svg { width: 24px; height: 24px; }
+.tl-page.tl-page .tl-skill-tabs > button::before,
+.library-sat-nav.ss-primary-nav.ss-primary-nav .ss-primary-tabs > button::after { content: none; }
+.ss-secondary-chrome .library-sat-header { padding-top: 8px; }
+
+.tl-page.tl-page .tl-tab-panel { margin-top: 16px; border-radius: 24px; }
+.tl-page.tl-page .tl-panel,
+.ss-page.ss-library .ss-catalog { border-radius: 24px; padding: 0 18px 20px; }
+.ss-page.ss-library .ss-catalog { margin-top: 16px; }
+.tl-page.tl-page .tl-section-header,
+.ss-page.ss-library .ss-catalog-heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; min-height: 0; gap: 12px 20px; margin: 0; padding: 18px 0; border-bottom: 1px solid #ffffffb3; }
+.tl-page.tl-page .tl-section-header::before { opacity: .35; border-radius: 0; }
+.tl-page.tl-page .tl-section-copy { flex: 1 1 280px; min-width: 0; gap: 13px; }
+.ss-page.ss-library .ss-catalog-copy { display: flex; flex: 1 1 280px; align-items: center; min-width: 0; gap: 13px; }
+.ss-page.ss-library .ss-catalog-copy > div { min-width: 0; }
+.tl-page.tl-page .tl-section-icon,
+.ss-page.ss-library .ss-heading-icon { width: 46px; height: 46px; border-radius: 15px; }
+.tl-page.tl-page .tl-section-icon > svg,
+.ss-page.ss-library .ss-heading-icon > svg { width: 26px; height: 26px; }
+.tl-page.tl-page .tl-section-copy h2,
+.ss-page.ss-library .ss-catalog-heading h2 { margin: 0; color: #0d1524; font-size: clamp(21px, 2vw, 26px); line-height: 1.25; font-weight: 750; letter-spacing: -.04em; }
+.tl-page.tl-page .tl-section-copy p,
+.ss-page.ss-library .ss-catalog-heading p { max-width: 65ch; margin: 4px 0 0; color: var(--library-muted, #526078); font-size: 12px; line-height: 1.5; }
+.tl-page.tl-page .tl-stats,
+.ss-page.ss-library .ss-catalog-heading > .ss-statistics { display: flex; flex: 0 1 auto; align-items: center; width: auto; min-width: 0; max-width: 100%; height: 44px; gap: 10px; margin: 0 0 0 auto; padding: 0; border: 0; background: transparent; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+.tl-page.tl-page .tl-stats > div:not(.tl-ring) { flex: 0 1 auto; gap: 7px; padding-right: 12px; margin-right: 0; }
+.tl-page.tl-page .tl-stats > div > svg,
+.ss-page.ss-library .ss-statistics > svg { width: 18px; height: 18px; }
+.tl-page.tl-page .tl-stats strong,
+.ss-page.ss-library .ss-statistics strong { font-size: 18px; line-height: 1.2; }
+.tl-page.tl-page .tl-stats small,
+.ss-page.ss-library .ss-statistics > span:not(.ss-ring) { font-size: 11px; line-height: 1.4; }
+.ss-page.ss-library .ss-statistics i { height: 27px; margin: 0 2px; }
+.tl-page.tl-page .tl-ring,
+.ss-page.ss-library .ss-ring { position: relative; inset: auto; display: grid; place-items: center; flex-shrink: 0; width: 44px; height: 44px; border-radius: 50%; box-shadow: none; }
+.tl-page.tl-page .tl-ring strong,
+.ss-page.ss-library .ss-ring strong { font-size: 11px; }
+.ss-page.ss-library .ss-ring svg { position: absolute; inset: 0; }
+
+.tl-page.tl-page .tl-toolbar,
+.ss-page.ss-library .ss-controls { display: grid; grid-template-columns: minmax(0, 1fr) 44px; gap: 10px; align-items: center; margin: 0; padding: 14px 0 16px; }
+.ss-page.ss-library .ss-status { grid-column: 1; grid-row: 1; width: 100%; flex-basis: auto; }
+.ss-page.ss-library .ss-filter { grid-column: 2; grid-row: 1; width: 44px; height: 44px; border-radius: 15px; }
+.tl-page.tl-page .tl-status-bar,
+.ss-page.ss-library .ss-status { display: flex; min-width: 0; max-width: 100%; overflow-x: auto; gap: 3px; padding: 4px; border: 1px solid #fff; border-radius: 19px; background: #ffffff4d; box-shadow: inset 0 1px 1px #fff; scrollbar-width: thin; }
+.tl-page.tl-page .tl-status-bar > button,
+.ss-page.ss-library .ss-status > button { display: inline-flex; align-items: center; justify-content: center; flex: 1 0 auto; gap: 7px; min-height: 38px; padding: 7px 11px; border: 1px solid transparent; border-radius: 15px; color: #192b46; background: transparent; font-size: 12px; line-height: 1.4; font-weight: 650; white-space: nowrap; }
+.tl-page.tl-page .tl-status-bar > button[aria-pressed='true'] { color: #fff; background: var(--ivy-study-action); border-color: #bedbffcc; box-shadow: var(--ivy-study-action-shadow); }
+.tl-page.tl-page .tl-status-bar > button > svg,
+.ss-page.ss-library .ss-status > button > svg { flex-shrink: 0; width: 17px; height: 17px; }
+.tl-page.tl-page .tl-status-bar b,
+.ss-page.ss-library .ss-status b { min-width: 23px; padding: 1px 6px; border-radius: 14px; background: #bdcce94d; font-size: 11px; }
+.tl-page.tl-page .tl-status-bar > button[aria-pressed='true'] b { background: #ffffff33; }
+.ss-page.ss-library .ss-status.ss-status > button::before { content: none; }
+.tl-page.tl-page .tl-filter > summary { width: 44px; height: 44px; border-radius: 15px; }
+
+.tl-page.tl-page .tl-grid,
+.tl-page.tl-page .mock-ielts-glass.mock-ielts-glass .mock-ielts-rows,
+.ss-page.ss-library .ss-test-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: stretch; gap: 16px; }
+.tl-page.tl-page .tl-card { padding: 12px 16px 16px; border-radius: 21px; }
+.tl-page.tl-page .tl-card h3 { font-size: clamp(16px, 1.45vw, 20px); gap: 8px; }
+.tl-page.tl-page .tl-card h3 > svg { flex-shrink: 0; width: 21px; height: 21px; }
+.tl-page.tl-page .tl-card-meta { gap: 7px 10px; font-size: 11px; }
+.tl-page.tl-page .tl-card-meta > span { padding: 0; border: 0; }
+.tl-page.tl-page .tl-status.is-progress { color: #145cb8; background: #e3efffec; border-color: #fff; }
+.tl-page.tl-page .tl-saved-progress { margin-top: 16px; color: #354d71; font-size: 12px; }
+.tl-page.tl-page .tl-saved-progress > span { display: flex; justify-content: space-between; gap: 10px; }
+.tl-page.tl-page .tl-saved-progress progress { display: block; appearance: none; width: 100%; height: 7px; margin-top: 6px; border: 0; border-radius: 20px; overflow: hidden; }
+.tl-page.tl-page .tl-saved-progress progress::-webkit-progress-bar { background: #bdcbe3; }
+.tl-page.tl-page .tl-saved-progress progress::-webkit-progress-value { background: var(--ivy-navy-700); border-radius: 20px; }
+.tl-page.tl-page .tl-saved-progress progress::-moz-progress-bar { background: var(--ivy-navy-700); border-radius: 20px; }
+.tl-page.tl-page .tl-card-actions { gap: 8px; padding-top: 16px; }
+.tl-page.tl-page .tl-performance + .tl-card-actions { padding-top: 0; }
+.ss-page.ss-library .ss-test-card { min-height: 340px; padding: 12px 14px 16px; border-radius: 21px; }
+.ss-page.ss-library .ss-mountain { height: 125px; border-radius: 20px 20px 0 0; }
+.ss-page.ss-library .ss-card-top { height: 76px; }
+.ss-page.ss-library .ss-card-body { padding-inline: 0; }
+.ss-page.ss-library .ss-card-body h3 { font-size: clamp(17px, 1.6vw, 23px); gap: 9px; }
+.ss-page.ss-library .ss-card-body h3 > svg { width: 23px; height: 23px; }
+.ss-page.ss-library .ss-card-access { gap: 6px 10px; font-size: 12px; }
+.ss-page.ss-library .ss-card-description { font-size: 12px; }
+.ss-page.ss-library .ss-card-metadata { gap: 8px 14px; padding-bottom: 12px; }
+.ss-page.ss-library .ss-card-metadata > span { gap: 6px; font-size: 11px; }
+.ss-page.ss-library .ss-card-performance { min-height: 58px; }
+.ss-page.ss-library .ss-no-result { font-size: 12px; }
+.ss-page.ss-library .ss-score > span { font-size: 11px; }
+.ss-page.ss-library .ss-score strong { font-size: 23px; }
+.ss-page.ss-library .ss-card-actions { gap: 8px; margin-top: 12px; }
+.ss-page.ss-library .ss-action { min-height: 43px; border-radius: 14px; font-size: 14px; gap: 9px; }
+.ss-page.ss-library .ss-action > svg { width: 19px; height: 19px; }
+.ss-page.ss-library .ss-card-actions .ss-icon { width: 43px; height: 43px; border-radius: 14px; }
+
+@container ielts-library (max-width: 1000px) {
+  .tl-page.tl-page .tl-skill-tabs small { display: none; }
+  .tl-page.tl-page #ielts-skill-tabs .tl-skill-tabs[role="tablist"] > button { gap: 8px; padding-inline: 7px; min-height: 48px; }
+}
+@container sat-library (max-width: 900px) {
+  .library-sat-nav .ss-primary-tabs.ss-primary-tabs small { display: none; }
+  .library-sat-nav.ss-primary-nav.ss-primary-nav .ss-primary-tabs > button { min-height: 48px; }
+}
+@media (min-width: 768px) and (max-width: 1100px) {
+  .tl-page.tl-page, .ss-page.ss-library { padding-inline: 14px; }
+  .tl-page.tl-page .tl-panel, .ss-page.ss-library .ss-catalog { padding-inline: 12px; }
+  .tl-page.tl-page .tl-grid, .tl-page.tl-page .mock-ielts-glass.mock-ielts-glass .mock-ielts-rows, .ss-page.ss-library .ss-test-grid { gap: 10px; }
+  .tl-page.tl-page .tl-card, .ss-page.ss-library .ss-test-card { padding-inline: 11px; }
+  .tl-page.tl-page .tl-card-meta > span { flex-wrap: wrap; gap: 4px; }
+  .tl-page.tl-page .tl-launch { gap: 7px; font-size: 13px; }
+  .tl-page.tl-page .tl-score-line { font-size: 11px; }
+  .tl-page.tl-page .tl-card-actions { flex-wrap: wrap; }
+  .tl-page.tl-page .tl-launch { flex: 1 1 90px; width: auto; }
+}
+@media (max-width: 767px) {
+  .tl-page.tl-page, .ss-page.ss-library { padding: 18px 12px 24px; border-radius: 22px; }
+  .tl-page.tl-page .tl-page-header, .library-sat-header { gap: 14px; padding-bottom: 16px; }
+  .tl-page.tl-page .tl-page-title, .library-sat-title { flex-basis: 100%; }
+  .tl-page.tl-page .tl-header-tools, .library-sat-tools { flex: 1 1 100%; flex-wrap: nowrap; gap: 8px; }
+  .tl-page.tl-page .tl-search, .library-sat-search { flex: 1 1 0; max-width: none; padding-inline: 10px; }
+  .tl-page.tl-page .tl-search kbd, .library-sat-search kbd { display: none; }
+  .tl-page.tl-page .tl-results, .library-sat-results { margin: 0; padding-inline: 11px; font-size: 12px; gap: 6px; }
+  .tl-page.tl-page .tl-results > svg:last-child, .library-sat-results > svg:last-child { display: none; }
+  .tl-page.tl-page #ielts-skill-tabs .tl-skill-tabs[role="tablist"] { display: flex; gap: 4px; overflow-x: auto; }
+  .tl-page.tl-page #ielts-skill-tabs .tl-skill-tabs[role="tablist"] > button { flex: 0 0 auto; min-height: 44px; padding: 9px 12px; flex-direction: row; gap: 7px; }
+  .tl-page.tl-page .tl-skill-tabs small { display: none; }
+  .tl-page.tl-page .tl-skill-tabs strong, .library-sat-nav .ss-primary-tabs.ss-primary-tabs strong { font-size: 12px; }
+  .library-sat-nav .ss-primary-tabs.ss-primary-tabs small { display: none; }
+  .library-sat-nav.ss-primary-nav.ss-primary-nav .ss-primary-tabs > button { min-height: 50px; padding-inline: 5px; gap: 5px; }
+  .library-sat-nav.ss-primary-nav.ss-primary-nav .ss-primary-tabs > button > svg { width: 20px; height: 20px; }
+  .tl-page.tl-page .tl-panel, .ss-page.ss-library .ss-catalog { padding-inline: 12px; border-radius: 20px; }
+  .tl-page.tl-page .tl-section-header, .ss-page.ss-library .ss-catalog-heading { gap: 12px 10px; padding-block: 15px; }
+  .tl-page.tl-page .tl-section-copy { flex-basis: 100%; gap: 10px; }
+  .ss-page.ss-library .ss-catalog-copy { flex-basis: 100%; gap: 10px; }
+  .tl-page.tl-page .tl-stats, .ss-page.ss-library .ss-catalog-heading > .ss-statistics { flex: 0 1 auto; width: auto; margin-left: 0; gap: 9px; }
+  .tl-page.tl-page .tl-grid, .tl-page.tl-page .mock-ielts-glass.mock-ielts-glass .mock-ielts-rows, .ss-page.ss-library .ss-test-grid { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .tl-page.tl-page .tl-card h3 { font-size: 19px; }
+  .tl-page.tl-page .tl-status-bar > button, .ss-page.ss-library .ss-status > button { gap: 6px; padding-inline: 10px; }
+  .ss-page.ss-library .ss-card-body h3 { font-size: 22px; }
+}
+
+/* IELTS and SAT use one visual vocabulary for access and attempt states. */
+.tl-page.tl-page .tl-card-top :is(.tl-status, .study-access-chip),
+.ss-page.ss-library .ss-badge,
+.app-shell .mock-ielts-glass.mock-ielts-glass .study-access-chip,
+.app-shell .mock-ielts-glass.mock-ielts-glass .mock-ielts-attempt-status {
+  display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px;
+  border: 1px solid transparent; border-radius: 999px;
+  color: #087747; background: #e1ffefe6;
+  font-size: 14px; line-height: 1.3; font-weight: 700; white-space: nowrap;
+}
+.tl-page.tl-page .tl-card-top .tl-status.is-progress,
+.ss-page.ss-library .ss-badge.is-active,
+.app-shell .mock-ielts-glass.mock-ielts-glass .mock-ielts-attempt-status.is-progress { color: #0962f4; background: #e4f1ffed; }
+.tl-page.tl-page .tl-card-top .study-access-chip.is-locked,
+.app-shell .mock-ielts-glass.mock-ielts-glass .study-access-chip.is-locked,
+.ss-page.ss-library .ss-badge.is-locked { color: #526078; background: #edf2fbeb; border-color: #ffffffad; }
+.tl-page.tl-page .tl-card-top .study-access-chip.is-free > svg { display: none; }
+.tl-page.tl-page .tl-card-top .study-access-chip.is-free::before {
+  content: ''; width: 9px; height: 9px; flex-shrink: 0;
+  border-radius: 50%; background: #28976c;
+}
+.tl-page.tl-page .tl-card { min-height: 340px; padding-inline: 14px; }
+.tl-page.tl-page .tl-card-landscape { height: 125px; opacity: .93; mask-image: linear-gradient(#000 0%, #000 35%, transparent 100%); }
+.tl-page.tl-page .tl-card-top { height: 76px; }
+.tl-page.tl-page .tl-card h3 { font-size: clamp(17px, 1.6vw, 23px); gap: 9px; }
+.tl-page.tl-page .tl-card h3 > svg { width: 23px; height: 23px; }
+.tl-page.tl-page .tl-card-access {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 6px 10px;
+  min-height: 23px; margin-bottom: 7px; color: var(--library-ink); font-size: 12px;
+}
+.tl-page.tl-page .tl-card-access > i { width: 1px; height: 15px; background: #b3c7e5; }
+.tl-page.tl-page .tl-card-access > span { display: inline-flex; align-items: center; gap: 6px; }
+.tl-page.tl-page .tl-card-access .study-access-chip {
+  background: none; border: 0; padding: 0; border-radius: 0;
+  color: #101c31; font-size: 14px; font-weight: 700;
+}
+.tl-page.tl-page .tl-card-access .study-access-chip > svg { display: none; }
+.tl-page.tl-page .tl-completion-label { color: #087747; }
+@media (max-width: 767px) {
+  .tl-page.tl-page .tl-card h3 { font-size: 22px; }
+}
+@media (min-width: 768px) and (max-width: 1100px) {
+  .tl-page.tl-page .tl-card { padding-inline: 11px; }
+}
+.tl-page.tl-page .tl-no-result { margin-top: 12px; color: #536984; font-size: 12px; }
+.app-shell .mock-ielts-glass .mock-ielts-glass-open.is-primary {
+  color: #fff; background: var(--ivy-study-action); border-color: #bedbffcc; box-shadow: var(--ivy-study-action-shadow);
+}
+
+/* The rounded search shell carries the focus indicator; the input stays clear. */
+html body .app-shell.app-shell :is(.library-sat-search, .tl-search, .ss-search) input:focus,
+html body .app-shell.app-shell :is(.library-sat-search, .tl-search, .ss-search) input:focus-visible {
+  outline: none; box-shadow: none;
+}
+html body .app-shell.app-shell :is(.library-sat-search, .tl-search, .ss-search):focus-within {
+  outline: 2px solid #61799c; outline-offset: 3px;
+}

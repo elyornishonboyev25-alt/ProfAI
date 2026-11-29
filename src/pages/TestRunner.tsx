@@ -22,7 +22,7 @@ function LevelUpConfetti() {
   const pieces = Array.from({ length: 36 }).map((_, index) => ({
     id: index,
     left: (index * 100) / 36,
-    color: ['#4F46E5', '#7C3AED', '#EC4899', '#14B8A6', '#F97316'][index % 5],
+    color: ['#4F46E5', 'rgb(var(--ivy-primary-500-rgb)/1)', 'rgb(var(--ivy-primary-500-rgb)/1)', '#14B8A6', '#F97316'][index % 5],
   }))
 
   return (
@@ -243,7 +243,7 @@ export default function TestRunner() {
               initial={{ width: 0 }}
               animate={{ width: `${progressPercent}%` }}
               transition={{ duration: 0.3 }}
-              className="h-2.5 rounded-full bg-gradient-to-r from-[#4F46E5] to-[#7C3AED]"
+              className="h-2.5 rounded-full bg-gradient-to-r from-[#4F46E5] to-[rgb(var(--ivy-primary-500-rgb)/1)]"
             />
           </div>
         </div>
@@ -278,11 +278,11 @@ export default function TestRunner() {
                           ? isCorrectOption
                             ? 'border-green-200 bg-green-50 text-green-800'
                             : isSelectedWrong
-                              ? 'border-red-200 bg-red-50 text-red-700'
+                              ? 'border-ivy-200 bg-ivy-50 text-ivy-700'
                               : 'border-slate-200 bg-white text-slate-700'
                           : selected
-                            ? 'border-indigo-300 bg-indigo-50 text-indigo-800'
-                            : 'border-slate-200 bg-white text-slate-700 hover:border-indigo-200 hover:bg-indigo-50/50'
+                            ? 'border-ivy-300 bg-ivy-50 text-ivy-800'
+                            : 'border-slate-200 bg-white text-slate-700 hover:border-ivy-200 hover:bg-ivy-50/50'
                       }`}
                     >
                       {option.text}
@@ -313,7 +313,7 @@ export default function TestRunner() {
           <button
             disabled={submitting || Boolean(result)}
             onClick={() => void submitAttempt()}
-            className="rounded-xl bg-gradient-to-r from-[#4F46E5] to-[#7C3AED] px-4 py-2 text-sm font-semibold text-white disabled:opacity-50"
+            className="rounded-xl bg-gradient-to-r from-[#4F46E5] to-[rgb(var(--ivy-primary-500-rgb)/1)] px-4 py-2 text-sm font-semibold text-white disabled:opacity-50"
           >
             {submitting ? <UiText text={"Submitting..."} /> : result ? <UiText text={"Submitted"} /> : <UiText text={"Submit Attempt"} />}
           </button>
@@ -326,21 +326,21 @@ export default function TestRunner() {
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 16 }}
-            className="relative mt-6 overflow-hidden rounded-2xl border border-indigo-200 bg-indigo-50 p-6"
+            className="relative mt-6 overflow-hidden rounded-2xl border border-ivy-200 bg-ivy-50 p-6"
           >
             {result.leveledUp ? <LevelUpConfetti /> : null}
             <div className="relative z-10">
-              <h2 className="text-2xl font-semibold text-indigo-900"><UiText text={"Attempt Results"} /></h2>
-              <p className="mt-2 text-sm text-indigo-800">
+              <h2 className="text-2xl font-semibold text-ivy-900"><UiText text={"Attempt Results"} /></h2>
+              <p className="mt-2 text-sm text-ivy-800">
                 <UiText text={"Final Score"} /> <span className="font-bold">{result.finalScore.toFixed(1)}%</span> <UiText text={"| XP Earned"} />{' '}
                 <span className="font-bold">+{result.xpEarned}</span>
               </p>
-              <p className="mt-1 text-sm text-indigo-800">
+              <p className="mt-1 text-sm text-ivy-800">
                  <UiText text={"Correct"} /> {result.correctAnswers}/{result.totalQuestions} <UiText text={"| Level"} /> {result.levelBefore} <UiText text={"to"} /> {result.levelAfter}
               </p>
 
               {result.leveledUp ? (
-                <p className="mt-3 inline-flex items-center rounded-full bg-white px-3 py-1 text-xs font-semibold text-indigo-700">
+                <p className="mt-3 inline-flex items-center rounded-full bg-white px-3 py-1 text-xs font-semibold text-ivy-700">
                   <Sparkles className="mr-1.5 h-4 w-4" /> <UiText text={"Level up unlocked"} />
                 </p>
               ) : null}
@@ -348,7 +348,7 @@ export default function TestRunner() {
               {result.unlockedAchievements.length > 0 ? (
                 <div className="mt-4 space-y-2">
                   {result.unlockedAchievements.map((achievement) => (
-                    <p key={achievement.id} className="rounded-lg border border-indigo-200 bg-white px-3 py-2 text-sm text-indigo-800">
+                    <p key={achievement.id} className="rounded-lg border border-ivy-200 bg-white px-3 py-2 text-sm text-ivy-800">
                       <UiText text={"Achievement:"} /> <span className="font-semibold"><UiText text={achievement.title} /></span> (+{achievement.xpReward} XP)
                     </p>
                   ))}

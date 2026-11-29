@@ -90,7 +90,7 @@ export default function Navbar({ darkMode, setDarkMode, toggleLanguage, currentL
 
             <Link
               to="/profile"
-              className="flex items-center space-x-2 px-3 py-2 rounded-lg bg-rose-600 hover:bg-rose-500 text-white shadow-lg shadow-rose-500/30 transition-all duration-200"
+              className="flex items-center space-x-2 px-3 py-2 rounded-lg bg-ivy-600 hover:bg-ivy-500 text-white shadow-lg shadow-ivy-500/30 transition-all duration-200"
             >
               <UserIcon className="h-5 w-5" />
               <span className="text-sm font-medium"><UiText text={"Profile"} /></span>
@@ -117,7 +117,7 @@ export default function Navbar({ darkMode, setDarkMode, toggleLanguage, currentL
                 to={item.href}
                 onClick={() => setMobileMenuOpen(false)}
                 className={`block px-3 py-2 rounded-lg text-base font-medium transition-colors duration-200 ${isActive(item.href)
-                    ? 'bg-rose-600 text-white'
+                    ? 'bg-ivy-600 text-white'
                     : 'text-slate-400 hover:bg-white/5 hover:text-white'
                   }`}
               >

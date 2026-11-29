@@ -38,7 +38,7 @@ export default function TeacherNotesPanel({ slug, studentId, notes, onSent }: {
       <span className="lc-coaching-icon"><MessageSquareText className="h-5 w-5" /></span>
       <div className="min-w-0"><p className="lc-eyebrow">{textFor('Student communication')}</p><h2 className="mt-1 text-xl font-bold tracking-tight text-slate-950">{textFor('Teacher notes')}</h2></div>
     </div>
-    <p className="mt-3 flex items-start gap-2 text-xs font-medium leading-5 text-slate-600"><Bell className="mt-0.5 h-4 w-4 shrink-0 text-red-700" />{textFor('New notes are sent to this student’s notifications.')}</p>
+    <p className="mt-3 flex items-start gap-2 text-xs font-medium leading-5 text-slate-600"><Bell className="mt-0.5 h-4 w-4 shrink-0 text-ivy-700" />{textFor('New notes are sent to this student’s notifications.')}</p>
     <form onSubmit={send} className="mt-5">
       <label htmlFor={`teacher-note-${studentId}`} className="mb-2 block text-xs font-bold text-slate-700">{textFor('Your message')}</label>
       <textarea id={`teacher-note-${studentId}`} value={draft} disabled={busy} maxLength={2000} onChange={(event) => { setDraft(event.target.value); setSent(false); setError('') }} rows={4} className={`${inputClass} lc-note-input h-auto py-3`} placeholder={textFor('Write feedback, a reminder or the next step…')} />

@@ -51,7 +51,7 @@ function DiagramImage({ src, alt, caption }: Props) {
         {failed ? (
           <div role="status" className="flex min-h-40 h-full flex-col items-center justify-center gap-3 rounded-lg bg-white p-4 text-center text-sm text-slate-700">
             <p>The diagram could not load.</p>
-            <button type="button" className="rounded-lg border border-red-200 px-4 py-2 font-semibold text-red-700 hover:bg-red-50" onClick={() => {
+            <button type="button" className="rounded-lg border border-ivy-200 px-4 py-2 font-semibold text-ivy-700 hover:bg-ivy-50" onClick={() => {
               setRetry(Date.now())
               setSourceIndex(0)
             }}>Retry diagram</button>

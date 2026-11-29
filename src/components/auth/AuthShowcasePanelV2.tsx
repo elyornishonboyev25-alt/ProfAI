@@ -38,12 +38,12 @@ function ScoreTrend({ trend, minimalMotion, delay }: {
       <svg className="auth-showcase-chart" viewBox="0 0 340 122" preserveAspectRatio="none" role="img" aria-label={`${trend.exam}: ${c('Sample score trend across seven practice tests')}`}>
         <defs>
           <linearGradient id={`auth-${trend.exam}-bars`} x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stopColor="#f27682" stopOpacity=".82" />
-            <stop offset="1" stopColor="#f8bfc4" stopOpacity=".22" />
+            <stop offset="0" stopColor="rgb(var(--ivy-primary-400-rgb)/1)" stopOpacity=".82" />
+            <stop offset="1" stopColor="rgb(var(--ivy-primary-200-rgb)/1)" stopOpacity=".22" />
           </linearGradient>
           <linearGradient id={`auth-${trend.exam}-final`} x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stopColor="#e9213c" />
-            <stop offset="1" stopColor="#f8a4ad" stopOpacity=".3" />
+            <stop offset="0" stopColor="rgb(var(--ivy-primary-600-rgb)/1)" />
+            <stop offset="1" stopColor="rgb(var(--ivy-primary-300-rgb)/1)" stopOpacity=".3" />
           </linearGradient>
         </defs>
         {trend.bars.map((bar, index) => {
@@ -79,7 +79,7 @@ function ScoreTrend({ trend, minimalMotion, delay }: {
           cx={x}
           cy={y}
           r={index === 6 ? 5.2 : 4.2}
-          fill={index === 6 ? '#e92340' : '#f18591'}
+          fill={index === 6 ? 'rgb(var(--ivy-primary-600-rgb)/1)' : 'rgb(var(--ivy-primary-400-rgb)/1)'}
           stroke="#fff"
           strokeWidth="2.4"
           initial={minimalMotion ? false : { scale: 0, opacity: 0 }}
@@ -89,7 +89,7 @@ function ScoreTrend({ trend, minimalMotion, delay }: {
         <motion.path
           d="m 320 23 7 -3 -2 8"
           fill="none"
-          stroke="#ec5264"
+          stroke="rgb(var(--ivy-primary-500-rgb)/1)"
           strokeWidth="2.8"
           strokeLinecap="round"
           strokeLinejoin="round"

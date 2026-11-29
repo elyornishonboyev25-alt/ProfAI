@@ -7,12 +7,12 @@
   --adm-soft: #8a93a1;
   --adm-line: rgba(119, 128, 143, .2);
   --adm-edge: rgba(255, 255, 255, .88);
-  --adm-red: #c9243b;
-  --adm-red-deep: #9f182d;
-  --adm-crimson: linear-gradient(125deg, #a91c31 0%, #d62c43 65%, #e74a5c 100%);
+  --adm-red: rgb(var(--ivy-primary-600-rgb) / 1);
+  --adm-red-deep: rgb(var(--ivy-primary-700-rgb) / 1);
+  --adm-crimson: linear-gradient(125deg, rgb(var(--ivy-primary-700-rgb) / 1) 0%, rgb(var(--ivy-primary-600-rgb) / 1) 65%, rgb(var(--ivy-primary-500-rgb) / 1) 100%);
   --adm-surface: linear-gradient(132deg, rgba(255, 255, 255, .74), rgba(238, 240, 244, .52) 46%, rgba(204, 210, 220, .42) 100%);
   --adm-control: linear-gradient(135deg, rgba(255, 255, 255, .84), rgba(221, 226, 233, .64));
-  --adm-tint: linear-gradient(125deg, rgba(255, 255, 255, .86), rgba(239, 205, 215, .6));
+  --adm-tint: linear-gradient(125deg, rgba(255, 255, 255, .86), rgb(var(--ivy-primary-200-rgb) / 0.6));
   --adm-shadow:
     0 14px 36px rgba(39, 46, 60, .09),
     0 2px 5px rgba(39, 46, 60, .035),
@@ -24,8 +24,8 @@
     inset 0 1px 0 #fff,
     inset 0 -1px 0 rgba(110, 121, 139, .16);
   --adm-control-shadow: inset 0 1px 0 #fff, 0 4px 12px rgba(48, 60, 78, .05);
-  --adm-red-shadow: 0 8px 20px rgba(161, 28, 48, .24), inset 0 1px 0 rgba(255, 255, 255, .4);
-  --adm-focus: 0 0 0 4px rgba(201, 36, 59, .12);
+  --adm-red-shadow: 0 8px 20px rgb(var(--ivy-primary-700-rgb) / 0.24), inset 0 1px 0 rgba(255, 255, 255, .4);
+  --adm-focus: 0 0 0 4px rgb(var(--ivy-primary-600-rgb) / 0.12);
   --adm-blur: blur(18px) saturate(120%);
   color: var(--adm-ink);
 }
@@ -38,7 +38,7 @@
   border-radius: 28px;
   padding: 12px 12px 12px 24px;
   background:
-    radial-gradient(ellipse at 100% 0%, rgba(201, 36, 59, .09), transparent 46%),
+    radial-gradient(ellipse at 100% 0%, rgb(var(--ivy-primary-600-rgb) / 0.09), transparent 46%),
     var(--adm-surface);
   box-shadow: var(--adm-shadow);
   backdrop-filter: var(--adm-blur);
@@ -90,7 +90,7 @@
   transform: none;
 }
 .admission-universities-page .admission-journey button.is-active {
-  border-color: #c02a3d;
+  border-color: rgb(var(--ivy-primary-600-rgb) / 1);
   color: #fff;
   background: var(--adm-crimson);
   box-shadow: var(--adm-red-shadow);
@@ -122,7 +122,7 @@
   margin-left: 0;
   color: #fff;
   background: var(--adm-crimson);
-  box-shadow: 0 4px 10px rgba(161, 28, 48, .25);
+  box-shadow: 0 4px 10px rgb(var(--ivy-primary-700-rgb) / 0.25);
 }
 .admission-universities-page .admission-journey button.is-active .admission-shortlist-count {
   color: var(--adm-red-deep);
@@ -149,7 +149,7 @@
   font-weight: 800;
 }
 .admission-universities-page .admission-dashboard-back:hover {
-  border-color: rgba(188, 123, 137, .4);
+  border-color: rgb(var(--ivy-primary-500-rgb) / 0.4);
   color: var(--adm-red-deep);
   background: var(--adm-control);
 }
@@ -167,7 +167,7 @@
   backdrop-filter: var(--adm-blur);
   -webkit-backdrop-filter: var(--adm-blur);
   scrollbar-width: thin;
-  scrollbar-color: rgba(159, 24, 45, .35) transparent;
+  scrollbar-color: rgb(var(--ivy-primary-700-rgb) / 0.35) transparent;
 }
 
 /* Crimson hero set inside the silver frame. */
@@ -180,9 +180,9 @@
   color: #fff;
   background:
     radial-gradient(ellipse at 100% 0%, rgba(255, 255, 255, .24), transparent 46%),
-    radial-gradient(ellipse at 0% 100%, rgba(84, 9, 22, .38), transparent 58%),
+    radial-gradient(ellipse at 0% 100%, rgb(var(--ivy-primary-900-rgb) / 0.38), transparent 58%),
     var(--adm-crimson);
-  box-shadow: 0 18px 36px rgba(161, 28, 48, .24), inset 0 1px 0 rgba(255, 255, 255, .38);
+  box-shadow: 0 18px 36px rgb(var(--ivy-primary-700-rgb) / 0.24), inset 0 1px 0 rgba(255, 255, 255, .38);
 }
 .admission-university-intro-main::before {
   position: absolute;
@@ -237,7 +237,7 @@
   line-height: 1.02;
 }
 .admission-university-intro-main h1 em {
-  color: #ffd9de;
+  color: rgb(var(--ivy-primary-200-rgb) / 1);
   font-style: normal;
 }
 .admission-university-intro-main > p {
@@ -308,7 +308,7 @@
   box-shadow: var(--adm-control-shadow);
 }
 .admission-university-destination-list > button.is-active {
-  border-color: rgba(188, 123, 137, .45);
+  border-color: rgb(var(--ivy-primary-500-rgb) / 0.45);
   color: var(--adm-red-deep);
   background: var(--adm-tint);
   box-shadow: var(--adm-control-shadow);
@@ -331,10 +331,10 @@
   font-weight: 850;
 }
 .admission-university-destination-list > button.is-active .admission-university-destination-index {
-  border-color: #c02a3d;
+  border-color: rgb(var(--ivy-primary-600-rgb) / 1);
   color: #fff;
   background: var(--adm-crimson);
-  box-shadow: 0 5px 12px rgba(161, 28, 48, .22);
+  box-shadow: 0 5px 12px rgb(var(--ivy-primary-700-rgb) / 0.22);
 }
 .admission-university-destination-name { display: flex; min-width: 0; flex: 1; align-items: baseline; justify-content: space-between; gap: 8px; font-size: 13.5px; font-weight: 850; }
 .admission-university-destination-name small { color: var(--adm-soft); font-size: 11px; font-weight: 650; white-space: nowrap; }
@@ -357,7 +357,7 @@
   font-weight: 850;
   transition: border-color .18s ease, box-shadow .18s ease, color .18s ease;
 }
-.admission-university-intro-shortlist:hover { border-color: rgba(188, 123, 137, .45); color: var(--adm-red-deep); box-shadow: var(--adm-shadow); }
+.admission-university-intro-shortlist:hover { border-color: rgb(var(--ivy-primary-500-rgb) / 0.45); color: var(--adm-red-deep); box-shadow: var(--adm-shadow); }
 .admission-university-intro-shortlist > span { display: flex; align-items: center; gap: 10px; }
 .admission-university-intro-shortlist > span > svg {
   box-sizing: content-box;
@@ -365,7 +365,7 @@
   border-radius: 10px;
   color: #fff;
   background: var(--adm-crimson);
-  box-shadow: 0 5px 12px rgba(161, 28, 48, .22);
+  box-shadow: 0 5px 12px rgb(var(--ivy-primary-700-rgb) / 0.22);
 }
 .admission-university-intro-shortlist small {
   border: 1px solid var(--adm-edge);
@@ -385,14 +385,14 @@
   border-radius: 30px;
   padding: clamp(24px, 2.6vw, 38px);
   background:
-    radial-gradient(ellipse at 100% 0%, rgba(201, 36, 59, .1), transparent 47%),
+    radial-gradient(ellipse at 100% 0%, rgb(var(--ivy-primary-600-rgb) / 0.1), transparent 47%),
     var(--adm-surface);
   box-shadow: var(--adm-shadow);
   backdrop-filter: var(--adm-blur);
   -webkit-backdrop-filter: var(--adm-blur);
 }
 .admission-universities-page .admission-shortlist-summary-icon {
-  border: 1px solid #c02a3d;
+  border: 1px solid rgb(var(--ivy-primary-600-rgb) / 1);
   color: #fff;
   background: var(--adm-crimson);
   box-shadow: var(--adm-red-shadow);
@@ -401,7 +401,7 @@
 .admission-universities-page .admission-shortlist-summary h1 { color: var(--adm-ink); }
 .admission-universities-page .admission-shortlist-summary > p:not(.admission-shortlist-summary-kicker) { color: var(--adm-muted); }
 .admission-universities-page .admission-shortlist-summary button {
-  border: 1px solid #c02a3d;
+  border: 1px solid rgb(var(--ivy-primary-600-rgb) / 1);
   border-radius: 14px;
   background: var(--adm-crimson);
   box-shadow: var(--adm-red-shadow);
@@ -462,7 +462,7 @@
   -webkit-backdrop-filter: var(--adm-blur);
 }
 .admission-universities-page .admission-search-box:focus-within {
-  border-color: rgba(201, 36, 59, .36);
+  border-color: rgb(var(--ivy-primary-600-rgb) / 0.36);
   box-shadow: var(--adm-focus), var(--adm-shadow);
 }
 .admission-search-icon {
@@ -471,7 +471,7 @@
   height: 42px;
   flex: none;
   place-items: center;
-  border: 1px solid #c02a3d;
+  border: 1px solid rgb(var(--ivy-primary-600-rgb) / 1);
   border-radius: 14px;
   color: #fff;
   background: var(--adm-crimson);
@@ -515,9 +515,9 @@
   box-shadow: var(--adm-control-shadow);
   transition: color .18s ease, border-color .18s ease;
 }
-.admission-search-clear:hover { border-color: rgba(188, 123, 137, .45); color: var(--adm-red-deep); }
+.admission-search-clear:hover { border-color: rgb(var(--ivy-primary-500-rgb) / 0.45); color: var(--adm-red-deep); }
 .admission-search-clear svg { width: 16px; height: 16px; }
-.admission-search-clear:focus-visible { outline: 3px solid rgba(201, 36, 59, .4); outline-offset: 2px; }
+.admission-search-clear:focus-visible { outline: 3px solid rgb(var(--ivy-primary-600-rgb) / 0.4); outline-offset: 2px; }
 
 .admission-universities-page .admission-filter-row { gap: 8px; margin-top: 10px; padding: 0; }
 .admission-universities-page .admission-filter-control {
@@ -531,17 +531,17 @@
   transition: border-color .18s ease, box-shadow .18s ease, background .18s ease;
 }
 .admission-universities-page .admission-filter-control:hover {
-  border-color: rgba(188, 123, 137, .4);
+  border-color: rgb(var(--ivy-primary-500-rgb) / 0.4);
   background: var(--adm-control);
   box-shadow: var(--adm-shadow);
   transform: none;
 }
 .admission-universities-page .admission-filter-control:focus-within {
-  border-color: rgba(201, 36, 59, .36);
+  border-color: rgb(var(--ivy-primary-600-rgb) / 0.36);
   box-shadow: var(--adm-focus), var(--adm-control-shadow);
 }
 .admission-universities-page .admission-filter-control.admission-listbox.is-open {
-  border-color: rgba(201, 36, 59, .4);
+  border-color: rgb(var(--ivy-primary-600-rgb) / 0.4);
   background: var(--adm-control);
 }
 .admission-filter-icon {
@@ -561,14 +561,14 @@
 .admission-universities-page .admission-listbox > button { color: var(--adm-ink); font-size: 13px; font-weight: 750; }
 .admission-universities-page .admission-listbox > button svg { color: var(--adm-soft); }
 .admission-universities-page .admission-filter-control.is-filtered {
-  border-color: rgba(188, 123, 137, .5);
+  border-color: rgb(var(--ivy-primary-500-rgb) / 0.5);
   background: var(--adm-tint);
 }
 .admission-universities-page .admission-filter-control.is-filtered .admission-filter-icon {
-  border-color: #c02a3d;
+  border-color: rgb(var(--ivy-primary-600-rgb) / 1);
   color: #fff;
   background: var(--adm-crimson);
-  box-shadow: 0 4px 10px rgba(161, 28, 48, .22);
+  box-shadow: 0 4px 10px rgb(var(--ivy-primary-700-rgb) / 0.22);
 }
 .admission-universities-page .admission-filter-control.is-filtered .admission-listbox > button { color: var(--adm-red-deep); }
 
@@ -588,7 +588,7 @@
   background: rgba(255, 255, 255, .78);
   box-shadow: inset 0 1px 2px rgba(39, 46, 60, .06);
 }
-.admission-universities-page .admission-listbox-search:focus-within { border-color: rgba(201, 36, 59, .36); box-shadow: var(--adm-focus); }
+.admission-universities-page .admission-listbox-search:focus-within { border-color: rgb(var(--ivy-primary-600-rgb) / 0.36); box-shadow: var(--adm-focus); }
 .admission-universities-page .admission-listbox-search input { color: var(--adm-ink); font-size: 13px; }
 .admission-universities-page .admission-listbox-popover li > button {
   border: 1px solid transparent;
@@ -646,18 +646,18 @@
   width: 12rem;
   height: 12rem;
   opacity: 1;
-  background: radial-gradient(circle, rgba(201, 36, 59, .08), transparent 68%);
+  background: radial-gradient(circle, rgb(var(--ivy-primary-600-rgb) / 0.08), transparent 68%);
 }
 @media (hover: hover) and (pointer: fine) {
   .admission-universities-page .admission-university-grid > article.admission-university-card:hover {
-    border-color: rgba(188, 123, 137, .45);
+    border-color: rgb(var(--ivy-primary-500-rgb) / 0.45);
     background: var(--adm-surface);
     box-shadow: var(--adm-shadow-hover);
     transform: translateY(-3px);
   }
 }
 .admission-universities-page .admission-university-card:focus-within {
-  border-color: rgba(201, 36, 59, .4);
+  border-color: rgb(var(--ivy-primary-600-rgb) / 0.4);
 }
 
 .admission-universities-page .admission-card-topline { min-height: 0; }
@@ -684,7 +684,7 @@
   background:
     radial-gradient(ellipse at 50% 0%, rgba(255, 255, 255, .28), transparent 60%),
     var(--adm-crimson);
-  box-shadow: 0 10px 20px rgba(161, 28, 48, .25), inset 0 -1px 0 rgba(255, 255, 255, .25);
+  box-shadow: 0 10px 20px rgb(var(--ivy-primary-700-rgb) / 0.25), inset 0 -1px 0 rgba(255, 255, 255, .25);
 }
 .admission-universities-page .admission-rank-badge small { font-size: 8.5px; font-weight: 850; letter-spacing: .08em; }
 .admission-universities-page .admission-rank-badge strong { margin-top: 3px; font-size: 21px; font-weight: 900; letter-spacing: -.03em; }
@@ -699,12 +699,12 @@
 }
 .admission-universities-page .admission-card-shortlist:hover { color: var(--adm-red); background: #fff; }
 .admission-universities-page .admission-card-shortlist.is-shortlisted {
-  border-color: #c02a3d;
+  border-color: rgb(var(--ivy-primary-600-rgb) / 1);
   color: #fff;
   background: var(--adm-crimson);
   box-shadow: var(--adm-red-shadow);
 }
-.admission-universities-page .admission-card-shortlist:focus-visible { outline: 3px solid rgba(201, 36, 59, .4); }
+.admission-universities-page .admission-card-shortlist:focus-visible { outline: 3px solid rgb(var(--ivy-primary-600-rgb) / 0.4); }
 
 .admission-universities-page .admission-card-copy { margin-top: 12px; }
 .admission-universities-page .admission-card-kicker { color: var(--adm-red-deep); font-size: 10.5px; font-weight: 900; letter-spacing: .12em; }
@@ -777,7 +777,7 @@
 @media (hover: hover) and (pointer: fine) {
   .admission-universities-page .admission-university-card:hover .admission-card-open {
     gap: .3rem;
-    border-color: #c02a3d;
+    border-color: rgb(var(--ivy-primary-600-rgb) / 1);
     color: #fff;
     background: var(--adm-crimson);
     box-shadow: var(--adm-red-shadow);
@@ -800,14 +800,14 @@
   font-weight: 850;
   transition: border-color .18s ease, box-shadow .18s ease;
 }
-.admission-show-more:hover { border-color: rgba(188, 123, 137, .45); box-shadow: var(--adm-shadow-hover); }
-.admission-show-more:focus-visible { outline: 3px solid rgba(201, 36, 59, .4); outline-offset: 3px; }
+.admission-show-more:hover { border-color: rgb(var(--ivy-primary-500-rgb) / 0.45); box-shadow: var(--adm-shadow-hover); }
+.admission-show-more:focus-visible { outline: 3px solid rgb(var(--ivy-primary-600-rgb) / 0.4); outline-offset: 3px; }
 .admission-show-more > span:last-child {
   border-radius: 99px;
   padding: 3px 9px;
   color: #fff;
   background: var(--adm-crimson);
-  box-shadow: 0 4px 10px rgba(161, 28, 48, .22);
+  box-shadow: 0 4px 10px rgb(var(--ivy-primary-700-rgb) / 0.22);
   font-size: 11.5px;
 }
 
@@ -823,7 +823,7 @@
 .admission-universities-page .admission-empty-state > svg { color: var(--adm-red); }
 .admission-universities-page .admission-empty-state h2 { color: var(--adm-ink); }
 .admission-universities-page .admission-empty-state button {
-  border: 1px solid #c02a3d;
+  border: 1px solid rgb(var(--ivy-primary-600-rgb) / 1);
   border-radius: 13px;
   padding: 10px 16px;
   background: var(--adm-crimson);
@@ -834,12 +834,12 @@
 .admission-universities-page .admission-catalog-note svg { flex: none; color: var(--adm-red); }
 
 .admission-universities-page .admission-university-scroll {
-  scrollbar-color: rgba(159, 24, 45, .45) rgba(255, 255, 255, .35);
+  scrollbar-color: rgb(var(--ivy-primary-700-rgb) / 0.45) rgba(255, 255, 255, .35);
   scrollbar-width: thin;
 }
 .admission-universities-page .admission-university-scroll::-webkit-scrollbar { width: 8px; }
 .admission-universities-page .admission-university-scroll::-webkit-scrollbar-track { background: rgba(255, 255, 255, .35); }
-.admission-universities-page .admission-university-scroll::-webkit-scrollbar-thumb { background: linear-gradient(#d62c43, #a91c31) padding-box; }
+.admission-universities-page .admission-university-scroll::-webkit-scrollbar-thumb { background: linear-gradient(rgb(var(--ivy-primary-600-rgb) / 1), rgb(var(--ivy-primary-700-rgb) / 1)) padding-box; }
 
 /* ---------- Layout ---------- */
 /* Cards fill the results column: as many ~240px columns as fit. */

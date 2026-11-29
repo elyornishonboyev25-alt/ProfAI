@@ -40,6 +40,7 @@ import { saveReviewState } from '@/utils/resultsReviewState'
 import { fullMockAfterSection, fullMockLaunchState, getFullMockPendingSection, getFullMockSectionRedirect, saveFullMockSectionResult, type MockSectionKey } from '@/utils/ieltsMockCatalog'
 
 type TestLaunchPreset = {
+  setupOnly?: boolean
   mode: 'practice' | 'simulation' | 'full-test'
   partIndex?: number
   durationMinutes?: number
@@ -119,6 +120,7 @@ function TestInterfaceContent() {
       mode: mode ?? (trackType === 'listening' ? 'full-test' : 'simulation'),
       partIndex,
       durationMinutes,
+      setupOnly: statePreset?.setupOnly === true,
     } as TestLaunchPreset
   }, [location.search, routeState?.launchPreset, trackType])
 
@@ -301,7 +303,7 @@ function TestInterfaceContent() {
     const label = trackType === 'reading' ? 'Reading' : 'Listening'
     return (
       <div className="flex min-h-screen items-center justify-center bg-[linear-gradient(155deg,#fff_0%,#fff5f5_55%,#fffaf8_100%)] px-4">
-        <div className="w-full max-w-2xl rounded-3xl border border-red-200 bg-white p-8 text-center shadow-[0_20px_46px_rgba(220,38,38,0.16)]">
+        <div className="w-full max-w-2xl rounded-3xl border border-ivy-200 bg-white p-8 text-center shadow-[0_20px_46px_rgb(var(--ivy-primary-600-rgb)/0.16)]">
           <span className="mx-auto inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-amber-100 text-amber-700">
             <Clock3 className="h-7 w-7" />
           </span>
@@ -326,7 +328,7 @@ function TestInterfaceContent() {
   if (!testData) {
     return (
       <div className="flex min-h-screen items-center justify-center bg-[linear-gradient(155deg,#fff_0%,#fff5f5_55%,#fffaf8_100%)] px-4">
-        <div className="w-full max-w-xl rounded-3xl border border-red-200 bg-white p-8 text-center shadow-[0_20px_46px_rgba(220,38,38,0.16)]">
+        <div className="w-full max-w-xl rounded-3xl border border-ivy-200 bg-white p-8 text-center shadow-[0_20px_46px_rgb(var(--ivy-primary-600-rgb)/0.16)]">
           <h1 className="text-2xl font-black text-slate-900"><UiText text={"Test Not Found"} /></h1>
           <p className="mt-2 text-sm text-slate-600"><UiText text={"Requested test payload is not available right now."} /></p>
           <button
@@ -355,6 +357,7 @@ function TestInterfaceContent() {
                 mode: launchPreset.mode === 'full-test' ? 'simulation' : launchPreset.mode,
                 partIndex: launchPreset.partIndex,
                 durationMinutes: launchPreset.durationMinutes,
+                setupOnly: launchPreset.setupOnly,
               }
             : undefined
         }
@@ -379,6 +382,7 @@ function TestInterfaceContent() {
                 mode: launchPreset.mode === 'full-test' ? 'simulation' : launchPreset.mode,
                 partIndex: launchPreset.partIndex,
                 durationMinutes: launchPreset.durationMinutes,
+                setupOnly: launchPreset.setupOnly,
               }
             : undefined
         }

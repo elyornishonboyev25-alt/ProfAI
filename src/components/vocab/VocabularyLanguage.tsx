@@ -39,7 +39,7 @@ export function VocabularyLanguageToggle({ accent = 'red' }: { accent?: 'red' | 
         try { window.localStorage.setItem(STORAGE_KEY, value); memoryOnly = false } catch { memoryOnly = true }
         window.dispatchEvent(new Event(CHANGE_EVENT))
       }}
-      className={`rounded-full px-3 py-1 text-xs font-semibold transition focus-visible:outline-none focus-visible:ring-2 ${accent === 'blue' ? 'focus-visible:ring-blue-400' : 'focus-visible:ring-red-400'} ${language === value ? accent === 'blue' ? 'bg-blue-50 text-blue-700' : 'bg-red-50 text-red-700' : 'text-slate-500 hover:bg-slate-50'}`}
+      className={`rounded-full px-3 py-1 text-xs font-semibold transition focus-visible:outline-none focus-visible:ring-2 ${accent === 'blue' ? 'focus-visible:ring-blue-400' : 'focus-visible:ring-ivy-400'} ${language === value ? accent === 'blue' ? 'bg-blue-50 text-blue-700' : 'bg-ivy-50 text-ivy-700' : 'text-slate-500 hover:bg-slate-50'}`}
     >{value === 'uz' ? 'O‘zbekcha' : 'Русский'}</button>)}
   </div>
 }

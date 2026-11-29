@@ -1,7 +1,7 @@
+import { ieltsResultDetails } from '@/features/learningCenter/ieltsResultDetails'
 import { useCopy } from '@/i18n/interface'
 import { accountStorageFor } from '@/utils/accountStorage'
 import UiText from '@/components/common/UiText'
-import LeaderboardEligibilityNotice from '@/components/common/LeaderboardEligibilityNotice'
 import { testReturnLabel, testReturnPath } from '@/utils/testNavigation'
 import TestLeaderboard from '@/components/results/TestLeaderboard'
 import { BrandLogo } from '@/components/brand/BrandLogo'
@@ -265,6 +265,7 @@ function ResultsContent() {
           finalScore: analysis.summary.accuracy,
           difficulty: 'HARD',
           isPartial: false,
+          breakdown: ieltsResultDetails(test, result, analysis.sectionSummaries),
           subjects: isListeningModule
             ? ['IELTS Listening', 'Listening', 'Audio', 'Comprehension']
             : ['IELTS Reading', 'Reading', 'Passage', 'Comprehension'],
@@ -356,20 +357,11 @@ function ResultsContent() {
     }
   }
 
-  if (result && test && result.leaderboardEligible === false && result.eligibilityNoticeAcknowledged === false) {
-    return <main className="exam-flow attempt-entry"><LeaderboardEligibilityNotice seconds={result.timeSpent}
-      minimumSeconds={result.leaderboardMinimumSeconds ?? (result.totalQuestions >= 30 ? 1800 : 600)} onContinue={() => {
-        const acknowledged = { ...result, eligibilityNoticeAcknowledged: true }
-        saveReviewState(result.testId, { result: acknowledged, test })
-        navigate(location.pathname + location.search + location.hash, { replace: true, state: { ...state, result: acknowledged, test, mock, from } })
-      }} /></main>
-  }
-
   if (!result || !test) {
     return (
       <div className="relative flex min-h-screen items-center justify-center overflow-hidden bg-[linear-gradient(155deg,#fff_0%,#fff5f5_55%,#fffaf8_100%)] px-4 py-8">
         <AnimatedBackground />
-        <div className="relative z-10 w-full max-w-lg rounded-3xl border border-red-200 bg-white/95 p-8 text-center shadow-[0_24px_52px_rgba(220,38,38,0.16)]">
+        <div className="relative z-10 w-full max-w-lg rounded-3xl border border-ivy-200 bg-white/95 p-8 text-center shadow-[0_24px_52px_rgb(var(--ivy-primary-600-rgb)/0.16)]">
           <h1 className="text-3xl font-black text-slate-900"> <UiText text={"No Results Found"} /> </h1>
           <p className="mt-2 text-sm text-slate-600"> <UiText text={isListeningTest ? 'Open the listening test and submit at least one attempt.' : 'Open the reading test and submit at least one attempt.'} /> </p>
           <Link to={catalogPath} className="arena-primary-btn mt-6">

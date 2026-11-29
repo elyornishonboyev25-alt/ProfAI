@@ -12,9 +12,11 @@ const fullReadingTest2 = buildReadingRoadmapFullTest(2)!
 import { apiClient } from '@/lib/apiClient'
 import { syncIeltsClassResult } from '@/features/learningCenter/ieltsResultSync'
 import type { IELTSTest, TestResult } from '@/types/ieltsTypes'
+import i18n from '@/i18n'
 
 export async function run() {
   localStorage.clear()
+  await i18n.changeLanguage('en')
   const owner = 'ielts-workspace-audit'
   useAuthStore.setState({ user: { id: owner } as never })
   const storage = accountStorageFor(owner)
@@ -64,16 +66,16 @@ export async function run() {
       await act(async () => button.click())
     }
     await click('Submit'); await click('Submit test')
-    assert.ok(document.querySelector('[role=alertdialog]'))
+    assert.equal(document.querySelector('[role=alertdialog]'), null, 'Short attempts submit directly')
     const realNow = Date.now
     try {
       Date.now = () => realNow() + 3600000
-      await click('OK, view results')
       await act(async () => { await new Promise(resolve => setTimeout(resolve, 3200)) })
-      assert.ok(submitted && submitted.timeSpent >= 70 && submitted.timeSpent < 300, 'Time spent excludes waiting at the notice and result animation')
+      assert.ok(submitted && submitted.timeSpent >= 70 && submitted.timeSpent < 300, 'Time spent excludes the result animation')
+      assert.equal(submitted.leaderboardEligible, false)
       assert.equal(submitted.eligibilityNoticeAcknowledged, true)
     } finally { Date.now = realNow }
-    console.log('PASS: waiting at the eligibility notice does not inflate the recorded test duration')
+    console.log('PASS: direct submission retains leaderboard exclusion and the recorded test duration')
 
   } finally { await act(async () => root.unmount()) }
 }

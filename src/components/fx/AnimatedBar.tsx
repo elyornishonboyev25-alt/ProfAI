@@ -16,9 +16,9 @@ interface AnimatedBarProps {
 export default function AnimatedBar({
   value,
   height = 8,
-  from = '#EF4444',
-  to = '#B91C1C',
-  track = 'rgba(248,113,113,0.14)',
+  from = 'rgb(var(--ivy-primary-500-rgb)/1)',
+  to = 'rgb(var(--ivy-primary-700-rgb)/1)',
+  track = 'rgb(var(--ivy-primary-400-rgb)/0.14)',
   shimmer: _shimmer = true,
   className = '',
 }: AnimatedBarProps) {

@@ -22,13 +22,13 @@ const logos: Record<string, ReactNode> = {
       <g>
         {/* M */}
         <rect x="2" y="6" width="9" height="52" fill="#8A8B8C" />
-        <rect x="14" y="6" width="9" height="34" fill="#A31F34" />
+        <rect x="14" y="6" width="9" height="34" fill="rgb(var(--ivy-primary-700-rgb)/1)" />
         <rect x="26" y="6" width="9" height="52" fill="#8A8B8C" />
         {/* I */}
-        <rect x="44" y="6" width="9" height="52" fill="#A31F34" />
+        <rect x="44" y="6" width="9" height="52" fill="rgb(var(--ivy-primary-700-rgb)/1)" />
         {/* T */}
         <rect x="62" y="6" width="40" height="9" fill="#8A8B8C" />
-        <rect x="77" y="6" width="9" height="52" fill="#A31F34" />
+        <rect x="77" y="6" width="9" height="52" fill="rgb(var(--ivy-primary-700-rgb)/1)" />
         {/* trailing bar, as in the wordmark */}
         <rect x="112" y="6" width="9" height="52" fill="#8A8B8C" />
       </g>
@@ -50,10 +50,10 @@ const logos: Record<string, ReactNode> = {
   // Stanford — cardinal serif wordmark.
   'stanford-university': (
     <svg viewBox="0 0 200 64" width="100%" height="100%" role="img" aria-label="Stanford University">
-      <text x="100" y="34" textAnchor="middle" fontFamily={SERIF} fontSize="34" fontWeight="700" fill="#8C1515">
+      <text x="100" y="34" textAnchor="middle" fontFamily={SERIF} fontSize="34" fontWeight="700" fill="rgb(var(--ivy-primary-800-rgb)/1)">
         Stanford
       </text>
-      <text x="100" y="52" textAnchor="middle" fontFamily={SANS} fontSize="11" letterSpacing="4" fill="#8C1515">
+      <text x="100" y="52" textAnchor="middle" fontFamily={SANS} fontSize="11" letterSpacing="4" fill="rgb(var(--ivy-primary-800-rgb)/1)">
         UNIVERSITY
       </text>
     </svg>
@@ -74,14 +74,14 @@ const logos: Record<string, ReactNode> = {
   // Harvard — crimson shield with VE / RI / TAS books.
   'harvard-university': (
     <svg viewBox="0 0 100 100" width="100%" height="100%" role="img" aria-label="Harvard University">
-      <path d={shieldPath} fill="#A51C30" />
-      <path d={shieldPath} fill="none" stroke="#7a1020" strokeWidth="2" />
+      <path d={shieldPath} fill="rgb(var(--ivy-primary-700-rgb)/1)" />
+      <path d={shieldPath} fill="none" stroke="rgb(var(--ivy-primary-800-rgb)/1)" strokeWidth="2" />
       <rect x="30" y="26" width="40" height="12" rx="2" fill="#fff" />
       <rect x="26" y="44" width="48" height="12" rx="2" fill="#fff" />
       <rect x="34" y="62" width="32" height="12" rx="2" fill="#fff" />
-      <text x="50" y="35" textAnchor="middle" fontFamily={SERIF} fontSize="9" fontWeight="700" fill="#A51C30">VE</text>
-      <text x="50" y="53" textAnchor="middle" fontFamily={SERIF} fontSize="9" fontWeight="700" fill="#A51C30">RI</text>
-      <text x="50" y="71" textAnchor="middle" fontFamily={SERIF} fontSize="9" fontWeight="700" fill="#A51C30">TAS</text>
+      <text x="50" y="35" textAnchor="middle" fontFamily={SERIF} fontSize="9" fontWeight="700" fill="rgb(var(--ivy-primary-700-rgb)/1)">VE</text>
+      <text x="50" y="53" textAnchor="middle" fontFamily={SERIF} fontSize="9" fontWeight="700" fill="rgb(var(--ivy-primary-700-rgb)/1)">RI</text>
+      <text x="50" y="71" textAnchor="middle" fontFamily={SERIF} fontSize="9" fontWeight="700" fill="rgb(var(--ivy-primary-700-rgb)/1)">TAS</text>
     </svg>
   ),
 
@@ -126,7 +126,7 @@ const logos: Record<string, ReactNode> = {
   // UCL — purple wordmark.
   ucl: (
     <svg viewBox="0 0 140 64" width="100%" height="100%" role="img" aria-label="UCL">
-      <text x="70" y="44" textAnchor="middle" fontFamily={SANS} fontSize="46" fontWeight="800" letterSpacing="3" fill="#500778">
+      <text x="70" y="44" textAnchor="middle" fontFamily={SANS} fontSize="46" fontWeight="800" letterSpacing="3" fill="rgb(var(--ivy-primary-800-rgb)/1)">
         UCL
       </text>
     </svg>

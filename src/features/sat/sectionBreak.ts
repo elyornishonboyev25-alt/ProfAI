@@ -4,7 +4,7 @@ import { finishModule } from './timing'
 export const SAT_SECTION_BREAK_SECONDS = 10 * 60
 
 export function needsSATSectionBreak(attempt: SATAttempt, modules: SATModule[]) {
-  return attempt.mode === 'exam'
+  return (attempt.mode === 'exam' || attempt.configuration?.breakEnabled === true)
     && modules[attempt.currentModuleIndex]?.section === 'reading-writing'
     && modules[attempt.currentModuleIndex + 1]?.section === 'math'
 }

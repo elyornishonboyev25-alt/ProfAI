@@ -132,7 +132,7 @@ export default function SpeakerProfile() {
         <section className={`premium-hero p-6 sm:p-8 ${p.premium ? 'premium-member-hero' : ''}`}>
           <div className="flex flex-col gap-5 sm:flex-row sm:items-center">
             <div className="relative">
-              <div className={`${p.premium ? 'premium-member-avatar' : ''} flex h-24 w-24 items-center justify-center rounded-3xl bg-gradient-to-br from-blue-600 to-indigo-600 text-3xl font-black text-white shadow-[0_16px_36px_rgba(37,99,235,0.32)]`}>
+              <div className={`${p.premium ? 'premium-member-avatar' : ''} flex h-24 w-24 items-center justify-center rounded-3xl bg-gradient-to-br from-blue-600 to-ivy-600 text-3xl font-black text-white shadow-[0_16px_36px_rgba(37,99,235,0.32)]`}>
                 <ProfileAvatar src={p.avatarUrl} name={p.displayName} className="rounded-3xl" />
               </div>
               <span className={`absolute -bottom-1 -right-1 h-6 w-6 rounded-full border-4 border-white ${p.online ? 'bg-emerald-500' : 'bg-slate-300'}`} />
@@ -268,7 +268,7 @@ function RealCharts({ records, summary }: { records: SpeakingSessionRecord[]; su
                   <p className="text-sm font-bold text-slate-900"><UiText text={s.modeLabel} /></p>
                   <p className="text-[11px] text-slate-500">{new Date(s.date).toLocaleDateString()} · {Math.round(s.durationSec / 60)}  <UiText text={"min"} /> </p>
                 </div>
-                <span className="rounded-full bg-gradient-to-r from-blue-600 to-indigo-600 px-3 py-1 text-sm font-black text-white">
+                <span className="rounded-full bg-gradient-to-r from-blue-600 to-ivy-600 px-3 py-1 text-sm font-black text-white">
                   {s.overallBand.toFixed(1)}
                 </span>
               </div>

@@ -1,7 +1,8 @@
 import { useDeferredValue, useMemo, useState } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
 
-import CompactIeltsCatalog, { type CompactIeltsTestRow } from '@/components/catalog/CompactIeltsCatalog'
+import CompactIeltsCatalog from '@/components/catalog/TestLibraryCatalog'
+import type { CompactIeltsTestRow } from '@/components/catalog/CompactIeltsCatalog'
 import { getWritingFullTestCatalog } from '@/data/writingTestData'
 import { useAuthStore, type AuthState } from '@/store/authStore'
 import { getWritingAnalysisHistory } from '@/utils/writingAnalysisStorage'
@@ -15,7 +16,7 @@ export default function IELTSWritingTests({ embedded = false }: { embedded?: boo
   const navigationState = location.state as { entry?: string; from?: string; catalogFilter?: string; catalogSkill?: string; mock?: { id: string; section: string } } | null
   const fromMock = navigationState?.entry === 'mock-ielts'
   const [searchTerm, setSearchTerm] = useState('')
-  const [activeFilter, setActiveFilter] = useState(navigationState?.catalogSkill === 'writing' ? navigationState.catalogFilter ?? 'full' : 'full')
+  const [activeFilter, setActiveFilter] = useState(embedded ? 'full' : navigationState?.catalogSkill === 'writing' ? navigationState.catalogFilter ?? 'full' : 'full')
   const deferredSearchTerm = useDeferredValue(searchTerm)
   const revision = useAccountDataRevision()
   const history = useMemo(

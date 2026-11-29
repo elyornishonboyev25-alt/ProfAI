@@ -1,4 +1,5 @@
 import { useCopy } from '@/i18n/interface'
+import { hasSATCountdown } from '@/features/sat/configuration'
 import { isSATLeaderboardEligible } from '@/features/sat/leaderboardEligibility'
 import AttemptEntryBoundary from '@/components/tests/AttemptEntryBoundary'
 import ConfirmDialog from '@/components/common/ConfirmDialog'
@@ -331,7 +332,7 @@ function SATMockRunContent() {
       return
     }
     if (
-      attempt.mode !== 'exam' ||
+      !hasSATCountdown(attempt) ||
       attempt.pausedModuleSeconds !== undefined
     ) return
     if (attempt.sectionBreak) {
@@ -411,7 +412,7 @@ function SATMockRunContent() {
           <ShieldAlert className="mx-auto h-10 w-10 text-red-600" />
           <h1 className="mt-4 text-2xl font-black"><UiText text={"No SAT attempt found"} /></h1>
           <p className="mt-2 text-sm leading-6 text-slate-500"><UiText text={"Choose Practice or Exam Mode before opening the test."} /></p>
-          <button type="button" onClick={() => navigate(`/mock/sat/${test.mockId}${sectionQuery}`)} className="mt-5 rounded-xl bg-red-600 px-5 py-3 text-sm font-black text-white">
+          <button type="button" onClick={() => navigate(`/mock/sat/${test.mockId}${sectionQuery}`)} className="mt-5 rounded-xl bg-ivy-600 px-5 py-3 text-sm font-black text-white">
             <UiText text={"Choose test mode"} />
           </button>
         </div>
@@ -425,7 +426,7 @@ function SATMockRunContent() {
       <section role="alert" className="mx-auto max-w-lg p-8">
         <h1 className="text-2xl font-bold"><UiText text="Your answers are still here" /></h1>
         <p className="my-4"><UiText text="Your results could not be saved. Free up browser storage, then try again." /></p>
-        <button type="button" className="rounded-xl bg-red-700 px-5 py-3 font-bold text-white" onClick={submitAttempt}>
+        <button type="button" className="rounded-xl bg-ivy-700 px-5 py-3 font-bold text-white" onClick={submitAttempt}>
           <UiText text="Try again" />
         </button>
       </section>
@@ -439,7 +440,7 @@ function SATMockRunContent() {
   if (attempt.status === 'terminated') {
     return (
       <main className="relative flex min-h-screen items-center justify-center overflow-hidden bg-slate-950 px-4 text-white">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_25%,rgba(239,68,68,.22),transparent_42%)]" />
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_25%,rgb(var(--ivy-primary-500-rgb)/0.22),transparent_42%)]" />
         <motion.section
           initial={{ opacity: 0, scale: 0.96 }}
           animate={{ opacity: 1, scale: 1 }}
@@ -448,7 +449,7 @@ function SATMockRunContent() {
           <span className="mx-auto flex h-16 w-16 items-center justify-center rounded-3xl bg-red-500/15 text-red-300 ring-1 ring-red-400/25">
             <ShieldAlert className="h-8 w-8" />
           </span>
-          <p className="mt-5 text-[10px] font-black uppercase tracking-[0.18em] text-red-300"><UiText text={"Exam integrity"} /></p>
+          <p className="mt-5 text-[10px] font-black uppercase tracking-[0.18em] text-ivy-300"><UiText text={"Exam integrity"} /></p>
           <h1 className="mt-2 text-3xl font-black"><UiText text={"Attempt ended"} /></h1>
           <p className="mt-3 text-sm font-medium leading-6 text-white/65">
             <UiText text={"This exam attempt has ended and cannot be resumed. Start a new attempt to take the test again."} />
@@ -568,8 +569,8 @@ function SATMockRunContent() {
                   title={calculatorOpen ? uiCopy("Close Desmos") : 'Open Desmos'}
                   className={`flex h-12 items-center justify-center gap-2 rounded-xl px-3 font-serif text-sm font-bold transition sm:px-4 ${
                     calculatorOpen
-                      ? 'bg-red-600 text-white shadow-[0_8px_20px_rgba(220,38,38,.22)]'
-                      : 'bg-red-50 text-red-700 hover:bg-red-100'
+                      ? 'bg-ivy-600 text-white shadow-[0_8px_20px_rgb(var(--ivy-primary-600-rgb)/0.22)]'
+                      : 'bg-ivy-50 text-ivy-700 hover:bg-ivy-100'
                   }`}
                 >
                   <Calculator className="h-5 w-5" /> <span className="hidden lg:inline">Desmos</span>
@@ -626,7 +627,7 @@ function SATMockRunContent() {
               {supported && <button type="button" onClick={toggle} className="flex w-full items-center gap-3 rounded-xl px-3 py-3 text-left text-xs font-black hover:bg-slate-100">
                 <ZoomIn className="h-4 w-4" /> {isFullscreen ? <UiText text={"Exit fullscreen"} /> : <UiText text={"Enter fullscreen"} />}
               </button>}
-              <button type="button" onClick={exitTest} className="flex w-full items-center gap-3 rounded-xl px-3 py-3 text-left text-xs font-black text-[#4053d7] hover:bg-indigo-50"><Save className="h-4 w-4" /> <UiText text="Save and exit" /></button>
+              <button type="button" onClick={exitTest} className="flex w-full items-center gap-3 rounded-xl px-3 py-3 text-left text-xs font-black text-[#4053d7] hover:bg-ivy-50"><Save className="h-4 w-4" /> <UiText text="Save and exit" /></button>
             </div>
           ) : null}
         </div>
@@ -663,7 +664,7 @@ function SATMockRunContent() {
             <div className="mt-7 border-t border-slate-300 pt-5">
               <div className="flex items-center justify-between gap-3">
                 <p className="text-xs font-bold text-slate-500"><UiText text={"Your response is saved automatically."} /></p>
-                {currentAnswer ? <button type="button" onClick={() => updateAnswer('')} className="text-xs font-black text-red-700"> <UiText text={"Clear"} /> </button> : null}
+                {currentAnswer ? <button type="button" onClick={() => updateAnswer('')} className="text-xs font-black text-ivy-700"> <UiText text={"Clear"} /> </button> : null}
               </div>
               <button
                 type="button"
@@ -803,7 +804,7 @@ function SATMockRunContent() {
                             : answered
                               ? 'bg-black text-white'
                               : 'border-2 border-slate-400 bg-white text-slate-700'
-                        } ${index === questionIndex ? 'ring-4 ring-indigo-200' : ''}`}
+                        } ${index === questionIndex ? 'ring-4 ring-ivy-200' : ''}`}
                       >
                         {question.number}
                         {flagged ? <Flag className="absolute right-1 top-1 h-2.5 w-2.5 fill-amber-400 text-amber-500" /> : null}

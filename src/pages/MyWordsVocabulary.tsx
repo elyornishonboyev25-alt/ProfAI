@@ -174,7 +174,7 @@ function AddWordForm({ context, onAdded }: { context: VocabContext; onAdded: () 
         <input value={synonym} onChange={(e) => setSynonym(e.target.value)} placeholder={uiCopy("Synonym (optional)")} className="h-10 rounded-xl border border-slate-200 px-3 text-sm outline-none focus:border-blue-300 focus:ring-2 focus:ring-blue-100" />
       </div>
       {err ? <p className="mt-2 text-xs font-medium text-blue-600">{err}</p> : null}
-      <button onClick={save} disabled={!term.trim() || !definition.trim()} className="mt-3 inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 px-4 py-2 text-sm font-semibold text-white disabled:opacity-40">
+      <button onClick={save} disabled={!term.trim() || !definition.trim()} className="mt-3 inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-blue-600 to-ivy-600 px-4 py-2 text-sm font-semibold text-white disabled:opacity-40">
         <Plus className="h-4 w-4" /> <UiText text={"Add to set"} />
       </button>
     </div>

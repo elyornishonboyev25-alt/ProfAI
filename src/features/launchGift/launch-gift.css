@@ -2,9 +2,9 @@
 .launch-gift-overlay {
   --lg-ink: #1d2129;
   --lg-muted: #5a6370;
-  --lg-red: #c9243b;
-  --lg-red-deep: #9a162b;
-  --lg-crimson: linear-gradient(125deg, #a91c31 0%, #d62c43 62%, #ec5266 100%);
+  --lg-red: rgb(var(--ivy-primary-600-rgb) / 1);
+  --lg-red-deep: rgb(var(--ivy-primary-700-rgb) / 1);
+  --lg-crimson: linear-gradient(125deg, rgb(var(--ivy-primary-700-rgb) / 1) 0%, rgb(var(--ivy-primary-600-rgb) / 1) 62%, rgb(var(--ivy-primary-500-rgb) / 1) 100%);
   --lg-line: rgba(118, 128, 144, .24);
   position: fixed;
   inset: 0;
@@ -14,7 +14,7 @@
   padding: 16px;
   overflow-y: auto;
   background:
-    radial-gradient(ellipse at 50% 18%, rgba(201, 36, 59, .22), transparent 55%),
+    radial-gradient(ellipse at 50% 18%, rgb(var(--ivy-primary-600-rgb) / 0.22), transparent 55%),
     radial-gradient(ellipse at 50% 100%, rgba(160, 168, 182, .16), transparent 60%),
     rgba(17, 20, 27, .66);
   /* No backdrop blur: blurring a live page costs a full re-blur every frame. */
@@ -62,7 +62,7 @@
   overflow: hidden;
   /* Opaque enough to need no backdrop blur of its own, which keeps the entrance cheap. */
   background:
-    radial-gradient(ellipse at 50% -8%, rgba(214, 44, 67, .16), transparent 52%),
+    radial-gradient(ellipse at 50% -8%, rgb(var(--ivy-primary-600-rgb) / 0.16), transparent 52%),
     linear-gradient(150deg, #fdfdfe 0%, #eff1f5 44%, #dde1e8 100%);
   border: 1px solid rgba(255, 255, 255, .92);
   box-shadow:
@@ -83,7 +83,7 @@
   z-index: -1;
   padding: 1.5px;
   border-radius: inherit;
-  background: conic-gradient(from 200deg, rgba(255, 255, 255, .95), rgba(201, 36, 59, .75), rgba(160, 168, 182, .7), rgba(255, 255, 255, .95), rgba(201, 36, 59, .55), rgba(255, 255, 255, .95));
+  background: conic-gradient(from 200deg, rgba(255, 255, 255, .95), rgb(var(--ivy-primary-600-rgb) / 0.75), rgba(160, 168, 182, .7), rgba(255, 255, 255, .95), rgb(var(--ivy-primary-600-rgb) / 0.55), rgba(255, 255, 255, .95));
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   -webkit-mask-composite: xor;
   mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
@@ -129,7 +129,7 @@
 .launch-gift-close:focus-visible,
 .launch-gift-primary:focus-visible,
 .launch-gift-secondary:focus-visible,
-.launch-gift-share button:focus-visible { outline: 2px solid rgba(201, 36, 59, .4); outline-offset: 2px; }
+.launch-gift-share button:focus-visible { outline: 2px solid rgb(var(--ivy-primary-600-rgb) / 0.4); outline-offset: 2px; }
 
 .launch-gift-hero { display: grid; justify-items: center; gap: 10px; }
 
@@ -146,8 +146,8 @@
   position: absolute;
   inset: 0;
   border-radius: 999px;
-  background: conic-gradient(from 0deg, #f7f8fa, #9aa2ae, #ffffff, #c9243b, #f7f8fa, #a3abb7, #ffffff);
-  box-shadow: 0 16px 34px rgba(154, 22, 43, .3), inset 0 0 0 1px rgba(255, 255, 255, .7);
+  background: conic-gradient(from 0deg, #f7f8fa, #9aa2ae, #ffffff, rgb(var(--ivy-primary-600-rgb) / 1), #f7f8fa, #a3abb7, #ffffff);
+  box-shadow: 0 16px 34px rgb(var(--ivy-primary-700-rgb) / 0.3), inset 0 0 0 1px rgba(255, 255, 255, .7);
   animation: launch-gift-spin 10s linear infinite;
   will-change: transform;
 }
@@ -171,7 +171,7 @@
   border-radius: 999px;
   color: #fff;
   background: var(--lg-crimson);
-  box-shadow: 0 10px 24px rgba(161, 28, 48, .4), inset 0 1px 0 rgba(255, 255, 255, .45), inset 0 -6px 14px rgba(90, 8, 22, .3);
+  box-shadow: 0 10px 24px rgb(var(--ivy-primary-700-rgb) / 0.4), inset 0 1px 0 rgba(255, 255, 255, .45), inset 0 -6px 14px rgb(var(--ivy-primary-900-rgb) / 0.3);
   animation: launch-gift-core-in .8s cubic-bezier(.22, 1, .36, 1) .16s both;
 }
 
@@ -184,7 +184,7 @@
   margin: -3.5px;
   border-radius: 2px;
   --spark-distance: -66px;
-  background: linear-gradient(135deg, #fff, #c9243b);
+  background: linear-gradient(135deg, #fff, rgb(var(--ivy-primary-600-rgb) / 1));
   opacity: 0;
   transform: rotate(var(--angle)) translate3d(0, calc(var(--spark-distance) * .6), 0) rotate(45deg) scale(.3);
   animation: launch-gift-spark 3.6s cubic-bezier(.16, 1, .3, 1) var(--delay, .5s) infinite;
@@ -210,8 +210,8 @@
   letter-spacing: .1em;
   text-transform: uppercase;
   color: var(--lg-red-deep);
-  background: rgba(201, 36, 59, .08);
-  border: 1px solid rgba(201, 36, 59, .2);
+  background: rgb(var(--ivy-primary-600-rgb) / 0.08);
+  border: 1px solid rgb(var(--ivy-primary-600-rgb) / 0.2);
 }
 
 .launch-gift-title { display: grid; gap: 2px; margin: 0; }
@@ -222,7 +222,7 @@
   line-height: 1;
   letter-spacing: -.035em;
   font-variant-numeric: tabular-nums;
-  background: linear-gradient(100deg, #8f1427 0%, #c9243b 38%, #f06a7b 52%, #c9243b 66%, #8f1427 100%);
+  background: linear-gradient(100deg, rgb(var(--ivy-primary-800-rgb) / 1) 0%, rgb(var(--ivy-primary-600-rgb) / 1) 38%, rgb(var(--ivy-primary-400-rgb) / 1) 52%, rgb(var(--ivy-primary-600-rgb) / 1) 66%, rgb(var(--ivy-primary-800-rgb) / 1) 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -352,7 +352,7 @@
   border-radius: 999px;
   color: #fff;
   background: var(--lg-crimson);
-  box-shadow: 0 3px 8px rgba(161, 28, 48, .25);
+  box-shadow: 0 3px 8px rgb(var(--ivy-primary-700-rgb) / 0.25);
 }
 
 .launch-gift-actions { display: grid; gap: 12px; margin-top: 20px; }
@@ -372,7 +372,7 @@
   font-weight: 800;
   color: #fff;
   background: var(--lg-crimson);
-  box-shadow: 0 14px 30px rgba(161, 28, 48, .34), inset 0 1px 0 rgba(255, 255, 255, .4);
+  box-shadow: 0 14px 30px rgb(var(--ivy-primary-700-rgb) / 0.34), inset 0 1px 0 rgba(255, 255, 255, .4);
   transition: transform .2s, box-shadow .2s;
 }
 
@@ -392,7 +392,7 @@
   45%, 100% { transform: translate3d(320%, 0, 0) skewX(-18deg); }
 }
 
-.launch-gift-primary:hover { transform: translateY(-2px); box-shadow: 0 18px 36px rgba(161, 28, 48, .4), inset 0 1px 0 rgba(255, 255, 255, .4); }
+.launch-gift-primary:hover { transform: translateY(-2px); box-shadow: 0 18px 36px rgb(var(--ivy-primary-700-rgb) / 0.4), inset 0 1px 0 rgba(255, 255, 255, .4); }
 
 .launch-gift-secondary {
   justify-self: center;
@@ -413,8 +413,8 @@
   padding: 12px 12px 12px 16px;
   border-radius: 18px;
   text-align: left;
-  background: rgba(201, 36, 59, .06);
-  border: 1px dashed rgba(201, 36, 59, .32);
+  background: rgb(var(--ivy-primary-600-rgb) / 0.06);
+  border: 1px dashed rgb(var(--ivy-primary-600-rgb) / 0.32);
 }
 
 .launch-gift-share div { display: grid; flex: 1; gap: 2px; min-width: 0; }

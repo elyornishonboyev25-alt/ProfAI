@@ -8,12 +8,12 @@
 .plans-max-button{border-color:#2f3541!important;color:#fff!important;background:linear-gradient(130deg,#3a414e,#1f242d)!important;box-shadow:0 8px 20px #1f242d33,inset 0 1px #ffffff26!important}
 .plans-max-button:hover{background:#1f242d!important}
 .plans-old-price{font-size:15px;font-weight:700;color:#8a94a3;margin-right:6px}
-.plans-discount-chip{padding:6px 10px;border-radius:9px;font-size:11px;font-weight:800;color:#fff;background:linear-gradient(130deg,#dc3844,#b61d2b);box-shadow:0 6px 14px #c1263533}
+.plans-discount-chip{padding:6px 10px;border-radius:9px;font-size:11px;font-weight:800;color:#fff;background:linear-gradient(130deg,rgb(var(--ivy-primary-500-rgb) / 1),rgb(var(--ivy-primary-700-rgb) / 1));box-shadow:0 6px 14px rgb(var(--ivy-primary-600-rgb) / 0.2)}
 
 
 .plans-grid .billing-plan{border-radius:24px;backdrop-filter:blur(24px);transition:border-color .2s,box-shadow .2s}
 .plans-grid .billing-plan h3{letter-spacing:-.045em;font-size:clamp(20px,2vw,25px)}
-.billing-checkout-discount{margin:10px 0 0;padding:9px 12px;border-radius:11px;font-size:12px;font-weight:700;color:#8f1f2d;background:#fde8eb;border:1px solid #f3c6cc}
+.billing-checkout-discount{margin:10px 0 0;padding:9px 12px;border-radius:11px;font-size:12px;font-weight:700;color:rgb(var(--ivy-primary-700-rgb) / 1);background:rgb(var(--ivy-primary-100-rgb) / 1);border:1px solid rgb(var(--ivy-primary-200-rgb) / 1)}
 
 .plans-compare{padding:24px;overflow:hidden;background:linear-gradient(125deg,#ffffffed,#edf0f5c7 65%,#ffffffe0)}
 .plans-compare h2{font-size:18px;line-height:1.4;font-weight:750;letter-spacing:-.025em;margin:0 0 18px;color:#28303c}
@@ -21,8 +21,8 @@
 .plans-feature-column{width:37%}
 .plans-table th,.plans-table td{padding:13px 12px;text-align:center;vertical-align:middle;border-bottom:1px solid #dce1e891;overflow-wrap:anywhere}
 .plans-table thead th{padding-top:10px;padding-bottom:12px;font-size:12px;font-weight:750;color:#313a48}
-.plans-table thead .is-featured{border-radius:12px 12px 0 0;color:#a82337}
-.plans-table .is-featured{background:#fbeef19c}
+.plans-table thead .is-featured{border-radius:12px 12px 0 0;color:rgb(var(--ivy-primary-700-rgb) / 1)}
+.plans-table .is-featured{background:rgb(var(--ivy-primary-100-rgb) / 0.612)}
 .plans-table tbody th{text-align:left;font-weight:600;color:#45505f}
 .plans-table tbody td{font-weight:650;font-variant-numeric:tabular-nums}
 .plans-table tbody tr:last-child :is(th,td){border-bottom:0}

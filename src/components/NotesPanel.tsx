@@ -27,7 +27,7 @@ export default function NotesPanel({ testId, storageKey, isOpen, onClose }: Note
   }, [isOpen])
   if (!isOpen) return null
   return <aside className="ielts-notes-panel" aria-label={uiCopy("Test notes")} onKeyDown={event => { if (event.key === 'Escape') { event.stopPropagation(); onClose() } }}>
-    <header><div><DocumentTextIcon className="h-5 w-5 text-red-600" /><h3><UiText text={"Test notes"} /></h3><button type="button" aria-label={uiCopy("Close notes")} onClick={onClose}><XMarkIcon className="h-5 w-5" /></button></div><p><UiText text={"Keep key clues and vocabulary here. Notes save as you type."} /></p></header>
+    <header><div><DocumentTextIcon className="h-5 w-5 text-ivy-600" /><h3><UiText text={"Test notes"} /></h3><button type="button" aria-label={uiCopy("Close notes")} onClick={onClose}><XMarkIcon className="h-5 w-5" /></button></div><p><UiText text={"Keep key clues and vocabulary here. Notes save as you type."} /></p></header>
     <textarea ref={input} aria-label={uiCopy("Your test notes")} value={note} onChange={event => {
       const value = event.target.value
       setNote(value)

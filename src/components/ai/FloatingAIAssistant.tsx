@@ -1,4 +1,3 @@
-import UiText from '@/components/common/UiText'
 import { Suspense, useCallback, useEffect, useMemo } from 'react'
 import { useLocation } from 'react-router-dom'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
@@ -119,7 +118,7 @@ export function FloatingAIAssistant() {
           }
           open()
         }}
-        aria-label={isOpen ? 'Close AI tutor' : 'Open Ivygoo tutor'}
+        aria-label={isOpen ? 'Close AI tutor' : 'Open Nova tutor'}
         whileHover={reduceMotion ? undefined : { y: -2, scale: 1.035 }}
         whileTap={{ scale: 0.96 }}
         transition={{ type: 'spring', stiffness: 330, damping: 22 }}
@@ -134,7 +133,7 @@ export function FloatingAIAssistant() {
             aria-hidden="true"
             className="pointer-events-none absolute bottom-full right-0 z-20 mb-2 whitespace-nowrap rounded-lg border border-slate-200/80 bg-slate-950/95 px-2.5 py-1.5 text-[11px] font-semibold tracking-wide text-white opacity-0 shadow-lg transition-all duration-150 group-hover:-translate-y-0.5 group-hover:opacity-100 group-focus-visible:-translate-y-0.5 group-focus-visible:opacity-100 dark:border-white/10"
           >
-            <UiText text={"Ivygoo tutor"} />
+            Nova
           </span>
         ) : null}
         {!isOpen ? (
@@ -154,7 +153,7 @@ export function FloatingAIAssistant() {
             <X className="h-5 w-5" />
           ) : (
             <motion.span
-              className="flex drop-shadow-[0_7px_9px_rgba(220,38,38,0.24)]"
+              className="flex drop-shadow-[0_7px_9px_rgb(var(--ivy-primary-600-rgb)/0.24)]"
               animate={reduceMotion ? undefined : { y: [0, -1.5, 0], scale: [1, 1.025, 1] }}
               transition={{ duration: 3.2, ease: 'easeInOut', repeat: Infinity }}
             >

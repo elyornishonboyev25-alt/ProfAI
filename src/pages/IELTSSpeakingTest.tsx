@@ -527,6 +527,7 @@ function DayRunner({ day, onExit, onComplete }: { day: SpeakingDayEntry; onExit:
         return blob ? { blob, answerIndex } : null
       }))
       const result = await evaluateSpeaking({ modeLabel: day.title, history, stats: analyseTranscript(answers.map(item => item.spoken).join('\n'), answers.reduce((total, item) => total + (item.durationSec ?? 0), 0)), audio: clips.filter((clip): clip is NonNullable<typeof clip> => !!clip), expectedAudioAnswers: answers.flatMap((item, index) => item.recorded ? [index] : []) })
+      result.recording = { audioKey, layout: 'day' }
       if (disposedRef.current) return
       setEvaluation(result)
       setFinished(true)
@@ -544,7 +545,7 @@ function DayRunner({ day, onExit, onComplete }: { day: SpeakingDayEntry; onExit:
     } finally { if (!disposedRef.current) setEvaluating(false) }
   }
 
-  if (evaluating) return <div className="surface-card mx-auto mt-8 max-w-2xl p-8 text-center"><Loader2 className="mx-auto h-8 w-8 animate-spin text-red-500" /><p className="mt-3 text-sm font-semibold text-slate-700"><UiText text={"Assessing all your answers using the IELTS criteria…"} /></p></div>
+  if (evaluating) return <div className="surface-card mx-auto mt-8 max-w-2xl p-8 text-center"><Loader2 className="mx-auto h-8 w-8 animate-spin text-ivy-500" /><p className="mt-3 text-sm font-semibold text-slate-700"><UiText text={"Assessing all your answers using the IELTS criteria…"} /></p></div>
   if (finished && evaluation) return <SpeakingResult testId={day.id} evaluation={evaluation} transcript={history} modeLabel={day.title} autoImprove={!saved?.finished} onImprovedAnswers={improvedAnswers => setEvaluation(current => current ? { ...current, improvedAnswers } : current)} onRetry={() => setFinished(false)} onRegrade={() => void finishPractice()} onExit={onExit} />
   if (finished) return <div className="surface-card mx-auto mt-8 max-w-2xl p-6 text-center"><p className="text-sm text-slate-600"><UiText text={"Your saved answers are ready for assessment using the IELTS criteria."} /></p><button onClick={() => void finishPractice()} className="arena-primary-btn mt-4"><UiText text={"Assess saved answers"} /></button></div>
 
@@ -556,13 +557,13 @@ function DayRunner({ day, onExit, onComplete }: { day: SpeakingDayEntry; onExit:
         <span className="speaking-part-pill">{index + 1} / {items.length}</span>
       </header>
 
-      <div className="mb-5 rounded-2xl border border-red-100 bg-white/90 p-3 shadow-sm" aria-label={uiCopy("{{value1}} of {{value2}} questions reviewed", { value1: String(completedCount), value2: String(items.length) })}>
+      <div className="mb-5 rounded-2xl border border-ivy-100 bg-white/90 p-3 shadow-sm" aria-label={uiCopy("{{value1}} of {{value2}} questions reviewed", { value1: String(completedCount), value2: String(items.length) })}>
         <div className="mb-2 flex items-center justify-between text-xs font-bold text-slate-600">
           <span><UiText text={"Speaking progress"} /></span>
           <span>{completedCount}/{items.length} <UiText text={"feedback ready"} /></span>
         </div>
-        <div className="h-2 overflow-hidden rounded-full bg-red-100">
-          <div className="h-full rounded-full bg-gradient-to-r from-red-600 to-rose-500 transition-all" style={{ width: `${items.length ? (completedCount / items.length) * 100 : 0}%` }} />
+        <div className="h-2 overflow-hidden rounded-full bg-ivy-100">
+          <div className="h-full rounded-full bg-gradient-to-r from-ivy-600 to-ivy-500 transition-all" style={{ width: `${items.length ? (completedCount / items.length) * 100 : 0}%` }} />
         </div>
       </div>
 
@@ -578,10 +579,10 @@ function DayRunner({ day, onExit, onComplete }: { day: SpeakingDayEntry; onExit:
               aria-current={i === index ? 'step' : undefined}
               className={`flex h-7 w-7 items-center justify-center rounded-full text-xs font-black transition ${
                 i === index
-                  ? 'bg-gradient-to-br from-rose-600 to-red-600 text-white'
+                  ? 'bg-gradient-to-br from-ivy-600 to-ivy-600 text-white'
                   : answers[i].analysis
                     ? 'border border-emerald-300 bg-emerald-100 text-emerald-700'
-                    : 'border border-rose-200 bg-white text-slate-600 hover:bg-rose-50'
+                    : 'border border-ivy-200 bg-white text-slate-600 hover:bg-ivy-50'
               }`}
             >
               {i + 1}
@@ -589,10 +590,10 @@ function DayRunner({ day, onExit, onComplete }: { day: SpeakingDayEntry; onExit:
           ))}
         </div>
         <div className="flex items-center gap-1">
-          <button onClick={goPrev} disabled={index === 0 || recording} aria-label={uiCopy("Previous question")} className="rounded-xl border border-rose-200 bg-white px-2 py-1 text-xs font-bold text-slate-700 disabled:opacity-40">
+          <button onClick={goPrev} disabled={index === 0 || recording} aria-label={uiCopy("Previous question")} className="rounded-xl border border-ivy-200 bg-white px-2 py-1 text-xs font-bold text-slate-700 disabled:opacity-40">
             <ChevronLeft className="h-4 w-4" />
           </button>
-          <button onClick={goNext} disabled={index === items.length - 1 || recording} aria-label={uiCopy("Next question")} className="rounded-xl border border-rose-200 bg-white px-2 py-1 text-xs font-bold text-slate-700 disabled:opacity-40">
+          <button onClick={goNext} disabled={index === items.length - 1 || recording} aria-label={uiCopy("Next question")} className="rounded-xl border border-ivy-200 bg-white px-2 py-1 text-xs font-bold text-slate-700 disabled:opacity-40">
             <ChevronRight className="h-4 w-4" />
           </button>
         </div>
@@ -605,7 +606,7 @@ function DayRunner({ day, onExit, onComplete }: { day: SpeakingDayEntry; onExit:
         animate={{ opacity: 1, y: 0 }}
         className="surface-card p-5"
       >
-        <p className="text-xs font-bold uppercase tracking-wide text-rose-600"><UiText text={"Question"} /> {index + 1} <UiText text={"of"} /> {items.length}</p>
+        <p className="text-xs font-bold uppercase tracking-wide text-ivy-600"><UiText text={"Question"} /> {index + 1} <UiText text={"of"} /> {items.length}</p>
         <p className="mt-2 text-lg font-bold leading-7 text-slate-900">{question.prompt}</p>
 
         {isPart2 ? (
@@ -613,7 +614,7 @@ function DayRunner({ day, onExit, onComplete }: { day: SpeakingDayEntry; onExit:
             <span className="inline-flex items-center gap-1 rounded-full border border-amber-200 bg-amber-50 px-3 py-1 font-bold text-amber-700">
               <Timer className="h-3.5 w-3.5" /> <UiText text={"Prep"} /> {prepLeft}s
             </span>
-            <span className="inline-flex items-center gap-1 rounded-full border border-rose-200 bg-rose-50 px-3 py-1 font-bold text-rose-700">
+            <span className="inline-flex items-center gap-1 rounded-full border border-ivy-200 bg-ivy-50 px-3 py-1 font-bold text-ivy-700">
               <Mic className="h-3.5 w-3.5" /> <UiText text={"Speak"} /> {speakLeft}s
             </span>
           </div>
@@ -624,7 +625,7 @@ function DayRunner({ day, onExit, onComplete }: { day: SpeakingDayEntry; onExit:
           <div className="mt-4">
             <button
               onClick={() => updateAnswer({ revealedSample: !answer.revealedSample })}
-              className="inline-flex items-center gap-1.5 rounded-full border border-rose-200 bg-rose-50 px-3 py-1.5 text-xs font-bold text-rose-700 transition hover:bg-rose-100"
+              className="inline-flex items-center gap-1.5 rounded-full border border-ivy-200 bg-ivy-50 px-3 py-1.5 text-xs font-bold text-ivy-700 transition hover:bg-ivy-100"
             >
               <Eye className="h-3.5 w-3.5" />
               {answer.revealedSample ? <UiText text={"Hide sample answer"} /> : <UiText text={"Show sample answer"} />}
@@ -662,7 +663,7 @@ function DayRunner({ day, onExit, onComplete }: { day: SpeakingDayEntry; onExit:
                 <Send className="mr-2 h-4 w-4" /> <UiText text={"Submit for AI feedback"} />
               </button>
               {canRecordAudio() ? (
-                <button onClick={() => setTypingMode(false)} className="text-xs font-medium text-slate-500 hover:text-rose-600">
+                <button onClick={() => setTypingMode(false)} className="text-xs font-medium text-slate-500 hover:text-ivy-600">
                   <Mic className="mr-1 inline h-3 w-3" /> <UiText text={"Use microphone instead"} />
                 </button>
               ) : null}
@@ -686,7 +687,7 @@ function DayRunner({ day, onExit, onComplete }: { day: SpeakingDayEntry; onExit:
               </button>
             ) : null}
 
-            <button onClick={() => setTypingMode(true)} disabled={recording || stoppingRecording} className="inline-flex items-center gap-1 text-xs font-medium text-slate-400 hover:text-rose-600 disabled:opacity-50">
+            <button onClick={() => setTypingMode(true)} disabled={recording || stoppingRecording} className="inline-flex items-center gap-1 text-xs font-medium text-slate-400 hover:text-ivy-600 disabled:opacity-50">
               <Pencil className="h-3 w-3" /> <UiText text={"Type instead"} />
             </button>
             {recognition.error ? <p className="text-xs text-red-600">{recognition.error}</p> : null}
@@ -695,7 +696,7 @@ function DayRunner({ day, onExit, onComplete }: { day: SpeakingDayEntry; onExit:
 
         {/* Live transcript while recording */}
         {recording ? (
-          <div className="mt-3 rounded-2xl border border-dashed border-rose-300 bg-rose-50/70 px-4 py-2.5 text-sm leading-6 text-slate-600">
+          <div className="mt-3 rounded-2xl border border-dashed border-ivy-300 bg-ivy-50/70 px-4 py-2.5 text-sm leading-6 text-slate-600">
             {recognition.finalTranscript || '...'} <span className="text-slate-400">{recognition.interimTranscript}</span>
           </div>
         ) : null}
@@ -703,7 +704,7 @@ function DayRunner({ day, onExit, onComplete }: { day: SpeakingDayEntry; onExit:
         {/* Recorded audio playback */}
         {answer.audioUrl && !recording ? (
           <div className="mt-3 flex items-center gap-3">
-            <span className="inline-flex items-center gap-1 text-xs font-bold uppercase tracking-wide text-rose-700">
+            <span className="inline-flex items-center gap-1 text-xs font-bold uppercase tracking-wide text-ivy-700">
               <Play className="h-3.5 w-3.5" /> <UiText text={"Your recording"} />
             </span>
             <audio controls src={answer.audioUrl} className="h-9 max-w-[260px] flex-1">
@@ -719,7 +720,7 @@ function DayRunner({ day, onExit, onComplete }: { day: SpeakingDayEntry; onExit:
       {/* AI feedback */}
       {answer.loading ? (
         <div className="surface-card mt-4 flex flex-col items-center p-8 text-center">
-          <Loader2 className="h-8 w-8 animate-spin text-rose-500" />
+          <Loader2 className="h-8 w-8 animate-spin text-ivy-500" />
           <p className="mt-3 text-sm font-bold text-slate-900"><UiText text={"AI is analysing your answer…"} /></p>
           <p className="mt-1 text-xs text-slate-500"><UiText text={"Grammar errors · corrected version · Band 8+ model"} /></p>
         </div>
@@ -762,11 +763,11 @@ function AnalysisCard({ analysis, onRetry }: { analysis: SpeakingResponseAnalysi
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h3 className="inline-flex items-center gap-2 text-lg font-black text-slate-900">
-          <Sparkles className="h-5 w-5 text-rose-600" /> <UiText text={"AI Feedback"} />
+          <Sparkles className="h-5 w-5 text-ivy-600" /> <UiText text={"AI Feedback"} />
         </h3>
         <div className="flex items-center gap-2">
           {analysis.estimatedBand > 0 ? (
-            <span className="rounded-full bg-gradient-to-r from-rose-600 to-red-600 px-3 py-1 text-sm font-black text-white">
+            <span className="rounded-full bg-gradient-to-r from-ivy-600 to-ivy-600 px-3 py-1 text-sm font-black text-white">
               <UiText text={"Band ~"} />{analysis.estimatedBand.toFixed(1)}
             </span>
           ) : null}
@@ -800,13 +801,13 @@ function AnalysisCard({ analysis, onRetry }: { analysis: SpeakingResponseAnalysi
       {analysis.issues.length > 0 ? (
         <div className="mt-3">
           <p className="inline-flex items-center gap-1 text-sm font-black text-slate-900">
-            <TriangleAlert className="h-4 w-4 text-rose-600" /> <UiText text={"Mistakes ("} />{analysis.issues.length})
+            <TriangleAlert className="h-4 w-4 text-ivy-600" /> <UiText text={"Mistakes ("} />{analysis.issues.length})
           </p>
           <div className="mt-2 space-y-2">
             {analysis.issues.map((issue, i) => (
-              <div key={i} className="rounded-xl border border-rose-100 bg-white p-3 text-sm">
+              <div key={i} className="rounded-xl border border-ivy-100 bg-white p-3 text-sm">
                 <div className="flex flex-wrap items-baseline gap-2">
-                  <span className="rounded-full bg-rose-100 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-rose-700">
+                  <span className="rounded-full bg-ivy-100 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-ivy-700">
                     {issue.category}
                   </span>
                   <span className="text-slate-500 line-through">{issue.original}</span>
@@ -906,20 +907,20 @@ function FullMockRunner({
   }
   if (!launchMode) {
     return (
-      <div className="relative flex min-h-screen items-center justify-center bg-gradient-to-br from-red-50 via-white to-rose-50 px-4 py-10 sm:px-6">
+      <div className="relative flex min-h-screen items-center justify-center bg-gradient-to-br from-ivy-50 via-white to-ivy-50 px-4 py-10 sm:px-6">
         <div className="w-full max-w-5xl">
           <motion.header initial={reducedMotion ? false : { opacity: 0, y: -8 }} animate={landingReady ? { opacity: 1, y: 0 } : reducedMotion ? undefined : { opacity: 0, y: -8 }} transition={{ duration: 0.4 }} className="mb-10 text-center">
-            <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-red-600">IELTS Speaking</p>
-            <h1 className="mt-3 bg-gradient-to-r from-red-600 via-rose-500 to-orange-400 bg-clip-text text-4xl font-black tracking-tight text-transparent sm:text-5xl">{mock.title}</h1>
+            <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-ivy-600">IELTS Speaking</p>
+            <h1 className="mt-3 bg-gradient-to-r from-ivy-600 via-ivy-500 to-orange-400 bg-clip-text text-4xl font-black tracking-tight text-transparent sm:text-5xl">{mock.title}</h1>
             <p className="mt-4 text-sm text-slate-600"><UiText text="Practise with purpose. Simulate with confidence." /></p>
           </motion.header>
           <div className="grid gap-6 md:grid-cols-2">
             {(['practice', 'simulation'] as const).map((mode) => (
-              <motion.section key={mode} initial={reducedMotion ? false : { opacity: 0, y: 18 }} animate={landingReady ? { opacity: 1, y: 0 } : reducedMotion ? undefined : { opacity: 0, y: 18 }} transition={{ duration: 0.45, delay: mode === 'practice' ? 0.05 : 0.12 }} whileHover={allowHoverMotion ? { y: -4 } : undefined} className={`flex flex-col rounded-3xl border p-6 shadow-[0_24px_55px_-36px_rgba(239,68,68,0.45)] sm:p-9 ${mode === 'practice' ? 'border-red-100 bg-white' : 'border-red-200 bg-rose-50/70'}`}>
-                <span className="mb-5 flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-red-600 to-rose-500 text-white">{mode === 'practice' ? <Lightbulb className="h-7 w-7" /> : <Mic className="h-7 w-7" />}</span>
+              <motion.section key={mode} initial={reducedMotion ? false : { opacity: 0, y: 18 }} animate={landingReady ? { opacity: 1, y: 0 } : reducedMotion ? undefined : { opacity: 0, y: 18 }} transition={{ duration: 0.45, delay: mode === 'practice' ? 0.05 : 0.12 }} whileHover={allowHoverMotion ? { y: -4 } : undefined} className={`flex flex-col rounded-3xl border p-6 shadow-[0_24px_55px_-36px_rgb(var(--ivy-primary-500-rgb)/0.45)] sm:p-9 ${mode === 'practice' ? 'border-ivy-100 bg-white' : 'border-ivy-200 bg-ivy-50/70'}`}>
+                <span className="mb-5 flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-ivy-600 to-ivy-500 text-white">{mode === 'practice' ? <Lightbulb className="h-7 w-7" /> : <Mic className="h-7 w-7" />}</span>
                 <h2 className="text-2xl font-bold text-slate-900"><UiText text={mode === 'practice' ? 'Practice Mode' : 'Simulation Mode'} /></h2>
                 <p className="mb-7 mt-3 flex-1 text-sm leading-6 text-slate-600"><UiText text={mode === 'practice' ? 'Prepare with this test’s vocabulary, then practise all three parts with the AI examiner.' : 'Complete all three parts with the AI examiner. Explore this test’s vocabulary in your review after finishing.'} /></p>
-                <button type="button" onClick={() => { accountStorageFor(owner).setItem(launchKey, mode); setLaunchMode(mode) }} className="rounded-2xl bg-gradient-to-r from-red-600 to-rose-600 px-5 py-4 text-sm font-bold text-white shadow-lg shadow-red-500/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-400 focus-visible:ring-offset-2"><UiText text={mode === 'practice' ? 'Start Practice' : 'Launch Final Simulation'} /></button>
+                <button type="button" onClick={() => { accountStorageFor(owner).setItem(launchKey, mode); setLaunchMode(mode) }} className="rounded-2xl bg-gradient-to-r from-ivy-600 to-ivy-600 px-5 py-4 text-sm font-bold text-white shadow-lg shadow-ivy-500/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ivy-400 focus-visible:ring-offset-2"><UiText text={mode === 'practice' ? 'Start Practice' : 'Launch Final Simulation'} /></button>
               </motion.section>
             ))}
           </div>

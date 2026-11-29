@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="600" viewBox="0 0 960 600" fill="none">
+  <defs>
+    <linearGradient id="ice" x2="960" y2="600" gradientUnits="userSpaceOnUse"><stop stop-color="#f1f5fc"/><stop offset="1" stop-color="#a9c3e5"/></linearGradient>
+    <linearGradient id="navy" x1="330" y1="160" x2="630" y2="450" gradientUnits="userSpaceOnUse"><stop stop-color="#527eb5"/><stop offset="1" stop-color="#152236"/></linearGradient>
+  </defs>
+  <path fill="url(#ice)" d="M0 0h960v600H0z"/>
+  <circle cx="480" cy="300" r="211" fill="#fff" fill-opacity=".2" stroke="#fff" stroke-opacity=".65"/>
+  <circle cx="480" cy="300" r="171" stroke="#fff" stroke-opacity=".65"/>
+  <path d="M350 318v-28a130 130 0 0 1 260 0v28" stroke="url(#navy)" stroke-width="29" stroke-linecap="round"/>
+  <rect x="328" y="286" width="67" height="139" rx="32" fill="url(#navy)" stroke="#e4ebf8" stroke-width="4"/>
+  <rect x="565" y="286" width="67" height="139" rx="32" fill="url(#navy)" stroke="#e4ebf8" stroke-width="4"/>
+  <path d="M436 315v40m22-61v82m22-100v119m22-101v82m22-61v40" stroke="#37659c" stroke-width="9" stroke-linecap="round"/>
+  <path d="M120 515h720" stroke="#fff" stroke-opacity=".5"/>
+</svg>

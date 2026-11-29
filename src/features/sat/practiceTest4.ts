@@ -66,6 +66,7 @@ export type HighlightStroke = {
 }
 
 export type SATAttempt = {
+  configuration?: import('./configuration').SATTimingConfiguration
   /** Locked on module transition, retained on reload and in submitted history. */
   adaptiveRoutes?: Partial<Record<SATModuleId, SATAdaptiveRoute>>
   leaderboardEligible?: boolean

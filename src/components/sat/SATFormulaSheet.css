@@ -24,7 +24,7 @@
 }
 
 .sat-formula-heading { display: flex; align-items: center; gap: 10px; min-width: 0; }
-.sat-formula-icon { display: flex; align-items: center; justify-content: center; width: 38px; height: 38px; flex-shrink: 0; border: 1px solid #fee2e2; border-radius: 12px; background: #fff1f2; color: #df0030; }
+.sat-formula-icon { display: flex; align-items: center; justify-content: center; width: 38px; height: 38px; flex-shrink: 0; border: 1px solid rgb(var(--ivy-primary-100-rgb) / 1); border-radius: 12px; background: rgb(var(--ivy-primary-100-rgb) / 1); color: rgb(var(--ivy-primary-600-rgb) / 1); }
 .sat-formula-heading p { margin: 0 0 3px; color: #64748b; font-size: 10px; line-height: 1.4; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
 .sat-formula-heading h2 { margin: 0; color: #0f172a; font-size: 18px; line-height: 1.3; font-weight: 750; letter-spacing: -.025em; }
 .sat-formula-close { display: flex; flex-shrink: 0; align-items: center; justify-content: center; width: 36px; height: 36px; border: 1px solid #e2e8f0; border-radius: 10px; background: #fff; color: #64748b; transition: background .15s, color .15s; }

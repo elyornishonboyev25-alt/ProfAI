@@ -159,6 +159,7 @@ function artworkFallbacks(item: PodcastEpisode) {
     `https://i.ytimg.com/vi/${item.youtubeId}/sddefault.jpg`,
     `https://i.ytimg.com/vi/${item.youtubeId}/hqdefault.jpg`,
     `https://img.youtube.com/vi/${item.youtubeId}/0.jpg`,
+    new URL('/assets/podcast/episode-fallback.svg', window.location.origin).href,
   ]
 }
 
@@ -178,7 +179,7 @@ function handleArtworkError(event: React.SyntheticEvent<HTMLImageElement>, item:
 
   if (index >= candidates.length) {
     image.onerror = null
-    image.removeAttribute('src')
+    image.style.visibility = 'hidden'
     return
   }
 
@@ -200,7 +201,7 @@ const PodcastCard = memo(function PodcastCard({ item, selected, progress, onOpen
     <span className="podcast-episode-title block line-clamp-2 text-base font-black leading-5 text-slate-900">{item.title}</span>
     <span className="learning-card-source block">{item.source}</span>
     <span className="learning-card-focus block">{c(item.focus || item.description)}</span>
-    <span className="podcast-episode-meta flex items-center justify-between text-xs font-medium text-slate-500"><span>{item.durationLabel}</span><span className="h-1.5 w-14 overflow-hidden rounded-full bg-slate-200"><span className="block h-full rounded-full bg-red-500" style={{ width: `${progress}%` }} /></span></span>
+    <span className="podcast-episode-meta flex items-center justify-between text-xs font-medium text-slate-500"><span>{item.durationLabel}</span><span className="h-1.5 w-14 overflow-hidden rounded-full bg-slate-200"><span className="block h-full rounded-full bg-ivy-500" style={{ width: `${progress}%` }} /></span></span>
   </button>
 })
 
@@ -900,7 +901,7 @@ export default function Podcast() {
           ) : null}
           {/* played */}
           <div
-            className="absolute inset-y-0 left-0 rounded-full bg-gradient-to-r from-red-600 via-red-500 to-rose-300 shadow-[0_0_12px_rgba(239,68,68,0.85)]"
+            className="absolute inset-y-0 left-0 rounded-full bg-gradient-to-r from-ivy-600 via-ivy-500 to-ivy-300 shadow-[0_0_12px_rgb(var(--ivy-primary-500-rgb)/0.85)]"
             style={{ width: `${progress}%` }}
           />
           {/* bookmark pips */}
@@ -979,7 +980,7 @@ export default function Podcast() {
 
         <div className="flex items-center gap-0.5 sm:gap-1">
           {sleepUntil ? (
-            <span className="hidden items-center gap-1 rounded-lg bg-red-500/25 px-2 py-1 text-[11px] font-bold text-red-100 sm:inline-flex">
+            <span className="hidden items-center gap-1 rounded-lg bg-ivy-500/25 px-2 py-1 text-[11px] font-bold text-ivy-100 sm:inline-flex">
               <Moon className="h-3 w-3" />
               {sleepRemaining}m
             </span>
@@ -1017,7 +1018,7 @@ export default function Podcast() {
                         setOpenMenu(null)
                       }}
                       className={`flex w-full items-center justify-between rounded-lg px-2.5 py-1.5 text-xs font-semibold transition ${
-                        speed === rate ? 'bg-red-500/30 text-white' : 'text-slate-300 hover:bg-white/10'
+                        speed === rate ? 'bg-ivy-500/30 text-white' : 'text-slate-300 hover:bg-white/10'
                       }`}
                     >
                       {rate}×{speed === rate ? <Check className="h-3.5 w-3.5" /> : null}
@@ -1075,7 +1076,7 @@ export default function Podcast() {
                         autoFocus
                         onClick={() => setLoopPoint('a')}
                         className={`rounded-lg px-2 py-1 text-[11px] font-bold transition ${
-                          loopA !== null ? 'bg-red-500/30 text-red-100' : 'bg-white/10 text-slate-300 hover:bg-white/20'
+                          loopA !== null ? 'bg-ivy-500/30 text-ivy-100' : 'bg-white/10 text-slate-300 hover:bg-white/20'
                         }`}
                       >
                         A {loopA !== null ? formatTime(loopA) : ''}
@@ -1084,7 +1085,7 @@ export default function Podcast() {
                         type="button"
                         onClick={() => setLoopPoint('b')}
                         className={`rounded-lg px-2 py-1 text-[11px] font-bold transition ${
-                          loopB !== null ? 'bg-red-500/30 text-red-100' : 'bg-white/10 text-slate-300 hover:bg-white/20'
+                          loopB !== null ? 'bg-ivy-500/30 text-ivy-100' : 'bg-white/10 text-slate-300 hover:bg-white/20'
                         }`}
                       >
                         B {loopB !== null ? formatTime(loopB) : ''}
@@ -1110,7 +1111,7 @@ export default function Podcast() {
                   >
                     <span className="flex items-center gap-1.5">
                       <Repeat1 className="h-4 w-4" />  <UiText text={"Loop whole video"} /> </span>
-                    <span className={`h-4 w-7 rounded-full p-0.5 transition ${loopVideo ? 'bg-red-500' : 'bg-slate-600'}`}>
+                    <span className={`h-4 w-7 rounded-full p-0.5 transition ${loopVideo ? 'bg-ivy-500' : 'bg-slate-600'}`}>
                       <span className={`block h-3 w-3 rounded-full bg-white transition ${loopVideo ? 'translate-x-3' : ''}`} />
                     </span>
                   </button>
@@ -1125,7 +1126,7 @@ export default function Podcast() {
                           type="button"
                           onClick={() => applyCaptionSize(size.value)}
                           className={`flex-1 rounded-lg px-1.5 py-1 text-[11px] font-bold transition ${
-                            captionSize === size.value ? 'bg-red-500/30 text-white' : 'bg-white/10 text-slate-300 hover:bg-white/20'
+                            captionSize === size.value ? 'bg-ivy-500/30 text-white' : 'bg-white/10 text-slate-300 hover:bg-white/20'
                           }`}
                         >
                           <UiText text={size.label} />
@@ -1143,7 +1144,7 @@ export default function Podcast() {
                         type="button"
                         onClick={() => setSleep(null)}
                         className={`rounded-lg px-2 py-1 text-[11px] font-bold transition ${
-                          sleepUntil === null ? 'bg-red-500/30 text-white' : 'bg-white/10 text-slate-300 hover:bg-white/20'
+                          sleepUntil === null ? 'bg-ivy-500/30 text-white' : 'bg-white/10 text-slate-300 hover:bg-white/20'
                         }`}
                       >
                          <UiText text={"Off"} /> </button>
@@ -1217,7 +1218,7 @@ export default function Podcast() {
       className={`podcast-shell overflow-hidden bg-black ${
         mini
           ? 'is-mini fixed bottom-4 right-4 z-[70] w-[22rem] max-w-[90vw] rounded-2xl border border-white/15 shadow-[0_24px_70px_rgba(0,0,0,0.6)]'
-          : 'podcast-featured-shell relative rounded-[2rem] border border-white/30 shadow-[0_30px_80px_rgba(15,23,42,0.38),0_12px_38px_rgba(220,38,38,0.16)]'
+          : 'podcast-featured-shell relative rounded-[2rem] border border-white/30 shadow-[0_30px_80px_rgba(15,23,42,0.38),0_12px_38px_rgb(var(--ivy-primary-600-rgb)/0.16)]'
       }`}
     >
       <div
@@ -1257,7 +1258,7 @@ export default function Podcast() {
         {mini ? (
           <div className="absolute left-2 top-2 z-40 flex items-center gap-1.5">
             <span className="inline-flex items-center gap-1 rounded-full bg-black/60 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-white backdrop-blur">
-              <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-indigo-400" />  <UiText text={"Mini"} /> </span>
+              <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-ivy-400" />  <UiText text={"Mini"} /> </span>
             <button
               type="button"
               onClick={() => setMini(false)}
@@ -1274,7 +1275,7 @@ export default function Podcast() {
         {!ready && !playbackError ? (
           <div className="absolute inset-0 z-40 flex items-center justify-center bg-slate-950">
             <div className="flex flex-col items-center gap-3 text-slate-300">
-              <Loader2 className="h-9 w-9 animate-spin text-red-400" />
+              <Loader2 className="h-9 w-9 animate-spin text-ivy-400" />
               <p className="text-sm font-semibold"> <UiText text={"Loading player…"} /> </p>
             </div>
           </div>
@@ -1298,11 +1299,11 @@ export default function Podcast() {
                 alt=""
                 className="podcast-player-artwork pointer-events-none absolute inset-0 h-full w-full object-cover"
               />
-              <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#06121d]/95 via-[#091725]/55 to-[#2b0711]/25" />
+              <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#06121d]/95 via-[#091725]/55 to-[rgb(var(--ivy-primary-950-rgb)/1)]/25" />
               <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/10" />
               <div className="podcast-featured-copy relative z-10 flex w-full flex-col items-start gap-3 p-5 pb-16 sm:p-8 sm:pb-20">
                 <span className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-3 py-1 text-[10px] font-black uppercase tracking-[0.16em] text-white backdrop-blur-xl">
-                  <Headphones className="h-3.5 w-3.5 text-red-300" /> {episodeCefr(episode)} · {episodeCategory(episode)}
+                  <Headphones className="h-3.5 w-3.5 text-ivy-300" /> {episodeCefr(episode)} · {episodeCategory(episode)}
                 </span>
                 <h3 className="max-w-[62%] text-2xl font-black leading-tight tracking-[-0.04em] text-white sm:text-4xl">{episode.title}</h3>
                 <span className="flex items-center gap-4">
@@ -1312,7 +1313,7 @@ export default function Podcast() {
                   <span className="text-base font-semibold text-white/70">{episode.durationLabel}</span>
                 </span>
               </div>
-              <span className="podcast-featured-level absolute bottom-16 right-5 z-10 rounded-xl border border-red-300/50 bg-red-600/80 px-3 py-2 text-sm font-black text-white shadow-[0_0_25px_rgba(239,68,68,0.55)] backdrop-blur-xl sm:bottom-20 sm:right-8">
+              <span className="podcast-featured-level absolute bottom-16 right-5 z-10 rounded-xl border border-ivy-300/50 bg-ivy-600/80 px-3 py-2 text-sm font-black text-white shadow-[0_0_25px_rgb(var(--ivy-primary-500-rgb)/0.55)] backdrop-blur-xl sm:bottom-20 sm:right-8">
                 {episodeCefr(episode)}
               </span>
             </motion.button>
@@ -1364,8 +1365,8 @@ export default function Podcast() {
                 alt=""
                 className="podcast-player-artwork pointer-events-none absolute inset-0 h-full w-full object-cover opacity-55"
               />
-              <span className="pointer-events-none absolute inset-0 bg-gradient-to-br from-slate-950/90 via-slate-950/75 to-red-950/60 backdrop-blur-[2px]" />
-              <span className="relative z-10 inline-flex items-center gap-1.5 rounded-full bg-white/10 px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wide text-red-100 backdrop-blur-xl">
+              <span className="pointer-events-none absolute inset-0 bg-gradient-to-br from-slate-950/90 via-slate-950/75 to-ivy-950/60 backdrop-blur-[2px]" />
+              <span className="relative z-10 inline-flex items-center gap-1.5 rounded-full bg-white/10 px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wide text-ivy-100 backdrop-blur-xl">
                 <Pause className="h-3 w-3" />  <UiText text={"Paused"} /> </span>
               <p className="relative z-10 max-w-xl text-base font-semibold leading-7 text-white sm:text-lg">{episode.title}</p>
               <span className="podcast-play-orb relative z-10 flex h-16 w-16 items-center justify-center rounded-full text-white transition group-hover:scale-105">
@@ -1428,9 +1429,9 @@ export default function Podcast() {
           <main className="podcast-main min-w-0" id="podcast-player">
             <motion.div initial={{ opacity: 0, y: 22 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: minimalMotion ? 0 : 0.2, duration: 0.5 }}>
               <div className="podcast-featured-heading mb-4 flex items-end justify-between gap-4 px-1">
-                <div><p className="text-[10px] font-black uppercase tracking-[0.24em] text-red-600"> <UiText text={"Featured episode"} /> </p><h2 className="mt-1 text-2xl font-black tracking-tight text-slate-950">{episode.title}</h2></div>
+                <div><p className="text-[10px] font-black uppercase tracking-[0.24em] text-ivy-600"> <UiText text={"Featured episode"} /> </p><h2 className="mt-1 text-2xl font-black tracking-tight text-slate-950">{episode.title}</h2></div>
                 <span className="hidden rounded-full border border-white/80 bg-white/55 px-3 py-1 text-xs font-bold text-slate-600 backdrop-blur-xl sm:inline-flex">
-                  {captionsAvailable ? <Languages className="mr-1.5 h-3.5 w-3.5 text-red-500" /> : <Headphones className="mr-1.5 h-3.5 w-3.5 text-red-500" />}
+                  {captionsAvailable ? <Languages className="mr-1.5 h-3.5 w-3.5 text-ivy-500" /> : <Headphones className="mr-1.5 h-3.5 w-3.5 text-ivy-500" />}
                   {captionsAvailable ? <UiText text={"English captions"} /> : <UiText text={"Audio ready"} />}
                 </span>
               </div>
@@ -1456,12 +1457,12 @@ export default function Podcast() {
                 {pageEpisodes.map(item => <PodcastCard key={item.id} item={item} selected={item.id === episode.id} progress={item.id === episode.id ? progress : clamp((savedPositions.get(item.id) || 0) / item.durationSec * 100, 0, 100)} onOpen={openEpisode} />)}
               </div>
             ) : (
-              <div className="podcast-empty mt-4 rounded-[1.5rem] p-7 text-center"><ListMusic className="mx-auto h-7 w-7 text-red-400" /><p className="mt-2 font-black text-slate-800"> {c("No matching episodes")} </p><p className="mt-1 text-sm text-slate-500"> {c("Choose another level or category")}</p></div>
+              <div className="podcast-empty mt-4 rounded-[1.5rem] p-7 text-center"><ListMusic className="mx-auto h-7 w-7 text-ivy-400" /><p className="mt-2 font-black text-slate-800"> {c("No matching episodes")} </p><p className="mt-1 text-sm text-slate-500"> {c("Choose another level or category")}</p></div>
             )}
 
             <LibraryPagination page={libraryPage} total={visibleEpisodes.length} onPage={setLibraryPage} />
             <button type="button" onClick={() => setShowDetails((value) => !value)} className="podcast-details-toggle mt-6 w-full">
-              <span className="flex items-center gap-2"><Captions className="h-4 w-4 text-red-500" /> <UiText text={"Transcript, bookmarks & practice tools"} /> </span><ChevronRight className={`h-4 w-4 transition ${showDetails ? 'rotate-90' : ''}`} />
+              <span className="flex items-center gap-2"><Captions className="h-4 w-4 text-ivy-500" /> <UiText text={"Transcript, bookmarks & practice tools"} /> </span><ChevronRight className={`h-4 w-4 transition ${showDetails ? 'rotate-90' : ''}`} />
             </button>
             <AnimatePresence>
               {showDetails ? (
@@ -1469,7 +1470,7 @@ export default function Podcast() {
                   <div className="mt-4 grid gap-4 lg:grid-cols-[1.25fr_.8fr_.8fr]">
                     <article className="podcast-detail-card podcast-transcript-card">
                       <div className="flex items-center justify-between gap-3">
-                        <h3><Captions className="h-4 w-4 text-red-500" /> <UiText text={"Transcript"} /> </h3>
+                        <h3><Captions className="h-4 w-4 text-ivy-500" /> <UiText text={"Transcript"} /> </h3>
                         {transcriptCues.length > 0 && <span className="podcast-live-pill"><span /> <UiText text={"Synced"} /> </span>}
                       </div>
                       {transcriptCues.length ? (
@@ -1497,7 +1498,7 @@ export default function Podcast() {
                             <p className="text-sm font-black text-slate-800">{captionsAvailable ? <UiText text={"Captions live on the player"} /> : <UiText text={"Podcast ready without a transcript"} />}</p>
                             <p className="mt-1 text-xs leading-5 text-slate-500">
                               {captionsAvailable
-                                ? <> <UiText text={"Press"} /> <b className="text-red-600">C</b>  <UiText text={"or use the CC control to show English subtitles."} /> </>
+                                ? <> <UiText text={"Press"} /> <b className="text-ivy-600">C</b>  <UiText text={"or use the CC control to show English subtitles."} /> </>
                                 : <UiText text={"Playback, speed, loops and bookmarks still work normally. YouTube CC will appear if the creator enables it."} />}
                             </p>
                           </div>
@@ -1505,7 +1506,7 @@ export default function Podcast() {
                       )}
                     </article>
                     <article className="podcast-detail-card"><div className="flex items-center justify-between"><h3><Bookmark className="h-4 w-4 text-amber-500" /> <UiText text={"Bookmarks"} /> </h3><button type="button" onClick={addBookmark} className="podcast-mini-action"><Plus className="h-3 w-3" /> <UiText text={"Add"} /> </button></div>{bookmarks.length ? <div className="mt-3 space-y-2">{bookmarks.map((time) => <div key={time} className="flex items-center gap-2 rounded-xl bg-white/55 p-2"><button type="button" onClick={() => { seekTo(time); playerRef.current?.playVideo() }} className="flex-1 text-left font-mono text-xs font-bold">{formatTime(time)}</button><button type="button" onClick={() => removeBookmark(time)} aria-label={c("Remove bookmark")}><Trash2 className="h-3.5 w-3.5 text-slate-400" /></button></div>)}</div> : <p className="mt-3 text-xs leading-5 text-slate-500"> <UiText text={"Press"} /> <b>N</b>  <UiText text={"to save the current moment on this device."} /> </p>}</article>
-                    <article className="podcast-detail-card"><h3><Sparkles className="h-4 w-4 text-red-500" /> <UiText text={"Practice flow"} /> </h3><div className="mt-3 space-y-2">{LISTEN_STEPS.map((step, index) => { const Icon = step.icon; return <div key={step.title} className="flex items-center gap-2 rounded-xl bg-white/50 p-2"><span className="flex h-7 w-7 items-center justify-center rounded-lg bg-red-500 text-white"><Icon className="h-3.5 w-3.5" /></span><p className="text-xs font-bold"><span className="text-red-500">{index + 1}.</span> <UiText text={step.title} /></p></div> })}</div></article>
+                    <article className="podcast-detail-card"><h3><Sparkles className="h-4 w-4 text-ivy-500" /> <UiText text={"Practice flow"} /> </h3><div className="mt-3 space-y-2">{LISTEN_STEPS.map((step, index) => { const Icon = step.icon; return <div key={step.title} className="flex items-center gap-2 rounded-xl bg-white/50 p-2"><span className="flex h-7 w-7 items-center justify-center rounded-lg bg-ivy-500 text-white"><Icon className="h-3.5 w-3.5" /></span><p className="text-xs font-bold"><span className="text-ivy-500">{index + 1}.</span> <UiText text={step.title} /></p></div> })}</div></article>
                   </div>
                 </motion.div>
               ) : null}
@@ -1513,12 +1514,12 @@ export default function Podcast() {
           </main>
 
           <motion.aside initial={{ opacity: 0, x: 18 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: minimalMotion ? 0 : 0.28 }} className="podcast-glass podcast-continue xl:sticky xl:top-5">
-            <div className="flex items-center justify-between"><h2 className="text-lg font-black text-slate-950"> <UiText text={"Continue listening"} /> </h2><a href={episode.sourceUrl} target="_blank" rel="noopener noreferrer" className="text-xs font-semibold text-red-600">{c('View source')} ↗</a></div>
+            <div className="flex items-center justify-between"><h2 className="text-lg font-black text-slate-950"> <UiText text={"Continue listening"} /> </h2><a href={episode.sourceUrl} target="_blank" rel="noopener noreferrer" className="text-xs font-semibold text-ivy-600">{c('View source')} ↗</a></div>
             <div className="mt-5 flex items-center gap-3">
               <img src={artworkUrl} onError={(event) => handleArtworkError(event, episode)} alt="" className="podcast-continue-artwork h-20 w-20 rounded-2xl object-cover shadow-lg" />
               <div className="min-w-0"><p className="line-clamp-2 font-black leading-5 text-slate-900">{episode.title}</p><p className="mt-1 text-sm font-semibold text-slate-500">{formatTime(duration || currentTime)}</p></div>
             </div>
-            <div className="podcast-continue-progress mt-6 h-2 overflow-hidden rounded-full bg-white/65"><div className="podcast-continue-progress-fill h-full rounded-full bg-gradient-to-r from-red-700 to-red-400 transition-all duration-300" style={{ width: `${Math.max(3, progress)}%` }} /></div>
+            <div className="podcast-continue-progress mt-6 h-2 overflow-hidden rounded-full bg-white/65"><div className="podcast-continue-progress-fill h-full rounded-full bg-gradient-to-r from-ivy-700 to-ivy-400 transition-all duration-300" style={{ width: `${Math.max(3, progress)}%` }} /></div>
             <div className="mt-6 flex items-center justify-center gap-7">
               <button type="button" onClick={() => skip(-10)} className="podcast-skip-button" aria-label={c("Back 10 seconds")}><SkipBack className="h-5 w-5 fill-current" /></button>
               <button type="button" onClick={togglePlay} className="podcast-play-orb flex h-16 w-16 items-center justify-center rounded-full text-white" aria-label={playing ? c("Pause") : c("Play")}>{playing ? <Pause className="h-6 w-6 fill-current" /> : <Play className="h-6 w-6 translate-x-0.5 fill-current" />}</button>
@@ -1553,7 +1554,7 @@ export default function Podcast() {
             >
               <div className="flex items-center justify-between">
                 <h3 className="inline-flex items-center gap-2 text-lg font-black text-white">
-                  <Keyboard className="h-5 w-5 text-indigo-300" />  <UiText text={"Keyboard shortcuts"} /> </h3>
+                  <Keyboard className="h-5 w-5 text-ivy-300" />  <UiText text={"Keyboard shortcuts"} /> </h3>
                 <button
                   type="button"
                   onClick={() => setShowHelp(false)}

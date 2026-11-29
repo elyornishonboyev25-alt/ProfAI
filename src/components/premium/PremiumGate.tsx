@@ -49,7 +49,7 @@ export default function PremiumGate({
 
       {/* Overlay */}
       <div
-        className={`absolute inset-0 z-10 flex justify-center bg-[linear-gradient(160deg,rgba(255,255,255,0.62),rgba(255,244,245,0.74))] p-4 backdrop-blur-[2px] ${
+        className={`absolute inset-0 z-10 flex justify-center bg-[linear-gradient(160deg,rgba(255,255,255,0.62),rgb(var(--ivy-primary-50-rgb)/0.74))] p-4 backdrop-blur-[2px] ${
           fullBleed ? 'items-start pt-20 sm:pt-28' : 'items-center'
         }`}
       >
@@ -59,7 +59,7 @@ export default function PremiumGate({
           transition={{ duration: minimalMotion ? 0.16 : 0.34, ease: [0.22, 1, 0.36, 1] }}
           className="relative w-full max-w-md overflow-hidden rounded-[1.6rem] border border-amber-200/80 bg-white/95 p-7 text-center shadow-[0_30px_70px_rgba(30,64,175,0.22)]"
         >
-          <div className="pointer-events-none absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-amber-400 via-blue-500 to-indigo-500" />
+          <div className="pointer-events-none absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-amber-400 via-blue-500 to-ivy-500" />
           <div className="pointer-events-none absolute -right-16 -top-16 h-40 w-40 rounded-full bg-amber-200/40 blur-3xl" />
 
           <span className="mt-1 inline-flex items-center gap-1.5 rounded-full border border-amber-200 bg-amber-50 px-3 py-1.5 text-[10px] font-black uppercase tracking-[0.14em] text-amber-700">

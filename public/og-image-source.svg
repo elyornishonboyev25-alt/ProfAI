@@ -2,9 +2,9 @@
 <defs>
   <linearGradient id="canvas" x2="1" y2="1"><stop stop-color="#f9fafc"/><stop offset="1" stop-color="#dce1ea"/></linearGradient>
   <linearGradient id="glass" x2=".9" y2="1"><stop stop-color="#fff" stop-opacity=".96"/><stop offset=".5" stop-color="#f7f8fb" stop-opacity=".82"/><stop offset="1" stop-color="#e4e8f0" stop-opacity=".9"/></linearGradient>
-  <linearGradient id="crimson" x2="1" y2="1"><stop stop-color="#e1405a"/><stop offset="1" stop-color="#a11936"/></linearGradient>
+  <linearGradient id="arctic" x2="1" y2="1"><stop stop-color="#527EB5"/><stop offset="1" stop-color="#152236"/></linearGradient>
   <linearGradient id="silver" x2=".9" y2="1"><stop stop-color="#fff"/><stop offset=".5" stop-color="#e1e6ef"/><stop offset="1" stop-color="#f7f8fb"/></linearGradient>
-  <radialGradient id="glow"><stop stop-color="#cc4a65" stop-opacity=".15"/><stop offset="1" stop-color="#cc4a65" stop-opacity="0"/></radialGradient>
+  <radialGradient id="glow"><stop stop-color="#7EA4D4" stop-opacity=".15"/><stop offset="1" stop-color="#7EA4D4" stop-opacity="0"/></radialGradient>
   <filter id="shadow" x="-30%" y="-30%" width="170%" height="180%"><feDropShadow dy="15" stdDeviation="15" flood-color="#35415b" flood-opacity=".12"/></filter>
 </defs>
 <rect width="1200" height="630" fill="url(#canvas)"/>
@@ -16,22 +16,22 @@
   <text x="78" y="231" font-size="76" font-weight="800" letter-spacing="-3" fill="#252b37">Your next</text>
   <text x="78" y="317" font-size="76" font-weight="800" letter-spacing="-3" fill="#252b37">chapter starts here.</text>
   <text x="82" y="376" font-size="25" fill="#616b7e">IELTS. SAT. A world of possibilities.</text>
-  <rect x="80" y="430" width="258" height="62" rx="19" fill="url(#crimson)"/>
+  <rect x="80" y="430" width="258" height="62" rx="19" fill="url(#arctic)"/>
   <text x="209" y="470" text-anchor="middle" font-size="24" font-weight="700" fill="#fff">ivygoo.com</text>
   <text x="82" y="551" font-size="19" fill="#6b7484">Prepare. Practice. Progress.</text>
   <g filter="url(#shadow)">
     <rect x="840" y="174" width="272" height="164" rx="27" fill="url(#silver)" stroke="#fff" stroke-width="2"/>
     <rect x="859" y="193" width="57" height="37" rx="11" fill="#ffffffc9"/>
-    <text x="888" y="218" text-anchor="middle" font-size="17" font-weight="700" fill="#a8203a">IELTS</text>
-    <text x="861" y="294" font-size="55" font-weight="800" fill="#a8203a" letter-spacing="-2">7.5+</text>
+    <text x="888" y="218" text-anchor="middle" font-size="17" font-weight="700" fill="#263B53">IELTS</text>
+    <text x="861" y="294" font-size="55" font-weight="800" fill="#263B53" letter-spacing="-2">7.5+</text>
     <text x="1088" y="288" text-anchor="end" font-size="16" fill="#687286">Target band</text>
-    <rect x="861" y="310" width="229" height="5" rx="3" fill="#d5dce7"/><rect x="861" y="310" width="186" height="5" rx="3" fill="#be2644"/>
+    <rect x="861" y="310" width="229" height="5" rx="3" fill="#d5dce7"/><rect x="861" y="310" width="186" height="5" rx="3" fill="#37659C"/>
     <rect x="812" y="361" width="300" height="164" rx="27" fill="url(#silver)" stroke="#fff" stroke-width="2"/>
     <rect x="833" y="381" width="57" height="36" rx="11" fill="#ffffffc9"/>
-    <text x="861" y="406" text-anchor="middle" font-size="17" font-weight="700" fill="#a8203a">SAT</text>
+    <text x="861" y="406" text-anchor="middle" font-size="17" font-weight="700" fill="#263B53">SAT</text>
     <text x="834" y="481" font-size="55" font-weight="800" fill="#252b37" letter-spacing="-2">1500+</text>
     <text x="1090" y="478" text-anchor="end" font-size="16" fill="#687286">Target</text>
-    <rect x="834" y="497" width="256" height="5" rx="3" fill="#d5dce7"/><rect x="834" y="497" width="233" height="5" rx="3" fill="#be2644"/>
+    <rect x="834" y="497" width="256" height="5" rx="3" fill="#d5dce7"/><rect x="834" y="497" width="233" height="5" rx="3" fill="#37659C"/>
   </g>
 </g>
 </svg>

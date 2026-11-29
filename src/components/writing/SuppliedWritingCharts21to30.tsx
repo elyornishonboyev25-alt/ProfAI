@@ -133,7 +133,7 @@ export function BicycleRidingTable() {
   const border = `bicycle-border-${useId().replace(/:/g, '')}`
   const rows = [['Age Group', 'Female', 'Male'], ['0-9', '52.5', '51.2'], ['10-19', '43.6', '25.1'], ['20-39', '18.2', '10.8'], ['40-59', '13.7', '9.3'], ['60+', '19.8', '14.6']]
   return <Sheet width={640} height={390} name="bicycle-riding" label="Percentage of the population who rode bicycles in one town by age group in 2012">
-    <defs><linearGradient id={border}><stop stopColor="#d982da" /><stop offset="1" stopColor="#79dedc" /></linearGradient></defs>
+    <defs><linearGradient id={border}><stop stopColor="rgb(var(--ivy-primary-400-rgb)/1)" /><stop offset="1" stopColor="#79dedc" /></linearGradient></defs>
     <rect x="6" y="4" width="628" height="380" fill="none" stroke={`url(#${border})`} />
     {rows.map((row, i) => <g key={i} fontFamily="Georgia, 'Times New Roman', serif" fontSize="18" fontWeight={i ? '700' : '400'}>
       {row.map((value, j) => <g key={j}><rect x={19 + j * 202} y={10 + (i ? 91 + (i - 1) * 56 : 0)} width="202" height={i ? 56 : 91} fill={i === 0 ? '#a5a5a5' : i % 2 ? '#e1e1e1' : '#efefef'} stroke="white" strokeWidth="1" /><text x={120 + j * 202} y={i ? 143 + (i - 1) * 56 : 70} textAnchor="middle">{value}</text></g>)}

@@ -65,7 +65,7 @@ export default function PremiumFeatureLock({
               {!compact ? <span className="mt-1 block text-[11px] leading-5 text-slate-600">{c(description)}</span> : null}
             </span>
           </span>
-          <span className={`relative mt-3 flex items-center justify-between rounded-xl bg-gradient-to-r from-blue-700 via-blue-600 to-indigo-600 font-black text-white shadow-[0_10px_24px_rgba(37,99,235,.26)] ${compact ? 'px-3 py-2 text-[10px]' : 'px-3.5 py-2.5 text-xs'}`}>
+          <span className={`relative mt-3 flex items-center justify-between rounded-xl bg-gradient-to-r from-blue-700 via-blue-600 to-ivy-600 font-black text-white shadow-[0_10px_24px_rgba(37,99,235,.26)] ${compact ? 'px-3 py-2 text-[10px]' : 'px-3.5 py-2.5 text-xs'}`}>
             <span className="inline-flex items-center gap-1.5"><Sparkles className="h-3.5 w-3.5" /> {c('Upgrade to Premium')}</span>
             <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
           </span>

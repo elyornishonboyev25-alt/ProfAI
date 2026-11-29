@@ -37,7 +37,7 @@ export default function AccountDevices() {
     <section id="devices" className="account-profile-card mt-6 scroll-mt-24 surface-card p-6">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h2 className="inline-flex items-center gap-2 text-xl font-semibold text-slate-900">
-          <MonitorSmartphone className="h-5 w-5 text-red-600" aria-hidden="true" />{text.devicesTitle}
+          <MonitorSmartphone className="h-5 w-5 text-ivy-600" aria-hidden="true" />{text.devicesTitle}
         </h2>
         {data ? <span className="soft-chip">{data.devices.length}/{data.maxDevices} {text.slots}</span> : null}
       </div>

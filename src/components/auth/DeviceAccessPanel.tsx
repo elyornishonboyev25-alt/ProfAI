@@ -26,7 +26,7 @@ function Emblem({ variant }: { variant: Variant }) {
     <svg className="device-access-emblem" viewBox="0 0 120 96" aria-hidden="true">
       <defs>
         <linearGradient id="device-access-shield" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#f4224b" /><stop offset=".55" stopColor="#df0030" /><stop offset="1" stopColor="#b60025" />
+          <stop offset="0" stopColor="rgb(var(--ivy-primary-500-rgb)/1)" /><stop offset=".55" stopColor="rgb(var(--ivy-primary-600-rgb)/1)" /><stop offset="1" stopColor="rgb(var(--ivy-primary-700-rgb)/1)" />
         </linearGradient>
       </defs>
       <rect x="6" y="18" width="62" height="42" rx="6" className="device-access-emblem-screen" />

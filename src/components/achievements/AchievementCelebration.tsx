@@ -11,7 +11,7 @@ import { playAchievementFanfare } from '@/utils/sound'
 import SkillBadge from './SkillBadge'
 import { TRACK_META, TIER_NAME, formatAchievementScore, nextAchievementThreshold, tierForAchievement } from './badgeMeta'
 
-const COLORS = ['#e2e8f0', '#e24653', '#ffffff', '#aeb9cc']
+const COLORS = ['#e2e8f0', 'rgb(var(--ivy-primary-500-rgb)/1)', '#ffffff', '#aeb9cc']
 const GLOW: Record<number, string> = { 6: '#d8a178', 7: '#e8bd65', 8: '#cbd3df', 9: '#a8dce8' }
 
 export default function AchievementCelebration() {
@@ -109,7 +109,7 @@ export default function AchievementCelebration() {
             </div>
             <div className="mt-2 h-3 overflow-hidden rounded-full border border-white/45 bg-white/30 shadow-inner">
               <motion.div initial={{ width: 0 }} animate={{ width: `${progress}%` }} transition={{ delay: .5, duration: .8 }}
-                className="h-full rounded-full bg-[linear-gradient(90deg,#a52738,#ef424a,#ffc1b2)] shadow-[0_0_12px_rgba(255,85,96,.6)]" />
+                className="h-full rounded-full bg-[linear-gradient(90deg,rgb(var(--ivy-primary-700-rgb)/1),rgb(var(--ivy-primary-500-rgb)/1),rgb(var(--ivy-primary-300-rgb)/1))] shadow-[0_0_12px_rgb(var(--ivy-primary-400-rgb)/0.6)]" />
             </div>
             <p className="mt-2 text-sm text-white/85">{next === null ? <UiText text={"You reached the highest honor for this exam."} /> : <UiText text={"{{value1}} more {{value2}} to Tier {{value3}}"} values={{ value1: String(formatAchievementScore(current.track, gap)), value2: String(meta.group === 'IELTS' ? 'band points' : 'points'), value3: String(tier + 1) }} />}</p>
           </div>

@@ -25,10 +25,10 @@
 .sat-bank-run-tools .sat-bank-run-reference { padding: 0 16px; background: #f0f9ff; color: #075985; }
 .sat-bank-run-tools .sat-bank-run-reference:hover { background: #e0f2fe; }
 .sat-bank-run-tools .sat-bank-run-reference[aria-expanded='true'] { background: #4053d7; color: #fff; }
-.sat-bank-run-tools .sat-bank-run-desmos { padding: 0 16px; background: #fef2f2; color: #b91c1c; }
-.sat-bank-run-tools .sat-bank-run-desmos:hover { background: #fee2e2; }
-.sat-bank-run-tools .sat-bank-run-desmos[aria-expanded='true'] { color: #fff; background: #dc2626; box-shadow: 0 8px 20px #dc262638; }
-.sat-bank-run-divider { height: 3px; flex-shrink: 0; background: repeating-linear-gradient(90deg, #ad3e5d 0 34px, transparent 34px 41px, #ead5c8 41px 75px, transparent 75px 82px, #21176b 82px 116px, transparent 116px 123px, #5e8c68 123px 157px, transparent 157px 164px); }
+.sat-bank-run-tools .sat-bank-run-desmos { padding: 0 16px; background: rgb(var(--ivy-primary-100-rgb) / 1); color: rgb(var(--ivy-primary-700-rgb) / 1); }
+.sat-bank-run-tools .sat-bank-run-desmos:hover { background: rgb(var(--ivy-primary-100-rgb) / 1); }
+.sat-bank-run-tools .sat-bank-run-desmos[aria-expanded='true'] { color: #fff; background: rgb(var(--ivy-primary-600-rgb) / 1); box-shadow: 0 8px 20px rgb(var(--ivy-primary-600-rgb) / 0.22); }
+.sat-bank-run-divider { height: 3px; flex-shrink: 0; background: repeating-linear-gradient(90deg, rgb(var(--ivy-primary-600-rgb) / 1) 0 34px, transparent 34px 41px, #ead5c8 41px 75px, transparent 75px 82px, #21176b 82px 116px, transparent 116px 123px, #5e8c68 123px 157px, transparent 157px 164px); }
 .sat-bank-run-viewport { flex: 1; min-height: 0; overflow-y: auto; overflow-x: hidden; }
 .sat-bank-run-footer { position: relative; z-index: 70; flex-shrink: 0; background: #e7edf8; padding-bottom: env(safe-area-inset-bottom); }
 .sat-bank-run-footer-content { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 12px; min-height: 80px; max-width: 112rem; margin: 0 auto; padding: 8px 32px; }

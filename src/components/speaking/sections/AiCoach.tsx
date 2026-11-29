@@ -80,12 +80,12 @@ export default function AiCoach() {
     <div className="grid gap-5 lg:grid-cols-2">
       {/* Full Mock */}
       <motion.div whileHover={{ y: -4 }} className="surface-card relative overflow-hidden p-6">
-        <div className="pointer-events-none absolute -right-10 -top-10 h-28 w-28 rounded-full bg-red-100/50 blur-2xl" />
-        <span className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-red-600 to-rose-600 text-white shadow-[0_12px_24px_rgba(220,38,38,0.28)]">
+        <div className="pointer-events-none absolute -right-10 -top-10 h-28 w-28 rounded-full bg-ivy-100/50 blur-2xl" />
+        <span className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-ivy-600 to-ivy-600 text-white shadow-[0_12px_24px_rgb(var(--ivy-primary-600-rgb)/0.28)]">
           <Trophy className="h-6 w-6" />
         </span>
         <h3 className="mt-4 text-xl font-black text-slate-900"><UiText text={"Full IELTS Mock"} /></h3>
-        <p className="text-xs font-semibold uppercase tracking-wide text-red-600"><UiText text={"~14 min · graded"} /></p>
+        <p className="text-xs font-semibold uppercase tracking-wide text-ivy-600"><UiText text={"~14 min · graded"} /></p>
         <p className="mt-2 text-sm leading-6 text-slate-600">
           <UiText text={"The complete exam — Part 1, 2 and 3 back to back. The AI examiner speaks each question, asks adaptive follow-ups, and gives you a full band score with feedback at the end."} />
         </p>
@@ -96,12 +96,12 @@ export default function AiCoach() {
 
       {/* Free Talk */}
       <motion.div whileHover={{ y: -4 }} className="surface-card relative overflow-hidden p-6">
-        <div className="pointer-events-none absolute -right-10 -top-10 h-28 w-28 rounded-full bg-rose-100/50 blur-2xl" />
-        <span className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-rose-500 to-red-600 text-white shadow-[0_12px_24px_rgba(220,38,38,0.28)]">
+        <div className="pointer-events-none absolute -right-10 -top-10 h-28 w-28 rounded-full bg-ivy-100/50 blur-2xl" />
+        <span className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-ivy-500 to-ivy-600 text-white shadow-[0_12px_24px_rgb(var(--ivy-primary-600-rgb)/0.28)]">
           <MessageCircle className="h-6 w-6" />
         </span>
         <h3 className="mt-4 text-xl font-black text-slate-900"><UiText text={"Free Talk"} /></h3>
-        <p className="text-xs font-semibold uppercase tracking-wide text-red-600"><UiText text={"Open conversation"} /></p>
+        <p className="text-xs font-semibold uppercase tracking-wide text-ivy-600"><UiText text={"Open conversation"} /></p>
         <p className="mt-2 text-sm leading-6 text-slate-600">
           <UiText text={"Just chat naturally with the AI about anything you like. Great for building fluency and confidence — pick a topic or type your own, then start talking."} />
         </p>
@@ -119,7 +119,7 @@ export default function AiCoach() {
               key={t}
               onClick={() => setTopic(t)}
               className={`rounded-full border px-3 py-1 text-xs font-semibold transition ${
-                topic === t ? 'border-red-300 bg-red-600 text-white' : 'border-red-200 bg-white text-slate-600 hover:border-red-300'
+                topic === t ? 'border-ivy-300 bg-ivy-600 text-white' : 'border-ivy-200 bg-white text-slate-600 hover:border-ivy-300'
               }`}
             >
               {t}

@@ -17,13 +17,10 @@ export async function run() {
   const root = createRoot(document.getElementById('root')!)
   try {
     await act(async () => root.render(<MemoryRouter initialEntries={[{ pathname:`/results/${paper.id}`, state:{ result, test:paper, returnTo:'/profile' } }]}><Routes><Route path="/results/:testId" element={<Results />} /></Routes></MemoryRouter>))
-    assert.ok(document.querySelector('[role=alertdialog]'))
-    assert.equal(document.querySelector('.ir-answer-grid'), null, 'Automatic submission is saved before its score is displayed')
-    const action = [...document.querySelectorAll<HTMLButtonElement>('button')].find(button => button.textContent?.includes('OK, view results'))!
-    await act(async () => action.click())
     assert.equal(document.querySelector('[role=alertdialog]'), null)
     assert.ok(document.querySelector('.ir-answer-grid'))
-    assert.equal(loadReviewState(paper.id)?.result.eligibilityNoticeAcknowledged, true)
-    console.log('PASS: automatic IELTS submissions keep the deadline and show the eligibility notice before the saved result')
+    assert.equal(loadReviewState(paper.id)?.result.leaderboardEligible, false)
+    assert.equal(loadReviewState(paper.id)?.result.timeSpent, 120)
+    console.log('PASS: automatic IELTS submissions show the saved result directly and retain leaderboard exclusion and duration')
   } finally { await act(async () => root.unmount()) }
 }

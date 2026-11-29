@@ -1,5 +1,5 @@
 import { apiClient } from '@/lib/apiClient'
-import { withAssessmentDeadline } from '@/utils/assessmentDeadline'
+import { waitForWritingAssessment, type WritingSubmissionOptions } from '@/services/writingSubmissionClient'
 
 export type AiGenerationPurpose =
   | 'assistant_chat'
@@ -30,6 +30,8 @@ export interface WritingEvaluation {
   errors: WritingError[]
   correctedVersion: string
   improvedVersion?: string
+  correctedAssessment?: { overallBand: number; taskAchievement: number; coherenceCohesion: number; lexicalResource: number; grammaticalRange: number; criterionFeedback: NonNullable<WritingEvaluation['criterionFeedback']>; summary: string }
+  assessment?: { provider: string; model: string; correctedModel?: string; assessedAt: string; rubricVersion: string }
   xpAwarded: number
 }
 
@@ -58,11 +60,21 @@ export interface GeminiChatAction {
 }
 
 export interface GeminiChatResponse {
+  toolResults?: import('@/lib/novaStudy').NovaToolResult[]
+  lessonControl?: 'continue'|'restart'|'pause'
+  lesson?: import('@/lib/novaLesson').NovaLesson
+  languageState?: {language: 'uz'|'en'|'ru';selection: 'auto'|'uz'|'en'|'ru'}
   reply: string
+  expression?: import('@/lib/novaPersona').NovaExpression
+  performance?: import('@/lib/novaPersona').NovaPerformance
+  understanding?: import('@/lib/novaLearning').TurnUnderstanding
+  deliverySegments?: import('@/lib/novaLearning').DeliverySegment[]
+  performanceTimeline?: import('@/lib/novaLearning').PerformanceCue[]
   replyLanguage?: 'en' | 'uz' | 'ru'
   actions: GeminiChatAction[]
   title: string | null
   memoryUpdates: Array<{ key: string; value: string }>
+  persistenceWarnings?: string[]
   savedMemories?: import('@/store/aiAssistantStore').AiMemoryItem[]
   sources?: Array<{ title: string; url: string }>
 }
@@ -112,6 +124,7 @@ export function extractJSON(raw: string): string {
 
 export async function evaluateWriting(
   taskType: 'task1' | 'task2', prompt: string, studentResponse: string, _wordCount: number, visualContext?: string,
+  options: WritingSubmissionOptions = {},
 ): Promise<WritingEvaluation> {
   if (!studentResponse.trim()) return {
     overallBand: 0, taskAchievement: 0, coherenceCohesion: 0, lexicalResource: 0, grammaticalRange: 0,
@@ -119,9 +132,7 @@ export async function evaluateWriting(
     improvements: ['Write a response that addresses every part of the task prompt.'], errors: [], correctedVersion: '', xpAwarded: 0,
   }
   // The backend owns the rubric, word count, score calculation and evidence checks.
-  const result = await withAssessmentDeadline(signal => apiClient.post<WritingEvaluation>(
-    '/ai/generate/writing/evaluate', { taskType, prompt, response: studentResponse, visualContext }, { signal },
-  ))
+  const result = await waitForWritingAssessment({ taskType, prompt, response: studentResponse, visualContext }, options)
   const criteria = [result.taskAchievement, result.coherenceCohesion, result.lexicalResource, result.grammaticalRange]
   if (!criteria.every(band => typeof band === 'number' && Number.isFinite(band) && band >= 0 && band <= 9)
     || typeof result.summary !== 'string' || !result.summary.trim()) {
@@ -138,6 +149,15 @@ export async function evaluateWriting(
   }
 }
 export type ChatAssistantOptions = {
+  studyReference?: import('@/lib/novaStudy').StudyReference
+  studyProgress?: import('@/lib/novaStudy').TutorProgress
+  actionReceipts?: Array<{ id: string; status: 'applied' | 'failed' | 'awaiting_consent' | 'cancelled'; message: string }>
+  writingDraft?: string
+  vocabularyAutoSave?: boolean
+  lastReliableLanguage?: 'uz'|'en'|'ru'
+  interfaceLanguage?: 'uz'|'en'|'ru'
+  lessonContext?: string
+  turnId?: string
   coachPreferences?: import('@/services/ai/coachPreferences').CoachPreferences
   workspace?: import('@/services/ai/workspaces').AiWorkspaceId
   threadId?: string
@@ -165,7 +185,8 @@ export async function chatWithAssistant(
   options: ChatAssistantOptions = {},
 ): Promise<GeminiChatResponse> {
   const payload = {
-    coachPreferences: options.coachPreferences,
+    studyReference: options.studyReference, studyProgress: options.studyProgress, actionReceipts: options.actionReceipts, writingDraft: options.writingDraft, vocabularyAutoSave: options.vocabularyAutoSave,
+    turnId: options.turnId, lastReliableLanguage: options.lastReliableLanguage, interfaceLanguage: options.interfaceLanguage, lessonContext: options.lessonContext, coachPreferences: options.coachPreferences,
     message, history: history.slice(-24), pathname, workspace: options.workspace ?? 'general',
     language: options.responseLanguage ?? 'auto', mode: options.mode ?? 'coach', threadId: options.threadId,
     studyContext: (options.studyContext ?? '').slice(0, 16000), screenContext: (options.screenContext ?? '').slice(0, 12000),

@@ -5,7 +5,8 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { Crown, Sparkles } from 'lucide-react'
 import { Navigate, useLocation, useNavigate, useParams } from 'react-router-dom'
 
-import CompactIeltsCatalog, { type CompactIeltsTestRow } from '@/components/catalog/CompactIeltsCatalog'
+import CompactIeltsCatalog from '@/components/catalog/TestLibraryCatalog'
+import type { CompactIeltsTestRow } from '@/components/catalog/CompactIeltsCatalog'
 import { useFeatureTrial } from '@/hooks/useFeatureTrial'
 import { getReadingAnalysisHistory } from '@/utils/readingAnalysisStorage'
 import { getCatalogMockResults, objectiveCatalogResult } from '@/utils/ieltsCatalogResults'
@@ -33,7 +34,7 @@ export default function IELTSSectionTests({ sectionOverride, embedded = false }:
   const [showTrialGate, setShowTrialGate] = useState(false)
   const [searchTerm, setSearchTerm] = useState('')
   const navigationState = location.state as { entry?: string; from?: string; catalogFilter?: string; catalogSkill?: string } | null
-  const [activeFilter, setActiveFilter] = useState(navigationState?.catalogSkill === track ? navigationState.catalogFilter ?? 'full' : 'full')
+  const [activeFilter, setActiveFilter] = useState(embedded ? 'full' : navigationState?.catalogSkill === track ? navigationState.catalogFilter ?? 'full' : 'full')
   const deferredSearchTerm = useDeferredValue(searchTerm)
   const fromMock = navigationState?.entry === 'mock-ielts'
   const revision = useAccountDataRevision()
@@ -83,7 +84,7 @@ export default function IELTSSectionTests({ sectionOverride, embedded = false }:
           scoreLabel: undefined,
           ...objectiveCatalogResult(history, row.id, track === 'listening' ? 4 : 3, partNumber, mockResults),
           durationMinutes: track === 'reading' ? 20 : undefined,
-          detail: `Part ${partNumber} · focused practice`,
+          detail: undefined,
         }))
       : rows
     const query = deferredSearchTerm.trim().toLowerCase()
@@ -107,7 +108,7 @@ export default function IELTSSectionTests({ sectionOverride, embedded = false }:
     navigate(`/test/${track}/${row.id}`, {
       state: partNumber
         ? { ...context, launchPreset: { mode: 'practice', partIndex: partNumber, ...(track === 'reading' ? { durationMinutes: 20 } : {}) } }
-        : context,
+        : { ...context, launchPreset: { mode: 'practice', setupOnly: true } },
     })
   }
 

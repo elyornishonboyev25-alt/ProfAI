@@ -111,11 +111,9 @@ with sync_playwright() as p:
     page.get_by_role('button', name='Close', exact=True).click()
     page.get_by_role('button', name='Submit', exact=True).first.click()
     page.get_by_role('button', name='Submit test', exact=True).click()
-    page.get_by_role('alertdialog').wait_for()
-    assert page.locator('.ir-answer-grid').count() == 0
-    page.screenshot(path=str(output / 'leaderboard-notice-desktop.png'))
-    page.get_by_role('button', name='OK, view results', exact=True).click()
     page.locator('.ir-answer-grid').first.wait_for()
+    assert page.get_by_role('alertdialog').count() == 0
+    page.screenshot(path=str(output / 'direct-results-desktop.png'))
     assert page.evaluate('window.lastResult.leaderboardEligible') is False
 
     page.goto(base + '/test/listening/ielts-listening-1?part=4', wait_until='networkidle')

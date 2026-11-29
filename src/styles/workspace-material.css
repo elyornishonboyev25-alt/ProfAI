@@ -4,8 +4,8 @@
 .app-shell.app-shell[data-material='silver-glass'] {
   --workspace-ink: #202735;
   --workspace-muted: #626e80;
-  --workspace-red: #ac2440;
-  --workspace-red-deep: #912039;
+  --workspace-red: rgb(var(--ivy-primary-700-rgb) / 1);
+  --workspace-red-deep: rgb(var(--ivy-primary-700-rgb) / 1);
   --workspace-edge: rgba(255, 255, 255, .94);
   --workspace-line: rgba(142, 157, 179, .26);
   --workspace-panel: linear-gradient(125deg, #ffffff94, #ecf0f66b 58%, #d8e0ec61);
@@ -13,15 +13,15 @@
     linear-gradient(118deg, #ffffff6b, #ffffff0a 45%, #ffffff42 46%, transparent 72%),
     linear-gradient(145deg, #ffffffa8, #edf0f66b 60%, #dce3ee80);
   --workspace-control: linear-gradient(135deg, #ffffffb0, #e6ecf578);
-  --workspace-crimson: linear-gradient(135deg, #ce3c53, #a81e39);
+  --workspace-crimson: linear-gradient(135deg, rgb(var(--ivy-primary-600-rgb) / 1), rgb(var(--ivy-primary-700-rgb) / 1));
   --workspace-glass-shadow: 0 12px 28px -12px #28394e26, inset 0 1px 0 #fff, inset 0 -1px 0 #ffffff80;
-  --workspace-glass-hover: 0 18px 35px -16px #5e30432b, inset 0 1px 0 #fff, inset 0 -1px 0 #ffffffb3;
+  --workspace-glass-hover: 0 18px 35px -16px rgb(var(--ivy-primary-800-rgb) / 0.169), inset 0 1px 0 #fff, inset 0 -1px 0 #ffffffb3;
   --workspace-backdrop-card: blur(16px) saturate(130%);
   --workspace-backdrop-hero: blur(24px) saturate(130%);
   --workspace-backdrop-nav: blur(28px) saturate(130%);
   --workspace-backdrop-compact: blur(10px);
   --workspace-canvas:
-    radial-gradient(ellipse at 2% 10%, #c58e9a26, transparent 40%),
+    radial-gradient(ellipse at 2% 10%, rgb(var(--ivy-primary-400-rgb) / 0.149), transparent 40%),
     radial-gradient(ellipse at 93% 5%, #ffffffb8, transparent 44%),
     linear-gradient(135deg, #e8eaf0, #dce3ee 58%, #edf0f5);
   --silver-surface: var(--workspace-card);
@@ -35,7 +35,7 @@
   --silver-shadow: var(--workspace-glass-shadow);
   --silver-shadow-hover: var(--workspace-glass-hover);
   --silver-crimson: var(--workspace-crimson);
-  --silver-red-shadow: 0 6px 16px #a81e3926, inset 0 1px 0 #ffffff66;
+  --silver-red-shadow: 0 6px 16px rgb(var(--ivy-primary-700-rgb) / 0.149), inset 0 1px 0 #ffffff66;
   --liquid-ink: var(--workspace-ink);
   --liquid-muted: var(--workspace-muted);
   --liquid-red: var(--workspace-red);
@@ -61,7 +61,7 @@
 .app-shell[data-material='silver-glass'] .workspace-background .ambient-grid { opacity: .08; }
 .app-shell[data-material='silver-glass'] .workspace-background .ambient-sphere { opacity: .25; }
 .app-shell[data-material='silver-glass'] .workspace-background .ambient-mesh {
-  background: radial-gradient(ellipse at 10% 20%, #bc7c9012, transparent 38%), radial-gradient(ellipse at 80% 80%, #b1bfd024, transparent 50%);
+  background: radial-gradient(ellipse at 10% 20%, rgb(var(--ivy-primary-500-rgb) / 0.071), transparent 38%), radial-gradient(ellipse at 80% 80%, #b1bfd024, transparent 50%);
 }
 
 /* Named surface families make the treatment consistent without recolouring
@@ -83,7 +83,7 @@
   .sat-bank-panel, .sat-bank-session, .sat-bank-history-card,
   .billing-glass, .lc-panel, .lc-metric-card, .lc-note-card,
   .lc-portal-class-card, .lc-portal-create-card, .owner-report-card,
-  .in-process, .in-process-card, .usage-balance, .articles-studio-tools,
+  .in-process, .usage-balance, .articles-studio-tools,
   .vocabulary-track-card, .vocabulary-metric, .ielts-vocab-test,
   .ielts-vocab-part, .ielts-vocab-skill, .hub-room-card, .hub-partner-card,
   .tutor-composer, .admission-home-destination, .performance-metric-card,
@@ -135,7 +135,7 @@
 .app-shell[data-material='silver-glass'] .workspace-main .dashboard-target-card {
   border-color: #ffffff99;
   background: radial-gradient(ellipse at 0 0, #ffffff26, transparent 60%), var(--workspace-crimson);
-  box-shadow: 0 14px 32px -14px #9f1d3b66, inset 0 1px 0 #ffffff80;
+  box-shadow: 0 14px 32px -14px rgb(var(--ivy-primary-700-rgb) / 0.4), inset 0 1px 0 #ffffff80;
 }
 .app-shell[data-material='silver-glass'] .workspace-main :is(
   .liquid-page-heading, .articles-studio-intro, .learning-hero-copy,
@@ -151,10 +151,10 @@
   backdrop-filter: var(--workspace-backdrop-nav);
 }
 .app-shell[data-material='silver-glass'] .liquid-sidebar .liquid-nav-item.is-current {
-  border-color: #c9405880;
+  border-color: rgb(var(--ivy-primary-600-rgb) / 0.502);
   background: var(--workspace-crimson);
   color: #fff;
-  box-shadow: 0 5px 13px #a81e3929, inset 0 1px 0 #ffffff70;
+  box-shadow: 0 5px 13px rgb(var(--ivy-primary-700-rgb) / 0.161), inset 0 1px 0 #ffffff70;
 }
 .app-shell[data-material='silver-glass'] :is(.liquid-mobile-nav, .glass-control, .account-profile-tabs) {
   border-color: var(--workspace-edge);
@@ -165,7 +165,7 @@
 }
 .app-shell[data-material='silver-glass'] .liquid-mobile-nav a.is-current {
   color: var(--workspace-red-deep);
-  background: linear-gradient(125deg, #ffffffd6, #f4e2e899);
+  background: linear-gradient(125deg, #ffffffd6, rgb(var(--ivy-primary-200-rgb) / 0.6));
   box-shadow: inset 0 1px 0 #fff;
 }
 
@@ -177,10 +177,10 @@
   .lc-portal-button-primary, .billing-primary, .sat-vocab-practise,
   .sat-bank-primary, .my-vocabulary-primary, .hub-button
 ) {
-  border: 1px solid #b82c4680;
+  border: 1px solid rgb(var(--ivy-primary-600-rgb) / 0.502);
   background: var(--workspace-crimson);
   color: #fff;
-  box-shadow: 0 6px 16px #a81e3926, inset 0 1px 0 #ffffff66;
+  box-shadow: 0 6px 16px rgb(var(--ivy-primary-700-rgb) / 0.149), inset 0 1px 0 #ffffff66;
 }
 .app-shell[data-material='silver-glass'] .workspace-main :is(
   .ivygoo-button-secondary, .ivygoo-button-outline, .ivygoo-button-glass,
@@ -206,7 +206,7 @@
 .app-shell[data-material='silver-glass'] .workspace-main :is(
   .learning-search, .articles-studio-search, .liquid-search-field,
   .tutor-search, .my-vocabulary-search, .sat-bank-search
-):focus-within { border-color: #bd587180; outline: 3px solid #ac244018; outline-offset: 2px; }
+):focus-within { border-color: rgb(var(--ivy-primary-500-rgb) / 0.502); outline: 3px solid rgb(var(--ivy-primary-700-rgb) / 0.094); outline-offset: 2px; }
 .app-shell[data-material='silver-glass'] .workspace-main .account-profile-card :is(
   input:not([type='checkbox']):not([type='radio']):not([type='file']), select, textarea
 ) { border-color: var(--workspace-line); background: #ffffff75; color: var(--workspace-ink); }
@@ -244,10 +244,10 @@
   --skill-tint: #dfe6f0;
 }
 .app-shell[data-material='silver-glass'] .workspace-main .sat-vocab-studio {
-  --vocab-accent-border: #d5bbc6;
+  --vocab-accent-border: rgb(var(--ivy-primary-300-rgb) / 1);
   --vocab-accent-divider: #dce2eb;
   --vocab-accent-surface: #f1f3f8;
-  --vocab-accent-soft: #f5e9ef;
+  --vocab-accent-soft: rgb(var(--ivy-primary-100-rgb) / 1);
   --vocab-accent: var(--workspace-red);
   --vocab-accent-text: var(--workspace-red-deep);
 }
@@ -255,13 +255,13 @@
 .app-shell[data-material='silver-glass'] .workspace-main .vocabulary-hero h1 > span { background: none; color: var(--workspace-red); -webkit-text-fill-color: currentColor; }
 .app-shell[data-material='silver-glass'] .workspace-main :is(.sat-vocab-module[aria-pressed='true'], .learning-topics button.is-active) {
   border-color: #ffffffd9;
-  background: linear-gradient(125deg, #ffffffd6, #f4e2e899);
+  background: linear-gradient(125deg, #ffffffd6, rgb(var(--ivy-primary-200-rgb) / 0.6));
   color: var(--workspace-red-deep);
-  box-shadow: 0 3px 9px #76304412, inset 0 1px 0 #fff;
+  box-shadow: 0 3px 9px rgb(var(--ivy-primary-700-rgb) / 0.071), inset 0 1px 0 #fff;
 }
 .app-shell[data-material='silver-glass'] .workspace-main .billing-plan-featured {
-  border-color: #c47c8f99;
-  box-shadow: var(--workspace-glass-shadow), 0 0 0 2px #ac244010;
+  border-color: rgb(var(--ivy-primary-500-rgb) / 0.6);
+  box-shadow: var(--workspace-glass-shadow), 0 0 0 2px rgb(var(--ivy-primary-700-rgb) / 0.063);
 }
 
 /* Dialogs can be rendered into a body portal, outside the route shell.
@@ -281,7 +281,7 @@
     .learning-card, .podcast-episode-card, .my-vocabulary-card,
     .admission-university-card, .lessons-card, .lc-portal-class-card
   ):hover {
-    border-color: #c47c8f99;
+    border-color: rgb(var(--ivy-primary-500-rgb) / 0.6);
     box-shadow: var(--workspace-glass-hover);
     transform: none;
   }

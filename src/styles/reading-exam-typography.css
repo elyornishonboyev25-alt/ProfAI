@@ -99,7 +99,7 @@
   box-shadow: none;
 }
 .reading-shell.ielts-reading-review #reading-questions-pane [id^='question-card-']:has(.reading-review-feedback button[aria-pressed='true']) {
-  border-color: #fca5a5;
+  border-color: rgb(var(--ivy-primary-300-rgb) / 1);
 }
 .reading-shell.ielts-reading-review #reading-questions-pane .reading-review-feedback button {
   font-size: 12px !important;

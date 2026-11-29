@@ -37,7 +37,7 @@ function brandImageUrl() {
     typeof window !== 'undefined' && /^https?:/.test(window.location.origin)
       ? window.location.origin
       : 'https://ivygoo.com'
-  return `${origin}/brand/ivygoo-horizontal.png?v=20261027`
+  return `${origin}/brand/ivygoo-horizontal.png?v=20261128-arctic`
 }
 
 function percentileBox(entry: ReportPercentile | undefined) {

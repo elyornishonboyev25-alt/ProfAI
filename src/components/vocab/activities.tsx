@@ -552,7 +552,7 @@ export function MatchingActivity({ entries, rewardKey, onComplete }: { entries: 
     matched
       ? 'border-emerald-400 bg-emerald-50 text-emerald-700'
       : wrong
-        ? 'border-red-400 bg-red-50 text-red-700 animate-[shake_0.4s]'
+        ? 'border-ivy-400 bg-ivy-50 text-ivy-700 animate-[shake_0.4s]'
         : selected
           ? 'border-blue-500 bg-blue-50 text-blue-700 ring-2 ring-blue-200'
           : 'border-slate-200 bg-white hover:border-blue-300 hover:bg-blue-50/40'
@@ -854,14 +854,14 @@ export function TypingActivity({ entries, onComplete }: { entries: VocabularyEnt
         placeholder={uiCopy("Type the word…")}
         disabled={checked}
         className={`mt-4 w-full rounded-xl border px-4 py-3 text-base outline-none transition ${
-          checked ? (correct ? 'border-emerald-400 bg-emerald-50 text-emerald-800' : 'border-red-400 bg-red-50 text-red-700') : 'border-slate-200 focus:border-sky-400 focus:ring-2 focus:ring-sky-100'
+          checked ? (correct ? 'border-emerald-400 bg-emerald-50 text-emerald-800' : 'border-ivy-400 bg-ivy-50 text-ivy-700') : 'border-slate-200 focus:border-sky-400 focus:ring-2 focus:ring-sky-100'
         }`}
       />
 
       <AnimatePresence>
         {checked ? (
           <motion.div initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: 'auto' }} exit={{ opacity: 0, height: 0 }} className="overflow-hidden">
-            <div role="status" className={`vocab-answer-feedback mt-3 rounded-xl px-4 py-2.5 text-sm font-semibold ${correct ? 'bg-emerald-50 text-emerald-700' : 'bg-red-50 text-red-700'}`}>
+            <div role="status" className={`vocab-answer-feedback mt-3 rounded-xl px-4 py-2.5 text-sm font-semibold ${correct ? 'bg-emerald-50 text-emerald-700' : 'bg-ivy-50 text-ivy-700'}`}>
               <p>{correct ? <UiText text={"✓ Correct!"} /> : <><UiText text={"Answer:"} /> <span className="font-black">{current.term}</span></>}</p>
               <WordDetailsButton entry={current} />
             </div>

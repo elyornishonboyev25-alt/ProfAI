@@ -10,7 +10,7 @@ const COLORS = [
   { name: 'amber', color: 'rgba(251,191,36,0.45)', ink: '#f59e0b' },
   { name: 'emerald', color: 'rgba(52,211,153,0.40)', ink: '#10b981' },
   { name: 'sky', color: 'rgba(56,189,248,0.40)', ink: '#0ea5e9' },
-  { name: 'pink', color: 'rgba(244,114,182,0.40)', ink: '#ec4899' },
+  { name: 'pink', color: 'rgb(var(--ivy-primary-400-rgb)/0.4)', ink: 'rgb(var(--ivy-primary-500-rgb)/1)' },
 ]
 type Segment = NonNullable<HighlightStroke['textRange']>
 type Menu = { x: number; y: number; segments?: Segment[]; id?: string }

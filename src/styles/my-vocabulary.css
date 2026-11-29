@@ -1,8 +1,8 @@
 /* Personal vocabulary uses the site's single crimson accent and viewport layout. */
 .my-vocabulary {
-  --my-vocab-accent: #b72f48;
-  --my-vocab-soft: #fcf1f3;
-  --my-vocab-border: #ebc8d0;
+  --my-vocab-accent: rgb(var(--ivy-primary-600-rgb) / 1);
+  --my-vocab-soft: rgb(var(--ivy-primary-100-rgb) / 1);
+  --my-vocab-border: rgb(var(--ivy-primary-300-rgb) / 1);
   --my-vocab-ink: var(--liquid-ink, #17202e);
   --my-vocab-muted: var(--liquid-muted, #596574);
   padding: 20px 32px 28px;

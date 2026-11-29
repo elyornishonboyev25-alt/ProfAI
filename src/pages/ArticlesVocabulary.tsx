@@ -34,9 +34,9 @@ export default function ArticlesVocabulary() {
                 </p>
               </div>
               <div className="articles-vocabulary-summary rounded-2xl border px-4 py-3 text-right shadow-sm">
-                <p className="text-xs font-semibold uppercase tracking-[0.16em] text-red-700"><UiText text={"Article Sets"} /></p>
+                <p className="text-xs font-semibold uppercase tracking-[0.16em] text-ivy-700"><UiText text={"Article Sets"} /></p>
                 <p className="mt-1 text-lg font-extrabold text-slate-900">{articles.length}  <UiText text={"articles"} /> </p>
-                <p className="text-sm font-semibold text-red-700"><CountUp value={totalTerms} />  <UiText text={"terms"} /> </p>
+                <p className="text-sm font-semibold text-ivy-700"><CountUp value={totalTerms} />  <UiText text={"terms"} /> </p>
               </div>
             </div>
           </section>
@@ -52,13 +52,13 @@ export default function ArticlesVocabulary() {
                 >
                   <ArticleCover article={article} variant="card" appearance="silver" className="h-32 w-full" />
                   <div className="flex flex-1 flex-col p-5">
-                    <span className="w-fit rounded-full border border-red-200 bg-red-50 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-[0.14em] text-red-700">
+                    <span className="w-fit rounded-full border border-ivy-200 bg-ivy-50 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-[0.14em] text-ivy-700">
                       {article.category}
                     </span>
                     <h2 className="mt-2 text-base font-black leading-snug text-slate-900 line-clamp-2">{article.title}</h2>
                     <div className="mt-auto flex items-center justify-between border-t border-slate-100 pt-3">
                       <span className="text-xs font-semibold text-slate-500">{article.vocabulary.length} <UiText text={"key terms"} /></span>
-                      <span className="inline-flex items-center gap-1 text-xs font-bold text-red-700 transition group-hover:gap-2">
+                      <span className="inline-flex items-center gap-1 text-xs font-bold text-ivy-700 transition group-hover:gap-2">
                         <Sparkles className="h-3.5 w-3.5" />  <UiText text={"Study set"} /> </span>
                     </div>
                   </div>

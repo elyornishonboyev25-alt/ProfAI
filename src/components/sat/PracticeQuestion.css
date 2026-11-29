@@ -28,7 +28,7 @@
 .practice-solution { overflow: hidden; border-top: 1px solid #d8e0eb; background: linear-gradient(135deg,#edf1f7,#e1e7f1); }
 .practice-solution-inner { max-width: 900px; margin: 0 auto; padding: 30px; }
 .practice-solution-heading { display: flex; align-items: center; gap: 12px; margin-bottom: 24px; }
-.practice-solution-heading>span { display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid #fff; border-radius: 14px; color: #bd2842; background: #ffffffb0; flex-shrink: 0; }
+.practice-solution-heading>span { display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid #fff; border-radius: 14px; color: rgb(var(--ivy-primary-600-rgb) / 1); background: #ffffffb0; flex-shrink: 0; }
 .practice-solution-heading small { color: #8790a4; letter-spacing: .1em; font-size: 9px; font-weight: 750; }
 .practice-solution-heading h4 { font-size: 18px; font-weight: 800; color: #273348; letter-spacing: -.025em; }
 .practice-solution-heading>strong { margin-left: auto; padding: 9px 12px; background: #ffffff9e; border: 1px solid #fff; border-radius: 10px; font-size: 12px; color: #246c52; }
@@ -71,7 +71,7 @@
 .practice-progress-summary { display:flex;align-items:center;gap:22px;padding:22px 24px;margin-bottom:24px;border:1px solid #fff;border-radius:19px;background:linear-gradient(135deg,#ffffffba,#e4eaf3b0);box-shadow:inset 0 1px 0 #fff; }
 .practice-progress-ring { position:relative;width:94px;height:94px;flex-shrink:0; }
 .practice-progress-ring svg { width:100%;height:100%;transform:rotate(-90deg);fill:none;stroke-width:6;stroke-linecap:round; }
-.practice-ring-track { stroke:#dbe2ed; }.practice-ring-value { stroke:#c52d43;transition:stroke-dashoffset .3s; }
+.practice-ring-track { stroke:#dbe2ed; }.practice-ring-value { stroke:rgb(var(--ivy-primary-600-rgb) / 1);transition:stroke-dashoffset .3s; }
 .practice-progress-ring>div { position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center; }
 .practice-progress-ring strong { color:#293750;font-size:23px;font-weight:800;letter-spacing:-.04em; }.practice-progress-ring small{font-size:12px;color:#8a95a8;margin-left:2px;font-weight:600; }.practice-progress-ring span{font-size:10px;color:#7b879c; }
 .practice-progress-copy { flex:1; }.practice-progress-copy h3{font-size:17px;font-weight:800;letter-spacing:-.025em;color:#2c3950; }.practice-progress-copy p{margin-top:5px;color:#7b879b;font-size:12px;line-height:1.7; }

@@ -1,4 +1,323 @@
 {
+  "No completed attempt yet.": {
+    "uz": "Hali yakunlangan urinish yo‘q.",
+    "ru": "Завершённых попыток пока нет."
+  },
+  "Retake test": {
+    "uz": "Testni qayta ishlash",
+    "ru": "Пройти тест заново"
+  },
+  "Configure test": {
+    "uz": "Testni sozlash",
+    "ru": "Настроить тест"
+  },
+  "Practice smarter, track your progress, and master the Digital SAT.": {
+    "uz": "Samarali mashq qiling, natijalaringizni kuzating va Digital SAT imtihoniga puxta tayyorlaning.",
+    "ru": "Занимайтесь эффективнее, отслеживайте прогресс и уверенно осваивайте Digital SAT."
+  },
+  "Test progress": {"uz": "Testlar bo‘yicha natijalar", "ru": "Прогресс тестов"},
+  "{{value1}}% completed": {"uz": "{{value1}}% bajarilgan", "ru": "Выполнено {{value1}}%"},
+  "Test type": {"uz": "Test turi", "ru": "Тип теста"},
+  "Sort": {"uz": "Saralash", "ru": "Сортировка"},
+  "Sort tests": {"uz": "Testlarni saralash", "ru": "Сортировать тесты"},
+  "Test number": {"uz": "Test raqami", "ru": "Номер теста"},
+  "Title": {"uz": "Nomi", "ru": "Название"},
+  "Filter tests": {"uz": "Testlarni filtrlash", "ru": "Фильтровать тесты"},
+  "All tests": {"uz": "Barcha testlar", "ru": "Все тесты"},
+  "Not completed": {"uz": "Bajarilmagan", "ru": "Не завершено"},
+  "Bookmarked only": {"uz": "Faqat saqlanganlar", "ru": "Только закладки"},
+  "Bookmark test": {"uz": "Testni saqlash", "ru": "Добавить тест в закладки"},
+  "Practice with real IELTS tests, build your skills, and track your progress.": {"uz": "Haqiqiy IELTS testlari bilan mashq qiling, ko‘nikmalaringizni rivojlantiring va natijalaringizni kuzating.", "ru": "Практикуйтесь на настоящих тестах IELTS, развивайте навыки и отслеживайте прогресс."},
+  "Search tests, parts, or skills...": {"uz": "Test, qism yoki ko‘nikmani qidirish...", "ru": "Поиск тестов, частей или навыков..."},
+  "Listening Tests": {"uz": "Listening testlari", "ru": "Тесты по аудированию"},
+  "Reading Tests": {"uz": "Reading testlari", "ru": "Тесты по чтению"},
+  "Writing Tests": {"uz": "Writing testlari", "ru": "Тесты по письму"},
+  "Speaking Tests": {"uz": "Speaking testlari", "ru": "Тесты по говорению"},
+  "Build understanding with complete academic reading tests.": {"uz": "To‘liq akademik o‘qish testlari bilan tushunish ko‘nikmangizni rivojlantiring.", "ru": "Развивайте понимание текста с полными академическими тестами по чтению."},
+  "Develop clear, confident answers for Task 1 and Task 2.": {"uz": "Task 1 va Task 2 uchun aniq va ishonchli javoblar yozishni o‘rganing.", "ru": "Учитесь давать чёткие и уверенные ответы на задания Task 1 и Task 2."},
+  "Practice your fluency, pronunciation, and confidence.": {"uz": "Ravon nutq, talaffuz va ishonch ustida mashq qiling.", "ru": "Развивайте беглость речи, произношение и уверенность."},
+  "Your streak is saved. Active days add to it; missed days never reset it.": {
+    "uz": "Streakingiz saqlanadi. Har bir faol kun unga qo‘shiladi, o‘tkazib yuborilgan kunlar uni kamaytirmaydi.",
+    "ru": "Ваш стрик сохранён. Каждый активный день добавляется к нему, пропущенные дни его не сбрасывают."
+  },
+  "Your streak is saved. Practice today to add another day.": {
+    "uz": "Streakingiz saqlangan. Yana bir kun qo‘shish uchun bugun mashq qiling.",
+    "ru": "Ваш стрик сохранён. Занимайтесь сегодня, чтобы добавить ещё один день."
+  },
+  "Progress and teacher insights": {
+    "uz": "O‘sish grafigi va o‘qituvchi tahlili",
+    "ru": "График прогресса и рекомендации"
+  },
+  "Practice accuracy": {
+    "uz": "Mashq aniqligi",
+    "ru": "Точность практики"
+  },
+  "Passage": {
+    "uz": "Matn",
+    "ru": "Текст"
+  },
+  "Test history": {
+    "uz": "Testlar tarixi",
+    "ru": "История тестов"
+  },
+  "Part practice": {
+    "uz": "Part mashqi",
+    "ru": "Практика раздела"
+  },
+  "Hide part results": {
+    "uz": "Partlar natijalarini yashirish",
+    "ru": "Скрыть результаты разделов"
+  },
+  "Show part results": {
+    "uz": "Partlar natijalarini ko‘rish",
+    "ru": "Показать результаты разделов"
+  },
+  "Part results": {
+    "uz": "Partlar natijalari",
+    "ru": "Результаты разделов"
+  },
+  "Part breakdown was not recorded for this attempt.": {
+    "uz": "Bu urinish uchun partlar tafsiloti saqlanmagan.",
+    "ru": "Для этой попытки результаты по разделам не сохранены."
+  },
+  "Normalized average": {
+    "uz": "Shkalaga nisbatan o‘rtacha natija",
+    "ru": "Нормализованное среднее"
+  },
+  "Exam not set": {
+    "uz": "Imtihon tanlanmagan",
+    "ru": "Экзамен не выбран"
+  },
+  "Time not recorded": {
+    "uz": "Vaqt qayd etilmagan",
+    "ru": "Время не записано"
+  },
+  "Show less": {
+    "uz": "Kamroq ko‘rsatish",
+    "ru": "Показать меньше"
+  },
+  "Show all assignments": {
+    "uz": "Barcha topshiriqlarni ko‘rsatish",
+    "ru": "Показать все задания"
+  },
+  "No recorded tests": {
+    "uz": "Hali test qayd etilmagan",
+    "ru": "Тесты ещё не записаны"
+  },
+  "No verified scores yet": {
+    "uz": "Hali tasdiqlangan ball yo‘q",
+    "ru": "Подтверждённых оценок пока нет"
+  },
+  "No test in 14+ days": {
+    "uz": "14 kundan ortiq test bajarmagan",
+    "ru": "Нет тестов более 14 дней"
+  },
+  "No test in 7+ days": {
+    "uz": "7 kundan ortiq test bajarmagan",
+    "ru": "Нет тестов более 7 дней"
+  },
+  "Scores declined in comparable tests": {
+    "uz": "Bir xil testlardagi ballar pasaygan",
+    "ru": "Баллы в сопоставимых тестах снизились"
+  },
+  "Recent scores are lower": {
+    "uz": "Oxirgi ballar pasaygan",
+    "ru": "Последние баллы стали ниже"
+  },
+  "Recent test activity": {
+    "uz": "Yaqinda test bajargan",
+    "ru": "Недавно пройден тест"
+  },
+  "Latest test": {
+    "uz": "Oxirgi test",
+    "ru": "Последний тест"
+  },
+  "Assessment activity": {
+    "uz": "Testlar faolligi",
+    "ru": "Активность тестирования"
+  },
+  "{{count}} verified scores": {
+    "uz": "{{count}} ta baholangan natija",
+    "ru": "Оценённых результатов: {{count}}"
+  },
+  "{{count}} without verified scores": {
+    "uz": "{{count}} ta natijaning bahosi tasdiqlanmagan",
+    "ru": "Без подтверждённой оценки: {{count}}"
+  },
+  "No assignments": {
+    "uz": "Topshiriqlar berilmagan",
+    "ru": "Заданий нет"
+  },
+  "Profile score": {
+    "uz": "Profilda kiritilgan ball",
+    "ru": "Балл из профиля"
+  },
+  "Combined sections": {
+    "uz": "Alohida bo‘limlar yig‘indisi",
+    "ru": "Сумма отдельных разделов"
+  },
+  "Four-skill estimate": {
+    "uz": "4 bo‘lim asosidagi taxminiy ball",
+    "ru": "Оценка по четырём навыкам"
+  },
+  "Overall not available": {
+    "uz": "Umumiy ball hali mavjud emas",
+    "ru": "Общий балл пока недоступен"
+  },
+  "{{count}} of 4 skills recorded": {
+    "uz": "4 bo‘limdan {{count}} tasi baholangan",
+    "ru": "Оценено навыков: {{count}} из 4"
+  },
+  "Estimated": {
+    "uz": "Taxminiy",
+    "ru": "Приблизительно"
+  },
+  "Verified results from one section and one score scale. Unverified scores are excluded.": {
+    "uz": "Bir xil bo‘lim va ball shkalasidagi baholangan natijalar. Tasdiqlanmagan ballar hisobga olinmaydi.",
+    "ru": "Оценённые результаты одного раздела в одной шкале. Неподтверждённые баллы исключены."
+  },
+  "Showing {{shown}} of {{total}} comparable results": {
+    "uz": "{{total}} ta solishtiriladigan natijadan {{shown}} tasi ko‘rsatilgan",
+    "ru": "Показано {{shown}} из {{total}} сопоставимых результатов"
+  },
+  "Practice percentage": {
+    "uz": "Mashq natijasi, foizda",
+    "ru": "Процент за практику"
+  },
+  "Baseline": {
+    "uz": "Boshlang‘ich natija",
+    "ru": "Исходный результат"
+  },
+  "Search test history": {
+    "uz": "Testlar tarixidan qidirish",
+    "ru": "Поиск в истории тестов"
+  },
+  "Search tests...": {
+    "uz": "Testlarni qidirish...",
+    "ru": "Поиск тестов..."
+  },
+  "Filter result exam": {
+    "uz": "Natijalarni imtihon bo‘yicha filtrlash",
+    "ru": "Фильтр результатов по экзамену"
+  },
+  "Untimed": {
+    "uz": "Vaqt qayd etilmagan",
+    "ru": "Время не записано"
+  },
+  "See each learner’s latest test, score and next step. IELTS and SAT stay on their own scales.": {
+    "uz": "Har bir o‘quvchining oxirgi testi, bali va keyingi qadamini kuzating. IELTS va SAT natijalari o‘z shkalasida ko‘rsatiladi.",
+    "ru": "Последний тест, балл и следующий шаг каждого ученика. Результаты IELTS и SAT показаны в своих шкалах."
+  },
+  "Search name, nickname or email": {
+    "uz": "Ism, taxallus yoki email bo‘yicha qidirish",
+    "ru": "Поиск по имени, нику или почте"
+  },
+  "Groups could not be loaded.": {
+    "uz": "Guruhlarni yuklab bo‘lmadi.",
+    "ru": "Не удалось загрузить группы."
+  },
+  "Exam scores": {
+    "uz": "Imtihon ballari",
+    "ru": "Баллы экзаменов"
+  },
+  "{{count}} saved attempts": {
+    "uz": "{{count}} ta saqlangan urinish",
+    "ru": "Сохранённых попыток: {{count}}"
+  },
+  "View progress": {
+    "uz": "Batafsil ko‘rish",
+    "ru": "Подробнее"
+  },
+  "{{start}}–{{end}} of {{total}} students": {
+    "uz": "{{total}} o‘quvchidan {{start}}–{{end}}",
+    "ru": "Ученики {{start}}–{{end}} из {{total}}"
+  },
+  "Students per page": {
+    "uz": "Sahifadagi o‘quvchilar soni",
+    "ru": "Учеников на странице"
+  },
+  "{{count}} per page": {
+    "uz": "Sahifada {{count}} ta",
+    "ru": "По {{count}} на странице"
+  },
+  "Only verified scores affect progress. Profile scores, section estimates and practice percentages are labelled separately.": {
+    "uz": "O‘sish faqat baholangan natijalar asosida hisoblanadi. Profildagi ballar, bo‘limlar asosidagi taxminlar va mashq foizlari alohida belgilangan.",
+    "ru": "Прогресс рассчитывается по оценённым результатам. Баллы из профиля, оценки по разделам и проценты за практику помечены отдельно."
+  },
+  "Awaiting assessment": {
+    "uz": "Baholash kutilmoqda",
+    "ru": "Ожидает оценки"
+  },
+  "Score unverified": {
+    "uz": "Ball tasdiqlanmagan",
+    "ru": "Балл не подтверждён"
+  },
+  "Progress": {
+    "uz": "O‘sish",
+    "ru": "Прогресс"
+  },
+  "More performance data is needed": {
+    "uz": "Tahlil uchun ko‘proq natija kerak",
+    "ru": "Нужно больше результатов"
+  },
+  "A baseline is recorded": {
+    "uz": "Boshlang‘ich natija saqlangan",
+    "ru": "Исходный результат сохранён"
+  },
+  "Saved submissions need verified scores before progress can be measured.": {
+    "uz": "O‘sishni hisoblash uchun saqlangan ishlarning baholari tasdiqlanishi kerak.",
+    "ru": "Для измерения прогресса сохранённым работам нужны подтверждённые оценки."
+  },
+  "Assign a diagnostic IELTS or SAT test to establish this student’s baseline.": {
+    "uz": "O‘quvchining boshlang‘ich darajasini aniqlash uchun IELTS yoki SAT diagnostik testini bering.",
+    "ru": "Назначьте диагностический тест IELTS или SAT, чтобы определить исходный уровень."
+  },
+  "Repeat the same exam section on the same score scale to measure growth. A single result cannot establish a trend.": {
+    "uz": "O‘sishni aniqlash uchun bir xil bo‘limni bir xil ball shkalasida yana bajaring. Bitta natija o‘sishni aniqlash uchun yetarli emas.",
+    "ru": "Для измерения прогресса повторите тот же раздел в той же шкале. Одного результата недостаточно для определения тенденции."
+  },
+  "Complete a full diagnostic test": {
+    "uz": "To‘liq diagnostik testni bajaring",
+    "ru": "Пройдите полный диагностический тест"
+  },
+  "Set a target score and exam date": {
+    "uz": "Maqsadli ball va imtihon sanasini belgilang",
+    "ru": "Укажите целевой балл и дату экзамена"
+  },
+  "Complete one timed practice and review every error": {
+    "uz": "Bitta mashqni vaqt bilan bajaring va barcha xatolarni tahlil qiling",
+    "ru": "Выполните практику на время и разберите каждую ошибку"
+  },
+  "Focus the next 7 days on {{skill}}": {
+    "uz": "Keyingi 7 kun {{skill}} bo‘limiga e’tibor qarating",
+    "ru": "В ближайшие 7 дней сосредоточьтесь на {{skill}}"
+  },
+  "Growth is {{growth}} percentage points across comparable sections. IELTS and SAT scores are kept on their own scales; unverified scores are excluded.": {
+    "uz": "Solishtiriladigan bo‘limlar bo‘yicha o‘sish: {{growth}} foiz punkti. IELTS va SAT o‘z shkalasida hisoblanadi; tasdiqlanmagan ballar kiritilmaydi.",
+    "ru": "Изменение по сопоставимым разделам: {{growth}} процентных пункта. IELTS и SAT остаются в своих шкалах; неподтверждённые баллы исключены."
+  },
+  "Momentum is building": {
+    "uz": "Natijalar yaxshilanmoqda",
+    "ru": "Результаты улучшаются"
+  },
+  "Early intervention recommended": {
+    "uz": "Qo‘shimcha yordam tavsiya etiladi",
+    "ru": "Рекомендуется дополнительная помощь"
+  },
+  "Performance is stable": {
+    "uz": "Natijalar barqaror",
+    "ru": "Результаты стабильны"
+  },
+  "Start speaking now": {
+    "uz": "Hozir gapirishni boshlash",
+    "ru": "Начать говорить сейчас"
+  },
+  "Your audio is being recorded. The full transcript appears after you finish.": {
+    "uz": "Ovozingiz yozib olinmoqda. To‘liq matn javobni tugatganingizdan keyin ko‘rinadi.",
+    "ru": "Ваш голос записывается. Полный текст появится после завершения ответа."
+  },
+  "days to go": { "uz": "kun qoldi", "ru": "дней осталось" },
+  "Current": { "uz": "Hozirgi", "ru": "Текущий" },
   "Preparing your improved answer...": { "uz": "Javobingizning yaxshilangan varianti tayyorlanmoqda...", "ru": "Готовим улучшенный вариант вашего ответа..." },
   "Could not load this profile.": { "uz": "Profil ma’lumotlarini yuklab bo‘lmadi.", "ru": "Не удалось загрузить профиль." },
   "All matches": { "uz": "Barcha natijalar", "ru": "Все результаты" },
@@ -9951,6 +10270,10 @@
     "uz": "Sanani o‘zgartirish",
     "ru": "Изменить дату"
   },
+  "Open discussion for {{value1}}": {
+    "uz": "{{value1}} muhokamasini ochish",
+    "ru": "Открыть обсуждение: {{value1}}"
+  },
   "Set exam date": {
     "uz": "Imtihon sanasini belgilash",
     "ru": "Указать дату экзамена"
@@ -9962,5 +10285,129 @@
   "Your results could not be saved. Free up browser storage, then try again.": {
     "uz": "Natijalaringizni saqlab bo‘lmadi. Brauzer xotirasidan joy bo‘shatib, qayta urinib ko‘ring.",
     "ru": "Не удалось сохранить результаты. Освободите место в хранилище браузера и попробуйте снова."
+  },
+  "Select all": {
+    "uz": "Barchasini tanlash",
+    "ru": "\u0412\u044b\u0431\u0440\u0430\u0442\u044c \u0432\u0441\u0451"
+  },
+  "Answers submit automatically when time expires.": {
+    "uz": "Vaqt tugaganda javoblar avtomatik topshiriladi.",
+    "ru": "\u041f\u043e \u0438\u0441\u0442\u0435\u0447\u0435\u043d\u0438\u0438 \u0432\u0440\u0435\u043c\u0435\u043d\u0438 \u043e\u0442\u0432\u0435\u0442\u044b \u043e\u0442\u043f\u0440\u0430\u0432\u043b\u044f\u044e\u0442\u0441\u044f \u0430\u0432\u0442\u043e\u043c\u0430\u0442\u0438\u0447\u0435\u0441\u043a\u0438."
+  },
+  "Preparing\u2026": {
+    "uz": "Tayyorlanmoqda\u2026",
+    "ru": "\u041f\u043e\u0434\u0433\u043e\u0442\u043e\u0432\u043a\u0430\u2026"
+  },
+  "Make this session yours": {
+    "uz": "Mashg\u2018ulotni sozlang",
+    "ru": "\u041d\u0430\u0441\u0442\u0440\u043e\u0439\u0442\u0435 \u0437\u0430\u043d\u044f\u0442\u0438\u0435"
+  },
+  "Ready for your simulation?": {
+    "uz": "Sinovga tayyormisiz?",
+    "ru": "\u0413\u043e\u0442\u043e\u0432\u044b \u043a \u043f\u0440\u043e\u0431\u043d\u043e\u043c\u0443 \u044d\u043a\u0437\u0430\u043c\u0435\u043d\u0443?"
+  },
+  "Choose your parts": {
+    "uz": "Qismlarni tanlang",
+    "ru": "\u0412\u044b\u0431\u0435\u0440\u0438\u0442\u0435 \u0447\u0430\u0441\u0442\u0438"
+  },
+  "Choose your passages": {
+    "uz": "Matnlarni tanlang",
+    "ru": "\u0412\u044b\u0431\u0435\u0440\u0438\u0442\u0435 \u0442\u0435\u043a\u0441\u0442\u044b"
+  },
+  "Focus on one, or practise the full test.": {
+    "uz": "Bitta qismni yoki butun testni bajaring.",
+    "ru": "\u041e\u0442\u0440\u0430\u0431\u043e\u0442\u0430\u0439\u0442\u0435 \u043e\u0434\u043d\u0443 \u0447\u0430\u0441\u0442\u044c \u0438\u043b\u0438 \u043f\u0440\u043e\u0439\u0434\u0438\u0442\u0435 \u0432\u0435\u0441\u044c \u0442\u0435\u0441\u0442."
+  },
+  "Set your pace": {
+    "uz": "Vaqtni belgilang",
+    "ru": "\u0412\u044b\u0431\u0435\u0440\u0438\u0442\u0435 \u0441\u0432\u043e\u0439 \u0442\u0435\u043c\u043f"
+  },
+  "Timing follows your selected audio.": {
+    "uz": "Vaqt tanlangan audio davomiyligiga mos bo\u2018ladi.",
+    "ru": "\u0412\u0440\u0435\u043c\u044f \u0437\u0430\u0432\u0438\u0441\u0438\u0442 \u043e\u0442 \u0432\u044b\u0431\u0440\u0430\u043d\u043d\u044b\u0445 \u0430\u0443\u0434\u0438\u043e\u0437\u0430\u043f\u0438\u0441\u0435\u0439."
+  },
+  "Choose a time limit that works for you.": {
+    "uz": "O\u2018zingizga qulay vaqt chegarasini belgilang.",
+    "ru": "\u0423\u0441\u0442\u0430\u043d\u043e\u0432\u0438\u0442\u0435 \u0443\u0434\u043e\u0431\u043d\u043e\u0435 \u043e\u0433\u0440\u0430\u043d\u0438\u0447\u0435\u043d\u0438\u0435 \u043f\u043e \u0432\u0440\u0435\u043c\u0435\u043d\u0438."
+  },
+  "Official IELTS timing applies.": {
+    "uz": "IELTS rasmiy vaqt chegarasi qo\u2018llanadi.",
+    "ru": "\u0414\u0435\u0439\u0441\u0442\u0432\u0443\u0435\u0442 \u043e\u0444\u0438\u0446\u0438\u0430\u043b\u044c\u043d\u044b\u0439 \u0440\u0435\u0433\u043b\u0430\u043c\u0435\u043d\u0442 IELTS."
+  },
+  "Session timing": {
+    "uz": "Mashg\u2018ulot vaqti",
+    "ru": "\u0412\u0440\u0435\u043c\u044f \u0437\u0430\u043d\u044f\u0442\u0438\u044f"
+  },
+  "Timed practice": {
+    "uz": "Vaqt bilan mashq",
+    "ru": "\u041f\u0440\u0430\u043a\u0442\u0438\u043a\u0430 \u0441 \u0442\u0430\u0439\u043c\u0435\u0440\u043e\u043c"
+  },
+  "A focused session with a countdown": {
+    "uz": "Taymer bilan diqqatni jamlab mashq qiling",
+    "ru": "\u0421\u043e\u0441\u0440\u0435\u0434\u043e\u0442\u043e\u0447\u0435\u043d\u043d\u0430\u044f \u0440\u0430\u0431\u043e\u0442\u0430 \u0441 \u043e\u0431\u0440\u0430\u0442\u043d\u044b\u043c \u043e\u0442\u0441\u0447\u0451\u0442\u043e\u043c"
+  },
+  "Take your time to understand each answer": {
+    "uz": "Har bir javobni shoshilmay tushunib oling",
+    "ru": "\u0420\u0430\u0437\u0431\u0435\u0440\u0438\u0442\u0435\u0441\u044c \u0432 \u043a\u0430\u0436\u0434\u043e\u043c \u043e\u0442\u0432\u0435\u0442\u0435 \u0431\u0435\u0437 \u0441\u043f\u0435\u0448\u043a\u0438"
+  },
+  "Original audio + answer review": {
+    "uz": "Asl audio va javoblarni tekshirish",
+    "ru": "\u041e\u0440\u0438\u0433\u0438\u043d\u0430\u043b\u044c\u043d\u043e\u0435 \u0430\u0443\u0434\u0438\u043e \u0438 \u043f\u0440\u043e\u0432\u0435\u0440\u043a\u0430 \u043e\u0442\u0432\u0435\u0442\u043e\u0432"
+  },
+  "Your 2-minute answer review begins after the final audio track ends.": {
+    "uz": "Oxirgi audio tugagach, javoblarni tekshirish uchun 2 daqiqa beriladi.",
+    "ru": "\u041f\u043e\u0441\u043b\u0435 \u043f\u043e\u0441\u043b\u0435\u0434\u043d\u0435\u0439 \u0430\u0443\u0434\u0438\u043e\u0437\u0430\u043f\u0438\u0441\u0438 \u0443 \u0432\u0430\u0441 \u0431\u0443\u0434\u0435\u0442 2 \u043c\u0438\u043d\u0443\u0442\u044b \u043d\u0430 \u043f\u0440\u043e\u0432\u0435\u0440\u043a\u0443 \u043e\u0442\u0432\u0435\u0442\u043e\u0432."
+  },
+  "Get word explanations as you practise": {
+    "uz": "Mashq davomida so\u2018zlar izohini oling",
+    "ru": "\u041f\u043e\u043b\u0443\u0447\u0430\u0439\u0442\u0435 \u043e\u0431\u044a\u044f\u0441\u043d\u0435\u043d\u0438\u044f \u0441\u043b\u043e\u0432 \u0432\u043e \u0432\u0440\u0435\u043c\u044f \u043f\u0440\u0430\u043a\u0442\u0438\u043a\u0438"
+  },
+  "Your session summary": {
+    "uz": "Mashg\u2018ulot xulosasi",
+    "ru": "\u041f\u0430\u0440\u0430\u043c\u0435\u0442\u0440\u044b \u0437\u0430\u043d\u044f\u0442\u0438\u044f"
+  },
+  "Your session": {
+    "uz": "Mashg\u2018ulotingiz",
+    "ru": "\u0412\u0430\u0448\u0435 \u0437\u0430\u043d\u044f\u0442\u0438\u0435"
+  },
+  "Audio-led": {
+    "uz": "Audio bo\u2018yicha",
+    "ru": "\u041f\u043e \u0430\u0443\u0434\u0438\u043e"
+  },
+  "At your pace": {
+    "uz": "O\u2018z sur\u2019atingizda",
+    "ru": "\u0412 \u0441\u0432\u043e\u0451\u043c \u0442\u0435\u043c\u043f\u0435"
+  },
+  "Your progress is saved as you go. Return whenever you\u2019re ready.": {
+    "uz": "Natijalaringiz saqlanib boradi. Istalgan vaqtda davom eting.",
+    "ru": "\u0412\u0430\u0448 \u043f\u0440\u043e\u0433\u0440\u0435\u0441\u0441 \u0441\u043e\u0445\u0440\u0430\u043d\u044f\u0435\u0442\u0441\u044f. \u041f\u0440\u043e\u0434\u043e\u043b\u0436\u0430\u0439\u0442\u0435 \u0432 \u0443\u0434\u043e\u0431\u043d\u043e\u0435 \u0432\u0440\u0435\u043c\u044f."
+  },
+  "Your answers are saved throughout the test.": {
+    "uz": "Javoblaringiz test davomida saqlanib boradi.",
+    "ru": "\u041e\u0442\u0432\u0435\u0442\u044b \u0441\u043e\u0445\u0440\u0430\u043d\u044f\u044e\u0442\u0441\u044f \u0432 \u0442\u0435\u0447\u0435\u043d\u0438\u0435 \u0432\u0441\u0435\u0433\u043e \u0442\u0435\u0441\u0442\u0430."
+  },
+  "Your session starts when you are ready.": {
+    "uz": "Mashg\u2018ulotni tayyor bo\u2018lganingizda boshlang.",
+    "ru": "\u041d\u0430\u0447\u043d\u0438\u0442\u0435 \u0437\u0430\u043d\u044f\u0442\u0438\u0435, \u043a\u043e\u0433\u0434\u0430 \u0431\u0443\u0434\u0435\u0442\u0435 \u0433\u043e\u0442\u043e\u0432\u044b."
+  },
+  "Reading practice time in minutes": {
+    "uz": "Reading mashg\u2018uloti vaqti, daqiqada",
+    "ru": "\u0412\u0440\u0435\u043c\u044f \u043f\u0440\u0430\u043a\u0442\u0438\u043a\u0438 Reading \u0432 \u043c\u0438\u043d\u0443\u0442\u0430\u0445"
+  },
+  "Enter a whole number from 5 to 180 minutes.": {
+    "uz": "5 dan 180 gacha butun daqiqa kiriting.",
+    "ru": "\u0412\u0432\u0435\u0434\u0438\u0442\u0435 \u0446\u0435\u043b\u043e\u0435 \u0447\u0438\u0441\u043b\u043e \u043e\u0442 5 \u0434\u043e 180 \u043c\u0438\u043d\u0443\u0442."
+  },
+  "Test status": {
+    "uz": "Test holati",
+    "ru": "\u0421\u0442\u0430\u0442\u0443\u0441 \u0442\u0435\u0441\u0442\u0430"
+  },
+  "Practice content": {
+    "uz": "Mashq tarkibi",
+    "ru": "\u0421\u043e\u0434\u0435\u0440\u0436\u0430\u043d\u0438\u0435 \u043f\u0440\u0430\u043a\u0442\u0438\u043a\u0438"
+  },
+  "In Progress": {
+    "uz": "Jarayonda",
+    "ru": "\u0412 \u043f\u0440\u043e\u0446\u0435\u0441\u0441\u0435"
   }
 }

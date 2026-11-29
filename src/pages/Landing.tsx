@@ -6,7 +6,7 @@ import { useNavigate } from 'react-router-dom'
 import Lenis from 'lenis'
 import 'lenis/dist/lenis.css'
 import { useTranslation } from 'react-i18next'
-import { ArrowRight, ArrowUpRight, Check, ChevronDown, Flame, Menu, Send, ShieldCheck, Sparkles, Target, X } from 'lucide-react'
+import { ArrowRight, ArrowUpRight, Check, ChevronDown, Menu, Send, ShieldCheck, Sparkles, X } from 'lucide-react'
 import { BrandLogo } from '@/components/brand/BrandLogo'
 import LanguageSelector from '@/components/layout/LanguageSelector'
 import GoogleOneTap from '@/components/auth/GoogleOneTap'
@@ -83,6 +83,10 @@ function Hero({ onStart, onExplore }: { onStart: () => void; onExplore: () => vo
   const rise = (delay: number) => reducedMotion ? {} : { initial: { opacity: 0, y: 26 }, animate: { opacity: 1, y: 0 }, transition: { duration: .8, delay, ease: EASE } }
   return <Screen id="top" label={t(['Home', 'Bosh sahifa', 'Главная'])} className="lx-hero">
     <div className="lx-hero-grid">
+      <picture className="lx-hero-scene" aria-hidden="true">
+        <source media="(max-width: 640px)" srcSet="/assets/landing/penguin-mountain-hero-960.jpg" />
+        <img src="/assets/landing/penguin-mountain-hero.jpg" alt="" width={1672} height={941} loading="eager" fetchPriority="high" decoding="async" draggable={false} />
+      </picture>
       <div className="lx-hero-copy">
         <motion.span className="lx-kicker lx-kicker-spaced" {...rise(0)}>{t(['PREPARE WITH PURPOSE', 'MAQSAD BILAN TAYYORLANING', 'ГОТОВЬТЕСЬ С ЦЕЛЬЮ'])}</motion.span>
         <motion.h1 {...rise(.08)}>{t(['Your next score.', 'Keyingi balingiz.', 'Ваш следующий балл.'])}<br />{t(['Your next', 'Keyingi', 'Ваша следующая'])} <em>{t(['chapter.', 'bosqichingiz.', 'глава.'])}</em></motion.h1>
@@ -97,12 +101,6 @@ function Hero({ onStart, onExplore }: { onStart: () => void; onExplore: () => vo
           <span><Check size={15} /> {t(['Free plan · $0', 'Bepul tarif · $0', 'Бесплатный тариф · $0'])}</span>
         </motion.div>
       </div>
-      <motion.div className="lx-hero-stage" initial={reducedMotion ? false : { opacity: 0, rotateY: -18, rotateX: 8, y: 50 }} animate={{ opacity: 1, rotateY: -6, rotateX: 3, y: 0 }} transition={{ duration: 1.1, delay: .15, ease: EASE }}>
-        <BrowserFrame src="/assets/landing/dashboard-ivygoo-v2.jpg" alt={t(['Ivygoo learning dashboard', 'Ivygoo boshqaruv paneli', 'Панель Ivygoo'])} address="ivygoo.com/dashboard" eager />
-        <div className="lx-float lx-float-a"><Target size={17} /><span><small>{t(['Target score', 'Maqsadli ball', 'Целевой балл'])}</small><strong>IELTS 8.5</strong></span></div>
-        <div className="lx-float lx-float-b"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="18" /><circle cx="22" cy="22" r="18" pathLength="100" strokeDasharray="93 100" /></svg><span><strong>93%</strong><small>{t(['Toward target', 'Maqsad sari', 'К цели'])}</small></span></div>
-        <div className="lx-float lx-float-c"><Flame size={17} /><span><strong>46</strong><small>{t(['day streak', 'kunlik seriya', 'дней подряд'])}</small></span></div>
-      </motion.div>
     </div>
     <div className="lx-exam-cards">
       {[

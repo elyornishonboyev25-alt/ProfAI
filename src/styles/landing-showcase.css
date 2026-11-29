@@ -105,8 +105,12 @@
 
 /* Hero */
 .lx-hero { justify-content: flex-start; gap: clamp(16px, 2.4vh, 28px); padding-top: clamp(96px, 11.6vh, 120px); padding-bottom: 28px; }
-.lx-hero-grid { display: grid; grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr); align-items: center; gap: clamp(24px, 4vw, 64px); width: min(1320px, 100%); margin: 0 auto; }
-.lx-hero-copy { min-width: 0; }
+.lx-hero-grid { position: relative; isolation: isolate; display: flex; align-items: center; min-height: max(clamp(460px, 58svh, 650px), calc(44vw - 156px)); width: min(1320px, 100%); margin: 0 auto; }
+/* Keep the photograph behind live text; the penguin and mountain remain unobstructed on the right. */
+.lx-hero-scene { position: absolute; z-index: -1; inset: -120px calc(50% - 50vw) -36px; pointer-events: none; overflow: hidden; background: #e9eef5; }
+.lx-hero-scene img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 28%; }
+.lx-hero-scene::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(248, 250, 253, .74), rgba(248, 250, 253, .4) 32%, transparent 58%), linear-gradient(0deg, #e9ebef, transparent 14%); }
+.lx-hero-copy { min-width: 0; width: 53%; padding: 20px 0 28px; }
 .lx-hero h1 { margin: clamp(14px, 2.4vh, 26px) 0 0; font-size: clamp(40px, min(5.1vw, 8.4vh), 82px); font-weight: 750; line-height: .98; letter-spacing: -.048em; }
 .lx-hero h1 em, .lx-section-head h2 em { font-style: normal; background: linear-gradient(120deg, #a30d24 0%, #d3132f 45%, #ef3d57 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .lx-hero-copy > p { max-width: 560px; margin: clamp(16px, 2.4vh, 24px) 0 0; color: #3f4651; font-size: clamp(17px, 1.45vw, 22px); line-height: 1.5; }
@@ -114,10 +118,7 @@
 .lx-hero-trust { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: clamp(14px, 2.4vh, 24px); }
 .lx-hero-trust span { display: inline-flex; align-items: center; gap: 6px; color: #4a515d; font-size: 13px; font-weight: 600; }
 .lx-hero-trust svg { color: var(--lx-red); }
-.lx-hero-grid, .lx-feature-grid { perspective: 2000px; }
-.lx-hero-stage { position: relative; justify-self: center; width: 100%; max-width: max(420px, calc((100svh - 470px) * 1.45)); transform-style: preserve-3d; }
-.lx-hero-stage .lx-browser { box-shadow: 0 50px 90px -30px rgba(25, 32, 46, .45), 0 0 0 1px rgba(255, 255, 255, .7), inset 0 1px 0 #fff; }
-.lx-hero-stage::after { content: ''; position: absolute; z-index: -1; left: 6%; right: 6%; bottom: -26px; height: 60px; border-radius: 50%; background: radial-gradient(ellipse, rgba(211, 19, 47, .38), transparent 70%); filter: blur(18px); }
+.lx-feature-grid { perspective: 2000px; }
 
 .lx-browser { position: relative; overflow: hidden; border: 1px solid rgba(255, 255, 255, .92); border-radius: 18px; background: linear-gradient(150deg, rgba(255, 255, 255, .9), rgba(224, 228, 234, .75)); box-shadow: var(--lx-shadow); }
 .lx-browser-bar { display: flex; align-items: center; gap: 7px; height: 34px; padding: 0 14px; border-bottom: 1px solid rgba(124, 132, 146, .18); background: linear-gradient(180deg, rgba(255, 255, 255, .9), rgba(236, 238, 242, .8)); }
@@ -312,8 +313,12 @@
 @media (max-width: 900px) {
   .lx-screen { min-height: auto; padding-top: 96px; padding-bottom: 56px; }
   .lx-hero { min-height: 100svh; }
-  .lx-hero-grid, .lx-feature-grid, .lx-feature.is-flipped .lx-feature-grid, .lx-faq { grid-template-columns: minmax(0, 1fr); }
-  .lx-hero-stage { margin: 8px 6px 18px; }
+  .lx-hero-grid { flex-direction: column; align-items: stretch; min-height: 0; }
+  .lx-hero-copy { width: 100%; max-width: 650px; padding: 12px 0 0; }
+  .lx-hero-scene { position: relative; z-index: 0; order: 1; inset: auto; width: calc(100% + 2 * var(--lx-gutter)); height: clamp(300px, 48vw, 430px); margin: 0 calc(-1 * var(--lx-gutter)) -18px; }
+  .lx-hero-scene img { object-position: right center; }
+  .lx-hero-scene::after { background: linear-gradient(180deg, #e9ebef, transparent 18%), linear-gradient(0deg, #e9ebef, transparent 15%); }
+  .lx-feature-grid, .lx-feature.is-flipped .lx-feature-grid, .lx-faq { grid-template-columns: minmax(0, 1fr); }
   .lx-exam-cards { grid-template-columns: minmax(0, 1fr); }
   .lx-feature.is-flipped .lx-feature-copy { order: 0; }
   .lx-feature-number { display: none; }
@@ -337,6 +342,7 @@
   .lx-language, .lx-signin, .lx-nav-actions > .lx-btn-small { display: none; }
   .lx-screen { padding-left: 16px; padding-right: 16px; }
   .lx-hero h1 { font-size: clamp(38px, 11vw, 52px); }
+  .lx-hero-scene { width: calc(100% + 32px); margin-inline: -16px; }
   .lx-hero-actions .lx-btn { flex: 1 1 100%; }
   .lx-float { gap: 6px; padding: 6px 10px; border-radius: 11px; }
   .lx-float small { font-size: 9.5px; }

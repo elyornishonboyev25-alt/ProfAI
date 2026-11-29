@@ -10,7 +10,6 @@ import {
   CircleDashed,
   Flag,
   Lightbulb,
-  MessageSquareText,
   X,
   XCircle,
 } from 'lucide-react'
@@ -151,7 +150,6 @@ export default function SATQuestionModal({
   modules,
   onIndexChange,
   onClose,
-  onDiscuss,
 }: {
   questions: SATQuestion[]
   index: number
@@ -159,7 +157,6 @@ export default function SATQuestionModal({
   modules: SATModule[]
   onIndexChange: (next: number) => void
   onClose: () => void
-  onDiscuss?: (question: SATQuestion) => void
 }) {
   const { c: uiCopy } = useCopy()
   const dialogRef = useRef<HTMLDivElement>(null)
@@ -265,10 +262,6 @@ export default function SATQuestionModal({
             <strong>
               {index + 1} <span>/ {questions.length}</span>
             </strong>
-            {onDiscuss && <button type="button" className="sqm-discuss" onClick={() => onDiscuss(question)}>
-              <MessageSquareText size={15} />
-              <UiText text={"Discuss"} />
-            </button>}
           </div>
           <button
             type="button"

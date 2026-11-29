@@ -1,6 +1,6 @@
 import { useContext, useEffect, useMemo, useState } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
-import { ArrowRight, BarChart3, Bookmark, BookOpen, Check, Clock3, Headphones, Layers3, Mic2, PenLine, Play, RotateCcw, Search, SlidersHorizontal, Sparkles, Trophy } from 'lucide-react'
+import { ArrowRight, BarChart3, Bookmark, BookOpen, Check, Clock3, Headphones, Layers3, Mic2, PenLine, Play, Search, SlidersHorizontal, Sparkles, Trophy } from 'lucide-react'
 import UiText from '@/components/common/UiText'
 import StudyAccessChip from '@/features/billing/StudyAccessChip'
 import { isFreeStudyResource } from '@/features/billing/studyResources'
@@ -12,7 +12,7 @@ import { accountStorageFor } from '@/utils/accountStorage'
 import { getInProcessAttempts } from '@/utils/inProcessAttempts'
 import { getReadingAnalysisHistory } from '@/utils/readingAnalysisStorage'
 import { objectiveCatalogResult } from '@/utils/ieltsCatalogResults'
-import { calculateFullMockOverallBand, FULL_MOCK_PROGRESS_EVENT, getFullMockCatalog, getFullMockResults, formatMockDuration, retakeFullMock } from '@/utils/ieltsMockCatalog'
+import { calculateFullMockOverallBand, FULL_MOCK_PROGRESS_EVENT, getFullMockCatalog, getFullMockResults, formatMockDuration } from '@/utils/ieltsMockCatalog'
 import { TestLibraryContext } from './TestLibraryContext'
 import CatalogPracticeResults from './CatalogPracticeResults'
 import '@/styles/library-layout.css'
@@ -35,7 +35,6 @@ export default function IELTSFullMockCatalog() {
   const [status, setStatus] = useState<Status>('all')
   const [query, setQuery] = useState('')
   const [savedOnly, setSavedOnly] = useState(false)
-  const [error, setError] = useState('')
   useEffect(() => { const update = () => refresh(value => value + 1); window.addEventListener(FULL_MOCK_PROGRESS_EVENT, update); return () => window.removeEventListener(FULL_MOCK_PROGRESS_EVENT, update) }, [])
   const mocks = useMemo(() => getFullMockCatalog(), [])
   const history = getReadingAnalysisHistory(owner)
@@ -66,7 +65,6 @@ export default function IELTSFullMockCatalog() {
     <div className="tl-toolbar"><div className="tl-status-bar" role="group" aria-label={c('Test status')}>{filters.map(({ id, label, icon: Icon }) => <button key={id} type="button" aria-pressed={status === id} onClick={() => setStatus(id)}><Icon size={19} /><span><UiText text={label} /></span><b>{matching.filter(row => matches(row, id)).length}</b></button>)}</div>
       <details className="tl-filter"><summary aria-label={c('Filter tests')}><SlidersHorizontal size={22} /></summary><div className="tl-filter-popover"><label className="tl-checkbox"><input type="checkbox" checked={savedOnly} onChange={event => setSavedOnly(event.target.checked)} /><UiText text="Bookmarked only" /></label><button type="button" onClick={() => { setSavedOnly(false); setStatus('all') }}><UiText text="Reset filters" /></button></div></details>
     </div>
-    {error && <p role="alert">{c(error)}</p>}
     <div className="tl-grid" aria-live="polite">{visible.map(({ mock, results, completed: done, active, practice, overall }) => <article className="tl-card tl-fullmock-card ielts-catalog-card" key={mock.id} data-mock-id={mock.id}>
       <img className="tl-card-landscape" src={`/assets/test-library/listening/${mock.index}.webp`} alt="" width={640} height={180} loading={mock.index <= 6 ? 'eager' : 'lazy'} />
       <div className="tl-card-top">{done ? <span className="tl-status is-completed"><Check size={14} /><UiText text="Completed" /></span> : active ? <span className="tl-status is-progress"><Play size={14} /><UiText text="In Progress" /></span> : practice.length ? <span className="tl-status is-progress"><Check size={14} /><UiText text="Practice results" /></span> : <StudyAccessChip resource={`mock:ielts:${mock.id}`} />}
@@ -78,7 +76,7 @@ export default function IELTSFullMockCatalog() {
       <div className="tl-performance tl-mock-performance">{done ? overall !== null ? <div className="tl-score-line"><span><UiText text="Overall band" /> <strong>{overall.toFixed(1)}</strong><small> / 9.0</small></span></div> : <p><UiText text="Assessment pending" /></p> : <div className="tl-score-line"><span><UiText text="Sections completed" /></span><strong>{Object.keys(results).length}/4</strong></div>}<progress className="tl-performance-track" value={Object.keys(results).length} max={4} /></div>
       <CatalogPracticeResults results={practice} />
       <div className="tl-card-actions"><button className="tl-launch tl-dark" type="button" aria-label={c(done ? 'Review Full Mock {{value1}}' : '{{value1}} Full Mock {{value2}}', done ? { value1: String(mock.index) } : { value1: active ? 'Continue' : 'Start', value2: String(mock.index) })} onClick={() => open(mock.id, done)}>{done ? <BarChart3 size={19} /> : <Play size={19} />}<UiText text={done ? 'View results' : active ? 'Continue' : 'Start'} /><ArrowRight size={19} /></button>
-        {done && <button type="button" className="tl-card-secondary" aria-label={c('Retake Full Mock {{value1}}', { value1: String(mock.index) })} onClick={() => { if (!access.open(`mock:ielts:${mock.id}`)) return; if (!retakeFullMock(mock.id)) { setError('Unable to save your previous attempt. Please try again.'); return }; setError(''); open(mock.id) }}><RotateCcw size={19} /></button>}</div>
+        <button type="button" className="tl-card-secondary" disabled={!done} aria-label={`${c('Analyze')} Full Mock ${mock.index}`} title={c(done ? 'Analyze' : 'No completed attempt yet.')} onClick={() => open(mock.id, true)}><BarChart3 size={19} /></button></div>
     </article>)}</div>
     {!visible.length && <div className="tl-empty"><UiText text="No mocks found for this filter." /><button type="button" onClick={() => { library?.onSearchChange(''); setQuery(''); setStatus('all'); setSavedOnly(false) }}><UiText text="Reset filters" /></button></div>}
   </section>

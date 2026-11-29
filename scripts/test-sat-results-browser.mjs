@@ -182,7 +182,7 @@ try {
       await evaluate('Number(document.querySelector(".srx-total-number strong").textContent)===window.expected.score'),
       true,
     )
-    for (const tab of ['scores', 'performance', 'leaderboard', 'domains', 'questions', 'discussion']) {
+    for (const tab of ['scores', 'performance', 'leaderboard', 'domains', 'questions']) {
       await clickTab(tab)
       await new Promise((resolve) => setTimeout(resolve, 270))
       const size = await layout()

@@ -3,7 +3,7 @@ import SATSectionPracticeResults from '@/components/catalog/SATSectionPracticeRe
 import '@/styles/full-mock-catalog.css'
 import { useState } from 'react'
 import { Navigate, useNavigate, useParams, useSearchParams } from 'react-router-dom'
-import { ArrowRight, Bookmark, Check, CircleCheck, Clock3, Ellipsis, Filter, Layers3, MessageSquareText, Play, RotateCw, SlidersHorizontal, Sparkles, Trophy, BookOpen } from 'lucide-react'
+import { ArrowRight, Bookmark, Check, CircleCheck, Clock3, BarChart3, Filter, Layers3, Play, RotateCw, SlidersHorizontal, Sparkles, Trophy, BookOpen } from 'lucide-react'
 import SATSectionTabs from '@/components/sat/SATSectionTabs'
 import { SATProgressRing } from '@/components/sat/SATStudio'
 import SATCatalogHeader from '@/components/sat/SATCatalogHeader'
@@ -37,7 +37,6 @@ export default function SATLibrary() {
   const [difficulty, setDifficulty] = useState('all')
   const [bookmarkedOnly, setBookmarkedOnly] = useState(false)
   const [revision, setRevision] = useState(0)
-  const [menu, setMenu] = useState<string | null>(null)
   if (isSATSection(section)) return <Navigate to={`/sat/mocks?section=${section}`} replace />
   if (section !== 'mocks') return <Navigate to="/sat/mocks" replace />
   const history = loadSATAttemptHistory().filter(h => h.attempt.status === 'submitted')
@@ -88,7 +87,7 @@ export default function SATLibrary() {
             <div className="ss-section-breakdown"><span><BookOpen size={16} /><UiText text="Reading & Writing" /></span><span><Layers3 size={16} /><UiText text="Math" /></span></div><div className="ss-card-performance">{report && paper ? <div className="ss-score"><span>{previous?.testId === currentPaper.id ? 'Estimated score' : 'Previous version score'}</span><strong>{report.midpoint}<small>/1600</small></strong><span>{report.correct}/{paper.questionCount} correct</span></div> : <p className="ss-no-result"><UiText text={row.sections.length ? 'No full mock result yet.' : 'No completed attempt yet.'} /></p>}
             <SATSectionPracticeResults results={row.sections} />
             {active && <div className="ss-progress"><span>Saved progress <b>{answered}/{test.questionCount}</b></span><progress max={test.questionCount} value={answered} /></div>}</div>
-            <div className="ss-card-actions"><button className={`ss-action ${action === 'Open' ? 'ss-glass' : 'ss-dark'}`} onClick={() => open(row)}>{action === 'Review' ? <RotateCw size={24} /> : <Play size={24} />}<UiText text={action} /><ArrowRight size={23} /></button><div className="ss-card-more"><button className="ss-icon" aria-label={`More actions for Full Mock ${test.mockId}`} aria-expanded={menu === test.id} onClick={() => setMenu(menu === test.id ? null : test.id)}><Ellipsis /></button>{menu === test.id && <div className="ss-card-menu ss-glass"><button onClick={() => navigate(`/mock/sat/${test.mockId}?view=discussion`)}><MessageSquareText size={17} />Discussion</button>{previous && <button onClick={() => navigate(`/sat/results/${encodeURIComponent(previous.attemptId)}`, { state: { returnTo: '/sat/mocks' } })}>Review previous attempt</button>}<button onClick={() => navigate(`/mock/sat/${test.mockId}`)}><UiText text={completed ? 'Retake test' : 'Configure test'} /></button></div>}</div></div>
+            <div className="ss-card-actions"><button className={`ss-action ${action === 'Open' ? 'ss-glass' : 'ss-dark'}`} onClick={() => open(row)}>{action === 'Review' ? <RotateCw size={24} /> : <Play size={24} />}<UiText text={action} /><ArrowRight size={23} /></button><button type="button" className="ss-icon" aria-label={`Analyze Full Mock ${test.mockId}`} title={previous ? 'Analyze' : 'Complete this test to view analysis'} disabled={!previous} onClick={() => previous && navigate(`/sat/results/${encodeURIComponent(previous.attemptId)}`, { state: { returnTo: '/sat/mocks' } })}><BarChart3 size={23} /></button></div>
           </div>
         </article>
       })}</div>{!visible.length && <div className="ss-empty">No tests match these filters.<button onClick={() => { setStatus('all'); setQuery(''); setDifficulty('all'); setBookmarkedOnly(false) }}>Clear filters</button></div>}

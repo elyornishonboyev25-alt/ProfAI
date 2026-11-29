@@ -1,9 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useLocation, useNavigate, useParams, useSearchParams } from 'react-router-dom'
-import { ArrowLeft, ArrowRight, BookOpen, Calculator, Check, ChevronRight, Clock3, Coffee, FileText, GraduationCap, Layers3, MessageSquareText, Play, ShieldCheck, SlidersHorizontal } from 'lucide-react'
+import { ArrowLeft, ArrowRight, BookOpen, Calculator, Check, ChevronRight, Clock3, Coffee, FileText, GraduationCap, Layers3, Play, ShieldCheck, SlidersHorizontal } from 'lucide-react'
 import { SATGlobalHeader } from '@/components/sat/SATStudio'
 import ConfirmDialog from '@/components/common/ConfirmDialog'
-import { SATDiscussion } from '@/components/sat/SATResultSocial'
 import { useAuthStore } from '@/store/authStore'
 import { useFullscreen } from '@/hooks/useFullscreen'
 import { getSATSectionTest, getSATReviewTests, isSATSection, resolveSATTest } from '@/features/sat/catalog'
@@ -40,7 +39,6 @@ export default function MockSAT() {
   const [busy, setBusy] = useState(false)
   const launching = useRef(false)
   const [replace, setReplace] = useState(false)
-  const [discussionRef, setDiscussionRef] = useState('')
   const current = getSATSectionTest(mockId, selectedSection)
   const savedTest = useMemo(() => getSATSessionTest(mockId, selectedSection, params.get('testId')), [mockId, selectedSection, params, owner])
   const existing = loadSATAttempt(savedTest.id)
@@ -107,12 +105,10 @@ export default function MockSAT() {
   }
   const review = () => previous && navigate(`/sat/results/${encodeURIComponent(previous.attemptId)}`, { state: { returnTo: `${location.pathname}${location.search}` } })
   const formatDuration = (seconds: number) => `${Math.floor(seconds / 60)}${seconds % 60 ? `:${String(seconds % 60).padStart(2, '0')}` : ''} min`
-  if (params.get('view') === 'discussion') return <main className="ss-page ss-setup"><SATGlobalHeader setup /><button className="ss-back-link" onClick={() => { const next = new URLSearchParams(params); next.delete('view'); setParams(next) }}><ArrowLeft />Back to test</button><section className="ss-discussion ss-glass"><h1>Full Mock {current.mockId} · Discussion</h1><SATDiscussion testId={savedTest.id} modules={savedTest.modules} signedIn={Boolean(user)} userName={user?.fullName?.trim() || 'Ivygoo learner'} questionRef={discussionRef} onQuestionRefChange={setDiscussionRef} /></section></main>
-  return <main className="ss-page ss-setup ss-setup-workspace">
+  return <main className="ss-page ss-setup ss-setup-original">
     <ConfirmDialog open={replace} title="Replace your unfinished test?" description="Starting again deletes the answers, notes and progress from this unfinished attempt. Your completed results stay in My Results." confirmLabel="Replace & start again" cancelLabel="Keep saved test" destructive onClose={() => setReplace(false)} onConfirm={() => start(false, true)} />
-    <div className="ss-setup-toolbar">
-    <nav className="ss-breadcrumb" aria-label="Breadcrumb"><button className="ss-icon" aria-label="Back to Test Library" onClick={() => navigate(backPath)}><ArrowLeft size={26} /></button><button onClick={() => navigate(backPath)}>Test Library</button><ChevronRight size={21} /><span>Full Mock {current.mockId}</span><button className="ss-discussion-link" onClick={() => { const next = new URLSearchParams(params); next.set('view', 'discussion'); setParams(next) }}><MessageSquareText size={19} /><span>Discussion</span></button></nav>
-    <SATGlobalHeader setup /></div>
+    <SATGlobalHeader setup />
+    <nav className="ss-breadcrumb" aria-label="Breadcrumb"><button className="ss-icon" aria-label="Back to Test Library" onClick={() => navigate(backPath)}><ArrowLeft size={26} /></button><button onClick={() => navigate(backPath)}>Test Library</button><ChevronRight size={21} /><span>Full Mock {current.mockId}</span></nav>
     <div className="ss-setup-grid">
       <section className="ss-configuration ss-glass">
         <div className="ss-setup-title"><span className="ss-heading-icon ss-glass"><Layers3 size={44} /></span><div><h1>Full Mock {current.mockId}</h1><p>Digital SAT · Adaptive practice</p></div></div>
@@ -123,30 +119,16 @@ export default function MockSAT() {
           return <label key={id} className={`ss-section-option ${selected ? 'ss-dark' : 'ss-glass'}`}><input type="radio" name="section" value={id} checked={selected} onChange={() => chooseSection(id)} /><div className="ss-option-top"><Icon size={35} /><span><strong>{title}</strong><small>{description}</small></span><span className="ss-radio">{selected && <Check size={17} />}</span></div><div className="ss-option-meta"><span><Clock3 size={21} />{Math.round(paper.totalDurationSeconds / 60)} min</span><i /><span><Layers3 size={23} />{paper.questionCount} questions</span></div></label>
         })}</div></fieldset>
         <div className="ss-mode-timing ss-time-only">
-        <fieldset className="ss-timing" disabled={mode === 'exam'}>
-          <legend><b>03</b>Time management</legend>
-          <div className="ss-timing-options">
-            <label className="ss-timing-row"><input type="radio" name="timing" checked={configuration.timing === 'standard'} onChange={() => setTiming('standard')} /><strong>Standard timing (Official)</strong><b>{Math.round(current.totalDurationSeconds / 60)} min</b></label>
-            <div className={`ss-timing-row ss-custom-timing${mode === 'exam' ? ' is-disabled' : ''}`}>
-              <label><input type="radio" name="timing" disabled={mode === 'exam'} checked={configuration.timing === 'custom'} onChange={() => setTiming('custom')} /><strong>Custom time limit</strong></label>
-              <div className="ss-custom-controls"><input className="ss-custom-minutes ss-glass" aria-label="Custom time limit in minutes" type="number" min={current.modules.length} max={1440} step={1} value={custom} disabled={mode === 'exam'} onChange={e => { setCustom(e.target.value); setTiming('custom') }} /><span>min</span><button className="ss-allocation" disabled={mode === 'exam'} aria-label="Module time allocation" aria-expanded={advanced} onClick={() => setAdvanced(!advanced)}><SlidersHorizontal size={19} /></button></div>
-            </div>
-            <label className={`ss-timing-row${mode === 'exam' ? ' is-disabled' : ''}`}><input type="radio" name="timing" disabled={mode === 'exam'} checked={configuration.timing === 'untimed'} onChange={() => setTiming('untimed')} /><strong>Untimed practice</strong></label>
-          </div>
-          {mode === 'exam' && <p className="ss-timing-note">Exam Mode requires official module timing.</p>}
-          {advanced && <p className="ss-timing-note">Custom time is split across modules in proportion to official durations, rounded to seconds. The exact total is preserved.</p>}
-        </fieldset></div>
-        {!selectedSection && <label className="ss-break ss-glass"><input type="checkbox" checked={configuration.breakEnabled} disabled={mode === 'exam'} onChange={e => setBreakEnabled(e.target.checked)} /><Coffee size={28} /><span className="ss-break-copy"><strong>{mode === 'exam' ? 'Scheduled break' : 'Optional break'}</strong><span>A 10-minute break between the Reading &amp; Writing and Math sections.</span></span><small>{configuration.breakEnabled ? '+10 min' : 'Off'}</small><span className="ss-break-toggle" aria-hidden="true" /></label>}
+        <fieldset className="ss-timing" disabled={mode === 'exam'}><legend><b>03</b>Time management</legend><label className="ss-timing-row"><input type="radio" name="timing" checked={configuration.timing === 'standard'} onChange={() => setTiming('standard')} /><strong>Standard timing (Official)</strong><b>{Math.round(current.totalDurationSeconds / 60)} min</b></label><div className={`ss-timing-row${mode === 'exam' ? ' is-disabled' : ''}`}><label><input type="radio" name="timing" disabled={mode === 'exam'} checked={configuration.timing === 'custom'} onChange={() => setTiming('custom')} /><strong>Custom time limit</strong></label><input className="ss-custom-minutes ss-glass" aria-label="Custom time limit in minutes" type="number" min={current.modules.length} max={1440} step={1} value={custom} disabled={mode === 'exam'} onChange={e => { setCustom(e.target.value); setTiming('custom') }} /><button className="ss-allocation" disabled={mode === 'exam'} aria-label="Module time allocation" aria-expanded={advanced} onClick={() => setAdvanced(!advanced)}><SlidersHorizontal size={19} /></button><span>min</span></div><label className={`ss-timing-row${mode === 'exam' ? ' is-disabled' : ''}`}><input type="radio" name="timing" disabled={mode === 'exam'} checked={configuration.timing === 'untimed'} onChange={() => setTiming('untimed')} /><strong>Untimed practice</strong></label>{mode === 'exam' && <p className="ss-timing-note">Exam Mode requires official module timing.</p>}{advanced && <p className="ss-timing-note">Custom time is split across modules in proportion to official durations, rounded to seconds. The exact total is preserved.</p>}</fieldset></div>
+        {!selectedSection && <label className="ss-break ss-glass"><input type="checkbox" checked={configuration.breakEnabled} disabled={mode === 'exam'} onChange={e => setBreakEnabled(e.target.checked)} /><Coffee size={28} /><strong>{mode === 'exam' ? 'Scheduled break' : 'Optional break'}</strong><i /><span>A 10-minute break between the Reading &amp; Writing and Math sections.</span><small>{configuration.breakEnabled ? '+10 min' : 'Off'} (not included in test time)</small></label>}
       </section>
       <aside className="ss-summary ss-glass"><h2>Module breakdown</h2><div className="ss-breakdown">{(['reading-writing', 'math'] as const).map(section => { const selected = modules.filter(m => m.section === section); if (!selected.length) return null; const Icon = section === 'math' ? Calculator : BookOpen; return <div key={section} className="ss-breakdown-row"><Icon size={31} /><span><strong>{section === 'math' ? 'Math' : 'Reading & Writing'}</strong><small>{selected.length} modules · {selected.reduce((sum,m) => sum+m.questions.length,0)} questions</small></span><b>{untimed ? 'Untimed' : selected.map(m => formatDuration(m.durationSeconds)).join(' + ')}</b></div> })}</div>
         <div className="ss-summary-divider" /><h2>Your test summary</h2><div className="ss-summary-stats">{[{ icon: Layers3, value: current.questionCount, label: 'Questions' }, { icon: Layers3, value: modules.length, label: 'Modules' }, { icon: Clock3, value: untimed ? 'Untimed' : validCustom ? `${testMinutes} min` : 'Invalid', label: 'Test time' }].map(({ icon: Icon, value, label }) => <div className="ss-glass" key={label}><Icon size={27} /><span><strong>{value}</strong><small>{label}</small></span></div>)}</div>
         <p className="ss-session-time">{!untimed && validCustom && configuration.breakEnabled ? `${testMinutes + 10} min total session, including break` : untimed ? 'Elapsed time is tracked without a countdown.' : 'Testing time excludes breaks.'}</p>
-        <div className="ss-summary-actions">
         {(!validCustom || error) && <p role="alert" className="ss-error">{error || `Enter a whole number from ${current.modules.length} to 1440 minutes.`}</p>}
         <button className="ss-start ss-dark" disabled={busy || !validCustom} onClick={() => void start()}><Play size={28} />{busy ? 'Starting…' : `Start ${mode === 'practice' ? 'Practice' : 'Exam'} Mode`}<ArrowRight size={27} /></button>
         {active && <button className="ss-previous ss-glass" onClick={() => void start(true)} disabled={busy}><Play size={28} /><span><strong>Continue Saved Attempt</strong><small>{Object.values(existing!.answers).filter(a => a.trim()).length}/{savedTest.questionCount} answered · {existing!.mode === 'exam' ? 'Exam' : 'Practice'} Mode · original timing preserved</small></span><ChevronRight /></button>}
         {previous && report && <button className="ss-previous ss-glass" onClick={review}><FileText size={29} /><span><strong>Review previous attempt</strong><small>Last attempt: {previous.testId === current.id ? 'Estimated score' : 'Previous version score'} {score}/{selectedSection ? 800 : 1600} · {report.correct}/{previousPaper!.questionCount} correct</small></span><ChevronRight /></button>}
-        </div>
       </aside>
     </div>
   </main>

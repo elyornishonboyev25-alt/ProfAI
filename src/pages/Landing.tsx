@@ -1,4 +1,5 @@
 import UiText from '@/components/common/UiText'
+import { BrandLogo } from '@/components/brand/BrandLogo'
 import DeviceShowcase from '@/components/landing/DeviceShowcase'
 import catalogStats from '@/components/landing/catalogStats.json'
 import { SilverIeltsObject, SilverSatObject } from '@/components/landing/SilverObjects'
@@ -294,7 +295,7 @@ export default function Landing() {
     <div className="lx-backdrop" aria-hidden="true"><i /><i /><i /></div>
     <header className={`lx-header ${scrolled ? 'is-scrolled' : ''}`}>
       <div className="lx-nav">
-        <button type="button" className="lx-logo" aria-label={c('Ivygoo home')} onClick={() => scrollTo('top')}><img className="lx-arctic-logo" src="/brand/ivygoo-hero-logo.svg" width={844} height={310} alt="" /></button>
+        <button type="button" className="lx-logo" aria-label={c('Ivygoo home')} onClick={() => scrollTo('top')}><BrandLogo height={44} className="brand-logo--landing" /></button>
         <nav className="lx-nav-links" aria-label={c('Main navigation')}>{navItems.map(({ label, id }) => <button type="button" key={id} onClick={() => scrollTo(id)}>{label}</button>)}</nav>
         <div className="lx-nav-actions">
           <div className="lx-language"><LanguageSelector /></div>
@@ -334,7 +335,7 @@ export default function Landing() {
           <button type="button" onClick={start} className="lx-btn lx-btn-light">{c('Get started free')} <ArrowRight size={19} /></button>
         </div>
         <footer className="lx-footer">
-          <div className="lx-footer-brand"><img className="lx-arctic-logo" src="/brand/ivygoo-hero-logo.svg" width={844} height={310} alt="IvyGoo" /><small>{c('Preparation and planning for the journey ahead.')}</small></div>
+          <div className="lx-footer-brand"><BrandLogo height={44} className="brand-logo--landing" /><small>{c('Preparation and planning for the journey ahead.')}</small></div>
           <nav aria-label={c('Footer navigation')}>{navItems.map(({ label, id }) => <button type="button" key={id} onClick={() => scrollTo(id)}>{label}</button>)}<a href={SUPPORT_TELEGRAM} target="_blank" rel="noopener noreferrer">Telegram</a></nav>
           <p>© {new Date().getFullYear()} Ivygoo. {c('All rights reserved.')} · {c('Independent platform · Not affiliated with IELTS, College Board or any university.')}</p>
         </footer>

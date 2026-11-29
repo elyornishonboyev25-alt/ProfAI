@@ -1,4 +1,5 @@
 import UiText from '@/components/common/UiText'
+import { BrandLogo } from '@/components/brand/BrandLogo'
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
 import { ApiError, apiClient } from '@/lib/apiClient'
 import { useCountdown } from '@/features/billing/useWheelDiscount'
@@ -268,7 +269,7 @@ export default function SpinWheel() {
 
   if (app === undefined) return <main className="spin-page"><div className="spin-loader" /></main>
   if (app === null) return <main className="spin-page"><section className="spin-card">
-    <img src="/ivygoo-icon-192.png?v=20261128-arctic" alt="" className="spin-card-logo" />
+    <img src="/ivygoo-icon-192.png?v=20261129-approved" alt="" className="spin-card-logo" />
     <h1>{t('Chegirma barabani', 'Колесо скидок', 'Discount wheel')}</h1>
     <p><UiText text="Open the wheel inside the Telegram bot." /></p>
     <a className="spin-primary" href="https://t.me/IvyGoo_bot?start=spin">@IvyGoo_bot</a>
@@ -280,7 +281,7 @@ export default function SpinWheel() {
   return <main className={`spin-page is-${phase} ${jackpotRevealed ? 'is-jackpot' : ''}`}>
     <div className="spin-aura" aria-hidden="true" />
     <header className="spin-top">
-      <span className="spin-logo"><img src="/ivygoo-icon-192.png?v=20261128-arctic" alt="" />Ivy<b>goo</b>{state?.test && <em className="spin-test-badge">TEST</em>}</span>
+      <span className="spin-logo"><BrandLogo height={36} />{state?.test && <em className="spin-test-badge">TEST</em>}</span>
       <button type="button" className="spin-mute" onClick={toggleMute} aria-pressed={muted}
         aria-label={muted ? t('Ovozni yoqish', 'Включить звук', 'Turn sound on') : t('Ovozni o‘chirish', 'Выключить звук', 'Turn sound off')}>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" />{muted ? <path d="M16 9l5 6M21 9l-5 6" className="spin-mute-x" /> : <path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" className="spin-mute-wave" />}</svg>

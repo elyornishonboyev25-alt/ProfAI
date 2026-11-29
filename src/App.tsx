@@ -407,7 +407,7 @@ function App() {
       <div className="app-shell relative min-h-screen text-[#1E293B]">
         <AnimatedBackground />
         <div className="relative z-10 flex min-h-screen min-w-0 items-center justify-center">
-          <BrandPageLoader />
+          <BrandPageLoader fullscreen />
         </div>
       </div>
     )

@@ -1,4 +1,8 @@
 {
+  "Practice smarter, track your progress, and master the Digital SAT.": {
+    "uz": "Samarali mashq qiling, natijalaringizni kuzating va Digital SAT imtihoniga puxta tayyorlaning.",
+    "ru": "Занимайтесь эффективнее, отслеживайте прогресс и уверенно осваивайте Digital SAT."
+  },
   "Test progress": {"uz": "Testlar bo‘yicha natijalar", "ru": "Прогресс тестов"},
   "{{value1}}% completed": {"uz": "{{value1}}% bajarilgan", "ru": "Выполнено {{value1}}%"},
   "Test type": {"uz": "Test turi", "ru": "Тип теста"},

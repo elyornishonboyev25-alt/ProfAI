@@ -131,7 +131,7 @@ export async function run() {
     assert.equal(practiceControls.querySelector<HTMLButtonElement>('[aria-label="Forward 10 seconds"]')!.disabled, true, 'Controls stop after the final audio')
     await click('Submit')
     await click('Submit test')
-    await click('OK, view results')
+    assert.equal(document.querySelector('[role=alertdialog]'), null, 'Short attempts submit without an eligibility interruption')
     assert.equal(deadlines.size, 0, 'Manual submit cancels automatic submission')
     await delay(3200)
     assert.equal(manualResults.length, 1)

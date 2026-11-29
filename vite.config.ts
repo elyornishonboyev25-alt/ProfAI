@@ -10,7 +10,7 @@ export default defineConfig({
     VitePWA({
       registerType: 'prompt',
       injectRegister: 'script-defer',
-      includeAssets: ['logo.svg', 'favicon.svg', 'favicon.ico', 'favicon-*.png', 'apple-touch-icon.png', 'brand/*.svg', 'brand/ivygoo-logo*.png', 'icon-*.png', 'ivygoo-icon-*.png'],
+      includeAssets: ['logo.svg', 'favicon.ico', 'favicon.png', 'favicon-*.png', 'apple-touch-icon.png', 'brand/*.svg', 'brand/ivygoo-logo*.png', 'icon-*.png', 'ivygoo-icon-*.png'],
       workbox: {
         // HTML must always come from the server. Precaching index.html can leave
         // an older deployment pointing at JavaScript chunks that no longer

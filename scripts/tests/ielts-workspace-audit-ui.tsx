@@ -64,11 +64,10 @@ export async function run() {
       await act(async () => button.click())
     }
     await click('Submit'); await click('Submit test')
-    assert.ok(document.querySelector('[role=alertdialog]'))
+    assert.equal(document.querySelector('[role=alertdialog]'), null, 'Short attempts submit directly')
     const realNow = Date.now
     try {
       Date.now = () => realNow() + 3600000
-      await click('OK, view results')
       await act(async () => { await new Promise(resolve => setTimeout(resolve, 3200)) })
       assert.ok(submitted && submitted.timeSpent >= 70 && submitted.timeSpent < 300, 'Time spent excludes waiting at the notice and result animation')
       assert.equal(submitted.eligibilityNoticeAcknowledged, true)

@@ -19,7 +19,7 @@
   font-weight: 700;
   line-height: 1.4;
   text-decoration: none;
-  box-shadow: 0 6px 20px -10px rgb(var(--ivy-primary-700-rgb) / 25);
+  box-shadow: 0 6px 20px -10px rgb(var(--ivy-primary-700-rgb) / 25%);
   pointer-events: auto;
 }
 .test-vocab-return:hover { background: rgb(var(--ivy-primary-100-rgb) / 1); }
@@ -34,11 +34,11 @@
   align-items: center;
   gap: 18px;
   overflow: hidden;
-  border: 1px solid rgb(var(--ivy-primary-500-rgb) / 16);
+  border: 1px solid rgb(var(--ivy-primary-500-rgb) / 16%);
   border-radius: 24px;
   padding: 20px 48px 20px 20px;
   background: linear-gradient(115deg, #fff 35%, rgb(var(--ivy-primary-50-rgb) / 1) 100%);
-  box-shadow: 0 8px 28px -16px rgb(var(--ivy-primary-700-rgb) / 18), inset 0 1px 0 #fff;
+  box-shadow: 0 8px 28px -16px rgb(var(--ivy-primary-700-rgb) / 18%), inset 0 1px 0 #fff;
 }
 .test-vocab-card--review { border-radius: 32px; padding-right: 24px; background: linear-gradient(115deg, #fff 25%, rgb(var(--ivy-primary-100-rgb) / 1) 100%); }
 .test-vocab-card--reminder { grid-template-columns: 40px minmax(0, 1fr) auto; gap: 14px; border-radius: 22px; padding: 14px 46px 14px 16px; background: linear-gradient(115deg, #fff 50%, rgb(var(--ivy-primary-50-rgb) / 1)); }
@@ -51,15 +51,15 @@
 .test-vocab-card--reminder .test-vocab-word { padding: 2px 8px; }
 .test-vocab-card--reminder .test-vocab-cta { min-height: 40px; padding-block: 9px; }
 .test-vocab-card--compact { gap: 14px; padding: 12px 20px; border-radius: 28px; }
-.test-vocab-glow { position: absolute; top: -70px; right: 0; width: 240px; max-width: 100%; height: 240px; border-radius: 50%; background: radial-gradient(circle, rgb(var(--ivy-primary-400-rgb) / 11), transparent 68%); pointer-events: none; }
-.test-vocab-icon { position: relative; display: grid; place-items: center; width: 44px; height: 44px; align-self: start; margin-top: 3px; border: 1px solid rgb(var(--ivy-primary-400-rgb) / 20); border-radius: 16px; background: linear-gradient(145deg, rgb(var(--ivy-primary-100-rgb) / 1), rgb(var(--ivy-primary-100-rgb) / 1)); color: rgb(var(--ivy-primary-600-rgb) / 1); }
+.test-vocab-glow { position: absolute; top: -70px; right: 0; width: 240px; max-width: 100%; height: 240px; border-radius: 50%; background: radial-gradient(circle, rgb(var(--ivy-primary-400-rgb) / 11%), transparent 68%); pointer-events: none; }
+.test-vocab-icon { position: relative; display: grid; place-items: center; width: 44px; height: 44px; align-self: start; margin-top: 3px; border: 1px solid rgb(var(--ivy-primary-400-rgb) / 20%); border-radius: 16px; background: linear-gradient(145deg, rgb(var(--ivy-primary-100-rgb) / 1), rgb(var(--ivy-primary-100-rgb) / 1)); color: rgb(var(--ivy-primary-600-rgb) / 1); }
 .test-vocab-icon-badge { position: absolute; right: -4px; bottom: -3px; display: grid; place-items: center; width: 19px; height: 19px; border: 2px solid white; border-radius: 50%; background: rgb(var(--ivy-primary-600-rgb) / 1); color: white; }
 .test-vocab-copy { position: relative; min-width: 0; }
 .test-vocab-eyebrow { margin: 0 0 4px; color: rgb(var(--ivy-primary-600-rgb) / 1); font-size: 9px; font-weight: 800; letter-spacing: 0.15em; text-transform: uppercase; }
 .test-vocab-heading { margin: 0; color: #0f172a; font-size: 17px; font-weight: 750; letter-spacing: -0.025em; line-height: 1.35; }
 .test-vocab-description { margin: 5px 0 0; color: #64748b; font-size: 12px; line-height: 1.6; }
 .test-vocab-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 8px; color: #64748b; font-size: 11px; font-weight: 600; line-height: 1.4; }
-.test-vocab-count { border-radius: 999px; background: rgb(var(--ivy-primary-100-rgb) / 65); padding: 3px 8px; color: rgb(var(--ivy-primary-700-rgb) / 1); font-size: 10px; font-weight: 700; white-space: nowrap; }
+.test-vocab-count { border-radius: 999px; background: rgb(var(--ivy-primary-100-rgb) / 65%); padding: 3px 8px; color: rgb(var(--ivy-primary-700-rgb) / 1); font-size: 10px; font-weight: 700; white-space: nowrap; }
 .test-vocab-words { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
 .test-vocab-word { max-width: 100%; overflow-wrap: anywhere; border: 1px solid rgb(var(--ivy-primary-100-rgb) / 1); border-radius: 999px; background: rgb(255 255 255 / 85%); padding: 3px 9px; color: rgb(var(--ivy-primary-700-rgb) / 1); font-size: 10px; font-weight: 500; line-height: 1.4; }
 .test-vocab-actions { position: relative; display: flex; flex-direction: column; align-items: center; gap: 9px; min-width: 0; }
@@ -70,7 +70,7 @@
   gap: 9px;
   max-width: 100%;
   min-height: 42px;
-  border: 1px solid rgb(var(--ivy-primary-600-rgb) / 12);
+  border: 1px solid rgb(var(--ivy-primary-600-rgb) / 12%);
   border-radius: 999px;
   background: linear-gradient(115deg, rgb(var(--ivy-primary-600-rgb) / 1), rgb(var(--ivy-primary-600-rgb) / 1));
   padding: 10px 17px;
@@ -80,10 +80,10 @@
   font-weight: 700;
   line-height: 1.4;
   text-decoration: none;
-  box-shadow: 0 6px 18px -7px rgb(var(--ivy-primary-600-rgb) / 35);
+  box-shadow: 0 6px 18px -7px rgb(var(--ivy-primary-600-rgb) / 35%);
   transition: background 180ms ease, box-shadow 180ms ease;
 }
-.test-vocab-cta:hover { box-shadow: 0 8px 22px -7px rgb(var(--ivy-primary-600-rgb) / 45); }
+.test-vocab-cta:hover { box-shadow: 0 8px 22px -7px rgb(var(--ivy-primary-600-rgb) / 45%); }
 .test-vocab-cta span { min-width: 0; }
 .test-vocab-cta-arrow { transition: transform 200ms ease; }
 .test-vocab-cta:hover .test-vocab-cta-arrow { transform: translate(2px, -2px); }

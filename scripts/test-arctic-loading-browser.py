@@ -55,8 +55,8 @@ async def main():
    release.set();await page.wait_for_selector('.dashboard-target-card',timeout=120000)
    assert await page.locator('.arctic-penguin:visible').count()==0
    if await page.locator('.companion-dialog').count():await page.keyboard.press('Escape')
-   icon=await page.locator('link[rel=icon][type="image/svg+xml"]').get_attribute('href');response=await ctx.request.get(BASE+icon)
-   assert response.status==200 and '<svg' in await response.text()
+   icon=await page.locator('link[rel=icon][type="image/png"]').get_attribute('href');response=await ctx.request.get(BASE+icon)
+   assert response.status==200 and await response.body()==Path('public/brand/ivygoo-app-icon-master.png').read_bytes()
    await page.evaluate("document.documentElement.classList.add('dark')")
    assert await page.locator('.liquid-sidebar .brand-logo-artwork--light').is_visible()
    assert not await page.locator('.liquid-sidebar .brand-logo-artwork:not(.brand-logo-artwork--light)').is_visible()

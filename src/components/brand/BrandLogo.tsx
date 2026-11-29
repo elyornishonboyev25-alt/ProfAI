@@ -31,7 +31,7 @@ export function BrandLogo({ height = 48, className }: BrandLogoProps) {
     >
       <img
         className="brand-logo-artwork"
-        src="/brand/ivygoo-logo.svg?v=20261128-arctic"
+        src="/brand/ivygoo-logo.svg?v=20261129-wordmark"
         width={844}
         height={310}
         alt=""
@@ -39,7 +39,7 @@ export function BrandLogo({ height = 48, className }: BrandLogoProps) {
         decoding="async"
         draggable={false}
       />
-      <img className="brand-logo-artwork brand-logo-artwork--light" src="/brand/ivygoo-logo-light.svg?v=20261128-arctic" width={844} height={310} alt="" aria-hidden="true" decoding="async" draggable={false} />
+      <img className="brand-logo-artwork brand-logo-artwork--light" src="/brand/ivygoo-logo-light.svg?v=20261129-wordmark" width={844} height={310} alt="" aria-hidden="true" decoding="async" draggable={false} />
     </span>
   )
 }

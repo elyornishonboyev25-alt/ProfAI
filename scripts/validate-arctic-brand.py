@@ -15,8 +15,9 @@ for name in ['ivygoo-logo.svg','ivygoo-logo-light.svg','ivygoo-logo-dark.svg','i
  assert root.attrib['viewBox'] in ['0 0 844 310','0 0 256 256']
  assert any(element.tag.endswith('path') for element in root.iter()),name
 html=Path('index.html').read_text(encoding='utf8')
-assert html.count('type="image/svg+xml"')==1 and '20261030-red-circle-white' not in html
-assert 'href="/favicon.ico?v=20261128-arctic"' in html
+assert html.count('rel="icon"')==1 and 'type="image/png"' in html
+assert 'href="/favicon.png?v=20261129-original"' in html
+assert Path('public/favicon.png').read_bytes()==Path('public/brand/ivygoo-app-icon-master.png').read_bytes(), 'Favicon must be the unmodified supplied PNG'
 assert 'src="/brand/ivygoo-loader.svg?v=20261128-arctic"' in html
 manifest_path=Path('dist/manifest.webmanifest')
 if manifest_path.exists():

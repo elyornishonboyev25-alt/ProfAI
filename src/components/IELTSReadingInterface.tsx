@@ -1,5 +1,4 @@
 import { useCopy } from '@/i18n/interface'
-import LeaderboardEligibilityNotice from './common/LeaderboardEligibilityNotice'
 import { getQuestionSlotCount } from '@/utils/ieltsQuestionSlots'
 import { createPortal } from 'react-dom'
 import { useReadingAnnotations } from '@/hooks/useReadingAnnotations'
@@ -286,11 +285,6 @@ export default function IELTSReadingInterface({
   } | null>(null)
   const [showSubmitConfirmModal, setShowSubmitConfirmModal] = useState(false)
   const [showSubmitLoading, setShowSubmitLoading] = useState(false)
-  const [integrityWarning, setIntegrityWarning] = useState<{
-    attemptKind: 'passage' | 'full-test'
-    minTimeSec: number
-    actualTimeSec: number
-  } | null>(null)
 
   const [reviewShowCorrectAnswers, setReviewShowCorrectAnswers] = useState(Boolean(reviewPayload?.showCorrectAnswers))
   const [optionsPage, setOptionsPage] = useState<'menu' | 'contrast' | 'text-size' | 'font'>('menu')
@@ -1716,32 +1710,11 @@ export default function IELTSReadingInterface({
     }, 3000)
   }
 
-  const warnBeforeLeaderboardSubmit = (timeSpent: number) => {
-    setIntegrityWarning({
-      attemptKind: leaderboardAttemptKind,
-      minTimeSec: minimumLeaderboardTimeSec,
-      actualTimeSec: timeSpent,
-    })
-  }
-
   const confirmSubmitTest = () => {
     submissionSecondsRef.current ??= readActiveSeconds()
     setShowSubmitConfirmModal(false)
-    const timeSpent = getCurrentTimeSpent()
-    if (fullMockId) {
-      beginSubmitLoading(timeSpent >= minimumLeaderboardTimeSec)
-      return
-    }
-    if (!isReviewMode && timeSpent < minimumLeaderboardTimeSec) {
-      warnBeforeLeaderboardSubmit(timeSpent)
-      return
-    }
-    beginSubmitLoading(true)
-  }
-
-  const submitWithoutLeaderboardPoints = () => {
-    setIntegrityWarning(null)
-    beginSubmitLoading(false)
+    // Submit directly; eligibility still follows the recorded active duration.
+    beginSubmitLoading(getCurrentTimeSpent() >= minimumLeaderboardTimeSec)
   }
 
   const openSubmitModal = () => {
@@ -1768,7 +1741,6 @@ export default function IELTSReadingInterface({
       if (submissionStartedRef.current) return
       submissionStartedRef.current = true
       setShowSubmitConfirmModal(false)
-      setIntegrityWarning(null)
       stopListeningAudio()
       setIsTestActive(false)
       const eligible = getCurrentTimeSpent() >= minimumLeaderboardTimeSec
@@ -7051,8 +7023,6 @@ export default function IELTSReadingInterface({
           </div>
         )}
       </AnimatePresence>
-
-      {integrityWarning && <LeaderboardEligibilityNotice seconds={integrityWarning.actualTimeSec} minimumSeconds={integrityWarning.minTimeSec} onContinue={submitWithoutLeaderboardPoints} />}
 
       <AnimatePresence>
         {showSubmitConfirmModal && (

@@ -101,7 +101,7 @@
 }
 .reading-shell.ielts-exam-workspace .reading-pane :is(input, textarea, select):focus {
   border-color: rgb(var(--ivy-primary-600-rgb) / 1);
-  outline: 2px solid rgb(var(--ivy-primary-600-rgb) / 15);
+  outline: 2px solid rgb(var(--ivy-primary-600-rgb) / 15%);
   outline-offset: 1px;
   box-shadow: none;
 }

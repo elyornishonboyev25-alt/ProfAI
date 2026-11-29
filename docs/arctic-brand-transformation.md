@@ -4,7 +4,7 @@ The existing application now inherits one navy and silver-blue material system w
 
 ## Reference and visual scope
 
-The supplied glossy icon and wordmark establish the brand direction. The later Dashboard reference establishes its desktop composition and density. The Dashboard retains the target / study / insights columns and Continue Learning section. Its extra desktop top spacing, target-panel material, white score ring, chart colors, card density, progress badges and white preparation button now follow that reference. The existing utility controls remain available. The shared expanded desktop sidebar is 288px, while collapsed and compact navigation retain their existing behavior.
+The supplied glossy icon and wordmark establish the brand direction. The later Dashboard reference establishes its desktop composition and density. The Dashboard retains the target / study / insights columns and Continue Learning section. Its extra desktop top spacing, target-panel material, white score ring, chart colors, card density, progress badges and white preparation button now follow that reference. Desktop Dashboard now shows only its existing notification and settings controls, as in the supplied reference; language and support remain in the sidebar. The shared expanded desktop sidebar is 288px, while collapsed and compact navigation retain their existing behavior.
 
 The existing navy migration already covers feature CSS, opacity-aware Tailwind accents, charts, form focus, navigation, floating surfaces and error/answer exceptions. This change refines that shared foundation and replaces the brand throughout its existing consumers: sidebar, mobile header, authentication, landing/footer areas, launch boundaries, diagnostic/error screens, install prompts, social artwork and SAT report artwork. No new product sections or navigation destinations were added.
 
@@ -25,9 +25,9 @@ Color migration follows the existing shade and opacity hierarchy. Pale accents r
 
 ## Production brand assets
 
-Everyday logos are genuine path-based SVGs with transparent canvases. Their original 844:310 container ratio and positions remain intact. The white wordmark variant is selected on existing dark surfaces, replacing the former white backing box. The SVG wordmark and symbol are simplified original vector interpretations of the raster reference; they are not pixel-identical traces of its illustrative depth.
+Everyday logos use transparent, path-based SVGs at the existing 844:310 ratio. The wordmark now uses Segoe UI Bold Italic outlines at their natural proportions instead of hand-drawn geometric letters. Light/dark variants and existing brand containers remain supported. Building these assets uses the isolated Python toolchain with FontTools and the installed Segoe UI Bold Italic font; the frontend fetches no additional font.
 
-The high-resolution application icon is a reference-guided 3D raster created with the built-in `imagegen` tool. Its glossy case, inset leaf, penguin and snowy scene are retained in the production PNG derivatives. It is a generated interpretation rather than the original uploaded bitmap. Only the small browser favicon uses the simplified vector penguin. The exact generation prompt is in `docs/arctic-brand-image-prompt.txt`.
+The user's latest 1254px icon attachment matches `ivygoo-app-icon-master.png`. The browser favicon is now `public/favicon.png`, an exact byte copy of that supplied artwork, with SHA-256 `0dac17527b26b3810142e43fe581786dfcf4677a859d9abb70fd59aabb086b6e`. HTML points directly to that PNG with a fresh version. The old simplified SVG favicon has been removed; ICO and small PNG fallback sizes derive from the same artwork. The original generated master is not repainted, cropped or recolored. Its historical creation prompt remains in `docs/arctic-brand-image-prompt.txt`.
 
 | Use | Location |
 | --- | --- |
@@ -36,7 +36,7 @@ The high-resolution application icon is a reference-guided 3D raster created wit
 | Symbol / monochrome | `public/brand/ivygoo-symbol.svg`, `public/brand/ivygoo-symbol-monochrome.svg` |
 | PNG and legacy logo alias | `public/brand/ivygoo-logo.png`, `public/brand/ivygoo-horizontal.svg`, `public/brand/ivygoo-horizontal.png` |
 | 3D master | `public/brand/ivygoo-app-icon-master.png` |
-| Browser icon | `public/favicon.svg`, `public/favicon.ico`, `public/favicon-16x16.png`, `public/favicon-32x32.png`, `public/favicon-48x48.png` |
+| Browser icon | `public/favicon.png`, `public/favicon.ico`, `public/favicon-16x16.png`, `public/favicon-32x32.png`, `public/favicon-48x48.png` |
 | Apple / PWA | `public/apple-touch-icon.png`, `public/icon-192x192.png`, `public/icon-512x512.png`, `public/icon-maskable-512x512.png` |
 | Existing icon aliases | `public/ivygoo-icon-192.png`, `public/ivygoo-icon-512.png`, `public/logo.svg` |
 | Sharing | `public/og-image-source.svg`, `public/og-image.png` |
@@ -74,7 +74,7 @@ The requested sizes are 1920x1080, 1600x945, 1440x900, 1280x800, 768x1024 and 39
 
 ## Performance and limits
 
-The navigation SVG is approximately 2.4KB, replacing the previous approximately 48KB artwork. The 3D master is not part of the PWA precache; ordinary 192px and 512px derivatives are about 50KB and 257KB. The final PWA precache is approximately 621KiB. There are no new frontend dependencies. Existing nested/catalog blur reductions are retained. No device-wide benchmark or full assistive-technology certification was performed.
+The browser favicon deliberately retains the supplied 1,589,905-byte PNG because exact artwork was requested. It is included in the PWA cache. Production logo PNGs remain legacy exports; normal navigation uses vector paths. There are no new frontend dependencies. Existing nested/catalog blur reductions are retained. No device-wide benchmark or full assistive-technology certification was performed.
 
 Browser tests use synthetic accounts and intercepted API responses in disposable contexts. No live user information was replaced with reference-image data. Owner-only content, every possible result/detail state, real payments, live OAuth and paid voice services were not exercised. Existing bundle-size and static/dynamic import warnings remain. Original exam source content and inline diagrams are preserved.
 
@@ -100,7 +100,7 @@ Publication integration: the two design commits were replayed onto the current r
 - `public/favicon-32x32.png`
 - `public/favicon-48x48.png`
 - `public/favicon.ico`
-- `public/favicon.svg`
+- `public/favicon.png`
 - `public/icon-192x192.png`
 - `public/icon-512x512.png`
 - `public/icon-maskable-512x512.png`
@@ -129,3 +129,11 @@ Publication integration: the two design commits were replayed onto the current r
 - `src/styles/dashboard-learning.css`
 - `src/styles/midnight-navy.css`
 - `vite.config.ts`
+
+
+## November 29 presentation corrections
+
+- Removed the redundant leaderboard eligibility notice from manual submission and saved-result display. Short attempts still retain `leaderboardEligible: false`; scoring, saved answers and duration stay intact. The normal submission confirmation remains.
+- Corrected unmarked percentage alpha values in exam workspace, focused input and vocabulary CSS. Values such as `/ 7` had clamped to opaque black; they now use `/ 7%`. Result-header styling targets the top bar rather than every nested header. Portal primary buttons receive the navy material directly.
+- Desktop Dashboard retains its three columns, real metrics and existing navigation. At 1632×964: target x356/y115/w292.8/h564; study x664.8/w613.5; insights x1294.2/w303.8; Continue Learning x356/y695/w1242/h245. These bounds follow the supplied reference. Mobile breakpoints remain responsive.
+- Validation: TypeScript and production build pass. Browser checks cover 28 desktop/mobile route states, six result widths (2253 down to 320px), saved short-attempt reload, answer filters, correct-answer visibility, original favicon bytes, loading/error/retry and dark wordmark behavior. UI suites cover 35 Listening papers, direct submission eligibility, final-audio-only 120-second review, playlist/error/reload behavior and the unchanged Reading timer. Fixtures use disposable synthetic accounts.

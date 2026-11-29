@@ -159,6 +159,7 @@ function artworkFallbacks(item: PodcastEpisode) {
     `https://i.ytimg.com/vi/${item.youtubeId}/sddefault.jpg`,
     `https://i.ytimg.com/vi/${item.youtubeId}/hqdefault.jpg`,
     `https://img.youtube.com/vi/${item.youtubeId}/0.jpg`,
+    new URL('/assets/podcast/episode-fallback.svg', window.location.origin).href,
   ]
 }
 
@@ -178,7 +179,7 @@ function handleArtworkError(event: React.SyntheticEvent<HTMLImageElement>, item:
 
   if (index >= candidates.length) {
     image.onerror = null
-    image.removeAttribute('src')
+    image.style.visibility = 'hidden'
     return
   }
 

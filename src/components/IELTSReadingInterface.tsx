@@ -1635,12 +1635,12 @@ export default function IELTSReadingInterface({
 
     launchPresetAppliedRef.current = true
     if (!fullMockId && (desiredPart || launchPreset?.setupOnly)) {
-      // Catalog part selections are setup defaults. Starting requires the learner's choice.
+      // Catalog presets only preselect the setup. The learner chooses a mode first.
       setTestMode(desiredMode)
       setSimulationPart(desiredPart ? desiredPart - 1 : null)
       setSelectedParts(desiredPart ? [desiredPart - 1] : sanitizeSelectedParts(undefined, test.sections.length))
       setCustomTime(desiredDuration ?? (desiredPart && !isListening ? 20 : test.duration))
-      setShowModeModal(true)
+      setShowModeModal(false)
       return
     }
     void handleStartTest({

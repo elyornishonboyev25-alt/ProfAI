@@ -25,7 +25,10 @@ export async function run() {
   const start = () => [...container.querySelectorAll<HTMLButtonElement>('button')].find(button => button.textContent?.trim() === 'Start Training Session')!
   try {
     await mount()
-    assert.ok(container.querySelector('[role="dialog"]'), 'Opening a full test shows its own practice settings')
+    assert.equal(container.querySelector('[role="dialog"]'), null, 'Opening a full test shows the mode choice first')
+    const practice = [...container.querySelectorAll<HTMLButtonElement>('button')].find(button => button.textContent?.trim() === 'Enter Practice Library')!
+    await act(async () => practice.click())
+    assert.ok(container.querySelector('[role="dialog"]'), 'Practice opens session settings')
     assert.equal(container.querySelector('.reading-toolbar'), null, 'Opening settings never starts an attempt')
     await act(async () => { await i18n.changeLanguage('uz') })
     assert.equal(container.querySelector('#ielts-setup-title')?.textContent, 'Mashg‘ulotni sozlang')

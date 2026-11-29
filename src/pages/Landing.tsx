@@ -1,3 +1,7 @@
+import UiText from '@/components/common/UiText'
+import DeviceShowcase from '@/components/landing/DeviceShowcase'
+import catalogStats from '@/components/landing/catalogStats.json'
+import { SilverIeltsObject, SilverSatObject } from '@/components/landing/SilverObjects'
 import LandingPlans from '@/features/billing/LandingPlans'
 import { type CSSProperties, type ReactNode, useEffect, useRef, useState } from 'react'
 import { motion, useInView, useMotionValue, useReducedMotion, useSpring } from 'framer-motion'
@@ -5,7 +9,7 @@ import { useNavigate } from 'react-router-dom'
 import Lenis from 'lenis'
 import 'lenis/dist/lenis.css'
 import { useTranslation } from 'react-i18next'
-import { ArrowRight, ArrowUpRight, ChevronDown, Menu, Send, ShieldCheck, Sparkles, X } from 'lucide-react'
+import { ArrowRight, ArrowUpRight, Check, ChevronDown, Flame, Menu, Send, ShieldCheck, Sparkles, Target, X } from 'lucide-react'
 import LanguageSelector from '@/components/layout/LanguageSelector'
 import GoogleOneTap from '@/components/auth/GoogleOneTap'
 import Testimonials from '@/components/landing/Testimonials'
@@ -13,10 +17,10 @@ import { tourFeatures, type Copy, type TourFeature } from '@/components/landing/
 import { useCopy } from '@/i18n/interface'
 import '@/styles/landing-arena.css'
 import '@/styles/landing-showcase.css'
+import '@/styles/landing-presentation.css'
 
 const SUPPORT_TELEGRAM = 'https://t.me/nishonboyev7'
 const EASE = [0.22, 1, 0.36, 1] as const
-const ZOOM = 1.18
 const STEP_MS = 5600
 const faqs = [
   { question: 'Can I prepare for both IELTS and SAT?', answer: 'Yes. Both exam arenas live in one account, with practice, full tests, results and review.' },
@@ -25,12 +29,12 @@ const faqs = [
   { question: 'Does Ivygoo submit university applications?', answer: 'No. Ivygoo helps you prepare and organize your plan. You submit applications through each university’s official process.' },
 ]
 const insideStats: { value: number; suffix?: string; label: Copy }[] = [
-  { value: 30, label: ['IELTS full mock exams', 'IELTS to‘liq mock imtihonlari', 'полных пробных IELTS'] },
-  { value: 40, label: ['Digital SAT full mocks', 'Digital SAT to‘liq mocklari', 'полных пробных Digital SAT'] },
-  { value: 5028, label: ['IELTS & SAT vocabulary terms', 'IELTS va SAT so‘zlari', 'слов IELTS и SAT'] },
-  { value: 1506, label: ['universities to explore', 'o‘rganish uchun universitetlar', 'университетов в каталоге'] },
-  { value: 300, label: ['English podcast episodes', 'inglizcha podkast epizodlari', 'эпизодов подкастов'] },
-  { value: 30, label: ['study-abroad lessons', 'xorijda o‘qish darslari', 'уроков о поступлении'] },
+  { value: catalogStats.ieltsFullMocks, label: ['IELTS full mock exams', 'IELTS to‘liq mock imtihonlari', 'полных пробных IELTS'] },
+  { value: catalogStats.satFullMocks, label: ['Digital SAT full mocks', 'Digital SAT to‘liq mocklari', 'полных пробных Digital SAT'] },
+  { value: catalogStats.vocabularyTerms, label: ['unique IELTS & SAT words', 'takrorlanmas IELTS va SAT so‘zlari', 'уникальных слов IELTS и SAT'] },
+  { value: catalogStats.universities, label: ['universities to explore', 'o‘rganish uchun universitetlar', 'университетов в каталоге'] },
+  { value: catalogStats.podcastEpisodes, label: ['English podcast episodes', 'inglizcha podkast epizodlari', 'эпизодов подкастов'] },
+  { value: catalogStats.admissionLessons, label: ['study-abroad lessons', 'xorijda o‘qish darslari', 'уроков о поступлении'] },
 ]
 
 function useLandingText() {
@@ -73,7 +77,7 @@ function BrowserFrame({ src, alt, address, className = '', children, eager = fal
   </div>
 }
 
-function Hero() {
+function Hero({ onExplore }: { onExplore: () => void }) {
   const t = useLandingText()
   return <Screen id="top" label={t(['Home', 'Bosh sahifa', 'Главная'])} className="lx-hero">
     <h1 className="sr-only">BUT WHY?</h1>
@@ -94,6 +98,53 @@ function Hero() {
         draggable={false}
       />
     </picture>
+    <button type="button" className="lx-cover-next" onClick={onExplore} aria-controls="intro"><span>{t(['Explore IvyGoo', 'IvyGoo bilan tanishing', 'Знакомство с IvyGoo'])}</span><ChevronDown size={17} aria-hidden="true" /></button>
+  </Screen>
+}
+
+function ProductIntro({ onStart, onExplore }: { onStart: () => void; onExplore: () => void }) {
+  const t = useLandingText()
+  const navigate = useNavigate()
+  const reducedMotion = useReducedMotion()
+  const rise = (delay: number) => reducedMotion ? {} : { initial: { opacity: 0, y: 26 }, animate: { opacity: 1, y: 0 }, transition: { duration: .8, delay, ease: EASE } }
+  return <Screen id="intro" label={t(['Prepare with purpose', 'Maqsad bilan tayyorlaning', 'Готовьтесь с целью'])} className="lx-intro">
+    <div className="lx-intro-grid">
+      <div className="lx-intro-copy">
+        <motion.span className="lx-kicker lx-kicker-spaced" {...rise(0)}>{t(['PREPARE WITH PURPOSE', 'MAQSAD BILAN TAYYORLANING', 'ГОТОВЬТЕСЬ С ЦЕЛЬЮ'])}</motion.span>
+        <motion.h2 {...rise(.08)}>{t(['Your next score.', 'Keyingi balingiz.', 'Ваш следующий балл.'])}<br />{t(['Your next', 'Keyingi', 'Ваша следующая'])} <em>{t(['chapter.', 'bosqichingiz.', 'глава.'])}</em></motion.h2>
+        <motion.p {...rise(.16)}>{t(['IELTS and SAT preparation, in one clear workspace.', 'IELTS va SATga tayyorgarlik — bitta qulay platformada.', 'Подготовка к IELTS и SAT — в одном понятном пространстве.'])}</motion.p>
+        <motion.div className="lx-intro-actions" {...rise(.24)}>
+          <button type="button" className="lx-btn lx-btn-red" onClick={onStart}>{t(['Start free', 'Bepul boshlash', 'Начать бесплатно'])} <ArrowRight size={19} /></button>
+          <button type="button" className="lx-btn lx-btn-glass" onClick={onExplore}>{t(['Explore IELTS & SAT', 'IELTS va SATni ko‘rish', 'Смотреть IELTS и SAT'])} <ArrowRight size={19} /></button>
+        </motion.div>
+        <motion.div className="lx-intro-trust" {...rise(.32)}>
+          <span><Check size={15} /> {t(['IELTS Academic & General', 'IELTS Academic va General', 'IELTS Academic и General'])}</span>
+          <span><Check size={15} /> <UiText text={"Digital SAT"} /></span>
+          <span><Check size={15} /> {t(['Free plan · $0', 'Bepul tarif · $0', 'Бесплатный тариф · $0'])}</span>
+        </motion.div>
+      </div>
+      <motion.div className="lx-intro-stage" initial={reducedMotion ? false : { opacity: 0, rotateY: -18, rotateX: 8, y: 50 }} animate={{ opacity: 1, rotateY: -6, rotateX: 3, y: 0 }} transition={{ duration: 1.1, delay: .15, ease: EASE }}>
+        <BrowserFrame src="/assets/landing/dashboard-ivygoo-v2.jpg?v=20261129-arctic" alt={t(['Ivygoo learning dashboard', 'Ivygoo boshqaruv paneli', 'Панель Ivygoo'])} address="ivygoo.com/dashboard" eager />
+        <div className="lx-float lx-float-a"><Target size={17} /><span><small>{t(['Target score', 'Maqsadli ball', 'Целевой балл'])}</small><strong>IELTS 8.5</strong></span></div>
+        <div className="lx-float lx-float-b"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="18" /><circle cx="22" cy="22" r="18" pathLength="100" strokeDasharray="93 100" /></svg><span><strong>93%</strong><small>{t(['Toward target', 'Maqsad sari', 'К цели'])}</small></span></div>
+        <div className="lx-float lx-float-c"><Flame size={17} /><span><strong>46</strong><small>{t(['day streak', 'kunlik seriya', 'дней подряд'])}</small></span></div>
+      </motion.div>
+    </div>
+    <div className="lx-exam-cards">
+      {[
+        { key: 'ielts', kicker: ['GLOBAL OPPORTUNITIES', 'GLOBAL IMKONIYATLAR', 'ГЛОБАЛЬНЫЕ ВОЗМОЖНОСТИ'] as Copy, title: 'IELTS', body: ['Build the skills, strategy and confidence for a higher IELTS score.', 'Yuqori IELTS bali uchun ko‘nikma, strategiya va ishonch hosil qiling.', 'Навыки, стратегия и уверенность для высокого балла IELTS.'] as Copy, cta: ['Explore IELTS', 'IELTSni ko‘rish', 'Смотреть IELTS'] as Copy, path: '/ielts', visual: <SilverIeltsObject /> },
+        { key: 'sat', kicker: ['TOP UNIVERSITY PATHWAYS', 'NUFUZLI UNIVERSITETLARGA YO‘L', 'ПУТЬ В ТОП-УНИВЕРСИТЕТЫ'] as Copy, title: 'Digital SAT', body: ['Practice smarter. Build the reasoning skills for what’s next.', 'Aqlli mashq qiling. Kelajak uchun mantiqiy fikrlashni kuchaytiring.', 'Тренируйтесь умнее. Развивайте мышление для следующего шага.'] as Copy, cta: ['Explore Digital SAT', 'Digital SATni ko‘rish', 'Смотреть Digital SAT'] as Copy, path: '/sat', visual: <SilverSatObject /> },
+      ].map((card, index) => <motion.article key={card.key} className="lx-glass lx-exam-card" initial={reducedMotion ? false : { opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .8, delay: .42 + index * .1, ease: EASE }}>
+        <div className="lx-exam-card-copy">
+          <span className="lx-kicker lx-kicker-line">{t(card.kicker)}</span>
+          <h2>{card.title}</h2>
+          <p>{t(card.body)}</p>
+          <button type="button" className="lx-btn lx-btn-red lx-btn-compact" onClick={() => navigate(card.path)}>{t(card.cta)} <ArrowRight size={17} /></button>
+        </div>
+        <div className="lx-exam-card-visual">{card.visual}</div>
+      </motion.article>)}
+    </div>
+    <button type="button" className="lx-scroll-cue" onClick={onExplore} aria-label={t(['Scroll to the product tour', 'Platforma bo‘ylab sayohatga o‘tish', 'Перейти к обзору платформы'])}><span /></button>
   </Screen>
 }
 
@@ -113,82 +164,50 @@ function Inside() {
       <motion.div className="lx-section-head" initial={{ opacity: 0, y: 30 }} animate={inView ? { opacity: 1, y: 0 } : undefined} transition={{ duration: .8, ease: EASE }}>
         <span className="lx-kicker"><Sparkles size={15} /> {t(['INSIDE IVYGOO', 'IVYGOO ICHIDA', 'ВНУТРИ IVYGOO'])}</span>
         <h2>{t(['Everything you need.', 'Kerakli hamma narsa.', 'Всё, что нужно.'])} <em>{t(['Nothing you don’t.', 'Ortiqcha hech narsa yo‘q.', 'Ничего лишнего.'])}</em></h2>
-        <p>{t(['Scroll through the real product. Each screen below is taken from Ivygoo and shows exactly what you will use.', 'Haqiqiy platforma bo‘ylab aylaning. Quyidagi har bir ekran Ivygoo’dan olingan va aynan nimadan foydalanishingizni ko‘rsatadi.', 'Пролистайте настоящий продукт. Каждый экран ниже взят из Ivygoo и показывает то, чем вы будете пользоваться.'])}</p>
+        <p>{t(['Six connected workspaces. Real product screens on laptop and phone. Choose a chapter and see how it works.', 'O‘zaro bog‘langan oltita bo‘lim. Noutbuk va telefondagi haqiqiy ekranlar. Bo‘limni tanlang va qanday ishlashini ko‘ring.', 'Шесть связанных разделов. Настоящие экраны на ноутбуке и телефоне. Выберите раздел и узнайте, как он работает.'])}</p>
       </motion.div>
       <div className="lx-stat-grid">{insideStats.map((stat, index) => <StatCard key={index} value={stat.value} label={t(stat.label)} index={index} active={inView} />)}</div>
-      <motion.div className="lx-chapter-chips" initial={{ opacity: 0 }} animate={inView ? { opacity: 1 } : undefined} transition={{ delay: .6, duration: .8 }}>
+      <motion.div className="lx-chapter-chips" aria-label={t(['Explore six workspaces', 'Oltita bo‘lim bilan tanishing', 'Знакомство с шестью разделами'])} initial={{ opacity: 0 }} animate={inView ? { opacity: 1 } : undefined} transition={{ delay: .6, duration: .8 }}>
         {tourFeatures.map((feature, index) => <a key={feature.id} href={`#tour-${feature.id}`}><b>{String(index + 1).padStart(2, '0')}</b>{t(feature.label)}</a>)}
       </motion.div>
     </div>
   </Screen>
 }
 
-function TourStep({ title, body, state, timed, onSelect }: { title: string; body: string; state: 'done' | 'active' | 'next'; timed: boolean; onSelect: () => void }) {
-  // The active rail segment fills over STEP_MS while the tour plays; passed steps stay softly lit.
-  return <li className={`is-${state} ${state === 'active' && timed ? 'is-timed' : ''}`} style={{ '--lx-step-ms': `${STEP_MS}ms` } as CSSProperties}>
-    <button type="button" aria-current={state === 'active' ? 'step' : undefined} onClick={onSelect}>
-      <i className="lx-step-fill" aria-hidden="true" />
-      <strong>{title}</strong>
-      <span className="lx-step-body"><span><small>{body}</small></span></span>
-    </button>
-  </li>
-}
-
-/** One full-screen chapter. Its steps play on their own, so one scroll always moves to the next chapter. */
+/** Each chapter keeps real desktop and mobile screens visible while its explanation changes. */
 function FeatureScreen({ feature, index, onStart }: { feature: TourFeature; index: number; onStart: () => void }) {
   const t = useLandingText()
   const reducedMotion = useReducedMotion()
   const ref = useRef<HTMLDivElement>(null)
-  const inView = useInView(ref, { amount: .35 })
-  const count = feature.steps.length
+  const inView = useInView(ref, { amount: .2 })
   const [active, setActive] = useState(0)
   const [paused, setPaused] = useState(false)
+  const count = feature.steps.length
   const timed = inView && !paused && !reducedMotion
   useEffect(() => {
     if (!timed) return
     const timer = window.setTimeout(() => setActive(value => (value + 1) % count), STEP_MS)
     return () => window.clearTimeout(timer)
   }, [active, count, timed])
-  useEffect(() => { if (!inView) setActive(0) }, [inView])
-  const flipped = index % 2 === 1
-  const step = feature.steps[active]
   const number = String(index + 1).padStart(2, '0')
-  const total = String(tourFeatures.length).padStart(2, '0')
-  // The screenshot magnifies around the active hotspot; other markers follow the same transform.
-  const scale = reducedMotion ? 1 : ZOOM
-  const zoomed = (point: number, origin: number) => origin + (point - origin) * scale
-  const zoom = { '--lx-tx': `${(1 - scale) * step.x}%`, '--lx-ty': `${(1 - scale) * step.y}%`, '--lx-zoom': scale } as CSSProperties
-
-  return <Screen id={`tour-${feature.id}`} label={t(feature.label)} className={`lx-feature ${flipped ? 'is-flipped' : ''}`}>
-    <div className="lx-feature-inner">
-      <span className="lx-feature-number" aria-hidden="true">{number}</span>
-      <div ref={ref} className="lx-feature-grid" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)} onFocusCapture={() => setPaused(true)} onBlurCapture={() => setPaused(false)}>
-        <motion.div className="lx-feature-copy" initial={reducedMotion ? false : { opacity: 0, x: flipped ? 50 : -50 }} animate={inView || reducedMotion ? { opacity: 1, x: 0 } : undefined} transition={{ duration: .85, ease: EASE }}>
-          <span className="lx-kicker"><i>{number} / {total}</i> {t(feature.kicker)}</span>
+  return <Screen id={`tour-${feature.id}`} label={t(feature.label)} className="lx-product-chapter">
+    <div className="lx-product-inner" ref={ref}>
+      <span className="lx-product-watermark" aria-hidden="true">{number}</span>
+      <div className="lx-product-heading"><span className="lx-chapter-index">{number}<small>/ 06</small></span><span className="lx-kicker">{t(feature.label)}</span></div>
+      <div className="lx-product-layout" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)} onFocusCapture={() => setPaused(true)} onBlurCapture={() => setPaused(false)}>
+        <motion.div className="lx-product-copy" initial={reducedMotion ? false : { opacity: 0, y: 24 }} animate={inView || reducedMotion ? { opacity: 1, y: 0 } : undefined} transition={{ duration: .7, ease: EASE }}>
+          <span className="lx-product-eyebrow">{t(feature.kicker)}</span>
           <h2>{t(feature.title)}</h2>
           <p>{t(feature.body)}</p>
-          <ol className="lx-steps">
-            {feature.steps.map((item, stepIndex) => <TourStep key={stepIndex} title={t(item.title)} body={t(item.body)} state={stepIndex < active ? 'done' : stepIndex === active ? 'active' : 'next'} timed={timed} onSelect={() => setActive(stepIndex)} />)}
-          </ol>
-          <button type="button" className="lx-text-link" onClick={onStart}>{t(['Try it free', 'Bepul sinab ko‘ring', 'Попробовать бесплатно'])} <ArrowRight size={17} /></button>
+          <div className="lx-product-points" aria-label={t(feature.label)}>
+            {feature.steps.map((step, stepIndex) => <button type="button" key={stepIndex} className={active === stepIndex ? 'is-active' : ''} aria-expanded={active === stepIndex} aria-controls={`detail-${feature.id}-${stepIndex}`} onClick={() => setActive(stepIndex)}>
+              <span className="lx-point-mark" aria-hidden="true"><Check size={14} /></span>
+              <span><strong>{t(step.title)}</strong><span id={`detail-${feature.id}-${stepIndex}`} className="lx-point-description" hidden={active !== stepIndex}>{t(step.body)}</span></span>
+            </button>)}
+          </div>
+          <button type="button" className="lx-btn lx-btn-red lx-product-try" onClick={onStart}>{t(['Try it free', 'Bepul sinab ko‘ring', 'Попробовать бесплатно'])}</button>
         </motion.div>
-        <motion.div className="lx-feature-stage" initial={reducedMotion ? false : { opacity: 0, y: 70, rotateY: flipped ? 16 : -16, rotateX: 6, scale: .92 }} animate={inView || reducedMotion ? { opacity: 1, y: 0, rotateY: 0, rotateX: 0, scale: 1 } : undefined} transition={{ duration: 1.05, ease: EASE }}>
-          <BrowserFrame src={feature.image} alt={t(feature.alt)} address={feature.address} className="lx-tour-frame" style={zoom}>
-            <div className="lx-hotspots" aria-hidden="true">
-              {feature.steps.map((item, stepIndex) => <span key={stepIndex} className="lx-hotspot-layer" style={{ transform: `translate(${zoomed(item.x, step.x)}%, ${zoomed(item.y, step.y)}%)` }}><button type="button" tabIndex={-1} className={`lx-hotspot ${stepIndex === active ? 'is-active' : ''}`} onClick={() => setActive(stepIndex)}>
-                <i />
-              </button></span>)}
-              <div className={`lx-hotspot-anchor ${step.x > 58 ? 'is-left' : ''} ${step.y > 62 ? 'is-up' : ''}`} style={{ left: `${step.x}%`, top: `${step.y}%` }}>
-                <motion.div key={active} className="lx-hotspot-card" initial={reducedMotion ? false : { opacity: 0, y: 8, scale: .94 }} animate={{ opacity: 1, y: 0, scale: 1 }} transition={{ duration: .4, delay: reducedMotion ? 0 : .25, ease: EASE }}>
-                  <strong>{t(step.title)}</strong><small>{t(step.body)}</small>
-                </motion.div>
-              </div>
-            </div>
-          </BrowserFrame>
-          {feature.float && <motion.figure className="lx-float-shot" initial={reducedMotion ? false : { opacity: 0, y: 40, x: flipped ? -30 : 30 }} animate={inView || reducedMotion ? { opacity: 1, y: 0, x: 0 } : undefined} transition={{ duration: .9, delay: .35, ease: EASE }}>
-            <img src={feature.float.image} alt={t(feature.float.alt)} width={1800} height={1125} loading="lazy" decoding="async" />
-          </motion.figure>}
-        </motion.div>
+        <motion.div className="lx-product-devices" initial={reducedMotion ? false : { opacity: 0, y: 35 }} animate={inView || reducedMotion ? { opacity: 1, y: 0 } : undefined} transition={{ duration: .9, delay: .1, ease: EASE }}><DeviceShowcase feature={feature} text={t} /></motion.div>
       </div>
     </div>
   </Screen>
@@ -278,9 +297,9 @@ export default function Landing() {
     else target.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth' })
   }
   const navItems: { label: string; id: string }[] = [
-    { label: c('IELTS & SAT'), id: 'inside' },
+    { label: c('IELTS & SAT'), id: 'intro' },
     { label: t(['Features', 'Imkoniyatlar', 'Возможности']), id: `tour-${tourFeatures[0].id}` },
-    { label: c('Comments'), id: 'comments' },
+    { label: c('Comments'), id: 'voices' },
     { label: c('Plans'), id: 'plans' },
     { label: c('FAQ'), id: 'faq' },
   ]
@@ -305,7 +324,8 @@ export default function Landing() {
     <ScrollRail label={t(["Page sections", "Sahifa bo‘limlari", "Разделы страницы"])} />
 
     <main>
-      <Hero />
+      <Hero onExplore={() => scrollTo('intro')} />
+      <ProductIntro onStart={start} onExplore={() => scrollTo('inside')} />
       <Inside />
       {tourFeatures.map((feature, index) => <FeatureScreen key={feature.id} feature={feature} index={index} onStart={start} />)}
 

@@ -2834,6 +2834,10 @@
     "uz": "Tanlang:",
     "ru": "Выберите"
   },
+  "Back to Test Library": {
+    "uz": "Testlar kutubxonasiga qaytish",
+    "ru": "Назад в библиотеку тестов"
+  },
   "Test Library": {
     "uz": "Testlar kutubxonasi",
     "ru": "Библиотека тестов"

@@ -37,6 +37,9 @@ with sync_playwright() as p:
     return out;
    }''')
    storage=page.evaluate('()=>Object.fromEntries(Object.entries(localStorage))');Path('tmp/catalog-results/seed.json').write_text(json.dumps({'storage':storage,'expected':expected}),encoding='utf8');page.reload(wait_until='networkidle')
+  page.evaluate('''()=>{const range=document.createRange();range.selectNodeContents(document.querySelector('h1'));const selection=getSelection();selection.removeAllRanges();selection.addRange(range);document.dispatchEvent(new MouseEvent('mouseup',{bubbles:true}))}''')
+  assert page.locator('.nova-selection-action').count()==0
+  assert page.get_by_role('button',name='Explain this',exact=True).count()==0
   mocks=page.locator('.tl-fullmock-card');assert mocks.count()>=30
   first=page.locator('[data-mock-id="full-mock-1"]');second=page.locator('[data-mock-id="full-mock-2"]');third=page.locator('[data-mock-id="full-mock-3"]')
   assert '7.0' in first.locator('[data-mock-skill="listening"]').inner_text()
@@ -56,23 +59,33 @@ with sync_playwright() as p:
   page.locator('.tl-header-tools input').fill('')
   for route,cards in [('/ielts/tests#mocks','.tl-fullmock-card'),('/ielts/tests#listening','.tl-card'),('/sat/mocks','.ss-test-card')]:
    page.goto(BASE+route,wait_until='networkidle',timeout=120000);page.locator(cards).first.wait_for(timeout=60000)
+   assert page.locator('.ss-progress,.tl-saved-progress').count()==0
+   if route=='/sat/mocks':
+    assert 'Adaptive ? College Board Question Bank' not in page.locator('.ss-test-grid').inner_text()
+    assert 'Medium' not in page.locator('.ss-test-grid').inner_text()
+    assert page.locator('[data-sat-mock="3"][data-sat-section="full"]').count()==0
    for width,height in [(1632,964),(1280,800),(768,1024),(390,844),(320,740)]:
     page.set_viewport_size({'width':width,'height':height})
     assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1'),(route,width)
     assert page.locator(cards+' h3').evaluate_all('es=>es.every(e=>e.scrollWidth<=e.clientWidth+1)'),(route,width)
+    if route=='/sat/mocks':assert page.locator(cards).evaluate_all('es=>es.every(e=>e.getBoundingClientRect().height<=370)'),(route,width)
     page.screenshot(path=str(OUT/(re.sub('[^a-zA-Z0-9]+','-',route).strip('-')+f'-{width}.png')))
   page.set_viewport_size({'width':1632,'height':964})
-  sat=page.locator('.ss-test-card').filter(has=page.get_by_role('heading',name='Full Mock 3',exact=True))
-  assert '200' in sat.locator('.sat-section-results').inner_text() and '/800' in sat.locator('.sat-section-results').inner_text()
-  assert sat.locator('.ss-score').count()==0
-  assert 'No full mock result yet.' in sat.inner_text()
-  sat.get_by_role('button',name='Review Math result',exact=True).click();page.wait_for_url('**/sat/results/'+expected['sat']['3:math'])
-  page.goto(BASE+'/sat/mocks',wait_until='networkidle');sat=page.locator('.ss-test-card').filter(has=page.get_by_role('heading',name='Full Mock 6',exact=True))
-  assert '400' in sat.locator('.ss-score').inner_text() and '200' in sat.locator('.sat-section-results').inner_text()
+  sat=page.locator('[data-sat-mock="3"][data-sat-section="math"]')
+  assert sat.locator('h3').inner_text().strip()=='Math 3'
+  assert '200' in sat.locator('.ss-score').inner_text() and '/800' in sat.locator('.ss-score').inner_text()
+  assert '/1600' not in sat.inner_text() and 'Full Mock' not in sat.inner_text()
+  sat.locator('.ss-action').click();page.wait_for_url('**/sat/results/'+expected['sat']['3:math'])
+  page.goto(BASE+'/sat/mocks',wait_until='networkidle');sat=page.locator('[data-sat-mock="6"][data-sat-section="math"]')
+  assert '200' in sat.locator('.ss-score').inner_text() and '/1600' not in sat.inner_text()
+  assert page.locator('[data-sat-mock="6"][data-sat-section="full"]').count()==0
+  assert page.locator('[data-sat-mock="5"][data-sat-section]').count()==2
+  sat.get_by_role('button',name='Retake Math 6',exact=True).click();page.wait_for_url('**/mock/sat/6?section=math&mode=practice')
+  assert page.locator('input[name="section"][value="math"]').is_checked()
   page.goto(BASE+'/ielts/tests#listening',wait_until='networkidle');card=page.locator('.tl-card').filter(has=page.get_by_role('heading',name='Listening Full Test 3',exact=True))
   assert 'Band' not in card.locator('.tl-performance').inner_text()
   card.locator('.catalog-practice-results button').first.click();page.wait_for_url('**/results/**');assert '/sat/' not in page.url
   page.goto(BASE+'/ielts/tests#mocks',wait_until='networkidle');page.locator('[data-mock-id="full-mock-2"] .tl-launch').click();page.wait_for_url('**/mock/ielts/full-mock-2')
   assert not errors,errors
-  print('PASS: landscape Full Mock/SAT cards, per-skill bands, practice-only IELTS part counts and SAT /800 subjects, full totals retained, real review routes, search/bookmark persistence, five responsive widths and no browser errors.')
+  print('PASS: compact landscape cards, independent /800 subject results and review/retake routes, Hard labels, no source banner, saved progress or selection popup, preserved IELTS results, search/bookmarks and five responsive widths.')
  finally:browser.close()

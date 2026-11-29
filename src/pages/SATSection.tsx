@@ -92,13 +92,11 @@ export default function SATSection() {
                   const report = scoredAttempt && scoredTest ? scoreSATModules(scoredTest.modules, scoredAttempt.answers) : null
                   const scoreRange = report ? section === 'math' ? report.mathRange : report.readingWritingRange : null
                   const score = report ? isFullMock ? report.midpoint : Math.round((scoreRange![0] + scoreRange![1]) / 20) * 10 : null
-                  const answered = Object.values(attempt?.answers ?? {}).filter((answer) => answer.trim()).length
                   const note = satAvailabilityNote(test)
                   const durationMinutes = Math.round(test.totalDurationSeconds / 60)
                   const duration = durationMinutes >= 60
                     ? `${Math.floor(durationMinutes / 60)}h${durationMinutes % 60 ? ` ${durationMinutes % 60}m` : ''}`
                     : `${durationMinutes} ${uiCopy('min')}`
-                  const version = test.badge.replace(/^Free Test · /, '').replace(/ · (Math|Reading & Writing)$/, '')
                   const destination = `/mock/sat/${test.mockId}${isFullMock ? '' : `?section=${section}`}`
                   const active = attempt?.status === 'active'
                   const action = active ? 'Continue' : attempt?.status === 'submitted' ? 'Review' : 'Open'
@@ -115,17 +113,12 @@ export default function SATSection() {
                         <span><UiText text={test.difficulty} /></span>
                         {completed && <span data-sat-completed><Check size={14} aria-hidden="true" /><UiText text="Completed" /></span>}
                       </div>
-                      <p className="test-card-note"><UiText text={version} /></p>
                       <div className="test-card-meta">
                         <span><Clock3 size={15} aria-hidden="true" />{duration}</span>
                         <span>{test.questionCount} <UiText text="questions" /></span>
                       </div>
                       {note && <p className="test-card-note is-warning"><UiText text={note} /></p>}
                       {report && score !== null ? <CatalogScore score={score} maximum={isFullMock ? 1600 : 800} label={scoredTest?.id === test.id ? uiCopy("Estimated score") : uiCopy("Previous version score")} detail={`${report.correct}/${scoredTest?.questionCount ?? test.questionCount} correct`} /> : null}
-                      {active && <div className="test-card-progress">
-                        <span><UiText text="Saved progress" /></span><span>{answered}/{test.questionCount}</span>
-                        <progress value={answered} max={Math.max(1, test.questionCount)} aria-label={uiCopy('Saved progress')} />
-                      </div>}
                       <span className="test-card-action"><UiText text={action} /><ArrowRight size={16} aria-hidden="true" /></span>
                     </button>
                   )

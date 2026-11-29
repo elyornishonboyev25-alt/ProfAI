@@ -50,7 +50,7 @@ export const ADAPTIVE_SAT_TESTS: Record<number, SATTestDefinition> = Object.from
     title: `Digital SAT Practice Test ${form.mockId}`,
     subtitle: 'Balanced adaptive SAT practice',
     badge: 'Adaptive · College Board Question Bank',
-    difficulty: 'Medium',
+    difficulty: 'Hard',
     questionCount: 98,
     totalDurationSeconds: 134 * 60,
     modules: [module('rw1', form.rw1), second('rw2', form.rw2Lower, form.rw2Higher),

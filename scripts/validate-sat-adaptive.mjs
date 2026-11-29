@@ -22,7 +22,7 @@ assert.equal(Object.keys(SAT_TEST_CATALOG).length, 40)
 for (const test of Object.values(SAT_TEST_CATALOG)) {
   assert.equal(test.questionCount, 98)
   assert.equal(test.totalDurationSeconds, 134 * 60)
-  assert.equal(test.difficulty, 'Medium')
+  assert.equal(test.difficulty, 'Hard')
   assert.match(test.id, /^adaptive-2026-11-02-v1-\d+$/)
   assert.deepEqual(test.modules.map(m => m.id), ['rw1', 'rw2', 'math1', 'math2'])
   const used = new Set()

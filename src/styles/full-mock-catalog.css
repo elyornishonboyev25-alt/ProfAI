@@ -21,11 +21,19 @@
 .sat-section-results button > span { flex: 1; }
 .sat-section-results button > span > small { display: block; margin-top: 3px; font-size: 10px; color: #526078; }
 .sat-section-results button > strong { font-size: 18px; }
-.ss-page.ss-library .ss-card-performance { min-height: 85px; }
-.ss-page.ss-library .ss-card-metadata { margin-block: 13px; padding-bottom: 12px; }
-.ss-page.ss-library .ss-section-breakdown { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
-.ss-section-breakdown > span { display: flex; align-items: center; gap: 5px; min-width: 0; padding: 7px 8px; border-bottom: 1px solid #b7c8de66; font-size: 12px; color: #344968; }
-.ss-section-breakdown svg { flex-shrink: 0; }
+.ss-page.ss-library .ss-test-card.ss-compact-card { min-height: 310px; padding: 12px 14px 14px; }
+.ss-page.ss-library .ss-compact-card .ss-card-top { height: 65px; flex-shrink: 0; }
+.ss-page.ss-library .ss-compact-card .ss-mountain { height: 118px; }
+.ss-page.ss-library .ss-compact-card .ss-card-body h3 { gap: 8px; margin-bottom: 5px; font-size: clamp(18px, 1.6vw, 23px); }
+.ss-page.ss-library .ss-compact-card h3 > span { min-width: 0; overflow-wrap: anywhere; }
+.ss-page.ss-library .ss-compact-card .ss-card-access { flex-wrap: wrap; gap: 5px 9px; margin-bottom: 0; }
+.ss-page.ss-library .ss-compact-card .ss-card-metadata { flex-wrap: wrap; gap: 7px 16px; margin: 0; padding-block: 10px; }
+.ss-page.ss-library .ss-compact-card .ss-card-performance { min-height: 67px; padding-top: 12px; flex: 1; }
+.ss-page.ss-library .ss-compact-card .ss-score { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 10px; align-items: baseline; }
+.ss-page.ss-library .ss-compact-card .ss-score > span { min-width: 0; overflow-wrap: anywhere; }
+.ss-page.ss-library .ss-compact-card .ss-score > span:last-child { grid-column: 1 / -1; justify-self: end; }
+.ss-page.ss-library .ss-compact-card .ss-score strong { white-space: nowrap; font-size: 25px; }
+.ss-page.ss-library .ss-compact-card .ss-card-actions { margin-top: 12px; }
 @media (max-width: 420px) {
   .tl-page.tl-page .tl-mock-skill-results, .sat-section-results ul { grid-template-columns: minmax(0, 1fr); }
 }

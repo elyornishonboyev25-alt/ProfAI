@@ -164,7 +164,6 @@ function PremiumCatalog({ search, resetSearch, ...props }: Props & { search: str
           </div>
           {(row.completed || row.progressLabel || row.scoreLabel) ? <Performance row={row} /> : <p className="tl-no-result"><UiText text="No completed attempt yet." /></p>}
           <CatalogPracticeResults results={row.practiceResults} />
-          {resume && <div className="tl-saved-progress"><span><UiText text="Saved progress" /><b>{resume.answered}/{resume.total}</b></span><progress value={resume.answered} max={Math.max(1, resume.total)} /></div>}
           {section === 'writing' && !/^(Complete academic|New full test)/.test(row.subtitle) && <p className="tl-card-subtitle">{row.subtitle}</p>}
           <div className="tl-card-actions">
             <button type="button" className={`tl-launch${row.completed || resume ? ' tl-dark' : ''}`} disabled={!row.available} onClick={() => launch(row)}>

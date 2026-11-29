@@ -5,7 +5,7 @@ import { useLocation, useNavigate } from 'react-router-dom'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import NovaStudySurface from './NovaStudySurface'
 import { useNovaSelection } from './useNovaSelection'
-import { BookOpen, X, Play, Pause, RotateCcw, Mic } from 'lucide-react'
+import { X, Play, Pause, RotateCcw, Mic } from 'lucide-react'
 import { useCopy } from '@/i18n/interface'
 import { useAuthStore } from '@/store/authStore'
 import { apiClient } from '@/lib/apiClient'
@@ -20,7 +20,7 @@ import NovaSpeakingPractice from './NovaSpeakingPractice'
 import ListeningDiagram from '@/components/ListeningDiagram'
 import { NovaSourceAudio } from '@/lib/novaSourceAudio'
 import { novaSkill, writingVersion, type StudyReference, type StudyTest, type StudyAttempt } from '@/lib/novaStudy'
-import { openNovaStudy, restoreNovaStudy, setStudyProgress, useNovaStudySession, acceptNovaPending, dismissNovaPending, currentWritingDraft, applyNovaEffect, inferNovaStudy, reportNovaAction } from '@/services/ai/novaStudySession'
+import { restoreNovaStudy, setStudyProgress, useNovaStudySession, acceptNovaPending, dismissNovaPending, currentWritingDraft, applyNovaEffect, reportNovaAction } from '@/services/ai/novaStudySession'
 import './nova-study.css'
 import { getAllSavedWords } from '@/utils/myVocabularyStore'
 
@@ -168,7 +168,6 @@ export default function NovaStudyDock() {
   const ask = (text: string) => { player.current?.stop(); const selected = selection.context || selection.text || reference?.selectedText; void tutor.send({ text: selected ? `${text}\n\n${t('Tanlangan matn', 'Selected text')}:\n${selected}` : text }); setMessage('') }
   const latest = [...tutor.messages].reverse().find(m => m.role === 'assistant')
   return <>
-    <AnimatePresence>{selection.text && !talkOpen && <motion.button key="selection" type="button" className="nova-selection-action" initial={{ opacity: 0, y: 5 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} style={{ left: selection.position.x, top: selection.position.y }} onPointerDown={event => event.preventDefault()} onClick={() => { const text = selection.commit(); const ref = inferNovaStudy(location.pathname, location.state) ?? reference; openNovaStudy(ref ? { ...ref, selectedText: text } : undefined); player.current?.stop(); void tutor.send({ text: `${t('Shuni tushuntir', 'Explain this')}:\n${text}` }) }}><BookOpen size={15}/>{t('Shuni tushuntir', 'Explain this')}</motion.button>}</AnimatePresence>
     <NovaStudySurface open={state.open} onClose={() => { window.dispatchEvent(new Event('nova:interrupt')); useNovaStudySession.setState({ open: false }) }} label={t('Nova dars doskasi', 'Nova study board')}>
       <header><CoachMascot size={44} state={tutor.voiceState} level={tutor.voiceLevel}/><div><strong>Nova</strong><p>{t('Birga tushunamiz, keyin o‘zingiz urinib ko‘rasiz.', 'Work through it, then try it yourself.')}</p></div><button type="button" aria-label={t('Doska yopilsin', 'Close study board')} onClick={() => { window.dispatchEvent(new Event('nova:interrupt')); useNovaStudySession.setState({ open: false }) }}><X size={20}/></button></header>
       <div className="nova-study-scroll" ref={panel}>

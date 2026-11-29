@@ -1,5 +1,4 @@
-import { getSATCatalogSectionResults } from '@/features/sat/catalogResults'
-import SATSectionPracticeResults from '@/components/catalog/SATSectionPracticeResults'
+import { getSATCatalogEntries } from '@/features/sat/catalogEntries'
 import '@/styles/full-mock-catalog.css'
 import { useState } from 'react'
 import { Navigate, useNavigate, useParams, useSearchParams } from 'react-router-dom'
@@ -7,10 +6,9 @@ import { ArrowRight, Bookmark, Check, CircleCheck, Clock3, BarChart3, Filter, La
 import SATSectionTabs from '@/components/sat/SATSectionTabs'
 import { SATProgressRing } from '@/components/sat/SATStudio'
 import SATCatalogHeader from '@/components/sat/SATCatalogHeader'
-import { getSATReviewTests, getSATSectionTest, isSATSection, resolveSATTest, SAT_TEST_CATALOG } from '@/features/sat/catalog'
-import { getSATSessionTest, satRunSearch } from '@/features/sat/sessionTest'
-import { loadSATAttempt, loadSATAttemptHistory } from '@/features/sat/attemptStorage'
-import { scoreSATModules } from '@/features/sat/practiceTest4'
+import { getSATReviewTests, isSATSection, SAT_TEST_CATALOG } from '@/features/sat/catalog'
+import { satRunSearch } from '@/features/sat/sessionTest'
+import { loadSATAttemptHistory } from '@/features/sat/attemptStorage'
 import { isFreeStudyResource } from '@/features/billing/studyResources'
 import StudyAccessChip from '@/features/billing/StudyAccessChip'
 import { useStudyAccessPrompt } from '@/features/billing/useStudyAccessPrompt'
@@ -41,29 +39,24 @@ export default function SATLibrary() {
   if (section !== 'mocks') return <Navigate to="/sat/mocks" replace />
   const history = loadSATAttemptHistory().filter(h => h.attempt.status === 'submitted')
   const versions = getSATReviewTests()
-  const rows = Object.values(SAT_TEST_CATALOG).map(current => {
-    const test = getSATSessionTest(current.mockId)
-    const attempt = loadSATAttempt(test.id)
-    const result = attempt?.status === 'submitted' ? attempt : history.find(h => h.attempt.testId === current.id)?.attempt
-    const previous = result ?? history.find(h => versions.some(v => v.id === h.attempt.testId && v.mockId === current.mockId && v.modules.length === 4))?.attempt
-    const paper = previous ? versions.find(v => v.id === previous.testId) : undefined
-    const report = paper && previous ? scoreSATModules(resolveSATTest(paper, previous).modules, previous.answers) : undefined
+  const rows = Object.values(SAT_TEST_CATALOG).flatMap(current => {
     // Catalog IDs embed the source release date. New means released within the last 30 days.
     const release = /\d{4}-\d{2}-\d{2}/.exec(current.id)?.[0]
     const publishedAt = release ? Date.parse(`${release}T00:00:00Z`) : 0
     const isNew = publishedAt > 0 && Date.now() >= publishedAt && Date.now() - publishedAt <= 30 * 86400000
     const bookmarked = accountStorage.getItem(`sat:bookmark:${current.mockId}`) === '1'
-    return { sections: getSATCatalogSectionResults(current.mockId, history, versions), test, current, attempt, previous, paper, report, publishedAt, isNew, bookmarked, free: isFreeStudyResource(`mock:sat:${current.mockId}`), active: attempt?.status === 'active', completed: Boolean(previous) }
+    return getSATCatalogEntries(current.mockId, history, versions).map(entry => ({ ...entry, publishedAt, isNew, bookmarked, free: isFreeStudyResource(`mock:sat:${current.mockId}`) }))
   })
-  const matches = (row: typeof rows[number], filter: Status) => filter === 'all' || (filter === 'new' ? row.isNew : filter === 'free' ? row.free : filter === 'active' ? row.active : row.completed || row.sections.length > 0)
-  const base = rows.filter(r => `${r.current.badge} Full Mock ${r.current.mockId} ${r.current.title}`.toLowerCase().includes(query.toLowerCase()) && (difficulty === 'all' || r.current.difficulty === difficulty) && (!bookmarkedOnly || r.bookmarked))
+  const matches = (row: typeof rows[number], filter: Status) => filter === 'all' || (filter === 'new' ? row.isNew : filter === 'free' ? row.free : filter === 'active' ? row.active : row.completed)
+  const title = (row: typeof rows[number]) => `${row.section === 'math' ? 'Math' : row.section ? 'Reading & Writing' : 'Full Mock'} ${row.test.mockId}`
+  const base = rows.filter(r => `${title(r)} ${r.current.title}`.toLowerCase().includes(query.toLowerCase()) && (difficulty === 'all' || r.current.difficulty === difficulty) && (!bookmarkedOnly || r.bookmarked))
   const visible = base.filter(r => matches(r, status)).sort((a,b) => sort === 'title' ? a.test.mockId - b.test.mockId : sort === 'progress' ? Number(b.active) - Number(a.active) || a.test.mockId - b.test.mockId : b.publishedAt - a.publishedAt || a.test.mockId - b.test.mockId)
   const completed = rows.filter(r => r.completed).length
   const open = (row: typeof rows[number]) => {
     if (!row.active && row.previous) { navigate(`/sat/results/${encodeURIComponent(row.previous.attemptId)}`, { state: { returnTo: '/sat/mocks' } }); return }
     if (!access.open(`mock:sat:${row.test.mockId}`)) return
-    if (row.active) navigate(`/sat/mock/${row.test.mockId}/run${satRunSearch(row.test)}`, { state: { resumeIntent: true, returnTo: '/sat/mocks' } })
-    else navigate(`/mock/sat/${row.test.mockId}${preferredSection ? `?section=${preferredSection}` : ''}`, { state: { from: '/sat/mocks' } })
+    if (row.active) navigate(`/sat/mock/${row.test.mockId}/run${satRunSearch(row.test, row.section)}`, { state: { resumeIntent: true, returnTo: '/sat/mocks' } })
+    else navigate(`/mock/sat/${row.test.mockId}${row.section || preferredSection ? `?section=${row.section ?? preferredSection}` : ''}`, { state: { from: '/sat/mocks' } })
   }
   return <main className="ss-page ss-library" data-revision={revision}>
     <SATCatalogHeader query={query} onQueryChange={setQuery} /><SATSectionTabs section="mocks" embedded />
@@ -74,20 +67,17 @@ export default function SATLibrary() {
       <div className="ss-controls"><div className="ss-status ss-glass" aria-label="Test status">{filters.map(({ id, label, icon: Icon }) => <button type="button" key={id} className={status === id ? 'ss-dark' : ''} aria-pressed={status === id} onClick={() => setStatus(id)} title={id === 'new' ? 'Published in the last 30 days, using the catalog release date' : undefined}><Icon size={20} /><span>{label}</span><b>{base.filter(r => matches(r, id)).length}</b></button>)}</div>
         <button className="ss-icon ss-filter" aria-label="Additional filters" aria-expanded={extra} aria-controls="sat-extra-filters" onClick={() => setExtra(!extra)}><SlidersHorizontal size={23} /></button>
       </div>
-      {extra && <div id="sat-extra-filters" className="ss-extra ss-glass"><label>Sort tests <select aria-label="Sort tests" value={sort} onChange={e => setSort(e.target.value)}><option value="newest">Newest</option><option value="title">Test number</option><option value="progress">In Progress</option></select></label><label>Difficulty <select aria-label="Difficulty" value={difficulty} onChange={e => setDifficulty(e.target.value)}><option value="all">All difficulties</option><option>Easy</option><option>Medium</option><option>Hard</option></select></label><label><input type="checkbox" checked={bookmarkedOnly} onChange={e => setBookmarkedOnly(e.target.checked)} /> Bookmarked tests only</label></div>}
+      {extra && <div id="sat-extra-filters" className="ss-extra ss-glass"><label>Sort tests <select aria-label="Sort tests" value={sort} onChange={e => setSort(e.target.value)}><option value="newest">Newest</option><option value="title">Test number</option><option value="progress">In Progress</option></select></label><label>Difficulty <select aria-label="Difficulty" value={difficulty} onChange={e => setDifficulty(e.target.value)}><option value="all">All difficulties</option><option>Hard</option></select></label><label><input type="checkbox" checked={bookmarkedOnly} onChange={e => setBookmarkedOnly(e.target.checked)} /> Bookmarked tests only</label></div>}
       <div className="ss-test-grid">{visible.map((row) => {
-        const { test, attempt, active, completed, previous, paper, report } = row
-        const answered = Object.values(attempt?.answers ?? {}).filter(a => a.trim()).length
-        const currentPaper = getSATSectionTest(test.mockId)
+        const { test, current, active, completed, previous, paper, report } = row
+        const Icon = row.section === 'reading-writing' ? BookOpen : Layers3
         const action = active ? 'Continue' : completed ? 'Review' : 'Open'
-        return <article className="ss-test-card ss-glass" key={test.id}>
+        return <article className="ss-test-card ss-glass ss-compact-card" key={row.key} data-sat-mock={test.mockId} data-sat-section={row.section ?? 'full'}>
           <div className="ss-mountain" aria-hidden="true" style={{ backgroundImage: `url(/assets/sat-studio/mountains/mountain-${String((test.mockId - 1) % 48 + 1).padStart(2, '0')}.webp)` }} />
-          <div className="ss-card-top"><span className={`ss-badge ${active ? 'is-active' : completed ? 'is-completed' : row.sections.length ? 'is-active' : row.free ? 'is-free' : access.allowed(`mock:sat:${test.mockId}`) ? 'is-included' : 'is-locked'}`}>{active ? <Play size={15} /> : completed ? <Check size={16} /> : <span className="ss-dot" />}{active ? 'In Progress' : completed ? 'Completed' : row.sections.length ? <UiText text="Section practice" /> : row.free ? 'Free' : access.allowed(`mock:sat:${test.mockId}`) ? 'Included' : 'IvyGoo Pro'}</span><button className="ss-bookmark" aria-label={`Bookmark Full Mock ${test.mockId}`} aria-pressed={row.bookmarked} onClick={() => { accountStorage.setItem(`sat:bookmark:${test.mockId}`, row.bookmarked ? '0' : '1'); setRevision(r => r + 1) }}><Bookmark fill={row.bookmarked ? 'currentColor' : 'none'} size={21} /></button></div>
-          <div className="ss-card-body"><h3><Layers3 size={27} />Full Mock {test.mockId}</h3><div className="ss-card-access"><StudyAccessChip resource={`mock:sat:${test.mockId}`} /><i /><span>{test.difficulty}</span>{completed && <><i /><span><Check size={16} />Completed</span></>}</div><p className="ss-card-description">{currentPaper.badge}</p><div className="ss-card-metadata"><span><Clock3 size={18} />{Math.floor(test.totalDurationSeconds / 3600)}h {Math.round(test.totalDurationSeconds / 60) % 60}m</span><span><Layers3 size={18} />{test.questionCount} questions</span></div>
-            <div className="ss-section-breakdown"><span><BookOpen size={16} /><UiText text="Reading & Writing" /></span><span><Layers3 size={16} /><UiText text="Math" /></span></div><div className="ss-card-performance">{report && paper ? <div className="ss-score"><span>{previous?.testId === currentPaper.id ? 'Estimated score' : 'Previous version score'}</span><strong>{report.midpoint}<small>/1600</small></strong><span>{report.correct}/{paper.questionCount} correct</span></div> : <p className="ss-no-result"><UiText text={row.sections.length ? 'No full mock result yet.' : 'No completed attempt yet.'} /></p>}
-            <SATSectionPracticeResults results={row.sections} />
-            {active && <div className="ss-progress"><span>Saved progress <b>{answered}/{test.questionCount}</b></span><progress max={test.questionCount} value={answered} /></div>}</div>
-            <div className="ss-card-actions"><button className={`ss-action ${action === 'Open' ? 'ss-glass' : 'ss-dark'}`} onClick={() => open(row)}>{action === 'Review' ? <RotateCw size={24} /> : <Play size={24} />}<UiText text={action} /><ArrowRight size={23} /></button><button type="button" className="ss-icon" aria-label={`Analyze Full Mock ${test.mockId}`} title={previous ? 'Analyze' : 'Complete this test to view analysis'} disabled={!previous} onClick={() => previous && navigate(`/sat/results/${encodeURIComponent(previous.attemptId)}`, { state: { returnTo: '/sat/mocks' } })}><BarChart3 size={23} /></button></div>
+          <div className="ss-card-top"><span className={`ss-badge ${active ? 'is-active' : completed ? 'is-completed' : row.free ? 'is-free' : access.allowed(`mock:sat:${test.mockId}`) ? 'is-included' : 'is-locked'}`}>{active ? <Play size={15} /> : completed ? <Check size={16} /> : <span className="ss-dot" />}{active ? 'In Progress' : completed ? 'Completed' : row.free ? 'Free' : access.allowed(`mock:sat:${test.mockId}`) ? 'Included' : 'IvyGoo Pro'}</span><button className="ss-bookmark" aria-label={`Bookmark ${title(row)}`} aria-pressed={row.bookmarked} onClick={() => { accountStorage.setItem(`sat:bookmark:${test.mockId}`, row.bookmarked ? '0' : '1'); setRevision(r => r + 1) }}><Bookmark fill={row.bookmarked ? 'currentColor' : 'none'} size={21} /></button></div>
+          <div className="ss-card-body"><h3><Icon size={24} /><span><UiText text={row.section === 'math' ? 'Math' : row.section ? 'Reading & Writing' : 'Full Mock'} /> {test.mockId}</span></h3><div className="ss-card-access"><StudyAccessChip resource={`mock:sat:${test.mockId}`} /><i /><span><UiText text={current.difficulty} /></span>{completed && <><i /><span><Check size={16} />Completed</span></>}</div><div className="ss-card-metadata"><span><Clock3 size={18} />{Math.floor(test.totalDurationSeconds / 3600)}h {Math.round(test.totalDurationSeconds / 60) % 60}m</span><span><Layers3 size={18} />{test.questionCount} questions</span></div>
+            <div className="ss-card-performance">{report && paper ? <div className="ss-score"><span><UiText text={previous?.testId === current.id ? 'Estimated score' : 'Previous version score'} /></span><strong>{row.score}<small>/{row.maximum}</small></strong><span>{report.correct}/{paper.questionCount} correct</span></div> : <p className="ss-no-result"><UiText text="No completed attempt yet." /></p>}</div>
+            <div className="ss-card-actions"><button className={`ss-action ${action === 'Open' ? 'ss-glass' : 'ss-dark'}`} onClick={() => open(row)}>{action === 'Review' ? <RotateCw size={24} /> : <Play size={24} />}<UiText text={action} /><ArrowRight size={23} /></button>{row.section && previous ? <button type="button" className="ss-icon" aria-label={`Retake ${title(row)}`} title="Retake" onClick={() => access.open(`mock:sat:${test.mockId}`) && navigate(`/mock/sat/${test.mockId}?section=${row.section}&mode=practice`, { state: { from: '/sat/mocks' } })}><RotateCw size={22} /></button> : <button type="button" className="ss-icon" aria-label={`Analyze ${title(row)}`} title={previous ? 'Analyze' : 'Complete this test to view analysis'} disabled={!previous} onClick={() => previous && navigate(`/sat/results/${encodeURIComponent(previous.attemptId)}`, { state: { returnTo: '/sat/mocks' } })}><BarChart3 size={23} /></button>}</div>
           </div>
         </article>
       })}</div>{!visible.length && <div className="ss-empty">No tests match these filters.<button onClick={() => { setStatus('all'); setQuery(''); setDifficulty('all'); setBookmarkedOnly(false) }}>Clear filters</button></div>}

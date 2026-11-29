@@ -325,8 +325,34 @@ html body .app-shell.app-shell :is(.ui-action-danger, .flow-button.is-danger) { 
   html body .app-shell.app-shell .liquid-sidebar:not(.liquid-sidebar-collapsed) {
     width: 288px; top: 20px; left: 20px; bottom: 24px; padding: 18px 14px 16px;
   }
-  html body .app-shell.app-shell .liquid-sidebar:not(.liquid-sidebar-collapsed) .liquid-nav-item { font-size: 16px; }
 }
+/* Expanding Study tools must not squeeze the brand or move the account footer.
+   Only the navigation scrolls when a short viewport cannot fit every link. */
+html body .app-shell.app-shell .liquid-sidebar .liquid-sidebar-heading,
+html body .app-shell.app-shell .liquid-sidebar .liquid-sidebar-footer { flex: 0 0 auto; }
+html body .app-shell.app-shell .liquid-sidebar .liquid-nav {
+  flex: 1 1 0; min-height: 0; overflow-x: hidden; overflow-y: auto;
+  overflow-anchor: none; overscroll-behavior-y: contain;
+  scrollbar-gutter: stable; scrollbar-width: thin; padding: 2px 3px 8px 0;
+}
+html body .app-shell.app-shell .liquid-sidebar:not(.liquid-sidebar-collapsed) .liquid-nav-item {
+  min-height: 46px; margin-block: 2px; padding: 10px 12px;
+  font-size: 15px; line-height: 1.4;
+}
+html body .app-shell.app-shell .liquid-sidebar:not(.liquid-sidebar-collapsed) .liquid-secondary-nav {
+  margin-top: 12px; padding-top: 10px;
+}
+html body .app-shell.app-shell .liquid-sidebar .liquid-secondary-nav summary {
+  min-height: 44px; align-items: center; padding: 9px 12px; font-size: 14px;
+}
+html body .app-shell.app-shell .liquid-sidebar .liquid-secondary-nav a {
+  min-height: 44px; padding: 10px 12px; font-size: 14px; font-weight: 600; line-height: 1.4;
+}
+html body .app-shell.app-shell .liquid-sidebar .liquid-secondary-nav a svg {
+  flex-shrink: 0; width: 20px; height: 20px;
+}
+html body .app-shell.app-shell .liquid-sidebar .liquid-nav :is(a, summary):focus-visible { outline-offset: -3px; }
+html body .app-shell.app-shell .liquid-sidebar .liquid-sidebar-footer { margin-top: 10px; }
 html[data-effects='reduced'] { --ivy-blur-card: none; --ivy-blur-nav: none; --ivy-blur-elevated: none; --ivy-frost: linear-gradient(145deg, #f1f5fc, #dce5f5); }
 @media (prefers-reduced-motion: reduce) {
   .app-shell :is(button, a, input, textarea, select, summary), .ivy-progress-fill { transition: none !important; }

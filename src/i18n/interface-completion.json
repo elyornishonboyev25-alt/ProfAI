@@ -1,4 +1,16 @@
 {
+  "No completed attempt yet.": {
+    "uz": "Hali yakunlangan urinish yo‘q.",
+    "ru": "Завершённых попыток пока нет."
+  },
+  "Retake test": {
+    "uz": "Testni qayta ishlash",
+    "ru": "Пройти тест заново"
+  },
+  "Configure test": {
+    "uz": "Testni sozlash",
+    "ru": "Настроить тест"
+  },
   "Practice smarter, track your progress, and master the Digital SAT.": {
     "uz": "Samarali mashq qiling, natijalaringizni kuzating va Digital SAT imtihoniga puxta tayyorlaning.",
     "ru": "Занимайтесь эффективнее, отслеживайте прогресс и уверенно осваивайте Digital SAT."

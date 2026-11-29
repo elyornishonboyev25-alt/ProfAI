@@ -24,22 +24,6 @@ export type SATStanding = {
   me: SATStandingRow | null
 }
 
-export type TestDiscussionPost = {
-  id: string
-  parentId: string | null
-  body: string
-  questionRef: string | null
-  createdAt: string
-  author: { name: string; nickname: string | null; avatarUrl: string | null }
-  /** Learners who marked the post as helpful. */
-  checks: number
-  checked: boolean
-  mine: boolean
-  canDelete: boolean
-  /** Top-level posts carry their thread, oldest reply first. */
-  replies?: TestDiscussionPost[]
-}
-
 export const examResultsApi = {
   satStanding: (testId: string, scores: { total?: number | null; rw?: number | null; math?: number | null }) => {
     const params = new URLSearchParams()
@@ -48,26 +32,7 @@ export const examResultsApi = {
     })
     return apiClient.get<SATStanding>(`/exam-results/sat/${encodeURIComponent(testId)}/standing?${params}`)
   },
-  discussion: (exam: 'SAT' | 'IELTS', testId: string) =>
-    apiClient.get<{ posts: TestDiscussionPost[] }>(`/exam-results/${exam}/${encodeURIComponent(testId)}/discussion`),
-  postDiscussion: (
-    exam: 'SAT' | 'IELTS',
-    testId: string,
-    body: string,
-    target: { questionRef?: string; parentId?: string } = {},
-  ) =>
-    apiClient.post<{ post: TestDiscussionPost }>(`/exam-results/${exam}/${encodeURIComponent(testId)}/discussion`, {
-      body,
-      ...(target.questionRef ? { questionRef: target.questionRef } : {}),
-      ...(target.parentId ? { parentId: target.parentId } : {}),
-    }),
-  deleteDiscussion: (id: string) => apiClient.delete<void>(`/exam-results/discussion/${encodeURIComponent(id)}`),
-  checkDiscussion: (id: string, checked: boolean) => {
-    const path = `/exam-results/discussion/${encodeURIComponent(id)}/check`
-    return checked
-      ? apiClient.put<{ checks: number; checked: boolean }>(path, {})
-      : apiClient.delete<{ checks: number; checked: boolean }>(path)
-  },
+
 }
 
 /** Platform percentiles need a meaningful crowd before they replace the national estimate. */

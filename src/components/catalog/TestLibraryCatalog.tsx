@@ -1,7 +1,7 @@
 import CatalogPracticeResults from './CatalogPracticeResults'
 import '@/styles/full-mock-catalog.css'
 import { useContext, useMemo, useState, type ComponentProps } from 'react'
-import { Link, useLocation, useNavigate } from 'react-router-dom'
+import { useLocation, useNavigate } from 'react-router-dom'
 import { ArrowRight, BarChart3, BookOpenText, Bookmark, Check, CheckCircle2, Clock3, FileText, Headphones, Layers3, Lock, Mic2, PenLine, Play, RotateCcw, Search, SlidersHorizontal, Sparkles, Trophy } from 'lucide-react'
 import CompactIeltsCatalog, { type CompactIeltsTestRow } from './CompactIeltsCatalog'
 import { TestLibraryContext } from './TestLibraryContext'
@@ -171,7 +171,7 @@ function PremiumCatalog({ search, resetSearch, ...props }: Props & { search: str
               {!row.available ? <Lock size={17} aria-hidden="true" /> : row.completed && !resume ? <RotateCcw size={18} aria-hidden="true" /> : <Play size={19} aria-hidden="true" />}
               <UiText text={!row.available ? 'Coming soon' : resume ? 'Continue' : row.completed ? 'Retake' : 'Open'} /><ArrowRight size={20} aria-hidden="true" />
             </button>
-            {row.completed && <Link className="tl-card-secondary" to="/profile" aria-label={uiCopy('My Results')} title={uiCopy('My Results')}><BarChart3 size={19} aria-hidden="true" /></Link>}
+            <button type="button" className="tl-card-secondary" disabled={!row.completed && !row.progressLabel && !row.practiceResults?.length} aria-label={`${uiCopy('Analyze')} ${row.title}`} title={uiCopy(row.completed || row.progressLabel || row.practiceResults?.length ? 'Analyze' : 'No completed attempt yet.')} onClick={() => navigate(`/ielts/analysis/${section}/${encodeURIComponent(row.id)}`, { state: { returnTo: location.pathname + location.search + location.hash, testTitle: row.title } })}><BarChart3 size={19} aria-hidden="true" /></button>
           </div>
         </article>
       })}

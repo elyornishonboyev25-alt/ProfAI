@@ -66,7 +66,13 @@ export default function BillingBoundary({ children }: { children: ReactNode }) {
   // Listening keeps its Start action; the account gate covers its preview as well.
   if (access?.resource.startsWith('test:listening:') && isFreeStudyResource(access.resource)) return <AccountGate>{children}</AccountGate>
   const sat = pathname.match(/^\/(?:mock\/sat|sat\/mock)\/([A-Za-z0-9_-]+)(?:\/run)?$/)
-  if (sat && access) return <SATSavedReview key={`${pathname}:${search}`} mockId={sat[1]} search={search} access={access}>{children}</SATSavedReview>
+  if (sat && access) {
+    // Configuration belongs to one mock. Changing mode or section must not
+    // remount its access gate; Start still checks the mock's study access.
+    const setup = pathname.startsWith('/mock/sat/')
+    const stableAccess = setup ? { feature: 'mock' as const, resource: `mock:sat:${sat[1]}` } : access
+    return <SATSavedReview key={setup ? pathname : `${pathname}:${search}`} mockId={sat[1]} search={setup ? '' : search} access={stableAccess}>{children}</SATSavedReview>
+  }
   const mock = pathname.match(/^\/mock\/ielts\/([A-Za-z0-9_-]+)$/)
   if (mock && access) return <IeltsSavedReview key={pathname} mockId={mock[1]} access={access}>{children}</IeltsSavedReview>
   return access ? <AccessGate key={access.resource} {...access} onCancel={pathname.startsWith('/vocabulary/') ? () => navigate(pathname.startsWith('/vocabulary/sat') ? '/vocabulary/sat' : '/vocabulary/ielts') : undefined}>{children}</AccessGate> : study ? <AccountGate>{children}</AccountGate> : <>{children}</>

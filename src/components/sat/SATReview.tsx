@@ -12,7 +12,7 @@ import {
   SKILL_BAR_SEGMENTS,
 } from '@/features/sat/resultInsights'
 import { BrandLogo } from '@/components/brand/BrandLogo'
-import { SATDiscussion, SATLeaderboard, type StandingState } from './SATResultSocial'
+import { SATLeaderboard, type StandingState } from './SATResultSocial'
 import SATQuestionModal from './SATQuestionModal'
 import './SATReview.css'
 import './SATResultsPro.css'
@@ -31,7 +31,6 @@ import {
   Flag,
   GraduationCap,
   Layers3,
-  MessageSquareText,
   RotateCcw,
   Target,
   TrendingUp,
@@ -45,7 +44,7 @@ import { useAuthStore } from '@/store/authStore'
 import { useBadgeStore } from '@/store/badgeStore'
 
 type ReviewFilter = 'all' | 'missed' | 'correct' | 'incorrect' | 'unanswered' | 'flagged'
-type ResultTab = 'scores' | 'performance' | 'leaderboard' | 'domains' | 'questions' | 'discussion'
+type ResultTab = 'scores' | 'performance' | 'leaderboard' | 'domains' | 'questions'
 type SectionFilter = 'all' | SATQuestion['section']
 const RESULT_TABS = [
   { id: 'scores', label: 'Scores', icon: GraduationCap },
@@ -53,13 +52,12 @@ const RESULT_TABS = [
   { id: 'leaderboard', label: 'Leaderboard', icon: Trophy },
   { id: 'domains', label: 'Domains', icon: Layers3 },
   { id: 'questions', label: 'Question Review', icon: BookOpenCheck },
-  { id: 'discussion', label: 'Discussion', icon: MessageSquareText },
 ] as const
 
 const moduleChip = (module?: { id: string; section: string }, bank = false) =>
   module ? `${module.section === 'math' ? 'Math' : 'R&W'}${bank ? '' : ` · M${module.id.replace(/\D/g, '') || '1'}`}` : ''
-// Question Bank sets are personal practice: no shared ranking or test discussion.
-const BANK_TABS = RESULT_TABS.filter(({ id }) => id !== 'leaderboard' && id !== 'discussion')
+// Question Bank sets are personal practice without a shared ranking.
+const BANK_TABS = RESULT_TABS.filter(({ id }) => id !== 'leaderboard')
 
 type Props = {
   attempt: SATAttempt
@@ -150,7 +148,6 @@ export default function SATReview({ attempt, test: paper, onStartAgain, onBack, 
     status: 'loading',
   })
   const [standingReload, setStandingReload] = useState(0)
-  const [discussionRef, setDiscussionRef] = useState('')
   const sectionScore = (id: SATQuestion['section']) => sections.find((section) => section.id === id)?.score ?? null
   const rwScore = sectionScore('reading-writing')
   const mathScore = sectionScore('math')
@@ -199,12 +196,6 @@ export default function SATReview({ attempt, test: paper, onStartAgain, onBack, 
     setFilter(next)
     setModuleFilter(module)
     setDomainFilter(domain)
-  }
-  const discussQuestion = (question: SATQuestion) => {
-    setModal(null)
-    setDiscussionRef(`${question.moduleId}:${question.number}`)
-    setTab('discussion')
-    requestAnimationFrame(() => document.getElementById('sat-discussion-body')?.focus())
   }
   const showReview = (domain: string | null = null, status: ReviewFilter = 'missed') => {
     setSectionFilter('all')
@@ -838,29 +829,6 @@ export default function SATReview({ attempt, test: paper, onStartAgain, onBack, 
           </section>
         )}
 
-        {tab === 'discussion' && (
-          <section
-            role="tabpanel"
-            id="sat-result-panel-discussion"
-            aria-labelledby="sat-result-tab-discussion"
-            tabIndex={0}
-            className="sr-panel"
-          >
-            <div className="srx-center-heading">
-              <p className="sr-eyebrow"><UiText text={"Learn together"} /></p>
-              <h2><UiText text={"Discussion"} /></h2>
-              <p><UiText text={"Ask about a question, share a strategy, or help someone who is stuck."} /></p>
-            </div>
-            <SATDiscussion
-              testId={test.id}
-              modules={modules}
-              signedIn={Boolean(user)}
-              userName={user?.fullName?.trim() || 'Ivygoo learner'}
-              questionRef={discussionRef}
-              onQuestionRefChange={setDiscussionRef}
-            />
-          </section>
-        )}
 
         {modal && (
           <SATQuestionModal
@@ -870,7 +838,6 @@ export default function SATReview({ attempt, test: paper, onStartAgain, onBack, 
             modules={modules}
             onIndexChange={(index) => setModal((current) => (current ? { ...current, index } : current))}
             onClose={() => setModal(null)}
-            onDiscuss={bank ? undefined : discussQuestion}
           />
         )}
 

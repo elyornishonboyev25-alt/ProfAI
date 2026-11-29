@@ -76,6 +76,7 @@ const Community = lazy(() => import('@/pages/Community'))
 const MockIELTS = lazy(() => import('@/pages/MockIELTS'))
 const MockIELTSRun = lazy(() => import('@/pages/MockIELTSRun'))
 const MockSAT = lazy(() => import('@/pages/MockSAT'))
+const IELTSCatalogAnalysis = lazy(() => import('@/pages/IELTSCatalogAnalysis'))
 const TestInterface = lazy(() => import('@/pages/TestInterface'))
 const Results = lazy(() => import('@/pages/Results'))
 const ResultsReview = lazy(() => import('@/pages/ResultsReview'))
@@ -305,6 +306,7 @@ function App() {
 
   const pathParts = pathname.split('/').filter(Boolean)
   const isSatLibrary = /^\/sat(?:\/(?:mocks|math|reading-writing|question-bank|hard-questions|in-process))?\/?$/.test(pathname)
+  const preserveSelectionPage = isSatLibrary || /^\/mock\/sat(?:\/\d+)?$/.test(pathname) || /^\/ielts\/(?:tests|(?:listening|reading|writing|speaking)\/tests)$/.test(pathname)
   const isFocusContentMode =
     isSatLibrary ||
     (pathname === '/onboarding' || pathname === '/focus') ||
@@ -452,7 +454,8 @@ function App() {
                   : 'min-h-full min-h-screen'
               }`}
             >
-              <ErrorBoundary key={`${user?.id ?? 'guest'}:${location.key}`} resetKey={accountData.revision}>
+              {/* Catalog tabs and setup choices update the URL without remounting a healthy page. */}
+              <ErrorBoundary key={`${user?.id ?? 'guest'}:${preserveSelectionPage ? pathname : location.key}`} resetKey={accountData.revision}>
                 <Suspense fallback={<RouteLoader />}>
                     <BillingBoundary>{!accountData.ready ? <RouteLoader /> : <Routes location={location}>
                       <Route path="/" element={<AnimatedRoute dashboardEntrance={Boolean(user)}>{user ? <Dashboard /> : <Landing />}</AnimatedRoute>} />
@@ -533,6 +536,7 @@ function App() {
                       />
                       <Route path="/sat/:section" element={<AnimatedRoute><SATSection /></AnimatedRoute>} />
                       <Route path="/sat/calculator" element={<AnimatedRoute><SATCalculator /></AnimatedRoute>} />
+                      <Route path="/ielts/analysis/:section/:testId" element={<IELTSCatalogAnalysis />} />
                       <Route path="/ielts" element={<AnimatedRoute><IELTS /></AnimatedRoute>} />
                       <Route path="/ielts/tests" element={<AnimatedRoute><IELTSTestLibrary /></AnimatedRoute>} />
                       <Route path="/ielts/writing/tests" element={<AnimatedRoute><IELTSTestLibrary /></AnimatedRoute>} />

@@ -26,6 +26,8 @@
   --ivy-navy-700: #263b53;
   --ivy-navy-600: #354e6b;
   --ivy-navy-500: #425b76;
+  --ivy-study-action: linear-gradient(160deg, #536c89 0%, #293c56 25%, #17243c 66%, #101a2d 100%);
+  --ivy-study-action-shadow: inset 0 2px 4px #ffffff85, inset 0 0 14px #93c4ff33, 0 10px 21px #24416d2e;
   --ivy-blue-700: var(--ivy-arctic-700);
   --ivy-blue-600: var(--ivy-arctic-600);
   --ivy-blue-500: var(--ivy-arctic-500);
@@ -326,33 +328,52 @@ html body .app-shell.app-shell :is(.ui-action-danger, .flow-button.is-danger) { 
     width: 288px; top: 20px; left: 20px; bottom: 24px; padding: 18px 14px 16px;
   }
 }
-/* Expanding Study tools must not squeeze the brand or move the account footer.
-   Only the navigation scrolls when a short viewport cannot fit every link. */
+/* Reserve all eleven navigation rows even while Study tools is closed.
+   Rows size against the available menu height, so opening never shifts chrome
+   and every tool remains visible without a nested scrolling region. */
 html body .app-shell.app-shell .liquid-sidebar .liquid-sidebar-heading,
 html body .app-shell.app-shell .liquid-sidebar .liquid-sidebar-footer { flex: 0 0 auto; }
 html body .app-shell.app-shell .liquid-sidebar .liquid-nav {
-  flex: 1 1 0; min-height: 0; overflow-x: hidden; overflow-y: auto;
-  overflow-anchor: none; overscroll-behavior-y: contain;
-  scrollbar-gutter: stable; scrollbar-width: thin; padding: 2px 3px 8px 0;
+  --sidebar-row: clamp(22px, calc((100cqh - 24px) / 11), 46px);
+  container-type: size; flex: 1 1 0; min-height: 0;
+  overflow: visible; padding: 0;
 }
 html body .app-shell.app-shell .liquid-sidebar:not(.liquid-sidebar-collapsed) .liquid-nav-item {
-  min-height: 46px; margin-block: 2px; padding: 10px 12px;
-  font-size: 15px; line-height: 1.4;
+  height: var(--sidebar-row); min-height: var(--sidebar-row); margin: 0 0 2px; padding: 0 12px;
+  font-size: clamp(12px, calc(var(--sidebar-row) * .34), 15px); line-height: 1.2;
 }
 html body .app-shell.app-shell .liquid-sidebar:not(.liquid-sidebar-collapsed) .liquid-secondary-nav {
-  margin-top: 12px; padding-top: 10px;
+  margin-top: 6px; padding-top: 4px; max-height: none; overflow: visible;
 }
 html body .app-shell.app-shell .liquid-sidebar .liquid-secondary-nav summary {
-  min-height: 44px; align-items: center; padding: 9px 12px; font-size: 14px;
+  height: var(--sidebar-row); min-height: var(--sidebar-row); align-items: center; padding: 0 12px;
+  font-size: clamp(12px, calc(var(--sidebar-row) * .34), 14px);
 }
 html body .app-shell.app-shell .liquid-sidebar .liquid-secondary-nav a {
-  min-height: 44px; padding: 10px 12px; font-size: 14px; font-weight: 600; line-height: 1.4;
+  height: var(--sidebar-row); min-height: var(--sidebar-row); padding: 0 12px;
+  font-size: clamp(12px, calc(var(--sidebar-row) * .34), 14px); font-weight: 600; line-height: 1.2;
 }
 html body .app-shell.app-shell .liquid-sidebar .liquid-secondary-nav a svg {
-  flex-shrink: 0; width: 20px; height: 20px;
+  flex-shrink: 0; width: clamp(16px, calc(var(--sidebar-row) * .5), 20px); height: clamp(16px, calc(var(--sidebar-row) * .5), 20px);
 }
 html body .app-shell.app-shell .liquid-sidebar .liquid-nav :is(a, summary):focus-visible { outline-offset: -3px; }
-html body .app-shell.app-shell .liquid-sidebar .liquid-sidebar-footer { margin-top: 10px; }
+html body .app-shell.app-shell .liquid-sidebar:not(.liquid-sidebar-collapsed) .liquid-sidebar-footer {
+  --sidebar-control: clamp(28px, 5dvh, 43px);
+  display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px;
+  margin-top: 6px; padding: 6px 0 0;
+}
+html body .app-shell.app-shell .liquid-sidebar:not(.liquid-sidebar-collapsed) :is(.liquid-support-link, .liquid-upgrade-link) {
+  min-height: var(--sidebar-control); height: var(--sidebar-control); margin: 0; padding: 4px 12px; font-size: 12px;
+}
+html body .app-shell.app-shell .liquid-sidebar:not(.liquid-sidebar-collapsed) .language-trigger {
+  min-height: var(--sidebar-control); height: var(--sidebar-control); padding: 4px 10px; font-size: 12px;
+}
+html body .app-shell.app-shell .liquid-sidebar:not(.liquid-sidebar-collapsed) .liquid-account { margin: 0; padding: 6px; }
+@media (min-width: 1024px) and (max-height: 700px) {
+  html body .app-shell.app-shell .liquid-sidebar:not(.liquid-sidebar-collapsed) { padding-top: 10px; padding-bottom: 10px; }
+  html body .app-shell.app-shell .liquid-sidebar .liquid-sidebar-heading { min-height: 0; }
+  html body .app-shell.app-shell .liquid-sidebar .liquid-brand-link { margin-bottom: 6px; }
+}
 html[data-effects='reduced'] { --ivy-blur-card: none; --ivy-blur-nav: none; --ivy-blur-elevated: none; --ivy-frost: linear-gradient(145deg, #f1f5fc, #dce5f5); }
 @media (prefers-reduced-motion: reduce) {
   .app-shell :is(button, a, input, textarea, select, summary), .ivy-progress-fill { transition: none !important; }

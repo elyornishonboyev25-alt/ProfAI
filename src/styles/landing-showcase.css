@@ -29,8 +29,8 @@
 /* The route entrance animation leaves a transform that would trap fixed header, rail and backdrop. */
 .arena-route:has(> .lx-page) { animation: none; transform: none; }
 
-/* Scrolling stays native. Chapters below the fold skip rendering until they approach the viewport. */
-.lx-screen:not(.lx-hero) { content-visibility: auto; contain-intrinsic-size: auto 100vh; }
+/* Keep chapter geometry stable, including long mobile chapters and distant anchors. */
+.lx-screen:not(.lx-hero) { contain: layout style; }
 
 /* Silver studio backdrop */
 .lx-backdrop { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden;

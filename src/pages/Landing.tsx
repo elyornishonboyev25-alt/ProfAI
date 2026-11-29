@@ -6,8 +6,6 @@ import LandingPlans from '@/features/billing/LandingPlans'
 import { type CSSProperties, type ReactNode, useEffect, useRef, useState } from 'react'
 import { motion, useInView, useMotionValue, useReducedMotion, useSpring } from 'framer-motion'
 import { useNavigate } from 'react-router-dom'
-import Lenis from 'lenis'
-import 'lenis/dist/lenis.css'
 import { useTranslation } from 'react-i18next'
 import { ArrowRight, ArrowUpRight, Check, ChevronDown, Flame, Menu, Send, ShieldCheck, Sparkles, Target, X } from 'lucide-react'
 import LanguageSelector from '@/components/layout/LanguageSelector'
@@ -42,24 +40,6 @@ function useLandingText() {
   const language = (i18n.resolvedLanguage ?? i18n.language ?? 'en').slice(0, 2)
   const index = language === 'uz' ? 1 : language === 'ru' ? 2 : 0
   return (copy: Copy) => copy[index]
-}
-
-function useCountUp(target: number, active: boolean) {
-  const reducedMotion = useReducedMotion()
-  const [value, setValue] = useState(reducedMotion ? target : 0)
-  useEffect(() => {
-    if (!active || reducedMotion) { if (reducedMotion) setValue(target); return }
-    let frame = 0
-    const started = performance.now()
-    const tick = (now: number) => {
-      const progress = Math.min((now - started) / 1400, 1)
-      setValue(Math.round(target * (1 - (1 - progress) ** 4)))
-      if (progress < 1) frame = requestAnimationFrame(tick)
-    }
-    frame = requestAnimationFrame(tick)
-    return () => cancelAnimationFrame(frame)
-  }, [active, reducedMotion, target])
-  return value
 }
 
 /** One full-viewport chapter. The page pages between these on larger screens. */
@@ -149,9 +129,8 @@ function ProductIntro({ onStart, onExplore }: { onStart: () => void; onExplore: 
 }
 
 function StatCard({ value, label, index, active }: { value: number; label: string; index: number; active: boolean }) {
-  const current = useCountUp(value, active)
   return <motion.div className="lx-glass lx-stat" initial={{ opacity: 0, y: 30, scale: .96 }} animate={active ? { opacity: 1, y: 0, scale: 1 } : undefined} transition={{ duration: .7, delay: index * .08, ease: EASE }}>
-    <strong>{current.toLocaleString('en-US')}</strong><span>{label}</span>
+    <strong>{value.toLocaleString('en-US')}</strong><span>{label}</span>
   </motion.div>
 }
 
@@ -240,24 +219,29 @@ export default function Landing() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const [openFaq, setOpenFaq] = useState<number | null>(0)
   const [scrolled, setScrolled] = useState(false)
-  const lenis = useRef<Lenis | null>(null)
   const scrollYProgress = useMotionValue(0)
   const progress = useSpring(scrollYProgress, { stiffness: 140, damping: 30, mass: .3 })
 
   useEffect(() => {
-    // framer's useScroll() measures the whole document on every animation frame,
-    // which forces a full layout whenever anything on the page animates. Read the
-    // page height only when it actually scrolls or resizes.
+    // Cache geometry on resize, not on every scroll frame.
+    let max = 0
+    let frame = 0
     const update = () => {
-      const max = document.documentElement.scrollHeight - window.innerHeight
+      frame = 0
       scrollYProgress.set(max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0)
     }
-    update()
-    window.addEventListener('scroll', update, { passive: true })
-    window.addEventListener('resize', update)
+    const measure = () => { max = document.documentElement.scrollHeight - window.innerHeight; update() }
+    const onScroll = () => { if (!frame) frame = window.requestAnimationFrame(update) }
+    const observer = new ResizeObserver(measure)
+    observer.observe(document.querySelector('.lx-page')!)
+    measure()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('resize', measure)
     return () => {
-      window.removeEventListener('scroll', update)
-      window.removeEventListener('resize', update)
+      observer.disconnect()
+      window.cancelAnimationFrame(frame)
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('resize', measure)
     }
   }, [scrollYProgress])
 
@@ -275,13 +259,7 @@ export default function Landing() {
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => { window.removeEventListener('scroll', onScroll); window.cancelAnimationFrame(frame) }
   }, [])
-  // A gentler wheel: inertia and a slightly shorter step give revealed content time to be read. Touch stays native.
-  useEffect(() => {
-    if (reducedMotion || !window.matchMedia('(pointer: fine)').matches) return
-    const instance = new Lenis({ lerp: .085, wheelMultiplier: .8, autoRaf: true, anchors: true, allowNestedScroll: true })
-    lenis.current = instance
-    return () => { instance.destroy(); lenis.current = null }
-  }, [reducedMotion])
+  // Wheel and touch stay on the browser compositor; only section links animate.
   // Decorative loops only run in the chapters on screen.
   useEffect(() => {
     const observer = new IntersectionObserver(entries => entries.forEach(entry => entry.target.toggleAttribute('data-live', entry.isIntersecting)), { rootMargin: '10% 0px' })
@@ -293,8 +271,7 @@ export default function Landing() {
     setMobileMenuOpen(false)
     const target = document.getElementById(id)
     if (!target) return
-    if (lenis.current) lenis.current.scrollTo(target, { duration: 1.4 })
-    else target.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth' })
+    target.scrollIntoView({ behavior: reducedMotion ? 'instant' : 'smooth' })
   }
   const navItems: { label: string; id: string }[] = [
     { label: c('IELTS & SAT'), id: 'intro' },
@@ -304,7 +281,14 @@ export default function Landing() {
     { label: c('FAQ'), id: 'faq' },
   ]
 
-  return <div className="landing-arena-page lx-page">
+  return <div className="landing-arena-page lx-page" onClick={event => {
+    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+    const anchor = event.target instanceof Element ? event.target.closest<HTMLAnchorElement>('a[href^="#"]') : null
+    const id = anchor?.getAttribute('href')?.slice(1)
+    if (!id || !document.getElementById(id)) return
+    event.preventDefault()
+    scrollTo(id)
+  }}>
     <GoogleOneTap />
     <motion.div className="lx-progress" style={{ scaleX: progress }} aria-hidden="true" />
     <div className="lx-backdrop" aria-hidden="true"><i /><i /><i /></div>

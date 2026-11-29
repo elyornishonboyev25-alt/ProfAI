@@ -54,7 +54,7 @@ export async function run() {
     assert.equal(container.querySelector('.sr-next-steps'), null)
     assert.equal(container.querySelector('.sr-footer'), null)
     assert.equal(container.querySelector('.srx-disclosure'), null)
-    assert.equal(container.querySelectorAll('[role="tab"]').length, 6)
+    assert.equal(container.querySelectorAll('[role="tab"]').length, 5)
     assert.equal(container.querySelector('#sat-result-tab-scores')?.getAttribute('aria-selected'), 'true')
     await click('Performance')
     assert.ok(container.querySelector('#sat-result-panel-performance'))
@@ -67,8 +67,9 @@ export async function run() {
     assert.equal(document.activeElement?.id, 'sat-result-tab-performance')
     assert.equal(container.querySelectorAll('[role="tabpanel"]').length, 1)
     await act(async () => document.activeElement!.dispatchEvent(new window.KeyboardEvent('keydown', { key: 'End', bubbles: true })))
-    assert.equal(document.activeElement?.id, 'sat-result-tab-discussion')
-    assert.ok(container.querySelector('#sat-result-panel-discussion'))
+    assert.equal(document.activeElement?.id, 'sat-result-tab-questions')
+    assert.ok(container.querySelector('#sat-result-panel-questions'))
+    assert.equal(container.querySelector('#sat-result-tab-discussion'), null)
     await act(async () => document.activeElement!.dispatchEvent(new window.KeyboardEvent('keydown', { key: 'Home', bubbles: true })))
     assert.equal(document.activeElement?.id, 'sat-result-tab-scores')
     assert.ok(container.querySelector('.srx-score-stage'))
@@ -79,13 +80,10 @@ export async function run() {
     assert.equal(container.querySelector('#sat-result-panel-leaderboard'), null)
     function Location() { const location = useLocation(); return <output data-location>{location.pathname}{location.search}</output> }
     await act(async () => root.render(<MemoryRouter key="entry" initialEntries={['/mock/sat/1?section=math']}><Location /><Routes><Route path="/mock/sat/:mockId" element={<MockSAT />} /></Routes></MemoryRouter>))
-    await click('Discussion')
-    assert.equal(container.querySelector('[data-location]')?.textContent, '/mock/sat/1?section=math&view=discussion')
-    assert.ok(container.querySelector('[aria-label="Test discussion"]'))
-    assert.equal(container.querySelector('.sat-start-page'), null)
-    await click('Back to test')
+    assert.equal(container.querySelector('.ss-discussion-link'), null)
+    assert.equal(container.querySelector('.ss-discussion'), null)
+    assert.ok(container.querySelector('.ss-setup-original'))
     assert.equal(container.querySelector('[data-location]')?.textContent, '/mock/sat/1?section=math')
-    assert.ok(container.querySelector('.sat-start-page'))
     await act(async () => root.render(<SATModuleReview module={first} attempt={attempt} time="31:00" final={false} continueLabel="Continue to next module" onQuestion={() => {}} onBack={() => {}} onContinue={() => {}} />))
     for (const [language, backLabel, filterLabel] of [
       ['uz', 'Savollarga qaytish', 'Savollar holati bo‘yicha filtrlar'],
@@ -95,6 +93,6 @@ export async function run() {
       assert.equal(container.querySelector('.sat-module-review__top button')?.textContent, backLabel)
       assert.equal(container.querySelector('[role="group"]')?.getAttribute('aria-label'), filterLabel)
     }
-    console.log('PASS: module counts, filters, timing, restored result tabs, single active panel, keyboard navigation, removed extras, discussion navigation and translations')
+    console.log('PASS: module counts, filters, timing, restored result tabs, single active panel, keyboard navigation, removed extras, removed discussion entry points and translations')
   } finally { await act(async () => root.unmount()) }
 }

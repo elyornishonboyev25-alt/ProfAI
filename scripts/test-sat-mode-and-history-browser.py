@@ -35,7 +35,9 @@ with sync_playwright() as p:
   assert page.locator('.library-sat-search').evaluate('e=>getComputedStyle(e).outlineStyle')!='none'
   page.screenshot(path=str(OUT/'prior-version-completed.png'))
   card.locator('.ss-action').click();page.wait_for_url('**/sat/results/'+old['attemptId']);page.go_back(wait_until='networkidle')
-  card=page.locator('.ss-test-card').filter(has=page.get_by_role('heading',name='Full Mock 3',exact=True));card.get_by_role('button',name='More actions for Full Mock 3',exact=True).click();card.get_by_role('button',name='Retake test',exact=True).click();page.wait_for_url('**/mock/sat/3')
+  card=page.locator('.ss-test-card').filter(has=page.get_by_role('heading',name='Full Mock 3',exact=True));card.get_by_role('button',name='Analyze Full Mock 3',exact=True).click();page.wait_for_url('**/sat/results/'+old['attemptId'])
+  assert not page.get_by_role('tab',name='Discussion',exact=True).count()
+  page.goto(BASE+'/mock/sat/3',wait_until='networkidle')
   assert 'Test mode' in page.locator('.ss-configuration fieldset').first.locator('legend').inner_text()
   page.locator('input[name="section"][value="math"]').check()
   page.get_by_role('spinbutton',name='Custom time limit in minutes').fill('83')
@@ -76,5 +78,5 @@ with sync_playwright() as p:
    if timing=='custom':assert saved['total']==83*60,saved
    ctx.close()
   assert not errors,errors
-  print('PASS: previous-version result produces Completed/Review and opens its saved attempt; Retake stays available; mode-first Exam locks full SAT/official module times/break; seven widths without clipped card text; Practice supports section/custom/untimed; rounded search focus without inner rectangle; old history preserved.')
+  print('PASS: previous-version result produces Completed/Review and opens its saved attempt; Analyze opens the exact result; mode-first Exam locks full SAT/official module times/break; seven widths without clipped card text; Practice supports section/custom/untimed; rounded search focus without inner rectangle; old history preserved.')
  finally:browser.close()

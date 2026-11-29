@@ -68,7 +68,7 @@ export async function run() {
     assert.equal(fullscreenCalls, 1)
     localStorage.clear()
     await mount('/mock/ielts')
-    await act(async () => element.querySelector<HTMLButtonElement>('button.mock-ielts-card-open')!.click())
+    await act(async () => element.querySelector<HTMLButtonElement>('button.tl-launch')!.click())
     await startExam()
     assert.ok(element.querySelector('[data-runner]'), 'Start opens Listening after the mode choice, without an intro video')
     assert.equal(element.querySelector('video'), null)

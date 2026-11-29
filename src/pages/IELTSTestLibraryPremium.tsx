@@ -98,7 +98,7 @@ export default function IELTSTestLibraryPremium() {
         <header className="tl-page-header">
           <div className="tl-page-title"><span>IELTS Academic</span><h1><UiText text="Test Library" /></h1><p><UiText text="Practice with real IELTS tests, build your skills, and track your progress." /></p></div>
           <div className="tl-header-tools">
-            {activeSkill !== 'mocks' && activeSkill !== 'in-process' && <label className="tl-search"><Search size={21} aria-hidden="true" /><input ref={searchInput} value={search} type="search" onChange={event => setSearch(event.target.value)} placeholder={uiCopy('Search tests, parts, or skills...')} aria-label={uiCopy('Search tests')} aria-keyshortcuts="Control+k Meta+k" /><kbd>⌘ K</kbd></label>}
+            {activeSkill !== 'in-process' && <label className="tl-search"><Search size={21} aria-hidden="true" /><input ref={searchInput} value={search} type="search" onChange={event => setSearch(event.target.value)} placeholder={uiCopy('Search tests, parts, or skills...')} aria-label={uiCopy('Search tests')} aria-keyshortcuts="Control+k Meta+k" /><kbd>⌘ K</kbd></label>}
             <Link to="/profile" className="tl-results tl-dark"><ChartNoAxesCombined size={21} aria-hidden="true" /><UiText text="My Results" /><ArrowUpRight size={18} aria-hidden="true" /></Link>
           </div>
         </header>

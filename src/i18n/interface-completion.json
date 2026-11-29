@@ -1,4 +1,24 @@
 {
+  "No full mock result yet.": {
+    "uz": "Hali to‘liq mock natijasi yo‘q.",
+    "ru": "Результата полного пробного экзамена пока нет."
+  },
+  "Practice results": {
+    "uz": "Mashq natijalari",
+    "ru": "Результаты практики"
+  },
+  "sections": {
+    "uz": "bo‘lim",
+    "ru": "раздела"
+  },
+  "Sections completed": {
+    "uz": "Yakunlangan bo‘limlar",
+    "ru": "Разделов завершено"
+  },
+  "Review {{value1}} result": {
+    "uz": "{{value1}} natijasini ko‘rish",
+    "ru": "Просмотреть результат: {{value1}}"
+  },
   "No completed attempt yet.": {
     "uz": "Hali yakunlangan urinish yo‘q.",
     "ru": "Завершённых попыток пока нет."

@@ -39,7 +39,7 @@ export async function run() {
       <Route path="/mock/ielts/:mockId" element={<MockIELTSRun />} />
       <Route path="/test/:type/:id" element={<FullMockSectionGate><Runner /></FullMockSectionGate>} />
     </Routes></MemoryRouter>))
-    const completedCard = element.querySelector('.mock-ielts-glass-card')!
+    const completedCard = element.querySelector('.tl-fullmock-card')!
     assert.equal(completedCard.tagName, 'ARTICLE', 'No invalid nested interactive buttons')
     assert.ok(completedCard.textContent?.includes('View results'), 'Completed results remain accessible without resetting the attempt')
     assert.ok(completedCard.textContent?.includes('Overall band'))

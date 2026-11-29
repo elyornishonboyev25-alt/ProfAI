@@ -25,6 +25,7 @@ with sync_playwright() as p:
    page.goto(BASE+route,wait_until='networkidle',timeout=120000);page.locator('.liquid-secondary-nav summary').wait_for()
    for width,height in [(1632,964),(1280,1248),(1280,900),(1280,800),(1280,720),(1024,640),(1440,600),(1280,568)]:
     page.set_viewport_size({'width':width,'height':height})
+    page.locator('.liquid-sidebar').evaluate('async e=>{e.getBoundingClientRect();await Promise.all(e.getAnimations().map(a=>a.finished.catch(()=>{})))}')
     details=page.locator('.liquid-secondary-nav');summary=details.locator('summary')
     if details.get_attribute('open') is not None:summary.click()
     before=page.evaluate(MEASURE)
@@ -53,14 +54,18 @@ with sync_playwright() as p:
   page.set_viewport_size({'width':1632,'height':964})
   page.goto(BASE+'/sat/mocks',wait_until='networkidle',timeout=120000)
   navy=page.locator('.ss-dark').first.evaluate('e=>getComputedStyle(e).backgroundImage')
+  # A production minifier can omit the default first/last gradient stops.
+  # Normalize those equivalent spellings before comparing rendered colors.
+  navy=navy.replace(') 0%,', '),').replace(') 100%)', '))')
+  same_navy="(es,navy)=>es.every(e=>getComputedStyle(e).backgroundImage.replace(') 0%,', '),').replace(') 100%)', '))')===navy)"
   assert '83, 108, 137' in navy,navy
   for skill in ['listening','reading','writing','speaking','mocks']:
    page.goto(BASE+'/ielts/tests#'+skill,wait_until='networkidle',timeout=120000)
    selected=page.locator('.tl-skill-tabs button[aria-selected="true"]');selected.wait_for()
-   assert selected.evaluate('e=>getComputedStyle(e).backgroundImage')==navy,skill
-   assert page.locator('.tl-dark').evaluate_all('(es,navy)=>es.every(e=>getComputedStyle(e).backgroundImage===navy)',navy),skill
-   assert page.locator('.tl-status-bar button[aria-pressed="true"]').evaluate_all('(es,navy)=>es.every(e=>getComputedStyle(e).backgroundImage===navy)',navy),skill
-   assert page.locator('.mock-ielts-glass-open.is-primary').evaluate_all('(es,navy)=>es.every(e=>getComputedStyle(e).backgroundImage===navy)',navy),skill
+   assert selected.evaluate_all(same_navy,navy),skill
+   assert page.locator('.tl-dark').evaluate_all(same_navy,navy),skill
+   assert page.locator('.tl-status-bar button[aria-pressed="true"]').evaluate_all(same_navy,navy),skill
+   assert page.locator('.mock-ielts-glass-open.is-primary').evaluate_all(same_navy,navy),skill
    page.screenshot(path=str(OUT/f'ielts-navy-{skill}.png'))
   assert not errors,errors
   print('PASS: every sidebar control fits at eight viewport sizes across Dashboard/IELTS/SAT; no scroll, clipping or movement on expansion; keyboard access/navigation/collapse preserved; all five IELTS skill tabs, active filters, primary actions and mock buttons match the actual SAT navy gradient.')

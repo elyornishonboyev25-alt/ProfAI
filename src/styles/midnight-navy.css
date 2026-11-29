@@ -319,7 +319,14 @@ html body .app-shell.app-shell :where(button, a, input, textarea, select, summar
 html body .app-shell.app-shell :is(.ui-action-danger, .flow-button.is-danger) { color: #fff; background: var(--ivy-error); border-color: var(--ivy-error); }
 
 @media (max-width: 768px) { :root { --ivy-blur-card: none; --ivy-blur-nav: blur(16px); --ivy-blur-elevated: blur(18px); } }
-@media (min-width: 1280px) { html body .app-shell.app-shell .liquid-sidebar:not(.liquid-sidebar-collapsed) { width: 288px; } }
+/* Keep the approved Dashboard rail dimensions on every workspace route.
+   These shared rules must not depend on Dashboard's lazy-loaded stylesheet. */
+@media (min-width: 1280px) {
+  html body .app-shell.app-shell .liquid-sidebar:not(.liquid-sidebar-collapsed) {
+    width: 288px; top: 20px; left: 20px; bottom: 24px; padding: 18px 14px 16px;
+  }
+  html body .app-shell.app-shell .liquid-sidebar:not(.liquid-sidebar-collapsed) .liquid-nav-item { font-size: 16px; }
+}
 html[data-effects='reduced'] { --ivy-blur-card: none; --ivy-blur-nav: none; --ivy-blur-elevated: none; --ivy-frost: linear-gradient(145deg, #f1f5fc, #dce5f5); }
 @media (prefers-reduced-motion: reduce) {
   .app-shell :is(button, a, input, textarea, select, summary), .ivy-progress-fill { transition: none !important; }

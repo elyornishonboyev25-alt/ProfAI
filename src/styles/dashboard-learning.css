@@ -56,10 +56,6 @@
     border: 1px solid #fff; border-radius: 999px; padding: 3px 8px;
     color: var(--ivy-blue-700); background: #e5efff; font-size: 12px; line-height: 1.2;
   }
-  html body .app-shell.app-shell.app-shell-dashboard .liquid-sidebar:not(.liquid-sidebar-collapsed) {
-    top: 20px; left: 20px; bottom: 24px; padding: 18px 14px 16px;
-  }
-  html body .app-shell.app-shell.app-shell-dashboard .liquid-sidebar:not(.liquid-sidebar-collapsed) .liquid-nav-item { font-size: 16px; }
 }
 @media (min-width: 1280px) and (max-width: 1439px) {
   html body .app-shell.app-shell .profai-dashboard .dashboard-main-shell { padding-inline: 20px 0; }

@@ -2,12 +2,13 @@ import { useCopy } from '@/i18n/interface'
 import UiText from '@/components/common/UiText'
 import { lazy, Suspense, useEffect, useRef, useState, type KeyboardEvent } from 'react'
 import { useLocation, useNavigate, useParams } from 'react-router-dom'
-import { ArrowUpRight, BookOpenText, ChartNoAxesCombined, Headphones, Layers3, Mic, PenLine, CirclePlay, Search } from 'lucide-react'
+import { ArrowUpRight, BookOpenText, ChartNoAxesCombined, Headphones, Layers3, Mic, PenLine, Search } from 'lucide-react'
 import InProcessPanel from '@/components/tests/InProcessPanel'
 import BrandPageLoader from '@/components/common/BrandPageLoader'
 import { Link } from 'react-router-dom'
 import { TestLibraryContext } from '@/components/catalog/TestLibraryContext'
 import '@/styles/test-library-premium.css'
+import '@/styles/library-layout.css'
 const IELTSSectionTests = lazy(() => import('./IELTSSectionTests'))
 const IELTSWritingTests = lazy(() => import('./IELTSWritingTests'))
 const IELTSSpeakingTests = lazy(() => import('./IELTSSpeakingTests'))
@@ -19,13 +20,13 @@ const skills = [
   { id: 'writing', label: 'Writing', icon: PenLine, detail: 'Task 1 and Task 2' },
   { id: 'speaking', label: 'Speaking', icon: Mic, detail: 'Fluency and feedback' },
   { id: 'mocks', label: 'Full Mocks', icon: Layers3, detail: 'All four skills together' },
-  { id: 'in-process', label: 'In Progress', icon: CirclePlay, detail: 'Continue your saved tests' },
 ] as const
 
-type TabId = (typeof skills)[number]['id']
+type TabId = (typeof skills)[number]['id'] | 'in-process'
 
 function skillFromLocation(pathname: string, hash: string, section?: string): TabId {
   for (const requested of [hash.slice(1), section, pathname.split('/')[2]]) {
+    if (requested === 'in-process') return requested
     const match = skills.find((skill) => skill.id === requested)
     if (match) return match.id
   }
@@ -106,7 +107,7 @@ export default function IELTSTestLibraryPremium() {
             {skills.map(({ id, label, icon: Icon, detail }) => <button key={id} id={`ielts-tab-${id}`} type="button" role="tab" tabIndex={activeSkill === id ? 0 : -1} aria-selected={activeSkill === id} aria-controls="ielts-test-panel" onKeyDown={(event) => handleTabKeyDown(event, id)} onClick={() => selectTab(id)}><Icon size={29} strokeWidth={1.65} aria-hidden="true" /><span><strong><UiText text={label} /></strong><small><UiText text={detail} /></small></span></button>)}
           </div>
         </div>
-        <div id="ielts-test-panel" role="tabpanel" tabIndex={0} aria-labelledby={`ielts-tab-${activeSkill}`} className="tl-tab-panel">
+        <div id="ielts-test-panel" role="tabpanel" tabIndex={0} aria-labelledby={activeSkill === 'in-process' ? undefined : `ielts-tab-${activeSkill}`} aria-label={activeSkill === 'in-process' ? uiCopy('In Progress') : undefined} className="tl-tab-panel">
           <TestLibraryContext.Provider value={{ search, onSearchChange: setSearch }}>
           <Suspense fallback={<BrandPageLoader compact label={uiCopy("Opening page")} />}>
             {activeSkill === 'listening' && <IELTSSectionTests sectionOverride="listening" embedded />}

@@ -13,6 +13,7 @@ import { useAccountDataRevision } from '@/hooks/useAccountDataRevision'
 import { useCopy } from '@/i18n/interface'
 import UiText from '@/components/common/UiText'
 import '@/styles/test-library-responsive.css'
+import '@/styles/library-layout.css'
 
 type Props = ComponentProps<typeof CompactIeltsCatalog>
 const meta = {

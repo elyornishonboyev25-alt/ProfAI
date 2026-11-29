@@ -5,23 +5,24 @@ import { Layers3, Flame, Clock3, FileSearch, BookOpenText, Calculator } from 'lu
 import { useNavigate } from 'react-router-dom'
 import '@/styles/exam-catalog.css'
 import '@/styles/sat-studio.css'
-import { SATGlobalHeader, SATLibraryTitle } from './SATStudio'
+import SATCatalogHeader from './SATCatalogHeader'
+import '@/styles/library-layout.css'
 
 const primaryTabs = [
   { id: 'mocks', label: 'Full Mocks', detail: 'Complete SAT practice tests', icon: Layers3 },
   { id: 'question-bank', label: 'Question Bank', detail: 'Practice by topic and skill', icon: FileSearch },
   { id: 'hard-questions', label: 'Hard Questions', detail: 'Challenging, high-difficulty items', icon: Flame },
-  { id: 'in-process', label: 'In Progress', detail: 'Continue your saved tests', icon: Clock3 },
 ] as const
 
 
-// Keep section metadata available to legacy section links; only four primary destinations are rendered.
+// Keep saved-attempt and section URLs available without duplicating the status filter.
 export const SAT_SECTION_TABS = [...primaryTabs,
+  { id: 'in-process', label: 'In Progress', detail: 'Continue your saved tests', icon: Clock3 },
   { id: 'reading-writing', label: 'Reading & Writing', detail: 'Both English modules', icon: BookOpenText },
   { id: 'math', label: 'Math', detail: 'Both Math modules', icon: Calculator },
 ] as const
 type TabId = (typeof primaryTabs)[number]['id']
-export default function SATSectionTabs({ section, embedded = false }: { section: TabId | 'reading-writing' | 'math'; embedded?: boolean }) {
+export default function SATSectionTabs({ section, embedded = false }: { section: TabId | 'in-process' | 'reading-writing' | 'math'; embedded?: boolean }) {
   const { c: uiCopy } = useCopy()
   const navigate = useNavigate()
   const list = useRef<HTMLDivElement>(null)
@@ -49,8 +50,8 @@ export default function SATSectionTabs({ section, embedded = false }: { section:
 
   return (
     <>
-      {!embedded && <div className="ss-secondary-chrome"><SATGlobalHeader /><SATLibraryTitle /></div>}
-      <div ref={list} className="ss-primary-nav ss-glass">
+      {!embedded && <div className="ss-secondary-chrome"><SATCatalogHeader /></div>}
+      <div ref={list} className="ss-primary-nav ss-glass library-sat-nav">
           <div role="tablist" aria-label={uiCopy("SAT test sections")} className="ss-primary-tabs">
             {primaryTabs.map(({ id, label, detail, icon: Icon }) => (
               <button key={id} id={`sat-tab-${id}`} type="button" role="tab" tabIndex={section === id ? 0 : -1}

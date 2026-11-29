@@ -81,7 +81,8 @@ export async function run() {
     assert.equal(getSATSessionTest(1).totalDurationSeconds,134*60)
 
     await mount('/sat/mocks')
-    assert.equal(container.querySelectorAll('[role="tab"]').length,4)
+    assert.equal(container.querySelectorAll('[role="tab"]').length,3, 'saved attempts use the status filter instead of a duplicate primary tab')
+    assert.equal(container.querySelector('#sat-tab-in-process'), null)
     assert.equal(container.querySelectorAll('.ss-status button').length,5)
     assert.ok(container.querySelector('.ss-progress progress[value="1"]'))
     await click(container.querySelector<HTMLButtonElement>('.ss-status button:nth-child(4)')!)

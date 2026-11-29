@@ -1,8 +1,9 @@
 import { useState } from 'react'
 import { Navigate, useNavigate, useParams, useSearchParams } from 'react-router-dom'
-import { ArrowRight, Bookmark, Check, CircleCheck, Clock3, Ellipsis, Filter, Layers3, MessageSquareText, Play, RotateCw, Search, SlidersHorizontal, Sparkles, Trophy, BookOpen } from 'lucide-react'
+import { ArrowRight, Bookmark, Check, CircleCheck, Clock3, Ellipsis, Filter, Layers3, MessageSquareText, Play, RotateCw, SlidersHorizontal, Sparkles, Trophy, BookOpen } from 'lucide-react'
 import SATSectionTabs from '@/components/sat/SATSectionTabs'
-import { SATGlobalHeader, SATLibraryTitle, SATProgressRing } from '@/components/sat/SATStudio'
+import { SATProgressRing } from '@/components/sat/SATStudio'
+import SATCatalogHeader from '@/components/sat/SATCatalogHeader'
 import { getSATReviewTests, getSATSectionTest, isSATSection, resolveSATTest, SAT_TEST_CATALOG } from '@/features/sat/catalog'
 import { getSATSessionTest, satRunSearch } from '@/features/sat/sessionTest'
 import { loadSATAttempt, loadSATAttemptHistory } from '@/features/sat/attemptStorage'
@@ -63,13 +64,12 @@ export default function SATLibrary() {
     else navigate(`/mock/sat/${row.test.mockId}${preferredSection ? `?section=${preferredSection}` : ''}`, { state: { from: '/sat/mocks' } })
   }
   return <main className="ss-page ss-library" data-revision={revision}>
-    <SATGlobalHeader /><SATLibraryTitle /><SATSectionTabs section="mocks" embedded />
+    <SATCatalogHeader query={query} onQueryChange={setQuery} /><SATSectionTabs section="mocks" embedded />
     <section className="ss-catalog ss-glass" id="sat-test-panel" role="tabpanel" aria-labelledby="sat-tab-mocks">
-      <div className="ss-catalog-heading"><span className="ss-heading-icon ss-glass"><Layers3 size={38} /></span><div><h2>Full Mock Exams</h2><p>Complete adaptive practice for Reading &amp; Writing and Math together.</p></div>
+      <div className="ss-catalog-heading"><div className="ss-catalog-copy"><span className="ss-heading-icon ss-glass"><Layers3 size={38} /></span><div><h2>Full Mock Exams</h2><p>Complete adaptive practice for Reading &amp; Writing and Math together.</p></div></div>
         <div className="ss-statistics ss-glass"><Layers3 /><span><strong>{rows.length}</strong>Available</span><i /><CircleCheck /><span><strong>{completed}</strong>Completed</span><SATProgressRing total={rows.length} completed={completed} /></div>
       </div>
       <div className="ss-controls"><div className="ss-status ss-glass" aria-label="Test status">{filters.map(({ id, label, icon: Icon }) => <button type="button" key={id} className={status === id ? 'ss-dark' : ''} aria-pressed={status === id} onClick={() => setStatus(id)} title={id === 'new' ? 'Published in the last 30 days, using the catalog release date' : undefined}><Icon size={20} /><span>{label}</span><b>{base.filter(r => matches(r, id)).length}</b></button>)}</div>
-        <label className="ss-search ss-glass"><Search size={21} /><input type="search" placeholder="Search tests..." aria-label="Search SAT tests" value={query} onChange={e => setQuery(e.target.value)} /></label>
         <button className="ss-icon ss-filter" aria-label="Additional filters" aria-expanded={extra} aria-controls="sat-extra-filters" onClick={() => setExtra(!extra)}><SlidersHorizontal size={23} /></button>
       </div>
       {extra && <div id="sat-extra-filters" className="ss-extra ss-glass"><label>Sort tests <select aria-label="Sort tests" value={sort} onChange={e => setSort(e.target.value)}><option value="newest">Newest</option><option value="title">Test number</option><option value="progress">In Progress</option></select></label><label>Difficulty <select aria-label="Difficulty" value={difficulty} onChange={e => setDifficulty(e.target.value)}><option value="all">All difficulties</option><option>Easy</option><option>Medium</option><option>Hard</option></select></label><label><input type="checkbox" checked={bookmarkedOnly} onChange={e => setBookmarkedOnly(e.target.checked)} /> Bookmarked tests only</label></div>}

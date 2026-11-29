@@ -12,7 +12,7 @@ AUTH="localStorage.setItem('profai-language','en');localStorage.setItem('profai-
 with sync_playwright() as p:
  browser=p.chromium.launch(channel='msedge',headless=True)
  try:
-  ctx=browser.new_context(viewport={'width':1632,'height':964},reduced_motion='reduce');ctx.route('**/api/**',api);ctx.add_init_script(AUTH);page=ctx.new_page();errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
+  ctx=browser.new_context(viewport={'width':1632,'height':964},reduced_motion='reduce');ctx.set_default_navigation_timeout(120000);ctx.route('**/api/**',api);ctx.add_init_script(AUTH);page=ctx.new_page();errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
   seed_path=os.environ.get('CATALOG_QA_SEED')
   if seed_path:
    seed=json.loads(Path(seed_path).read_text(encoding='utf8'));ctx.add_init_script('for(const [key,value] of Object.entries('+json.dumps(seed['storage'])+'))localStorage.setItem(key,value)');expected=seed['expected']
@@ -43,7 +43,11 @@ with sync_playwright() as p:
   assert 'Overall band' not in first.inner_text()
   assert '7.0' in second.locator('.tl-mock-performance').inner_text()
   assert second.locator('.tl-status').inner_text().strip()=='Completed'
+  assert third.locator('.tl-status').inner_text().strip()=='Practice results'
   for part in expected['parts']:assert f"{part['correct']}/{part['total']}" in third.locator('.catalog-practice-results').inner_text().replace('\n','')
+  page.locator('.tl-status-bar').get_by_role('button',name=re.compile('^Completed')).click();assert mocks.count()==3
+  assert third.is_visible() and 'Overall band' not in third.inner_text()
+  page.locator('.tl-status-bar').get_by_role('button',name=re.compile('^All Practices')).click()
   assert page.locator('.tl-header-tools input[type="search"]').is_visible()
   first.locator('.tl-bookmark').click();assert first.locator('.tl-bookmark').get_attribute('aria-pressed')=='true'
   page.reload(wait_until='networkidle');assert page.locator('[data-mock-id="full-mock-1"] .tl-bookmark').get_attribute('aria-pressed')=='true'

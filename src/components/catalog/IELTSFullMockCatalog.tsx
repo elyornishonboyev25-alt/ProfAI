@@ -51,7 +51,7 @@ export default function IELTSFullMockCatalog() {
     })
     return { mock, results, completed, active, practice, overall: calculateFullMockOverallBand(results), free: isFreeStudyResource(`mock:ielts:${mock.id}`) }
   })
-  const matches = (row: typeof rows[number], filter: Status) => filter === 'all' || (filter === 'completed' ? row.completed : filter === 'active' ? row.active : filter === 'free' ? row.free : !row.completed && !row.active && !row.practice.length)
+  const matches = (row: typeof rows[number], filter: Status) => filter === 'all' || (filter === 'completed' ? Object.keys(row.results).length > 0 || row.practice.length > 0 : filter === 'active' ? row.active : filter === 'free' ? row.free : !row.completed && !row.active && !row.practice.length)
   const search = (library?.search ?? query).trim().toLowerCase()
   const matching = rows.filter(row => (!search || `${row.mock.title} IELTS Listening Reading Writing Speaking`.toLowerCase().includes(search)) && (!savedOnly || bookmarks.includes(row.mock.id)))
   const visible = matching.filter(row => matches(row, status))
@@ -69,7 +69,7 @@ export default function IELTSFullMockCatalog() {
     {error && <p role="alert">{c(error)}</p>}
     <div className="tl-grid" aria-live="polite">{visible.map(({ mock, results, completed: done, active, practice, overall }) => <article className="tl-card tl-fullmock-card ielts-catalog-card" key={mock.id} data-mock-id={mock.id}>
       <img className="tl-card-landscape" src={`/assets/test-library/listening/${mock.index}.webp`} alt="" width={640} height={180} loading={mock.index <= 6 ? 'eager' : 'lazy'} />
-      <div className="tl-card-top">{done ? <span className="tl-status is-completed"><Check size={14} /><UiText text="Completed" /></span> : active ? <span className="tl-status is-progress"><Play size={14} /><UiText text="In Progress" /></span> : <StudyAccessChip resource={`mock:ielts:${mock.id}`} />}
+      <div className="tl-card-top">{done ? <span className="tl-status is-completed"><Check size={14} /><UiText text="Completed" /></span> : active ? <span className="tl-status is-progress"><Play size={14} /><UiText text="In Progress" /></span> : practice.length ? <span className="tl-status is-progress"><Check size={14} /><UiText text="Practice results" /></span> : <StudyAccessChip resource={`mock:ielts:${mock.id}`} />}
         <button type="button" className="tl-bookmark" aria-label={c(bookmarks.includes(mock.id) ? 'Remove bookmark' : 'Bookmark test')} aria-pressed={bookmarks.includes(mock.id)} onClick={() => { accountStorageFor(owner).setItem(bookmarkKey, JSON.stringify(bookmarks.includes(mock.id) ? bookmarks.filter(id => id !== mock.id) : [...bookmarks, mock.id])); refresh(value => value + 1) }}><Bookmark size={19} fill={bookmarks.includes(mock.id) ? 'currentColor' : 'none'} /></button></div>
       <h3><Layers3 size={24} /><span><UiText text="Full Mock" /> {mock.index}</span></h3>
       <div className="tl-card-access"><StudyAccessChip resource={`mock:ielts:${mock.id}`} /><i /><span><UiText text="All four skills together" /></span></div>

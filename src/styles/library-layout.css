@@ -9,6 +9,7 @@
   padding: 22px clamp(16px, 2vw, 28px) 28px;
   overflow: clip;
 }
+
 .tl-page.tl-page .tl-content { max-width: 1600px; }
 .tl-page.tl-page .tl-page-header,
 .library-sat-header {
@@ -185,4 +186,59 @@
   .tl-page.tl-page .tl-card h3 { font-size: 19px; }
   .tl-page.tl-page .tl-status-bar > button, .ss-page.ss-library .ss-status > button { gap: 6px; padding-inline: 10px; }
   .ss-page.ss-library .ss-card-body h3 { font-size: 22px; }
+}
+
+/* IELTS and SAT use one visual vocabulary for access and attempt states. */
+.tl-page.tl-page .tl-card-top :is(.tl-status, .study-access-chip),
+.ss-page.ss-library .ss-badge,
+.app-shell .mock-ielts-glass.mock-ielts-glass .study-access-chip,
+.app-shell .mock-ielts-glass.mock-ielts-glass .mock-ielts-attempt-status {
+  display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px;
+  border: 1px solid transparent; border-radius: 999px;
+  color: #087747; background: #e1ffefe6;
+  font-size: 14px; line-height: 1.3; font-weight: 700; white-space: nowrap;
+}
+.tl-page.tl-page .tl-card-top .tl-status.is-progress,
+.ss-page.ss-library .ss-badge.is-active,
+.app-shell .mock-ielts-glass.mock-ielts-glass .mock-ielts-attempt-status.is-progress { color: #0962f4; background: #e4f1ffed; }
+.tl-page.tl-page .tl-card-top .study-access-chip.is-locked,
+.app-shell .mock-ielts-glass.mock-ielts-glass .study-access-chip.is-locked,
+.ss-page.ss-library .ss-badge.is-locked { color: #526078; background: #edf2fbeb; border-color: #ffffffad; }
+.tl-page.tl-page .tl-card-top .study-access-chip.is-free > svg { display: none; }
+.tl-page.tl-page .tl-card-top .study-access-chip.is-free::before {
+  content: ''; width: 9px; height: 9px; flex-shrink: 0;
+  border-radius: 50%; background: #28976c;
+}
+.tl-page.tl-page .tl-card { min-height: 340px; padding-inline: 14px; }
+.tl-page.tl-page .tl-card-landscape { height: 125px; opacity: .93; mask-image: linear-gradient(#000 0%, #000 35%, transparent 100%); }
+.tl-page.tl-page .tl-card-top { height: 76px; }
+.tl-page.tl-page .tl-card h3 { font-size: clamp(17px, 1.6vw, 23px); gap: 9px; }
+.tl-page.tl-page .tl-card h3 > svg { width: 23px; height: 23px; }
+.tl-page.tl-page .tl-card-access {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 6px 10px;
+  min-height: 23px; margin-bottom: 7px; color: var(--library-ink); font-size: 12px;
+}
+.tl-page.tl-page .tl-card-access > i { width: 1px; height: 15px; background: #b3c7e5; }
+.tl-page.tl-page .tl-card-access > span { display: inline-flex; align-items: center; gap: 6px; }
+.tl-page.tl-page .tl-card-access .study-access-chip {
+  background: none; border: 0; padding: 0; border-radius: 0;
+  color: #101c31; font-size: 14px; font-weight: 700;
+}
+.tl-page.tl-page .tl-card-access .study-access-chip > svg { display: none; }
+.tl-page.tl-page .tl-completion-label { color: #087747; }
+@media (max-width: 767px) {
+  .tl-page.tl-page .tl-card h3 { font-size: 22px; }
+}
+@media (min-width: 768px) and (max-width: 1100px) {
+  .tl-page.tl-page .tl-card { padding-inline: 11px; }
+}
+.tl-page.tl-page .tl-no-result { margin-top: 12px; color: #536984; font-size: 12px; }
+
+/* The rounded search shell carries the focus indicator; the input stays clear. */
+html body .app-shell.app-shell :is(.library-sat-search, .tl-search, .ss-search) input:focus,
+html body .app-shell.app-shell :is(.library-sat-search, .tl-search, .ss-search) input:focus-visible {
+  outline: none; box-shadow: none;
+}
+html body .app-shell.app-shell :is(.library-sat-search, .tl-search, .ss-search):focus-within {
+  outline: 2px solid #61799c; outline-offset: 3px;
 }

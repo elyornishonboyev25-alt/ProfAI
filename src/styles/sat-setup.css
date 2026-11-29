@@ -1,0 +1,42 @@
+/* Mode comes first; narrow cards wrap their real labels rather than clipping. */
+.ss-setup .ss-mode-first { margin-bottom: 26px; padding-bottom: 24px; border-bottom: 1px solid var(--ss-line); }
+.ss-setup .ss-mode-first .ss-mode-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.ss-setup .ss-mode-options label { display: grid; grid-template-columns: 30px minmax(0, 1fr) 26px; gap: 10px; min-width: 0; white-space: normal; }
+.ss-setup .ss-mode-options strong { min-width: 0; overflow-wrap: anywhere; line-height: 1.35; }
+.ss-setup .ss-section-options { grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); }
+.ss-setup .ss-section-option { min-width: 0; padding: 16px; overflow: hidden; }
+.ss-setup .ss-section-option:has(input:disabled) { cursor: default; }
+.ss-setup .ss-section-option:has(input:disabled:not(:checked)) { opacity: .55; }
+.ss-setup .ss-option-top { display: grid; grid-template-columns: 28px minmax(0, 1fr) 26px; align-items: center; gap: 10px; }
+.ss-setup .ss-option-top > svg { width: 28px; height: 28px; }
+.ss-setup .ss-option-top > span:nth-child(2) { min-width: 0; }
+.ss-setup .ss-option-top strong { white-space: normal; overflow-wrap: anywhere; font-size: 17px; line-height: 1.3; }
+.ss-setup .ss-option-top small { white-space: normal; overflow-wrap: anywhere; font-size: 13px; line-height: 1.45; margin-top: 4px; }
+.ss-setup .ss-option-meta { flex-wrap: wrap; gap: 8px 12px; white-space: normal; }
+.ss-setup .ss-option-meta span { min-width: 0; font-size: 13px; gap: 6px; }
+.ss-setup .ss-option-meta svg { flex-shrink: 0; width: 18px; height: 18px; }
+.ss-setup .ss-time-only { display: block; margin-block: 24px; }
+.ss-setup .ss-time-only .ss-timing { padding-left: 0; border-left: 0; }
+.ss-setup .ss-timing-row { flex-wrap: wrap; gap: 10px; white-space: normal; font-size: 15px; padding-inline: 12px; }
+.ss-setup .ss-timing-row strong { min-width: 0; overflow-wrap: anywhere; }
+.ss-setup .ss-timing-row > label { min-width: 0; flex-basis: 180px; }
+.ss-setup .ss-allocation { margin-inline: 0; }
+.ss-setup .ss-break { flex-wrap: wrap; gap: 10px 14px; }
+.ss-setup .ss-break strong { white-space: normal; }
+.ss-setup .ss-break > span { flex: 1 1 220px; }
+.ss-setup .ss-break > small { white-space: normal; margin-left: 0; }
+.ss-setup .ss-breakdown-row { display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; gap: 12px; padding-inline: 15px; }
+.ss-setup .ss-breakdown-row > span { min-width: 0; }
+.ss-setup .ss-breakdown-row strong, .ss-setup .ss-breakdown-row small { white-space: normal; overflow-wrap: anywhere; }
+.ss-setup .ss-breakdown-row > b { white-space: normal; font-size: 14px; text-align: right; }
+.ss-setup .ss-summary-stats > div { min-width: 0; flex-direction: column; text-align: center; gap: 6px; }
+.ss-setup .ss-summary-stats strong { white-space: normal; overflow-wrap: anywhere; font-size: 18px; }
+.ss-setup .ss-start { font-size: clamp(16px, 1.4vw, 21px); padding: 14px; gap: 12px; }
+@media (max-width: 480px) {
+  .ss-setup .ss-mode-first .ss-mode-options { grid-template-columns: minmax(0, 1fr); }
+  .ss-setup .ss-breakdown-row { grid-template-columns: 28px minmax(0, 1fr); }
+  .ss-setup .ss-breakdown-row > b { grid-column: 2; text-align: left; }
+  .ss-setup .ss-summary { padding-inline: 14px; }
+  .ss-setup .ss-summary-stats { gap: 8px; }
+  .ss-setup .ss-summary-stats small { font-size: 12px; }
+}

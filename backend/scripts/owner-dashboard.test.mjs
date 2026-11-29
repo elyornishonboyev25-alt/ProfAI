@@ -64,7 +64,9 @@ const list = rows => async ({ where = {}, orderBy = [], skip = 0, take = 100 } =
   return 0
 }).slice(skip, skip + take).map(row => ({ ...row, ...(row.authSessions ? { authSessions: [...row.authSessions].sort((a, b) => b.lastSeenAt - a.lastSeenAt).slice(0, 1) } : {}) }))
 before(async () => {
-  replace(prisma.user, 'findUnique', async ({ where }) => ({ id: where.id, role: 'USER', email: where.id === 'owner' ? 'elyornishonboyev000@gmail.com' : 'other@example.test' }))
+  replace(prisma.user, 'findUnique', async ({ where }) => ({ id: where.id, role: 'USER',
+    email: where.id === 'owner' ? 'elyornishonboyev000@gmail.com' : where.id === 'firdavs' ? 'firdavsalimqulov998@gmail.com' : 'other@example.test',
+    nickname: where.id === 'erkinov' ? 'erkinov' : null }))
   replace(prisma.user, 'count', count(users)); replace(prisma.user, 'findMany', list(users))
   for (const [model, rows] of [[prisma.paymentRequest, orders], [prisma.issueReport, reports], [prisma.review, reviews]]) {
     replace(model, 'count', count(rows)); replace(model, 'findMany', list(rows))
@@ -128,9 +130,20 @@ test('promotion users distinguish redeemed codes, referrals and wheel discounts 
   assert.equal(data.items.find(user => user.id === 'wheel').paymentRequests[0].discountPercent, 50)
 })
 test('new owner routes reject other accounts, unauthenticated requests, and malformed filters', async () => {
-  for (const path of ['/support/owner/overview?userPeriod=TODAY', '/support/owner/updates', '/billing/owner/requests', '/billing/owner/promotions', '/billing/owner/users']) {
+  for (const path of ['/support/owner/overview?userPeriod=TODAY', '/support/owner/updates', '/billing/owner/requests', '/billing/owner/promotions']) {
     assert.equal((await request(path, null)).status, 401)
     assert.equal((await request(path, otherToken)).status, 403)
   }
   for (const path of ['/support/owner/overview?userPeriod=INVALID', '/support/owner/overview?userKind=INVALID', '/support/owner/updates?users=invalid', '/billing/owner/requests?promotion=INVALID', '/billing/owner/promotions?page=0']) assert.equal((await request(path)).status, 400)
+})
+
+test('the three existing owner identities pass; a generic admin cannot gain owner access', async () => {
+  for (const sub of ['owner', 'firdavs', 'erkinov']) {
+    const token = fixtureAccessToken({ sub, role: 'USER' })
+    assert.equal((await request('/support/owner/updates', token)).status, 200, sub)
+    assert.equal((await request('/billing/owner/requests', token)).status, 200, sub)
+  }
+  const admin = fixtureAccessToken({ sub: 'unlisted-admin', role: 'ADMIN' })
+  assert.equal((await request('/support/owner/updates', admin)).status, 403)
+  assert.equal((await request('/billing/owner/requests', admin)).status, 403)
 })

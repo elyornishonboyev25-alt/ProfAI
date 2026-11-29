@@ -1,24 +1,15 @@
-import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { useTranslation } from 'react-i18next'
-import { ArrowUpRight, ChartNoAxesCombined, ChevronDown, CircleHelp, Settings, ShieldCheck } from 'lucide-react'
-import ConfirmDialog from '@/components/common/ConfirmDialog'
+import { ArrowUpRight, ChartNoAxesCombined } from 'lucide-react'
 import UiText from '@/components/common/UiText'
 import '@/styles/sat-studio.css'
 import '@/styles/test-library-responsive.css'
 
 export function SATGlobalHeader({ setup = false }: { setup?: boolean }) {
-  const { i18n } = useTranslation()
-  const [security, setSecurity] = useState(false)
-  return <><header className={`ss-header${setup ? ' ss-header--setup' : ''}`}>
+  return <header className={`ss-header${setup ? ' ss-header--setup' : ''}`}>
     <div className="ss-utilities">
-      <button className="ss-icon" aria-label="Help" onClick={() => window.dispatchEvent(new Event('profai:report-issue'))}><CircleHelp size={21} /></button>
-      <button className="ss-icon" aria-label="Test security" onClick={() => setSecurity(true)}><ShieldCheck size={21} /></button>
-      <label className="ss-language"><span className="sr-only">Interface language</span><select value={i18n.resolvedLanguage?.split('-')[0] || 'en'} onChange={e => void i18n.changeLanguage(e.target.value)}><option value="en">English</option><option value="uz">O‘zbekcha</option><option value="ru">Русский</option></select><ChevronDown size={17} /></label>
-      <Link className="ss-icon" to="/account" aria-label="Account settings"><Settings size={21} /></Link>
       <Link to="/profile" className="ss-results ss-dark" aria-label="My Results"><ChartNoAxesCombined size={23} /><span><UiText text="My Results" /></span><ArrowUpRight size={19} /></Link>
     </div>
-  </header><ConfirmDialog open={security} title="Test security" description="Your answers and saved progress are stored with your account. Exam Mode uses official module timing. SAT scores are practice estimates." confirmLabel="Got it" cancelLabel="Close" onConfirm={() => setSecurity(false)} onClose={() => setSecurity(false)} /></>
+  </header>
 }
 
 export function SATLibraryTitle() {

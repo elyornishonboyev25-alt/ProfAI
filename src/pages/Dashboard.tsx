@@ -16,6 +16,7 @@ import {
   GraduationCap,
   Mic2,
   Settings,
+  ShieldCheck,
   RefreshCw,
   Sparkles,
   Target,
@@ -23,6 +24,7 @@ import {
 } from 'lucide-react'
 import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
 import NotificationsBell from '@/components/layout/NotificationsBell'
+import { hasOwnerAccess } from '@/utils/ownerAccess'
 import { Skeleton } from '@/components/common/Skeleton'
 import { ProfileAvatar } from '@/components/profile/ProfileAvatar'
 import { useAsyncData } from '@/hooks/useAsyncData'
@@ -253,6 +255,9 @@ export default function Dashboard() {
 
           <div className="flex items-center gap-2.5">
             <NotificationsBell />
+            {hasOwnerAccess(user?.email, user?.nickname) && <button type="button" onClick={() => navigate('/owner')} aria-label={uiCopy('Owner dashboard')} title={uiCopy('Owner dashboard')} className="dashboard-icon-button">
+              <ShieldCheck className="h-5 w-5" />
+            </button>}
             <button type="button" onClick={() => navigate('/account')} aria-label={uiCopy("Profile settings")} className="dashboard-icon-button">
               <Settings className="h-5 w-5" />
             </button>

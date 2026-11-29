@@ -165,6 +165,8 @@ function IELTSMockCatalog() {
                   <h2 className="test-card-title"><UiText text="Full Mock" /> {mock.index}</h2>
                 </div>
                 <div className="test-card-info">
+                  {finished && <span className="mock-ielts-attempt-status is-completed"><CheckCircle2 size={14} aria-hidden="true" /><UiText text="Completed" /></span>}
+                  {inProgress && <span className="mock-ielts-attempt-status is-progress"><Clock3 size={14} aria-hidden="true" /><UiText text="In Progress" /></span>}
                   <StudyAccessChip resource={`mock:ielts:${mock.id}`} />
                   {mode && <span><UiText text={mode === 'exam' ? 'Exam mode' : 'Practice mode'} /></span>}
                   {!mock.fullyReady && <span>{mock.readyCount}/{MOCK_SECTION_COUNT} <UiText text="ready" /></span>}

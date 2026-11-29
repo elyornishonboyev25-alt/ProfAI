@@ -1,3 +1,5 @@
+import CatalogPracticeResults from './CatalogPracticeResults'
+import '@/styles/full-mock-catalog.css'
 import { useContext, useMemo, useState, type ComponentProps } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { ArrowRight, BarChart3, BookOpenText, Bookmark, Check, CheckCircle2, Clock3, FileText, Headphones, Layers3, Lock, Mic2, PenLine, Play, RotateCcw, Search, SlidersHorizontal, Sparkles, Trophy } from 'lucide-react'
@@ -80,7 +82,7 @@ function PremiumCatalog({ search, resetSearch, ...props }: Props & { search: str
   const resumeFor = (row: CompactIeltsTestRow) => savedAttempts.find(attempt =>
     !attempt.mockId && attempt.pathname.endsWith(`/${row.id}`) && attempt.detail.toLowerCase() === section)
   const matchesStatus = (row: CompactIeltsTestRow, filter: Status) => {
-    if (filter === 'completed') return Boolean(row.completed)
+    if (filter === 'completed') return Boolean(row.completed || row.practiceResults?.length)
     if (filter === 'active') return Boolean(resumeFor(row))
     if (filter === 'free') return row.available && isFreeStudyResource(`test:${section}:${row.id}`)
     // New means new to the learner, rather than an invented publication date.
@@ -147,7 +149,7 @@ function PremiumCatalog({ search, resetSearch, ...props }: Props & { search: str
           <img className="tl-card-landscape" src={`/assets/test-library/${section}/${row.number}.webp`} alt="" width={640} height={180} loading={row.number <= 6 ? 'eager' : 'lazy'} decoding="async" />
           <div className="tl-card-top">
             {resume ? <span className="tl-status is-progress"><Play size={13} aria-hidden="true" /><UiText text="In Progress" /></span>
-              : row.completed ? <span className="tl-status is-completed"><Check size={13} aria-hidden="true" /><UiText text="Completed" /></span> : <StudyAccessChip resource={`test:${section}:${row.id}`} />}
+              : row.completed ? <span className="tl-status is-completed"><Check size={13} aria-hidden="true" /><UiText text="Completed" /></span> : row.practiceResults?.length ? <span className="tl-status is-progress"><Check size={13} aria-hidden="true" /><UiText text="Practice results" /></span> : <StudyAccessChip resource={`test:${section}:${row.id}`} />}
             <button className="tl-bookmark" type="button" aria-label={uiCopy(saved ? 'Remove bookmark' : 'Bookmark test')} aria-pressed={saved} onClick={() => toggleBookmark(`${section}:${row.id}`)}><Bookmark size={19} fill={saved ? 'currentColor' : 'none'} aria-hidden="true" /></button>
           </div>
           <h3><Icon size={24} strokeWidth={1.7} aria-hidden="true" />{row.title}</h3>
@@ -161,6 +163,7 @@ function PremiumCatalog({ search, resetSearch, ...props }: Props & { search: str
             {details.map((detail, index) => <span key={detail}>{index === 0 ? <Layers3 size={17} aria-hidden="true" /> : <FileText size={16} aria-hidden="true" />}<UiText text={detail} /></span>)}
           </div>
           {(row.completed || row.progressLabel || row.scoreLabel) ? <Performance row={row} /> : <p className="tl-no-result"><UiText text="No completed attempt yet." /></p>}
+          <CatalogPracticeResults results={row.practiceResults} />
           {resume && <div className="tl-saved-progress"><span><UiText text="Saved progress" /><b>{resume.answered}/{resume.total}</b></span><progress value={resume.answered} max={Math.max(1, resume.total)} /></div>}
           {section === 'writing' && !/^(Complete academic|New full test)/.test(row.subtitle) && <p className="tl-card-subtitle">{row.subtitle}</p>}
           <div className="tl-card-actions">

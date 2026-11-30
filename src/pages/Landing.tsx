@@ -4,7 +4,7 @@ import DeviceShowcase from '@/components/landing/DeviceShowcase'
 import catalogStats from '@/components/landing/catalogStats.json'
 import { SilverIeltsObject, SilverSatObject } from '@/components/landing/SilverObjects'
 import LandingPlans from '@/features/billing/LandingPlans'
-import { type CSSProperties, type ReactNode, useEffect, useRef, useState } from 'react'
+import { type CSSProperties, type ReactNode, type Ref, useEffect, useRef, useState, useCallback } from 'react'
 import { motion, useInView, useMotionValue, useReducedMotion, useSpring } from 'framer-motion'
 import { useNavigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
@@ -14,13 +14,13 @@ import GoogleOneTap from '@/components/auth/GoogleOneTap'
 import Testimonials from '@/components/landing/Testimonials'
 import { tourFeatures, type Copy, type TourFeature } from '@/components/landing/productTour'
 import { useCopy } from '@/i18n/interface'
+import { useLandingTour } from '@/hooks/useLandingTour'
 import '@/styles/landing-arena.css'
 import '@/styles/landing-showcase.css'
 import '@/styles/landing-presentation.css'
 
 const SUPPORT_TELEGRAM = 'https://t.me/nishonboyev7'
 const EASE = [0.22, 1, 0.36, 1] as const
-const STEP_MS = 5600
 const faqs = [
   { question: 'Can I prepare for both IELTS and SAT?', answer: 'Yes. Both exam arenas live in one account, with practice, full tests, results and review.' },
   { question: 'Is Ivygoo free to use?', answer: 'Yes. The Free plan is $0 forever, with monthly IELTS, SAT and AI allowances. Pro is $5.99/month and Max is $11.99/month for more tests, mocks and AI feedback. Classes require a paid plan. Saved results and vocabulary stay available.' },
@@ -44,8 +44,8 @@ function useLandingText() {
 }
 
 /** One full-viewport chapter. The page pages between these on larger screens. */
-function Screen({ id, label, className = '', children }: { id: string; label: string; className?: string; children: ReactNode }) {
-  return <section id={id} data-lx-screen={label} className={`lx-screen ${className}`}>{children}</section>
+function Screen({ id, label, className = '', children, sectionRef, style }: { id: string; label: string; className?: string; children: ReactNode; sectionRef?: Ref<HTMLElement>; style?: CSSProperties }) {
+  return <section ref={sectionRef} id={id} data-lx-screen={label} className={`lx-screen ${className}`} style={style}>{children}</section>
 }
 
 function BrowserFrame({ src, alt, address, className = '', children, eager = false, style }: { src: string; alt: string; address: string; className?: string; children?: ReactNode; eager?: boolean; style?: CSSProperties }) {
@@ -130,24 +130,26 @@ function ProductIntro({ onStart, onExplore }: { onStart: () => void; onExplore: 
 }
 
 function StatCard({ value, label, index, active }: { value: number; label: string; index: number; active: boolean }) {
-  return <motion.div className="lx-glass lx-stat" initial={{ opacity: 0, y: 30, scale: .96 }} animate={active ? { opacity: 1, y: 0, scale: 1 } : undefined} transition={{ duration: .7, delay: index * .08, ease: EASE }}>
+  const reducedMotion = useReducedMotion()
+  return <motion.div className="lx-glass lx-stat" initial={reducedMotion ? false : { opacity: 0, y: 30, scale: .96 }} animate={active || reducedMotion ? { opacity: 1, y: 0, scale: 1 } : undefined} transition={{ duration: .7, delay: index * .08, ease: EASE }}>
     <strong>{value.toLocaleString('en-US')}</strong><span>{label}</span>
   </motion.div>
 }
 
 function Inside() {
   const t = useLandingText()
+  const reducedMotion = useReducedMotion()
   const ref = useRef<HTMLDivElement>(null)
   const inView = useInView(ref, { amount: .35, once: true })
   return <Screen id="inside" label={t(['Inside Ivygoo', 'Ivygoo ichida', 'Внутри Ivygoo'])} className="lx-inside">
     <div ref={ref} className="lx-inside-inner">
-      <motion.div className="lx-section-head" initial={{ opacity: 0, y: 30 }} animate={inView ? { opacity: 1, y: 0 } : undefined} transition={{ duration: .8, ease: EASE }}>
+      <motion.div className="lx-section-head" initial={reducedMotion ? false : { opacity: 0, y: 30 }} animate={inView || reducedMotion ? { opacity: 1, y: 0 } : undefined} transition={{ duration: .8, ease: EASE }}>
         <span className="lx-kicker"><Sparkles size={15} /> {t(['INSIDE IVYGOO', 'IVYGOO ICHIDA', 'ВНУТРИ IVYGOO'])}</span>
         <h2>{t(['Everything you need.', 'Kerakli hamma narsa.', 'Всё, что нужно.'])} <em>{t(['Nothing you don’t.', 'Ortiqcha hech narsa yo‘q.', 'Ничего лишнего.'])}</em></h2>
         <p>{t(['Six connected workspaces. Real product screens on laptop and phone. Choose a chapter and see how it works.', 'O‘zaro bog‘langan oltita bo‘lim. Noutbuk va telefondagi haqiqiy ekranlar. Bo‘limni tanlang va qanday ishlashini ko‘ring.', 'Шесть связанных разделов. Настоящие экраны на ноутбуке и телефоне. Выберите раздел и узнайте, как он работает.'])}</p>
       </motion.div>
       <div className="lx-stat-grid">{insideStats.map((stat, index) => <StatCard key={index} value={stat.value} label={t(stat.label)} index={index} active={inView} />)}</div>
-      <motion.div className="lx-chapter-chips" aria-label={t(['Explore six workspaces', 'Oltita bo‘lim bilan tanishing', 'Знакомство с шестью разделами'])} initial={{ opacity: 0 }} animate={inView ? { opacity: 1 } : undefined} transition={{ delay: .6, duration: .8 }}>
+      <motion.div className="lx-chapter-chips" aria-label={t(['Explore six workspaces', 'Oltita bo‘lim bilan tanishing', 'Знакомство с шестью разделами'])} initial={reducedMotion ? false : { opacity: 0 }} animate={inView || reducedMotion ? { opacity: 1 } : undefined} transition={{ delay: .6, duration: .8 }}>
         {tourFeatures.map((feature, index) => <a key={feature.id} href={`#tour-${feature.id}`}><b>{String(index + 1).padStart(2, '0')}</b>{t(feature.label)}</a>)}
       </motion.div>
     </div>
@@ -155,40 +157,36 @@ function Inside() {
 }
 
 /** Each chapter keeps real desktop and mobile screens visible while its explanation changes. */
-function FeatureScreen({ feature, index, onStart }: { feature: TourFeature; index: number; onStart: () => void }) {
+function FeatureScreen({ feature, index, onStart, onScrollTo }: { feature: TourFeature; index: number; onStart: () => void; onScrollTo: (top: number) => void }) {
   const t = useLandingText()
   const reducedMotion = useReducedMotion()
+  const sectionRef = useRef<HTMLElement>(null)
   const ref = useRef<HTMLDivElement>(null)
-  const inView = useInView(ref, { amount: .2 })
-  const [active, setActive] = useState(0)
-  const [paused, setPaused] = useState(false)
+  const inView = useInView(ref, { amount: .15, once: true })
   const count = feature.steps.length
-  const timed = inView && !paused && !reducedMotion
-  useEffect(() => {
-    if (!timed) return
-    const timer = window.setTimeout(() => setActive(value => (value + 1) % count), STEP_MS)
-    return () => window.clearTimeout(timer)
-  }, [active, count, timed])
+  const { active, pinned, select } = useLandingTour(sectionRef, count, onScrollTo)
   const number = String(index + 1).padStart(2, '0')
-  return <Screen id={`tour-${feature.id}`} label={t(feature.label)} className="lx-product-chapter">
+  return <Screen id={`tour-${feature.id}`} sectionRef={sectionRef} label={t(feature.label)} className={`lx-product-chapter ${pinned ? 'is-scroll-tour' : ''}`} style={{ '--lx-stops': count } as CSSProperties}>
+    <div className="lx-pin">
     <div className="lx-product-inner" ref={ref}>
       <span className="lx-product-watermark" aria-hidden="true">{number}</span>
       <div className="lx-product-heading"><span className="lx-chapter-index">{number}<small>/ 06</small></span><span className="lx-kicker">{t(feature.label)}</span></div>
-      <div className="lx-product-layout" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)} onFocusCapture={() => setPaused(true)} onBlurCapture={() => setPaused(false)}>
+      <div className="lx-product-layout">
         <motion.div className="lx-product-copy" initial={reducedMotion ? false : { opacity: 0, y: 24 }} animate={inView || reducedMotion ? { opacity: 1, y: 0 } : undefined} transition={{ duration: .7, ease: EASE }}>
           <span className="lx-product-eyebrow">{t(feature.kicker)}</span>
           <h2>{t(feature.title)}</h2>
           <p>{t(feature.body)}</p>
           <div className="lx-product-points" aria-label={t(feature.label)}>
-            {feature.steps.map((step, stepIndex) => <button type="button" key={stepIndex} className={active === stepIndex ? 'is-active' : ''} aria-expanded={active === stepIndex} aria-controls={`detail-${feature.id}-${stepIndex}`} onClick={() => setActive(stepIndex)}>
+            {feature.steps.map((step, stepIndex) => <button type="button" key={stepIndex} className={active === stepIndex ? 'is-active' : ''} aria-current={active === stepIndex ? 'step' : undefined} aria-expanded={!pinned || active === stepIndex} aria-controls={`detail-${feature.id}-${stepIndex}`} onClick={() => select(stepIndex)}>
               <span className="lx-point-mark" aria-hidden="true"><Check size={14} /></span>
-              <span><strong>{t(step.title)}</strong><span id={`detail-${feature.id}-${stepIndex}`} className="lx-point-description" hidden={active !== stepIndex}>{t(step.body)}</span></span>
+              <span><strong>{t(step.title)}</strong><span id={`detail-${feature.id}-${stepIndex}`} className="lx-point-description" hidden={pinned && active !== stepIndex}>{t(step.body)}</span></span>
             </button>)}
           </div>
           <button type="button" className="lx-btn lx-btn-red lx-product-try" onClick={onStart}>{t(['Try it free', 'Bepul sinab ko‘ring', 'Попробовать бесплатно'])}</button>
         </motion.div>
         <motion.div className="lx-product-devices" initial={reducedMotion ? false : { opacity: 0, y: 35 }} animate={inView || reducedMotion ? { opacity: 1, y: 0 } : undefined} transition={{ duration: .9, delay: .1, ease: EASE }}><DeviceShowcase feature={feature} text={t} /></motion.div>
       </div>
+    </div>
     </div>
   </Screen>
 }
@@ -268,6 +266,15 @@ export default function Landing() {
     return () => observer.disconnect()
   }, [])
   const start = () => navigate('/register')
+  const scrollToPosition = useCallback((top: number) => {
+    window.scrollTo({ top, behavior: reducedMotion ? 'instant' : 'smooth' })
+  }, [reducedMotion])
+  // A lazy route may mount after the browser's initial fragment lookup.
+  useEffect(() => {
+    if (!window.location.hash) return
+    const frame = requestAnimationFrame(() => document.getElementById(window.location.hash.slice(1))?.scrollIntoView({ behavior: 'instant' }))
+    return () => cancelAnimationFrame(frame)
+  }, [])
   const scrollTo = (id: string) => {
     setMobileMenuOpen(false)
     const target = document.getElementById(id)
@@ -312,7 +319,7 @@ export default function Landing() {
       <Hero onExplore={() => scrollTo('intro')} />
       <ProductIntro onStart={start} onExplore={() => scrollTo('inside')} />
       <Inside />
-      {tourFeatures.map((feature, index) => <FeatureScreen key={feature.id} feature={feature} index={index} onStart={start} />)}
+      {tourFeatures.map((feature, index) => <FeatureScreen key={feature.id} feature={feature} index={index} onStart={start} onScrollTo={scrollToPosition} />)}
 
       <Screen id="voices" label={c('Comments')} className="lx-voices"><Testimonials /></Screen>
       <Screen id="plans" label={c('Plans')} className="lx-plans"><div className="lx-plans-inner"><LandingPlans /></div></Screen>

@@ -1,6 +1,6 @@
 import { getSATCatalogEntries } from '@/features/sat/catalogEntries'
 import '@/styles/full-mock-catalog.css'
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
 import { Navigate, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { ArrowRight, Bookmark, Check, CircleCheck, Clock3, BarChart3, Filter, Layers3, Play, RotateCw, SlidersHorizontal, Sparkles, Trophy, BookOpen } from 'lucide-react'
 import SATSectionTabs from '@/components/sat/SATSectionTabs'
@@ -26,8 +26,8 @@ export default function SATLibrary() {
   const [params] = useSearchParams()
   const preferredSection = isSATSection(params.get('section')) ? params.get('section') : null
   const access = useStudyAccessPrompt()
-  useAuthStore(s => s.user?.id)
-  useAccountDataRevision()
+  const owner = useAuthStore(s => s.user?.id)
+  const accountRevision = useAccountDataRevision()
   const [query, setQuery] = useState('')
   const [status, setStatus] = useState<Status>('all')
   const [sort, setSort] = useState('newest')
@@ -35,18 +35,22 @@ export default function SATLibrary() {
   const [difficulty, setDifficulty] = useState('all')
   const [bookmarkedOnly, setBookmarkedOnly] = useState(false)
   const [revision, setRevision] = useState(0)
+  // Scoring saved papers and reading attempt storage belongs to account changes,
+  // not every search keystroke, filter toggle or popover interaction.
+  const rows = useMemo(() => {
+    const history = loadSATAttemptHistory().filter(h => h.attempt.status === 'submitted')
+    const versions = getSATReviewTests()
+    return Object.values(SAT_TEST_CATALOG).flatMap(current => {
+      // Catalog IDs embed the source release date. New means released within the last 30 days.
+      const release = /\d{4}-\d{2}-\d{2}/.exec(current.id)?.[0]
+      const publishedAt = release ? Date.parse(`${release}T00:00:00Z`) : 0
+      const isNew = publishedAt > 0 && Date.now() >= publishedAt && Date.now() - publishedAt <= 30 * 86400000
+      const bookmarked = accountStorage.getItem(`sat:bookmark:${current.mockId}`) === '1'
+      return getSATCatalogEntries(current.mockId, history, versions).map(entry => ({ ...entry, publishedAt, isNew, bookmarked, free: isFreeStudyResource(`mock:sat:${current.mockId}`) }))
+    })
+  }, [owner, accountRevision, revision])
   if (isSATSection(section)) return <Navigate to={`/sat/mocks?section=${section}`} replace />
   if (section !== 'mocks') return <Navigate to="/sat/mocks" replace />
-  const history = loadSATAttemptHistory().filter(h => h.attempt.status === 'submitted')
-  const versions = getSATReviewTests()
-  const rows = Object.values(SAT_TEST_CATALOG).flatMap(current => {
-    // Catalog IDs embed the source release date. New means released within the last 30 days.
-    const release = /\d{4}-\d{2}-\d{2}/.exec(current.id)?.[0]
-    const publishedAt = release ? Date.parse(`${release}T00:00:00Z`) : 0
-    const isNew = publishedAt > 0 && Date.now() >= publishedAt && Date.now() - publishedAt <= 30 * 86400000
-    const bookmarked = accountStorage.getItem(`sat:bookmark:${current.mockId}`) === '1'
-    return getSATCatalogEntries(current.mockId, history, versions).map(entry => ({ ...entry, publishedAt, isNew, bookmarked, free: isFreeStudyResource(`mock:sat:${current.mockId}`) }))
-  })
   const matches = (row: typeof rows[number], filter: Status) => filter === 'all' || (filter === 'new' ? row.isNew : filter === 'free' ? row.free : filter === 'active' ? row.active : row.completed)
   const title = (row: typeof rows[number]) => `${row.section === 'math' ? 'Math' : row.section ? 'Reading & Writing' : 'Full Mock'} ${row.test.mockId}`
   const base = rows.filter(r => `${title(r)} ${r.current.title}`.toLowerCase().includes(query.toLowerCase()) && (difficulty === 'all' || r.current.difficulty === difficulty) && (!bookmarkedOnly || r.bookmarked))

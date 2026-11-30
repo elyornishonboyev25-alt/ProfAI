@@ -1,0 +1,63 @@
+/* Catalogs already have a painted glass canvas. Sampling it again in a
+   document-height panel and every nested control creates large render passes
+   on each scroll. Keep the existing gradients, borders and mountain artwork. */
+html body .app-shell.app-shell :is(.tl-page, .ss-page.ss-library) {
+  --workspace-backdrop-card: none;
+  --workspace-backdrop-hero: none;
+  --workspace-backdrop-nav: none;
+  --workspace-backdrop-compact: none;
+}
+
+html body .app-shell.app-shell .tl-page :is(
+  .tl-nav, .tl-panel, .tl-search, .tl-stats, .tl-segments, .tl-sort,
+  .tl-filter > summary, .tl-section-icon, .tl-card, .tl-bookmark,
+  .tl-launch, .tl-card-secondary, .mock-ielts-glass, .mock-ielts-row,
+  .mock-ielts-glass-open
+),
+html body .app-shell.app-shell .ss-page.ss-library :is(.ss-glass, .ss-icon) {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+/* The mobile sticky-tab rule uses an ID selector; override it explicitly. */
+html body .app-shell.app-shell .tl-page #ielts-skill-tabs {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+/* Let the browser skip offscreen card subtrees while retaining DOM order,
+   native find, keyboard navigation and lazy image loading. Remember measured
+   heights after the first visit; min-height still controls the initial row.
+   Full mocks retain natural layout: variable per-skill result summaries cannot
+   safely use an estimated height when the browser scrolls to a focused action. */
+@supports (content-visibility: auto) {
+  html body .app-shell.app-shell .tl-page .tl-card:not(.tl-fullmock-card),
+  html body .app-shell.app-shell .ss-page.ss-library .ss-test-card,
+  html body .app-shell.app-shell .tl-page .mock-ielts-row {
+    content-visibility: auto;
+    contain-intrinsic-block-size: auto 300px;
+  }
+}
+
+html body .app-shell.app-shell .tl-page .tl-fullmock-card {
+  content-visibility: visible;
+  contain-intrinsic-block-size: none;
+}
+
+/* Moving a glass card under a stationary pointer should not start a new
+   transform/shadow animation on every wheel tick. Keep the existing outline
+   and button feedback without promoting each card to a separate GPU layer. */
+html body .app-shell.app-shell .tl-page .tl-card,
+html body .app-shell.app-shell .ss-page.ss-library .ss-test-card {
+  transition-property: border-color, outline-color;
+  transform: none;
+}
+
+@media print {
+  html body .app-shell.app-shell .tl-page .tl-card,
+  html body .app-shell.app-shell .ss-page.ss-library .ss-test-card,
+  html body .app-shell.app-shell .tl-page .mock-ielts-row {
+    content-visibility: visible !important;
+    contain-intrinsic-block-size: none !important;
+  }
+}

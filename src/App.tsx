@@ -22,6 +22,7 @@ import BillingBoundary from '@/features/billing/BillingBoundary'
 import BillingNotice from '@/features/billing/BillingNotice'
 import LaunchGift from '@/features/launchGift/LaunchGift'
 import NovaReleaseAnnouncement from '@/features/productRelease/NovaReleaseAnnouncement'
+import DecemberPredictionInvitation from '@/features/sat/DecemberPredictionInvitation'
 import CompanionPrompts from '@/features/companion/CompanionPrompts'
 import { useTelegramApp } from '@/hooks/useTelegramApp'
 import { telegramLaunch } from '@/lib/telegramWebApp'
@@ -430,6 +431,7 @@ function App() {
       <BillingNotice />
       <LaunchGift enabled={!telegramLaunch && !isTestMode && !isExamModeActive && !isAuthPage && !isLearningCenterMode && pathname !== '/onboarding' && pathname !== '/focus'} />
       <NovaReleaseAnnouncement enabled={accountData.ready && !isTestMode && !isExamModeActive && !isAuthPage && !isLearningCenterMode && pathname !== '/onboarding' && pathname !== '/focus' && !pathname.startsWith('/shared/')} />
+      <DecemberPredictionInvitation enabled={accountData.ready && !isTestMode && !isExamModeActive && !isAuthPage && !isLearningCenterMode && pathname !== '/onboarding' && pathname !== '/focus' && !pathname.startsWith('/shared/')} />
       <CompanionPrompts enabled={!isAuthPage && !isTestMode && !isExamModeActive && !isGuestDiagnostic && !isLearningCenterMode && pathname !== '/onboarding' && pathname !== '/focus' && pathname !== '/spin' && !pathname.startsWith('/shared/')} />
       <ClassAssignmentContext />
       {isAuthPage && <div className="liquid-auth-language glass-control"><LanguageSelector /></div>}

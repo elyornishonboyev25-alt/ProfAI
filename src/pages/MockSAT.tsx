@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
+import { satCatalogTitle } from '@/features/sat/decemberPrediction'
 import { useLocation, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { ArrowLeft, ArrowRight, BookOpen, Calculator, Check, ChevronRight, Clock3, Coffee, FileText, GraduationCap, Layers3, Play, ShieldCheck, SlidersHorizontal } from 'lucide-react'
 import { SATGlobalHeader } from '@/components/sat/SATStudio'
@@ -108,10 +109,10 @@ export default function MockSAT() {
   return <main className="ss-page ss-setup ss-setup-original">
     <ConfirmDialog open={replace} title="Replace your unfinished test?" description="Starting again deletes the answers, notes and progress from this unfinished attempt. Your completed results stay in My Results." confirmLabel="Replace & start again" cancelLabel="Keep saved test" destructive onClose={() => setReplace(false)} onConfirm={() => start(false, true)} />
     <SATGlobalHeader setup />
-    <nav className="ss-breadcrumb" aria-label="Breadcrumb"><button className="ss-icon" aria-label="Back to Test Library" onClick={() => navigate(backPath)}><ArrowLeft size={26} /></button><button onClick={() => navigate(backPath)}>Test Library</button><ChevronRight size={21} /><span>Full Mock {current.mockId}</span></nav>
+    <nav className="ss-breadcrumb" aria-label="Breadcrumb"><button className="ss-icon" aria-label="Back to Test Library" onClick={() => navigate(backPath)}><ArrowLeft size={26} /></button><button onClick={() => navigate(backPath)}>Test Library</button><ChevronRight size={21} /><span>{satCatalogTitle(current)}</span></nav>
     <div className="ss-setup-grid">
       <section className="ss-configuration ss-glass">
-        <div className="ss-setup-title"><span className="ss-heading-icon ss-glass"><Layers3 size={44} /></span><div><h1>Full Mock {current.mockId}</h1><p>Digital SAT · Adaptive practice</p></div></div>
+        <div className="ss-setup-title"><span className="ss-heading-icon ss-glass"><Layers3 size={44} /></span><div><h1>{satCatalogTitle(current)}</h1><p>{current.subtitle}</p></div></div>
         <fieldset className="ss-mode ss-mode-first"><legend><b>01</b>Test mode</legend><div className="ss-mode-options">{(['practice', 'exam'] as const).map(value => <label key={value} className={mode === value ? 'ss-dark' : 'ss-glass'}><input type="radio" name="mode" checked={mode === value} onChange={() => chooseMode(value)} />{value === 'practice' ? <GraduationCap size={30} /> : <ShieldCheck size={30} />}<strong>{value === 'practice' ? 'Practice Mode' : 'Exam Mode'}</strong><span className="ss-radio">{mode === value && <Check size={17} />}</span></label>)}</div><p>{mode === 'practice' ? 'Learn at your own pace with flexible time and tools.' : 'Full SAT with official module timing and the scheduled 10-minute break.'}</p></fieldset>
         <fieldset className="ss-section-choice" disabled={mode === 'exam'}><legend><b>02</b>Choose your section</legend><div className="ss-section-options">{sections.map(({ id, title, description, icon: Icon }) => {
           const paper = getSATSectionTest(mockId, id === 'full' ? null : id)

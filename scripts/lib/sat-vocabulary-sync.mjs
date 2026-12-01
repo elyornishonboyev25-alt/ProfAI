@@ -89,7 +89,7 @@ export async function syncVocabulary({ catalog, curated, cacheDirectory, outputP
       const module = test.modules.find((module) => module.id === moduleId && module.section === 'reading-writing')
       if (!module || !module.questions.length) throw new Error(`${test.title}: missing English ${moduleId}.`)
       const curatedSection = existingPack?.sections.find((section) => section.id === `${packId}_${moduleId}`)
-      if (test.modules.some(item => item.adaptive)) {
+      if (test.modules.some(item => item.adaptive) || test.collection) {
         // Reallocate reviewed vocabulary with the new question order. Reuse
         // existing meanings/examples locally; builds never need AI for this.
         const entries = [], terms = new Set(), meanings = new Set()

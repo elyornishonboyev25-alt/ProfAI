@@ -18,8 +18,9 @@ const labels = ['Foundation', 'Medium', 'Advanced']
 const counts = (questions, key) => Object.fromEntries([...new Set(questions.map(q => q[key]))].sort().map(value => [value, questions.filter(q => q[key] === value).length]))
 const signatures = new Map()
 const routeAnswers = (module, count) => Object.fromEntries(module.questions.slice(0, count).map(q => [q.id, q.correctAnswer]))
-assert.equal(Object.keys(SAT_TEST_CATALOG).length, 40)
-for (const test of Object.values(SAT_TEST_CATALOG)) {
+const adaptiveTests = Object.values(SAT_TEST_CATALOG).filter(test => test.id.startsWith('adaptive-2026-11-02-v1-'))
+assert.equal(adaptiveTests.length, 40)
+for (const test of adaptiveTests) {
   assert.equal(test.questionCount, 98)
   assert.equal(test.totalDurationSeconds, 134 * 60)
   assert.equal(test.difficulty, 'Hard')

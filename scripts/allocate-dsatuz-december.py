@@ -165,7 +165,7 @@ class Allocator:
             part2=next(q for q in eligible if int(q['sourceQuestionId'].split('-')[-1])>=106)
             tail=[part2['sourceQuestionId']]+[q['sourceQuestionId'] for q in eligible if q is not part2][:3]
         self.reserved=set(tail)
-        form={'mockId':mock_id,'title':f'December Prediction {number}' if prediction else f'Digital SAT Challenge {number}',
+        form={'mockId':mock_id,'title':f'December Prediction {number}' if prediction else f'Full Mock {40+number}',
               'collection':'december-prediction' if prediction else 'dsatuz-challenge'}
         form['rw1']=self.english(prediction);form['rw2']=self.english(prediction)
         form['math1']=self.math(False,prediction)

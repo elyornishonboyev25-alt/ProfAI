@@ -1,6 +1,6 @@
 # December 2026 SAT collection
 
-The catalog adds **December Prediction 1, 2 and 3** (mock IDs 41–43) and **45 Digital SAT Challenge forms** (44–88), using the existing SAT setup, runner, review, cards and account storage. The original 40 adaptive papers and historical review definitions remain available.
+The catalog adds **December Prediction 1, 2 and 3** (mock IDs 41–43) and **Full Mock 41 through Full Mock 85** (internal mock IDs 44–88), using the existing SAT setup, runner, review, cards and account storage. The original 40 adaptive papers and historical review definitions remain available.
 
 Each fixed challenge has 27 + 27 Reading and Writing questions and 22 + 22 Math questions. Module times are 32 + 32 + 35 + 35 minutes, with the existing scheduled break. English follows the catalog’s skill sequence; Math follows an increasing editorial difficulty order. Math Module 2 questions 19–22 come from the supplied Hardest Math Parts 1 and 2. The three predictions have separate final-question sets rated 9 or 10 in the manually authored solution ledger.
 

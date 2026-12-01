@@ -92,7 +92,7 @@ async function main() {
   const ids = new Set()
   for (const [index, pack] of vocabularyCollections.sat.entries()) {
     const test = tests[index]
-    assert.equal(pack.title, `SAT Full Mock ${test.mockId}`)
+    assert.equal(pack.title, test.collection ? test.title : `SAT Full Mock ${test.mockId}`)
     assert.equal(pack.id, `sat_full_mock_${test.mockId}`)
     assert.equal(pack.sections.length, 2)
     for (const [moduleIndex, section] of pack.sections.entries()) {

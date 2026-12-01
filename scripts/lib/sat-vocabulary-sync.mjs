@@ -136,7 +136,7 @@ export async function syncVocabulary({ catalog, curated, cacheDirectory, outputP
       }
       sections.push(sectionFrom(test, module, entries))
     }
-    packs.push({ id: packId, title: `SAT Full Mock ${test.mockId}`, sections })
+    packs.push({ id: packId, title: test.collection ? test.title : `SAT Full Mock ${test.mockId}`, sections })
   }
   // Publish only complete, validated catalogs; a failed module never leaves a
   // half-written file for Vite or replaces the last successful artifact.

@@ -21,6 +21,8 @@ const levels = ['Foundation', 'Medium', 'Advanced']
 assert.equal(source.size, questions.length)
 assert.deepEqual(allocation.forms.slice(0,3).map(form => form.title), ['December Prediction 1','December Prediction 2','December Prediction 3'])
 assert.equal(allocation.forms.filter(form => form.collection === 'december-prediction').length, 3)
+assert.deepEqual(allocation.forms.filter(form => form.collection === 'dsatuz-challenge').map(form => form.title),
+  Array.from({ length: 45 }, (_, index) => `Full Mock ${41 + index}`))
 const ordinarySources = new Set(), predictionTails = new Set()
 for (const form of allocation.forms) {
   const used = new Set(), families = new Set()

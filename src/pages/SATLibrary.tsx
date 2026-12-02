@@ -29,7 +29,7 @@ export default function SATLibrary() {
   const preferredSection = isSATSection(params.get('section')) ? params.get('section') : null
   const access = useStudyAccessPrompt()
   const owner = useAuthStore(s => s.user?.id)
-  const accountRevision = useAccountDataRevision()
+  const accountRevision = useAccountDataRevision('catalog')
   const [query, setQuery] = useState('')
   const [status, setStatus] = useState<Status>('all')
   const [sort, setSort] = useState('title')

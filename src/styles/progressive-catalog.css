@@ -4,18 +4,20 @@
   content-visibility: visible !important;
   contain-intrinsic-block-size: none !important;
 }
-.catalog-stream-footer { display: flex; justify-content: center; min-height: 76px; padding: 20px 12px 12px; overflow-anchor: none; }
-.catalog-stream-status { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 10px; color: #526780; font-size: 12px; line-height: 1.5; }
-.catalog-stream-status small { color: #71839a; font-size: 11px; font-variant-numeric: tabular-nums; }
+.catalog-stream-footer { display: flex; align-items: center; justify-content: center; min-height: 120px; padding: 22px 12px; overflow-anchor: none; }
+.catalog-stream-status { position: relative; display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 14px; min-height: 72px; padding: 16px 24px; border: 1px solid transparent; border-radius: 22px; color: #344c69; font-size: 16px; line-height: 1.5; }
+.catalog-stream-status.is-loading { min-width: min(320px, 100%); border-color: #fff; background: linear-gradient(135deg, #f9fcff, #e6eef9); box-shadow: 0 6px 18px #233e6012, inset 0 1px #fff; }
+.catalog-stream-status small { color: #71839a; font-size: 13px; font-variant-numeric: tabular-nums; }
 .catalog-stream-status button { min-height: 36px; padding: 6px 10px; border: 1px solid #ffffffd9; border-radius: 12px; background: #ffffff70; color: #29415e; font: inherit; cursor: pointer; }
 .catalog-stream-status button:hover { background: #ffffffd9; }
 .catalog-stream-status button:focus-visible, .catalog-scroll-controls button:focus-visible { outline: 3px solid #476c9a; outline-offset: 3px; }
-.catalog-stream-dots { display: inline-flex; align-items: center; gap: 4px; height: 18px; }
-.catalog-stream-dots i { width: 4px; height: 4px; border-radius: 50%; background: #4d6e95; animation: catalog-stream-pulse 900ms ease-in-out infinite; }
+.catalog-stream-dots { display: inline-flex; align-items: center; gap: 5px; height: 28px; }
+.catalog-stream-dots i { width: 8px; height: 8px; border-radius: 50%; background: #4d6e95; animation: catalog-stream-pulse 900ms ease-in-out infinite; }
 .catalog-stream-dots i:nth-child(2) { animation-delay: 120ms; }
 .catalog-stream-dots i:nth-child(3) { animation-delay: 240ms; }
 @keyframes catalog-stream-pulse { 0%, 100% { opacity: .35; } 50% { opacity: 1; } }
 .catalog-scroll-controls { position: fixed; z-index: 35; right: 24px; bottom: 24px; display: flex; align-items: center; gap: 2px; padding: 5px; border: 1px solid #fffffff0; border-radius: 17px; background: linear-gradient(140deg, #f7fafff5, #dce6f3f5); box-shadow: 0 8px 26px #233e6026, inset 0 1px 0 #fff; }
+.catalog-scroll-controls[hidden] { display: none; }
 .catalog-scroll-controls button { display: grid; place-items: center; width: 36px; height: 36px; border: 0; border-radius: 11px; color: #203c5c; background: transparent; cursor: pointer; }
 .catalog-scroll-controls button:hover:not(:disabled) { background: #ffffffc9; }
 .catalog-scroll-controls button:disabled { opacity: .35; cursor: default; }

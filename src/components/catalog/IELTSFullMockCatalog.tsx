@@ -31,7 +31,7 @@ export default function IELTSFullMockCatalog() {
   const library = useContext(TestLibraryContext)
   const owner = useAuthStore(state => state.user?.id ?? 'guest')
   const access = useStudyAccessPrompt()
-  useAccountDataRevision()
+  useAccountDataRevision('catalog')
   const [version, refresh] = useState(0)
   const [status, setStatus] = useState<Status>('all')
   const [query, setQuery] = useState('')

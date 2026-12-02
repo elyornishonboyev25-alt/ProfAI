@@ -37,7 +37,7 @@ export default function IELTSSectionTests({ sectionOverride, embedded = false }:
   const [activeFilter, setActiveFilter] = useState(embedded ? 'full' : navigationState?.catalogSkill === track ? navigationState.catalogFilter ?? 'full' : 'full')
   const deferredSearchTerm = useDeferredValue(searchTerm)
   const fromMock = navigationState?.entry === 'mock-ielts'
-  const revision = useAccountDataRevision()
+  const revision = useAccountDataRevision('catalog')
   const history = useMemo(() => getReadingAnalysisHistory(user?.id), [user?.id, revision])
   const mockResults = useMemo(() => getCatalogMockResults(user?.id, track), [user?.id, track, revision])
 

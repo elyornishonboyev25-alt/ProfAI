@@ -25,19 +25,14 @@ html body .app-shell.app-shell .tl-page #ielts-skill-tabs {
   backdrop-filter: none;
 }
 
-/* First lay out real contents, including variable saved-result summaries.
-   The catalog observer opts each measured card into native offscreen culling.
-   This also overrides the batch stream's always-visible fallback. */
+/* Keep the painted cards available as they scroll into view. Repeatedly
+   skipping/reactivating these small subtrees caused layout and raster stalls.
+   Batches bound the initial work; paint containment keeps updates local. */
 html body .app-shell.app-shell .tl-page .tl-card,
 html body .app-shell.app-shell .ss-page.ss-library .ss-test-card {
   content-visibility: visible !important;
   contain-intrinsic-block-size: none !important;
   contain: layout paint style;
-}
-html body .app-shell.app-shell .tl-page .tl-card[data-catalog-sized],
-html body .app-shell.app-shell .ss-page.ss-library .ss-test-card[data-catalog-sized] {
-  content-visibility: auto !important;
-  contain-intrinsic-block-size: auto var(--catalog-card-height) !important;
 }
 
 /* Header decorations must not allocate a document-height paint surface. */
@@ -49,13 +44,28 @@ html body .app-shell.app-shell .ss-page.ss-library .ss-test-card[data-catalog-si
    and button feedback without promoting each card to a separate GPU layer. */
 html body .app-shell.app-shell .tl-page .tl-card,
 html body .app-shell.app-shell .ss-page.ss-library .ss-test-card {
-  transition-property: border-color, outline-color;
+  transition: none;
   transform: none;
 }
 
+/* Hover must follow the pointer in the same frame. Animated shadows, filters
+   and outlines repaint whole cards while wheel input moves them underneath. */
+html body .app-shell.app-shell .tl-page .tl-card:hover {
+  box-shadow: var(--tl-shadow);
+}
+html body .app-shell.app-shell .tl-page .tl-card :is(button, a),
+html body .app-shell.app-shell .ss-page.ss-library .ss-test-card :is(button, a) {
+  transition: none;
+  filter: none;
+}
+
+/* A retained route-entry transform otherwise keeps the entire growing
+   catalog in a composited animation surface after the entrance has ended. */
+.arena-route:has(.tl-page, .ss-page.ss-library) { animation: none; transform: none; }
+
 @media print {
-  html body .app-shell.app-shell .tl-page .tl-card[data-catalog-sized],
-  html body .app-shell.app-shell .ss-page.ss-library .ss-test-card[data-catalog-sized],
+  html body .app-shell.app-shell .tl-page .tl-card,
+  html body .app-shell.app-shell .ss-page.ss-library .ss-test-card,
   html body .app-shell.app-shell .tl-page .mock-ielts-row {
     content-visibility: visible !important;
     contain-intrinsic-block-size: none !important;

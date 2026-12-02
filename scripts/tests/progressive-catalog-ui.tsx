@@ -13,7 +13,9 @@ export async function run() {
   const scrollCalls: ScrollToOptions[] = []
   window.scrollBy = ((options: ScrollToOptions) => { scrollCalls.push(options) }) as typeof window.scrollBy
   Object.defineProperty(window, 'scrollY', { configurable: true, value: 200 })
+  let boundsReads = 0
   HTMLElement.prototype.getBoundingClientRect = function () {
+    boundsReads++
     return { x: 0, y: 100, top: 100, left: 0, right: 900, bottom: 2100, width: 900, height: 2000, toJSON() {} }
   }
   const observers: FakeObserver[] = []
@@ -29,10 +31,16 @@ export async function run() {
   const element = document.getElementById('root')!
   const root = createRoot(element)
   const items = Array.from({ length: 40 }, (_, i) => i + 1)
+  let cardRenders = 0
+  let cardBodyRenders = 0
+  function CardBody({ value }: { value: number }) { cardBodyRenders++; return <>{value}</> }
   const cards = () => [...element.querySelectorAll('[data-card]')].map(card => Number(card.textContent))
   const wait = async () => act(async () => { await new Promise(resolve => setTimeout(resolve, CATALOG_BATCH_DELAY + 30)) })
   const render = async (key = 'all', values = items, columns = 3) => {
-    await act(async () => root.render(<ProgressiveCatalog items={values} resetKey={key}>{shown => <div className="tl-grid" style={{ gridTemplateColumns: Array(columns).fill('280px').join(' ') }}>{shown.map(value => <article data-card key={value}>{value}</article>)}</div>}</ProgressiveCatalog>))
+    await act(async () => root.render(<ProgressiveCatalog items={values} resetKey={key}>{shown => {
+      cardRenders++
+      return <div className="tl-grid" style={{ gridTemplateColumns: Array(columns).fill('280px').join(' ') }}>{shown.map(value => <article data-card key={value}><CardBody value={value} /></article>)}</div>
+    }}</ProgressiveCatalog>))
   }
   const latestObserver = () => observers.filter(observer => observer.active).at(-1)!
   try {
@@ -40,12 +48,32 @@ export async function run() {
     assert.deepEqual(cards(), [1, 2, 3, 4, 5, 6], 'Desktop begins with exactly two grid rows')
     for (let i = 0; i < 50; i++) window.dispatchEvent(new window.WheelEvent('wheel', { deltaY: 10000, cancelable: true }))
     assert.equal(cards().length, 6, 'Wheel distance and event count do not reveal tests')
+    const rendersBeforeScroll = cardRenders
+    const bodiesBeforeBatch = cardBodyRenders
+    const boundsBeforeScroll = boundsReads
+    await act(async () => {
+      for (let i = 0; i < 6; i++) {
+        Object.defineProperty(window, 'scrollY', { configurable: true, value: i % 2 ? 200 : 0 })
+        window.dispatchEvent(new Event('scroll'))
+        await new Promise(resolve => setTimeout(resolve, 20))
+      }
+    })
+    assert.equal(cardRenders, rendersBeforeScroll, 'Scrolling must never render the catalog card tree')
+    assert.equal(boundsReads, boundsBeforeScroll, 'Wheel frames must not force catalog layout reads')
     await act(async () => { for (let i = 0; i < 30; i++) latestObserver().fire() })
+    assert.equal(cardRenders, rendersBeforeScroll, 'Showing the loader reuses the existing card tree')
+    assert.ok(CATALOG_BATCH_DELAY >= 2000 && CATALOG_BATCH_DELAY <= 3000, 'The requested loading duration is 2–3 seconds')
     assert.equal(element.querySelector('[data-catalog-stream]')?.getAttribute('aria-busy'), 'true')
     assert.match(element.querySelector('[role="status"]')?.textContent ?? '', /Loading tests/)
     assert.equal(cards().length, 6, 'The loader appears before the next rows')
+    await act(async () => { await new Promise(resolve => setTimeout(resolve, 1000)) })
+    assert.equal(cards().length, 6, 'The loader stays visible beyond the first second')
     await wait()
     assert.deepEqual(cards(), items.slice(0, 12), 'An observer storm schedules just one two-row batch')
+    assert.equal(cardBodyRenders, bodiesBeforeBatch + 6, 'Appending a batch renders only the new cards')
+    const bodiesBeforeRefresh = cardBodyRenders
+    await render()
+    assert.equal(cardBodyRenders, bodiesBeforeRefresh + 12, 'A refreshed renderer still updates existing cards and callbacks')
     await act(async () => latestObserver().fire())
     await render('search', [31, 32, 33])
     await wait()

@@ -67,7 +67,7 @@ function PremiumCatalog({ search, resetSearch, ...props }: Props & { search: str
   const location = useLocation()
   const access = useStudyAccessPrompt()
   const owner = useAuthStore(state => state.user?.id ?? 'guest')
-  const revision = useAccountDataRevision()
+  const revision = useAccountDataRevision('catalog')
   const [bookmarkRevision, setBookmarkRevision] = useState(0)
   const bookmarks = useMemo(() => readBookmarks(owner), [owner, revision, bookmarkRevision])
   const savedAttempts = useMemo(() => getInProcessAttempts('IELTS', owner), [owner, revision])

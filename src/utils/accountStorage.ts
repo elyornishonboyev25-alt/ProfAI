@@ -125,7 +125,7 @@ export function accountStorageFor(owner = useAuthStore.getState().user?.id ?? 'g
       storage.setItem(knownPrefix(owner) + key, '1')
       clearOverflow(owner, key)
     } catch { retainOverflow(owner, key, { ...mutation, dirty: true }) }
-    window.dispatchEvent(new Event(ACCOUNT_DATA_EVENT))
+    window.dispatchEvent(Object.assign(new Event(ACCOUNT_DATA_EVENT), { detail: { owner, key } }))
   }
 }
 

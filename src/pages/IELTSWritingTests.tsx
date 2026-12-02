@@ -18,7 +18,7 @@ export default function IELTSWritingTests({ embedded = false }: { embedded?: boo
   const [searchTerm, setSearchTerm] = useState('')
   const [activeFilter, setActiveFilter] = useState(embedded ? 'full' : navigationState?.catalogSkill === 'writing' ? navigationState.catalogFilter ?? 'full' : 'full')
   const deferredSearchTerm = useDeferredValue(searchTerm)
-  const revision = useAccountDataRevision()
+  const revision = useAccountDataRevision('catalog')
   const history = useMemo(
     () => getWritingAnalysisHistory(user?.id),
     [user?.id, revision],

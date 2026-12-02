@@ -28,7 +28,7 @@ export default function IELTSSpeakingTests({ embedded = false }: { embedded?: bo
   const [searchTerm, setSearchTerm] = useState('')
   const [activeFilter, setActiveFilter] = useState(embedded ? 'full' : navigationState?.catalogSkill === 'speaking' ? navigationState.catalogFilter ?? 'full' : 'full')
   const deferredSearchTerm = useDeferredValue(searchTerm)
-  const revision = useAccountDataRevision()
+  const revision = useAccountDataRevision('catalog')
   const completedTestIds = useMemo(() => getCompletedSpeakingTestIds(user?.id), [user?.id, revision])
   const sessions = useSpeakingStore(state => state.sessions)
   const mockResults = useMemo(() => getCatalogMockResults(user?.id, 'speaking'), [user?.id, revision])

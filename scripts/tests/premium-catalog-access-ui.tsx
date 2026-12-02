@@ -97,10 +97,22 @@ export async function run() {
     await settle()
     const catalogTitles = () => [...element.querySelectorAll('[data-sat-mock] h3')].map(title => title.textContent)
     const predictions = ['December Prediction 1', 'December Prediction 2', 'December Prediction 3']
+    const revealCatalog = async () => {
+      for (let batch = 0; batch < 30; batch++) {
+        const more = element.querySelector<HTMLButtonElement>('[data-catalog-sentinel] button')
+        if (!more) return
+        await act(async () => more.click())
+        await act(async () => { await new Promise(resolve => setTimeout(resolve, 350)) })
+      }
+      assert.fail('Catalog pagination must finish')
+    }
+    assert.deepEqual(catalogTitles(), [...predictions, 'Full Mock 1', 'Full Mock 2', 'Full Mock 3'], 'Only two rows are initially rendered')
+    await revealCatalog()
     assert.deepEqual(catalogTitles(), [...predictions, ...Array.from({ length: 85 }, (_, index) => `Full Mock ${index + 1}`)], 'Default catalog pins predictions, then sorts every full mock by its visible number regardless of release date')
     const freeFilter = [...element.querySelectorAll<HTMLButtonElement>('.ss-status button')].find(button => button.textContent?.includes('Free Tests'))!
     assert.equal(freeFilter.querySelector('b')?.textContent, '28', 'Three predictions plus 25 full mocks are free')
     await act(async () => freeFilter.click())
+    await revealCatalog()
     assert.deepEqual(catalogTitles(), [...predictions, ...Array.from({ length: 25 }, (_, index) => `Full Mock ${index + 1}`)], 'Free filter preserves the same prediction-first numeric order')
     assert.equal(element.querySelectorAll('.ss-badge.is-free').length, 28)
     await act(async () => root.render(<MemoryRouter><UsageBalance /><BillingNotice /></MemoryRouter>))

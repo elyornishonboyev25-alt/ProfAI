@@ -1,3 +1,4 @@
+import ProgressiveCatalog from './ProgressiveCatalog'
 import CatalogPracticeResults from './CatalogPracticeResults'
 import '@/styles/full-mock-catalog.css'
 import { useContext, useMemo, useState, type ComponentProps } from 'react'
@@ -140,8 +141,8 @@ function PremiumCatalog({ search, resetSearch, ...props }: Props & { search: str
       </details>
     </div>
     {headerExtra && <div className="tl-access-note">{headerExtra}</div>}
-    <div className="tl-grid" aria-live="polite" aria-relevant="additions removals">
-      {visible.map(row => {
+    <ProgressiveCatalog items={visible} resetKey={JSON.stringify([owner, section, query, status, sort, savedOnly, props.activeFilter, visible.map(row => row.id)])}>{shown => <div className="tl-grid" aria-live="polite" aria-relevant="additions removals">
+      {shown.map(row => {
         const saved = bookmarks.includes(`${section}:${row.id}`)
         const resume = resumeFor(row)
         const details = (row.detail ?? '').split(/\s*[·•]\s*/).filter(Boolean)
@@ -174,7 +175,7 @@ function PremiumCatalog({ search, resetSearch, ...props }: Props & { search: str
           </div>
         </article>
       })}
-    </div>
+    </div>}</ProgressiveCatalog>
     {!visible.length && <div className="tl-empty" role="status"><Search size={26} aria-hidden="true" /><p><UiText text="No tests found." /></p><button type="button" onClick={() => { setStatus('all'); setSavedOnly(false); props.onSearchChange(''); resetSearch() }}><UiText text="Reset filters" /></button></div>}
   </section>
 }

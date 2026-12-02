@@ -1,3 +1,4 @@
+import ProgressiveCatalog from './ProgressiveCatalog'
 import { useCopy } from '@/i18n/interface'
 import { useStudyAccessPrompt } from '@/features/billing/useStudyAccessPrompt'
 import StudyAccessChip from '@/features/billing/StudyAccessChip'
@@ -189,8 +190,8 @@ export default function CompactIeltsCatalog({
             <UiText text={"No tests found."} />
           </div>
         ) : (
-          <div className="test-card-grid mt-5">
-            {rows.map((row) => {
+          <ProgressiveCatalog items={rows} resetKey={JSON.stringify([section, searchTerm, activeFilter, rows.map(row => row.id)])}>{shown => <div className="test-card-grid mt-5">
+            {shown.map((row) => {
               const correct = row.band === undefined && row.scoreLabel ? /^(\d+)\/(\d+) correct$/.exec(row.scoreLabel) : null
               const topic = row.badge !== 'Full test' && (section === 'writing' || section === 'speaking')
                 ? row.subtitle.replace(/^(?:Task [12]|Part [123]) · /, '')
@@ -231,7 +232,7 @@ export default function CompactIeltsCatalog({
                 </button>
               )
             })}
-          </div>
+          </div>}</ProgressiveCatalog>
         )}
       </section>
     </div>

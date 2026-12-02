@@ -1,3 +1,4 @@
+import ProgressiveCatalog from '@/components/catalog/ProgressiveCatalog'
 import { isDecemberPrediction, satCatalogTitle } from '@/features/sat/decemberPrediction'
 import { getSATCatalogEntries } from '@/features/sat/catalogEntries'
 import '@/styles/full-mock-catalog.css'
@@ -56,6 +57,7 @@ export default function SATLibrary() {
   const title = (row: typeof rows[number]) => satCatalogTitle(row.current, row.section)
   const base = rows.filter(r => `${title(r)} ${r.current.title}`.toLowerCase().includes(query.toLowerCase()) && (difficulty === 'all' || r.current.difficulty === difficulty) && (!bookmarkedOnly || r.bookmarked))
   const visible = base.filter(r => matches(r, status)).sort((a,b) => sort === 'title' ? a.test.mockId - b.test.mockId : sort === 'progress' ? Number(b.active) - Number(a.active) || a.test.mockId - b.test.mockId : b.publishedAt - a.publishedAt || a.test.mockId - b.test.mockId)
+  const ordered = [...visible.filter(row => isDecemberPrediction(row.current)), ...visible.filter(row => !isDecemberPrediction(row.current))]
   const completed = rows.filter(r => r.completed).length
   const open = (row: typeof rows[number]) => {
     if (!row.active && row.previous) { navigate(`/sat/results/${encodeURIComponent(row.previous.attemptId)}`, { state: { returnTo: '/sat/mocks' } }); return }
@@ -87,11 +89,13 @@ export default function SATLibrary() {
         <button className="ss-icon ss-filter" aria-label="Additional filters" aria-expanded={extra} aria-controls="sat-extra-filters" onClick={() => setExtra(!extra)}><SlidersHorizontal size={23} /></button>
       </div>
       {extra && <div id="sat-extra-filters" className="ss-extra ss-glass"><label>Sort tests <select aria-label="Sort tests" value={sort} onChange={e => setSort(e.target.value)}><option value="newest">Newest</option><option value="title">Test number</option><option value="progress">In Progress</option></select></label><label>Difficulty <select aria-label="Difficulty" value={difficulty} onChange={e => setDifficulty(e.target.value)}><option value="all">All difficulties</option><option>Hard</option></select></label><label><input type="checkbox" checked={bookmarkedOnly} onChange={e => setBookmarkedOnly(e.target.checked)} /> Bookmarked tests only</label></div>}
-      {visible.some(row => isDecemberPrediction(row.current)) && <section id="december-predictions" aria-label="December predictions" className="ss-glass mb-6 rounded-3xl p-4 sm:p-6">
+      <ProgressiveCatalog items={ordered} resetKey={JSON.stringify([owner, query, status, sort, difficulty, bookmarkedOnly, ordered.map(row => row.key)])}>{shown => <>
+      {shown.some(row => isDecemberPrediction(row.current)) && <section id="december-predictions" aria-label="December predictions" className="ss-glass mb-6 rounded-3xl p-4 sm:p-6">
         <div className="ss-catalog-heading"><div className="ss-catalog-copy"><span className="ss-heading-icon ss-dark"><Sparkles size={30} /></span><div><h2>December Predictions</h2><p>Three demanding SAT practice mocks with worked explanations.</p></div></div></div>
-        <div className="ss-test-grid">{visible.filter(row => isDecemberPrediction(row.current)).map(renderCard)}</div>
+        <div className="ss-test-grid">{shown.filter(row => isDecemberPrediction(row.current)).map(renderCard)}</div>
       </section>}
-      <div className="ss-test-grid">{visible.filter(row => !isDecemberPrediction(row.current)).map(renderCard)}</div>{!visible.length && <div className="ss-empty">No tests match these filters.<button onClick={() => { setStatus('all'); setQuery(''); setDifficulty('all'); setBookmarkedOnly(false) }}>Clear filters</button></div>}
+      <div className="ss-test-grid">{shown.filter(row => !isDecemberPrediction(row.current)).map(renderCard)}</div>
+      </>}</ProgressiveCatalog>{!visible.length && <div className="ss-empty">No tests match these filters.<button onClick={() => { setStatus('all'); setQuery(''); setDifficulty('all'); setBookmarkedOnly(false) }}>Clear filters</button></div>}
     </section>
   </main>
 }

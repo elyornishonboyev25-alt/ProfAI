@@ -25,24 +25,24 @@ html body .app-shell.app-shell .tl-page #ielts-skill-tabs {
   backdrop-filter: none;
 }
 
-/* Let the browser skip offscreen card subtrees while retaining DOM order,
-   native find, keyboard navigation and lazy image loading. Remember measured
-   heights after the first visit; min-height still controls the initial row.
-   Full mocks retain natural layout: variable per-skill result summaries cannot
-   safely use an estimated height when the browser scrolls to a focused action. */
-@supports (content-visibility: auto) {
-  html body .app-shell.app-shell .tl-page .tl-card:not(.tl-fullmock-card),
-  html body .app-shell.app-shell .ss-page.ss-library .ss-test-card,
-  html body .app-shell.app-shell .tl-page .mock-ielts-row {
-    content-visibility: auto;
-    contain-intrinsic-block-size: auto 300px;
-  }
+/* First lay out real contents, including variable saved-result summaries.
+   The catalog observer opts each measured card into native offscreen culling.
+   This also overrides the batch stream's always-visible fallback. */
+html body .app-shell.app-shell .tl-page .tl-card,
+html body .app-shell.app-shell .ss-page.ss-library .ss-test-card {
+  content-visibility: visible !important;
+  contain-intrinsic-block-size: none !important;
+  contain: layout paint style;
+}
+html body .app-shell.app-shell .tl-page .tl-card[data-catalog-sized],
+html body .app-shell.app-shell .ss-page.ss-library .ss-test-card[data-catalog-sized] {
+  content-visibility: auto !important;
+  contain-intrinsic-block-size: auto var(--catalog-card-height) !important;
 }
 
-html body .app-shell.app-shell .tl-page .tl-fullmock-card {
-  content-visibility: visible;
-  contain-intrinsic-block-size: none;
-}
+/* Header decorations must not allocate a document-height paint surface. */
+.tl-page.tl-page .tl-background-waves { max-height: 1200px; }
+.ss-page.ss-library::before { bottom: auto; height: 1200px; max-height: 100%; }
 
 /* Moving a glass card under a stationary pointer should not start a new
    transform/shadow animation on every wheel tick. Keep the existing outline
@@ -54,8 +54,8 @@ html body .app-shell.app-shell .ss-page.ss-library .ss-test-card {
 }
 
 @media print {
-  html body .app-shell.app-shell .tl-page .tl-card,
-  html body .app-shell.app-shell .ss-page.ss-library .ss-test-card,
+  html body .app-shell.app-shell .tl-page .tl-card[data-catalog-sized],
+  html body .app-shell.app-shell .ss-page.ss-library .ss-test-card[data-catalog-sized],
   html body .app-shell.app-shell .tl-page .mock-ielts-row {
     content-visibility: visible !important;
     contain-intrinsic-block-size: none !important;

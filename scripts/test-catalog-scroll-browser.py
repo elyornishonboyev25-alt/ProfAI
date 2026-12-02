@@ -22,6 +22,7 @@ OUT = Path('tmp/catalog-scroll-browser')
 OUT.mkdir(parents=True, exist_ok=True)
 AUTH = """localStorage.setItem('profai-language','en');
 localStorage.setItem('profai-language-source','user');
+localStorage.setItem('ivygoo:sat-december-prediction-2026-v1:navy-visual-qa:dismissed','1');
 localStorage.setItem('smart-test-pro-auth-v2',JSON.stringify({state:{user:USER,accessToken:'qa',refreshToken:'qa'},version:0}));
 localStorage.setItem('ivygoo:companion:v2',JSON.stringify({installed:true,audiences:{}}));""".replace('USER', json.dumps(user))
 
@@ -52,6 +53,16 @@ with sync_playwright() as p:
                         page.locator(selector+' h3').first.filter(has_text=skill.title()).wait_for()
                 page.locator(selector).first.wait_for(timeout=120000)
                 page.wait_for_load_state('networkidle', timeout=30000)
+                # Include every batch; the button disappears while loading.
+                for _ in range(60):
+                    page.wait_for_function("!document.querySelector('[data-catalog-stream][aria-busy=\"true\"]')")
+                    more = page.locator('[data-catalog-sentinel] button')
+                    if not more.count():
+                        break
+                    more.evaluate('e=>e.click()')
+                    page.wait_for_timeout(400)
+                page.wait_for_function('''selector => [...document.querySelectorAll(selector)]
+                  .every(e=>e.hasAttribute('data-catalog-sized'))''', arg=selector)
                 data = page.evaluate('''selector => {
                   const root=document.querySelector('.tl-page,.ss-page.ss-library');
                   const blurred=[...root.querySelectorAll('*')].filter(e=>getComputedStyle(e).backdropFilter!=='none').map(e=>e.className);
@@ -63,13 +74,18 @@ with sync_playwright() as p:
                 }''', selector)
                 assert not data['blurred'], (route, data)
                 assert not data['overflow'], (width, route, data)
-                if skill == 'mocks':
-                    # Variable per-skill summaries must retain natural geometry
-                    # so focusing a distant action never uses an estimated offset.
-                    assert data['contentVisibility'] == 'visible', (route, data)
-                else:
-                    assert data['contentVisibility'] == 'auto', (route, data)
-                    assert data['deferred'] > 0, (route, data)
+                assert data['contentVisibility'] == 'auto', (route, data)
+                assert data['deferred'] > 0, (route, data)
+                # Disabling culling must not move rows, even with full-mock
+                # summaries. Inline important rules override the material CSS.
+                geometry = '''selector=>[...document.querySelectorAll(selector)].map(e=>{
+                  const r=e.getBoundingClientRect(); return [r.height,r.top+scrollY];
+                })'''
+                measured = page.evaluate(geometry, selector)
+                page.locator(selector).evaluate_all("cards=>cards.forEach(e=>e.style.setProperty('content-visibility','visible','important'))")
+                natural = page.evaluate(geometry, selector)
+                assert all(abs(a[0]-b[0])<1 and abs(a[1]-b[1])<1 for a,b in zip(measured,natural)), (width,route,'natural geometry')
+                page.locator(selector).evaluate_all("cards=>cards.forEach(e=>e.style.removeProperty('content-visibility'))")
                 # Native wheel input traverses the real scroll path; no synthetic
                 # scrolling library or scroll-linked React update is involved.
                 page.mouse.move(width-30, height//2)

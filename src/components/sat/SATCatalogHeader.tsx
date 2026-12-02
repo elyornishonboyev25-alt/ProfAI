@@ -4,12 +4,14 @@ import { ArrowUpRight, ChartNoAxesCombined, Search } from 'lucide-react'
 import UiText from '@/components/common/UiText'
 import { useCopy } from '@/i18n/interface'
 import '@/styles/library-layout.css'
+import { useCatalogCardRendering } from '@/hooks/useCatalogCardRendering'
 
 type Props = { query?: string; onQueryChange?: (value: string) => void }
 
 export default function SATCatalogHeader({ query = '', onQueryChange }: Props) {
   const { c } = useCopy()
   const searchInput = useRef<HTMLInputElement>(null)
+  useCatalogCardRendering(searchInput)
   useEffect(() => {
     if (!onQueryChange) return
     const focusSearch = (event: KeyboardEvent) => {

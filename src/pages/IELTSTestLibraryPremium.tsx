@@ -9,6 +9,7 @@ import { Link } from 'react-router-dom'
 import { TestLibraryContext } from '@/components/catalog/TestLibraryContext'
 import '@/styles/test-library-premium.css'
 import '@/styles/library-layout.css'
+import { useCatalogCardRendering } from '@/hooks/useCatalogCardRendering'
 const IELTSSectionTests = lazy(() => import('./IELTSSectionTests'))
 const IELTSWritingTests = lazy(() => import('./IELTSWritingTests'))
 const IELTSSpeakingTests = lazy(() => import('./IELTSSpeakingTests'))
@@ -40,6 +41,7 @@ export default function IELTSTestLibraryPremium() {
   const { section } = useParams<{ section?: string }>()
   const [activeSkill, setActiveSkill] = useState<TabId>(() => skillFromLocation(location.pathname, location.hash, section))
   const tabList = useRef<HTMLDivElement>(null)
+  useCatalogCardRendering(tabList)
   const searchInput = useRef<HTMLInputElement>(null)
   const [search, setSearch] = useState('')
 

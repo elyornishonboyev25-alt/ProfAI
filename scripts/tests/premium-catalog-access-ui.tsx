@@ -37,10 +37,12 @@ export async function run() {
   getFullMockCatalog().forEach((mock, index) => assert.equal(isFreeStudyResource(`mock:ielts:${mock.id}`), index < 5))
   vocabularyCollections.sat.forEach((pack, index) => {
     const route = routeStudyResource(`/vocabulary/sat/${pack.id}/${pack.sections[0].id}`, '')!
-    assert.equal(isFreeStudyResource(route.resource), index < 5)
+    assert.equal(isFreeStudyResource(route.resource), index < 25)
   })
   assert.equal(isFreeStudyResource(routeStudyResource('/vocabulary/ielts', '?skill=reading&test=6')!.resource), false)
-  assert.equal(isFreeStudyResource(routeStudyResource('/vocabulary/sat', '?mock=sat_full_mock_6&module=rw1')!.resource), false)
+  assert.equal(isFreeStudyResource(routeStudyResource('/vocabulary/sat', '?mock=sat_full_mock_6&module=rw1')!.resource), true)
+  assert.equal(isFreeStudyResource(routeStudyResource('/vocabulary/sat', '?mock=sat_full_mock_25&module=rw1')!.resource), true)
+  assert.equal(isFreeStudyResource(routeStudyResource('/vocabulary/sat', '?mock=sat_full_mock_26&module=rw1')!.resource), false)
   assert.equal(routeStudyResource('/vocabulary/articles/example', ''), null)
   assert.equal(isFreeStudyResource('test:writing:writing-full-5-task-2'), true)
   assert.equal(isFreeStudyResource('test:writing:writing-full-6-task-1'), false)
@@ -69,10 +71,10 @@ export async function run() {
     await settle()
   }
   try {
-    for (const path of ['/test/reading/reading-roadmap-full-5', '/ielts/writing/test/writing-full-5', '/ielts/speaking/test/speaking-full-5', '/vocabulary/sat/sat_full_mock_5/rw1', '/mock/ielts/full-mock-5']) {
+    for (const path of ['/test/reading/reading-roadmap-full-5', '/ielts/writing/test/writing-full-5', '/ielts/speaking/test/speaking-full-5', '/vocabulary/sat/sat_full_mock_5/rw1', '/vocabulary/sat/sat_full_mock_6/rw1', '/vocabulary/sat/sat_full_mock_25/rw1', '/mock/sat/25', '/sat/mock/25/run', '/mock/sat/25?section=math', '/mock/sat/25?section=reading-writing', '/mock/ielts/full-mock-5']) {
       await render(path); assert.ok(element.querySelector('[data-study-content]'), `free access: ${path}`)
     }
-    for (const path of ['/test/reading/reading-roadmap-full-6', '/test/listening/ielts-listening-6', '/ielts/writing/test/writing-full-6', '/ielts/speaking/test/speaking-full-6', '/vocabulary/sat/sat_full_mock_6/rw1', '/vocabulary/ielts?skill=reading&test=6', '/mock/ielts/full-mock-6']) {
+    for (const path of ['/test/reading/reading-roadmap-full-6', '/test/listening/ielts-listening-6', '/ielts/writing/test/writing-full-6', '/ielts/speaking/test/speaking-full-6', '/vocabulary/sat/sat_full_mock_26/rw1', '/mock/sat/26', '/sat/mock/26/run', '/mock/sat/26?section=math', '/mock/sat/26?section=reading-writing', '/mock/sat/41', '/vocabulary/ielts?skill=reading&test=6', '/mock/ielts/full-mock-6']) {
       await render(path); assert.equal(element.querySelector('[data-study-content]'), null, `locked direct route: ${path}`)
       assert.ok(element.textContent?.includes('IvyGoo Pro'))
     }
@@ -100,7 +102,7 @@ export async function run() {
     await act(async () => { useBillingStore.setState({ wallet: { ...wallet } }) })
     await act(async () => window.dispatchEvent(new CustomEvent('profai:premium-required', { detail: 'Your Live AI time is used up.' })))
     assert.ok(document.querySelector('[role="dialog"]')?.textContent?.includes('IvyGoo Elite'))
-    console.log('PASS: live catalog first-five policy, vocabulary parity, direct-route locks, private percentage balance, accessible contextual upgrade prompts')
+    console.log('PASS: IELTS first-five and SAT first-25 catalog policy, vocabulary parity, direct-route locks, private percentage balance, accessible contextual upgrade prompts')
   } finally {
     await act(async () => root.unmount())
     apiClient.get = previousGet

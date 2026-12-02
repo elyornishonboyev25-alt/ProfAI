@@ -1,5 +1,6 @@
-/** Stable IDs of the first five entries in each live catalog. Never an attempt quota. */
+/** Free catalog entries by stable ID. These are not attempt quotas. */
 export const FREE_CATALOG_SIZE = 5
+export const FREE_SAT_CATALOG_SIZE = 25
 export type StudySkill = 'reading' | 'listening' | 'writing' | 'speaking'
 export const FREE_STUDY_IDS: Record<StudySkill, readonly string[]> = {
   reading: Array.from({ length: 5 }, (_, i) => `reading-roadmap-full-${i + 1}`),
@@ -8,12 +9,16 @@ export const FREE_STUDY_IDS: Record<StudySkill, readonly string[]> = {
   speaking: Array.from({ length: 5 }, (_, i) => `speaking-full-${i + 1}`),
 }
 
+function isFreeSatId(id: string): boolean {
+  return /^[1-9]\d*$/.test(id) && Number(id) <= FREE_SAT_CATALOG_SIZE
+}
+
 export function isFreeStudyResource(resource: string): boolean {
   const mock = resource.match(/^mock:(ielts|sat):(.+)$/)
-  if (mock) return (mock[1] === 'ielts' ? /^full-mock-[1-5]$/ : /^[1-5]$/).test(mock[2])
+  if (mock) return mock[1] === 'ielts' ? /^full-mock-[1-5]$/.test(mock[2]) : isFreeSatId(mock[2])
   const test = resource.match(/^test:(reading|listening|writing|speaking|sat):([^:]+)(?::(?:math|reading-writing))?$/)
   if (!test) return false
-  if (test[1] === 'sat') return /^[1-5]$/.test(test[2])
+  if (test[1] === 'sat') return isFreeSatId(test[2])
   const skill = test[1] as StudySkill
   if (FREE_STUDY_IDS[skill].includes(test[2])) return true
   if (skill === 'writing' && /^writing-full-[1-5]-task-[12]$/.test(test[2])) return true

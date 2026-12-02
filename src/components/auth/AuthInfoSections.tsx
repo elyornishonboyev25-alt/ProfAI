@@ -1,3 +1,4 @@
+import { useBillingText } from '@/features/billing/copy'
 import { useCopy } from '@/i18n/interface'
 import UiText from '@/components/common/UiText'
 import { useState } from 'react'
@@ -5,14 +6,15 @@ import { Link } from 'react-router-dom'
 import { ArrowRight, ArrowUpRight, ChevronDown, ShieldCheck } from 'lucide-react'
 import { BrandLogo } from '@/components/brand/BrandLogo'
 
-const faqs = [
+const getFaqs = (text: ReturnType<typeof useBillingText>) => [
   { question: 'Can I prepare for both IELTS and SAT?', answer: 'Yes. Both exam arenas live in one account, with practice, full tests, results and review.' },
-  { question: 'Is Ivygoo free to use?', answer: 'Yes. Free includes the first 5 tests in each IELTS skill, the first 5 IELTS full mocks and first 5 SAT mocks, plus their vocabulary. Articles, podcasts and shadowing are free. IvyGoo Pro is $5.99/month; IvyGoo Elite is $11.99/month. AI text balance renews monthly; Live AI requires a paid plan.' },
+  { question: 'Is Ivygoo free to use?', answer: text('Yes. Free includes the first 5 tests in each IELTS skill, the first 5 IELTS full mocks and SAT Full Mock 1–25, plus their vocabulary. Articles, podcasts and shadowing are free. IvyGoo Pro is $5.99/month; IvyGoo Elite is $11.99/month. AI text balance renews monthly; Live AI requires a paid plan.', 'Ha. Free tarifida har bir IELTS skillidagi dastlabki 5 ta test, dastlabki 5 ta IELTS full mock va SAT Full Mock 1–25 lug‘atlari bilan bepul. Maqola, podcast va shadowing ham bepul. IvyGoo Pro — $5.99/oy; IvyGoo Elite — $11.99/oy. AI matn balansi har oy yangilanadi; Live AI uchun pullik tarif kerak.', 'Да. Free включает первые 5 тестов каждого навыка IELTS, первые 5 полных IELTS и SAT Full Mock 1–25 со словарями. Статьи, подкасты и шэдоуинг бесплатны. IvyGoo Pro — $5.99/мес.; IvyGoo Elite — $11.99/мес. Баланс текстового AI обновляется ежемесячно; Live AI доступен на платном тарифе.') },
   { question: 'Does Ivygoo support IELTS General Training?', answer: 'Yes. IELTS Academic and General Training preparation are both available.' },
   { question: 'Does Ivygoo submit university applications?', answer: 'No. Ivygoo helps you prepare and organize your plan. You submit applications through each university’s official process.' },
 ]
 
 export default function AuthInfoSections() {
+  const faqs = getFaqs(useBillingText())
   const { c: uiCopy } = useCopy()
   const [openFaq, setOpenFaq] = useState<number | null>(0)
 

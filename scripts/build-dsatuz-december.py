@@ -21,6 +21,7 @@ from bs4 import BeautifulSoup
 
 from lib.sat_questionbank import plain, unified
 from lib.dsatuz_inventory import ocr_words
+from lib.dsatuz_presentation import apply_reviewed_transcriptions, note_lists
 
 ROOT = Path(__file__).resolve().parents[1]
 CACHE = ROOT / 'tmp/sat-dsatuz'
@@ -506,6 +507,7 @@ if __name__=='__main__':
     questions.extend(reviewed_grammar(renderer,records))
     questions.extend(reviewed_reading(renderer,records))
     questions.extend(reviewed_native_sources(renderer,records))
+    apply_reviewed_transcriptions(questions, DATA)
     (CACHE/'verified-questions.json').write_text(json.dumps(questions,ensure_ascii=False),encoding='utf-8')
     print('Prepared',len(questions),'verified source questions.',flush=True)
     if args.allocate:

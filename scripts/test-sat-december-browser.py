@@ -74,9 +74,8 @@ localStorage.setItem('smart-test-pro-auth-v2',JSON.stringify({state:{user:USER,a
         page.evaluate('Promise.all([...document.images].map(image=>image.decode().catch(()=>{})))')
         assert page.evaluate('[...document.querySelectorAll(".sat-question-paper img")].every(image=>image.complete&&image.naturalWidth>0)')
         page.screenshot(path=str(OUT/'prediction-math2-q19.png'))
-        page.get_by_role('button',name='Enlarge Original source question',exact=True).click()
-        page.screenshot(path=str(OUT/'original-source-enlarged.png'))
-        page.keyboard.press('Escape')
+        assert page.locator('.sat-question-paper math').count()>0
+        assert page.locator('[data-sat-highlight-block="task"] img').count()==0
         if page.locator('#student-response').count():
             entered='123'
             page.locator('#student-response').fill(entered)
@@ -94,8 +93,30 @@ localStorage.setItem('smart-test-pro-auth-v2',JSON.stringify({state:{user:USER,a
             page.evaluate('Promise.all([...document.images].map(image=>image.decode().catch(()=>{})))')
             assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1')
             page.screenshot(path=str(OUT/f'prediction-math2-q20-{width}.png'))
+        # Unmount the runner before seeding another saved position; its unload
+        # persistence must not overwrite this isolated browser fixture.
+        page.goto(BASE+'/sat/mocks',wait_until='networkidle',timeout=120000)
+        # Verify that genuine original diagrams still use the existing zoom.
+        visual_alt=page.evaluate('''async(id)=>{
+          const {getSATTest}=await import('/src/features/sat/catalog.ts');
+          const {loadSATAttempt,saveSATAttempt}=await import('/src/features/sat/attemptStorage.ts');
+          const test=getSATTest(41), attempt=loadSATAttempt(id);
+          for(let m=0;m<test.modules.length;m++){
+            const q=test.modules[m].questions.findIndex(q=>q.visual);
+            if(q>=0){attempt.currentModuleIndex=m;attempt.currentQuestionIndex=q;saveSATAttempt(attempt);return test.modules[m].questions[q].visual.alt;}
+          }
+          return null;
+        }''',test_id)
+        assert visual_alt
+        page.goto(BASE+'/sat/mock/41/run?testId='+test_id,wait_until='networkidle',timeout=120000)
+        resume=page.get_by_role('button',name='Continue saved test',exact=True)
+        if resume.count():resume.click()
+        page.get_by_role('button',name='Enlarge '+visual_alt,exact=True).click()
+        page.get_by_role('dialog',name=visual_alt,exact=True).wait_for()
+        page.screenshot(path=str(OUT/'original-source-enlarged.png'))
+        page.keyboard.press('Escape')
         assert not errors,errors
-        print('PASS: three named predictions, recommendation, catalog/search, setup, runner, source-image zoom, answer/reload persistence and desktop/mobile layouts.',flush=True)
+        print('PASS: three named predictions, recommendation, catalog/search, setup, runner, typed question notation, original-diagram zoom, answer/reload persistence and desktop/mobile layouts.',flush=True)
     except Exception:
         page.screenshot(path=str(OUT/'failure.png'),full_page=True)
         print(page.locator('body').inner_text()[:2600],flush=True)

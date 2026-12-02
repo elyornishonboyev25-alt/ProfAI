@@ -16,7 +16,15 @@ These are independent practice predictions. Difficulty labels and ordering are e
 
 `src/data/sat/december2026SourceAudit.json` accounts for every extracted occurrence and records withheld sources and declared source corrections. Manual answer/explanation ledgers are stored in the four `december*Solutions.json` files. Some malformed source wording, choices and keys have been corrected; the collection does not claim literal preservation of those defective passages.
 
-Original diagrams, graphs and tables are cropped from supplied material and copied to content-addressed assets. No AI-generated figures are used. Formula typography uses the existing SATRichText component. No question content was sent to Gemini or another external authoring service. Vocabulary reuses the local reviewed vocabulary bank, with zero generated modules.
+Original diagrams and graphs are cropped from supplied material and copied to content-addressed assets. Reviewed text and numeric tables use semantic HTML with the source values. No AI-generated figures are used. Formula typography uses the existing SATRichText component. No question content was sent to Gemini or another external authoring service. Vocabulary reuses the local reviewed vocabulary bank, with zero generated modules.
+
+## Presentation refresh
+
+Raster passages/stems have been transcribed to selectable text and native MathML: all 146 supplied grammar items, 392 March Reading and Writing items, 210 Hardest Math items, 150 November Math items, and six November table passages. Only actual original graphs/diagrams remain as source images. The two June answer-table sets now use HTML tables. All note questions use semantic bullet lists. Reviewed punctuation, complex notation and table values live in `decemberTextTranscriptions.json`.
+
+MathML retains its native formatting context and visible overflow; exceptionally wide expressions fit their container without nested scrollbars. The same typography applies to mocks, practice, explanations and saved review. Saved December papers refresh presentation by stable source ID only when their kind, answer key and choice keys agree; their module order, IDs, timing and learner answers stay intact.
+
+Use `python scripts/repair-dsatuz-presentation.py` to refresh presentation from supplied local PDFs and the reviewed ledger without reallocating published papers. It uses source line identity for tall fractions/roots and local SATRichText rendering, with no external model calls. Run `npm run test:sat-presentation` and the complete content browser check after a refresh. Do not use `--allocate` on a published collection to make a typography correction.
 
 ## Recommendation
 

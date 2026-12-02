@@ -35,6 +35,12 @@ for(const [id,question] of Object.entries(source)){
   const render=(text,choice)=>renderToStaticMarkup(React.createElement(RichText,{text:marked(text.replace(/\$\$/g,'$'),choice),inlineMath:choice}))
   output[id]={task:question.task?render(question.task,false):'',choices:(question.choiceTexts??question.choices??[]).map(text=>render(text,true))}
 }
+const transcriptions=JSON.parse(readFileSync('src/data/sat/decemberTextTranscriptions.json','utf8'))
+for(const [id,fix] of Object.entries(transcriptions)){
+  if(!fix.taskRichText&&!fix.choicesRichText)continue
+  const render=(text,choice=false)=>renderToStaticMarkup(React.createElement(RichText,{text,inlineMath:choice}))
+  output[`presentation:${id}`]={task:fix.taskRichText?render(fix.taskRichText):'',choices:(fix.choicesRichText??[]).map(text=>render(text,true))}
+}
 mkdirSync('tmp/sat-dsatuz',{recursive:true})
 writeFileSync('tmp/sat-dsatuz/typeset-math.json',JSON.stringify(output))
 console.log(`Typeset ${Object.keys(output).length} reviewed questions using SATRichText; no network or model calls.`)

@@ -5,7 +5,7 @@ import express from 'express'
 
 Object.assign(process.env, { NODE_ENV: 'test', DATABASE_URL: 'postgresql://test:test@localhost:1/test',
   ACCESS_TOKEN_SECRET: 'classroom-test-access-secret-only', REFRESH_TOKEN_SECRET: 'classroom-test-refresh-secret-only',
-  TELEGRAM_BOT_TOKEN: '1234:test', TELEGRAM_WEBHOOK_SECRET: 'classroom-hook-secret', RESEND_API_KEY: 'test-email',
+  TELEGRAM_BOT_TOKEN: ' 1234:test\n', TELEGRAM_WEBHOOK_SECRET: 'classroom-hook-secret', RESEND_API_KEY: 'test-email',
   AUTOMATED_BILLING_ENABLED: 'true', CLICK_SERVICE_ID: 'service', CLICK_MERCHANT_ID: 'merchant', CLICK_SECRET_KEY: 'click-test-secret' })
 const models = ['botClass', 'botEnrollment', 'botSession', 'botOrder', 'botOrderItem', 'botCheckoutIntent', 'botEmailVerification', 'wheelSpin', 'user', 'learningCenter', 'learningCenterMember', 'learningCenterGroup', 'learningCenterGroupMember', 'paymentRequest', 'telegramChat', 'telegramLink']
 let db, messages, emails, counter
@@ -100,10 +100,28 @@ const { requestBotEmailVerification, verifyBotEmailCode } = await import('../dis
 const { clickSignature } = await import('../dist/services/paymentProviders.service.js')
 const { paymentCallbacks } = await import('../dist/routes/paymentCallbacks.routes.js')
 const { env } = await import('../dist/config/env.js')
+const { call: telegramCall } = await import('../dist/services/telegramApi.js')
 beforeEach(() => { db = Object.fromEntries(models.map(model => [model, []])); messages = []; emails = []; counter = 0; env.AUTOMATED_BILLING_ENABLED = true })
 async function classroom() { const c = await core.createBotClass('100', 'IELTS December'); await core.setBotOwnerEmail(c.id, '100', 'teacher@gmail.com'); return c }
 async function student(c, email = 'student@gmail.com', telegramId = '200') { const r = await core.requestBotEnrollment(c.inviteCode, telegramId, email); await core.decideBotEnrollment(r.enrollment.id, '100', true); return r.enrollment }
 async function pay(order, id = 'transaction') { const base = { merchant_trans_id: order.id, click_trans_id: id, amount: String(order.amountUzs), error: 0 }; assert.equal((await orders.processBotClick({ ...base, action: '0' })).error, 0); const complete = { ...base, action: '1', merchant_prepare_id: order.id }; assert.equal((await orders.processBotClick(complete)).error, 0); return complete }
+
+test('Telegram configuration trims pasted token whitespace', () => {
+  assert.equal(env.TELEGRAM_BOT_TOKEN, '1234:test')
+})
+
+test('Telegram startup errors expose the status without exposing credentials or provider messages', async () => {
+  const savedFetch = globalThis.fetch
+  globalThis.fetch = async () => Response.json({ ok: false, error_code: 401, description: 'untrusted-provider-text' }, { status: 401 })
+  try {
+    await assert.rejects(telegramCall('getMe', {}), error => {
+      assert.equal(error.status, 401)
+      assert.equal(error.message, 'Telegram getMe failed (HTTP 401)')
+      assert.ok(!error.message.includes(env.TELEGRAM_BOT_TOKEN))
+      return true
+    })
+  } finally { globalThis.fetch = savedFetch }
+})
 
 test('class names and Gmail input are validated and share links do not depend on usernames', async () => {
   assert.equal(core.normalizeBotEmail(' Student@GMAIL.com '), 'student@gmail.com')

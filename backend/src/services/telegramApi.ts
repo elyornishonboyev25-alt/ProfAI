@@ -21,8 +21,9 @@ export async function call<T = unknown>(method: string, body: Record<string, unk
   })
   const data = await response.json().catch(() => null) as { ok?: boolean; result?: T; error_code?: number } | null
   if (!data?.ok) {
-    const error = new Error(`Telegram ${method} failed`) as Error & { status?: number }
-    error.status = data?.error_code ?? response.status
+    const status = data?.error_code ?? response.status
+    const error = new Error(`Telegram ${method} failed (HTTP ${status})`) as Error & { status?: number }
+    error.status = status
     throw error
   }
   return data.result ?? null

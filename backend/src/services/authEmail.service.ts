@@ -1,11 +1,11 @@
 import { env } from '../config/env.js'
 
-export type AuthCodePurpose = 'REGISTER' | 'RESET_PASSWORD' | 'SIGN_IN'
+export type AuthCodePurpose = 'REGISTER' | 'RESET_PASSWORD' | 'SIGN_IN' | 'CLASSROOM'
 
 function emailCopy(purpose: AuthCodePurpose, code: string) {
   const isRegistration = purpose === 'REGISTER'
-  const title = purpose === 'SIGN_IN' ? 'Sign in to Ivygoo' : isRegistration ? 'Confirm your Ivygoo account' : 'Reset your Ivygoo password'
-  const lead = purpose === 'SIGN_IN'
+  const title = purpose === 'CLASSROOM' ? 'Confirm your IvyGoo classroom email' : purpose === 'SIGN_IN' ? 'Sign in to Ivygoo' : isRegistration ? 'Confirm your Ivygoo account' : 'Reset your Ivygoo password'
+  const lead = purpose === 'CLASSROOM' ? 'Enter this code only in the official @IvyGoo_bot to confirm your own email for Classes or Premium. Joining a class lets its teacher see your learning results.' : purpose === 'SIGN_IN'
     ? 'Use this verification code to sign in or create your Ivygoo account.'
     : isRegistration
     ? 'Use this verification code to finish creating your Ivygoo account.'

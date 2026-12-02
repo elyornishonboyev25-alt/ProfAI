@@ -5,6 +5,7 @@ import { resolveAccountAccess } from '../utils/accessEntitlement.js'
 import { isPremiumUser } from '../utils/premium.js'
 import { isFreeStudyResource } from '../utils/studyAccess.js'
 import { recordPremiumEvent } from './premiumHistory.service.js'
+import { botAccessForEmail } from './botClassroom.service.js'
 type Tx = Prisma.TransactionClient
 export class BillingError extends Error {
   constructor(public code: string, message: string, public statusCode = 402) { super(message) }
@@ -29,8 +30,10 @@ export async function accountOverview(userId: string, tx: Tx = prisma, now = new
     tx.premiumGrant.findUnique({ where: { userId } }),
     tx.billingSubscription.findMany({ where: { userId, startsAt: { lte: now }, expiresAt: { gt: now } } }),
   ])
-  const access = resolveAccountAccess(grant, isPremiumUser(user), subscriptions, now)
-  return { access, tier: access.tier, subscriptions, canJoinClass: access.active, canCreateClass: access.tier === 'MAX' }
+  const classroomSubscriptions = await botAccessForEmail(tx, user.email, now)
+  const allSubscriptions = [...subscriptions, ...classroomSubscriptions]
+  const access = resolveAccountAccess(grant, isPremiumUser(user), allSubscriptions, now)
+  return { access, tier: access.tier, subscriptions: allSubscriptions, canJoinClass: access.active, canCreateClass: access.tier === 'MAX' }
 }
 function limitMessage(feature: AccessFeature, tier: PlanTier) {
   const allowance = feature === 'writing' ? 'Writing feedback' : feature === 'speaking' ? 'Speaking feedback' : 'AI'
@@ -123,7 +126,10 @@ export async function fulfillPayment(tx: Tx, order: PaymentRequest, source: stri
   const claimed = await tx.paymentRequest.updateMany({ where: { id: order.id, status: { in: ['PENDING', 'SUBMITTED', 'PROCESSING'] } },
     data: { status: 'APPROVED', reviewedAt: new Date(), performedAt: new Date(), reviewedBy: source } })
   if (!claimed.count) return false
-  if (order.wheelSpinId) await tx.wheelSpin.updateMany({ where: { id: order.wheelSpinId, usedAt: null }, data: { usedAt: new Date() } })
+  if (order.wheelSpinId) {
+    const used = await tx.wheelSpin.updateMany({ where: { id: order.wheelSpinId, usedAt: null }, data: { usedAt: new Date() } })
+    if (used.count !== 1) throw new BillingError('DISCOUNT_ALREADY_USED', 'This wheel discount was already used.', 409)
+  }
   if (!order.audience || !order.months) return true
   const current = await tx.billingSubscription.findUnique({ where: { userId_audience: { userId: order.userId, audience: order.audience } } })
   const now = new Date()

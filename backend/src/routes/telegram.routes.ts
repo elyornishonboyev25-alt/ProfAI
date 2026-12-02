@@ -6,12 +6,10 @@ import { prisma } from '../lib/prisma.js'
 import { requireAuth } from '../middleware/auth.js'
 import { validateBody } from '../middleware/validate.js'
 import { asyncHandler } from '../utils/asyncHandler.js'
-import { announcePayouts, announceSpin, botInviteLink, createLinkCode, handleUpdate, inviteLink, knownChatLang, telegramEnabled, type TgUpdate } from '../services/telegram.service.js'
+import { announcePayouts, announceSpin, botInviteLink, botRuntime, createLinkCode, handleUpdate, inviteLink, knownChatLang, telegramEnabled, type TgUpdate } from '../services/telegram.service.js'
 import { detectLang } from '../services/telegramI18n.js'
-import { isChannelMember } from '../services/telegramApi.js'
 import { drawSpin, isSpinUsable, isWheelTester, spinFor, testSpin, verifyInitData, WHEEL_SEGMENTS } from '../services/wheel.service.js'
 import type { RequestHandler } from 'express'
-import { BillingError } from '../services/billing.service.js'
 import { claimReferral, INVITEE_BONUS_DAYS, referralSummary, settleReferrals } from '../services/referral.service.js'
 import { redeemCode } from '../services/promo.service.js'
 import { authRateLimit } from '../middleware/rateLimit.js'
@@ -28,12 +26,16 @@ const safeEqual = (left: string, right: string) => {
 telegramWebhookRoutes.post('/webhook', (req, res) => {
   if (!telegramEnabled()) return res.status(404).end()
   const secret = env.TELEGRAM_WEBHOOK_SECRET
-  if (secret && !safeEqual(String(req.headers['x-telegram-bot-api-secret-token'] ?? ''), secret)) return res.status(401).end()
+  if (!secret || !safeEqual(String(req.headers['x-telegram-bot-api-secret-token'] ?? ''), secret)) return res.status(401).end()
+  if (!req.body || !Number.isSafeInteger(req.body.update_id) || req.body.update_id < 0) return res.status(400).end()
   res.status(200).end()
   void handleUpdate(req.body as TgUpdate)
 })
 
 export const telegramRoutes = Router()
+telegramWebhookRoutes.get('/health', (_req, res) => {
+  res.json({ enabled: telegramEnabled(), username: env.TELEGRAM_BOT_USERNAME, ...botRuntime })
+})
 telegramRoutes.use(requireAuth)
 
 telegramRoutes.get('/status', asyncHandler(async (req, res) => {
@@ -129,12 +131,12 @@ wheelRoutes.post('/state', validateBody(initDataSchema), asyncHandler(async (req
       language: (await knownChatLang(telegramId)) ?? detectLang(user.language_code) })
   }
   const [subscribed, spin, link, language] = await Promise.all([
-    isChannelMember(user.id),
+    Promise.resolve(true),
     spinFor(telegramId),
     prisma.telegramLink.findUnique({ where: { chatId: telegramId }, select: { userId: true } }),
     knownChatLang(telegramId),
   ])
-  res.json({ subscribed, linked: Boolean(link), channelUrl: env.TELEGRAM_CHANNEL_URL, segments: WHEEL_SEGMENTS, spin: spin ? spinView(spin) : null,
+  res.json({ subscribed, linked: Boolean(link), botUsername: env.TELEGRAM_BOT_USERNAME, channelUrl: env.TELEGRAM_CHANNEL_URL, segments: WHEEL_SEGMENTS, spin: spin ? spinView(spin) : null,
     language: language ?? detectLang(user.language_code) })
 }))
 
@@ -142,9 +144,6 @@ wheelRoutes.post('/spin', validateBody(initDataSchema), wheelSpinLimit, asyncHan
   const user = verifyInitData(req.body.initData)
   // Design test mode: nothing is saved, announced or applied as a discount.
   if (isWheelTester(user)) return res.json({ fresh: true, test: true, spin: testSpin() })
-  const subscribed = await isChannelMember(user.id)
-  if (subscribed === null) throw new BillingError('SUBSCRIPTION_CHECK_FAILED', 'We could not check your subscription. Try again in a moment.', 503)
-  if (!subscribed) throw new BillingError('NOT_SUBSCRIBED', 'Subscribe to the channel to spin the wheel.', 403)
   const { spin, fresh } = await drawSpin(String(user.id))
   if (fresh) void announceSpin(String(user.id), spin.percent, spin.expiresAt)
   res.json({ fresh, spin: spinView(spin) })

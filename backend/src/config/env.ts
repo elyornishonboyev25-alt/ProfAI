@@ -73,7 +73,7 @@ const envSchema = z.object({
   AI_WEB_SEARCH_ENABLED: z.enum(['true', 'false']).default('false').transform((value) => value === 'true'),
   AI_WEB_SEARCH_MODEL: z.string().default('gpt-4.1-mini'),
   TELEGRAM_BOT_TOKEN: z.string().default(''),
-  TELEGRAM_BOT_USERNAME: z.string().default('IvyGoo_bot'),
+  TELEGRAM_BOT_USERNAME: z.string().trim().default('IvyGoo_bot').transform(value => value.replace(/^@/, '')),
   TELEGRAM_WEBHOOK_URL: z.string().default(''),
   TELEGRAM_WEBHOOK_SECRET: z.string().default(''),
   TELEGRAM_SITE_URL: z.string().default(''),
@@ -81,7 +81,7 @@ const envSchema = z.object({
   TELEGRAM_CHANNEL_URL: z.string().default('https://t.me/IvyGoo'),
   TELEGRAM_PROMO_DAYS: z.coerce.number().int().min(1).max(365).default(7),
   // Telegram usernames or numeric ids that may spin the wheel endlessly in a no-save design test mode.
-  WHEEL_TESTERS: z.string().default('nishonboyv7'),
+  WHEEL_TESTERS: z.string().default(''),
 })
 
 export const env = envSchema.parse(process.env)

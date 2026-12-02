@@ -11,6 +11,9 @@ for (const key of ['GEMINI_API_KEY', 'GEMINI_API_KEY_2', 'GEMINI_API_KEY_3', 'GE
 const { app } = await import('../dist/app.js')
 const { env } = await import('../dist/config/env.js')
 const { prisma } = await import('../dist/lib/prisma.js')
+prisma.botEnrollment.findMany = async () => []
+prisma.botEnrollment.updateMany = async () => ({ count: 0 })
+prisma.botClass.findMany = async () => []
 prisma.accountLearningData.findMany = async () => []
 prisma.novaSkillEvidence.findMany = async () => []
 prisma.novaSessionDiagnostics.upsert = async () => ({})
@@ -34,6 +37,7 @@ prisma.voiceAllowanceSession.create = async ({ data }) => {
 }
 prisma.voiceAllowanceSession.update = async ({ where, data }) => Object.assign(voiceReservations.get(where.id), data)
 prisma.$transaction = async (operation) => operation({
+  botEnrollment: { findMany: async () => [] },
   $queryRaw: async () => [], coinWallet: { findUnique: async () => ({ balance: 1000 }) },
   user: { findUniqueOrThrow: async () => ({ role: 'ADMIN', email: 'test@example.invalid', nickname: null }) },
   premiumGrant: { findUnique: async () => null },

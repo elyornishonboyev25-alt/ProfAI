@@ -14,6 +14,7 @@ import { z } from 'zod'
 import { prisma } from '../lib/prisma.js'
 import { requireAuth } from '../middleware/auth.js'
 import { requireTeacherPlan, requireClassPlan } from '../services/billing.service.js'
+import { syncBotAccount } from '../services/botClassroom.service.js'
 import { validateBody, validateQuery } from '../middleware/validate.js'
 import { asyncHandler } from '../utils/asyncHandler.js'
 import { generateAiText } from '../services/aiProvider.service.js'
@@ -469,6 +470,7 @@ router.get(
   '/workspaces',
   requireAuth,
   asyncHandler(async (req, res) => {
+    await syncBotAccount(req.user!.id)
     await requireClassPlan(req.user!.id)
     const memberships = await prisma.learningCenterMember.findMany({
       where: { userId: req.user!.id, status: LearningCenterMemberStatus.ACTIVE },

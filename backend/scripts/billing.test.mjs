@@ -20,6 +20,7 @@ function reset() { state = { subscriptions: [], order: null, role: 'USER', email
 reset()
 const usageKey = where => `${where.userId_feature_period.feature}:${where.userId_feature_period.period}`
 const tx = {
+  botEnrollment: { findMany: async () => [] },
   premiumEvent: { create: async ({ data }) => data },
   $queryRaw: async () => [],
   user: { findUnique: async () => ({ fullName: 'Test admin', email: 'test-admin@example.test' }), findUniqueOrThrow: async () => ({ id: 'u', role: state.role, email: state.email, nickname: state.nickname }) },
@@ -58,7 +59,7 @@ prisma.$transaction = work => {
   const result = queue.then(async () => { const before = structuredClone(state); try { return await work(tx) } catch (error) { state = before; throw error } })
   queue = result.catch(() => {}); return result
 }
-for (const model of ['user', 'premiumGrant', 'billingSubscription', 'featureUsage', 'resourceUnlock']) Object.assign(prisma[model], tx[model])
+for (const model of ['botEnrollment', 'user', 'premiumGrant', 'billingSubscription', 'featureUsage', 'resourceUnlock']) Object.assign(prisma[model], tx[model])
 const active = audience => ({ audience, startsAt: new Date(Date.now() - 60000), expiresAt: new Date(Date.now() + 60000) })
 
 test('Pro and Max have fixed period prices and savings based on their current monthly prices', () => {
@@ -183,6 +184,7 @@ test('wheel blocks hold exactly one 50% prize per ten spins and the jackpot last
   assert.equal(spinWindowMs(50), 10 * 60_000)
 })
 test('only listed testers get the no-save wheel test mode', () => {
+  env.WHEEL_TESTERS = 'nishonboyv7'
   assert.equal(isWheelTester({ id: 1, username: 'NishonboyV7' }), true)
   assert.equal(isWheelTester({ id: 2, username: 'someone_else' }), false)
   assert.equal(isWheelTester({ id: 3 }), false)

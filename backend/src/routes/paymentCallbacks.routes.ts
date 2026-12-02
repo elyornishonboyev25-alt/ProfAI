@@ -5,6 +5,7 @@ import { env } from '../config/env.js'
 import { asyncHandler } from '../utils/asyncHandler.js'
 import { fulfillPayment, lockBilling } from '../services/billing.service.js'
 import { clickSignature, paymentProviders, safeEqual, verifyStripeSignature } from '../services/paymentProviders.service.js'
+import { processBotClick, notifyBotOrder } from '../services/botOrders.service.js'
 
 export const paymentCallbacks = Router()
 const clickSchema = z.object({ click_trans_id: z.coerce.string(), service_id: z.coerce.string(), merchant_trans_id: z.string(),
@@ -14,11 +15,16 @@ paymentCallbacks.post('/click', asyncHandler(async (req, res) => {
   const parsed = clickSchema.safeParse(req.body)
   if (!parsed.success) return res.json({ error: -8, error_note: 'Invalid request' })
   const p = parsed.data
-  const reply = (error: number, note: string, sequence?: number) => res.json({ click_trans_id: p.click_trans_id, merchant_trans_id: p.merchant_trans_id,
+  const reply = (error: number, note: string, sequence?: number | string) => res.json({ click_trans_id: p.click_trans_id, merchant_trans_id: p.merchant_trans_id,
     ...(p.action === '0' ? { merchant_prepare_id: sequence } : { merchant_confirm_id: sequence }), error, error_note: note })
   if (!paymentProviders().find(item => item.code === 'CLICK')?.enabled || p.service_id !== env.CLICK_SERVICE_ID ||
     !safeEqual(p.sign_string.toLowerCase(), clickSignature(p))) return reply(-1, 'Invalid signature')
   if (!/^\d+(?:\.\d{1,2})?$/.test(p.amount)) return reply(-2, 'Invalid amount')
+  if (p.merchant_trans_id.startsWith('bot_')) {
+    const result = await processBotClick(p)
+    if (result.error === 0 && p.action === '1') void notifyBotOrder(p.merchant_trans_id).catch(() => undefined)
+    return reply(result.error, result.note, result.sequence)
+  }
   const result = await prisma.$transaction(async tx => {
     const initial = await tx.paymentRequest.findUnique({ where: { id: p.merchant_trans_id } })
     if (!initial || initial.method !== 'CLICK' || initial.currency !== 'UZS') return { error: -5, note: 'Order not found' }

@@ -10,6 +10,7 @@ import { extendPremiumExpiry, type PaidPlan } from '../utils/premiumPlans.js'
 import { BILLING_PRODUCTS, GROUP_MIN_SIZE, GROUP_MONTHLY_USD, PLAN_MONTHLY_USD, PLAN_QUOTAS, billingProduct, extendBillingExpiry, tierOfAudience } from '../utils/billingCatalog.js'
 import { ownerPremiumSelect, ownerPremiumSummary, recordPremiumEvent } from '../services/premiumHistory.service.js'
 import { activeDiscount } from '../services/wheel.service.js'
+import { lockBot } from '../services/botClassroom.service.js'
 import { accessStatus, unlockResource, accountOverview, usageSnapshot, lockBilling, fulfillPayment, BillingError } from '../services/billing.service.js'
 import { paymentProviders, checkoutUrl, expireStripeCheckout } from '../services/paymentProviders.service.js'
 import { approvedMedia } from '../services/educationalMedia.service.js'
@@ -93,6 +94,12 @@ router.post('/checkout', requireAuth, asyncHandler(async (req, res) => {
   if (!free && !provider?.enabled) throw new BillingError('PAYMENTS_UNAVAILABLE', 'This payment method is not available yet.', 503)
   const amountUzs = payload.currency === 'UZS' ? amounts.amountUzs : 0
   const order = await prisma.$transaction(async tx => {
+    if (discount) {
+      await lockBot(tx)
+      const reserved = await tx.botOrder.count({ where: { wheelSpinId: discount.id, OR: [{ status: 'PROCESSING' }, { status: 'PENDING', expiresAt: { gt: new Date() } }] } })
+      const spin = await tx.wheelSpin.findUnique({ where: { id: discount.id } })
+      if (reserved || !spin || spin.usedAt || spin.expiresAt <= new Date()) throw new BillingError('DISCOUNT_RESERVED', 'This discount is used or reserved for a bot invoice. Refresh your checkout.', 409)
+    }
     await lockBilling(tx, req.user!.id)
     const existing = await tx.paymentRequest.findFirst({ where: { userId: req.user!.id, status: { in: ['PENDING', 'SUBMITTED', 'PROCESSING'] } } })
     if (existing) throw new BillingError('REQUEST_OPEN', 'Finish or cancel your existing order first.', 409)

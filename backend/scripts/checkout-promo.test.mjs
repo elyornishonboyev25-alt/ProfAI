@@ -23,6 +23,7 @@ let spin = null, orders = [], subscriptions = []
 prisma.telegramLink.findUnique = async () => null
 prisma.wheelSpin.findFirst = async () => spin
 const tx = {
+  botOrder: { count: async () => 0 },
   premiumEvent: { create: async ({ data }) => data },
   $queryRaw: async () => [],
   paymentRequest: {
@@ -34,7 +35,7 @@ const tx = {
     findUnique: async () => subscriptions[0] ?? null,
     upsert: async ({ create, update }) => { if (subscriptions.length) Object.assign(subscriptions[0], update); else subscriptions.push(create) },
   },
-  wheelSpin: { updateMany: async () => ({ count: 1 }) },
+  wheelSpin: { findUnique: async () => spin, updateMany: async () => ({ count: 1 }) },
 }
 prisma.$transaction = async work => work(tx)
 prisma.paymentRequest.updateMany = tx.paymentRequest.updateMany

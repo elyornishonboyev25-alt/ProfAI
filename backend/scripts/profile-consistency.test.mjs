@@ -26,6 +26,8 @@ const assessments = [assessment('writing', 'IELTS_WRITING', 6, 9), assessment('s
 let failHistory = false
 const events = [{ userId: user.id, source: 'DAILY_LOGIN', earnedAt: now, amount: 761 }]
 const prisma = {
+  botClass: { findMany: async () => [] },
+  botEnrollment: { findMany: async () => [], updateMany: async () => ({ count: 0 }) },
   user: { findFirst: async () => user, findUnique: async () => user, findMany: async () => [user] },
   testAttempt: { findMany: async () => [...native] },
   assessmentResult: {

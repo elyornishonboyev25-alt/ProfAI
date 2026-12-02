@@ -11,6 +11,9 @@ process.env.REFRESH_TOKEN_SECRET = 'gemini-live-test-refresh-secret-only'
 for (const key of ['GEMINI_API_KEY', 'GEMINI_API_KEY_2', 'GEMINI_API_KEY_3', 'GEMINI_API_KEY_4', 'GEMINI_API_KEY_5', 'OPENAI_API_KEY']) process.env[key] = ''
 const { env } = await import('../dist/config/env.js')
 const { prisma } = await import('../dist/lib/prisma.js')
+prisma.botEnrollment.findMany = async () => []
+prisma.botEnrollment.updateMany = async () => ({ count: 0 })
+prisma.botClass.findMany = async () => []
 prisma.accountLearningData.findMany = async () => []
 prisma.novaSkillEvidence.findMany = async () => []
 prisma.novaSessionDiagnostics.upsert = async () => ({})
@@ -31,6 +34,7 @@ prisma.voiceAllowanceSession.findFirst = async ({ where }) => [...reservations.v
 prisma.voiceAllowanceSession.create = async ({ data }) => { const row = { ...data, ...(fixtureWindowMs ? { expiresAt: new Date(Date.now() + fixtureWindowMs) } : {}), endedAt: null }; reservations.set(row.id, row); return row }
 prisma.voiceAllowanceSession.update = async ({ where, data }) => Object.assign(reservations.get(where.id), data)
 const tx = {
+  botEnrollment: { findMany: async () => [] },
   $queryRaw: async () => [],
   user: { findUniqueOrThrow: async () => ({ role: 'ADMIN', email: 'fixture@example.invalid', nickname: null }) },
   premiumGrant: { findUnique: async () => null }, billingSubscription: { findMany: async () => [] },

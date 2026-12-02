@@ -44,6 +44,7 @@ function remove(modelName, row) {
   rows[modelName] = rows[modelName].filter(candidate => candidate !== row)
 }
 const prisma = Object.fromEntries(models.map(model => [names.get(model.name), {
+  findUniqueOrThrow: async ({ where }) => { const row = rows[model.name].find(row => matches(row, where)); assert.ok(row, model.name); return row },
   findUnique: async ({ where }) => rows[model.name].find(row => matches(row, where)) ?? null,
   findMany: async ({ where }) => rows[model.name].filter(row => matches(row, where)),
   findFirst: async ({ where }) => rows[model.name].filter(row => matches(row, where)).at(-1) ?? null,
@@ -177,7 +178,7 @@ try {
   assert.equal((await call('/account', 'DELETE', { email, confirmation: 'DELETE' })).status, 401)
   assert.equal((await call('/verification/request', 'POST', { email, purpose: 'REGISTER' }, null)).status, 202)
   const registered = await call('/email/register', 'POST', { email, verificationCode: sentCode }, null)
-  assert.equal(registered.status, 201)
+  assert.equal(registered.status, 201, JSON.stringify(registered.body))
   assert.notEqual(registered.body.user.id, owner.id)
   assert.equal(registered.body.user.xp, 0)
   assert.equal(registered.body.user.level, 1)

@@ -9,7 +9,7 @@ import '@/styles/spin-wheel.css'
 
 type Lang = 'uz' | 'ru' | 'en'
 type Spin = { percent: number; expiresAt: string; used: boolean; active: boolean }
-type WheelState = { subscribed: boolean | null; linked: boolean; channelUrl: string; segments: number[]; spin: Spin | null; language?: Lang; test?: boolean }
+type WheelState = { subscribed: boolean | null; linked: boolean; botUsername?: string; channelUrl: string; segments: number[]; spin: Spin | null; language?: Lang; test?: boolean }
 type Phase = 'idle' | 'windup' | 'spinning' | 'settled'
 
 const DEFAULT_SEGMENTS = [50, 10, 15, 5, 25, 15, 20, 10]
@@ -17,8 +17,8 @@ const PRIZES = [50, 25, 20, 15, 10, 5]
 const SPIN_MS = 6400
 const WINDUP_DEG = 16
 const BULBS = 20
-const SITE = typeof window === 'undefined' ? '' : window.location.origin
 const MUTE_KEY = 'ivygoo-wheel-muted'
+const CLASS_ID = typeof window === 'undefined' ? '' : new URLSearchParams(window.location.search).get('class') ?? ''
 const RUSSIAN_SPEAKING = ['ru', 'uk', 'be', 'kk', 'ky', 'tg', 'tk', 'az', 'hy']
 // Local development can preview the wheel without Telegram at /spin?demo
 const DEMO = import.meta.env.DEV && typeof window !== 'undefined' && new URLSearchParams(window.location.search).has('demo')
@@ -338,10 +338,10 @@ export default function SpinWheel() {
         <p className="spin-result-note">{t('Test rejimi: natija saqlanmaydi, chegirma berilmaydi.', 'Тестовый режим: результат не сохраняется, скидка не выдаётся.', 'Test mode: nothing is saved and no discount is given.')}</p>
       </> : result.active ? <>
         {countdown && <span className="spin-timer"><i />{t('Amal qiladi', 'Действует', 'Valid for')} <b>{countdown.label}</b></span>}
-        <button type="button" className="spin-primary" onClick={() => app.openLink(`${SITE}/premium`)}>{t('Chegirma bilan olish', 'Купить со скидкой', 'Buy with discount')}</button>
-        <p className="spin-result-note">{state?.linked
-          ? t('Chegirma saytda avtomatik qo‘llanadi. Taymer tugashidan oldin to‘lang.', 'Скидка применится на сайте автоматически. Оплатите до конца таймера.', 'The discount applies on the website automatically. Pay before the timer ends.')
-          : t('Saytda shu Telegram ulangan hisob bilan kiring — chegirma avtomatik qo‘llanadi.', 'Войдите на сайте в аккаунт, привязанный к этому Telegram, — скидка применится сама.', 'Sign in on the website with the account linked to this Telegram — the discount applies automatically.')}</p>
+        <button type="button" className="spin-primary" onClick={() => app.openTelegramLink(`https://t.me/${state?.botUsername ?? 'IvyGoo_bot'}?start=${CLASS_ID ? `clsview_${encodeURIComponent(CLASS_ID)}` : 'personal'}`)}>{CLASS_ID ? t('Class hisobiga qo‘llash', 'Применить к счёту класса', 'Apply to class invoice') : t('Chegirma bilan olish', 'Купить со скидкой', 'Buy with discount')}</button>
+        <p className="spin-result-note">{CLASS_ID
+          ? t('Ustoz yutgan bitta chegirma butun class hisobiga qo‘llanadi. Botga qaytib hisobni yangilang.', 'Одна скидка преподавателя применяется ко всему счёту класса. Вернитесь в бот и обновите счёт.', 'One teacher discount applies to the entire class invoice. Return to the bot and refresh the invoice.')
+          : t('Botga qayting, Gmail va tarifingizni tanlang. Chegirma hisobga avtomatik qo‘llanadi.', 'Вернитесь в бот, укажите Gmail и тариф. Скидка применится к счёту автоматически.', 'Return to the bot and choose your Gmail and plan. The discount applies to your invoice automatically.')}</p>
       </> : <p className="spin-result-note">{result.used ? t('Bu chegirmadan foydalangansiz. Rahmat!', 'Вы уже воспользовались этой скидкой. Спасибо!', 'You have already used this discount. Thank you!') : t('Chegirma muddati tugagan. Barabanni har kim bir marta aylantiradi.', 'Срок скидки истёк. Крутить можно один раз.', 'This discount has expired. Everyone spins once.')}</p>}
     </section>}
 

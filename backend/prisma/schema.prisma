@@ -188,6 +188,7 @@ model User {
   promoCode                           PromoCode?
   campaignRedemptions                 CampaignRedemption[]
   wheelSpin                           WheelSpin?
+  botEnrollments                      BotEnrollment[]
   featureUsage                        FeatureUsage[]
   resourceUnlocks                     ResourceUnlock[]
   voiceSessions                       VoiceAllowanceSession[]
@@ -1351,8 +1352,8 @@ model TelegramLink {
   userId      String    @id
   chatId      String    @unique
   username    String?
-  dailyWord   Boolean   @default(true)
-  streakAlert Boolean   @default(true)
+  dailyWord   Boolean   @default(false)
+  streakAlert Boolean   @default(false)
   lastWordAt  DateTime?
   lastAlertAt DateTime?
   linkedAt    DateTime  @default(now())
@@ -1507,6 +1508,117 @@ model TelegramChat {
   language  String
   manual    Boolean  @default(false)
   updatedAt DateTime @updatedAt
+}
+
+// Telegram classrooms use verified site emails, never a typed email to link a Telegram account.
+model BotClass {
+  id              String          @id @default(cuid())
+  name            String
+  ownerTelegramId String
+  ownerEmail      String?
+  plan            String          @default("PRO")
+  inviteCode      String          @unique
+  siteCenterId    String?         @unique
+  siteGroupId     String?
+  createdAt       DateTime        @default(now())
+  updatedAt       DateTime        @updatedAt
+  enrollments     BotEnrollment[]
+  orders          BotOrder[]
+
+  @@index([ownerTelegramId, createdAt])
+  @@index([ownerEmail])
+}
+
+model BotEnrollment {
+  id          String        @id @default(cuid())
+  classId     String?
+  email       String
+  userId      String?
+  telegramId  String
+  isTeacher   Boolean       @default(false)
+  status      String        @default("PENDING")
+  plan        String        @default("PRO")
+  startsAt    DateTime?
+  paidUntil   DateTime?
+  replacedBy  String?
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+  classroom   BotClass?     @relation(fields: [classId], references: [id], onDelete: Restrict)
+  user        User?         @relation(fields: [userId], references: [id], onDelete: SetNull)
+  orderItems  BotOrderItem[]
+
+  @@unique([classId, email])
+  @@unique([classId, telegramId])
+  @@index([email, status, paidUntil])
+  @@index([telegramId])
+  @@index([userId])
+}
+
+model BotSession {
+  chatId    String   @id
+  step      String
+  reference String?
+  expiresAt DateTime
+}
+
+model BotEmailVerification {
+  chatId    String   @id
+  email     String
+  step      String
+  reference String?
+  codeHash  String
+  attempts  Int      @default(0)
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+
+  @@index([email, createdAt])
+}
+
+model BotOrder {
+  id              String         @id
+  classId         String?
+  payerTelegramId String
+  status          String         @default("PENDING")
+  amountUsd       Int
+  amountUzs       Int
+  discountPercent Int            @default(0)
+  wheelSpinId     String?
+  expiresAt       DateTime
+  providerId      String?        @unique
+  preparedAt      DateTime?
+  paidAt          DateTime?
+  payerNotifiedAt DateTime?
+  notifiedAt      DateTime?
+  createdAt       DateTime       @default(now())
+  classroom       BotClass?      @relation(fields: [classId], references: [id], onDelete: Restrict)
+  items           BotOrderItem[]
+
+  @@index([payerTelegramId, status])
+  @@index([wheelSpinId, status])
+}
+
+model BotOrderItem {
+  id           String        @id @default(cuid())
+  orderId      String
+  enrollmentId String
+  email        String
+  plan         String
+  amountUsd    Int
+  notifiedAt   DateTime?
+  order        BotOrder      @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  enrollment   BotEnrollment @relation(fields: [enrollmentId], references: [id], onDelete: Restrict)
+
+  @@unique([orderId, enrollmentId])
+  @@index([enrollmentId])
+}
+
+// One requested notification when Click becomes available; never a broadcast list.
+model BotCheckoutIntent {
+  id              String   @id
+  classId         String?
+  payerTelegramId String
+  notifiedAt      DateTime?
+  createdAt       DateTime @default(now())
 }
 
 // Learners discuss a specific mock test after finishing it (result page Discussion tab).

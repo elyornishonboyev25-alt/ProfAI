@@ -5,6 +5,7 @@ import { isPremiumUser } from '../utils/premium.js'
 export const ownerPremiumSelect = {
   id: true, fullName: true, email: true, nickname: true, role: true, createdAt: true,
   billingSubscriptions: { select: { audience: true, plan: true, startsAt: true, expiresAt: true } },
+  botEnrollments: { where: { status: 'ACTIVE' }, select: { plan: true, startsAt: true, paidUntil: true } },
   premiumGrant: true,
   premiumEvents: { orderBy: { createdAt: 'desc' } },
   launchGift: true,
@@ -65,7 +66,9 @@ export function ownerPremiumSummary(user: OwnerUser, actors: Map<string, Actor>,
       .sort((a, b) => a.createdAt.getTime() - b.createdAt.getTime())[0]
     if (revocation && (!event.expiresAt || event.expiresAt > revocation.createdAt)) event.revokedAt = revocation.createdAt
   }
-  const subscriptions = user.billingSubscriptions ?? []
+  const botSubscriptions = (user.botEnrollments ?? []).filter(seat => seat.startsAt && seat.paidUntil)
+    .map(seat => ({ audience: seat.plan, plan: `${seat.plan}_1`, startsAt: seat.startsAt!, expiresAt: seat.paidUntil! }))
+  const subscriptions = [...(user.billingSubscriptions ?? []), ...botSubscriptions]
   const access = resolveAccountAccess(grant, isPremiumUser(user), subscriptions, now)
   const periods = [
     ...(grant && !grant.plan.startsWith('TRIAL_') ? [grant] : []), ...subscriptions,

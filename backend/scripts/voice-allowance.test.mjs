@@ -16,6 +16,7 @@ const matches = (row, where) => row.userId === where.userId && (!where.id || row
   && (!where.clientId || row.clientId === where.clientId)
   && (!where.leaseExpiresAt?.gt || row.leaseExpiresAt > where.leaseExpiresAt.gt)
 const tx = {
+  botEnrollment: { findMany: async () => [] },
   $queryRaw: async () => [],
   user: { findUniqueOrThrow: async () => ({ role: 'USER', email: 'voice@example.com' }) },
   premiumGrant: { findUnique: async () => null },
@@ -35,7 +36,7 @@ const tx = {
     updateMany: async ({ where, data }) => { const rows = state.sessions.filter(row => matches(row, where)); rows.forEach(row => Object.assign(row, data)); return { count: rows.length } },
   },
 }
-for (const name of ['user', 'premiumGrant', 'billingSubscription', 'featureUsage', 'voiceAllowanceSession']) Object.assign(prisma[name], tx[name])
+for (const name of ['botEnrollment', 'user', 'premiumGrant', 'billingSubscription', 'featureUsage', 'voiceAllowanceSession']) Object.assign(prisma[name], tx[name])
 let queue = Promise.resolve()
 prisma.$transaction = work => { const result = queue.then(() => work(tx)); queue = result.catch(() => {}); return result }
 const at = new Date('2026-10-15T12:00:00Z')

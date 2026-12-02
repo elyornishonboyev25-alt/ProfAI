@@ -86,7 +86,7 @@ test('every account starts on the permanent Free plan; retired trials no longer 
   assert.equal(describeAccess(trial).tier, 'FREE')
   assert.equal(describeAccess(trial).active, false)
 })
-test('Free access allows IELTS first five and SAT Full Mock 1–25 without attempt quotas', async () => {
+test('Free access allows IELTS first five, SAT Full Mock 1–25 and all three December predictions without attempt quotas', async () => {
   reset()
   for (let i = 1; i <= 5; i++) {
     for (const [skill, id] of [['reading', `reading-roadmap-full-${i}`], ['listening', `ielts-listening-${i}`], ['writing', `writing-full-${i}`], ['speaking', `speaking-full-${i}`], ['sat', String(i)]]) {
@@ -98,7 +98,7 @@ test('Free access allows IELTS first five and SAT Full Mock 1–25 without attem
     await unlockResource('u', 'mock', `mock:ielts:full-mock-${i}`)
     await unlockResource('u', 'mock', `mock:sat:${i}`)
   }
-  for (let i = 6; i <= 25; i++) {
+  for (const i of [...Array.from({ length: 20 }, (_, index) => index + 6), 41, 42, 43]) {
     for (const [feature, resource] of [['mock', `mock:sat:${i}`], ['test', `test:sat:${i}`], ['test', `test:sat:${i}:math`], ['test', `test:sat:${i}:reading-writing`]]) {
       assert.equal((await accessStatus('u', feature, resource)).unlocked, true)
       await unlockResource('u', feature, resource)
@@ -106,8 +106,8 @@ test('Free access allows IELTS first five and SAT Full Mock 1–25 without attem
     }
   }
   state.unlocks.push('test:listening:ielts-listening-6')
-  for (const resource of ['test:reading:reading-roadmap-full-6', 'test:listening:ielts-listening-6', 'test:writing:writing-full-6', 'test:speaking:speaking-full-6', 'test:sat:26:math', 'test:sat:26:reading-writing', 'test:sat:41', 'test:sat:0', 'test:sat:01', 'test:sat:25a']) await assert.rejects(unlockResource('u', 'test', resource), e => e.code === 'PREMIUM_REQUIRED')
-  for (const resource of ['mock:ielts:full-mock-6', 'mock:sat:26', 'mock:sat:41', 'mock:sat:0', 'mock:sat:01', 'mock:sat:25a']) await assert.rejects(unlockResource('u', 'mock', resource), e => e.code === 'PREMIUM_REQUIRED')
+  for (const resource of ['test:reading:reading-roadmap-full-6', 'test:listening:ielts-listening-6', 'test:writing:writing-full-6', 'test:speaking:speaking-full-6', 'test:sat:26:math', 'test:sat:26:reading-writing', 'test:sat:44', 'test:sat:0', 'test:sat:01', 'test:sat:25a', 'test:sat:041']) await assert.rejects(unlockResource('u', 'test', resource), e => e.code === 'PREMIUM_REQUIRED')
+  for (const resource of ['mock:ielts:full-mock-6', 'mock:sat:26', 'mock:sat:44', 'mock:sat:0', 'mock:sat:01', 'mock:sat:25a', 'mock:sat:041']) await assert.rejects(unlockResource('u', 'mock', resource), e => e.code === 'PREMIUM_REQUIRED')
   assert.deepEqual(state.usage, {}, 'catalog practice does not spend a monthly attempt quota')
   await unlockResource('u', 'podcast', 'podcast:abcdefghijk')
   await unlockResource('u', 'shadowing', 'shadowing:abcdefghijk')

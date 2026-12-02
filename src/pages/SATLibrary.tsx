@@ -31,7 +31,7 @@ export default function SATLibrary() {
   const accountRevision = useAccountDataRevision()
   const [query, setQuery] = useState('')
   const [status, setStatus] = useState<Status>('all')
-  const [sort, setSort] = useState('newest')
+  const [sort, setSort] = useState('title')
   const [extra, setExtra] = useState(false)
   const [difficulty, setDifficulty] = useState('all')
   const [bookmarkedOnly, setBookmarkedOnly] = useState(false)

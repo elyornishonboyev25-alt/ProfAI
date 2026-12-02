@@ -1,6 +1,8 @@
 /** Free catalog entries by stable ID. These are not attempt quotas. */
 export const FREE_CATALOG_SIZE = 5
 export const FREE_SAT_CATALOG_SIZE = 25
+// Stable internal IDs of December Prediction 1–3, separate from Full Mock numbers.
+export const FREE_SAT_PREDICTION_IDS: readonly string[] = ['41', '42', '43']
 export type StudySkill = 'reading' | 'listening' | 'writing' | 'speaking'
 export const FREE_STUDY_IDS: Record<StudySkill, readonly string[]> = {
   reading: Array.from({ length: 5 }, (_, i) => `reading-roadmap-full-${i + 1}`),
@@ -10,7 +12,7 @@ export const FREE_STUDY_IDS: Record<StudySkill, readonly string[]> = {
 }
 
 function isFreeSatId(id: string): boolean {
-  return /^[1-9]\d*$/.test(id) && Number(id) <= FREE_SAT_CATALOG_SIZE
+  return /^[1-9]\d*$/.test(id) && (Number(id) <= FREE_SAT_CATALOG_SIZE || FREE_SAT_PREDICTION_IDS.includes(id))
 }
 
 export function isFreeStudyResource(resource: string): boolean {

@@ -1,4 +1,5 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import { useShallow } from 'zustand/react/shallow'
 import { useAuthStore } from '@/store/authStore'
 import { useBillingStore } from './store'
 import type { AccessEntitlement } from '../../../backend/src/utils/accessEntitlement'
@@ -10,16 +11,28 @@ export function currentAccess(access: AccessEntitlement | undefined, now = Date.
     daysRemaining: access.kind === 'TRIAL' && end !== null ? Math.max(0, Math.ceil((end - now) / 86400000)) : access.daysRemaining }
 }
 export function useAccountAccess() {
-  const user = useAuthStore(state => state.user)
-  const { wallet, userId, refresh } = useBillingStore()
+  const owner = useAuthStore(state => state.user?.id)
+  const fallback = useAuthStore(useShallow(state => state.user?.access))
+  const walletAccess = useBillingStore(useShallow(state => state.userId === owner ? state.wallet?.access : undefined))
+  const refresh = useBillingStore(state => state.refresh)
+  const access = walletAccess ?? fallback
+  const latestAccess = useRef(access)
+  latestAccess.current = access
   const [now, setNow] = useState(Date.now())
   useEffect(() => {
-    if (!user) return
+    if (!owner) return
     void refresh()
-    const timer = window.setInterval(() => { setNow(Date.now()); void refresh() }, 60000)
+    const timer = window.setInterval(() => {
+      const at = Date.now()
+      setNow(previous => {
+        const before = currentAccess(latestAccess.current, previous)
+        const after = currentAccess(latestAccess.current, at)
+        return before?.active === after?.active && before?.daysRemaining === after?.daysRemaining ? previous : at
+      })
+      void refresh()
+    }, 60000)
     return () => window.clearInterval(timer)
-  }, [user?.id, refresh])
-  const access = userId === user?.id && wallet?.access ? wallet.access : user?.access
+  }, [owner, refresh])
   useEffect(() => {
     if (!access?.active || !access.expiresAt) return
     const remaining = new Date(access.expiresAt).getTime() - Date.now()

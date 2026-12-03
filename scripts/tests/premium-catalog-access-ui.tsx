@@ -8,6 +8,7 @@ import BillingBoundary from '@/features/billing/BillingBoundary'
 import UsageBalance from '@/features/billing/UsageBalance'
 import BillingNotice from '@/features/billing/BillingNotice'
 import SATLibrary from '@/pages/SATLibrary'
+import { CATALOG_BATCH_DELAY } from '@/components/catalog/ProgressiveCatalog'
 import { getIeltsFullTestCatalog, getIeltsReadingUnifiedCatalog } from '@/utils/ieltsTrackCatalog'
 import { getWritingFullTestCatalog } from '@/data/writingTestData'
 import { getIeltsSpeakingFullMockCatalog } from '@/utils/ieltsSpeakingCatalog'
@@ -102,7 +103,7 @@ export async function run() {
         const more = element.querySelector<HTMLButtonElement>('[data-catalog-sentinel] button')
         if (!more) return
         await act(async () => more.click())
-        await act(async () => { await new Promise(resolve => setTimeout(resolve, 350)) })
+        await act(async () => { await new Promise(resolve => setTimeout(resolve, CATALOG_BATCH_DELAY + 30)) })
       }
       assert.fail('Catalog pagination must finish')
     }

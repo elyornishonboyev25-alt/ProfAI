@@ -23,9 +23,18 @@ export const useBillingStore = create<BillingState>((set, get) => ({ userId: nul
         const currentUser = useAuthStore.getState().user
         if (currentUser?.id === userId) {
           set({ wallet, userId, loading: false, error: '' })
-          if (wallet.access) useAuthStore.setState({ user: { ...currentUser, access: wallet.access,
-            premium: wallet.access.active && wallet.access.kind !== 'TRIAL', premiumExpiresAt: wallet.access.kind === 'TRIAL' ? null : wallet.access.expiresAt,
-            canJoinClass: wallet.canJoinClass, canCreateClass: wallet.canCreateClass } })
+          if (wallet.access) {
+            const premium = wallet.access.active && wallet.access.kind !== 'TRIAL'
+            const premiumExpiresAt = wallet.access.kind === 'TRIAL' ? null : wallet.access.expiresAt
+            // An unchanged background response must not replace the user and
+            // force every route and catalog card to render again.
+            if (JSON.stringify(currentUser.access) !== JSON.stringify(wallet.access) ||
+              currentUser.premium !== premium || currentUser.premiumExpiresAt !== premiumExpiresAt ||
+              currentUser.canJoinClass !== wallet.canJoinClass || currentUser.canCreateClass !== wallet.canCreateClass) {
+              useAuthStore.setState({ user: { ...currentUser, access: wallet.access,
+                premium, premiumExpiresAt, canJoinClass: wallet.canJoinClass, canCreateClass: wallet.canCreateClass } })
+            }
+          }
         }
       } catch (error) {
         if (useAuthStore.getState().user?.id === userId) set({ loading: false, error: error instanceof Error ? error.message : 'Could not load your plan.' })

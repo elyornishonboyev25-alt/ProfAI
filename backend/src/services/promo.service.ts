@@ -2,7 +2,7 @@ import crypto from 'node:crypto'
 import { env } from '../config/env.js'
 import { prisma } from '../lib/prisma.js'
 import { claimReferral, grantAccessDays, normalizeReferralCode } from './referral.service.js'
-import { CAMPAIGN_PROMO_CODE, redeemCampaignPromo, type CampaignRedeemResult } from './campaignPromo.service.js'
+import { CAMPAIGN_PROMOS, redeemCampaignPromo, type CampaignRedeemResult } from './campaignPromo.service.js'
 
 const PROMO_ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'
 const PROMO_PREFIX = 'IVY'
@@ -43,7 +43,8 @@ export type RedeemResult =
 export async function redeemCode(userId: string, rawCode: string): Promise<RedeemResult> {
   const normalized = normalizePromoCode(rawCode)
   if (normalized.length < 4) return { ok: false, code: 'INVALID_CODE' }
-  if (normalized === CAMPAIGN_PROMO_CODE) return redeemCampaignPromo(userId)
+  const campaign = CAMPAIGN_PROMOS.find(promo => normalizePromoCode(promo.code) === normalized)
+  if (campaign) return redeemCampaignPromo(userId, campaign)
 
   const promo = await prisma.promoCode.findUnique({ where: { code: normalized } })
   if (promo) {

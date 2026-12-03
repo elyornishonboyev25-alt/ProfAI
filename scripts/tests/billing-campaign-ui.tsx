@@ -14,19 +14,19 @@ export async function run() {
   const previousUser = useAuthStore.getState().user
   const previousGet = apiClient.get, previousPost = apiClient.post
   let afterLaunchGift = true, deferred = true, alreadyUsed = false, refreshes = 0
-  let kind = 'CAMPAIGN'
+  let kind = 'CAMPAIGN', months = 3
   const requests: Array<{ path: string; body: unknown }> = []
   useAuthStore.setState({ user: { id: 'campaign-ui', email: 'campaign@example.com', fullName: 'Campaign', role: 'USER' } as NonNullable<typeof previousUser> })
   apiClient.get = async <T,>() => ({ telegramEnabled: true, botUsername: 'IvyGoo_bot', channelUrl: 'https://t.me/IvyGoo' }) as T
   apiClient.post = async <T,>(path: string, body?: unknown) => {
     requests.push({ path, body })
     if (alreadyUsed) throw new ApiError('Already used', 409, 'ALREADY_USED')
-    return { kind, months: 3, days: 3, deferred, afterLaunchGift, startsAt: '2026-11-30T10:00:00.000Z', expiresAt: '2027-02-28T10:00:00.000Z' } as T
+    return { kind, months, days: 3, deferred, afterLaunchGift, startsAt: '2026-11-30T10:00:00.000Z', expiresAt: '2027-02-28T10:00:00.000Z' } as T
   }
-  const enter = async () => {
+  const enter = async (code = 'Firdavss7') => {
     await act(async () => {
       const input = element.querySelector<HTMLInputElement>('#promo-code-input')!
-      Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')!.set!.call(input, 'Firdavss7')
+      Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')!.set!.call(input, code)
       input.dispatchEvent(new Event('input', { bubbles: true }))
     })
     await act(async () => { element.querySelector('form')!.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true })) })
@@ -82,7 +82,34 @@ export async function run() {
     captureReferralFromUrl()
     await claimPendingReferral()
     assert.deepEqual(requests.at(-1), { path: '/promo/redeem', body: { code: 'FRIENDCODE' } })
-    console.log('PASS: deferred and immediate campaign messages, three languages, existing code messages, duplicate handling and signup links')
+    months = 1; afterLaunchGift = false; deferred = false
+    await act(async () => { await i18n.changeLanguage('uz') })
+    await enter('Tutor_Juraev')
+    assert.deepEqual(requests.at(-1), { path: '/promo/redeem', body: { code: 'TUTOR_JURAEV' } })
+    assert.match(message(), /1 oylik PRO faollashtirildi/)
+    assert.doesNotMatch(message(), /3 oylik/)
+    deferred = true
+    await enter('tutor_juraev')
+    assert.match(message(), /joriy obunangiz tugagach, yana 1 oylik PRO boshlanadi/)
+
+    for (const parameter of ['promo', 'ref']) {
+      window.history.replaceState({}, '', `/register?${parameter}=Tutor_Juraev`)
+      captureReferralFromUrl()
+      assert.equal(localStorage.getItem('profai-referral-code'), 'TUTOR_JURAEV')
+      const before = requests.length
+      await claimPendingReferral()
+      assert.equal(requests.length, before + 1)
+      assert.deepEqual(requests.at(-1), { path: '/promo/redeem', body: { code: 'TUTOR_JURAEV' } })
+      assert.equal(localStorage.getItem('profai-referral-code'), null)
+      await claimPendingReferral()
+      assert.equal(requests.length, before + 1, 'the stored code is only submitted once')
+    }
+    window.history.replaceState({}, '', '/register')
+    captureReferralFromUrl()
+    const before = requests.length
+    await claimPendingReferral()
+    assert.equal(requests.length, before, 'signup without a code never requests a reward')
+    console.log('PASS: one- and three-month campaigns, three languages, existing code messages, duplicate handling and signup links')
   } finally {
     await act(async () => root.unmount())
     apiClient.get = previousGet; apiClient.post = previousPost

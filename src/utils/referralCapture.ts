@@ -1,5 +1,5 @@
 const STORAGE_KEY = 'profai-referral-code'
-const CODE_PATTERN = /^[A-Za-z0-9]{4,32}$/
+const CODE_PATTERN = /^[A-Za-z0-9_]{4,32}$/
 
 function read(): string | null {
   try {

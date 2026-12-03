@@ -21,7 +21,7 @@ export default function PromoCode({ wheel, onRedeemed }: { wheel: WheelDiscountS
   const navigate = useNavigate()
   const [params] = useSearchParams()
   const user = useAuthStore(state => state.user)
-  const [code, setCode] = useState((params.get('promo') ?? params.get('ref') ?? '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 24))
+  const [code, setCode] = useState((params.get('promo') ?? params.get('ref') ?? '').toUpperCase().replace(/[^A-Z0-9_]/g, '').slice(0, 24))
   const [status, setStatus] = useState<PromoStatus | null>(null)
   const [busy, setBusy] = useState<'apply' | 'bot' | null>(null)
   const [outcome, setOutcome] = useState<Outcome | null>(null)
@@ -135,7 +135,7 @@ export default function PromoCode({ wheel, onRedeemed }: { wheel: WheelDiscountS
         <form className="promo-form" onSubmit={event => void apply(event)}>
           <label htmlFor="promo-code-input" className="sr-only">{text('Code', 'Kod', 'Код')}</label>
           <div className="promo-input-row">
-            <input id="promo-code-input" value={code} onChange={event => { setCode(event.target.value.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 24)); setOutcome(null) }}
+            <input id="promo-code-input" value={code} onChange={event => { setCode(event.target.value.toUpperCase().replace(/[^A-Z0-9_]/g, '').slice(0, 24)); setOutcome(null) }}
               placeholder="ABCD2345" autoComplete="off" autoCapitalize="characters" spellCheck={false} maxLength={24} />
             <button type="submit" className="billing-primary" disabled={busy !== null || code.length < 3}>
               {busy === 'apply' ? <Loader2 size={16} className="animate-spin" /> : <BadgeCheck size={16} />}{text('Apply', 'Qo‘llash', 'Применить')}

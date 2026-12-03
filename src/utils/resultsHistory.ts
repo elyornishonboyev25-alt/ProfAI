@@ -53,6 +53,7 @@ export type ResultRecord = {
   sourceKey?: string
   exam: ResultExam
   skill: ResultSkill
+  satSection?: 'math' | 'reading-writing' | 'full'
   skillLabel: string
   title: string
   completedAt: number
@@ -215,6 +216,7 @@ function satRecords(): UnsequencedRecord[] {
         sourceKey: `sat-${test.id}-${endedAt}`,
         exam: 'SAT' as const,
         skill: 'sat' as const,
+        satSection: onlyMath ? 'math' as const : onlyReadingWriting ? 'reading-writing' as const : 'full' as const,
         skillLabel: isQuestionBank
           ? 'Question Bank'
           : onlyMath ? 'Math' : onlyReadingWriting ? 'Reading & Writing' : 'Full test',
@@ -269,6 +271,13 @@ function serverRecords(
             : lower.includes('speaking') ? 'speaking'
               : 'reading'
       const assessment = attempt.assessment
+      const satSection = exam !== 'SAT' ? undefined
+        : assessment?.skill === 'SAT_MATH' ? 'math' as const
+          : assessment?.skill === 'SAT_READING_WRITING' ? 'reading-writing' as const
+            : assessment?.skill === 'SAT_OVERALL' || assessment?.maxScore === 1600 ? 'full' as const
+              : /\bmath\b/.test(lower) ? 'math' as const
+                : /reading|writing|\br&w\b/.test(lower) ? 'reading-writing' as const
+                  : /full|mock/.test(lower) ? 'full' as const : undefined
       const ratio = Math.min(1, Math.max(0, assessment ? assessment.score / assessment.maxScore : attempt.percentage / 100))
       const score = assessment ? {
         value: exam === 'IELTS' ? band(assessment.score) : String(assessment.score),
@@ -278,7 +287,8 @@ function serverRecords(
         id: `server-${attempt.id}`,
         exam,
         skill,
-        skillLabel: exam === 'SAT' ? 'Practice' : skill[0].toUpperCase() + skill.slice(1),
+        satSection,
+        skillLabel: exam === 'SAT' ? satSection === 'math' ? 'Math' : satSection === 'reading-writing' ? 'Reading & Writing' : satSection === 'full' ? 'Full test' : 'Practice' : skill[0].toUpperCase() + skill.slice(1),
         title,
         completedAt: timeOf(attempt.completedAt),
         durationSec: null,

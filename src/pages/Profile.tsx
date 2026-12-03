@@ -14,7 +14,6 @@ import {
   Clock3,
   FileSearch,
   Headphones,
-  Layers3,
   Lock,
   Mic,
   PenLine,
@@ -41,18 +40,7 @@ import { ACCOUNT_DATA_EVENT } from '@/utils/accountStorage'
 import { getSATReviewTests } from '@/features/sat/catalog'
 import { loadSATAttempt } from '@/features/sat/attemptStorage'
 import '@/styles/my-results.css'
-
-type FilterKey = 'all' | ResultSkill
-
-const SKILL_FILTERS: Array<{ key: FilterKey; exam: string; label: string; icon: typeof BookOpen }> = [
-  { key: 'all', exam: 'IELTS + SAT', label: 'All results', icon: Layers3 },
-  { key: 'reading', exam: 'IELTS', label: 'Reading', icon: BookOpen },
-  { key: 'listening', exam: 'IELTS', label: 'Listening', icon: Headphones },
-  { key: 'writing', exam: 'IELTS', label: 'Writing', icon: PenLine },
-  { key: 'speaking', exam: 'IELTS', label: 'Speaking', icon: Mic },
-  { key: 'mock', exam: 'IELTS', label: 'Full mocks', icon: Trophy },
-  { key: 'sat', exam: 'SAT', label: 'Digital SAT', icon: Sigma },
-]
+import ResultFilters, { RESULT_FILTERS, matchesResultFilter, type ResultFilterKey } from '@/components/results/ResultFilters'
 
 const SKILL_ICONS: Record<ResultSkill, typeof BookOpen> = {
   reading: BookOpen,
@@ -100,7 +88,7 @@ export default function Profile() {
     () => (userId ? apiClient.get('/profile/overview') : Promise.resolve(null)),
     [userId],
   )
-  const [filter, setFilter] = useState<FilterKey>('all')
+  const [filter, setFilter] = useState<ResultFilterKey>('all')
   const [query, setQuery] = useState('')
   const [newestFirst, setNewestFirst] = useState(true)
   const [writingEntry, setWritingEntry] = useState<WritingAnalysisEntry | null>(null)
@@ -148,16 +136,10 @@ export default function Profile() {
   const bestSat = bestScore(satRecords.filter((record) => record.score?.label === 'SAT score'))
   const latest = records[records.length - 1] ?? null
 
-  const filterSummaries = useMemo(() => SKILL_FILTERS.map((item) => {
-    const matching = item.key === 'all' ? records : records.filter((record) => record.skill === item.key)
-    const lastScored = [...matching].reverse().find((record) => record.score)
-    return { ...item, count: matching.length, latestScore: item.key === 'all' ? null : lastScored?.score ?? null }
-  }), [records])
-
   const visible = useMemo(() => {
     const needle = query.trim().toLowerCase()
     const filtered = records.filter((record) => (
-      (filter === 'all' || record.skill === filter)
+      matchesResultFilter(record, filter)
       && (!needle || `${record.title} ${record.skillLabel} ${record.exam}`.toLowerCase().includes(needle))
     ))
     return newestFirst ? filtered.reverse() : filtered
@@ -284,32 +266,7 @@ export default function Profile() {
         ) : null}
 
         <Reveal className="mt-6">
-          <div className="mr-filters" role="tablist" aria-label={c('Filter results')}>
-            {filterSummaries.map((item) => {
-              const Icon = item.icon
-              const active = filter === item.key
-              return (
-                <button
-                  key={item.key}
-                  type="button"
-                  role="tab"
-                  aria-selected={active}
-                  className={`mr-glass mr-filter${active ? ' is-active' : ''}`}
-                  onClick={() => setFilter(item.key)}
-                >
-                  <span className="mr-filter-icon"><Icon aria-hidden="true" /></span>
-                  <span className="mr-filter-copy">
-                    <small>{item.exam}</small>
-                    <strong>{c(item.label)}</strong>
-                  </span>
-                  <span className="mr-filter-meta">
-                    <b>{item.count}</b>
-                    <small>{item.latestScore ? `${c('Latest')} ${item.latestScore.value}` : c(item.count === 1 ? 'result' : 'results')}</small>
-                  </span>
-                </button>
-              )
-            })}
-          </div>
+          <ResultFilters records={records} value={filter} onChange={setFilter} />
         </Reveal>
 
         <Reveal className="mt-6">
@@ -318,7 +275,7 @@ export default function Profile() {
               <div>
                 <p className="mr-eyebrow"><UiText text="Results history" /></p>
                 <h2 id="mr-list-title">
-                  {c(SKILL_FILTERS.find((item) => item.key === filter)?.label ?? 'All results')}
+                  {filter.startsWith('sat-') ? 'SAT · ' : !['all', 'ielts', 'sat'].includes(filter) ? 'IELTS · ' : ''}{c(RESULT_FILTERS.find((item) => item.key === filter)?.label ?? 'All results')}
                   <span>{visible.length}</span>
                 </h2>
               </div>

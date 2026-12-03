@@ -65,3 +65,43 @@
 html body .app-shell.app-shell .profai-dashboard #dashboardBars stop:first-child { stop-color: #183c70; }
 html body .app-shell.app-shell .profai-dashboard #dashboardBars stop:nth-child(2) { stop-color: #37659c; }
 html body .app-shell.app-shell .profai-dashboard #dashboardBars stop:last-child { stop-color: #9dbce6; }
+
+/* Size type against each card, keeping every metric on the same baseline. */
+html body .app-shell.app-shell .profai-dashboard .dashboard-study-main {
+  container: dashboard-study / inline-size;
+}
+html body .app-shell.app-shell .profai-dashboard .dashboard-stat-card {
+  min-width: 0;
+  container-type: inline-size;
+}
+html body .app-shell.app-shell .profai-dashboard .dashboard-stat-label {
+  height: 20px;
+  min-height: 20px;
+  margin-top: 8px;
+  font-size: clamp(10px, 9.5cqi, 13px);
+  line-height: 20px;
+  white-space: nowrap;
+}
+html body .app-shell.app-shell .profai-dashboard .dashboard-stat-value {
+  height: 36px;
+  margin-top: 3px;
+  font-size: clamp(18px, 22cqi, 32px);
+  line-height: 36px;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: normal;
+  white-space: nowrap;
+}
+html body .app-shell.app-shell .profai-dashboard .dashboard-stat-value-long {
+  font-size: clamp(15px, 17cqi, 24px);
+}
+html body .app-shell.app-shell .profai-dashboard .dashboard-stat-note {
+  margin-top: 4px;
+  font-size: clamp(8px, 6cqi, 10px);
+  line-height: 14px;
+  white-space: nowrap;
+}
+@container dashboard-study (max-width: 550px) {
+  html body .app-shell.app-shell .profai-dashboard .dashboard-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

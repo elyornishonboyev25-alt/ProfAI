@@ -50,6 +50,13 @@ export async function run() {
     assert.ok(hasActiveTest())
     assert.equal(await recoverFromStaleBuild(new Error('Failed to fetch dynamically imported module')), false)
     assert.equal(window.sessionStorage.getItem('profai:stale-build-recovery'), null, 'Deployment errors cannot start reload recovery during a test')
+    await act(async () => {
+      const input = container.querySelector<HTMLInputElement>('input:not([type="range"])')!
+      Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, 'value')!.set!.call(input, 'last edit before reload')
+      input.dispatchEvent(new window.Event('input', { bubbles: true }))
+      window.dispatchEvent(new window.Event('beforeunload'))
+      assert.equal(JSON.parse(storage.getItem(sessionKey)!).answers[fullReadingTest.sections[0].questions[0].id], 'last edit before reload', 'Unload includes the edit even before React commits')
+    })
     await unmount()
     assert.equal(hasActiveTest(), false, 'Unmount releases the deployment guard in StrictMode')
     storage.setItem('ielts_test_route_reading_random', sessionKey)
@@ -108,6 +115,13 @@ export async function run() {
     await mount(<IELTSWritingFullTestInterface fullTest={writing} onExit={() => {}} />)
     assert.equal(JSON.parse(storage.getItem(`${draftKey}:session`)!).deadline, deadline, 'Exam resume never extends the deadline')
     assert.equal(container.querySelector('textarea')?.value, 'Second task draft')
+    await act(async () => {
+      const textarea = container.querySelector('textarea')!
+      Object.getOwnPropertyDescriptor(window.HTMLTextAreaElement.prototype, 'value')!.set!.call(textarea, 'Last essay characters before refresh')
+      textarea.dispatchEvent(new window.Event('input', { bubbles: true }))
+      window.dispatchEvent(new window.Event('beforeunload'))
+      assert.equal(JSON.parse(storage.getItem(`${draftKey}:session`)!).answers[writing.tasks[1].id], 'Last essay characters before refresh', 'Writing flushes final characters without waiting for a commit')
+    })
     console.log('PASS: Writing resumes the active task, both drafts, bookmarks, practice/exam mode, and original deadline')
     await unmount()
     const test: TestDetails = { id: 'saved-server-test', slug: 'saved', title: 'Paper saved before a deployment', description: '', category: 'IELTS', difficulty: 'EASY', durationSec: 1800, premium: false, xpReward: null, subjects: [], questions: [{ id: 'q1', text: 'Saved question from the server', order: 1, weight: 1, options: [{ id: 'a1', text: 'Selected option', order: 1 }] }] }

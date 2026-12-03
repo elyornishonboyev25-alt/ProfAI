@@ -7,6 +7,8 @@ import i18n from '@/i18n'
 export async function run() {
   await i18n.changeLanguage('en')
   const originalObserver = globalThis.IntersectionObserver
+  const originalHeight = Object.getOwnPropertyDescriptor(HTMLElement.prototype, 'offsetHeight')!
+  Object.defineProperty(HTMLElement.prototype, 'offsetHeight', { configurable: true, get() { return this.matches('.tl-card') ? (this.dataset.card === '1' ? 700 : 340) : originalHeight.get!.call(this) } })
   const originalBounds = HTMLElement.prototype.getBoundingClientRect
   const originalScrollBy = window.scrollBy
   const originalMatchMedia = window.matchMedia
@@ -39,7 +41,7 @@ export async function run() {
   const render = async (key = 'all', values = items, columns = 3) => {
     await act(async () => root.render(<ProgressiveCatalog items={values} resetKey={key}>{shown => {
       cardRenders++
-      return <div className="tl-grid" style={{ gridTemplateColumns: Array(columns).fill('280px').join(' ') }}>{shown.map(value => <article data-card key={value}><CardBody value={value} /></article>)}</div>
+      return <div className="tl-grid" style={{ gridTemplateColumns: Array(columns).fill('280px').join(' ') }}>{shown.map(value => <article className="tl-card" data-card={value} key={value}><CardBody value={value} /></article>)}</div>
     }}</ProgressiveCatalog>))
   }
   const latestObserver = () => observers.filter(observer => observer.active).at(-1)!
@@ -66,6 +68,7 @@ export async function run() {
     assert.equal(element.querySelector('[data-catalog-stream]')?.getAttribute('aria-busy'), 'true')
     assert.match(element.querySelector('[role="status"]')?.textContent ?? '', /Loading tests/)
     assert.equal(element.querySelector('[data-catalog-skeleton]')?.getAttribute('aria-hidden'), 'true', 'Placeholder cards stay out of the accessibility tree')
+    assert.equal((element.querySelector('.catalog-skeleton-card') as HTMLElement).style.height, '340px', 'Skeleton uses the last row layout height, without inheriting a tall first card or a scaled visual rectangle')
     assert.equal(element.querySelectorAll('.catalog-skeleton-card').length, 6, 'The next two desktop rows have skeleton placeholders')
     assert.equal(element.querySelectorAll('.catalog-stream-spinner').length, 1, 'Loading uses one compact spinner')
     assert.equal(element.querySelectorAll('.catalog-stream-dots, .catalog-stream-status small').length, 0, 'The old loading capsule and counter are removed')
@@ -121,6 +124,7 @@ export async function run() {
     console.log('PASS: two measured rows, bounded loading under rapid scrolling, search cancellation, mobile batches, accessible scroll controls, reduced motion and cleanup')
   } finally {
     globalThis.IntersectionObserver = originalObserver
+    Object.defineProperty(HTMLElement.prototype, 'offsetHeight', originalHeight)
     HTMLElement.prototype.getBoundingClientRect = originalBounds
     window.scrollBy = originalScrollBy
     window.matchMedia = originalMatchMedia

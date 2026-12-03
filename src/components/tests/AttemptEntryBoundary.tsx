@@ -53,7 +53,7 @@ function EntryDecision({ exam, owner, children }: { exam: 'IELTS' | 'SAT'; owner
         navigate({ pathname: existing.pathname, search: existing.search }, { replace: true, state: { ...(existing.state as object ?? {}), resumeIntent: true, returnTo: location.pathname } })
       } else {
         setAccepted(true)
-        navigate({ pathname: location.pathname, search: location.search, hash: location.hash }, { replace: true, state: { ...(location.state as object ?? {}), resumeIntent: true } })
+        navigate({ pathname: existing.pathname, search: existing.search, hash: location.hash }, { replace: true, state: { ...(existing.state as object ?? {}), returnTo: route?.returnTo, resumeIntent: true } })
       }
     }}><Play size={17} />{text('Continue saved test', 'Saqlangan testni davom ettirish', 'Продолжить тест')}</button>
       <button type="button" className="flow-button" onClick={() => setConfirm(true)}><RotateCcw size={17} />{text('Start a new attempt', 'Yangidan boshlash', 'Начать заново')}</button>

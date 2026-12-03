@@ -45,7 +45,7 @@ export async function run() {
     assert.deepEqual(new Set(links().map(link => link.getAttribute('href'))), new Set([
       `/sat/mock/1/run${satRunSearch(full)}`, `/sat/mock/2/run${satRunSearch(math, 'math')}`, `/sat/mock/3/run${satRunSearch(reading, 'reading-writing')}`,
     ]))
-    assert.ok(container.querySelector('#sat-tab-in-process[aria-selected="true"]'), 'Saved tests have one dedicated In process section')
+    assert.ok(container.querySelector('section[aria-label="Unfinished SAT tests"]'), 'Saved tests have one dedicated In process section')
     await act(async () => links().find(link => link.getAttribute('href') === `/sat/mock/2/run${satRunSearch(math, 'math')}`)!.click())
     assert.equal(container.querySelector('[data-location]')!.textContent, `/sat/mock/2/run${satRunSearch(math, 'math')}`)
     assert.equal(loadSATAttempt(math.id)!.answers[math.modules[0].questions[0].id], '42')
@@ -65,8 +65,22 @@ export async function run() {
     assert.ok(loadSATAttempt(full.id), 'Removing one attempt preserves the others')
     await act(async () => useAuthStore.setState({ user: { id: 'another-sat-user' } as never }))
     assert.equal(links().length, 0, 'Other accounts cannot see the saved attempts')
+    saveSATAttempt(attempts[0], 'sat-resume-user')
+    assert.equal(loadSATAttempt(full.id), null, 'An exit checkpoint stays with its original owner after account switching')
     await act(async () => useAuthStore.setState({ user: { id: 'sat-resume-user' } as never }))
     assert.equal(links().length, 2, 'Returning to the owner restores their resume buttons')
+    const restart = container.querySelector<HTMLButtonElement>(`[aria-label="Start again: ${full.title}"]`)!
+    assert.ok(restart, 'Saved tests offer an explicit restart action')
+    await act(async () => restart.click())
+    const dialog = () => document.querySelector('[role="alertdialog"]')!
+    await act(async () => [...dialog().querySelectorAll<HTMLButtonElement>('button')].find(button => button.textContent === 'Cancel')!.click())
+    assert.ok(loadSATAttempt(full.id), 'Cancelling a restart keeps answers')
+    await act(async () => restart.click())
+    await act(async () => [...dialog().querySelectorAll<HTMLButtonElement>('button')].find(button => button.textContent === 'Start again')!.click())
+    await refresh()
+    assert.equal(loadSATAttempt(full.id), null, 'Confirmed restart removes only the unfinished attempt')
+    assert.match(container.querySelector('[data-location]')!.textContent!, /^\/mock\/sat\/1/)
+    assert.equal(loadSATAttempt(finished.testId)?.status, 'submitted', 'Completed results are preserved')
     console.log('SAT resume: empty state, active statuses, section URLs, saved progress, dismissal and account isolation passed.')
   } finally {
     window.confirm = originalConfirm

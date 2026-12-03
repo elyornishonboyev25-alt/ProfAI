@@ -11,6 +11,7 @@ import UiText from '@/components/common/UiText'
 import {
   useCallback,
   useEffect,
+  useLayoutEffect,
   useMemo,
   useRef,
   useState,
@@ -100,6 +101,7 @@ function SATMockRunContent() {
   const sectionQuery = section ? `?section=${section}` : diagnostic ? '?diagnostic=1' : ''
   const backPath = testReturnPath(location.state, section ? `/sat/${section}` : '/sat')
   const user = useAuthStore((state: AuthState) => state.user)
+  const owner = user?.id ?? 'guest'
   const updateUserProgress = useAuthStore((state: AuthState) => state.updateUserProgress)
   const { isFullscreen, supported, toggle, exit } = useFullscreen()
   const [attempt, setAttempt] = useState<SATAttempt | null>(() => {
@@ -138,8 +140,8 @@ function SATMockRunContent() {
 
   useEffect(() => {
     if (!attempt) return
-    try { accountStorageFor().setItem(uiKey, JSON.stringify({ attemptId: attempt.attemptId, timerVisible, zoom, checkedQuestions })) } catch { /* Keep the current workspace usable. */ }
-  }, [attempt?.attemptId, timerVisible, zoom, checkedQuestions, uiKey])
+    try { accountStorageFor(owner).setItem(uiKey, JSON.stringify({ attemptId: attempt.attemptId, timerVisible, zoom, checkedQuestions })) } catch { /* Keep the current workspace usable. */ }
+  }, [attempt?.attemptId, timerVisible, zoom, checkedQuestions, uiKey, owner])
 
   const moduleIndex = attempt?.currentModuleIndex ?? 0
   const currentModule = modules[moduleIndex] ?? modules[0]
@@ -162,15 +164,13 @@ function SATMockRunContent() {
   const testSeconds = attempt ? moduleSeconds(attempt, modules, now) : currentModule.durationSeconds
 
   const persistUpdate = useCallback((updater: (current: SATAttempt) => SATAttempt) => {
-    setAttempt((current) => {
-      if (!current) return current
-      const next = { ...updater(current), updatedAt: Date.now() }
-      attemptRef.current = next
-      return next
-    })
-  }, [])
-
-  attemptRef.current = attempt
+    const current = attemptRef.current
+    if (!current) return
+    const next = { ...updater(current), updatedAt: Date.now() }
+    attemptRef.current = next
+    saveSATAttempt(next, owner)
+    setAttempt(next)
+  }, [owner])
 
   useEffect(() => {
     if (!user || !attempt || attempt.status !== 'submitted' || !attempt.submittedAt) return
@@ -196,9 +196,9 @@ function SATMockRunContent() {
     if (!current || current.status !== 'active') return
     const paused = pauseModule(current, modulesRef.current)
     attemptRef.current = paused
-    saveSATAttempt(paused)
-    saveSATAttemptToHistory(paused, 'exit')
-  }, [])
+    saveSATAttempt(paused, owner)
+    saveSATAttemptToHistory(paused, 'exit', owner)
+  }, [owner])
 
   const saveAndExit = useCallback(() => {
     pauseAndSaveAttempt()
@@ -237,7 +237,7 @@ function SATMockRunContent() {
       pausedModuleSeconds: undefined,
       timerPausedAt: undefined,
     }
-    saveSATAttempt(completed)
+    saveSATAttempt(completed, owner)
     persistUpdate(() => completed)
     setModuleComplete(false)
     setConfirmSubmit(false)
@@ -246,7 +246,7 @@ function SATMockRunContent() {
     setCalculatorOpen(false)
     setFormulaSheetOpen(false)
     if (fullscreenElement()) void exit()
-  }), [exit, modules, persistUpdate, submission.run])
+  }), [exit, modules, owner, persistUpdate, submission.run])
 
   const closeCalculator = useCallback(() => {
     setCalculatorOpen(false)
@@ -289,12 +289,12 @@ function SATMockRunContent() {
     }
   }, [moduleIndex, modules.length])
 
-  useEffect(() => {
-    if (attempt) {
-      saveSATAttempt(attempt)
-      saveActiveTestPaper(`profai:sat:${test.id}:attempt:v1`, baseTest)
+  useLayoutEffect(() => {
+    if (attemptRef.current) {
+      saveSATAttempt(attemptRef.current, owner)
+      saveActiveTestPaper(`profai:sat:${baseTest.id}:attempt:v1`, baseTest, owner)
     }
-  }, [attempt, test, baseTest])
+  }, [baseTest, owner])
 
   useEffect(() => {
     const current = attemptRef.current
@@ -317,10 +317,15 @@ function SATMockRunContent() {
   }, [])
 
   useEffect(() => {
-    const pauseBeforeUnload = () => pauseAndSaveAttempt()
-    window.addEventListener('beforeunload', pauseBeforeUnload)
-    return () => window.removeEventListener('beforeunload', pauseBeforeUnload)
-  }, [pauseAndSaveAttempt])
+    const checkpoint = () => { if (attemptRef.current) saveSATAttempt(attemptRef.current, owner) }
+    const hidden = () => { if (document.hidden) checkpoint() }
+    window.addEventListener('beforeunload', checkpoint)
+    document.addEventListener('visibilitychange', hidden)
+    return () => {
+      window.removeEventListener('beforeunload', checkpoint)
+      document.removeEventListener('visibilitychange', hidden)
+    }
+  }, [owner])
 
   useEffect(() => {
     if (

@@ -1,3 +1,5 @@
+import { useCheckpointState } from '@/hooks/useCheckpointState'
+import { useSessionCheckpoint } from '@/hooks/useSessionCheckpoint'
 import WritingSubmissionPending from '@/components/writing/WritingSubmissionPending'
 import type { WritingProgress } from '@/services/writingSubmissionClient'
 import WritingReviewWorkbench from '@/components/writing/WritingReviewWorkbench'
@@ -236,11 +238,11 @@ export default function IELTSWritingTestInterface({
   const [timerEnabled, setTimerEnabled] = useState(true)
   const [timeRemaining, setTimeRemaining] = useState(task.durationMinutes * 60)
   const [isTimerRunning, setIsTimerRunning] = useState(false)
-  const [answer, setAnswer] = useState('')
+  const [answer, setAnswer, answerCheckpoint] = useCheckpointState('')
   const [bookmarked, setBookmarked] = useState(false)
 
   const [showSubmitConfirm, setShowSubmitConfirm] = useState(false)
-  const [aiEvaluation, setAiEvaluation] = useState<WritingEvaluation | null>(null)
+  const [aiEvaluation, setAiEvaluation, evaluationCheckpoint] = useCheckpointState<WritingEvaluation | null>(null)
   const [evaluating, setEvaluating] = useState(false)
   const [submissionProgress, setSubmissionProgress] = useState<WritingProgress>({ stage: 'saving', saved: false })
   const submissionController = useRef<AbortController | null>(null)
@@ -301,11 +303,11 @@ export default function IELTSWritingTestInterface({
     saveActiveTestPaper(sessionKey, task, user?.id ?? 'guest')
   }, [phase, sessionKey, task, user?.id])
 
-  useLayoutEffect(() => {
+  useSessionCheckpoint(useCallback(() => {
     if (phase === 'landing') return
-    try { accountStorageFor(user?.id ?? 'guest').setItem(sessionKey, JSON.stringify({ phase, evaluation: phase === 'submitted' ? aiEvaluation : null, timeRemaining: submittedTimeRemaining, answer, timerEnabled, deadline: deadlineRef.current, bookmarked })) } catch { /* Keep the current session. */ }
-    accountStorageFor(user?.id ?? 'guest').setItem(draftKey, answer)
-  }, [answer, phase, sessionKey, draftKey, timerEnabled, bookmarked, user?.id, aiEvaluation, submittedTimeRemaining])
+    try { accountStorageFor(user?.id ?? 'guest').setItem(sessionKey, JSON.stringify({ phase, evaluation: phase === 'submitted' ? evaluationCheckpoint.current : null, timeRemaining: submittedTimeRemaining, answer: answerCheckpoint.current, timerEnabled, deadline: deadlineRef.current, bookmarked })) } catch { /* Keep the current session. */ }
+    accountStorageFor(user?.id ?? 'guest').setItem(draftKey, answerCheckpoint.current)
+  }, [answer, phase, sessionKey, draftKey, timerEnabled, bookmarked, user?.id, aiEvaluation, submittedTimeRemaining]))
 
   useEffect(() => {
     if (!isTimerRunning || !timerEnabled) return

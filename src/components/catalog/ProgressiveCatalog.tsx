@@ -44,12 +44,18 @@ export default function ProgressiveCatalog<T>({ items, resetKey, children }: {
   useLayoutEffect(() => {
     let frame = 0
     const measure = () => {
-      const grid = root.current?.querySelector<HTMLElement>('.tl-grid, .ss-test-grid, .test-card-grid, .exam-catalog-grid')
+      const grids = root.current?.querySelectorAll<HTMLElement>('.tl-grid, .ss-test-grid, .test-card-grid, .exam-catalog-grid')
+      // The final grid/row represents the next batch. A featured card or a long
+      // historical result near the top must not size every placeholder.
+      const grid = grids && Array.from(grids).reverse().find(item => item.children.length > 0)
       if (!grid) return
       const tracks = getComputedStyle(grid).gridTemplateColumns.trim().split(/\s+/).filter(Boolean)
       if (tracks.length && tracks.every(track => /^\d+(?:\.\d+)?px$/.test(track))) setColumns(tracks.length)
-      const card = grid.querySelector<HTMLElement>('.tl-card, .ss-test-card, .test-card, .exam-catalog-card')
-      const height = card?.getBoundingClientRect().height
+      const cards = Array.from(grid.querySelectorAll<HTMLElement>('.tl-card, .ss-test-card, .test-card, .exam-catalog-card'))
+      const heights = cards.slice(-Math.max(1, tracks.length)).map(card => card.offsetHeight).filter(height => height > 0).sort((a, b) => a - b)
+      // Layout pixels exclude hover transforms and CSS zoom; using a visual
+      // rectangle here applies the scale again to the skeleton.
+      const height = heights[Math.floor(heights.length / 2)]
       if (height && height > 0) setCardHeight(previous => Math.abs(previous - height) > .5 ? height : previous)
     }
     const schedule = () => { cancelAnimationFrame(frame); frame = requestAnimationFrame(measure) }
@@ -58,7 +64,7 @@ export default function ProgressiveCatalog<T>({ items, resetKey, children }: {
     if (root.current) observer?.observe(root.current)
     window.addEventListener('resize', schedule, { passive: true })
     return () => { observer?.disconnect(); cancelAnimationFrame(frame); window.removeEventListener('resize', schedule) }
-  }, [])
+  }, [renderedItems])
 
   useEffect(() => {
     setPage({ key: resetKey, limit: batch, expanded: false })

@@ -1,3 +1,5 @@
+import { useCheckpointState } from '@/hooks/useCheckpointState'
+import { useSessionCheckpoint } from '@/hooks/useSessionCheckpoint'
 import { useCopy } from '@/i18n/interface'
 import UiText from '@/components/common/UiText'
 import { useActiveTest } from '@/hooks/useActiveTest'
@@ -271,8 +273,8 @@ export default function ExaminerSession({
 
   const completedEvaluation = saved?.phase === 'result' && saved.evaluation?.source === 'ai' ? saved.evaluation : null
   const [audioKey, setAudioKey] = useState(() => saved?.audioKey ?? `${sessionKey}:${Date.now()}`)
-  const [phase, setPhase] = useState<Phase>(completedEvaluation ? 'result' : 'idle')
-  const [started, setStarted] = useState(Boolean(completedEvaluation))
+  const [phase, setPhase, phaseCheckpoint] = useCheckpointState<Phase>(completedEvaluation ? 'result' : 'idle')
+  const [started, setStarted, startedCheckpoint] = useCheckpointState(Boolean(completedEvaluation))
   const [starting, setStarting] = useState(false)
   useIeltsAttemptResume(started && phase !== 'result', sessionKey, modeLabel)
   const [chat, setChat] = useState<ChatTurn[]>(saved?.chat ?? [])
@@ -289,14 +291,14 @@ export default function ExaminerSession({
   const [voiceError, setVoiceError] = useState<string | null>(null)
   const [pendingAudioUrl, setPendingAudioUrl] = useState<string | null>(null)
   const [micStream, setMicStream] = useState<MediaStream | null>(null)
-  const [evaluation, setEvaluation] = useState<SpeakingEvaluation | null>(completedEvaluation)
+  const [evaluation, setEvaluation, evaluationCheckpoint] = useCheckpointState<SpeakingEvaluation | null>(completedEvaluation)
   const [evalError, setEvalError] = useState<string | null>(null)
   const [answerError, setAnswerError] = useState<string | null>(null)
   const [languageNotice, setLanguageNotice] = useState(false)
   const [stopping, setStopping] = useState(false)
   const [examinerLabel, setExaminerLabel] = useState('Examiner')
   const [logOffset, setLogOffset] = useState(0)
-  const [prepNotes, setPrepNotes] = useState('')
+  const [prepNotes, setPrepNotes, prepCheckpoint] = useCheckpointState('')
   const examiner = useRef(saved?.examiner ?? chooseExaminer(modeLabel)).current
 
   const stagesRef = useRef<Stage[]>(saved?.stages ?? [])
@@ -347,18 +349,11 @@ export default function ExaminerSession({
     onCompleted?.(completedEvaluation, [...historyRef.current], sessionKey)
   }, [completedEvaluation, sessionScope, sessionKey, onCompleted])
 
-  useLayoutEffect(() => {
-    if (!started) return
-    const save = () => {
-      const data = { phase, evaluation, chat, prompt: currentPrompt, activePart, cueCard, prepNotes, stages: stagesRef.current, stageIndex: stageIdxRef.current, moveIndex: moveIdxRef.current, answers: answersRef.current, history: historyRef.current, prepDeadline: prepDeadlineRef.current, prepFinished: prepFinishedRef.current, speakDeadline: longTurnDeadlineRef.current, pendingDuration: pendingAnswerRef.current?.duration ?? (recording ? Math.max(0.1, (Date.now() - recordStartRef.current) / 1000) : 0), audioCount: audioAnswersRef.current.length, audioKey, examiner }
-      try { accountStorageFor(owner).setItem(sessionKey, JSON.stringify(data)) } catch { /* Session remains active in memory. */ }
-    }
-    save()
-    const timer = window.setInterval(save, 1000)
-    window.addEventListener('pagehide', save)
-    window.addEventListener('beforeunload', save)
-    return () => { window.clearInterval(timer); window.removeEventListener('pagehide', save); window.removeEventListener('beforeunload', save) }
-  }, [started, phase, evaluation, chat, currentPrompt, activePart, cueCard, prepNotes, recording, owner, sessionKey, examiner, audioKey])
+  useSessionCheckpoint(useCallback(() => {
+    if (!startedCheckpoint.current) return
+    const data = { phase: phaseCheckpoint.current, evaluation: evaluationCheckpoint.current, chat, prompt: currentPrompt, activePart, cueCard, prepNotes: prepCheckpoint.current, stages: stagesRef.current, stageIndex: stageIdxRef.current, moveIndex: moveIdxRef.current, answers: answersRef.current, history: historyRef.current, prepDeadline: prepDeadlineRef.current, prepFinished: prepFinishedRef.current, speakDeadline: longTurnDeadlineRef.current, pendingDuration: pendingAnswerRef.current?.duration ?? (recording ? Math.max(0.1, (Date.now() - recordStartRef.current) / 1000) : 0), audioCount: audioAnswersRef.current.length, audioKey, examiner }
+    try { accountStorageFor(owner).setItem(sessionKey, JSON.stringify(data)) } catch { /* Session remains active in memory. */ }
+  }, [started, phase, evaluation, chat, currentPrompt, activePart, cueCard, prepNotes, recording, owner, sessionKey, examiner, audioKey]))
 
   // Cleanup speech on unmount.
   useEffect(() => {

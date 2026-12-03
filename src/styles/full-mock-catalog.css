@@ -40,3 +40,7 @@
 @media (forced-colors: active) {
   .catalog-practice-results li > :is(button, span) { background: Canvas; color: CanvasText; border: 1px solid CanvasText; }
 }
+
+.tl-practice-summary { margin-top: 16px; }
+.tl-practice-summary > .tl-score-line { gap: 8px; flex-wrap: wrap; font-size: 12px; }
+.tl-practice-summary .catalog-practice-results { margin-top: 8px; }

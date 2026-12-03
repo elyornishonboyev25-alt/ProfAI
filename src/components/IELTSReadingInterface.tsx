@@ -1,3 +1,4 @@
+import { useCheckpointState } from '@/hooks/useCheckpointState'
 import { useCopy } from '@/i18n/interface'
 import { getQuestionSlotCount } from '@/utils/ieltsQuestionSlots'
 import { createPortal } from 'react-dom'
@@ -250,8 +251,8 @@ export default function IELTSReadingInterface({
   // practice and review can clear this for an intentional pause.
   const shouldPlayRef = useRef(false)
   // State
-  const [currentSectionIndex, setCurrentSectionIndex] = useState(0)
-  const [answers, setAnswers] = useState<Record<string, string | number | string[]>>({})
+  const [currentSectionIndex, setCurrentSectionIndex, sectionCheckpoint] = useCheckpointState(0)
+  const [answers, setAnswers, answersCheckpoint] = useCheckpointState<Record<string, string | number | string[]>>({})
   const [timeRemaining, setTimeRemaining] = useState(test.duration * 60)
   const [isTestActive, setIsTestActive] = useState(isReviewMode)
   const [showModeModal, setShowModeModal] = useState(false)
@@ -259,12 +260,12 @@ export default function IELTSReadingInterface({
   const [selectedParts, setSelectedParts] = useState<number[]>(() => sanitizeSelectedParts(undefined, test.sections.length))
   const [customTime, setCustomTime] = useState(60)
   const [showNotes, setShowNotes] = useState(false)
-  const [flaggedQuestions, setFlaggedQuestions] = useState<number[]>([])
+  const [flaggedQuestions, setFlaggedQuestions, flagsCheckpoint] = useCheckpointState<number[]>([])
   const [selectionRect, setSelectionRect] = useState<DOMRect | null>(null)
   const [selectedText, setSelectedText] = useState('')
   // "Ask AI about this word" lookup (Reading + Listening). Saved words land in My Words.
   const [aiLookup, setAiLookup] = useState<{ word: string; sentence: string } | null>(null)
-  const [lastActiveQuestionIndex, setLastActiveQuestionIndex] = useState(0)
+  const [lastActiveQuestionIndex, setLastActiveQuestionIndex, questionCheckpoint] = useCheckpointState(0)
   const [showReviewModal, setShowReviewModal] = useState(false)
   const [isFullscreen, setIsFullscreen] = useState(false)
   const [showOptionsModal, setShowOptionsModal] = useState(false)
@@ -478,7 +479,7 @@ export default function IELTSReadingInterface({
   useActiveTest(isTestActive && !isReviewMode)
 
   // The paper is immutable during an attempt; serialize it once, not on each keypress/audio tick.
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (isTestActive && !isReviewMode) saveActiveTestPaper(sessionKey, test, badgeUserId ?? 'guest')
   }, [isTestActive, isReviewMode, sessionKey, test, badgeUserId])
 
@@ -516,7 +517,7 @@ export default function IELTSReadingInterface({
     }
   }, [flushSession])
 
-  // Coalesce typing into a single storage write while flushing on blur, navigation and reload.
+  // Commit edits before paint; unload also reads the latest answer/navigation refs.
   useLayoutEffect(() => {
     if (isReviewMode) return
     if (!isTestActive) return // Only save if the test has started
@@ -544,11 +545,11 @@ export default function IELTSReadingInterface({
     }
     pendingSessionRef.current = () => {
       if (submissionStartedRef.current) return
-      try { personalStorage.setItem(sessionKey, JSON.stringify({ ...sessionData, elapsedSeconds: readActiveSeconds() })) } catch { /* Keep the in-memory attempt usable. */ }
+      try { personalStorage.setItem(sessionKey, JSON.stringify({ ...sessionData, answers: answersCheckpoint.current, currentSectionIndex: sectionCheckpoint.current, lastActiveQuestionIndex: questionCheckpoint.current, flaggedQuestions: flagsCheckpoint.current, elapsedSeconds: readActiveSeconds() })) } catch { /* Keep the in-memory attempt usable. */ }
     }
     latestSessionRef.current = pendingSessionRef.current
     if (sessionSaveTimerRef.current) clearTimeout(sessionSaveTimerRef.current)
-    sessionSaveTimerRef.current = setTimeout(flushSession, 200)
+    flushSession()
   }, [
     contrastMode, textSizeMode, readingFont, showNotes, timerHidden, simulationPart,
     currentSectionIndex,
@@ -572,6 +573,7 @@ export default function IELTSReadingInterface({
   // Clear session helper
   const clearSession = () => {
     pendingSessionRef.current = null
+    latestSessionRef.current = null
     if (sessionSaveTimerRef.current) clearTimeout(sessionSaveTimerRef.current)
     try { personalStorage.removeItem(sessionKey) } catch { /* Submission remains usable when storage is unavailable. */ }
     try { clearActiveTestPaper(sessionKey, badgeUserId ?? 'guest') } catch { /* Keep the submitted result available. */ }

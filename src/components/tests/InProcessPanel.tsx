@@ -1,3 +1,4 @@
+import DraftActions from './DraftActions'
 import { useCopy } from '@/i18n/interface'
 import UiText from '@/components/common/UiText'
 import { Link, useLocation } from 'react-router-dom'
@@ -27,6 +28,7 @@ export default function InProcessPanel({ exam, showEmpty = false }: { exam: 'IEL
         <div className="test-card-heading">
           <span className="test-card-icon"><FolderClock size={21} strokeWidth={1.7} aria-hidden="true" /></span>
           <h3 className="test-card-title">{attempt.title}</h3>
+          <DraftActions attempt={attempt} restartOnly />
           <button type="button" className="in-process-delete" aria-label={uiCopy("Delete unfinished test: {{value1}}", { value1: String(attempt.title) })} onClick={() => setPending({ owner, attempt })}><Trash2 size={16} aria-hidden="true" /></button>
         </div>
         <p className="test-card-note"><UiText text={attempt.detail} /></p>

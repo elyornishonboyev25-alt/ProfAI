@@ -44,7 +44,8 @@ export default function IELTSSpeakingTests({ embedded = false }: { embedded?: bo
         durationMinutes: test.durationMinutes,
         detail: '3 parts · AI feedback',
         available: test.available,
-        completed: completedTestIds.has(test.id),
+        completed: false,
+        ...(completedTestIds.has(test.id) ? { assessmentPending: true, progressLabel: 'Assessment pending' } : {}),
         ...speakingCatalogResult(sessions, user?.id, test, mockResults),
       }))
       : getIeltsSpeakingDayCatalog()
@@ -58,7 +59,8 @@ export default function IELTSSpeakingTests({ embedded = false }: { embedded?: bo
           durationMinutes: test.durationMinutes,
           detail: 'AI feedback',
           available: test.available,
-          completed: completedTestIds.has(test.id),
+          completed: false,
+          ...(completedTestIds.has(test.id) ? { assessmentPending: true, progressLabel: 'Assessment pending' } : {}),
           ...speakingCatalogResult(sessions, user?.id, test, mockResults),
         })),
     [activeFilter, completedTestIds, sessions, user?.id, mockResults],

@@ -10,7 +10,7 @@ import { useAuthStore } from '@/store/authStore'
 import { useSpeakingStore, type SpeakingSessionRecord } from '@/store/speakingStore'
 import { accountStorageFor } from '@/utils/accountStorage'
 import { getFullMockById, saveFullMockSectionResult } from '@/utils/ieltsMockCatalog'
-import { objectiveCatalogResult, writingCatalogResult } from '@/utils/ieltsCatalogResults'
+import { objectiveCatalogResult, writingCatalogResult, speakingCatalogResult } from '@/utils/ieltsCatalogResults'
 import { getWritingFullTestCatalog } from '@/data/writingTestData'
 import type { WritingAnalysisEntry } from '@/utils/writingAnalysisStorage'
 import type { ReadingAnalysisHistoryEntry } from '@/utils/readingAnalysisStorage'
@@ -70,6 +70,20 @@ export async function run() {
     assert.match(firstCard().textContent!, /(?:32\/40 correct|Correct answers\s*32\/40)/)
     const zero = objectiveCatalogResult([attempt(listeningId, '2026-10-05', [summary(1, 0, 40)], false)], listeningId, 4)
     assert.equal(zero.band, 0, 'zero is a valid completed band')
+    const legacyPartial = objectiveCatalogResult([attempt(readingId, '2026-11-05', [summary(1, 4, 13)], false, 2)], readingId, 3)
+    assert.equal(legacyPartial.band, undefined, 'legacy false/missing partial flags cannot turn a passage into a full band')
+    assert.equal(legacyPartial.scoreLabel, '4/13 correct')
+    const multiPart = objectiveCatalogResult([attempt(readingId, '2026-11-06', [summary(1, 4, 13), summary(2, 7, 13)])], readingId, 3)
+    assert.equal(multiPart.scoreLabel, '11/26 correct')
+    assert.equal(multiPart.band, undefined)
+    const newerPractice = objectiveCatalogResult([...history, attempt(readingId, '2026-11-07', [summary(2, 5, 13)])], readingId, 3)
+    assert.equal(newerPractice.band, undefined, 'a new partial attempt does not inherit an older full band')
+    assert.equal(newerPractice.scoreLabel, '5/13 correct')
+    const pendingSpeaking = speakingCatalogResult([{ userId: owner, testId: 'speaking-full-mock-2', date: '2026-11-08', overallBand: 0, evaluation: { source: 'local' } } as SpeakingSessionRecord], owner, { id: 'speaking-full-mock-2', title: 'Speaking Full Mock 2' })
+    assert.equal(pendingSpeaking.completed, false)
+    assert.equal(pendingSpeaking.assessmentPending, true)
+    storage.setItem('profai:speaking:examiner:test:recovered-speaking', JSON.stringify({ phase: 'result', evaluation: { source: 'ai', overallBand: 7 } }))
+    assert.equal(speakingCatalogResult([], owner, { id: 'recovered-speaking', title: 'Recovered' }).band, 7)
     const allParts = objectiveCatalogResult([attempt(listeningId, '2026-10-05', [1, 2, 3, 4].map(part => summary(part, 5)))], listeningId, 4)
     assert.equal(allParts.band, undefined, 'separate part practice is not a scored full attempt')
 

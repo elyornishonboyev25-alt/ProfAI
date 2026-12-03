@@ -1,3 +1,5 @@
+import { useCheckpointState } from '@/hooks/useCheckpointState'
+import { useSessionCheckpoint } from '@/hooks/useSessionCheckpoint'
 import WritingSubmissionPending from '@/components/writing/WritingSubmissionPending'
 import type { WritingProgress } from '@/services/writingSubmissionClient'
 import WritingReviewWorkbench from '@/components/writing/WritingReviewWorkbench'
@@ -75,14 +77,14 @@ export default function IELTSWritingFullTestInterface({
     autoDurationMinutes && autoDurationMinutes > 0 ? autoDurationMinutes : defaultDuration
 
   const [phase, setPhase] = useState<Phase>('landing')
-  const [activeTaskIndex, setActiveTaskIndex] = useState(0)
+  const [activeTaskIndex, setActiveTaskIndex, taskCheckpoint] = useCheckpointState(0)
   const [timerEnabled, setTimerEnabled] = useState(true)
   const [timeRemaining, setTimeRemaining] = useState(effectiveDuration * 60)
   const [isTimerRunning, setIsTimerRunning] = useState(false)
-  const [answers, setAnswers] = useState<Record<string, string>>(() =>
+  const [answers, setAnswers, answersCheckpoint] = useCheckpointState<Record<string, string>>(() =>
     Object.fromEntries(tasks.map((task) => [task.id, ''])),
   )
-  const [bookmarks, setBookmarks] = useState<Record<string, boolean>>({})
+  const [bookmarks, setBookmarks, bookmarksCheckpoint] = useCheckpointState<Record<string, boolean>>({})
 
   const [showSubmitConfirm, setShowSubmitConfirm] = useState(false)
   const [showImagePreview, setShowImagePreview] = useState(false)
@@ -93,7 +95,8 @@ export default function IELTSWritingFullTestInterface({
   const submissionController = useRef<AbortController | null>(null)
   const resumePending = useRef(false)
   const [evalError, setEvalError] = useState<string | null>(null)
-  const [evaluations, setEvaluations] = useState<Record<string, WritingEvaluation>>({})
+  const [evaluations, setEvaluations, evaluationsCheckpoint] = useCheckpointState<Record<string, WritingEvaluation>>({})
+  const checkpointClosed = useRef(false)
   const assessmentCache = useRef<Record<string, { answer: string; evaluation: WritingEvaluation }>>({})
   const textareaRef = useRef<HTMLTextAreaElement>(null)
   const submittingRef = useRef(false)
@@ -175,11 +178,11 @@ export default function IELTSWritingFullTestInterface({
     saveActiveTestPaper(sessionKey, fullTest, user?.id ?? 'guest')
   }, [phase, sessionKey, fullTest, user?.id])
 
-  useLayoutEffect(() => {
-    if (phase === 'landing') return
-    try { accountStorageFor(user?.id ?? 'guest').setItem(sessionKey, JSON.stringify({ phase, evaluations: phase === 'submitted' ? evaluations : {}, timeRemaining: submittedTimeRemaining, answers, timerEnabled, deadline: deadlineRef.current, activeTaskIndex, bookmarks })) } catch { /* Keep the current session. */ }
-    accountStorageFor(user?.id ?? 'guest').setItem(draftKey, JSON.stringify(answers))
-  }, [answers, phase, sessionKey, draftKey, timerEnabled, activeTaskIndex, bookmarks, user?.id, evaluations, submittedTimeRemaining])
+  useSessionCheckpoint(useCallback(() => {
+    if (phase === 'landing' || checkpointClosed.current) return
+    try { accountStorageFor(user?.id ?? 'guest').setItem(sessionKey, JSON.stringify({ phase, evaluations: phase === 'submitted' ? evaluationsCheckpoint.current : {}, timeRemaining: submittedTimeRemaining, answers: answersCheckpoint.current, timerEnabled, deadline: deadlineRef.current, activeTaskIndex: taskCheckpoint.current, bookmarks: bookmarksCheckpoint.current })) } catch { /* Keep the current session. */ }
+    accountStorageFor(user?.id ?? 'guest').setItem(draftKey, JSON.stringify(answersCheckpoint.current))
+  }, [answers, phase, sessionKey, draftKey, timerEnabled, activeTaskIndex, bookmarks, user?.id, evaluations, submittedTimeRemaining]))
 
   useEffect(() => {
     if (!isTimerRunning || !timerEnabled) return
@@ -205,6 +208,7 @@ export default function IELTSWritingFullTestInterface({
       setIsLaunching(true)
       if (launchTimerRef.current) clearTimeout(launchTimerRef.current)
       const activate = () => {
+        checkpointClosed.current = false
         const timed = inFullMock || withTimer
         setTimerEnabled(timed)
         setTimeRemaining(effectiveDuration * 60)
@@ -358,6 +362,7 @@ export default function IELTSWritingFullTestInterface({
           })
           .catch(() => {})
       }
+      if (inFullMock) checkpointClosed.current = true
       onComplete?.(
         overallBand,
         `Task 1: ${results[0]?.summary ?? ''} Task 2: ${results[1]?.summary ?? ''}`,
@@ -375,6 +380,7 @@ export default function IELTSWritingFullTestInterface({
         clearActiveTestPaper(sessionKey, user?.id ?? 'guest')
       }
     } catch (error) {
+      checkpointClosed.current = false
       if (controller.signal.aborted) return
       setEvalError(error instanceof Error ? error.message : 'AI evaluation failed. Please try again.')
     } finally {

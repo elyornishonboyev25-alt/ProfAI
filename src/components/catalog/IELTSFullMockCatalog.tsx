@@ -1,3 +1,4 @@
+import DraftActions from '@/components/tests/DraftActions'
 import ProgressiveCatalog from './ProgressiveCatalog'
 import { useContext, useEffect, useMemo, useState } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
@@ -77,7 +78,7 @@ export default function IELTSFullMockCatalog() {
       <div className="tl-performance tl-mock-performance">{done ? overall !== null ? <div className="tl-score-line"><span><UiText text="Overall band" /> <strong>{overall.toFixed(1)}</strong><small> / 9.0</small></span></div> : <p><UiText text="Assessment pending" /></p> : <div className="tl-score-line"><span><UiText text="Sections completed" /></span><strong>{Object.keys(results).length}/4</strong></div>}<progress className="tl-performance-track" value={Object.keys(results).length} max={4} /></div>
       <CatalogPracticeResults results={practice} />
       <div className="tl-card-actions"><button className="tl-launch tl-dark" type="button" aria-label={c(done ? 'Review Full Mock {{value1}}' : '{{value1}} Full Mock {{value2}}', done ? { value1: String(mock.index) } : { value1: active ? 'Continue' : 'Start', value2: String(mock.index) })} onClick={() => open(mock.id, done)}>{done ? <BarChart3 size={19} /> : <Play size={19} />}<UiText text={done ? 'View results' : active ? 'Continue' : 'Start'} /><ArrowRight size={19} /></button>
-        <button type="button" className="tl-card-secondary" disabled={!done} aria-label={`${c('Analyze')} Full Mock ${mock.index}`} title={c(done ? 'Analyze' : 'No completed attempt yet.')} onClick={() => open(mock.id, true)}><BarChart3 size={19} /></button></div>
+        <button type="button" className="tl-card-secondary" disabled={!done} aria-label={`${c('Analyze')} Full Mock ${mock.index}`} title={c(done ? 'Analyze' : 'No completed attempt yet.')} onClick={() => open(mock.id, true)}><BarChart3 size={19} /></button>{active && unfinished.find(attempt => attempt.mockId === mock.id) && <DraftActions attempt={unfinished.find(attempt => attempt.mockId === mock.id)!} />}</div>
     </article>)}</div>}</ProgressiveCatalog>
     {!visible.length && <div className="tl-empty"><UiText text="No mocks found for this filter." /><button type="button" onClick={() => { library?.onSearchChange(''); setQuery(''); setStatus('all'); setSavedOnly(false) }}><UiText text="Reset filters" /></button></div>}
   </section>

@@ -31,11 +31,17 @@ Cheksiz huquqli akkauntlarda katta Unlimited kartasi ko‘rsatilmaydi; chap past
 1. [Click Business](https://business.click.uz/) orqali biznesingiz uchun merchant arizasi bering. Click talab qiladigan yuridik ma’lumotlar, hisob raqami va sayt haqidagi ma’lumotlarni tayyorlang; aniq ro‘yxatni Click bilan tasdiqlang.
 2. Saytda haqiqiy xizmat tavsifi, tariflar, yordam uchun aloqa, maxfiylik va qaytarish shartlari bo‘lsin. Hujjatlar biznesingizning haqiqiy ma’lumotlari bilan to‘ldirilishi kerak.
 3. Click’dan Shop API uchun `merchant_id`, `service_id`, `secret_key` va test tartibini oling.
-4. Prepare va Complete callback manzillariga bir xil HTTPS endpoint kiriting: `https://profai.uz/api/v1/billing/callbacks/click`. Haqiqiy domeningiz boshqa bo‘lsa, uni qo‘llang.
+4. Prepare va Complete callback manzillariga bir xil HTTPS endpoint kiriting: `https://ivygoo.com/api/v1/billing/callbacks/click`. Haqiqiy domeningiz boshqa bo‘lsa, uni qo‘llang.
 5. Hosting server sozlamalariga `CLICK_MERCHANT_ID`, `CLICK_SERVICE_ID`, `CLICK_SECRET_KEY` ni kiriting. Sayt narxi va buyurtma ID serverda belgilanadi; callback imzosi, summa va holat tekshiriladi.
 6. Click testlari bilan noto‘g‘ri imzo, noto‘g‘ri summa, Prepare/Complete takrori va bekor qilingan buyurtmani tekshiring. Faqat provayder tasdiqlagandan keyin production to‘lovlarini yoqing.
 
 Rasmiy hujjatlar: [Click hujjatlari](https://docs.click.uz/). Merchant yoqilishi va fiskal ma’lumotlarga qo‘yiladigan talablarni Click bilan yakunlang.
+
+CLICK checkout buyurtma yaratilgach saytda qoladi: server bergan bitta to‘lov havolasi uchun **CLICK to‘lovini ochish** tugmasi va mahalliy SVG QR-kod ko‘rsatiladi. Bu QR — Billing buyurtmasining havolasi; u Indoor yoki Click Pass xizmatiga aylantirilmaydi. Karta ma’lumotlari CLICK to‘lov oynasida kiritiladi, saytda saqlanmaydi. Bu integratsiya avtomatik oylik yechishni yoqmaydi.
+
+Buyurtma backendda saqlanadi va sahifa qayta ochilganda o‘sha havola tiklanadi. Ochiq CLICK buyurtmasi holati sahifa ko‘rinib turganda har 5 soniyada va unga qaytilganda tekshiriladi; tasdiqlangan yoki bekor qilingan buyurtmaning QR-kodi olib tashlanadi. QR ochilishi, tugma bosilishi yoki brauzerning qaytish manzili obunani faollashtirmaydi — muvaffaqiyatli, tekshirilgan Complete tasdig‘i kerak.
+
+Ishga tushirishdan oldin merchant guruhi bilan servis aktivatsiyasi, server TAS-IX tashqarisida bo‘lsa statik IP/domen/port uchun whitelist va IKPU bo‘yicha fiskalizatsiya talablarini tasdiqlang. Test servisida forma (`application/x-www-form-urlencoded`) orqali Prepare/Complete, noto‘g‘ri summa/imzo, bekor qilish va takroriy tasdiqni tekshiring. Jonli kartalar yoki jonli kalitlar bilan avtomatik sinov o‘tkazmang.
 
 ## Payme bilan ishlash
 

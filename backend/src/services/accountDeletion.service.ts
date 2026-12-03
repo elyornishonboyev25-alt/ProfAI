@@ -18,6 +18,7 @@ export async function permanentlyDeleteAccount(user: { id: string; email: string
     // cannot erase their personal data.
     await tx.authVerificationCode.deleteMany({ where: { email: { equals: email, mode: 'insensitive' } } })
     await tx.botEmailVerification.deleteMany({ where: { email: { equals: email, mode: 'insensitive' } } })
+      await tx.botTeacher.deleteMany({ where: { email: { equals: email, mode: 'insensitive' } } })
     const erasedEmail = `deleted-${user.id}@deleted.invalid`
     await tx.botEnrollment.updateMany({ where: { email: { equals: email, mode: 'insensitive' } },
       data: { email: erasedEmail, telegramId: `deleted-${user.id}`, userId: null, status: 'REPLACED', paidUntil: new Date() } })

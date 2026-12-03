@@ -2,9 +2,12 @@ import { z } from 'zod'
 import { prisma } from '../lib/prisma.js'
 import { env } from '../config/env.js'
 import { botLabels, botText as m } from './botClassroomText.js'
-import { botInvoice, BotClassError, createBotClass, decideBotEnrollment, lockBot, normalizeBotEmail, ownedClass, replaceBotEnrollment, requestBotEnrollment, setBotOwnerEmail } from './botClassroom.service.js'
-import { botClickEnabled, botClickUrl, createBotOrder, notifyBotOrder } from './botOrders.service.js'
-import { call, chatLang, escapeHtml as h, formatUsd, send, siteUrl, trySend, wheelUrl, type Keyboard, type TgUser } from './telegramApi.js'
+import { BotClassError, createBotClass, decideBotEnrollment, lockBot, normalizeBotEmail, ownedClass, replaceBotEnrollment, requestBotEnrollment, setBotOwnerEmail, setBotTeacherEmail } from './botClassroom.service.js'
+import { botClickEnabled, botClickUrl, createBotOrder, notifyBotOrder, quoteBotOrder } from './botOrders.service.js'
+import { call, chatLang, escapeHtml as h, send, trySend, wheelUrl, type Keyboard, type TgUser } from './telegramApi.js'
+import { botInvoiceMessages } from './botInvoicePresentation.js'
+import { botDollarRate, formatBotUzs, priceBotItems } from './botQuote.service.js'
+import { GROUP_MONTHLY_USD, PLAN_MONTHLY_USD } from '../utils/billingCatalog.js'
 import type { Lang } from './telegramI18n.js'
 import { requestBotEmailVerification, verifyBotEmailCode } from './botEmailVerification.service.js'
 
@@ -13,14 +16,36 @@ const session = (chatId: string, step: string, reference?: string) => prisma.bot
   create: { chatId, step, reference, expiresAt: new Date(Date.now() + 30 * 60000) }, update: { step, reference: reference ?? null, expiresAt: new Date(Date.now() + 30 * 60000) } })
 const clearSession = (chatId: string) => prisma.botSession.deleteMany({ where: { chatId } })
 const back = (lang: Lang): Keyboard => [[{ text: botLabels(lang).cancel, callback_data: 'c:home' }]]
+async function askClassName(chatId: string, email: string, lang: Lang) {
+  await session(chatId, 'CLASS_NAME')
+  return send(chatId, `✅ <code>${h(email)}</code>\n\n🏫 <b>${m(lang, 'Sinfga nom bering', 'Назовите класс', 'Name your class')}</b>\n\n${m(lang, 'Masalan: IELTS Evening yoki 10-A.\nNom 2–80 belgidan iborat bo‘lsin.', 'Например: IELTS Evening или 10-A.\nОт 2 до 80 символов.', 'For example: IELTS Evening or 10-A.\nUse 2–80 characters.')}`, back(lang))
+}
+async function askTeacherEmail(chatId: string, lang: Lang) {
+  await session(chatId, 'TEACHER_EMAIL')
+  return send(chatId, m(lang,
+    '👩‍🏫 <b>Avval Gmail’ingizni tasdiqlaymiz</b>\n\nSaytda foydalanadigan Gmail manzilingizni yozing.\nMasalan: teacher@gmail.com\n\n📩 Shu manzilga tasdiqlash kodi yuboriladi. Keyin sinf yaratasiz.',
+    '👩‍🏫 <b>Сначала подтвердим ваш Gmail</b>\n\nВведите Gmail, которым пользуетесь на сайте.\nНапример: teacher@gmail.com\n\n📩 Отправим код подтверждения. Затем вы создадите класс.',
+    '👩‍🏫 <b>First, verify your Gmail</b>\n\nEnter the Gmail you use on the website.\nFor example: teacher@gmail.com\n\n📩 We will send a verification code. Then you can create your class.'), back(lang))
+}
+
+async function planChoices(classId: string | null, chatId: string, lang: Lang) {
+  const rate = await botDollarRate()
+  const catalog = classId ? GROUP_MONTHLY_USD : PLAN_MONTHLY_USD
+  const prices = priceBotItems([{ amountUsd: catalog.PRO }, { amountUsd: catalog.MAX }], 0, rate).items
+  const unit = m(lang, 'so‘m', 'сум', 'UZS')
+  return send(chatId, `${classId ? m(lang, '📚 <b>O‘quvchilar uchun tarif</b>', '📚 <b>Тариф для учеников</b>', '📚 <b>Student plan</b>') : m(lang, '💎 <b>O‘zingiz uchun Premium</b>', '💎 <b>Premium для себя</b>', '💎 <b>Premium for yourself</b>')}\n\n${m(lang, 'Muddat: 1 oy. Narx har bir akkaunt uchun.', 'Срок: 1 месяц. Цена за один аккаунт.', 'Duration: 1 month. Price per account.')}\n${classId ? m(lang, 'Ustoz uchun Elite alohida hisoblanadi. Yakuniy hisobda hammaning narxini ko‘rasiz.', 'Elite преподавателя считается отдельно. В итоговом счёте видна цена каждого.', 'Teacher Elite is charged separately. The final invoice lists every account.') : m(lang, 'Tarifni tanlang, so‘ng Gmail’ingizni tasdiqlang.', 'Выберите тариф, затем подтвердите Gmail.', 'Choose a plan, then verify your Gmail.')}\n\n🏦 ${m(lang, 'MB rasmiy kursi', 'Официальный курс ЦБ', 'Official Central Bank rate')}: ${rate.date}\n${m(lang, 'Spinner chegirmasi yakuniy hisobda qo‘llanadi.', 'Скидка колеса применяется в итоговом счёте.', 'The wheel discount applies on the final invoice.')}`, [[
+    { text: `Pro · ${formatBotUzs(prices[0].amountUzs)} ${unit}`, callback_data: classId ? `c:pro:${classId}` : 'c:personal:PRO' },
+    { text: `Elite · ${formatBotUzs(prices[1].amountUzs)} ${unit}`, callback_data: classId ? `c:max:${classId}` : 'c:personal:MAX' },
+  ], ...back(lang)])
+}
 
 export async function showBotHome(chatId: string, lang: Lang) {
   const labels = botLabels(lang)
   await clearSession(chatId)
   return call('sendMessage', { chat_id: chatId, parse_mode: 'HTML', text: m(lang,
-    '<b>IvyGoo · Classes & Premium</b>\n\nUstoz: class yarating, havolani ulashing va Gmail’larni tasdiqlang. Butun class uchun bitta spinner, bitta hisob va bitta to‘lov.\n\nShaxsiy premium uchun ham spinner mavjud.',
-    '<b>IvyGoo · Classes & Premium</b>\n\nПреподаватель: создайте класс, поделитесь ссылкой и подтвердите Gmail учеников. Одно колесо, один счёт и одна оплата за весь класс.\n\nДля личного Premium тоже доступно колесо.',
-    '<b>IvyGoo · Classes & Premium</b>\n\nTeachers: create a class, share its link and approve student Gmail addresses. One wheel, one invoice and one payment for the whole class.\n\nThe wheel also works for personal Premium.'),
+    '👋 <b>IvyGoo’ga xush kelibsiz!</b>\n\n🏫 <b>Sinf uchun Premium</b>\n1️⃣ Gmail’ingizni tasdiqlang.\n2️⃣ Sinf yarating va havolani o‘quvchilarga yuboring.\n3️⃣ O‘quvchilarning Gmail’larini tekshirib tasdiqlang.\n4️⃣ Xohlasangiz, bitta spinner bilan hamma uchun chegirma oling.\n5️⃣ Hisobni ko‘rib, barchasi uchun bitta to‘lov qiling.\n\n💎 O‘zingiz uchun olmoqchimisiz? «O‘zim uchun Premium»ni tanlang.',
+    '👋 <b>Добро пожаловать в IvyGoo!</b>\n\n🏫 <b>Premium для класса</b>\n1️⃣ Подтвердите свой Gmail.\n2️⃣ Создайте класс и отправьте ссылку ученикам.\n3️⃣ Проверьте и подтвердите их Gmail.\n4️⃣ По желанию крутите одно колесо за весь класс.\n5️⃣ Проверьте счёт и оплатите всех одним платежом.\n\n💎 Для личной покупки выберите «Premium для себя».',
+    '👋 <b>Welcome to IvyGoo!</b>\n\n🏫 <b>Premium for your class</b>\n1️⃣ Verify your Gmail.\n2️⃣ Create a class and share its link.\n3️⃣ Review and approve student Gmail addresses.\n4️⃣ Optionally spin once for a discount for everyone.\n5️⃣ Review the invoice and pay for everyone together.\n\n💎 Buying for yourself? Choose «Premium for myself».'),
     reply_markup: { keyboard: [[{ text: labels.create }, { text: labels.classes }], [{ text: labels.spin }, { text: labels.premium }]], resize_keyboard: true, is_persistent: true },
   })
 }
@@ -30,12 +55,12 @@ export async function showBotClasses(chatId: string, lang: Lang) {
   const memberships = await prisma.botEnrollment.findMany({ where: { telegramId: chatId, isTeacher: false, classId: { not: null }, status: { notIn: ['REJECTED', 'REPLACED'] } }, include: { classroom: true }, take: 20 })
   const keyboard: Keyboard = classes.map(c => [{ text: c.name, callback_data: `c:view:${c.id}` }])
   keyboard.push([{ text: botLabels(lang).create, callback_data: 'c:new' }], ...back(lang))
-  return send(chatId, `${m(lang, '<b>Classlarim</b>', '<b>Мои классы</b>', '<b>My classes</b>')}\n\n${memberships.map(e => `${h(e.classroom!.name)} · ${h(e.email)} · ${statusLabel(e.status, lang)}`).join('\n') || m(lang, 'Classlarni bot orqali boshqaring.', 'Управляйте классами через бота.', 'Manage your classes here.')}`, keyboard)
+  return send(chatId, `${m(lang, '🏫 <b>Sinflarim</b>', '🏫 <b>Мои классы</b>', '🏫 <b>My classes</b>')}\n\n${memberships.map(e => `${h(e.classroom!.name)} · ${h(e.email)} · ${statusLabel(e.status, lang)}`).join('\n') || m(lang, 'Quyidan sinfingizni tanlang yoki yangi sinf yarating.', 'Выберите класс ниже или создайте новый.', 'Choose your class below or create a new one.')}`, keyboard)
 }
 function statusLabel(status: string, lang: Lang) {
   const labels: Record<string, string> = {
     PENDING: m(lang, '⏳ Tasdiq kutilmoqda', '⏳ Ожидает подтверждения', '⏳ Awaiting approval'),
-    APPROVED: m(lang, '✓ To‘lov kutilmoqda', '✓ Ожидает оплаты', '✓ Awaiting payment'),
+    APPROVED: m(lang, '✅ To‘lovga tayyor', '✅ Готов к оплате', '✅ Ready for payment'),
     ACTIVE: m(lang, '💎 Faol', '💎 Активен', '💎 Active'),
     REJECTED: m(lang, '↩ Gmailni tekshiring', '↩ Проверьте Gmail', '↩ Check Gmail'),
     REPLACED: m(lang, '↔ Almashtirilgan', '↔ Заменён', '↔ Replaced'),
@@ -50,10 +75,10 @@ export async function showBotClass(chatId: string, classId: string, lang: Lang, 
   const active = members.filter(e => e.status === 'ACTIVE' && e.paidUntil && e.paidUntil > now).length
   const pending = members.filter(e => e.status === 'PENDING').length
   const approved = members.filter(e => e.status === 'APPROVED').length
-  const pages = Math.max(1, Math.ceil(members.length / 10))
+  const pages = Math.max(1, Math.ceil(members.length / 8))
   page = Math.max(0, Math.min(page, pages - 1))
-  const visible = members.slice(page * 10, page * 10 + 10)
-  const lines = visible.map((e, i) => `${page * 10 + i + 1}. <code>${h(e.email)}</code>\n   ${e.status === 'ACTIVE' && e.paidUntil && e.paidUntil <= now ? m(lang, '⌛ Muddati tugagan', '⌛ Срок истёк', '⌛ Expired') : statusLabel(e.status, lang)}${e.paidUntil ? ` · ${e.paidUntil.toLocaleDateString('en-GB', { timeZone: 'Asia/Tashkent' })}` : ''}`)
+  const visible = members.slice(page * 8, page * 8 + 8)
+  const lines = visible.map((e, i) => `${page * 8 + i + 1}. <code>${h(e.email)}</code>\n   ${e.status === 'ACTIVE' && e.paidUntil && e.paidUntil <= now ? m(lang, '⌛ Muddati tugagan', '⌛ Срок истёк', '⌛ Expired') : statusLabel(e.status, lang)}${e.paidUntil ? ` · ${e.paidUntil.toLocaleDateString('en-GB', { timeZone: 'Asia/Tashkent' })}` : ''}`)
   const keyboard: Keyboard = []
   if (!classroom.ownerEmail) keyboard.push([{ text: m(lang, 'Ustoz Gmail’ini kiritish', 'Gmail преподавателя', 'Add teacher Gmail'), callback_data: `c:owner:${classId}` }])
   for (const e of visible.filter(e => e.status === 'PENDING')) keyboard.push([
@@ -66,43 +91,55 @@ export async function showBotClass(chatId: string, classId: string, lang: Lang, 
     { text: '›', callback_data: `c:page:${classId}:${Math.min(pages - 1, page + 1)}` },
   ])
   keyboard.push([{ text: m(lang, '➕ O‘quvchi qo‘shish · havola', '➕ Пригласить учеников', '➕ Invite students'), url: `https://t.me/share/url?url=${encodeURIComponent(classLink(classroom.inviteCode))}` }],
-    [{ text: m(lang, '🧾 Hisob va umumiy spinner', '🧾 Счёт и общее колесо', '🧾 Invoice & class wheel'), callback_data: `c:invoice:${classId}` }],
+    [{ text: m(lang, '🧾 Hisobni ko‘rish', '🧾 Посмотреть счёт', '🧾 View invoice'), callback_data: `c:invoice:${classId}` }],
     [{ text: `${classroom.plan === 'MAX' ? 'Elite' : 'Pro'} · ${m(lang, 'Tarif', 'Тариф', 'Plan')}`, callback_data: `c:plans:${classId}` }, { text: '↻', callback_data: `c:view:${classId}` }], ...back(lang))
-  return send(chatId, `<b>${h(classroom.name)}</b> · ${classroom.plan === 'MAX' ? 'Elite' : 'Pro'}\n${m(lang, 'Faol', 'Активно', 'Active')}: ${active} · ${m(lang, 'Tasdiq', 'Проверка', 'Review')}: ${pending} · ${m(lang, 'To‘lov', 'Оплата', 'Unpaid')}: ${approved}\n\n${lines.join('\n\n') || m(lang, 'Havolani o‘quvchilaringizga yuboring.', 'Отправьте ссылку ученикам.', 'Share the link with your students.')}\n\n${classLink(classroom.inviteCode)}\n\n${m(lang, 'O‘quvchini faqat tasdiqlangan yangi o‘quvchiga almashtirish mumkin. Yangi o‘quvchilarni istalgan payt qo‘shing.', 'Ученика можно только заменить подтверждённым новым учеником. Добавляйте новых учеников в любое время.', 'A student can only be replaced with an approved new student. Add new students anytime.')}`, keyboard)
+  return send(chatId, `🏫 <b>${h(classroom.name)}</b>\n👩‍🏫 <code>${h(classroom.ownerEmail ?? '—')}</code>\n\n⏳ ${m(lang, 'Tasdiq kutilmoqda', 'Ожидают проверки', 'Awaiting review')}: ${pending}\n✅ ${m(lang, 'To‘lovga tayyor', 'Готовы к оплате', 'Ready for payment')}: ${approved}\n💎 ${m(lang, 'Premium faol', 'Premium активен', 'Premium active')}: ${active}\n\n${lines.join('\n\n') || m(lang, '🔗 Havolani o‘quvchilarga yuboring. Ular Gmail yozgach, sizga tasdiqlash tugmasi keladi.', '🔗 Отправьте ссылку ученикам. Когда они укажут Gmail, вы получите кнопку подтверждения.', '🔗 Share the link. When students submit Gmail, you receive an approval button.')}\n\n🔗 ${classLink(classroom.inviteCode)}\n\n${m(lang, 'Keyingi qadam: Gmail’larni tasdiqlang, so‘ng «Hisobni ko‘rish»ni bosing. Spinner hisob ichida — xohlasangiz aylantirasiz.', 'Далее: подтвердите Gmail и нажмите «Посмотреть счёт». Колесо внутри счёта — по желанию.', 'Next: approve Gmail addresses, then tap «View invoice». The optional wheel is inside the invoice.')}`, keyboard)
 }
 
-async function showInvoice(chatId: string, classId: string | null, lang: Lang) {
-  const existing = await prisma.botOrder.findFirst({ where: { classId, payerTelegramId: chatId,
-    OR: [{ status: 'PROCESSING' }, { status: 'PENDING', expiresAt: { gt: new Date() } }] } })
-  if (existing) return showOrder(chatId, existing.id, lang)
-  const invoice = await botInvoice(classId, chatId)
-  const keyboard: Keyboard = []
-  if (!invoice.discountPercent) keyboard.push([{ text: classId ? m(lang, '🎡 Butun class uchun aylantirish', '🎡 Крутить за весь класс', '🎡 Spin for the whole class') : botLabels(lang).spin,
-    web_app: { url: `${wheelUrl()}${classId ? `?class=${classId}` : ''}` } }])
-  keyboard.push([{ text: m(lang, '💳 Click orqali to‘lash', '💳 Оплатить через Click', '💳 Pay with Click'), callback_data: `c:pay:${classId ?? 'personal'}` }],
-    [{ text: m(lang, '↻ Hisobni yangilash', '↻ Обновить счёт', '↻ Refresh invoice'), callback_data: `c:invoice:${classId ?? 'personal'}` }], ...back(lang))
-  for (let offset = 0; offset < invoice.items.length; offset += 10) {
-    await send(chatId, `<b>${h(invoice.classroom?.name ?? 'IvyGoo Premium')}</b>\n\n${invoice.items.slice(offset, offset + 10).map(i => `${h(i.email)} · ${i.plan === 'MAX' ? 'Elite' : 'Pro'} · ${formatUsd(i.amountUsd)}`).join('\n')}`)
+export async function showInvoice(chatId: string, classId: string | null, lang: Lang) {
+  const classroom = classId ? await ownedClass(prisma, classId, chatId) : null
+  if (classId && !await prisma.botEnrollment.count({ where: { classId, isTeacher: false, status: { in: ['APPROVED', 'ACTIVE'] } } })) {
+    return send(chatId, `👥 <b>${h(classroom!.name)}</b>\n\n${m(lang, 'Avval o‘quvchilarni qo‘shamiz.\n\n1️⃣ Sinf havolasini ulashing.\n2️⃣ Kelgan Gmail’larni tasdiqlang.\n3️⃣ So‘ng hisobni oching — ustoz va o‘quvchilar narxini ko‘rasiz.', 'Сначала добавим учеников.\n\n1️⃣ Поделитесь ссылкой класса.\n2️⃣ Подтвердите полученные Gmail.\n3️⃣ Затем откройте счёт с ценой преподавателя и учеников.', 'First, add your students.\n\n1️⃣ Share the class link.\n2️⃣ Approve their Gmail addresses.\n3️⃣ Then open the invoice to see teacher and student prices.')}`, [[{ text: m(lang, '🔗 Havolani ulashish', '🔗 Поделиться ссылкой', '🔗 Share class link'), url: `https://t.me/share/url?url=${encodeURIComponent(classLink(classroom!.inviteCode))}` }], [{ text: m(lang, '✅ Gmail’larni tekshirish', '✅ Проверить Gmail', '✅ Review Gmail addresses'), callback_data: `c:view:${classId}` }], ...back(lang)])
   }
-  return send(chatId, `${m(lang, '1 oy · ustoz uchun Elite alohida qatorda', '1 месяц · Elite преподавателя отдельной строкой', '1 month · teacher Elite is a separate line item')}\n${m(lang, 'Jami', 'Итого', 'Subtotal')}: ${formatUsd(invoice.subtotalUsd)}\n${m(lang, 'Umumiy chegirma', 'Общая скидка', 'Overall discount')}: ${invoice.discountPercent}%\n<b>${m(lang, 'To‘lov', 'К оплате', 'Total')}: ${formatUsd(invoice.amountUsd)}</b>\n\n${m(lang, 'Class spinnerini faqat ustoz aylantiradi. Chegirma butun hisobga bir marta qo‘llanadi. Faol joylar qayta hisoblanmaydi.', 'Колесо класса крутит только преподаватель. Скидка применяется один раз ко всему счёту. Активные места повторно не оплачиваются.', 'Only the teacher spins for the class. One discount applies to the entire invoice. Active seats are not charged again.')}\n\n${botClickEnabled() ? m(lang, 'Yakuniy summa Click sahifasida so‘mda ko‘rsatiladi.', 'Итоговая сумма в сумах будет на странице Click.', 'The final total in UZS appears on Click.') : m(lang, 'Click hali ulanmagan. Ro‘yxat saqlanadi; hozir to‘lov olinmaydi.', 'Click пока не подключён. Список сохранён; оплата пока недоступна.', 'Click is not connected yet. Your roster is saved; payments are currently unavailable.')}`, keyboard)
+  let order
+  try { order = await quoteBotOrder(classId, chatId) } catch (error) {
+    if (!(error instanceof BotClassError) || error.code !== 'RATE_UNAVAILABLE') throw error
+    return send(chatId, m(lang, '🏦 <b>Kurs hozir olinmadi</b>\n\nNarx taxmin qilinmadi. Ro‘yxatingiz saqlangan. Birozdan keyin qayta hisoblang.', '🏦 <b>Курс сейчас недоступен</b>\n\nЦена не рассчитана приблизительно. Список сохранён. Повторите немного позже.', '🏦 <b>The rate is unavailable</b>\n\nNo estimated price was used. Your roster is saved. Try again shortly.'), [[{ text: m(lang, '🔄 Qayta hisoblash', '🔄 Рассчитать снова', '🔄 Recalculate'), callback_data: `c:invoice:${classId ?? 'personal'}` }], ...back(lang)])
+  }
+  if (order.status !== 'QUOTED') return showOrder(chatId, order.id, lang)
+  const keyboard: Keyboard = []
+  const spin = await prisma.wheelSpin.findUnique({ where: { telegramId: chatId } })
+  if (!spin) keyboard.push([{ text: classId ? m(lang, '🎡 Hamma uchun chegirma olish', '🎡 Скидка для всего класса', '🎡 Get a discount for everyone') : botLabels(lang).spin,
+    web_app: { url: `${wheelUrl()}${classId ? `?class=${classId}` : ''}` } }])
+  keyboard.push([{ text: m(lang, '💳 To‘lov havolasini olish', '💳 Получить ссылку на оплату', '💳 Get payment link'), callback_data: `c:checkout:${order.id}` }],
+    [{ text: m(lang, '↻ Hisobni yangilash', '↻ Обновить счёт', '↻ Refresh invoice'), callback_data: `c:invoice:${classId ?? 'personal'}` }], ...back(lang))
+  const messages = botInvoiceMessages(order, classroom?.name ?? 'IvyGoo Premium', lang)
+  if (!spin) messages[messages.length - 1] += `\n\n🎡 ${classId ? m(lang, 'Spinner ixtiyoriy. Aylantirsangiz, yutgan foizingiz ustoz va barcha o‘quvchilarga qo‘llanadi. 50% — 10 daqiqa, boshqa chegirmalar — 24 soat.', 'Колесо по желанию. Выигранный процент действует для преподавателя и всех учеников. 50% — 10 минут, остальные скидки — 24 часа.', 'The wheel is optional. Your prize applies to the teacher and every student. 50% lasts 10 minutes; other prizes last 24 hours.') : m(lang, 'Xohlasangiz, spinnerni bir marta aylantirib shaxsiy Premium uchun chegirma oling. 50% — 10 daqiqa, boshqa chegirmalar — 24 soat.', 'По желанию крутите колесо один раз для скидки на личный Premium. 50% — 10 минут, остальные скидки — 24 часа.', 'Optionally spin once for a personal Premium discount. 50% lasts 10 minutes; other prizes last 24 hours.')}`
+  if (spin && !order.discountPercent) messages[messages.length - 1] += `\n\nℹ️ ${spin.usedAt ? m(lang, 'Oldingi spinner chegirmangiz ishlatilgan. Bu hisob chegirmasiz hisoblandi.', 'Предыдущая скидка уже использована. Этот счёт без скидки.', 'Your wheel discount was already used. This invoice has no discount.') : spin.expiresAt <= new Date() ? m(lang, 'Spinner chegirmasining muddati tugagan. Bu hisob chegirmasiz hisoblandi.', 'Срок скидки колеса истёк. Этот счёт без скидки.', 'Your wheel discount expired. This invoice has no discount.') : m(lang, 'Spinner chegirmangiz boshqa to‘lov havolasiga biriktirilgan. Bu hisobda qayta qo‘llanmadi.', 'Скидка привязана к другой оплате. Повторно здесь не применяется.', 'Your discount is reserved for another payment. It cannot apply here again.')}`
+  if (!botClickEnabled()) messages[messages.length - 1] += `\n\n🔔 ${m(lang, 'Click hozircha ulanmagan. Ro‘yxatingiz saqlanadi. Havola so‘rasangiz, Click ishga tushgach xabar beramiz.', 'Click пока не подключён. Список сохранён. Запросите ссылку — сообщим после подключения.', 'Click is not connected yet. Your roster is saved. Request a link to be notified when it becomes available.')}`
+  for (let i = 0; i < messages.length; i++) await send(chatId, messages[i], i === messages.length - 1 ? keyboard : undefined)
 }
 
 export async function showOrder(chatId: string, id: string, lang: Lang) {
   const order = await prisma.botOrder.findFirst({ where: { id, payerTelegramId: chatId }, include: { items: true } })
   if (!order) throw new BotClassError('ORDER_NOT_FOUND')
   const keyboard: Keyboard = []
-  if (['PENDING', 'PROCESSING'].includes(order.status) && (order.status === 'PROCESSING' || order.expiresAt > new Date())) keyboard.push([{ text: 'Click →', url: botClickUrl(order) }])
+  if (botClickEnabled() && ['PENDING', 'PROCESSING'].includes(order.status) && (order.status === 'PROCESSING' || order.expiresAt > new Date())) keyboard.push([{ text: m(lang, '💳 Click orqali to‘lash', '💳 Оплатить через Click', '💳 Pay with Click'), url: botClickUrl(order) }])
   if (order.status === 'PAID') await notifyBotOrder(id)
-  keyboard.push([{ text: '↻', callback_data: `c:order:${id}` }], ...back(lang))
-  return send(chatId, `<b>${m(lang, 'To‘lov holati', 'Статус оплаты', 'Payment status')}</b>\n\n${order.status === 'PAID' ? '✅' : '⏳'} ${order.status}\n${order.items.length} · ${order.amountUzs.toLocaleString('en-US')} UZS\n${m(lang, 'Chegirma', 'Скидка', 'Discount')}: ${order.discountPercent}%\n\n${m(lang, 'Premium faqat Click tasdiqlagan to‘lovdan keyin yoqiladi.', 'Premium включается только после подтверждения Click.', 'Premium activates only after Click confirms payment.')}`, keyboard)
+  keyboard.push([{ text: m(lang, '↻ Holatni tekshirish', '↻ Проверить статус', '↻ Check status'), callback_data: `c:order:${id}` }], [{ text: m(lang, '🧾 Yangi hisob', '🧾 Новый счёт', '🧾 New invoice'), callback_data: `c:invoice:${order.classId ?? 'personal'}` }], ...back(lang))
+  const messages = botInvoiceMessages(order, 'IvyGoo Premium', lang)
+  const status = order.status === 'PAID' ? m(lang, '✅ To‘lov tasdiqlandi. Premium faollashdi!', '✅ Оплата подтверждена. Premium активен!', '✅ Payment confirmed. Premium is active!') : ['PENDING', 'PROCESSING'].includes(order.status) && (order.status === 'PROCESSING' || order.expiresAt > new Date()) ? m(lang, '⏳ To‘lov tasdig‘i kutilmoqda. Quyidagi havola orqali to‘lang.', '⏳ Ожидаем оплату. Перейдите по ссылке ниже.', '⏳ Waiting for payment. Use the link below.') : m(lang, '⌛ Bu hisob bo‘yicha to‘lov havolasi faol emas. Yangi hisob oling.', '⌛ Ссылка для этого счёта неактивна. Получите новый счёт.', '⌛ This payment link is inactive. Get a new invoice.')
+  for (const message of messages) await send(chatId, message)
+  return send(chatId, status, keyboard)
 }
 
 export async function startClassJoin(chatId: string, code: string, lang: Lang) {
   const classroom = await prisma.botClass.findUnique({ where: { inviteCode: code } })
   if (!classroom) throw new BotClassError('CLASS_NOT_FOUND')
+  if (!classroom.ownerEmail) throw new BotClassError('CLASS_NOT_READY')
   if (classroom.ownerTelegramId === chatId) return showBotClass(chatId, classroom.id, lang)
   const existing = await prisma.botEnrollment.findFirst({ where: { classId: classroom.id, telegramId: chatId } })
-  if (existing && !['REJECTED', 'PENDING'].includes(existing.status)) return send(chatId, `${h(classroom.name)}\n${h(existing.email)}\n${statusLabel(existing.status, lang)}`, back(lang))
+  if (existing && existing.status !== 'REJECTED') return send(chatId, `🏫 <b>${h(classroom.name)}</b>\n📧 <code>${h(existing.email)}</code>\n\n${statusLabel(existing.status, lang)}\n\n${m(lang, 'To‘lov va umumiy spinner bilan ustoz shug‘ullanadi. Holat o‘zgarsa, bot sizga xabar beradi.', 'Оплатой и общим колесом занимается преподаватель. Бот сообщит об изменении статуса.', 'Your teacher handles payment and the class wheel. The bot will notify you when your status changes.')}`, back(lang))
   await session(chatId, 'JOIN_EMAIL', code)
   return send(chatId, `<b>${h(classroom.name)}</b>\n\n${m(lang, 'Shu classga qo‘shilish uchun Gmail akkauntingizni yozing. Gmail ustozga tekshirish uchun yuboriladi. To‘lovni ustoz amalga oshiradi.', 'Введите Gmail для вступления в этот класс. Адрес получит преподаватель для проверки. Оплату делает преподаватель.', 'Enter your Gmail to join this class. It will be sent to your teacher for review. Your teacher handles payment.')}`, back(lang))
 }
@@ -110,16 +147,19 @@ export async function startClassJoin(chatId: string, code: string, lang: Lang) {
 export async function handleClassText(chatId: string, user: TgUser, text: string, lang: Lang, emailVerified = false): Promise<boolean> {
   const labels = botLabels(lang)
   if (text === labels.cancel || text === '/cancel') { await showBotHome(chatId, lang); return true }
-  if (text === labels.create || text === '/class') { await handleClassCallback(chatId, user, 'c:new', lang); return true }
-  if (text === labels.classes || text === '/classes' || text === '/group') { await clearSession(chatId); await showBotClasses(chatId, lang); return true }
+  if (text === labels.create || text === '➕ Class yaratish' || text === '/class') { await handleClassCallback(chatId, user, 'c:new', lang); return true }
+  if (text === labels.classes || text === '🏫 Classlarim' || text === '/classes' || text === '/group') { await clearSession(chatId); await showBotClasses(chatId, lang); return true }
   if (text === labels.spin || text === '/spin') {
     await clearSession(chatId)
-    await send(chatId, m(lang, 'Class uchun ustoz class hisobidagi umumiy spinnerni ishlatadi. Shaxsiy xarid uchun quyidagi spinnerni oching.', 'Для класса преподаватель использует общее колесо в счёте класса. Для личной покупки откройте колесо ниже.', 'For a class, use the overall wheel in its invoice. For a personal purchase, open the wheel below.'), [[{ text: labels.spin, web_app: { url: wheelUrl() } }], [{ text: labels.classes, callback_data: 'c:list' }]])
+    const classes = await prisma.botClass.findMany({ where: { ownerTelegramId: chatId }, take: 20, orderBy: { createdAt: 'desc' } })
+    await send(chatId, m(lang, '🎡 <b>Chegirma kim uchun?</b>\n\n🏫 Sinfingizni tanlasangiz, bitta chegirma ustoz va barcha o‘quvchilarga qo‘llanadi.\n💎 Shaxsiy Premium uchun «O‘zim uchun»ni tanlang.\n\nHar bir Telegram hisobi bir marta aylantiradi. 50% — 10 daqiqa, boshqa chegirmalar — 24 soat.', '🎡 <b>Для кого скидка?</b>\n\n🏫 Выберите класс — одна скидка для преподавателя и всех учеников.\n💎 Для личного Premium выберите «Для себя».\n\nОдин спин на Telegram-аккаунт. 50% — 10 минут, остальные скидки — 24 часа.', '🎡 <b>Who is the discount for?</b>\n\n🏫 Choose a class — one discount for the teacher and every student.\n💎 For personal Premium, choose «For myself».\n\nOne spin per Telegram account. 50% lasts 10 minutes; other prizes last 24 hours.'), [...classes.map(c => [{ text: `🏫 ${c.name}`, callback_data: `c:invoice:${c.id}` }]), [{ text: m(lang, '💎 O‘zim uchun', '💎 Для себя', '💎 For myself'), web_app: { url: wheelUrl() } }], ...back(lang)])
     return true
   }
-  if (text === labels.premium || text === '/premium') {
+  if (text === labels.premium || text === '💎 Shaxsiy Premium' || text === '/premium') {
     await clearSession(chatId)
-    await send(chatId, m(lang, 'Shaxsiy Premium · tarifni tanlang', 'Личный Premium · выберите тариф', 'Personal Premium · choose a plan'), [[{ text: 'Pro · $5.99', callback_data: 'c:personal:PRO' }, { text: 'Elite · $11.99', callback_data: 'c:personal:MAX' }], ...back(lang)])
+    const existing = await prisma.botEnrollment.findFirst({ where: { classId: null, telegramId: chatId } })
+    if (existing) await showInvoice(chatId, null, lang)
+    else await planChoices(null, chatId, lang)
     return true
   }
   if (text.startsWith('/')) return false
@@ -131,19 +171,27 @@ export async function handleClassText(chatId: string, user: TgUser, text: string
     await session(chatId, verified.step, verified.reference ?? undefined)
     return handleClassText(chatId, user, verified.email, lang, true)
   }
-  if (!emailVerified && ['OWNER_EMAIL', 'JOIN_EMAIL', 'PERSONAL_EMAIL'].includes(state.step)) {
+  if (!emailVerified && ['TEACHER_EMAIL', 'OWNER_EMAIL', 'JOIN_EMAIL', 'PERSONAL_EMAIL'].includes(state.step)) {
     const email = await requestBotEmailVerification(chatId, text, state.step, state.reference)
     await session(chatId, 'EMAIL_CODE')
-    await send(chatId, `${m(lang, '✅ Gmail qabul qilindi.', '✅ Gmail принят.', '✅ Gmail received.')}\n<code>${h(email)}</code>\n\n${m(lang, 'Gmail’ga yuborilgan 6 xonali kodni kiriting. Classga qo‘shilsangiz, ustoz o‘quv natijalaringizni ko‘ra oladi.', 'Введите 6-значный код из Gmail. После вступления в класс преподаватель сможет видеть ваши результаты обучения.', 'Enter the 6-digit code sent to Gmail. Joining a class lets its teacher see your learning results.')}`, back(lang))
+    await send(chatId, `📩 <b>${m(lang, 'Gmail’ingizni tekshiring', 'Проверьте ваш Gmail', 'Check your Gmail')}</b>\n\n<code>${h(email)}</code>\n\n${m(lang, 'Yuborilgan 6 xonali kodni shu yerga yozing.\nKod 10 daqiqa amal qiladi. Xat kelmasa, Spam papkasini ham tekshiring.', 'Введите здесь 6-значный код из письма.\nКод действует 10 минут. Проверьте также папку «Спам».', 'Enter the 6-digit code from the email here.\nThe code lasts 10 minutes. Also check your Spam folder.')}${state.step === 'JOIN_EMAIL' ? `\n\n${m(lang, 'Sinfga qo‘shilgach, ustoz o‘quv natijalaringizni ko‘ra oladi.', 'После вступления преподаватель сможет видеть ваши результаты обучения.', 'After joining, your teacher can see your learning results.')}` : ''}`, back(lang))
+    return true
+  }
+  if (state.step === 'TEACHER_EMAIL' && emailVerified) {
+    const teacher = await setBotTeacherEmail(chatId, text)
+    await askClassName(chatId, teacher.email, lang)
     return true
   }
   if (state.step === 'CLASS_NAME') {
+    const teacher = await prisma.botTeacher.findUnique({ where: { telegramId: chatId } })
+    if (!teacher) { await askTeacherEmail(chatId, lang); return true }
     const classroom = await createBotClass(chatId, text)
-    await session(chatId, 'OWNER_EMAIL', classroom.id)
-    await send(chatId, `<b>${h(classroom.name)}</b>\n\n${m(lang, 'Class yaratildi! O‘quvchilarga yuboring:', 'Класс создан! Отправьте ученикам:', 'Class created! Share with your students:')}\n${classLink(classroom.inviteCode)}\n\n${m(lang, 'Endi o‘zingizning Gmail akkauntingizni yozing. Saytdagi class shu hisobda ochiladi. Ustoz uchun Elite tarifining narxi hisobda alohida ko‘rinadi.', 'Теперь введите свой Gmail. Класс на сайте появится в этом аккаунте. Стоимость Elite преподавателя будет отдельной строкой в счёте.', 'Now enter your own Gmail. The website class belongs to this account. Your teacher Elite plan appears separately on the invoice.')}`, back(lang))
+    await clearSession(chatId)
+    await send(chatId, `🎉 <b>${m(lang, 'Sinf yaratildi!', 'Класс создан!', 'Class created!')}</b>\n\n🏫 ${h(classroom.name)}\n👩‍🏫 <code>${h(classroom.ownerEmail!)}</code>\n\n🔗 ${classLink(classroom.inviteCode)}\n\n${m(lang, '1️⃣ Havolani o‘quvchilaringizga yuboring.\n2️⃣ Ular Gmail’ini yuborgach, bot sizdan tasdiqlashni so‘raydi.\n3️⃣ Hamma tayyor bo‘lgach, «Hisobni ko‘rish»ni bosing.', '1️⃣ Отправьте ссылку ученикам.\n2️⃣ Когда они укажут Gmail, бот попросит вас подтвердить адреса.\n3️⃣ Когда все готовы, нажмите «Посмотреть счёт».', '1️⃣ Share the link with your students.\n2️⃣ After they submit Gmail, the bot asks you to approve it.\n3️⃣ When everyone is ready, tap «View invoice».')}`, [[{ text: m(lang, '👥 O‘quvchilarni taklif qilish', '👥 Пригласить учеников', '👥 Invite students'), url: `https://t.me/share/url?url=${encodeURIComponent(classLink(classroom.inviteCode))}` }], [{ text: m(lang, '🏫 Sinfni ochish', '🏫 Открыть класс', '🏫 Open class'), callback_data: `c:view:${classroom.id}` }]])
     return true
   }
   if (state.step === 'OWNER_EMAIL' && state.reference) {
+    await setBotTeacherEmail(chatId, text)
     await setBotOwnerEmail(state.reference, chatId, text)
     await clearSession(chatId)
     await showBotClass(chatId, state.reference, lang)
@@ -183,8 +231,8 @@ export async function handleClassCallback(chatId: string, user: TgUser, data: st
   if (action === 'home') return showBotHome(chatId, lang)
   if (action === 'list' || data.startsWith('grp:')) return showBotClasses(chatId, lang)
   if (action === 'new') {
-    await session(chatId, 'CLASS_NAME')
-    return send(chatId, m(lang, '<b>Yangi class</b>\n\nClass nomini yozing (2–80 belgi).', '<b>Новый класс</b>\n\nВведите название (2–80 символов).', '<b>New class</b>\n\nEnter a class name (2–80 characters).'), back(lang))
+    const teacher = await prisma.botTeacher.findUnique({ where: { telegramId: chatId } })
+    return teacher ? askClassName(chatId, teacher.email, lang) : askTeacherEmail(chatId, lang)
   }
   if (action === 'view' || action === 'page') return showBotClass(chatId, id, lang, action === 'page' ? Number(extra) || 0 : 0)
   if (action === 'owner') {
@@ -228,15 +276,13 @@ export async function handleClassCallback(chatId: string, user: TgUser, data: st
   }
   if (action === 'plans') {
     await ownedClass(prisma, id, chatId)
-    return send(chatId, m(lang, 'O‘quvchilar uchun tarif · 1 oy. Ustoz uchun Elite: $9.99. Tarifni birinchi to‘lovgacha o‘zgartirish mumkin.', 'Тариф учеников · 1 месяц. Elite преподавателя: $9.99. Изменить тариф можно до первой оплаты.', 'Student plan · 1 month. Teacher Elite: $9.99. Change plans before the first payment.'), [[
-      { text: 'Pro · $4.99', callback_data: `c:pro:${id}` }, { text: 'Elite · $9.99', callback_data: `c:max:${id}` },
-    ], ...back(lang)])
+    return planChoices(id, chatId, lang)
   }
   if (action === 'pro' || action === 'max') {
     await prisma.$transaction(async tx => {
       await lockBot(tx)
       await ownedClass(tx, id, chatId)
-      if (await tx.botEnrollment.count({ where: { classId: id, paidUntil: { not: null } } }) || await tx.botOrder.count({ where: { classId: id, status: { in: ['PENDING', 'PROCESSING'] } } })) throw new BotClassError('PLAN_LOCKED')
+      if (await tx.botEnrollment.count({ where: { classId: id, paidUntil: { not: null } } }) || await tx.botOrder.count({ where: { classId: id, OR: [{ status: 'PROCESSING' }, { status: 'PENDING', expiresAt: { gt: new Date() } }] } })) throw new BotClassError('PLAN_LOCKED')
       await tx.botClass.update({ where: { id }, data: { plan: action === 'max' ? 'MAX' : 'PRO' } })
     })
     return showBotClass(chatId, id, lang)
@@ -246,6 +292,12 @@ export async function handleClassCallback(chatId: string, user: TgUser, data: st
     return send(chatId, m(lang, 'Premium uchun o‘zingizning Gmail akkauntingizni yozing.', 'Введите свой Gmail для Premium.', 'Enter your own Gmail for Premium.'), back(lang))
   }
   if (action === 'invoice') return showInvoice(chatId, id === 'personal' ? null : id, lang)
+  if (action === 'checkout') {
+    const quote = await prisma.botOrder.findFirst({ where: { id, payerTelegramId: chatId } })
+    if (!quote) throw new BotClassError('ORDER_NOT_FOUND')
+    const order = await createBotOrder(quote.classId, chatId, id)
+    return showOrder(chatId, order.id, lang)
+  }
   if (action === 'pay') {
     const order = await createBotOrder(id === 'personal' ? null : id, chatId)
     return showOrder(chatId, order.id, lang)
@@ -256,13 +308,20 @@ export async function handleClassCallback(chatId: string, user: TgUser, data: st
 export async function botErrorMessage(chatId: string, error: unknown, lang: Lang) {
   if (error instanceof z.ZodError) return send(chatId, m(lang, 'Ma’lumotni tekshiring. Gmail uchun example@gmail.com shaklidan, class nomi uchun 2–80 belgidan foydalaning.', 'Проверьте данные: Gmail в формате example@gmail.com, название класса — 2–80 символов.', 'Check your input: use example@gmail.com for Gmail and 2–80 characters for a class name.'))
   const messages: Record<string, [string, string, string]> = {
+    TEACHER_EMAIL_REQUIRED: ['📩 Avval Gmail’ingizni tasdiqlang. «Sinf yaratish»ni bosing.', '📩 Сначала подтвердите Gmail. Нажмите «Создать класс».', '📩 Verify your Gmail first. Tap «Create class».'],
+    CLASS_NOT_READY: ['⏳ Ustoz sinfni sozlayapti. Birozdan keyin shu havolani qayta oching.', '⏳ Преподаватель настраивает класс. Откройте ссылку немного позже.', '⏳ Your teacher is setting up this class. Open the link again shortly.'],
+    RATE_UNAVAILABLE: ['🏦 Hozir Markaziy bank kursi olinmadi. Taxminiy narx hisoblanmadi. Birozdan keyin «Hisobni ko‘rish»ni qayta bosing.', '🏦 Не удалось получить курс ЦБ. Примерная цена не рассчитана. Нажмите «Посмотреть счёт» немного позже.', '🏦 The Central Bank rate could not be loaded. No estimated price was used. Try «View invoice» again shortly.'],
+    AMOUNT_TOO_LARGE: ['⚠️ Hisob summasi limitdan oshdi. Kichikroq sinf bilan hisoblang.', '⚠️ Сумма счёта превышает лимит. Разделите класс на меньшие группы.', '⚠️ This invoice exceeds the amount limit. Use smaller classes.'],
+    QUOTE_EXPIRED: ['⌛ Bu hisobning vaqti tugadi. «Hisobni yangilash» orqali yangi kurs va chegirmani tekshiring.', '⌛ Срок счёта истёк. Обновите счёт, чтобы проверить курс и скидку.', '⌛ This quote expired. Refresh the invoice to check the current rate and discount.'],
+    QUOTE_CHANGED: ['🔄 Ro‘yxat, tarif yoki chegirma o‘zgargan. Hisobni qayta oching va yangi jami summani tekshiring.', '🔄 Список, тариф или скидка изменились. Откройте счёт заново и проверьте итог.', '🔄 The roster, plan or discount changed. Reopen the invoice and review the new total.'],
+    ORDER_NOT_FOUND: ['🧾 Bu hisob topilmadi. Sinfingizni ochib, yangi hisob oling.', '🧾 Счёт не найден. Откройте свой класс и получите новый счёт.', '🧾 This invoice was not found. Open your class and get a new invoice.'],
     EMAIL_CODE_INVALID: ['Kod noto‘g‘ri yoki eskirgan. 10 daqiqada 5 tagacha urinish mumkin. Qayta boshlash: /cancel.', 'Неверный или просроченный код. До 5 попыток за 10 минут. Начать заново: /cancel.', 'The code is incorrect or expired. Up to 5 attempts in 10 minutes. Restart with /cancel.'],
     EMAIL_RATE_LIMIT: ['Yangi kod olishdan oldin bir daqiqa kuting.', 'Подождите минуту перед новым кодом.', 'Wait one minute before requesting another code.'],
     EMAIL_DELIVERY_FAILED: ['Kod yuborilmadi. Gmail’ni tekshirib, birozdan keyin qayta yozing.', 'Не удалось отправить код. Проверьте Gmail и повторите позже.', 'The code could not be sent. Check your Gmail and retry shortly.'],
-    CLICK_UNAVAILABLE: ['Click hali ulanmagan. Class va Gmail’lar saqlangan. Click yoqilgach bot sizga to‘lov havolasini yuboradi; summa va chegirmani o‘sha payt tekshiring.', 'Click пока не подключён. Класс и Gmail сохранены. После подключения бот пришлёт ссылку на оплату; проверьте актуальные сумму и скидку.', 'Click is not connected yet. Your class and Gmail addresses are saved. The bot will send a payment link when Click is connected; review the current total and discount then.'],
+    CLICK_UNAVAILABLE: ['🔔 Click hozircha ulanmagan.\n\n✅ Ro‘yxat va Gmail’lar saqlandi.\n📩 Havola so‘rovingiz qabul qilindi. Click ishga tushgach, bot sizga yangi hisob va to‘lov havolasini yuboradi.\n\nKurs va chegirma muddati o‘sha paytda qayta tekshiriladi.', '🔔 Click пока не подключён.\n\n✅ Список и Gmail сохранены.\n📩 Запрос ссылки принят. После подключения бот пришлёт новый счёт и ссылку на оплату.\n\nКурс и срок скидки будут проверены заново.', '🔔 Click is not connected yet.\n\n✅ Your roster and Gmail addresses are saved.\n📩 Your link request was accepted. The bot will send a new invoice and payment link when Click is connected.\n\nThe rate and discount deadline will be checked again then.'],
     NOT_OWNER: ['Bu classni faqat uning ustozi boshqaradi.', 'Управлять классом может только его преподаватель.', 'Only this class teacher can manage it.'],
     OWNER_EMAIL_REQUIRED: ['Avval classdagi “Ustoz Gmail’ini kiritish” tugmasini bosing.', 'Сначала укажите Gmail преподавателя в классе.', 'First add the teacher Gmail in the class.'],
-    NOTHING_TO_PAY: ['To‘lov kerak bo‘lgan tasdiqlangan o‘quvchi yo‘q. Faol premiumlar saqlangan.', 'Нет подтверждённых учеников, которым нужна оплата. Активный Premium сохранён.', 'No approved seats need payment. Active Premium is preserved.'],
+    NOTHING_TO_PAY: ['✅ Hozir qo‘shimcha to‘lov yo‘q. Faol Premium saqlanadi. Yangi o‘quvchi qo‘shsangiz, uni tasdiqlab yangi hisob olasiz.', '✅ Сейчас дополнительная оплата не нужна. Активный Premium сохранён. Для нового ученика подтвердите Gmail и получите новый счёт.', '✅ No additional payment is due now. Active Premium is preserved. To add a student, approve their Gmail and get a new invoice.'],
     NO_APPROVED_STUDENTS: ['Avval kamida bitta o‘quvchi Gmail’ini tasdiqlang.', 'Сначала подтвердите Gmail хотя бы одного ученика.', 'Approve at least one student Gmail first.'],
     DUPLICATE_CLASS: ['Shu nomli classingiz bor. Boshqa nom yozing.', 'У вас уже есть класс с таким названием. Введите другое.', 'You already have a class with this name. Choose another name.'],
     CLASS_NOT_FOUND: ['Class havolasi yaroqsiz. Ustozdan yangi havola oling.', 'Ссылка класса недействительна. Попросите новую у преподавателя.', 'This class link is invalid. Ask your teacher for a new link.'],
@@ -275,5 +334,10 @@ export async function botErrorMessage(chatId: string, error: unknown, lang: Lang
   }
   const copy = error instanceof BotClassError ? messages[error.code] : undefined
   if (!copy) console.error('Classroom bot operation failed:', error instanceof Error ? error.message : 'Unknown error')
-  return send(chatId, copy ? m(lang, ...copy) : m(lang, 'Amal bajarilmadi. Ma’lumotlaringiz saqlangan; birozdan keyin qayta urinib ko‘ring.', 'Не удалось выполнить действие. Данные сохранены; повторите чуть позже.', 'This action could not finish. Your data is saved; please retry shortly.'), back(lang))
+  let keyboard = back(lang)
+  if (error instanceof BotClassError && ['QUOTE_EXPIRED', 'QUOTE_CHANGED', 'CLICK_UNAVAILABLE'].includes(error.code)) {
+    const order = await prisma.botOrder.findFirst({ where: { payerTelegramId: chatId }, orderBy: { createdAt: 'desc' } })
+    if (order) keyboard = [[{ text: m(lang, '🧾 Hisobni yangilash', '🧾 Обновить счёт', '🧾 Refresh invoice'), callback_data: `c:invoice:${order.classId ?? 'personal'}` }], ...keyboard]
+  }
+  return send(chatId, copy ? m(lang, ...copy) : m(lang, 'Amal bajarilmadi. Ma’lumotlaringiz saqlangan; birozdan keyin qayta urinib ko‘ring.', 'Не удалось выполнить действие. Данные сохранены; повторите чуть позже.', 'This action could not finish. Your data is saved; please retry shortly.'), keyboard)
 }

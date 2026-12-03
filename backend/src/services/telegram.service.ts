@@ -3,7 +3,7 @@ import { env } from '../config/env.js'
 import { prisma } from '../lib/prisma.js'
 import { ensureReferralCode, normalizeReferralCode, qualifyInvitee, referralSummary, settleReferrals, FRIEND_DAYS, INVITEE_BONUS_DAYS, REFERRAL_TIERS, type TierPayout } from './referral.service.js'
 import { call, chatLang, isChannelMember, miniAppUrl, send, setChatLang, siteUrl, telegramEnabled, wheelUrl, type Keyboard, type TgUser } from './telegramApi.js'
-import { botErrorMessage, handleClassCallback, handleClassText, showBotClass, showBotHome, showOrder, startClassJoin } from './botClassroomBot.js'
+import { botErrorMessage, handleClassCallback, handleClassText, showBotClass, showBotHome, showInvoice, showOrder, startClassJoin } from './botClassroomBot.js'
 import { retryBotOrderNotifications } from './botOrders.service.js'
 import { botLabels, botText } from './botClassroomText.js'
 import { LANGS, tr, type Lang } from './telegramI18n.js'
@@ -141,6 +141,7 @@ async function handleCommand(message: TgMessage) {
     }
     if (argument.startsWith('cls_')) return startClassJoin(chatId, argument.slice(4), lang)
     if (argument.startsWith('clsview_')) return showBotClass(chatId, argument.slice(8), lang)
+    if (argument.startsWith('bill_')) return showInvoice(chatId, argument.slice(5), lang)
     if (argument.startsWith('order_')) return showOrder(chatId, argument.slice(6), lang)
     if ((argument === 'promo' || argument === 'spin') && user) return sendDiscountMenu(chatId, user, lang)
     if (argument.startsWith('ref_')) {
@@ -212,11 +213,11 @@ export async function handleUpdate(update: TgUpdate) {
 }
 
 /** Sends the wheel result to the winner's chat. */
-export async function announceSpin(telegramId: string, percent: number, expiresAt: Date) {
+export async function announceSpin(telegramId: string, percent: number, expiresAt: Date, classId?: string) {
   const lang = await chatLang(telegramId)
   const t = tr(lang)
-  await send(telegramId, `${percent === 50 ? t.jackpot : t.won(percent)}\n\n${t.wonWindow(timeLeft(expiresAt, lang))}`,
-    [[{ text: botLabels(lang).classes, callback_data: 'c:list' }], [{ text: botLabels(lang).premium, callback_data: 'c:personal:PRO' }]]).catch(() => undefined)
+  await send(telegramId, `${percent === 50 ? t.jackpot : t.won(percent)}\n\n${t.wonWindow(timeLeft(expiresAt, lang))}\n\n${classId ? botText(lang, '👩‍🏫 Chegirma ustoz va barcha o‘quvchilarga qo‘llanadi. Hisobni ochib narxlarni tekshiring.', '👩‍🏫 Скидка действует для преподавателя и всех учеников. Откройте счёт и проверьте цены.', '👩‍🏫 The discount applies to the teacher and every student. Open the invoice to review the prices.') : botText(lang, '💎 Chegirma shaxsiy Premium hisobingizda ko‘rinadi.', '💎 Скидка появится в счёте личного Premium.', '💎 The discount appears on your personal Premium invoice.')}`,
+    classId ? [[{ text: botText(lang, '🧾 Chegirmali hisobni ko‘rish', '🧾 Счёт со скидкой', '🧾 View discounted invoice'), callback_data: `c:invoice:${classId}` }]] : [[{ text: botLabels(lang).premium, url: `https://t.me/${env.TELEGRAM_BOT_USERNAME}?start=personal` }]]).catch(() => undefined)
 }
 
 /** Language the Mini App should use for this Telegram user, if the bot already knows it. */
@@ -235,8 +236,8 @@ async function publishBotProfile() {
     const labels = botLabels(lang)
     const commands = [{ command: 'class', description: labels.create }, { command: 'classes', description: labels.classes }, { command: 'spin', description: labels.spin }, { command: 'premium', description: labels.premium }, { command: 'language', description: t.commands.language }, { command: 'help', description: t.commands.help }]
     await call('setMyCommands', { commands, ...scope }).catch(() => undefined)
-    await call('setMyDescription', { description: botText(lang, 'Class yarating, Gmail’larni tasdiqlang. Butun class uchun bitta spinner va bitta to‘lov. Shaxsiy Premium ham mavjud.', 'Создайте класс, подтвердите Gmail. Одно колесо и одна оплата за весь класс. Доступен и личный Premium.', 'Create a class and approve Gmail addresses. One wheel and one payment for the whole class. Personal Premium is also available.'), ...scope }).catch(() => undefined)
-    await call('setMyShortDescription', { short_description: 'IvyGoo · Classes & Premium', ...scope }).catch(() => undefined)
+    await call('setMyDescription', { description: botText(lang, '🏫 Avval Gmail’ingizni tasdiqlang, keyin sinf yarating va o‘quvchilarni qo‘shing. 🎡 Xohlasangiz, hamma uchun bitta chegirma oling. 🧾 Narxlarni so‘mda tekshirib, bitta to‘lov qiling. 💎 Shaxsiy Premium ham mavjud.', '🏫 Подтвердите Gmail, создайте класс и добавьте учеников. 🎡 По желанию получите одну скидку для всех. 🧾 Проверьте цены в сумах и оплатите одним платежом. 💎 Доступен личный Premium.', '🏫 Verify Gmail, create a class and add students. 🎡 Optionally get one discount for everyone. 🧾 Review prices in UZS and pay together. 💎 Personal Premium is also available.'), ...scope }).catch(() => undefined)
+    await call('setMyShortDescription', { short_description: botText(lang, '🏫 Sinflar · 🎡 Umumiy chegirma · 💎 Premium', '🏫 Классы · 🎡 Общая скидка · 💎 Premium', '🏫 Classes · 🎡 Shared discount · 💎 Premium'), ...scope }).catch(() => undefined)
   }
   // Open the full mobile workspace. The discount wheel remains available via /spin.
   await call('setChatMenuButton', { menu_button: { type: 'commands' } }).catch(() => undefined)

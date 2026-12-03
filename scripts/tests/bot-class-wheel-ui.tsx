@@ -10,8 +10,9 @@ export async function run() {
   window.Telegram = { WebApp: { initData: 'signed-test-data', ready() {}, expand() {},
     openLink: url => opened.push(url), openTelegramLink: url => opened.push(url), initDataUnsafe: { user: { language_code: 'uz' } } } }
   const originalPost = apiClient.post
-  apiClient.post = async <T,>(path: string) => {
+  apiClient.post = async <T,>(path: string, body?: unknown) => {
     assert.equal(path, '/wheel/state')
+    assert.deepEqual(body, { initData: 'signed-test-data', ...(personal ? {} : { classId: 'c123456789012345678901234' }) })
     return { subscribed: true, linked: false, botUsername: 'IvyGoo_bot', segments: [50, 10, 15, 5, 25, 15, 20, 10],
       spin: { percent: 25, expiresAt: new Date(Date.now() + 3600000).toISOString(), active: true, used: false }, language: 'uz' } as T
   }
@@ -25,8 +26,8 @@ export async function run() {
     assert.ok(button, element.textContent ?? 'missing wheel')
     assert.match(button.textContent!, personal ? /Chegirma bilan olish/ : /Class hisobiga/)
     await act(async () => button.click())
-    assert.equal(opened[0], personal ? 'https://t.me/IvyGoo_bot?start=personal' : 'https://t.me/IvyGoo_bot?start=clsview_c123456789012345678901234')
-    assert.match(element.textContent!, personal ? /Gmail va tarifingizni/ : /butun class hisobiga/)
+    assert.equal(opened[0], personal ? 'https://t.me/IvyGoo_bot?start=personal' : 'https://t.me/IvyGoo_bot?start=bill_c123456789012345678901234')
+    assert.match(element.textContent!, personal ? /Gmail va tarifingizni/ : /ustoz va barcha o‘quvchilarga/)
     console.log(`${personal ? 'Personal' : 'Class'} wheel returns to the correct bot checkout.`)
   } finally { await act(async () => root.unmount()); apiClient.post = originalPost; delete window.Telegram }
 }

@@ -7,8 +7,8 @@ Object.assign(process.env, { NODE_ENV: 'test', DATABASE_URL: 'postgresql://test:
   ACCESS_TOKEN_SECRET: 'classroom-test-access-secret-only', REFRESH_TOKEN_SECRET: 'classroom-test-refresh-secret-only',
   TELEGRAM_BOT_TOKEN: ' 1234:test\n', TELEGRAM_WEBHOOK_SECRET: 'classroom-hook-secret', RESEND_API_KEY: 'test-email',
   AUTOMATED_BILLING_ENABLED: 'true', CLICK_SERVICE_ID: 'service', CLICK_MERCHANT_ID: 'merchant', CLICK_SECRET_KEY: 'click-test-secret' })
-const models = ['botClass', 'botEnrollment', 'botSession', 'botOrder', 'botOrderItem', 'botCheckoutIntent', 'botEmailVerification', 'wheelSpin', 'user', 'learningCenter', 'learningCenterMember', 'learningCenterGroup', 'learningCenterGroupMember', 'paymentRequest', 'telegramChat', 'telegramLink']
-let db, messages, emails, counter
+const models = ['botTeacher', 'botClass', 'botEnrollment', 'botSession', 'botOrder', 'botOrderItem', 'botCheckoutIntent', 'botEmailVerification', 'wheelSpin', 'user', 'learningCenter', 'learningCenterMember', 'learningCenterGroup', 'learningCenterGroupMember', 'paymentRequest', 'telegramChat', 'telegramLink']
+let db, messages, emails, counter, testRate
 function relation(model, row, key) {
   if (model === 'botOrder' && key === 'items') return db.botOrderItem.filter(i => i.orderId === row.id)
   if (model === 'botOrder' && key === 'classroom') return db.botClass.find(c => c.id === row.classId)
@@ -74,7 +74,7 @@ for (const model of models) {
       db[model].push(row)
       return view(model, row, include)
     },
-    update: async ({ where, data }) => { const row = find(where); assert.ok(row, model); return update(row, data) },
+    update: async ({ where, data, include }) => { const row = find(where); assert.ok(row, model); update(row, data); return view(model, row, include) },
     updateMany: async ({ where, data }) => { const rows = db[model].filter(r => matches(model, r, where)); rows.forEach(r => update(r, data)); return { count: rows.length } },
     upsert: async ({ where, create, update: data }) => { const row = find(where); return row ? update(row, data) : tx[model].create({ data: create }) },
     delete: async ({ where }) => { db[model] = db[model].filter(r => !matches(model, r, where)) },
@@ -86,7 +86,7 @@ tx.$transaction = work => { const result = queue.then(async () => { const before
 globalThis.prisma = tx
 const realFetch = globalThis.fetch
 globalThis.fetch = async (url, options) => {
-  if (String(url).includes('cbu.uz')) { const [y, m, d] = new Date().toISOString().slice(0, 10).split('-'); return Response.json([{ Ccy: 'USD', Nominal: '1', Rate: '12000', Date: `${d}.${m}.${y}` }]) }
+  if (String(url).includes('cbu.uz')) { const [y, m, d] = new Date().toISOString().slice(0, 10).split('-'); return Response.json([{ Ccy: 'USD', Nominal: '1', Rate: testRate, Date: `${d}.${m}.${y}` }]) }
   const data = JSON.parse(options.body)
   if (String(url).includes('api.resend.com')) { emails.push(data); return Response.json({ id: 'email' }) }
   if (String(url).includes('api.telegram.org')) { messages.push(data); return Response.json({ ok: true, result: {} }) }
@@ -99,10 +99,13 @@ const { handleUpdate } = await import('../dist/services/telegram.service.js')
 const { requestBotEmailVerification, verifyBotEmailCode } = await import('../dist/services/botEmailVerification.service.js')
 const { clickSignature } = await import('../dist/services/paymentProviders.service.js')
 const { paymentCallbacks } = await import('../dist/routes/paymentCallbacks.routes.js')
+const { wheelRoutes } = await import('../dist/routes/telegram.routes.js')
 const { env } = await import('../dist/config/env.js')
 const { call: telegramCall } = await import('../dist/services/telegramApi.js')
-beforeEach(() => { db = Object.fromEntries(models.map(model => [model, []])); messages = []; emails = []; counter = 0; env.AUTOMATED_BILLING_ENABLED = true })
-async function classroom() { const c = await core.createBotClass('100', 'IELTS December'); await core.setBotOwnerEmail(c.id, '100', 'teacher@gmail.com'); return c }
+const { priceBotItems, parseBotRate } = await import('../dist/services/botQuote.service.js')
+const { botInvoiceMessages } = await import('../dist/services/botInvoicePresentation.js')
+beforeEach(() => { db = Object.fromEntries(models.map(model => [model, []])); messages = []; emails = []; counter = 0; testRate = '12000'; env.AUTOMATED_BILLING_ENABLED = true })
+async function classroom() { await core.setBotTeacherEmail('100', 'teacher@gmail.com'); return core.createBotClass('100', 'IELTS December') }
 async function student(c, email = 'student@gmail.com', telegramId = '200') { const r = await core.requestBotEnrollment(c.inviteCode, telegramId, email); await core.decideBotEnrollment(r.enrollment.id, '100', true); return r.enrollment }
 async function pay(order, id = 'transaction') { const base = { merchant_trans_id: order.id, click_trans_id: id, amount: String(order.amountUzs), error: 0 }; assert.equal((await orders.processBotClick({ ...base, action: '0' })).error, 0); const complete = { ...base, action: '1', merchant_prepare_id: order.id }; assert.equal((await orders.processBotClick(complete)).error, 0); return complete }
 
@@ -258,5 +261,183 @@ test('Click HTTP callback verifies the signature before touching a bot order', a
     assert.equal(db.botOrder[0].status, 'PENDING')
     p.sign_string = clickSignature(p); assert.equal((await call(p)).error, 0)
     assert.equal(db.botOrder[0].status, 'PROCESSING')
+  } finally { await new Promise(resolve => server.close(resolve)) }
+})
+
+test('teacher verifies Gmail before any class or invitation exists, then creates the named class', async () => {
+  const user = { id: 100 }
+  await bot.handleClassCallback('100', user, 'c:new', 'uz')
+  assert.equal(db.botSession[0].step, 'TEACHER_EMAIL')
+  await assert.rejects(core.createBotClass('100', 'Cannot bypass verification'), e => e.code === 'TEACHER_EMAIL_REQUIRED')
+  await bot.handleClassText('100', user, 'teacher@gmail.com', 'uz')
+  assert.equal(db.botClass.length, 0)
+  assert.ok(!messages.some(m => m.text.includes('?start=cls_')))
+  const code = emails[0].text.match(/Verification code: (\d{6})/)[1]
+  await assert.rejects(bot.handleClassText('100', user, '000000', 'uz'), e => e.code === 'EMAIL_CODE_INVALID')
+  assert.equal(db.botTeacher.length, 0)
+  await bot.handleClassText('100', user, code, 'uz')
+  assert.equal(db.botTeacher[0].email, 'teacher@gmail.com')
+  assert.equal(db.botSession[0].step, 'CLASS_NAME'); assert.equal(db.botClass.length, 0)
+  await bot.handleClassText('100', user, 'IELTS Evening', 'uz')
+  assert.equal(db.botClass[0].ownerEmail, 'teacher@gmail.com')
+  assert.equal(db.botEnrollment[0].isTeacher, true)
+  assert.ok(messages.at(-1).text.includes('?start=cls_'))
+  await bot.handleClassCallback('100', user, 'c:new', 'uz')
+  assert.equal(db.botSession[0].step, 'CLASS_NAME'); assert.equal(emails.length, 1)
+})
+
+test('an old class-name session cannot bypass teacher verification', async () => {
+  db.botSession.push({ chatId: '100', step: 'CLASS_NAME', expiresAt: new Date(Date.now() + 60000) })
+  await bot.handleClassText('100', { id: 100 }, 'Old flow', 'uz')
+  assert.equal(db.botClass.length, 0); assert.equal(db.botSession[0].step, 'TEACHER_EMAIL')
+})
+
+test('UZS line prices use the full percentage and decimal rate before rounding, and totals sum exactly', () => {
+  const rate = { rate: '12021.82', nominal: '1', date: '2026-12-03', fetchedAt: '2026-12-03T07:00:00Z' }
+  const result = priceBotItems([{ amountUsd: 999 }, { amountUsd: 499 }, { amountUsd: 499 }], 15, rate)
+  assert.deepEqual(result.items.map(i => i.baseAmountUzs), [120098, 59989, 59989])
+  assert.deepEqual(result.items.map(i => i.amountUzs), [102083, 50991, 50991])
+  assert.equal(result.quote.amountUzs, 204065); assert.equal(result.quote.savingsUzs, 36011)
+  assert.equal(priceBotItems([{ amountUsd: 499 }], 15, { ...rate, rate: '120218.2', nominal: '10' }).items[0].amountUzs, 50991)
+  for (const percent of [0, 5, 10, 15, 20, 25, 50]) for (const count of [1, 2, 8, 200]) {
+    const priced = priceBotItems(Array.from({ length: count }, () => ({ amountUsd: 499 })), percent, rate)
+    assert.equal(priced.quote.amountUzs, priced.items.reduce((sum, i) => sum + i.amountUzs, 0))
+    assert.equal(priced.quote.savingsUzs + priced.quote.amountUzs, priced.quote.subtotalUzs)
+  }
+})
+
+test('official rates reject invalid, future and stale data rather than estimating', () => {
+  const now = Date.parse('2026-12-03T07:00:00Z')
+  const row = { Ccy: 'USD', Rate: '12021.82', Nominal: '1', Date: '03.12.2026' }
+  assert.equal(parseBotRate([row], now).rate, '12021.82')
+  for (const patch of [{ Date: '04.12.2026' }, { Date: '20.11.2026' }, { Date: '31.11.2026' }, { Rate: 'NaN' }, { Rate: '-1' }, { Nominal: '0' }, { Ccy: 'EUR' }]) assert.throws(() => parseBotRate([{ ...row, ...patch }], now))
+})
+
+test('an invoice preview has UZS prices but no Click URL; checkout keeps its exact displayed rate and amount', async () => {
+  const c = await classroom(); await student(c); testRate = '12021.82'
+  db.wheelSpin.push({ id: 'spin', telegramId: '100', percent: 15, usedAt: null, expiresAt: new Date(Date.now() + 600000) })
+  await bot.showInvoice('100', c.id, 'uz')
+  const quote = db.botOrder[0]
+  assert.equal(quote.status, 'QUOTED')
+  assert.ok(messages.every(m => !JSON.stringify(m.reply_markup ?? {}).includes('my.click.uz')))
+  assert.ok(messages.at(-1).reply_markup.inline_keyboard.flat().some(b => b.callback_data === `c:checkout:${quote.id}`))
+  assert.ok(!db.wheelSpin[0].usedAt)
+  const total = quote.amountUzs; testRate = '13000'
+  const checkout = await orders.createBotOrder(c.id, '100', quote.id)
+  assert.equal(checkout.status, 'PENDING'); assert.equal(checkout.amountUzs, total)
+  assert.equal(checkout.quote.rate, '12021.82')
+  assert.equal(new URL(orders.botClickUrl(checkout)).searchParams.get('amount'), `${total}.00`)
+  const result = await orders.processBotClick({ merchant_trans_id: checkout.id, amount: String(total), click_trans_id: 'paid', action: '0', error: 0 })
+  assert.equal(result.error, 0)
+})
+
+test('invoice formatting lists teacher first, separated students, every discount price, and a bounded exact total', async () => {
+  const c = await classroom(); await student(c); await student(c, 'second@gmail.com', '300'); testRate = '12021.82'
+  db.wheelSpin.push({ id: 'spin', telegramId: '100', percent: 15, usedAt: null, expiresAt: new Date(Date.now() + 600000) })
+  const quote = await orders.quoteBotOrder(c.id, '100')
+  for (const lang of ['uz', 'ru', 'en']) {
+    const parts = botInvoiceMessages(quote, 'IELTS <Evening>', lang); const text = parts.join('\n')
+    assert.ok(text.indexOf('teacher@gmail.com') < text.indexOf('student@gmail.com'))
+    assert.ok(text.includes('\n\n\n<b>👥'))
+    assert.equal((text.match(/<s>/g) ?? []).length, 3)
+    assert.ok(text.includes('102 083') && text.includes('50 991') && text.includes('204 065'))
+    assert.ok(text.includes('&lt;Evening&gt;')); assert.ok(!text.includes('$'))
+    assert.ok(parts.every(p => p.length <= 4096))
+  }
+})
+
+test('expired, superseded or changed-roster quotes cannot silently generate a different payment amount', async () => {
+  const c = await classroom(); await student(c)
+  const old = await orders.quoteBotOrder(c.id, '100')
+  const current = await orders.quoteBotOrder(c.id, '100')
+  await assert.rejects(orders.createBotOrder(c.id, '100', old.id), e => e.code === 'QUOTE_EXPIRED')
+  await assert.rejects(orders.createBotOrder(c.id, '999', current.id), e => e.code === 'ORDER_NOT_FOUND')
+  await student(c, 'late@gmail.com', '300')
+  await assert.rejects(orders.createBotOrder(c.id, '100', current.id), e => e.code === 'QUOTE_CHANGED')
+  const fresh = await orders.quoteBotOrder(c.id, '100'); db.botOrder.find(o => o.id === fresh.id).expiresAt = new Date(Date.now() - 1)
+  await assert.rejects(orders.createBotOrder(c.id, '100', fresh.id), e => e.code === 'QUOTE_EXPIRED')
+})
+
+test('rate outages do not produce an estimated invoice and do not break an already requested checkout', async () => {
+  const c = await classroom(); await student(c)
+  const savedFetch = globalThis.fetch
+  try {
+    globalThis.fetch = async () => new Response('unavailable', { status: 503 })
+    await assert.rejects(orders.quoteBotOrder(c.id, '100'), e => e.code === 'RATE_UNAVAILABLE')
+    assert.equal(db.botOrder.length, 0)
+    globalThis.fetch = savedFetch
+    const checkout = await orders.createBotOrder(c.id, '100')
+    globalThis.fetch = async () => { throw new Error('network unavailable') }
+    assert.equal((await orders.quoteBotOrder(c.id, '100')).id, checkout.id)
+  } finally { globalThis.fetch = savedFetch }
+})
+
+test('a preview cannot receive a payment and Click amounts must match to the tiyin', async () => {
+  const c = await classroom(); await student(c); const quote = await orders.quoteBotOrder(c.id, '100')
+  const p = { merchant_trans_id: quote.id, amount: String(quote.amountUzs), click_trans_id: 'strict-money', action: '0', error: 0 }
+  assert.equal((await orders.processBotClick(p)).error, -9)
+  await orders.createBotOrder(c.id, '100', quote.id)
+  for (const amount of [`${quote.amountUzs}.001`, `${quote.amountUzs}.01`, 'NaN', '-1', '1e5']) assert.equal((await orders.processBotClick({ ...p, amount })).error, -2)
+  assert.equal((await orders.processBotClick({ ...p, amount: `${quote.amountUzs}.00` })).error, 0)
+})
+
+test('a 200-student invoice is split into bounded messages without losing any Gmail or line amount', async () => {
+  const c = await classroom()
+  for (let i = 0; i < 200; i++) await student(c, `student${i}@gmail.com`, String(200 + i))
+  const quote = await orders.quoteBotOrder(c.id, '100')
+  const parts = botInvoiceMessages(quote, c.name, 'uz')
+  assert.ok(parts.length > 2); assert.ok(parts.every(p => p.length <= 4096))
+  const text = parts.join('\n')
+  for (let i = 0; i < 200; i++) assert.equal(text.split(`student${i}@gmail.com`).length, 2)
+  assert.equal(quote.amountUzs, quote.items.reduce((sum, item) => sum + item.amountUzs, 0))
+})
+
+test('an empty classroom explains the next action instead of showing an unusable payment screen', async () => {
+  const c = await classroom(); await bot.showInvoice('100', c.id, 'uz')
+  assert.equal(db.botOrder.length, 0)
+  assert.ok(messages.at(-1).text.includes('Avval o‘quvchilarni'))
+  assert.ok(messages.at(-1).reply_markup.inline_keyboard.flat().some(b => b.callback_data === `c:view:${c.id}`))
+})
+
+test('personal and class plan menus display official UZS prices without dollar price buttons', async () => {
+  const c = await classroom()
+  await bot.handleClassCallback('100', { id: 100 }, `c:plans:${c.id}`, 'uz')
+  await bot.handleClassText('200', { id: 200 }, '/premium', 'uz')
+  for (const message of messages) {
+    assert.ok(!message.text.includes('$'))
+    assert.ok(!JSON.stringify(message.reply_markup).includes('$'))
+  }
+  assert.ok(messages.some(m => JSON.stringify(m.reply_markup).includes('59 880 so‘m')))
+  assert.ok(messages.some(m => JSON.stringify(m.reply_markup).includes('71 880 so‘m')))
+})
+
+test('personal invoices describe personal Premium without teacher or student instructions', async () => {
+  await tx.botEnrollment.create({ data: { telegramId: '200', email: 'personal@gmail.com', plan: 'PRO', status: 'APPROVED' } })
+  await bot.showInvoice('200', null, 'uz')
+  const text = messages.map(m => m.text).join('\n')
+  assert.ok(text.includes('personal@gmail.com')); assert.ok(text.includes('shaxsiy Premium'))
+  assert.ok(!/ustoz|o‘quvchilar/i.test(text)); assert.ok(!text.includes('$'))
+})
+
+test('class wheel HTTP state and draw reject students before reading or drawing prizes', async () => {
+  const c = await classroom()
+  const launch = id => {
+    const p = new URLSearchParams({ auth_date: String(Math.floor(Date.now() / 1000)), user: JSON.stringify({ id, language_code: 'uz' }) })
+    const check = [...p.entries()].sort(([a], [b]) => a.localeCompare(b)).map(([key, value]) => `${key}=${value}`).join('\n')
+    const key = crypto.createHmac('sha256', 'WebAppData').update(env.TELEGRAM_BOT_TOKEN).digest()
+    p.set('hash', crypto.createHmac('sha256', key).update(check).digest('hex'))
+    return p.toString()
+  }
+  const app = express(); app.use(express.json()); app.use(wheelRoutes)
+  app.use((error, _req, res, _next) => res.status(500).json({ message: error.message }))
+  const server = await new Promise(resolve => { const s = app.listen(0, '127.0.0.1', () => resolve(s)) })
+  try {
+    for (const path of ['/state', '/spin']) {
+      const response = await realFetch(`http://127.0.0.1:${server.address().port}${path}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ initData: launch(200), classId: c.id }) })
+      assert.equal(response.status, 403)
+    }
+    const own = await realFetch(`http://127.0.0.1:${server.address().port}/state`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ initData: launch(100), classId: c.id }) })
+    assert.equal(own.status, 200); assert.equal((await own.json()).spin, null)
+    assert.equal(db.wheelSpin.length, 0)
   } finally { await new Promise(resolve => server.close(resolve)) }
 })

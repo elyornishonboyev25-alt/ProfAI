@@ -17,13 +17,27 @@ export async function ownedClass(tx: Tx, classId: string, telegramId: string) {
   if (!classroom) throw new BotClassError('NOT_OWNER')
   return classroom
 }
+// Called only after the independent Gmail challenge has been consumed successfully.
+export async function setBotTeacherEmail(telegramId: string, value: string) {
+  const email = normalizeBotEmail(value)
+  return prisma.$transaction(async tx => {
+    await lockBot(tx)
+    const previous = await tx.botTeacher.findUnique({ where: { telegramId } })
+    if (previous && previous.email !== email) throw new BotClassError('OWNER_EMAIL_LOCKED')
+    return tx.botTeacher.upsert({ where: { telegramId }, create: { telegramId, email }, update: {} })
+  })
+}
 export async function createBotClass(telegramId: string, value: string) {
   const name = z.string().trim().min(2).max(80).refine(s => !/[\x00-\x1f]/.test(s)).parse(value)
   return prisma.$transaction(async tx => {
     await lockBot(tx)
+    const teacher = await tx.botTeacher.findUnique({ where: { telegramId } })
+    if (!teacher) throw new BotClassError('TEACHER_EMAIL_REQUIRED')
     if (await tx.botClass.count({ where: { ownerTelegramId: telegramId } }) >= 20) throw new BotClassError('CLASS_LIMIT')
     if (await tx.botClass.findFirst({ where: { ownerTelegramId: telegramId, name: { equals: name, mode: 'insensitive' } } })) throw new BotClassError('DUPLICATE_CLASS')
-    return tx.botClass.create({ data: { name, ownerTelegramId: telegramId, inviteCode: crypto.randomBytes(16).toString('hex') } })
+    const classroom = await tx.botClass.create({ data: { name, ownerTelegramId: telegramId, ownerEmail: teacher.email, inviteCode: crypto.randomBytes(16).toString('hex') } })
+    await tx.botEnrollment.create({ data: { classId: classroom.id, telegramId, email: teacher.email, isTeacher: true, status: 'APPROVED', plan: 'MAX' } })
+    return classroom
   })
 }
 export async function setBotOwnerEmail(classId: string, telegramId: string, value: string) {
@@ -113,7 +127,7 @@ export async function botInvoice(classId: string | null, telegramId: string, tx:
   const items = enrollments.map(seat => {
     const plan = seat.isTeacher ? 'MAX' : classroom?.plan ?? seat.plan
     const base = (classId ? GROUP_MONTHLY_USD : PLAN_MONTHLY_USD)[plan as 'PRO' | 'MAX']
-    return { enrollmentId: seat.id, email: seat.email, plan, amountUsd: base }
+    return { enrollmentId: seat.id, email: seat.email, plan, isTeacher: seat.isTeacher, amountUsd: base }
   })
   const subtotalUsd = items.reduce((sum, item) => sum + item.amountUsd, 0)
   return { classroom, items, subtotalUsd, discountPercent, amountUsd: discountedAmount(subtotalUsd, discountPercent), wheelSpinId: discountPercent ? spin!.id : null }

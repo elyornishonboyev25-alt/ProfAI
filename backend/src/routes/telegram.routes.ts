@@ -111,7 +111,8 @@ promoRoutes.post('/redeem', authRateLimit, validateBody(redeemSchema), asyncHand
 
 // Telegram Mini App wheel. Identity comes from signed Telegram launch data, not a site session.
 export const wheelRoutes = Router()
-const initDataSchema = z.object({ initData: z.string().min(10).max(4096) })
+const initDataSchema = z.object({ initData: z.string().min(10).max(4096), classId: z.string().min(1).max(40).optional() })
+const ownsWheelClass = async (classId: string | undefined, telegramId: string) => !classId || Boolean(await prisma.botClass.findFirst({ where: { id: classId, ownerTelegramId: telegramId } }))
 
 const spinView = (spin: { percent: number; expiresAt: Date; usedAt: Date | null }) => ({
   percent: spin.percent, expiresAt: spin.expiresAt.toISOString(), used: Boolean(spin.usedAt), active: isSpinUsable(spin),
@@ -126,6 +127,7 @@ const wheelSpinLimit: RequestHandler = (req, res, next) => {
 wheelRoutes.post('/state', validateBody(initDataSchema), asyncHandler(async (req, res) => {
   const user = verifyInitData(req.body.initData)
   const telegramId = String(user.id)
+  if (!await ownsWheelClass(req.body.classId, telegramId)) return res.status(403).json({ message: 'Only the teacher can open this class wheel.' })
   if (isWheelTester(user)) {
     return res.json({ subscribed: true, linked: false, channelUrl: env.TELEGRAM_CHANNEL_URL, segments: WHEEL_SEGMENTS, spin: null, test: true,
       language: (await knownChatLang(telegramId)) ?? detectLang(user.language_code) })
@@ -142,9 +144,10 @@ wheelRoutes.post('/state', validateBody(initDataSchema), asyncHandler(async (req
 
 wheelRoutes.post('/spin', validateBody(initDataSchema), wheelSpinLimit, asyncHandler(async (req, res) => {
   const user = verifyInitData(req.body.initData)
+  if (!await ownsWheelClass(req.body.classId, String(user.id))) return res.status(403).json({ message: 'Only the teacher can open this class wheel.' })
   // Design test mode: nothing is saved, announced or applied as a discount.
   if (isWheelTester(user)) return res.json({ fresh: true, test: true, spin: testSpin() })
   const { spin, fresh } = await drawSpin(String(user.id))
-  if (fresh) void announceSpin(String(user.id), spin.percent, spin.expiresAt)
+  if (fresh) void announceSpin(String(user.id), spin.percent, spin.expiresAt, req.body.classId)
   res.json({ fresh, spin: spinView(spin) })
 }))

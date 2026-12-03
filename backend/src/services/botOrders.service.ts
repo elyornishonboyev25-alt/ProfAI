@@ -2,10 +2,11 @@ import crypto from 'node:crypto'
 import { prisma } from '../lib/prisma.js'
 import { env } from '../config/env.js'
 import { paymentProviders } from './paymentProviders.service.js'
-import { dollarRate } from './billingQuote.service.js'
+import { botDollarRate, priceBotItems } from './botQuote.service.js'
 import { botInvoice, BotClassError, extendBillingExpiry, lockBot, syncBotClass } from './botClassroom.service.js'
 import { chatLang, escapeHtml, siteUrl, send, type Keyboard } from './telegramApi.js'
 import { botText } from './botClassroomText.js'
+import { botInvoiceMessages } from './botInvoicePresentation.js'
 
 export const botClickEnabled = () => Boolean(paymentProviders().find(p => p.code === 'CLICK')?.enabled)
 export function botClickUrl(order: { id: string; amountUzs: number }) {
@@ -14,14 +15,13 @@ export function botClickUrl(order: { id: string; amountUzs: number }) {
   return `https://my.click.uz/services/pay?${params}`
 }
 
-export async function createBotOrder(classId: string | null, telegramId: string) {
-  if (!botClickEnabled()) {
-    await botInvoice(classId, telegramId)
-    await prisma.botCheckoutIntent.upsert({ where: { id: classId ? `class:${classId}` : `personal:${telegramId}` },
-      create: { id: classId ? `class:${classId}` : `personal:${telegramId}`, classId, payerTelegramId: telegramId }, update: {} })
-    throw new BotClassError('CLICK_UNAVAILABLE')
-  }
-  const rate = await dollarRate()
+export async function quoteBotOrder(classId: string | null, telegramId: string) {
+  // Authorize and validate the roster before requesting an external rate.
+  await botInvoice(classId, telegramId)
+  const pending = await prisma.botOrder.findFirst({ where: { classId, payerTelegramId: telegramId,
+    OR: [{ status: 'PROCESSING' }, { status: 'PENDING', expiresAt: { gt: new Date() } }] }, include: { items: true } })
+  if (pending) return pending
+  const rate = await botDollarRate()
   return prisma.$transaction(async tx => {
     await lockBot(tx)
     if (classId) {
@@ -39,11 +39,36 @@ export async function createBotOrder(classId: string | null, telegramId: string)
       const spin = await tx.wheelSpin.findUniqueOrThrow({ where: { id: invoice.wheelSpinId } })
       if (spin.expiresAt < expiresAt) expiresAt.setTime(spin.expiresAt.getTime())
     }
-    return tx.botOrder.create({ data: { id: `bot_${crypto.randomBytes(12).toString('hex')}`, classId, payerTelegramId: telegramId,
-      amountUsd: invoice.amountUsd, amountUzs: Math.round(invoice.amountUsd * rate.rate / 100),
+    const priced = priceBotItems(invoice.items, invoice.discountPercent, rate)
+    await tx.botOrder.updateMany({ where: { classId, payerTelegramId: telegramId, status: 'QUOTED' }, data: { status: 'SUPERSEDED' } })
+    return tx.botOrder.create({ data: { id: `bot_${crypto.randomBytes(12).toString('hex')}`, classId, payerTelegramId: telegramId, status: 'QUOTED',
+      amountUsd: invoice.amountUsd, amountUzs: priced.quote.amountUzs, quote: priced.quote,
       discountPercent: invoice.discountPercent, wheelSpinId: invoice.wheelSpinId, expiresAt,
-      items: { create: invoice.items },
+      items: { create: priced.items },
     }, include: { items: true } })
+  })
+}
+
+export async function createBotOrder(classId: string | null, telegramId: string, quoteId?: string) {
+  if (!botClickEnabled()) {
+    await botInvoice(classId, telegramId)
+    await prisma.botCheckoutIntent.upsert({ where: { id: classId ? `class:${classId}` : `personal:${telegramId}` },
+      create: { id: classId ? `class:${classId}` : `personal:${telegramId}`, classId, payerTelegramId: telegramId }, update: { notifiedAt: null } })
+    throw new BotClassError('CLICK_UNAVAILABLE')
+  }
+  const id = quoteId ?? (await quoteBotOrder(classId, telegramId)).id
+  return prisma.$transaction(async tx => {
+    await lockBot(tx)
+    const order = await tx.botOrder.findFirst({ where: { id, classId, payerTelegramId: telegramId }, include: { items: true } })
+    if (!order) throw new BotClassError('ORDER_NOT_FOUND')
+    if (['PENDING', 'PROCESSING'].includes(order.status) && (order.status === 'PROCESSING' || order.expiresAt > new Date())) return order
+    if (order.status !== 'QUOTED' || order.expiresAt <= new Date()) throw new BotClassError('QUOTE_EXPIRED')
+    const invoice = await botInvoice(classId, telegramId, tx)
+    if (invoice.discountPercent !== order.discountPercent || invoice.wheelSpinId !== order.wheelSpinId || invoice.items.length !== order.items.length ||
+      invoice.items.some(item => !order.items.some(saved => saved.enrollmentId === item.enrollmentId && saved.email === item.email && saved.plan === item.plan && saved.amountUsd === item.amountUsd))) {
+      throw new BotClassError('QUOTE_CHANGED')
+    }
+    return tx.botOrder.update({ where: { id }, data: { status: 'PENDING' }, include: { items: true } })
   })
 }
 
@@ -54,7 +79,9 @@ export async function processBotClick(p: ClickParams) {
     await lockBot(tx)
     const order = await tx.botOrder.findUnique({ where: { id: p.merchant_trans_id }, include: { items: true } })
     if (!order) return { error: -5, note: 'Order not found' }
-    if (Math.round(Number(p.amount) * 100) !== order.amountUzs * 100) return { error: -2, note: 'Incorrect amount' }
+    if (!/^\d{1,12}(?:\.\d{1,2})?$/.test(p.amount)) return { error: -2, note: 'Incorrect amount' }
+    const [whole, fraction = ''] = p.amount.split('.')
+    if (BigInt(whole) * 100n + BigInt(fraction.padEnd(2, '0')) !== BigInt(order.amountUzs) * 100n) return { error: -2, note: 'Incorrect amount' }
     const providerId = `CLICK:${p.click_trans_id}`
     if (order.providerId && order.providerId !== providerId) return { error: -4, note: 'Another transaction exists' }
     if (p.action === '1' && (!order.preparedAt || p.merchant_prepare_id !== order.id)) return { error: -6, note: 'Transaction not prepared' }
@@ -133,6 +160,8 @@ export async function retryBotOrderNotifications() {
       try {
         const order = await createBotOrder(intent.classId, intent.payerTelegramId)
         const lang = await chatLang(intent.payerTelegramId)
+        const classroom = intent.classId ? await prisma.botClass.findUnique({ where: { id: intent.classId } }) : null
+        for (const message of botInvoiceMessages(order, classroom?.name ?? 'IvyGoo Premium', lang)) await send(intent.payerTelegramId, message)
         const delivered = await send(intent.payerTelegramId, `${botText(lang, 'Click to‘lovi ishga tushdi. Siz so‘ragan hisob tayyor.', 'Оплата Click подключена. Запрошенный вами счёт готов.', 'Click payments are now available. Your requested invoice is ready.')}\n\n${order.amountUzs.toLocaleString('en-US')} UZS · ${order.discountPercent}%`,
           [[{ text: 'Click →', url: botClickUrl(order) }]])
         if (delivered) await prisma.botCheckoutIntent.update({ where: { id: intent.id }, data: { notifiedAt: new Date() } })

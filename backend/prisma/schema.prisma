@@ -1511,6 +1511,14 @@ model TelegramChat {
 }
 
 // Telegram classrooms use verified site emails, never a typed email to link a Telegram account.
+model BotTeacher {
+  telegramId String   @id
+  email      String
+  verifiedAt DateTime @default(now())
+
+  @@index([email])
+}
+
 model BotClass {
   id              String          @id @default(cuid())
   name            String
@@ -1581,6 +1589,7 @@ model BotOrder {
   status          String         @default("PENDING")
   amountUsd       Int
   amountUzs       Int
+  quote           Json?
   discountPercent Int            @default(0)
   wheelSpinId     String?
   expiresAt       DateTime
@@ -1604,6 +1613,9 @@ model BotOrderItem {
   email        String
   plan         String
   amountUsd    Int
+  isTeacher    Boolean       @default(false)
+  baseAmountUzs Int?
+  amountUzs    Int?
   notifiedAt   DateTime?
   order        BotOrder      @relation(fields: [orderId], references: [id], onDelete: Cascade)
   enrollment   BotEnrollment @relation(fields: [enrollmentId], references: [id], onDelete: Restrict)

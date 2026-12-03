@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import CatalogScrollControls from './CatalogScrollControls'
+import CatalogSkeleton from './CatalogSkeleton'
 import { stableCatalogCards } from './StableCatalogCards'
 import { useTranslation } from 'react-i18next'
 import '@/styles/progressive-catalog.css'
@@ -28,7 +29,10 @@ export default function ProgressiveCatalog<T>({ items, resetKey, children }: {
   const pending = useRef(false)
   const timer = useRef<number | undefined>()
   const [columns, setColumns] = useState(() => typeof window === 'undefined' || window.innerWidth >= 768 ? 3 : 1)
+  const [cardHeight, setCardHeight] = useState(340)
   const batch = columns * 2
+  const batchRef = useRef(batch)
+  batchRef.current = batch
   const [page, setPage] = useState({ key: resetKey, limit: batch, expanded: false })
   const [loadingKey, setLoadingKey] = useState<string | null>(null)
   const limit = Math.min(items.length, page.key === resetKey && page.expanded ? Math.max(batch, page.limit) : batch)
@@ -44,6 +48,9 @@ export default function ProgressiveCatalog<T>({ items, resetKey, children }: {
       if (!grid) return
       const tracks = getComputedStyle(grid).gridTemplateColumns.trim().split(/\s+/).filter(Boolean)
       if (tracks.length && tracks.every(track => /^\d+(?:\.\d+)?px$/.test(track))) setColumns(tracks.length)
+      const card = grid.querySelector<HTMLElement>('.tl-card, .ss-test-card, .test-card, .exam-catalog-card')
+      const height = card?.getBoundingClientRect().height
+      if (height && height > 0) setCardHeight(previous => Math.abs(previous - height) > .5 ? height : previous)
     }
     const schedule = () => { cancelAnimationFrame(frame); frame = requestAnimationFrame(measure) }
     measure()
@@ -70,7 +77,8 @@ export default function ProgressiveCatalog<T>({ items, resetKey, children }: {
     timer.current = window.setTimeout(() => {
       pending.current = false
       if (currentKey.current !== key) return
-      setPage(previous => ({ key, expanded: true, limit: Math.min(items.length, Math.max(batch, previous.key === key && previous.expanded ? previous.limit : batch) + batch) }))
+      const size = batchRef.current
+      setPage(previous => ({ key, expanded: true, limit: Math.min(items.length, Math.max(size, previous.key === key && previous.expanded ? previous.limit : size) + size) }))
       setLoadingKey(null)
     }, CATALOG_BATCH_DELAY)
   }, [more, resetKey, items.length, batch])
@@ -86,11 +94,11 @@ export default function ProgressiveCatalog<T>({ items, resetKey, children }: {
 
   return <div className="catalog-stream" ref={root} data-catalog-stream data-catalog-visible={limit} aria-busy={loading}>
     {renderedItems}
+    {loading && <CatalogSkeleton count={Math.min(batch, items.length - limit)} columns={columns} height={cardHeight} />}
     {items.length > batch && <div className="catalog-stream-footer" ref={sentinel} data-catalog-sentinel>
-      <div className={`catalog-stream-status${loading ? ' is-loading' : ''}`} role="status" aria-live="polite">
-        {loading ? <><span className="catalog-stream-dots" aria-hidden="true"><i /><i /><i /></span><span>{text.loading}</span></>
+      <div className="catalog-stream-status" role="status" aria-live="polite">
+        {loading ? <><span className="catalog-stream-spinner" aria-hidden="true" /><span className="catalog-stream-sr-only">{text.loading}</span></>
           : more ? <button type="button" onClick={loadMore}>{text.more}</button> : null}
-        <small>{limit} / {items.length}</small>
       </div>
     </div>}
     <CatalogScrollControls container={root} more={more} up={text.up} down={text.down} />

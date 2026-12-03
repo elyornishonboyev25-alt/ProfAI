@@ -39,13 +39,21 @@ html body .app-shell.app-shell .ss-page.ss-library .ss-test-card {
 .tl-page.tl-page .tl-background-waves { max-height: 1200px; }
 .ss-page.ss-library::before { bottom: auto; height: 1200px; max-height: 100%; }
 
-/* Moving a glass card under a stationary pointer should not start a new
-   transform/shadow animation on every wheel tick. Keep the existing outline
-   and button feedback without promoting each card to a separate GPU layer. */
+/* Animate only the small lift. Border feedback remains immediate; shadows
+   and filters stay static so hovering never repaints an optical material. */
 html body .app-shell.app-shell .tl-page .tl-card,
 html body .app-shell.app-shell .ss-page.ss-library .ss-test-card {
-  transition: none;
+  transition: transform 220ms cubic-bezier(.2, .7, .2, 1);
   transform: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  html body .app-shell.app-shell .tl-page .tl-card:hover,
+  html body .app-shell.app-shell .ss-page.ss-library .ss-test-card:hover { transform: translateY(-4px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  html body .app-shell.app-shell .tl-page .tl-card,
+  html body .app-shell.app-shell .ss-page.ss-library .ss-test-card { transition: none; transform: none !important; }
 }
 
 /* Hover must follow the pointer in the same frame. Animated shadows, filters

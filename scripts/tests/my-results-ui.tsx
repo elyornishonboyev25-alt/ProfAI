@@ -84,19 +84,24 @@ export async function run() {
     await act(async () => sortButton.click())
     assert.deepEqual(rows().map((row) => row.querySelector('.mr-seq')?.textContent), ['#1', '#2', '#3'], 'Oldest-first ordering')
 
-    const satExam = () => container.querySelector<HTMLButtonElement>('[data-exam-filter="sat"]')!
-    assert.equal(container.querySelectorAll('.mr-filters > .mr-filter').length, 7, 'The original seven compact result cards are restored')
+    assert.equal(container.querySelectorAll('.mr-filters > .mr-filter').length, 9, 'All nine result categories are visible immediately')
+    for (const [key, label] of [['sat-math', 'SAT Math'], ['sat-reading-writing', 'SAT English'], ['sat-mock', 'SAT Full mocks']]) {
+      assert.equal(container.querySelector(`[data-result-filter="${key}"] .mr-filter-copy strong`)?.textContent, label)
+    }
+    assert.equal(container.querySelector('[data-exam-filter="sat"]'), null, 'The combined Digital SAT card is replaced by its three categories')
+    assert.equal(container.querySelectorAll('.mr-filters > .mr-filter.mr-glass').length, 9, 'Every category keeps the original silver glass card design')
     assert.equal(container.querySelector('.mr-result-filters, .mr-exam-switch, .mr-skill-choices'), null, 'The grouped results redesign is removed')
     const listeningFilter = container.querySelector<HTMLButtonElement>('[data-result-filter="listening"]')!
     await act(async () => listeningFilter.click())
     assert.equal(rows().length, 1, 'The restored Listening card isolates its results')
-    await act(async () => satExam().click())
-    assert.equal(rows().length, 1, 'SAT selection isolates all SAT results')
-    assert.equal(container.querySelectorAll('[data-result-filter^="sat-"]').length, 3, 'SAT reveals its three subject choices in the original card style')
-    assert.ok(container.querySelector('#mr-list-title')?.textContent?.startsWith('SAT'))
+    assert.equal(container.querySelector('[data-result-filter="sat-reading-writing"] .mr-filter-meta > b')?.textContent, '0', 'An empty SAT subject remains available')
+    await act(async () => container.querySelector<HTMLButtonElement>('[data-result-filter="sat-reading-writing"]')!.click())
+    assert.equal(rows().length, 0, 'An empty SAT English filter does not show unrelated results')
+    assert.equal(container.querySelectorAll('.mr-filter').length, 9, 'An empty category keeps all filters available')
     const satFilter = container.querySelector<HTMLButtonElement>('[data-result-filter="sat-mock"]')!
     await act(async () => satFilter.click())
     assert.equal(rows().length, 1, 'SAT filter isolates SAT results')
+    assert.ok(container.querySelector('#mr-list-title')?.textContent?.startsWith('SAT'))
     await act(async () => rows()[0].querySelector<HTMLButtonElement>('.mr-analyze')!.click())
     assert.ok(container.querySelector('[data-testid="location"]')?.textContent?.startsWith(`/sat/results/${encodeURIComponent(`${sat.id}-${startedAt}`)}`), 'SAT Analyze opens the exact attempt review without the retired lab')
     console.log('PASS: sorting, filtering and SAT analyze link')
@@ -136,14 +141,14 @@ export async function run() {
         <Routes><Route path="/profile" element={<Profile />} /></Routes>
       </MemoryRouter>,
     ))
-    assert.equal(container.querySelectorAll('.mr-filters > .mr-filter').length, 7, 'The default view keeps the original seven result cards')
-    await act(async () => satExam().click())
-    assert.equal(rows().length, 3, 'SAT selection includes both subjects and full mocks')
+    assert.equal(container.querySelectorAll('.mr-filters > .mr-filter').length, 9, 'All categories remain directly available after saving SAT subjects')
+    assert.equal(container.querySelector('[data-result-filter="sat-mock"] .mr-filter-meta > b')?.textContent, '1', 'SAT Full mocks excludes the two standalone subjects from its count')
     for (const [key, label, scale] of [['sat-math', 'Math', 'Math'], ['sat-reading-writing', 'Reading & Writing', 'R&W'], ['sat-mock', 'Full test', 'SAT score']]) {
       const button = container.querySelector<HTMLButtonElement>(`[data-result-filter="${key}"]`)!
       await act(async () => button.click())
       assert.equal(button.getAttribute('aria-pressed'), 'true')
-      assert.equal(satExam().getAttribute('aria-pressed'), 'true', 'SAT stays selected when choosing a subject')
+      assert.equal(container.querySelectorAll('.mr-filter[aria-pressed="true"]').length, 1, 'Only the chosen result category is active')
+      assert.equal(container.querySelectorAll('.mr-filter').length, 9, 'Switching categories keeps every subject visible')
       assert.equal(rows().length, 1, `${label} filter excludes other SAT and IELTS results`)
       assert.ok(rows()[0].textContent?.includes(label) && rows()[0].textContent?.includes(scale))
     }
@@ -154,7 +159,7 @@ export async function run() {
       ['math', 'SAT_MATH', 800], ['rw', 'SAT_READING_WRITING', 800], ['mock', 'SAT_OVERALL', 1600],
     ].map(([id, skill, maxScore]) => ({ id: String(id), test: { category: 'SAT', title: `Remote ${id}` }, completedAt: '2026-11-01', percentage: 60, assessment: { sourceKey: `remote-${id}`, skill: String(skill), score: 600, maxScore: Number(maxScore) } })) as never).filter(record => record.id.startsWith('server-'))
     assert.deepEqual(remote.map(record => record.satSection), ['math', 'reading-writing', 'full'], 'Synced results use their assessment subject, even without a subject in the title')
-    console.log('PASS: all eight exam filters, independent SAT subjects and synced subject metadata')
+    console.log('PASS: nine visible result categories, separate SAT Math, English and Full mocks, and synced subject metadata')
 
     const mock = getFullMockCatalog()[0]
     await act(async () => {

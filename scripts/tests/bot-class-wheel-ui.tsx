@@ -7,8 +7,9 @@ export async function run() {
   const personal = process.env.WHEEL_UI_CONTEXT === 'personal'
   window.history.replaceState({}, '', personal ? '/spin' : '/spin?class=c123456789012345678901234')
   const opened: string[] = []
+  const methods: string[] = []
   window.Telegram = { WebApp: { initData: 'signed-test-data', ready() {}, expand() {},
-    openLink: url => opened.push(url), openTelegramLink: url => opened.push(url), initDataUnsafe: { user: { language_code: 'uz' } } } }
+    openLink: url => { methods.push('website'); opened.push(url) }, openTelegramLink: url => { methods.push('telegram'); opened.push(url) }, initDataUnsafe: { user: { language_code: 'uz' } } } }
   const originalPost = apiClient.post
   apiClient.post = async <T,>(path: string, body?: unknown) => {
     assert.equal(path, '/wheel/state')
@@ -24,10 +25,11 @@ export async function run() {
     await act(async () => { await new Promise(resolve => setTimeout(resolve, 30)) })
     const button = element.querySelector<HTMLButtonElement>('.spin-result .spin-primary')
     assert.ok(button, element.textContent ?? 'missing wheel')
-    assert.match(button.textContent!, personal ? /Chegirma bilan olish/ : /Class hisobiga/)
+    assert.match(button.textContent!, personal ? /Saytda chegirma bilan olish/ : /Class hisobiga/)
     await act(async () => button.click())
-    assert.equal(opened[0], personal ? 'https://t.me/IvyGoo_bot?start=personal' : 'https://t.me/IvyGoo_bot?start=bill_c123456789012345678901234')
-    assert.match(element.textContent!, personal ? /Gmail va tarifingizni/ : /ustoz va barcha o‘quvchilarga/)
-    console.log(`${personal ? 'Personal' : 'Class'} wheel returns to the correct bot checkout.`)
+    assert.equal(opened[0], personal ? new URL('/premium', window.location.origin).href : 'https://t.me/IvyGoo_bot?start=bill_c123456789012345678901234')
+    assert.equal(methods[0], personal ? 'website' : 'telegram')
+    assert.match(element.textContent!, personal ? /Hisob → Telegram/ : /ustoz va barcha o‘quvchilarga/)
+    console.log(`${personal ? 'Personal website' : 'Class bot'} checkout opens from the wheel.`)
   } finally { await act(async () => root.unmount()); apiClient.post = originalPost; delete window.Telegram }
 }

@@ -16,6 +16,7 @@ export function botClickUrl(order: { id: string; amountUzs: number }) {
 }
 
 export async function quoteBotOrder(classId: string | null, telegramId: string) {
+  if (!classId) throw new BotClassError('PERSONAL_CHECKOUT_ON_WEBSITE')
   // Authorize and validate the roster before requesting an external rate.
   await botInvoice(classId, telegramId)
   const pending = await prisma.botOrder.findFirst({ where: { classId, payerTelegramId: telegramId,
@@ -50,6 +51,7 @@ export async function quoteBotOrder(classId: string | null, telegramId: string) 
 }
 
 export async function createBotOrder(classId: string | null, telegramId: string, quoteId?: string) {
+  if (!classId) throw new BotClassError('PERSONAL_CHECKOUT_ON_WEBSITE')
   if (!botClickEnabled()) {
     await botInvoice(classId, telegramId)
     await prisma.botCheckoutIntent.upsert({ where: { id: classId ? `class:${classId}` : `personal:${telegramId}` },
@@ -87,6 +89,8 @@ export async function processBotClick(p: ClickParams) {
     if (p.action === '1' && (!order.preparedAt || p.merchant_prepare_id !== order.id)) return { error: -6, note: 'Transaction not prepared' }
     if (order.status === 'PAID') return { error: p.action === '1' ? 0 : -4, note: 'Already paid', sequence: order.id }
     if (!['PENDING', 'PROCESSING'].includes(order.status)) return { error: -9, note: 'Canceled or expired' }
+    // Honor an already prepared legacy transaction, but never start a new personal bot payment.
+    if (!order.classId && order.status !== 'PROCESSING') return { error: -9, note: 'Personal checkout is on the website' }
     if (order.status === 'PENDING' && order.expiresAt <= new Date()) {
       await tx.botOrder.update({ where: { id: order.id }, data: { status: 'EXPIRED' } })
       return { error: -9, note: 'Quote expired' }
@@ -155,7 +159,7 @@ export async function retryBotOrderNotifications() {
   const due = await prisma.botOrder.findMany({ where: { status: 'PAID', notifiedAt: null }, take: 10, orderBy: { paidAt: 'asc' }, select: { id: true } })
   for (const order of due) await notifyBotOrder(order.id)
   if (botClickEnabled()) {
-    const intents = await prisma.botCheckoutIntent.findMany({ where: { notifiedAt: null }, take: 10, orderBy: { createdAt: 'asc' } })
+    const intents = await prisma.botCheckoutIntent.findMany({ where: { notifiedAt: null, classId: { not: null } }, take: 10, orderBy: { createdAt: 'asc' } })
     for (const intent of intents) {
       try {
         const order = await createBotOrder(intent.classId, intent.payerTelegramId)

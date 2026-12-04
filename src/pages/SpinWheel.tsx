@@ -338,10 +338,14 @@ export default function SpinWheel() {
         <p className="spin-result-note">{t('Test rejimi: natija saqlanmaydi, chegirma berilmaydi.', 'Тестовый режим: результат не сохраняется, скидка не выдаётся.', 'Test mode: nothing is saved and no discount is given.')}</p>
       </> : result.active ? <>
         {countdown && <span className="spin-timer"><i />{t('Amal qiladi', 'Действует', 'Valid for')} <b>{countdown.label}</b></span>}
-        <button type="button" className="spin-primary" onClick={() => app.openTelegramLink(`https://t.me/${state?.botUsername ?? 'IvyGoo_bot'}?start=${CLASS_ID ? `bill_${encodeURIComponent(CLASS_ID)}` : 'personal'}`)}>{CLASS_ID ? t('Class hisobiga qo‘llash', 'Применить к счёту класса', 'Apply to class invoice') : t('Chegirma bilan olish', 'Купить со скидкой', 'Buy with discount')}</button>
+        <button type="button" className="spin-primary" onClick={() => CLASS_ID
+          ? app.openTelegramLink(`https://t.me/${state?.botUsername ?? 'IvyGoo_bot'}?start=bill_${encodeURIComponent(CLASS_ID)}`)
+          : app.openLink(new URL('/premium', window.location.origin).href)}>{CLASS_ID ? t('Class hisobiga qo‘llash', 'Применить к счёту класса', 'Apply to class invoice') : t('Saytda chegirma bilan olish', 'Купить со скидкой на сайте', 'Buy with discount on the website')}</button>
         <p className="spin-result-note">{CLASS_ID
           ? t('Bitta chegirma ustoz va barcha o‘quvchilarga qo‘llanadi. Tugmani bosing — bot yangilangan hisobni so‘mda ko‘rsatadi.', 'Одна скидка для преподавателя и всех учеников. Нажмите кнопку — бот покажет обновлённый счёт в сумах.', 'One discount applies to the teacher and every student. Tap the button to see the updated invoice in UZS.')
-          : t('Botga qayting, Gmail va tarifingizni tanlang. Chegirma hisobga avtomatik qo‘llanadi.', 'Вернитесь в бот, укажите Gmail и тариф. Скидка применится к счёту автоматически.', 'Return to the bot and choose your Gmail and plan. The discount applies to your invoice automatically.')}</p>
+          : state?.linked
+            ? t('Saytda hisobingizga kirib, tarifni tanlang. Amaldagi chegirma narxga avtomatik qo‘llanadi; to‘lov saytda amalga oshiriladi.', 'Войдите на сайт и выберите тариф. Действующая скидка применится автоматически; оплата проходит на сайте.', 'Sign in on the website and choose a plan. Your valid discount applies automatically; payment takes place on the website.')
+            : t('Saytda hisobingizga kiring va Hisob → Telegram orqali shu Telegram hisobingizni ulang. So‘ng Premium sahifasida chegirmali narxni tekshirib, to‘lang.', 'Войдите на сайт и подключите этот Telegram через Аккаунт → Telegram. Затем проверьте цену со скидкой на странице Premium и оплатите.', 'Sign in on the website and connect this Telegram through Account → Telegram. Then review the discounted price on the Premium page and pay.')}</p>
       </> : <p className="spin-result-note">{result.used ? t('Bu chegirmadan foydalangansiz. Rahmat!', 'Вы уже воспользовались этой скидкой. Спасибо!', 'You have already used this discount. Thank you!') : t('Chegirma muddati tugagan. Barabanni har kim bir marta aylantiradi.', 'Срок скидки истёк. Крутить можно один раз.', 'This discount has expired. Everyone spins once.')}</p>}
     </section>}
 

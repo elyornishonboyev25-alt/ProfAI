@@ -2,12 +2,12 @@ import { z } from 'zod'
 import { prisma } from '../lib/prisma.js'
 import { env } from '../config/env.js'
 import { botLabels, botText as m } from './botClassroomText.js'
-import { BotClassError, createBotClass, decideBotEnrollment, lockBot, normalizeBotEmail, ownedClass, replaceBotEnrollment, requestBotEnrollment, setBotOwnerEmail, setBotTeacherEmail } from './botClassroom.service.js'
+import { BotClassError, createBotClass, decideBotEnrollment, lockBot, ownedClass, replaceBotEnrollment, requestBotEnrollment, setBotOwnerEmail, setBotTeacherEmail } from './botClassroom.service.js'
 import { botClickEnabled, botClickUrl, createBotOrder, notifyBotOrder, quoteBotOrder } from './botOrders.service.js'
-import { call, chatLang, escapeHtml as h, send, trySend, wheelUrl, type Keyboard, type TgUser } from './telegramApi.js'
+import { call, chatLang, escapeHtml as h, send, siteUrl, trySend, wheelUrl, type Keyboard, type TgUser } from './telegramApi.js'
 import { botInvoiceMessages } from './botInvoicePresentation.js'
 import { botDollarRate, formatBotUzs, priceBotItems } from './botQuote.service.js'
-import { GROUP_MONTHLY_USD, PLAN_MONTHLY_USD } from '../utils/billingCatalog.js'
+import { GROUP_MONTHLY_USD } from '../utils/billingCatalog.js'
 import type { Lang } from './telegramI18n.js'
 import { requestBotEmailVerification, verifyBotEmailCode } from './botEmailVerification.service.js'
 
@@ -28,15 +28,29 @@ async function askTeacherEmail(chatId: string, lang: Lang) {
     '👩‍🏫 <b>First, verify your Gmail</b>\n\nEnter the Gmail you use on the website.\nFor example: teacher@gmail.com\n\n📩 We will send a verification code. Then you can create your class.'), back(lang))
 }
 
-async function planChoices(classId: string | null, chatId: string, lang: Lang) {
+async function planChoices(classId: string, chatId: string, lang: Lang) {
   const rate = await botDollarRate()
-  const catalog = classId ? GROUP_MONTHLY_USD : PLAN_MONTHLY_USD
+  const catalog = GROUP_MONTHLY_USD
   const prices = priceBotItems([{ amountUsd: catalog.PRO }, { amountUsd: catalog.MAX }], 0, rate).items
   const unit = m(lang, 'so‘m', 'сум', 'UZS')
-  return send(chatId, `${classId ? m(lang, '📚 <b>O‘quvchilar uchun tarif</b>', '📚 <b>Тариф для учеников</b>', '📚 <b>Student plan</b>') : m(lang, '💎 <b>O‘zingiz uchun Premium</b>', '💎 <b>Premium для себя</b>', '💎 <b>Premium for yourself</b>')}\n\n${m(lang, 'Muddat: 1 oy. Narx har bir akkaunt uchun.', 'Срок: 1 месяц. Цена за один аккаунт.', 'Duration: 1 month. Price per account.')}\n${classId ? m(lang, 'Ustoz uchun Elite alohida hisoblanadi. Yakuniy hisobda hammaning narxini ko‘rasiz.', 'Elite преподавателя считается отдельно. В итоговом счёте видна цена каждого.', 'Teacher Elite is charged separately. The final invoice lists every account.') : m(lang, 'Tarifni tanlang, so‘ng Gmail’ingizni tasdiqlang.', 'Выберите тариф, затем подтвердите Gmail.', 'Choose a plan, then verify your Gmail.')}\n\n🏦 ${m(lang, 'MB rasmiy kursi', 'Официальный курс ЦБ', 'Official Central Bank rate')}: ${rate.date}\n${m(lang, 'Spinner chegirmasi yakuniy hisobda qo‘llanadi.', 'Скидка колеса применяется в итоговом счёте.', 'The wheel discount applies on the final invoice.')}`, [[
-    { text: `Pro · ${formatBotUzs(prices[0].amountUzs)} ${unit}`, callback_data: classId ? `c:pro:${classId}` : 'c:personal:PRO' },
-    { text: `Elite · ${formatBotUzs(prices[1].amountUzs)} ${unit}`, callback_data: classId ? `c:max:${classId}` : 'c:personal:MAX' },
+  return send(chatId, `${m(lang, '📚 <b>O‘quvchilar uchun tarif</b>', '📚 <b>Тариф для учеников</b>', '📚 <b>Student plan</b>')}\n\n${m(lang, 'Muddat: 1 oy. Narx har bir akkaunt uchun.', 'Срок: 1 месяц. Цена за один аккаунт.', 'Duration: 1 month. Price per account.')}\n${m(lang, 'Ustoz uchun Elite alohida hisoblanadi. Yakuniy hisobda hammaning narxini ko‘rasiz.', 'Elite преподавателя считается отдельно. В итоговом счёте видна цена каждого.', 'Teacher Elite is charged separately. The final invoice lists every account.')}\n\n🏦 ${m(lang, 'MB rasmiy kursi', 'Официальный курс ЦБ', 'Official Central Bank rate')}: ${rate.date}\n${m(lang, 'Spinner chegirmasi yakuniy hisobda qo‘llanadi.', 'Скидка колеса применяется в итоговом счёте.', 'The wheel discount applies on the final invoice.')}`, [[
+    { text: `Pro · ${formatBotUzs(prices[0].amountUzs)} ${unit}`, callback_data: `c:pro:${classId}` },
+    { text: `Elite · ${formatBotUzs(prices[1].amountUzs)} ${unit}`, callback_data: `c:max:${classId}` },
   ], ...back(lang)])
+}
+
+/** Individual discounts belong to the linked website account; only class purchases use bot checkout. */
+export async function showPersonalWebsite(chatId: string, lang: Lang) {
+  await clearSession(chatId)
+  return send(chatId, m(lang,
+    '💎 <b>Shaxsiy Premium — saytda</b>\n\n🎡 Botda barabanni aylantirib chegirma oling.\n🔗 Saytda o‘z hisobingizga kiring va Hisob → Telegram orqali shu botdagi Telegram hisobingizni ulang.\n💳 Premium sahifasida tarifni tanlang. Amaldagi baraban chegirmasi narxga avtomatik qo‘llanadi; yakuniy summani tekshirib, saytda to‘lang.\n\nBotdagi to‘lov havolasi guruh xaridi uchun beriladi.',
+    '💎 <b>Личный Premium — на сайте</b>\n\n🎡 Крутите колесо в боте для скидки.\n🔗 Войдите в свой аккаунт на сайте и подключите этот Telegram через Аккаунт → Telegram.\n💳 Выберите тариф на странице Premium. Действующая скидка колеса применится автоматически; проверьте итог и оплатите на сайте.\n\nВ боте выдаётся ссылка на оплату группы.',
+    '💎 <b>Personal Premium — on the website</b>\n\n🎡 Spin the wheel in the bot for a discount.\n🔗 Sign in on the website and connect this Telegram account through Account → Telegram.\n💳 Choose a plan on the Premium page. Your valid wheel discount applies automatically; review the total and pay on the website.\n\nThe bot provides payment links for group purchases.'), [
+    [{ text: botLabels(lang).spin, web_app: { url: wheelUrl() } }],
+    [{ text: m(lang, '💎 Saytda chegirma bilan olish', '💎 Купить со скидкой на сайте', '💎 Buy with discount on the website'), url: `${siteUrl()}/premium` }],
+    [{ text: m(lang, '🔗 Telegram hisobini ulash', '🔗 Подключить Telegram', '🔗 Connect Telegram account'), url: `${siteUrl()}/account` }],
+    ...back(lang),
+  ])
 }
 
 export async function showBotHome(chatId: string, lang: Lang) {
@@ -97,6 +111,7 @@ export async function showBotClass(chatId: string, classId: string, lang: Lang, 
 }
 
 export async function showInvoice(chatId: string, classId: string | null, lang: Lang) {
+  if (!classId) return showPersonalWebsite(chatId, lang)
   const classroom = classId ? await ownedClass(prisma, classId, chatId) : null
   if (classId && !await prisma.botEnrollment.count({ where: { classId, isTeacher: false, status: { in: ['APPROVED', 'ACTIVE'] } } })) {
     return send(chatId, `👥 <b>${h(classroom!.name)}</b>\n\n${m(lang, 'Avval o‘quvchilarni qo‘shamiz.\n\n1️⃣ Sinf havolasini ulashing.\n2️⃣ Kelgan Gmail’larni tasdiqlang.\n3️⃣ So‘ng hisobni oching — ustoz va o‘quvchilar narxini ko‘rasiz.', 'Сначала добавим учеников.\n\n1️⃣ Поделитесь ссылкой класса.\n2️⃣ Подтвердите полученные Gmail.\n3️⃣ Затем откройте счёт с ценой преподавателя и учеников.', 'First, add your students.\n\n1️⃣ Share the class link.\n2️⃣ Approve their Gmail addresses.\n3️⃣ Then open the invoice to see teacher and student prices.')}`, [[{ text: m(lang, '🔗 Havolani ulashish', '🔗 Поделиться ссылкой', '🔗 Share class link'), url: `https://t.me/share/url?url=${encodeURIComponent(classLink(classroom!.inviteCode))}` }], [{ text: m(lang, '✅ Gmail’larni tekshirish', '✅ Проверить Gmail', '✅ Review Gmail addresses'), callback_data: `c:view:${classId}` }], ...back(lang)])
@@ -123,6 +138,10 @@ export async function showInvoice(chatId: string, classId: string | null, lang: 
 export async function showOrder(chatId: string, id: string, lang: Lang) {
   const order = await prisma.botOrder.findFirst({ where: { id, payerTelegramId: chatId }, include: { items: true } })
   if (!order) throw new BotClassError('ORDER_NOT_FOUND')
+  if (!order.classId) {
+    if (order.status === 'PAID') await notifyBotOrder(id)
+    return showPersonalWebsite(chatId, lang)
+  }
   const keyboard: Keyboard = []
   if (botClickEnabled() && ['PENDING', 'PROCESSING'].includes(order.status) && (order.status === 'PROCESSING' || order.expiresAt > new Date())) keyboard.push([{ text: m(lang, '💳 Click orqali to‘lash', '💳 Оплатить через Click', '💳 Pay with Click'), url: botClickUrl(order) }])
   if (order.status === 'PAID') await notifyBotOrder(id)
@@ -156,22 +175,20 @@ export async function handleClassText(chatId: string, user: TgUser, text: string
     return true
   }
   if (text === labels.premium || text === '💎 Shaxsiy Premium' || text === '/premium') {
-    await clearSession(chatId)
-    const existing = await prisma.botEnrollment.findFirst({ where: { classId: null, telegramId: chatId } })
-    if (existing) await showInvoice(chatId, null, lang)
-    else await planChoices(null, chatId, lang)
+    await showPersonalWebsite(chatId, lang)
     return true
   }
   if (text.startsWith('/')) return false
   const state = await prisma.botSession.findUnique({ where: { chatId } })
   if (!state) return false
+  if (state.step === 'PERSONAL_EMAIL') { await showPersonalWebsite(chatId, lang); return true }
   if (state.expiresAt <= new Date()) { await clearSession(chatId); await send(chatId, m(lang, 'Vaqt tugadi. Menyudan qayta boshlang.', 'Время истекло. Начните снова из меню.', 'This step expired. Start again from the menu.'), back(lang)); return true }
   if (state.step === 'EMAIL_CODE') {
     const verified = await verifyBotEmailCode(chatId, text)
     await session(chatId, verified.step, verified.reference ?? undefined)
     return handleClassText(chatId, user, verified.email, lang, true)
   }
-  if (!emailVerified && ['TEACHER_EMAIL', 'OWNER_EMAIL', 'JOIN_EMAIL', 'PERSONAL_EMAIL'].includes(state.step)) {
+  if (!emailVerified && ['TEACHER_EMAIL', 'OWNER_EMAIL', 'JOIN_EMAIL'].includes(state.step)) {
     const email = await requestBotEmailVerification(chatId, text, state.step, state.reference)
     await session(chatId, 'EMAIL_CODE')
     await send(chatId, `📩 <b>${m(lang, 'Gmail’ingizni tekshiring', 'Проверьте ваш Gmail', 'Check your Gmail')}</b>\n\n<code>${h(email)}</code>\n\n${m(lang, 'Yuborilgan 6 xonali kodni shu yerga yozing.\nKod 10 daqiqa amal qiladi. Xat kelmasa, Spam papkasini ham tekshiring.', 'Введите здесь 6-значный код из письма.\nКод действует 10 минут. Проверьте также папку «Спам».', 'Enter the 6-digit code from the email here.\nThe code lasts 10 minutes. Also check your Spam folder.')}${state.step === 'JOIN_EMAIL' ? `\n\n${m(lang, 'Sinfga qo‘shilgach, ustoz o‘quv natijalaringizni ko‘ra oladi.', 'После вступления преподаватель сможет видеть ваши результаты обучения.', 'After joining, your teacher can see your learning results.')}` : ''}`, back(lang))
@@ -208,18 +225,6 @@ export async function handleClassText(chatId: string, user: TgUser, text: string
         { text: m(ownerLang, '↩ Xato Gmail', '↩ Ошибка в Gmail', '↩ Incorrect Gmail'), callback_data: `c:no:${result.enrollment.id}` },
       ], [{ text: result.classroom.name, callback_data: `c:view:${result.classroom.id}` }]])
     }
-    return true
-  }
-  if (state.step === 'PERSONAL_EMAIL' && ['PRO', 'MAX'].includes(state.reference ?? '')) {
-    const email = normalizeBotEmail(text)
-    await prisma.$transaction(async tx => {
-      await lockBot(tx)
-      const existing = await tx.botEnrollment.findFirst({ where: { classId: null, telegramId: chatId } })
-      if (existing && (existing.email !== email || existing.plan !== state.reference)) throw new BotClassError('PERSONAL_ACCOUNT_LOCKED')
-      if (!existing) await tx.botEnrollment.create({ data: { email, telegramId: chatId, plan: state.reference!, status: 'APPROVED' } })
-    })
-    await clearSession(chatId)
-    await showInvoice(chatId, null, lang)
     return true
   }
   return false
@@ -288,18 +293,19 @@ export async function handleClassCallback(chatId: string, user: TgUser, data: st
     return showBotClass(chatId, id, lang)
   }
   if (action === 'personal' && ['PRO', 'MAX'].includes(id)) {
-    await session(chatId, 'PERSONAL_EMAIL', id)
-    return send(chatId, m(lang, 'Premium uchun o‘zingizning Gmail akkauntingizni yozing.', 'Введите свой Gmail для Premium.', 'Enter your own Gmail for Premium.'), back(lang))
+    return showPersonalWebsite(chatId, lang)
   }
   if (action === 'invoice') return showInvoice(chatId, id === 'personal' ? null : id, lang)
   if (action === 'checkout') {
     const quote = await prisma.botOrder.findFirst({ where: { id, payerTelegramId: chatId } })
     if (!quote) throw new BotClassError('ORDER_NOT_FOUND')
+    if (!quote.classId) return showPersonalWebsite(chatId, lang)
     const order = await createBotOrder(quote.classId, chatId, id)
     return showOrder(chatId, order.id, lang)
   }
   if (action === 'pay') {
-    const order = await createBotOrder(id === 'personal' ? null : id, chatId)
+    if (id === 'personal') return showPersonalWebsite(chatId, lang)
+    const order = await createBotOrder(id, chatId)
     return showOrder(chatId, order.id, lang)
   }
   if (action === 'order') return showOrder(chatId, id, lang)

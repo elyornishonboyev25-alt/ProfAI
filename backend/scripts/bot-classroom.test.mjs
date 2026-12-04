@@ -95,7 +95,7 @@ globalThis.fetch = async (url, options) => {
 const core = await import('../dist/services/botClassroom.service.js')
 const orders = await import('../dist/services/botOrders.service.js')
 const bot = await import('../dist/services/botClassroomBot.js')
-const { handleUpdate } = await import('../dist/services/telegram.service.js')
+const { handleUpdate, announceSpin } = await import('../dist/services/telegram.service.js')
 const { requestBotEmailVerification, verifyBotEmailCode } = await import('../dist/services/botEmailVerification.service.js')
 const { clickSignature } = await import('../dist/services/paymentProviders.service.js')
 const { paymentCallbacks } = await import('../dist/routes/paymentCallbacks.routes.js')
@@ -399,7 +399,7 @@ test('an empty classroom explains the next action instead of showing an unusable
   assert.ok(messages.at(-1).reply_markup.inline_keyboard.flat().some(b => b.callback_data === `c:view:${c.id}`))
 })
 
-test('personal and class plan menus display official UZS prices without dollar price buttons', async () => {
+test('class plan menus keep official UZS prices while personal purchases open the website', async () => {
   const c = await classroom()
   await bot.handleClassCallback('100', { id: 100 }, `c:plans:${c.id}`, 'uz')
   await bot.handleClassText('200', { id: 200 }, '/premium', 'uz')
@@ -408,15 +408,91 @@ test('personal and class plan menus display official UZS prices without dollar p
     assert.ok(!JSON.stringify(message.reply_markup).includes('$'))
   }
   assert.ok(messages.some(m => JSON.stringify(m.reply_markup).includes('59 880 so‘m')))
-  assert.ok(messages.some(m => JSON.stringify(m.reply_markup).includes('71 880 so‘m')))
+  assert.ok(messages.at(-1).reply_markup.inline_keyboard.flat().some(b => b.url?.endsWith('/premium')))
+  assert.ok(!messages.some(m => JSON.stringify(m.reply_markup).includes('c:personal:')))
+  assert.equal(db.botOrder.length, 0)
 })
 
-test('personal invoices describe personal Premium without teacher or student instructions', async () => {
-  await tx.botEnrollment.create({ data: { telegramId: '200', email: 'personal@gmail.com', plan: 'PRO', status: 'APPROVED' } })
-  await bot.showInvoice('200', null, 'uz')
-  const text = messages.map(m => m.text).join('\n')
-  assert.ok(text.includes('personal@gmail.com')); assert.ok(text.includes('shaxsiy Premium'))
-  assert.ok(!/ustoz|o‘quvchilar/i.test(text)); assert.ok(!text.includes('$'))
+test('personal purchase entry points and old buttons offer the wheel and website without creating orders', async () => {
+  for (const lang of ['uz', 'ru', 'en']) {
+    await bot.handleClassText('200', { id: 200 }, '/premium', lang)
+    await bot.showInvoice('200', null, lang)
+    for (const callback of ['c:personal:PRO', 'c:personal:MAX', 'c:invoice:personal', 'c:pay:personal']) {
+      await bot.handleClassCallback('200', { id: 200 }, callback, lang)
+    }
+    for (const message of messages) {
+      const buttons = message.reply_markup.inline_keyboard.flat()
+      assert.ok(buttons.some(b => b.url?.endsWith('/premium')))
+      assert.ok(buttons.some(b => b.url?.endsWith('/account')))
+      assert.ok(buttons.some(b => b.web_app?.url.endsWith('/spin')))
+      assert.ok(!buttons.some(b => b.url?.includes('my.click.uz') || b.callback_data?.startsWith('c:checkout:')))
+    }
+    messages = []
+  }
+  assert.equal(db.botOrder.length, 0); assert.equal(db.botEnrollment.length, 0); assert.equal(db.botSession.length, 0)
+  await tx.botSession.create({ data: { chatId: '200', step: 'PERSONAL_EMAIL', reference: 'PRO', expiresAt: new Date(Date.now() + 60000) } })
+  await bot.handleClassText('200', { id: 200 }, 'personal@gmail.com', 'uz')
+  assert.equal(db.botEnrollment.length, 0); assert.equal(emails.length, 0); assert.equal(db.botSession.length, 0)
+  await handleUpdate({ update_id: 1, message: { chat: { id: 200, type: 'private' }, from: { id: 200 }, text: '/start personal' } })
+  assert.ok(messages.at(-1).reply_markup.inline_keyboard.flat().some(b => b.url?.endsWith('/premium')))
+})
+
+test('the service rejects new personal bot quotes and orders even when Click is unavailable', async () => {
+  for (const enabled of [true, false]) {
+    env.AUTOMATED_BILLING_ENABLED = enabled
+    await assert.rejects(orders.quoteBotOrder(null, '200'), e => e.code === 'PERSONAL_CHECKOUT_ON_WEBSITE')
+    await assert.rejects(orders.createBotOrder(null, '200'), e => e.code === 'PERSONAL_CHECKOUT_ON_WEBSITE')
+  }
+  assert.equal(db.botOrder.length, 0); assert.equal(db.botCheckoutIntent.length, 0)
+})
+
+test('legacy personal quotes, payment screens and deferred link requests cannot offer a new Click link', async () => {
+  const legacy = await tx.botOrder.create({ data: { id: 'bot_legacy', classId: null, payerTelegramId: '200', status: 'QUOTED', amountUzs: 71880,
+    expiresAt: new Date(Date.now() + 60000), items: { create: [] } } })
+  await bot.handleClassCallback('200', { id: 200 }, `c:checkout:${legacy.id}`, 'uz')
+  await bot.showOrder('200', legacy.id, 'uz')
+  assert.equal(db.botOrder[0].status, 'QUOTED')
+  await tx.botCheckoutIntent.create({ data: { id: 'personal:200', classId: null, payerTelegramId: '200', notifiedAt: null } })
+  await orders.retryBotOrderNotifications()
+  assert.equal(db.botOrder.length, 1)
+  assert.ok(messages.every(message => !JSON.stringify(message.reply_markup).includes('my.click.uz')))
+  db.botOrder[0].status = 'PENDING'
+  assert.equal((await orders.processBotClick({ merchant_trans_id: legacy.id, click_trans_id: 'legacy', amount: '71880', action: '0', error: 0 })).error, -9)
+  assert.equal(db.botOrder[0].preparedAt, null)
+})
+
+test('wheel prize messages send personal buyers to the website and class buyers back to their class invoice', async () => {
+  await announceSpin('200', 25, new Date(Date.now() + 60000))
+  const personal = messages.at(-1).reply_markup.inline_keyboard.flat()
+  assert.ok(personal.some(b => b.url?.endsWith('/premium')))
+  assert.ok(!JSON.stringify(personal).includes('start=personal'))
+  await announceSpin('100', 25, new Date(Date.now() + 60000), 'class-test')
+  assert.equal(messages.at(-1).reply_markup.inline_keyboard[0][0].callback_data, 'c:invoice:class-test')
+})
+
+test('an already prepared legacy personal payment can finish exactly once after the website transition', async () => {
+  const seat = await tx.botEnrollment.create({ data: { classId: null, telegramId: '200', email: 'personal@gmail.com', plan: 'PRO', status: 'APPROVED' } })
+  const order = await tx.botOrder.create({ data: { id: 'bot_prepared', classId: null, payerTelegramId: '200', status: 'PROCESSING', amountUzs: 71880,
+    providerId: 'CLICK:legacy-prepared', preparedAt: new Date(), expiresAt: new Date(Date.now() - 60000),
+    items: { create: [{ enrollmentId: seat.id, email: seat.email, plan: 'PRO', amountUsd: 599, isTeacher: false, amountUzs: 71880, baseAmountUzs: 71880 }] } } })
+  const complete = { merchant_trans_id: order.id, merchant_prepare_id: order.id, click_trans_id: 'legacy-prepared', amount: '71880.00', action: '1', error: 0 }
+  assert.equal((await orders.processBotClick(complete)).error, 0)
+  const until = db.botEnrollment[0].paidUntil.getTime()
+  assert.equal((await orders.processBotClick(complete)).error, 0)
+  assert.equal(db.botEnrollment[0].paidUntil.getTime(), until)
+  assert.equal(db.botOrder[0].status, 'PAID')
+})
+
+test('a personal bot wheel prize reaches only its linked website account while valid and unused', async () => {
+  const { activeDiscount } = await import('../dist/services/wheel.service.js')
+  await tx.telegramLink.create({ data: { userId: 'website-user', chatId: '200' } })
+  db.wheelSpin.push({ id: 'personal-wheel', userId: null, telegramId: '200', percent: 25, usedAt: null, expiresAt: new Date(Date.now() + 60000) })
+  assert.equal((await activeDiscount('website-user')).discount.percent, 25)
+  assert.equal((await activeDiscount('another-user')).discount, null)
+  db.wheelSpin[0].usedAt = new Date()
+  assert.equal((await activeDiscount('website-user')).discount, null)
+  db.wheelSpin[0].usedAt = null; db.wheelSpin[0].expiresAt = new Date(Date.now() - 1)
+  assert.equal((await activeDiscount('website-user')).discount, null)
 })
 
 test('class wheel HTTP state and draw reject students before reading or drawing prizes', async () => {

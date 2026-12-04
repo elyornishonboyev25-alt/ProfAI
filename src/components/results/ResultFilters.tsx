@@ -1,7 +1,6 @@
 import { BookOpen, Headphones, Layers3, Mic, PenLine, Sigma, Trophy } from 'lucide-react'
 import { useCopy } from '@/i18n/interface'
 import type { ResultRecord } from '@/utils/resultsHistory'
-import '@/styles/result-filters.css'
 
 export const RESULT_FILTERS = [
   { key: 'all', exam: 'all', label: 'All results', icon: Layers3 },
@@ -35,36 +34,39 @@ export default function ResultFilters({ records, value, onChange }: {
   onChange: (value: ResultFilterKey) => void
 }) {
   const { c } = useCopy()
-  const selectedExam = value === 'all' ? null : value === 'sat' || value.startsWith('sat-') ? 'SAT' : 'IELTS'
-  return <section className="mr-glass mr-result-filters" aria-label={c('Filter results')}>
-    <div className="mr-result-filter-head">
-      <div className="mr-exam-switch" role="group" aria-label={c('Filter results')}>
-        {(['all', 'ielts', 'sat'] as const).map(key => {
-          const active = key === 'all' ? value === 'all' : selectedExam === key.toUpperCase()
-          const count = key === 'all' ? records.length : records.filter(record => record.exam === key.toUpperCase()).length
-          return <button type="button" key={key} data-exam-filter={key} className={`mr-exam-toggle${key === 'all' ? ' mr-all-results' : ''}${active ? ' is-active' : ''}`} aria-pressed={active} onClick={() => onChange(key)}>
-            {key === 'all' && <Layers3 size={17} aria-hidden="true" />}<span>{key === 'all' ? c('All results') : key.toUpperCase()}</span><b>{count}</b>
-          </button>
-        })}
-      </div>
+  const satSelected = value === 'sat' || value.startsWith('sat-')
+  const renderFilter = (item: typeof RESULT_FILTERS[number]) => {
+    const matching = records.filter(record => matchesResultFilter(record, item.key))
+    const latest = item.key === 'all' ? null : [...matching].sort((a, b) => b.completedAt - a.completedAt).find(record => record.score)
+    const active = item.key === 'sat' ? satSelected : value === item.key
+    const Icon = item.icon
+    return <button
+      type="button"
+      key={item.key}
+      data-exam-filter={item.key === 'all' || item.key === 'sat' ? item.key : undefined}
+      data-result-filter={item.key !== 'all' && item.key !== 'sat' ? item.key : undefined}
+      aria-pressed={active}
+      className={`mr-glass mr-filter${item.key === 'all' ? ' mr-all-results' : ''}${active ? ' is-active' : ''}`}
+      onClick={() => onChange(item.key)}
+    >
+      <span className="mr-filter-icon"><Icon aria-hidden="true" /></span>
+      <span className="mr-filter-copy">
+        <small>{item.key === 'all' ? 'IELTS + SAT' : item.exam}</small>
+        <strong>{item.key === 'sat' ? 'Digital SAT' : c(item.label)}</strong>
+      </span>
+      <span className="mr-filter-meta">
+        <b>{matching.length}</b>
+        <small>{latest?.score ? `${c('Latest')} ${latest.score.value}` : c(matching.length === 1 ? 'result' : 'results')}</small>
+      </span>
+    </button>
+  }
+
+  return <section aria-label={c('Filter results')}>
+    <div className="mr-filters" role="group" aria-label={c('Filter results')}>
+      {(['all', 'reading', 'listening', 'writing', 'speaking', 'mock', 'sat'] as const).map(key => renderFilter(RESULT_FILTERS.find(item => item.key === key)!))}
     </div>
-    <div className={`mr-exam-filters${selectedExam ? ' is-single-exam' : ''}`}>
-      {(['IELTS', 'SAT'] as const).filter(exam => !selectedExam || selectedExam === exam).map(exam => <div className={`mr-exam-group is-${exam.toLowerCase()}`} role="group" aria-label={`${exam} ${c('Filter results')}`} key={exam}>
-        <div className="mr-exam-heading"><h2>{exam === 'SAT' ? 'Digital SAT' : exam}</h2><span>{records.filter(record => record.exam === exam).length} {c('results')}</span></div>
-        <div className="mr-skill-choices">
-          {RESULT_FILTERS.filter(item => item.exam === exam && item.key !== 'ielts' && item.key !== 'sat').map(item => {
-            const matching = records.filter(record => matchesResultFilter(record, item.key))
-            const latest = [...matching].sort((a, b) => b.completedAt - a.completedAt).find(record => record.score)
-            const Icon = item.icon
-            return <button type="button" key={item.key} data-result-filter={item.key} aria-pressed={value === item.key} className={`mr-filter mr-skill-choice${value === item.key ? ' is-active' : ''}`} onClick={() => onChange(item.key)}>
-              <span className="mr-choice-icon"><Icon size={19} aria-hidden="true" /></span>
-              <strong className="mr-choice-label">{c(item.label)}</strong>
-              <span className="mr-choice-count"><b>{matching.length}</b><small>{c(matching.length === 1 ? 'result' : 'results')}</small></span>
-              <span className="mr-choice-latest">{latest?.score ? <>{c('Latest')} <b>{latest.score.value}</b></> : '\u2014'}</span>
-            </button>
-          })}
-        </div>
-      </div>)}
-    </div>
+    {satSelected && <div className="mr-filters mt-3" role="group" aria-label={`SAT ${c('Filter results')}`}>
+      {RESULT_FILTERS.filter(item => item.key.startsWith('sat-')).map(renderFilter)}
+    </div>}
   </section>
 }

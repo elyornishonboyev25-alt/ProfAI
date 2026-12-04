@@ -85,14 +85,14 @@ export async function run() {
     assert.deepEqual(rows().map((row) => row.querySelector('.mr-seq')?.textContent), ['#1', '#2', '#3'], 'Oldest-first ordering')
 
     const satExam = () => container.querySelector<HTMLButtonElement>('[data-exam-filter="sat"]')!
-    const ieltsExam = () => container.querySelector<HTMLButtonElement>('[data-exam-filter="ielts"]')!
-    await act(async () => ieltsExam().click())
-    assert.equal(rows().length, 2, 'IELTS selection isolates all IELTS results')
-    assert.equal(container.querySelectorAll('[data-result-filter]').length, 5, 'IELTS shows only its five subject choices')
-    assert.ok(container.querySelector('#mr-list-title')?.textContent?.startsWith('IELTS'))
+    assert.equal(container.querySelectorAll('.mr-filters > .mr-filter').length, 7, 'The original seven compact result cards are restored')
+    assert.equal(container.querySelector('.mr-result-filters, .mr-exam-switch, .mr-skill-choices'), null, 'The grouped results redesign is removed')
+    const listeningFilter = container.querySelector<HTMLButtonElement>('[data-result-filter="listening"]')!
+    await act(async () => listeningFilter.click())
+    assert.equal(rows().length, 1, 'The restored Listening card isolates its results')
     await act(async () => satExam().click())
     assert.equal(rows().length, 1, 'SAT selection isolates all SAT results')
-    assert.equal(container.querySelectorAll('[data-result-filter]').length, 3, 'SAT shows only its three subject choices')
+    assert.equal(container.querySelectorAll('[data-result-filter^="sat-"]').length, 3, 'SAT reveals its three subject choices in the original card style')
     assert.ok(container.querySelector('#mr-list-title')?.textContent?.startsWith('SAT'))
     const satFilter = container.querySelector<HTMLButtonElement>('[data-result-filter="sat-mock"]')!
     await act(async () => satFilter.click())
@@ -136,7 +136,7 @@ export async function run() {
         <Routes><Route path="/profile" element={<Profile />} /></Routes>
       </MemoryRouter>,
     ))
-    assert.equal(container.querySelectorAll('[data-result-filter]').length, 8, 'Four IELTS skills, IELTS mock, two SAT skills and SAT mock are available')
+    assert.equal(container.querySelectorAll('.mr-filters > .mr-filter').length, 7, 'The default view keeps the original seven result cards')
     await act(async () => satExam().click())
     assert.equal(rows().length, 3, 'SAT selection includes both subjects and full mocks')
     for (const [key, label, scale] of [['sat-math', 'Math', 'Math'], ['sat-reading-writing', 'Reading & Writing', 'R&W'], ['sat-mock', 'Full test', 'SAT score']]) {

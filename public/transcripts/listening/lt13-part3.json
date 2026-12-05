@@ -1,0 +1,308 @@
+{
+  "sectionId": "lt13-part3",
+  "title": "How the Varroa Mite Attacks",
+  "audioUrl": "/audio/ielts-listening/listening-full-test-13.mp3",
+  "audioSha256": "7abdbbcc18080d9f6a7846d2f92b808c111ec2310fe1c8065c6f5b25d4e76255",
+  "source": {
+    "label": "Original recording 57474 · Ryusei and independent WebUtility transcription checked against the question paper",
+    "url": "https://raw.githubusercontent.com/jasurrkham1dov-blip/mock-test-2/main/57474.mp3"
+  },
+  "status": "verified",
+  "turns": [
+    {
+      "speaker": "Australian bee researcher",
+      "text": "Have you had a chance to look at our research on Australian native bees?",
+      "evidence": []
+    },
+    {
+      "speaker": "European bee researcher",
+      "text": "Yes, it's very relevant to my research on European bees.",
+      "evidence": []
+    },
+    {
+      "speaker": "Australian bee researcher",
+      "text": "What aspect do you think is most relevant?",
+      "evidence": []
+    },
+    {
+      "speaker": "European bee researcher",
+      "text": "Well, as you know, my main research interest is the European honey bee and the problems facing it.",
+      "evidence": []
+    },
+    {
+      "speaker": "Australian bee researcher",
+      "text": "Yes, I've heard about the varroa mite, but I don't know much about it.",
+      "evidence": []
+    },
+    {
+      "speaker": "European bee researcher",
+      "text": "Well, it almost wiped out the European honeybee population in North America back in the 1980s.",
+      "evidence": []
+    },
+    {
+      "speaker": "Australian bee researcher",
+      "text": "Thankfully we don't have it here in Australia yet. It sounds like a nasty little creature.",
+      "evidence": []
+    },
+    {
+      "speaker": "European bee researcher",
+      "text": "It certainly is. It's like a little hitchhiker, really. It hops onto a bee, then when the bee lands on a flower, the mite gets off and waits for another bee to come along.",
+      "evidence": [
+        {
+          "start": 81,
+          "end": 130,
+          "quote": "when the bee lands on a flower, the mite gets off",
+          "questionIds": [
+            "lt13-q21"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Australian bee researcher",
+      "text": "And from there, I guess the mite climbs onto another bee.",
+      "evidence": []
+    },
+    {
+      "speaker": "European bee researcher",
+      "text": "Right. The mite then hitches a ride back to the hive where the bee lives with the rest of the colony.",
+      "evidence": [
+        {
+          "start": 21,
+          "end": 52,
+          "quote": "hitches a ride back to the hive",
+          "questionIds": [
+            "lt13-q22"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Australian bee researcher",
+      "text": "So the mite actually sneaks inside the hive on top of the bee's back.",
+      "evidence": []
+    },
+    {
+      "speaker": "European bee researcher",
+      "text": "That's right. And once it's there, it dives into a honeycomb cell and heads straight for the bottom. That's where the queen bee's eggs are.",
+      "evidence": []
+    },
+    {
+      "speaker": "Australian bee researcher",
+      "text": "And the honey?",
+      "evidence": []
+    },
+    {
+      "speaker": "European bee researcher",
+      "text": "Yes, and the mite buries itself deep inside it.",
+      "evidence": []
+    },
+    {
+      "speaker": "Australian bee researcher",
+      "text": "Ah, I see. The mite doesn't eat the honey though, does it?",
+      "evidence": []
+    },
+    {
+      "speaker": "European bee researcher",
+      "text": "Well, no, that's the interesting part. It uses the honey to cover its scent so it won't be detected.",
+      "evidence": [
+        {
+          "start": 39,
+          "end": 75,
+          "quote": "It uses the honey to cover its scent",
+          "questionIds": [
+            "lt13-q23"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Australian bee researcher",
+      "text": "And presumably it lives off the blood of the bees.",
+      "evidence": [
+        {
+          "start": 15,
+          "end": 49,
+          "quote": "it lives off the blood of the bees",
+          "questionIds": [
+            "lt13-q24"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "European bee researcher",
+      "text": "That's right. It feeds on the bee larva that hatches out from the egg. The mite's reproductive cycle takes place there too while it's living in the cell. When that's finished, it leaves.",
+      "evidence": []
+    },
+    {
+      "speaker": "Australian bee researcher",
+      "text": "It sounds like a clever enemy. But why does it have such a devastating effect on bee populations?",
+      "evidence": []
+    },
+    {
+      "speaker": "European bee researcher",
+      "text": "Well, it leaves them debilitated, and it also infects them with a virus that spreads amongst the colony.",
+      "evidence": [
+        {
+          "start": 46,
+          "end": 71,
+          "quote": "infects them with a virus",
+          "questionIds": [
+            "lt13-q25"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Australian bee researcher",
+      "text": "If the population dies out here in Australia, it will have a devastating effect on Australian agriculture. The worrying thing is that we do need to find a way of increasing our bee population.",
+      "evidence": []
+    },
+    {
+      "speaker": "European bee researcher",
+      "text": "Well, perhaps we can combine my research on European bees and yours on Australian native bees to put together a research proposal and find a way of safely increasing the Australian bee population.",
+      "evidence": []
+    },
+    {
+      "speaker": "Australian bee researcher",
+      "text": "That would be great. Let's compare notes.",
+      "evidence": []
+    },
+    {
+      "speaker": "European bee researcher",
+      "text": "Okay then, let's start with the European bumblebee. There's been a lot of talk recently about bringing them into this country.",
+      "evidence": []
+    },
+    {
+      "speaker": "Australian bee researcher",
+      "text": "Yes, but the problem is that the bumblebee has a tendency to carry weeds to nearby farmland.",
+      "evidence": [
+        {
+          "start": 47,
+          "end": 91,
+          "quote": "a tendency to carry weeds to nearby farmland",
+          "questionIds": [
+            "lt13-q26"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "European bee researcher",
+      "text": "They would also compete for nectar with your existing bees.",
+      "evidence": []
+    },
+    {
+      "speaker": "Australian bee researcher",
+      "text": "You know, there's an Australian native bee, the blue banded bee, which is good at pollinating without carrying weeds. It could be useful to farmers.",
+      "evidence": []
+    },
+    {
+      "speaker": "European bee researcher",
+      "text": "The blue banded bee? I've never heard of that one.",
+      "evidence": []
+    },
+    {
+      "speaker": "Australian bee researcher",
+      "text": "That's one of the challenges we face because there hasn't been a lot of research on it as yet.",
+      "evidence": [
+        {
+          "start": 45,
+          "end": 93,
+          "quote": "there hasn't been a lot of research on it as yet",
+          "questionIds": [
+            "lt13-q27"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "European bee researcher",
+      "text": "Well, it's better to use native bees because importing them can be disastrous. The Africanised bees are case in point. It was introduced into South America because it was a good honey producer, but what they didn't realize was that it attacks anything that moves.",
+      "evidence": [
+        {
+          "start": 232,
+          "end": 262,
+          "quote": "it attacks anything that moves",
+          "questionIds": [
+            "lt13-q28"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Australian bee researcher",
+      "text": "Speaking of honey producers, the Australian stingless bee is a good alternative source of honey.",
+      "evidence": []
+    },
+    {
+      "speaker": "European bee researcher",
+      "text": "Oh, I didn't know they produced honey.",
+      "evidence": []
+    },
+    {
+      "speaker": "Australian bee researcher",
+      "text": "Yes, although they don't produce as much as other bees do. The main drawback with the stingless bees is that they're quite sensitive to temperature. They just won't fly if it gets below 18 degrees, so they aren't really suited to southern parts of Australia.",
+      "evidence": [
+        {
+          "start": 149,
+          "end": 196,
+          "quote": "They just won't fly if it gets below 18 degrees",
+          "questionIds": [
+            "lt13-q29"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "European bee researcher",
+      "text": "I know how you feel about foreign bees, but I think my favourite bee is a Canadian leafcutter bee. It has such a gentle personality, but it's really hardworking too and it's got a lot of potential for farmers.",
+      "evidence": []
+    },
+    {
+      "speaker": "Australian bee researcher",
+      "text": "Why is that?",
+      "evidence": []
+    },
+    {
+      "speaker": "European bee researcher",
+      "text": "Well, I've been asked to help import them to this country to pollinate the Lucerne or alfalfa crops. At the moment, Australian production is about a third of that in North America, where they have these leaf cutter bees.",
+      "evidence": []
+    },
+    {
+      "speaker": "Australian bee researcher",
+      "text": "That's quite a difference. But is it safe to import these bees?",
+      "evidence": []
+    },
+    {
+      "speaker": "European bee researcher",
+      "text": "Well, our research shows that it is, so they've been importing them in very limited numbers. They have to be thoroughly checked first before they're released to make sure that they don't have any mites or diseases.",
+      "evidence": []
+    },
+    {
+      "speaker": "Australian bee researcher",
+      "text": "Well that's good.",
+      "evidence": []
+    },
+    {
+      "speaker": "European bee researcher",
+      "text": "Yes. Of course, the only drawback is that we can't bring in very many at a time, so we still don't have enough of them here to really make much difference to our crop yields.",
+      "evidence": [
+        {
+          "start": 84,
+          "end": 173,
+          "quote": "we still don't have enough of them here to really make much difference to our crop yields",
+          "questionIds": [
+            "lt13-q30"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Australian bee researcher",
+      "text": "Yes, it takes time to build up a bee population.",
+      "evidence": []
+    }
+  ]
+}

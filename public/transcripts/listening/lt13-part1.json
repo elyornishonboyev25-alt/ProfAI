@@ -1,0 +1,378 @@
+{
+  "sectionId": "lt13-part1",
+  "title": "Oz Campervans — Customer Quote Form",
+  "audioUrl": "/audio/ielts-listening/listening-full-test-13.mp3",
+  "audioSha256": "7abdbbcc18080d9f6a7846d2f92b808c111ec2310fe1c8065c6f5b25d4e76255",
+  "source": {
+    "label": "Original recording 57474 · Ryusei and independent WebUtility transcription checked against the question paper",
+    "url": "https://raw.githubusercontent.com/jasurrkham1dov-blip/mock-test-2/main/57474.mp3"
+  },
+  "status": "verified",
+  "turns": [
+    {
+      "speaker": "Barry",
+      "text": "Hello, Oz Campervans. Barry here.",
+      "evidence": []
+    },
+    {
+      "speaker": "Caroline Smith",
+      "text": "Oh, hello. Uh, we're planning a trip to Tasmania this summer and rather than stay in hotels or motels, we thought it would be nice to have our own van that we could sleep in, so I need to hire a camper van.",
+      "evidence": []
+    },
+    {
+      "speaker": "Barry",
+      "text": "Okay. Well, if you tell me what your needs are, I can prepare a quote for you.",
+      "evidence": []
+    },
+    {
+      "speaker": "Caroline Smith",
+      "text": "Okay, great.",
+      "evidence": []
+    },
+    {
+      "speaker": "Barry",
+      "text": "Now, I'll need some contact details. Your name is?",
+      "evidence": []
+    },
+    {
+      "speaker": "Caroline Smith",
+      "text": "Caroline Smith.",
+      "evidence": []
+    },
+    {
+      "speaker": "Barry",
+      "text": "Thank you. And what's your address?",
+      "evidence": []
+    },
+    {
+      "speaker": "Caroline Smith",
+      "text": "fourteen Grey Street, Forest Hill.",
+      "evidence": []
+    },
+    {
+      "speaker": "Barry",
+      "text": "Oh, I know it. And if I can just get a contact telephone number?",
+      "evidence": []
+    },
+    {
+      "speaker": "Caroline Smith",
+      "text": "I'll give you my mobile number. It's 0491 570 156.",
+      "evidence": [
+        {
+          "start": 32,
+          "end": 50,
+          "quote": "It's 0491 570 156.",
+          "questionIds": [
+            "lt13-q1"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Barry",
+      "text": "And do you have an email address?",
+      "evidence": []
+    },
+    {
+      "speaker": "Caroline Smith",
+      "text": "Yeah, it's Caroline at easymail dot com.",
+      "evidence": []
+    },
+    {
+      "speaker": "Barry",
+      "text": "Great. We can email a copy of the quote to you.",
+      "evidence": []
+    },
+    {
+      "speaker": "Caroline Smith",
+      "text": "Actually, I'd prefer to get it in the post because my computer's playing up at the moment.",
+      "evidence": [
+        {
+          "start": 10,
+          "end": 42,
+          "quote": "I'd prefer to get it in the post",
+          "questionIds": [
+            "lt13-q2"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Barry",
+      "text": "Got it. Okay then, Caroline, what kind of camper van are you interested in?",
+      "evidence": []
+    },
+    {
+      "speaker": "Caroline Smith",
+      "text": "Well, I don't know very much about them.",
+      "evidence": []
+    },
+    {
+      "speaker": "Barry",
+      "text": "Okay. Can you tell me how many people there are in your group?",
+      "evidence": []
+    },
+    {
+      "speaker": "Caroline Smith",
+      "text": "Well, there's my husband, our daughter, and me, of course, that's all.",
+      "evidence": []
+    },
+    {
+      "speaker": "Barry",
+      "text": "Well, we have a model called the Explorer which would suit you.",
+      "evidence": []
+    },
+    {
+      "speaker": "Caroline Smith",
+      "text": "I'll choose that one then.",
+      "evidence": []
+    },
+    {
+      "speaker": "Barry",
+      "text": "Now, it's really for two people, but we can supply you with an additional bed. The roof pops up and it fits in there.",
+      "evidence": [
+        {
+          "start": 60,
+          "end": 77,
+          "quote": "an additional bed",
+          "questionIds": [
+            "lt13-q3"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Caroline Smith",
+      "text": "Yes, we'll be needing one of those then.",
+      "evidence": []
+    },
+    {
+      "speaker": "Barry",
+      "text": "Okay, I'll put that down on the quote as well.",
+      "evidence": []
+    },
+    {
+      "speaker": "Caroline Smith",
+      "text": "How much is that one, by the way? I've budgeted for $50 a day.",
+      "evidence": []
+    },
+    {
+      "speaker": "Barry",
+      "text": "Well, the daily rate on that one is only $39, so you'll save $11 a day.",
+      "evidence": [
+        {
+          "start": 36,
+          "end": 44,
+          "quote": "only $39",
+          "questionIds": [
+            "lt13-q4"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Caroline Smith",
+      "text": "I see. Well, that's not too bad. Does that price include petrol too?",
+      "evidence": []
+    },
+    {
+      "speaker": "Barry",
+      "text": "No, but it does include blankets, pillows, and sheets, as well as all the things you need in the kitchen.",
+      "evidence": [
+        {
+          "start": 66,
+          "end": 104,
+          "quote": "all the things you need in the kitchen",
+          "questionIds": [
+            "lt13-q5"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Caroline Smith",
+      "text": "Oh, good.",
+      "evidence": []
+    },
+    {
+      "speaker": "Barry",
+      "text": "We do offer some additional optional extras. Would you like to hear about them?",
+      "evidence": []
+    },
+    {
+      "speaker": "Caroline Smith",
+      "text": "Sure, since we're saving a bit of money.",
+      "evidence": []
+    },
+    {
+      "speaker": "Barry",
+      "text": "Well, for a small additional fee, we can provide a heater, a TV, a microwave or a coffee maker.",
+      "evidence": []
+    },
+    {
+      "speaker": "Caroline Smith",
+      "text": "We'll definitely need a heater.",
+      "evidence": [
+        {
+          "start": 0,
+          "end": 31,
+          "quote": "We'll definitely need a heater.",
+          "questionIds": [
+            "lt13-q6"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Barry",
+      "text": "Yes, it can get pretty cold in Tasmania.",
+      "evidence": []
+    },
+    {
+      "speaker": "Caroline Smith",
+      "text": "I know. I want to get away from it all, so no TV, but the microwave would be useful.",
+      "evidence": [
+        {
+          "start": 54,
+          "end": 83,
+          "quote": "the microwave would be useful",
+          "questionIds": [
+            "lt13-q7"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Barry",
+      "text": "Anything else?",
+      "evidence": []
+    },
+    {
+      "speaker": "Caroline Smith",
+      "text": "None of us drink coffee, so I think that's all.",
+      "evidence": []
+    },
+    {
+      "speaker": "Barry",
+      "text": "Now you said that you were going to Tasmania.",
+      "evidence": []
+    },
+    {
+      "speaker": "Caroline Smith",
+      "text": "That's right. We want to fly to Hobart from Brisbane, pick up the van and then drive from there to Huonville.",
+      "evidence": []
+    },
+    {
+      "speaker": "Barry",
+      "text": "Right. Now we have two branches in Hobart. Do you want to pick up your van from the city centre branch or get it from the one at the airport when you land?",
+      "evidence": []
+    },
+    {
+      "speaker": "Caroline Smith",
+      "text": "Oh, the airport one. We don't want to have to go into the city centre. We want to start travelling immediately.",
+      "evidence": [
+        {
+          "start": 0,
+          "end": 20,
+          "quote": "Oh, the airport one.",
+          "questionIds": [
+            "lt13-q8"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Barry",
+      "text": "Okay, I'll put that down. Now, how long do you need the van for?",
+      "evidence": []
+    },
+    {
+      "speaker": "Caroline Smith",
+      "text": "About two weeks. Is that okay?",
+      "evidence": []
+    },
+    {
+      "speaker": "Barry",
+      "text": "Yep, that should be fine.",
+      "evidence": []
+    },
+    {
+      "speaker": "Caroline Smith",
+      "text": "Oh, good. Well, thanks very much for all your help.",
+      "evidence": []
+    },
+    {
+      "speaker": "Barry",
+      "text": "No problem. Oh, can I just run through a few more details with you? It's just related to our insurance.",
+      "evidence": []
+    },
+    {
+      "speaker": "Caroline Smith",
+      "text": "Oh yeah, sure.",
+      "evidence": []
+    },
+    {
+      "speaker": "Barry",
+      "text": "Now, are you and your husband both planning on driving the van?",
+      "evidence": []
+    },
+    {
+      "speaker": "Caroline Smith",
+      "text": "Uh yes, yes we are. Is that a problem?",
+      "evidence": []
+    },
+    {
+      "speaker": "Barry",
+      "text": "No, it's no problem. I just need the age of the youngest driver. That's an insurance requirement.",
+      "evidence": []
+    },
+    {
+      "speaker": "Caroline Smith",
+      "text": "My daughter's nineteen, and she's keen to drive.",
+      "evidence": []
+    },
+    {
+      "speaker": "Barry",
+      "text": "Oh, well, unfortunately she won't be able to drive the van as you need to be at least twenty five years of age.",
+      "evidence": []
+    },
+    {
+      "speaker": "Caroline Smith",
+      "text": "Oh, I see. Well, put my age down then. I'm forty nine.",
+      "evidence": [
+        {
+          "start": 39,
+          "end": 54,
+          "quote": "I'm forty nine.",
+          "questionIds": [
+            "lt13-q9"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Barry",
+      "text": "Sure. Just one more question. It's another insurance requirement. Do you and your husband both have Australian driver's licenses? It costs a little extra if you have an overseas one.",
+      "evidence": []
+    },
+    {
+      "speaker": "Caroline Smith",
+      "text": "Well, my husband is originally from America, but yes, we both got our licenses here in Australia.",
+      "evidence": [
+        {
+          "start": 54,
+          "end": 97,
+          "quote": "we both got our licenses here in Australia.",
+          "questionIds": [
+            "lt13-q10"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Barry",
+      "text": "Great. Well, that's all I need from you. So I'll get that quote out to you in the post …",
+      "evidence": []
+    }
+  ]
+}

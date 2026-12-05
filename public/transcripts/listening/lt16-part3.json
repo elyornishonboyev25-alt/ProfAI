@@ -1,0 +1,267 @@
+{
+  "sectionId": "lt16-part3",
+  "title": "Art Portfolios",
+  "audioUrl": "/audio/ielts-listening/listening-full-test-16.mp3",
+  "audioSha256": "90d52e39e76842302de3b02da5ca3a6510b7d0e0b538ce92162ec9479699e5d0",
+  "source": {
+    "label": "IELTS Vol 8 · Test 7 · all four matching parts and speaker turns checked against the existing recording",
+    "url": "https://engnovate.com/ielts-listening-tests/ielts-vol-8-academic-listening-test-7/"
+  },
+  "status": "verified",
+  "turns": [
+    {
+      "speaker": "Charlie",
+      "text": "Hi, Sandra. Have you got time to talk through a few things about preparing our art portfolios? I've got some ideas for what to include in mine, but I'd like to hear about yours.",
+      "evidence": []
+    },
+    {
+      "speaker": "Sandra",
+      "text": "I'm going to include an interpretation of a famous picture, and then pieces from each of my years of studying fine arts, because I think it's crucial to show progression, even if some of them aren't representative of my best work now.",
+      "evidence": [
+        {
+          "start": 137,
+          "end": 169,
+          "quote": "it's crucial to show progression",
+          "questionIds": [
+            "lt16-q21"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Charlie",
+      "text": "Oh, I was going to pick out the works that I think show creative thinking, but maybe you're right. What are you going to include to show your understanding of design?",
+      "evidence": []
+    },
+    {
+      "speaker": "Sandra",
+      "text": "I think I'm going to include that flyer I did.",
+      "evidence": []
+    },
+    {
+      "speaker": "Charlie",
+      "text": "That publicity flyer for the music festival?",
+      "evidence": []
+    },
+    {
+      "speaker": "Sandra",
+      "text": "Yes.",
+      "evidence": []
+    },
+    {
+      "speaker": "Charlie",
+      "text": "That was great.\n\nI'm hoping to use my health and safety poster. The design element's strong. Some people are including photos of modern buildings, but I'm not so sure about photos.",
+      "evidence": [
+        {
+          "start": 17,
+          "end": 63,
+          "quote": "I'm hoping to use my health and safety poster.",
+          "questionIds": [
+            "lt16-q22"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Sandra",
+      "text": "Anyway, we've also got to show we've explored one medium in depth.",
+      "evidence": []
+    },
+    {
+      "speaker": "Charlie",
+      "text": "Well, what about choosing drawing? That series we both did of the human body would be good, you know.",
+      "evidence": []
+    },
+    {
+      "speaker": "Sandra",
+      "text": "The set of pictures showing a man running?",
+      "evidence": []
+    },
+    {
+      "speaker": "Charlie",
+      "text": "Yes, they’d demonstrate that we can show a human body in action.\n\nI think they'd be more impressive than those drawings we did of household objects.",
+      "evidence": [
+        {
+          "start": 36,
+          "end": 63,
+          "quote": "show a human body in action",
+          "questionIds": [
+            "lt16-q23"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Sandra",
+      "text": "Yes, I agree. The household objects would show we can draw details precisely and position things on the paper effectively, but they were just static.\n\nOK, now do you think I should include my work on deserts?",
+      "evidence": []
+    },
+    {
+      "speaker": "Charlie",
+      "text": "To be honest, I don't think so. You've got a huge amount of work on that subject, and I think the problem is that a lot of it will need extensive notes so the tutor can understand the thinking behind the pieces. Pity, because you've dealt with it in a very unusual way.",
+      "evidence": [
+        {
+          "start": 126,
+          "end": 151,
+          "quote": "will need extensive notes",
+          "questionIds": [
+            "lt16-q24"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Sandra",
+      "text": "You're right.",
+      "evidence": []
+    },
+    {
+      "speaker": "Charlie",
+      "text": "Right. Now, we need to think about the portfolio as a whole.\n\nHow we organise it. Did the tutor say anything about that? I can't remember.",
+      "evidence": []
+    },
+    {
+      "speaker": "Sandra",
+      "text": "I thought his most useful suggestion was to make sure similar pieces are put together so the portfolio has a clear structure, but he said we shouldn't worry about making a dramatic impact at the beginning.\n\nSome students recommend saving the best piece till last, but I don't agree.",
+      "evidence": [
+        {
+          "start": 54,
+          "end": 124,
+          "quote": "similar pieces are put together so the portfolio has a clear structure",
+          "questionIds": [
+            "lt16-q25"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Charlie",
+      "text": "No, nor do I. But everyone says it's a good idea to get someone else to look at the portfolio just before we submit it. Of course, our art teacher will comment on it as we go along, but who else are you going to ask?",
+      "evidence": []
+    },
+    {
+      "speaker": "Sandra",
+      "text": "There's a sculptor who lives near me, and my parents know him, so that's who I'm going for.",
+      "evidence": [
+        {
+          "start": 0,
+          "end": 36,
+          "quote": "There's a sculptor who lives near me",
+          "questionIds": [
+            "lt16-q26"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Charlie",
+      "text": "I've got a friend who writes articles for the arts section of a national newspaper, and I was going to ask him, but I decided he lives too far away.\n\nOK. Now, our tutor said it's important to make sure the reason for including each piece in our portfolio is clear. I think I've more or less decided about that for my portfolio.",
+      "evidence": []
+    },
+    {
+      "speaker": "Sandra",
+      "text": "Have you? I haven't thought about it at all. What have you decided?",
+      "evidence": []
+    },
+    {
+      "speaker": "Charlie",
+      "text": "Well, like my design for a book cover. I just had a very simple design based on the book's title in this unusual handwritten script.\n\nSo, my reason for including that is it's a piece which shows the presentation of writing in design.",
+      "evidence": [
+        {
+          "start": 199,
+          "end": 232,
+          "quote": "presentation of writing in design",
+          "questionIds": [
+            "lt16-q27"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Sandra",
+      "text": "Right.",
+      "evidence": []
+    },
+    {
+      "speaker": "Charlie",
+      "text": "Then I did some work on designing jewellery, and I'm including that in my portfolio too.",
+      "evidence": []
+    },
+    {
+      "speaker": "Sandra",
+      "text": "So, is that to show how well you can express yourself using different media, like metal?",
+      "evidence": []
+    },
+    {
+      "speaker": "Charlie",
+      "text": "That's not why I'm including it, no. What I actually learned from doing the jewellery was the importance of precision, getting each little thing just right. So, that's the reason I'm giving for including it.",
+      "evidence": [
+        {
+          "start": 90,
+          "end": 117,
+          "quote": "the importance of precision",
+          "questionIds": [
+            "lt16-q28"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Sandra",
+      "text": "Oh, I see. And are you going to include that wood carving you did, the one of a fish you made from a piece of wood your sister picked up by the sea?",
+      "evidence": []
+    },
+    {
+      "speaker": "Charlie",
+      "text": "Yes. At first, I was going to include that because I like the smooth scales of the fish.\n\nBut in the end, I decided it's an example of something that was completely my own idea.",
+      "evidence": [
+        {
+          "start": 135,
+          "end": 176,
+          "quote": "something that was completely my own idea",
+          "questionIds": [
+            "lt16-q29"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Sandra",
+      "text": "OK, good.",
+      "evidence": []
+    },
+    {
+      "speaker": "Charlie",
+      "text": "Then there was the advertisement.\n\nI did an ad for a hotel, a warm, cosy scene with an illustration of an open fire.",
+      "evidence": [
+        {
+          "start": 60,
+          "end": 78,
+          "quote": "a warm, cosy scene",
+          "questionIds": [
+            "lt16-q30"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Sandra",
+      "text": "I remember. We had to show we could convey a feeling that matched the image of the product, didn't we? I did one for a fruit juice drink, trying to give an impression of vitality and energy.",
+      "evidence": [
+        {
+          "start": 36,
+          "end": 90,
+          "quote": "convey a feeling that matched the image of the product",
+          "questionIds": [
+            "lt16-q30"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Charlie",
+      "text": "Right. Well, now, shall we get on with actually...",
+      "evidence": []
+    }
+  ]
+}

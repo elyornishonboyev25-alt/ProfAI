@@ -1,0 +1,99 @@
+{
+  "sectionId": "lt14-part4",
+  "title": "Textiles with Business Studies",
+  "audioUrl": "/audio/ielts-listening/listening-full-test-14.mp3",
+  "audioSha256": "1477a38c2688f98884f47d04f756f16708eddcfcaf822fae9ffbb1852e94c572",
+  "source": {
+    "label": "IELTS Vol 4 · Test 9 · main speech and individual speaker turns checked against the original recording",
+    "url": "https://engnovate.com/ielts-listening-tests/ielts-vol-4-academic-listening-test-9/"
+  },
+  "status": "verified",
+  "turns": [
+    {
+      "speaker": "University presenter",
+      "text": "Thank you, first of all, for coming along to the university's open day, and in particular for coming to this talk to find out about our course in textiles with business studies. The cooperation between the Faculty of Arts and Architecture and the business faculty enables us to offer this undergraduate and integrated Master's course. In the five years this course has been running, we've learned a lot and it's become very popular. Now, thanks to the Faculty of Engineering, we're also able to offer a really exciting opportunity to those who would like to further diversify and would like to carry their learning through into new disciplines.\n\nNow, the aims of this course are, firstly, to create innovative and highly motivated textile practitioners within the disciplines of knitted textiles, an increasingly popular area as you will have seen on the catwalks, printed and, of course, woven textiles. Secondly, we also ensure that our students gain an in-depth knowledge and understanding of related business operations. We make sure that our students have sufficient hands-on experience by arranging interesting and relevant work placements. The focus of the integrated component of the work placement is the global market. Our aim is to locate studio work in this increasingly important context.\n\nMoving on to what we do in each year. In the first year, students explore the three subject areas of textiles in rotation. The emphasis for the first year is experimentation, and we ask for evidence of visual research, which must be supported by documentation and proposals for its application.\n\nIn Year 2, design and technical skills are related to the real world. Unlike many other university textile courses these days, we give our students the opportunity to choose an extra module on the traditional processes of design, which gives a historical perspective on their work. This can be done before introducing students to computer-aided design. Students at this point, Year 2, decide if they intend to complete the course at Year 3 with a BA Hons, or progress to Year 4 and conclude with a Master's in design. Students can also have tutorials if they feel they need help making this important decision. This reflects our commitment to student support at all times.\n\nYear 3 consolidates the knowledge gained, using a particular learning style. It's called reflective practice. That means you look back on what you've done and analyse and evaluate your subject in both academic and professional contexts. This helps and encourages deeper understanding. Students produce a dissertation on a topic of their own choosing and a portfolio of their textile collection. Also, to help underpin the commercial aspect of the course, we ask for a business plan.\n\nOn the subject of career opportunities, many graduates work directly within the textile business, with careers commonly found as stylists and retail managers. However, it shouldn't be forgotten that there are many other exciting opportunities out there, for example careers in journalism for those with a flair for words, or trend forecasting for those with their eye on the future. We are certain that we shall see broader and more varied opportunities for our graduates.\n\nIf you like what you've heard today and are thinking of applying for the programme, and you'd like to talk to us further, please come back tomorrow. You'll have the opportunity to do a brief interview where we'll be able to assess your aptitude for this subject area. Many students who haven't studied related subjects may be surprised to find that they're quite well suited to our programme. After that, of course, you'll need to go through the usual application procedures.",
+      "evidence": [
+        {
+          "start": 438,
+          "end": 474,
+          "quote": "thanks to the Faculty of Engineering",
+          "questionIds": [
+            "lt14-q31"
+          ]
+        },
+        {
+          "start": 865,
+          "end": 903,
+          "quote": "printed and, of course, woven textiles",
+          "questionIds": [
+            "lt14-q32"
+          ]
+        },
+        {
+          "start": 1210,
+          "end": 1227,
+          "quote": "the global market",
+          "questionIds": [
+            "lt14-q33"
+          ]
+        },
+        {
+          "start": 1536,
+          "end": 1562,
+          "quote": "supported by documentation",
+          "questionIds": [
+            "lt14-q34"
+          ]
+        },
+        {
+          "start": 1796,
+          "end": 1827,
+          "quote": "traditional processes of design",
+          "questionIds": [
+            "lt14-q35"
+          ]
+        },
+        {
+          "start": 2117,
+          "end": 2149,
+          "quote": "Students can also have tutorials",
+          "questionIds": [
+            "lt14-q36"
+          ]
+        },
+        {
+          "start": 2350,
+          "end": 2382,
+          "quote": "It's called reflective practice.",
+          "questionIds": [
+            "lt14-q37"
+          ]
+        },
+        {
+          "start": 2739,
+          "end": 2754,
+          "quote": "a business plan",
+          "questionIds": [
+            "lt14-q38"
+          ]
+        },
+        {
+          "start": 3023,
+          "end": 3044,
+          "quote": "careers in journalism",
+          "questionIds": [
+            "lt14-q39"
+          ]
+        },
+        {
+          "start": 3414,
+          "end": 3431,
+          "quote": "a brief interview",
+          "questionIds": [
+            "lt14-q40"
+          ]
+        }
+      ]
+    }
+  ]
+}

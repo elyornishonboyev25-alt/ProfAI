@@ -1,0 +1,99 @@
+{
+  "sectionId": "lt13-part4",
+  "title": "Using Natural Building Materials",
+  "audioUrl": "/audio/ielts-listening/listening-full-test-13.mp3",
+  "audioSha256": "7abdbbcc18080d9f6a7846d2f92b808c111ec2310fe1c8065c6f5b25d4e76255",
+  "source": {
+    "label": "Original recording 57474 · Ryusei and independent WebUtility transcription checked against the question paper",
+    "url": "https://raw.githubusercontent.com/jasurrkham1dov-blip/mock-test-2/main/57474.mp3"
+  },
+  "status": "verified",
+  "turns": [
+    {
+      "speaker": "Lecturer",
+      "text": "There is growing interest in building structures using natural materials these days. I'll begin this lecture by looking at how some of these materials work, some advantages and problems associated with each.\n\nHowever, I must start by saying that all these materials and construction techniques require first and foremost a solid foundation, which will most often need to be made of concrete. Thus the goal of using 100% natural materials may have to be slightly compromised.\n\nOne type of natural building material is what is known as rammed earth. Rammed earth is a construction method whereby a framework constructed of wood is set in place to act as temporary walls, and then damp earth or soil is placed within this framework. As it is added, the earth is packed down and subjected to intense compression, either by hand or by using specialized machinery. Across parts of Africa today, you can see military fortifications built in this way over one thousand years ago, still standing, in remarkably good condition. The most appropriate type of soil for this construction method is one with a high concentration of sand in it. though other kinds of soil are sometimes successfully used. Rammed earth buildings are well suited to dry, arid climates.\n\nAnother form of natural construction is called the adobe method, or sometimes the mud brick method. This utilizes bricks which can be made from a variety of soils, but are most suitable when made from a soil rich in clay. The bricks have got to be carefully made to prevent them from cracking. The main advantage of this adobe brick method is that the materials are cheap and also that it's convenient for people in many geographical areas. Thus adobe buildings have been traditional forms of construction in many societies, and today can be found all over the world. The construction method is also popular because making the bricks requires minimal training. However, the adobe method does have its drawbacks. For proper preparation of the bricks, large quantities of water are required, and because these bricks are manufactured by hand, the process demands significant investment of time, as well as labor, which can be backbreaking and exhausting.\n\nA natural building material which has been popularized in the US is the use of straw bales to create walls. Straw is, of course, dried stalks of plants, especially tall grasses. The straw is shaped into large rectangular blocks called bales, tightly bound together, and these are excellent for use in the building of walls. When building with straw bales, the first thing that needs to be done is to construct a roof supported by poles so that work can continue even if it rains. Then the straw bales are stacked up to form walls. The bales are then coated with a layer of plaster, which seals and protects them and keeps the insects out of them. The most common reason for their use in building today is the fact that they provide a very effective means of insulation for the building.\n\nAnother great building material is bamboo. This highly versatile plant is one of the fastest growing plants in the world. One of its primary advantages is due to the hollow, round, and segmented shape of its individual stalks, which give it its strength. And because of its light weight, it is easy to handle. A significant drawback, however, is that the large varieties of bamboo which are best suited for construction grow only in tropical and subtropical regions of the world, and also because it catches fire easily, bamboo can be problematic and potentially dangerous. Now let's take a look at possible sources of",
+      "evidence": [
+        {
+          "start": 321,
+          "end": 339,
+          "quote": "a solid foundation",
+          "questionIds": [
+            "lt13-q31"
+          ]
+        },
+        {
+          "start": 1093,
+          "end": 1121,
+          "quote": "a high concentration of sand",
+          "questionIds": [
+            "lt13-q32"
+          ]
+        },
+        {
+          "start": 1453,
+          "end": 1472,
+          "quote": "a soil rich in clay",
+          "questionIds": [
+            "lt13-q33"
+          ]
+        },
+        {
+          "start": 1638,
+          "end": 1691,
+          "quote": "it's convenient for people in many geographical areas",
+          "questionIds": [
+            "lt13-q34"
+          ]
+        },
+        {
+          "start": 1886,
+          "end": 1911,
+          "quote": "requires minimal training",
+          "questionIds": [
+            "lt13-q35"
+          ]
+        },
+        {
+          "start": 2125,
+          "end": 2161,
+          "quote": "investment of time, as well as labor",
+          "questionIds": [
+            "lt13-q36"
+          ]
+        },
+        {
+          "start": 2562,
+          "end": 2622,
+          "quote": "the first thing that needs to be done is to construct a roof",
+          "questionIds": [
+            "lt13-q37"
+          ]
+        },
+        {
+          "start": 2822,
+          "end": 2843,
+          "quote": "keeps the insects out",
+          "questionIds": [
+            "lt13-q38"
+          ]
+        },
+        {
+          "start": 3227,
+          "end": 3247,
+          "quote": "give it its strength",
+          "questionIds": [
+            "lt13-q39"
+          ]
+        },
+        {
+          "start": 3491,
+          "end": 3513,
+          "quote": "it catches fire easily",
+          "questionIds": [
+            "lt13-q40"
+          ]
+        }
+      ]
+    }
+  ]
+}

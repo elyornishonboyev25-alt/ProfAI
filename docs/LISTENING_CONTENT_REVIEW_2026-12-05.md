@@ -47,6 +47,10 @@ Tekshirilgan fayllar:
 | 10 | 1–4 | Audio tartibi tuzatilgan; ranger/mijoz, suhbat boshlovchisi/Jim va Tutor/Daniel/Fiona rollari, 40 javob dalili |
 | 11 | 1–4 | Ohope xodimi/mijoz, boshlovchi/Joan hamda Dr Chang/Ravi rollari, juft savollar uchun umumiy dalillar |
 | 12 | 1–4 | Film klubi, extrahands.com, Lorna/Charles va Office Design; 40 javob dalili, Q21 B tasdiqlangan |
+| 13 | 1–4 | Barry/Caroline va ikki tadqiqotchi rollari, ikkita veb transkripsiya hamda alohida aniqlashtirilgan ism almashuvi, 40 javob dalili |
+| 14 | 1–4 | Greg/Ellie, Marie Cooper va John/Debbie rollari, Education House chizmasidagi olti dalil; 40 javob mos |
+| 15 | 1–4 | Dave/mijoz va Dr Owen/Joel rollari, poyga qishlog‘i xaritasi, 40 javob mos |
+| 16 | 1–4 | Agent/mijoz, Cathy Meredith va Charlie/Sandra rollari, aralash paragraflar ajratilgan, 40 javob mos |
 | 24 | 1 | To‘liq suhbat, 40 gapiruvchi navbati, 10 javob dalili |
 | 31 | 1–4 | To‘liq asosiy matn, gapiruvchi rollari, barcha 40 javob o‘rniga dalil |
 | 32 | 1–4 | To‘liq asosiy matn, gapiruvchi rollari, barcha 40 javob o‘rniga dalil |
@@ -55,7 +59,7 @@ Tekshirilgan fayllar:
 | 35 | 1–4 | To‘liq asosiy matn, gapiruvchi rollari, barcha 40 javob o‘rniga dalil |
 | 17 | 2 | Jonli urinishlar yopilgan; saqlangan Analyze uchun tekshirilgan matn |
 
-**33 ta faol testning 132 Partidan 69 tasi tayyor, 63 tasi hali tekshirilishi kerak.** Yopilgan 17-testni qo‘shganda 136 Partdan 70 ta transcript fayli mavjud. Avtomatik xizmatdan olingan tekshirilmagan matnlar ommaviy transcript bankiga kiritilmaydi.
+**33 ta faol testning 132 Partidan 85 tasi tayyor, 47 tasi hali tekshirilishi kerak.** Yopilgan 17-testni qo‘shganda 136 Partdan 86 ta transcript fayli mavjud. Avtomatik xizmatdan olingan tekshirilmagan matnlar ommaviy transcript bankiga kiritilmaydi.
 
 Analyze gapiruvchilarni alohida ko‘rsatadi, javobni asoslovchi aniq jumlalarni belgilaydi va savolga o‘tish tugmalarini beradi. Juft savollar 11–12 kabi birga ko‘rsatiladi. Hide answers butun transcriptni yashiradi. Test yechilayotganida transcript ochilmaydi. Bitta uzluksiz audio ishlatadigan testlar uchun ham yozuv identifikatori tekshiriladi.
 
@@ -71,6 +75,10 @@ Analyze gapiruvchilarni alohida ko‘rsatadi, javobni asoslovchi aniq jumlalarni
 - [IELTS Vol 9 Test 2](https://engnovate.com/ielts-listening-tests/ielts-vol-9-academic-listening-test-2/), [debate rollari](https://tuhoc.dolenglish.vn/luyen-thi-ielts/rt-ielts-2026-q1-test-2-listening) va [After Action Review](https://mockonline.uz/listening/c929bb82-19b4-452e-b527-3f60b4320fd1): 10-testning ayni yozuvdagi to‘rtta mavzusi alohida tekshirildi.
 - [Ohope Holiday Park](https://tuhoc.dolenglish.vn/ohope-holiday-park-accommodation-de), [Joan Gilbert va RDA](https://tuhoc.dolenglish.vn/luyen-thi-ielts/ielts-listening-practice-joan-gilbert-and-riding-for-the-disabled-rt-2026-q2-test-5-section-2-questions-answer-key-de-bai-dap-an-giai-thich-chi-tiet-free-pdf-download), [Children Playing Outdoors](https://tuhoc.dolenglish.vn/children-playing-outdoors-de), [Heat Pump Technology](https://tuhoc.dolenglish.vn/field-trial-heat-pump-technology-de): 11-testning to‘rtta Parti ayni audio bilan solishtirildi. Kalitlar to‘g‘ri.
 - [IELTS Vol 3 Test 10](https://engnovate.com/ielts-listening-tests/ielts-vol-3-academic-listening-test-10/): 12-testning barcha to‘rtta Parti. Film Club bilan boshlanadigan boshqa to‘plamlarning qolgan mavzulari qo‘shilmadi; Bob Lacey manbadagi `Latey` xatosidan tuzatildi. Savol kalitlari yozuvga mos.
+- [57474 asl yozuvi](https://raw.githubusercontent.com/jasurrkham1dov-blip/mock-test-2/main/57474.mp3): 13-test; Ryusei orqali olingan matn to‘liq WebUtility ikkinchi modeli bilan solishtirildi. Ism almashuvi yana qisqa parcha bilan aniqlandi: Barry “Your name is?”, Caroline “Caroline Smith”. Mazmunni tekshirishda saytning mavjud savollari, variantlari va kaliti ham ishlatildi.
+- [IELTS Vol 4 Test 9](https://engnovate.com/ielts-listening-tests/ielts-vol-4-academic-listening-test-9/): 14-test; Eurontas harflari va barcha savollar mos. Bir paragrafga qo‘shilgan John/Debbie replikalari audio asosida ajratildi. Audioda tugamagan so‘nggi replika to‘ldirib yozilmadi.
+- [54768 audioscript](https://mockonline.uz/listening/824cd089-02b2-4969-a749-564974ec2ca2): 15-test; manbadagi `dying`, `Erna Bella`, `Kathy`, `Pike. Pike.` va takroriy `An` tuzatildi. Qishloq xaritasidagi barcha olti joylashuv yozuvdagi yo‘nalishlarga mos.
+- [IELTS Vol 8 Test 7](https://engnovate.com/ielts-listening-tests/ielts-vol-8-academic-listening-test-7/): 16-test; barcha to‘rtta Part mos. Charlie/Sandra replikalari aralash paragraflardan ajratildi; avtomatik ovoz ajratishdagi qisqa almashuvlar savol konteksti bilan ham tekshirildi. Thorn familiyasi T-H-O-R-N harflariga mos yozildi, oxirgi `see what we’ve got` tiklandi.
 - [IELTS Recent Actual Tests 4, Test 4 audioscriptlari](https://engnovate.com/ielts-listening-tests/ielts-recent-actual-test-4-academic-listening-test-4/): 2-test. Birinchi model ayol ovozining ayrim jumlalarini tashlab ketgani uchun Part 1 alohida Whisper va qisqa javob parchalari bilan qayta tekshirildi. Telefon **04196570156**, post, heater, microwave va airport tasdiqlandi.
 - [January 2026 Practice Test 1 audioscriptlari](https://mockonline.uz/listening/8156e3cf-2659-4466-9e9e-2f6103487923): 3-testning shu yozuvdagi to‘rtta Parti. Boshqa saytlarning o‘xshash birinchi uchta Partidan keyingi African Clawed Frog yozuvi bu testga qo‘shilmadi.
 - [Cambridge IELTS 11 savollar namunasi](https://assets.cambridge.org/97813165/03881/excerpt/9781316503881_excerpt.pdf): yangi 24-test Part 1.

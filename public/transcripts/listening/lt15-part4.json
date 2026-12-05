@@ -1,0 +1,99 @@
+{
+  "sectionId": "lt15-part4",
+  "title": "Aboriginal Textile Design",
+  "audioUrl": "/audio/ielts-listening/listening-full-test-15.mp3",
+  "audioSha256": "193246b9925c7970a539efb5e1a851bbdf06b432ac161854957e6406734d5b12",
+  "source": {
+    "label": "IELTS recording 54768 · matching audioscript checked against the original recording",
+    "url": "https://mockonline.uz/listening/824cd089-02b2-4969-a749-564974ec2ca2"
+  },
+  "status": "verified",
+  "turns": [
+    {
+      "speaker": "Lecturer",
+      "text": "The Indigenous people of Australia, or Aboriginals, have a long history of using animal and plant fibres to make a variety of fabric. Over the years, their traditional designs and stories have been incorporated into various textiles. The Ernabella Arts Centre is a place where local Aboriginals can produce their traditional craft and also learn new techniques to decorate fabric. For the first 30 years, the artists crafted rugs working with wool. These rugs incorporated their own unique designs. However, as they became less economical to produce, the artists were introduced to batik, which is an Indonesian method of dyeing textiles.\n\nBatik is quicker than weaving, so many of the Ernabella artists started to produce it themselves. Screen printing was later introduced to the centre, and Ernabella's artists were commissioned to produce fabric for furniture that was to be used at popular tourist destinations, such as the National Park offices at Uluru. Screen printing has also been used successfully by the Tiwi people, who live on islands north of Darwin. Their company, Tiwi Designs, produces fabric that is inspired by their surroundings. For example, they incorporated bird motifs into their early designs. Tiwi art culture and language are very different from those of mainland Aboriginal groups.\n\nThe patterns on their fabric are related to the beliefs and legends in their culture. For example, some textile designs are chosen because they are thought to cause rain.\n\nAnother successful Aboriginal design company was founded by Jimmy Pike. His dynamic prints, paintings and fabrics are greatly influenced by the Australian landscape, in particular that of the desert, which is often featured in this work. Pike worked with acrylic paint, oil pastels and screen printing. Surprisingly, Jimmy Pike's life as an artist began in prison, where he was serving a sentence for murder. The art teachers there recognised his talent and gave him the technical skills he needed to become a successful artist.\n\nAfter Pike's release he started his own company aiming to create a product that would sell well commercially but still retain its Aboriginal cultural identity. Eventually he decided to bring his artwork onto textiles which were used to produce clothing. The designs he selected were transferred onto cotton and had both a strong linear character and a good colour range.\n\nBronwyn Bancroft is one of the most successful Aboriginal artists and designers to date. She has produced a great deal of artwork and textiles and many of her paintings are held by Australian art galleries. Her work reflects her Aboriginal roots but always with a contemporary fresh view of family and the natural environment. In 1995, she was chosen by a charity organisation to paint a pair of jeans owned by Cathy Freeman, a famous Aboriginal Australian athlete. She used imagery of lizards moving quickly over the Australian terrain, and she added a rainbow, which represents the optimism that Cathy symbolises for all Aboriginal people.\n\nIn 2001, she was chosen to design costumes for the opening of the biggest street parade ever held in Australia, the journey of a nation parade. The people in Bancroft's section of the parade all wore an outfit she designed. It featured the image of a snake that had no head or tail to represent an ongoing culture. Exploitation of creative work can be a problem for any artist and copyright laws exist to protect individual artists from the unauthorized use of his or her work. This issue is often more complex for Aboriginal artists as the symbols and motifs used in their designs also hold cultural significance for them.\n\nAn example of this was when a businessman had rugs made overseas incorporating images stolen from Aboriginal paintings. The carpet case, as it became known, was taken to court where luckily the artists won.",
+      "evidence": [
+        {
+          "start": 425,
+          "end": 447,
+          "quote": "rugs working with wool",
+          "questionIds": [
+            "lt15-q31"
+          ]
+        },
+        {
+          "start": 1182,
+          "end": 1193,
+          "quote": "bird motifs",
+          "questionIds": [
+            "lt15-q32"
+          ]
+        },
+        {
+          "start": 1460,
+          "end": 1481,
+          "quote": "thought to cause rain",
+          "questionIds": [
+            "lt15-q33"
+          ]
+        },
+        {
+          "start": 1650,
+          "end": 1682,
+          "quote": "in particular that of the desert",
+          "questionIds": [
+            "lt15-q34"
+          ]
+        },
+        {
+          "start": 1832,
+          "end": 1847,
+          "quote": "began in prison",
+          "questionIds": [
+            "lt15-q35"
+          ]
+        },
+        {
+          "start": 2242,
+          "end": 2266,
+          "quote": "used to produce clothing",
+          "questionIds": [
+            "lt15-q36"
+          ]
+        },
+        {
+          "start": 2669,
+          "end": 2683,
+          "quote": "view of family",
+          "questionIds": [
+            "lt15-q37"
+          ]
+        },
+        {
+          "start": 2928,
+          "end": 2947,
+          "quote": "she added a rainbow",
+          "questionIds": [
+            "lt15-q38"
+          ]
+        },
+        {
+          "start": 3265,
+          "end": 3285,
+          "quote": "the image of a snake",
+          "questionIds": [
+            "lt15-q39"
+          ]
+        },
+        {
+          "start": 3774,
+          "end": 3789,
+          "quote": "The carpet case",
+          "questionIds": [
+            "lt15-q40"
+          ]
+        }
+      ]
+    }
+  ]
+}

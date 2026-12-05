@@ -1,0 +1,105 @@
+{
+  "sectionId": "tg-l31-part4",
+  "title": "The Klondike Gold Rush",
+  "audioUrl": "https://audio.jukehost.co.uk/01a11514-0263-72ce-80fc-db8171718519",
+  "audioSha256": "63f2319c2b4fe4eb6501a343c586043556a798cc04eccb0d4b7b9abdc39134d2",
+  "source": {
+    "label": "Cambridge IELTS Trainer 2 · Test 5 · Audioscripts",
+    "url": "https://wmea.co/wp-content/uploads/2020/08/ielts_trainer_2_academic_six_practice_tests.pdf#page=161"
+  },
+  "status": "verified",
+  "turns": [
+    {
+      "speaker": "Lecturer",
+      "text": "Today I’m going to talk about an incredible event in the history of Canada – the Klondike Gold Rush. Between 1896 and 1899 over 100,000 people set out to seek gold in the Klondike region – a remote area in north-western Canada. Only 4000 people were actually successful.\n\nLet’s start by considering the journey people had to take in order to reach the Klondike river and start looking for gold. For most gold-seekers, their journey began in Alaska, in a town on the coast called Skagway. From Skagway, one option was to take the White Pass trail through the mountains. It probably looked easy enough at the beginning of the trail, but rocks made it difficult to make progress. On top of this, the men and their horses got stuck in the thick mud that covered long sections of the trail.\n\nThe other option was the Chilkoot Trail. Now, although this trail was only about thirty-five miles long, it took about three months for the gold-seekers to cover this distance. This is because the trail was incredibly steep, and people had to make the same trip multiple times in order to transport their equipment.\n\nMost people really had very little idea about how difficult the journey was going to be. So, although 100,000 may have set out on those two trails, only about 30,000 got to the end. So yes, the majority gave up. Often they were suffering from starvation or disease. They also came to the terrible realisation that their journey was likely to end in failure, and so they turned around.\n\nAnyway, for those gold-seekers who did continue, they eventually reached Lake Bennet. They might have expected that their journey was going to become easier at this point, but no. Because the lake was frozen over, many people had to wait until spring before they could continue their journey. In the meantime, a tent was the only protection they had from the cold. While they were waiting, people cut down trees and made boats. Once the ice melted, they could sail across the lake, and start down the Yukon river. Again – this wasn’t the end of their troubles. Once they reached a point of the river called Miles Canyon, things became very dangerous indeed. Many boats were destroyed in the rapids. In order to proceed down the Yukon river, the gold-seekers needed to employ a real sailor, someone who could steer their boats and get through the canyon safely. From here on, the worst was over, and the gold-seekers could sail to a place called Dawson – at the mouth of the Klondike river.",
+      "evidence": [
+        {
+          "start": 741,
+          "end": 744,
+          "quote": "mud",
+          "questionIds": [
+            "tg-l31-q31"
+          ]
+        },
+        {
+          "start": 1005,
+          "end": 1010,
+          "quote": "steep",
+          "questionIds": [
+            "tg-l31-q32"
+          ]
+        },
+        {
+          "start": 1453,
+          "end": 1460,
+          "quote": "failure",
+          "questionIds": [
+            "tg-l31-q33"
+          ]
+        },
+        {
+          "start": 1802,
+          "end": 1806,
+          "quote": "tent",
+          "questionIds": [
+            "tg-l31-q34"
+          ]
+        },
+        {
+          "start": 2258,
+          "end": 2350,
+          "quote": "employ a real sailor, someone who could steer their boats and get through the canyon safely.",
+          "questionIds": [
+            "tg-l31-q35"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Lecturer",
+      "text": "So earlier on I mentioned that gold-seekers needed to make multiple trips up and down the two trails. This is because they had to transport an enormous amount of equipment. This equipment was set out on a very long list. It was actually the police who gave gold-seekers the list – since they knew how unprepared many people were for the journey. People were obliged to take enough supplies to last them a year.\n\nSo the list included clothing like boots and warm winter coats.\n\nThere was also the food the gold-seekers required. Perhaps items like tea weren’t too hard to carry, but 400lbs of flour would have been very heavy indeed.\n\nThe gold-seekers had to take a lot of tools, as well – everything they needed for digging, for building and so on. Things like rope were essential and could be packed away without too much difficulty. But imagine having to carry two or three buckets with you. All these things were compulsory.\n\nSo, some people became very successful because of the gold rush – and not because they’d actually found gold themselves. Those who were business-minded saw many opportunities; they sold the supplies that the gold-seekers needed, they established hotels, and so on.\n\nAnd then there were people like Jack London. London was one of the gold-seekers that actually survived the terrible journey, but he didn’t find much gold. Still, he was inspired to write. Through his vivid description, his readers could share the feeling of adventure, even from the comfort of their armchair.\n\nFinally, it wasn’t just men that tried to seek their fame and fortune. Many women also headed up the trails. Among them were Annie Hall Strong and Emma Kelly. In the US and in other parts of Canada, ordinary citizens were keen to read about life in the Klondike. Working for different newspapers, Hall and Kelly often described their first-hand experience of danger and hardship. Another thing that needs to be discussed.",
+      "evidence": [
+        {
+          "start": 221,
+          "end": 278,
+          "quote": "It was actually the police who gave gold-seekers the list",
+          "questionIds": [
+            "tg-l31-q36"
+          ]
+        },
+        {
+          "start": 582,
+          "end": 632,
+          "quote": "400lbs of flour would have been very heavy indeed.",
+          "questionIds": [
+            "tg-l31-q37"
+          ]
+        },
+        {
+          "start": 839,
+          "end": 893,
+          "quote": "imagine having to carry two or three buckets with you.",
+          "questionIds": [
+            "tg-l31-q38"
+          ]
+        },
+        {
+          "start": 1414,
+          "end": 1504,
+          "quote": "his readers could share the feeling of adventure, even from the comfort of their armchair.",
+          "questionIds": [
+            "tg-l31-q39"
+          ]
+        },
+        {
+          "start": 1769,
+          "end": 1885,
+          "quote": "Working for different newspapers, Hall and Kelly often described their first-hand experience of danger and hardship.",
+          "questionIds": [
+            "tg-l31-q40"
+          ]
+        }
+      ]
+    }
+  ]
+}

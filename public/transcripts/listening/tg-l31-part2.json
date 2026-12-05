@@ -1,0 +1,105 @@
+{
+  "sectionId": "tg-l31-part2",
+  "title": "Young Explorer Programme",
+  "audioUrl": "https://audio.jukehost.co.uk/01a11514-0263-72ce-80fc-db8171718519",
+  "audioSha256": "63f2319c2b4fe4eb6501a343c586043556a798cc04eccb0d4b7b9abdc39134d2",
+  "source": {
+    "label": "Cambridge IELTS Trainer 2 · Test 5 · Audioscripts",
+    "url": "https://wmea.co/wp-content/uploads/2020/08/ielts_trainer_2_academic_six_practice_tests.pdf#page=161"
+  },
+  "status": "verified",
+  "turns": [
+    {
+      "speaker": "Programme organiser",
+      "text": "All right, shall we start? It’s good to see so many people keen to participate in our Young Explorer programme. I think that at this meeting, we have groups from twelve different high schools. I can promise you that while it’s challenging, it’s also going to be a lot of fun.\n\nThe Young Explorer programme offers some unique opportunities to participants. During the programme, you’ll be trekking through forests, or maybe mountain tracks, or perhaps kayaking along the coast line. It can be a tough few days, but this part of the programme really gives your group an occasion to work as a team. Some kind words and encouragement can go a long way - whether it’s convincing someone they can walk the last five miles, or helping them fit everything back inside their backpack. No one’s in charge – it’s all about co-operation – and please don’t see it as a race. There are going to be moments when there’s disagreement about which way to go or where to camp for the night – but here’s the chance to listen properly to the opinions of others, and reach a decision that’s best for everyone. It’s an opportunity not many other programmes provide.\n\nLater this morning, you need to choose a weekend when you can attend some preliminary training. A number of practical subjects will be covered to ensure you get the most out of your four-day trek. Now everything you eat and drink you’ll have to take with you. You’ll also have to use a portable stove and the fuel it requires. We’ll make sure you know how to use that safely during the training session. We don’t want you or the food to get burnt, or for you to accidentally set light to any trees.\n\nTraining will also include learning how to read a map and use a compass, so you can head in the right direction. You’ll also need to know how to put up a tent, and where to put it. For example, putting it next to a river or stream might seem like a good idea but there are plenty of reasons not to…",
+      "evidence": [
+        {
+          "start": 596,
+          "end": 647,
+          "quote": "Some kind words and encouragement can go a long way",
+          "questionIds": [
+            "tg-l31-q11"
+          ]
+        },
+        {
+          "start": 977,
+          "end": 1087,
+          "quote": "here’s the chance to listen properly to the opinions of others, and reach a decision that’s best for everyone.",
+          "questionIds": [
+            "tg-l31-q11"
+          ]
+        },
+        {
+          "start": 1471,
+          "end": 1547,
+          "quote": "We’ll make sure you know how to use that safely during the training session.",
+          "questionIds": [
+            "tg-l31-q13"
+          ]
+        },
+        {
+          "start": 1644,
+          "end": 1756,
+          "quote": "Training will also include learning how to read a map and use a compass, so you can head in the right direction.",
+          "questionIds": [
+            "tg-l31-q13"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Programme organiser",
+      "text": "OK, there are six tracks on your list, and your group can decide which track it wants to take. Each of them are about the same distance – but very different in other respects. The first one, Northface, that’s one of my favourite tracks. It takes you high up into the mountains, and the view is stunning. But we’ve just heard that some maintenance work is taking place, unfortunately, and so people aren’t allowed to use it at the moment.\n\nBut the other tracks are very interesting too. You’ve got Blue River, which I’d thoroughly recommend, but you need to keep an eye out when you’re walking that track. It’s easy to slip on the rocks when you’re crossing the river, and you do have to cross it several times.\n\nThen there’s Pioneer Track, which takes you through some native forest. You follow the track for about a day and a half, and then it comes to an end at a town called Richmond. It starts up again on the other side of town, and the rest of the route is along the coast.\n\nYou might also consider Edgewater. You get to see some beautiful lakes and birdlife. The only thing I’d say though, is that it’s very popular, and you’ll probably come across a number of other groups out walking on the way.\n\nNumber five on the list is the Murray Track. That one is certainly quite challenging – there are some very steep sections and at some points, you’d be walking right next to the cliff edge on a very narrow path. That’s definitely a track where caution needs to be taken. Great views, though.\n\nAnd last but not least is Lakeside track – which as the name suggests, takes you along one of our biggest lakes. It has some terrific camping spots, but that also means it’s a bit of a tourist attraction, and you could well be sharing the track with many other visitors. Anyway, it’s up to you which track you decide to take.",
+      "evidence": [
+        {
+          "start": 330,
+          "end": 437,
+          "quote": "some maintenance work is taking place, unfortunately, and so people aren’t allowed to use it at the moment.",
+          "questionIds": [
+            "tg-l31-q15"
+          ]
+        },
+        {
+          "start": 605,
+          "end": 710,
+          "quote": "It’s easy to slip on the rocks when you’re crossing the river, and you do have to cross it several times.",
+          "questionIds": [
+            "tg-l31-q16"
+          ]
+        },
+        {
+          "start": 837,
+          "end": 932,
+          "quote": "then it comes to an end at a town called Richmond. It starts up again on the other side of town",
+          "questionIds": [
+            "tg-l31-q17"
+          ]
+        },
+        {
+          "start": 1105,
+          "end": 1204,
+          "quote": "it’s very popular, and you’ll probably come across a number of other groups out walking on the way.",
+          "questionIds": [
+            "tg-l31-q18"
+          ]
+        },
+        {
+          "start": 1332,
+          "end": 1475,
+          "quote": "at some points, you’d be walking right next to the cliff edge on a very narrow path. That’s definitely a track where caution needs to be taken.",
+          "questionIds": [
+            "tg-l31-q19"
+          ]
+        },
+        {
+          "start": 1667,
+          "end": 1768,
+          "quote": "it’s a bit of a tourist attraction, and you could well be sharing the track with many other visitors.",
+          "questionIds": [
+            "tg-l31-q20"
+          ]
+        }
+      ]
+    }
+  ]
+}

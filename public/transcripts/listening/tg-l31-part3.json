@@ -1,0 +1,317 @@
+{
+  "sectionId": "tg-l31-part3",
+  "title": "The Future of Work",
+  "audioUrl": "https://audio.jukehost.co.uk/01a11514-0263-72ce-80fc-db8171718519",
+  "audioSha256": "63f2319c2b4fe4eb6501a343c586043556a798cc04eccb0d4b7b9abdc39134d2",
+  "source": {
+    "label": "Cambridge IELTS Trainer 2 · Test 5 · Audioscripts",
+    "url": "https://wmea.co/wp-content/uploads/2020/08/ielts_trainer_2_academic_six_practice_tests.pdf#page=161"
+  },
+  "status": "verified",
+  "turns": [
+    {
+      "speaker": "Tutor",
+      "text": "OK Kiara and Finn. Can you tell me how your project is going? Your general topic was the future of work, wasn’t it?",
+      "evidence": []
+    },
+    {
+      "speaker": "Finn",
+      "text": "Yes. We’ve read a lot of articles on it. Some were more interesting than others. There were a couple of writers that just made some strong statements without really backing them up.",
+      "evidence": []
+    },
+    {
+      "speaker": "Kiara",
+      "text": "The problem is, it’s such a big topic. Some of the articles were aimed at graduates, and some of them were targeting people who’ve been in work for years. We should’ve narrowed down our topic before we started searching.",
+      "evidence": []
+    },
+    {
+      "speaker": "Finn",
+      "text": "But anyway, the focus was always the changing nature of jobs – how it’s all happening so quickly.",
+      "evidence": []
+    },
+    {
+      "speaker": "Kiara",
+      "text": "Exactly. Every single article said we can forget the way things used to happen – like you started out as an apprentice, and then you stayed in the same company for years. That’s over.",
+      "evidence": [
+        {
+          "start": 9,
+          "end": 183,
+          "quote": "Every single article said we can forget the way things used to happen – like you started out as an apprentice, and then you stayed in the same company for years. That’s over.",
+          "questionIds": [
+            "tg-l31-q21"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Tutor",
+      "text": "I see that you’ve highlighted ‘job title’ in your notes. Why’s that?",
+      "evidence": []
+    },
+    {
+      "speaker": "Kiara",
+      "text": "I think for some people, a job title used to define them. It was their identity. They worked their way up from the bottom, and eventually, one day they became ‘Manager’ or ‘Head of Department’. And even in their social circle, outside of work, they wanted other people to know how long they’d been in a job.",
+      "evidence": []
+    },
+    {
+      "speaker": "Tutor",
+      "text": "And now?",
+      "evidence": []
+    },
+    {
+      "speaker": "Kiara",
+      "text": "It looks like we’re moving away from the term ‘job title’. So, you know, instead, a lot of businesses are hiring people to ‘work on a project done’ or ‘lead a team’. But the contracts are temporary.",
+      "evidence": [
+        {
+          "start": 0,
+          "end": 58,
+          "quote": "It looks like we’re moving away from the term ‘job title’.",
+          "questionIds": [
+            "tg-l31-q22"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Tutor",
+      "text": "Finn – do you think that’s a big issue for young people?",
+      "evidence": []
+    },
+    {
+      "speaker": "Finn",
+      "text": "Having to move on once a project’s finished? Not necessarily. It can be interesting to work in different places. People aren’t always looking for a job that pays really well – it’s more about gaining experience and creating a network.",
+      "evidence": []
+    },
+    {
+      "speaker": "Tutor",
+      "text": "So money’s not important?",
+      "evidence": []
+    },
+    {
+      "speaker": "Finn",
+      "text": "Well, I haven’t started work myself, but according to all the articles I read, it’s more about the different rates of pay. If you have a good salary, you probably have enough to enjoy life, but if you’re only earning the minimum wage – how do you get by? That’s my biggest worry.",
+      "evidence": [
+        {
+          "start": 79,
+          "end": 279,
+          "quote": "it’s more about the different rates of pay. If you have a good salary, you probably have enough to enjoy life, but if you’re only earning the minimum wage – how do you get by? That’s my biggest worry.",
+          "questionIds": [
+            "tg-l31-q23"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Kiara",
+      "text": "I looked at that Richards-Greeves survey on work-life balance.",
+      "evidence": []
+    },
+    {
+      "speaker": "Tutor",
+      "text": "Oh good.",
+      "evidence": []
+    },
+    {
+      "speaker": "Kiara",
+      "text": "Only 48% of people believe that their work-life balance will improve.",
+      "evidence": []
+    },
+    {
+      "speaker": "Tutor",
+      "text": "Is that a statistic that surprises you?",
+      "evidence": []
+    },
+    {
+      "speaker": "Kiara",
+      "text": "It’s hard to say. I wonder what the survey actually asked? Was it just ‘Will your work-life balance improve’ or did the interviewers break that down? I mean, did they actually ask the people who took part, ‘Do you enjoy spending more time at work than home?’",
+      "evidence": [
+        {
+          "start": 18,
+          "end": 149,
+          "quote": "I wonder what the survey actually asked? Was it just ‘Will your work-life balance improve’ or did the interviewers break that down?",
+          "questionIds": [
+            "tg-l31-q24"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Tutor",
+      "text": "Good point. See if you can find out more. Um, Finn, what else have you been researching?",
+      "evidence": []
+    },
+    {
+      "speaker": "Finn",
+      "text": "Learning new skills. The general view is that employers are just going to want their workers to constantly upskill. And apparently, employers will expect them to attend courses at weekends or after work – not as part of the working day.",
+      "evidence": []
+    },
+    {
+      "speaker": "Tutor",
+      "text": "I don’t think that’s a bad thing. As long as the company pays for it.",
+      "evidence": []
+    },
+    {
+      "speaker": "Finn",
+      "text": "And think about it, if you were smart, you’d study things that would help you if you had to change companies.",
+      "evidence": [
+        {
+          "start": 20,
+          "end": 109,
+          "quote": "if you were smart, you’d study things that would help you if you had to change companies.",
+          "questionIds": [
+            "tg-l31-q25"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Kiara",
+      "text": "I hadn’t thought about that. Yes, good thinking.",
+      "evidence": [
+        {
+          "start": 29,
+          "end": 48,
+          "quote": "Yes, good thinking.",
+          "questionIds": [
+            "tg-l31-q25"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Tutor",
+      "text": "What about mobile technology? How might employees be affected now that phones and tablets make it possible to stay connected to work at all times?",
+      "evidence": []
+    },
+    {
+      "speaker": "Finn",
+      "text": "It’s great. You can use mobile technology - your device - to work where you like – on the way to class or the office.",
+      "evidence": []
+    },
+    {
+      "speaker": "Kiara",
+      "text": "The media often focusses on the negatives, but as far as I’m concerned, having a tablet I can carry with me means I can manage my studies and my family commitments more easily. I actually think that in the future, mobile technology will reduce employees’ stress.",
+      "evidence": [
+        {
+          "start": 72,
+          "end": 176,
+          "quote": "having a tablet I can carry with me means I can manage my studies and my family commitments more easily.",
+          "questionIds": [
+            "tg-l31-q26"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Tutor",
+      "text": "So, let’s focus on the impact of artificial intelligence on jobs. To what extent do you think it’ll help people in their professions, or be a threat?",
+      "evidence": []
+    },
+    {
+      "speaker": "Finn",
+      "text": "I was reading about architects using AI in the future. The writer was saying that one day, architects will use holograms. Then their clients could see a three-dimensional house rather than just looking at a flat plan.",
+      "evidence": []
+    },
+    {
+      "speaker": "Kiara",
+      "text": "As soon as one architect starts to use AI, all the rival architects in the same area will have to use AI too. That’s the only way they’ll manage to keep their clients.",
+      "evidence": [
+        {
+          "start": 43,
+          "end": 167,
+          "quote": "all the rival architects in the same area will have to use AI too. That’s the only way they’ll manage to keep their clients.",
+          "questionIds": [
+            "tg-l31-q27"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Finn",
+      "text": "True. How about doctors? Imagine if they had to give urgent medical attention to someone, but they weren’t qualified to do it? A hospital specialist could use AI and virtual reality to guide a doctor through, like, a complex procedure.",
+      "evidence": [
+        {
+          "start": 127,
+          "end": 235,
+          "quote": "A hospital specialist could use AI and virtual reality to guide a doctor through, like, a complex procedure.",
+          "questionIds": [
+            "tg-l31-q28"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Kiara",
+      "text": "Yes, in an emergency situation, AI could really make the difference.",
+      "evidence": []
+    },
+    {
+      "speaker": "Finn",
+      "text": "And what about the law?",
+      "evidence": []
+    },
+    {
+      "speaker": "Kiara",
+      "text": "Well the lawyers I know are always anxious about the amount of work they have to get through. But AI could help them with a whole lot of routine tasks, and that should make some of that anxiety go away.",
+      "evidence": [
+        {
+          "start": 98,
+          "end": 202,
+          "quote": "AI could help them with a whole lot of routine tasks, and that should make some of that anxiety go away.",
+          "questionIds": [
+            "tg-l31-q29"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Finn",
+      "text": "Yes, it probably could. Also – if you’re a sports referee – that could be a job that’s affected.",
+      "evidence": []
+    },
+    {
+      "speaker": "Tutor",
+      "text": "In what way?",
+      "evidence": []
+    },
+    {
+      "speaker": "Finn",
+      "text": "Using AI would mean there were no mistakes. It would know for sure if a ball was out, for example.",
+      "evidence": []
+    },
+    {
+      "speaker": "Kiara",
+      "text": "And you can’t accuse AI of bias.",
+      "evidence": []
+    },
+    {
+      "speaker": "Finn",
+      "text": "No.",
+      "evidence": []
+    },
+    {
+      "speaker": "Kiara",
+      "text": "I can imagine that, one day, AI might do away with the need for human referees.",
+      "evidence": [
+        {
+          "start": 29,
+          "end": 79,
+          "quote": "AI might do away with the need for human referees.",
+          "questionIds": [
+            "tg-l31-q30"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Finn",
+      "text": "I think so too.",
+      "evidence": []
+    },
+    {
+      "speaker": "Tutor",
+      "text": "All right, let’s move on to our next point.",
+      "evidence": []
+    }
+  ]
+}

@@ -53,7 +53,7 @@ export function resolveIeltsTestById(testId: string, result?: Pick<TestResult, '
         if (!current) return section
         if ((section.id === 'tg-l31-part1' && section.sourceQuestionsHtml?.includes('102 Street, Northbridge'))
           || section.id === 'lt17-part2' || section.id === 'lt17-part4'
-          || section.id === 'lt2-part2' || section.id === 'lt2-part3'
+          || section.id === 'lt2-part2' || section.id === 'lt2-part3' || section.id === 'lt6-part4'
           || /^lt3-jan2026-part[134]$/.test(section.id)) return current
         return section
       })

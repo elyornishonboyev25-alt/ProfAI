@@ -1,0 +1,107 @@
+{
+  "sectionId": "lt5-part2",
+  "title": "Selmore Public Library",
+  "audioUrl": "/audio/ielts-listening/listening-full-test-5.mp3",
+  "audioSha256": "49cb4c543db9776dcc84d4b80ce83c8de181f231edaa0c4b9a85c323142b6b1d",
+  "source": {
+    "label": "IELTS Trainer · Test 6 · printed audioscript and original recording checked",
+    "url": "https://www.ircambridge.com/books/Cambridge-English-IELTS-Trainer.pdf#page=229"
+  },
+  "status": "verified",
+  "turns": [
+    {
+      "speaker": "Guide",
+      "text": "Welcome to the Selmore Public Library which has just been reopened after major refurbishment. This tour will introduce you to the building and its services. At any time you can stop the tour. We enter by the cafe and our tour begins at the issue desk.\n\nIf you stand between the information desk and the issue desk and look at the opposite wall, you will see shelves of books in the left-hand corner. This is where you will find a large number of novels and short stories. They are arranged alphabetically. If you're looking for something in particular and it's not on the shelf you can reserve it. The next area, directly opposite the issue desk, is a section where people can study. The library provides computers for users free of charge on the next floor beside the reference books but this area is for people to use their own laptops. You should ask for the internet passcode at the information desk.\n\nIn the right-hand corner of this floor there is a cafe. A selection of daily newspapers is always available there but you can also take magazines into the cafe to read while you have a drink. You will find these on the racks to the left of the cafe and there is a large selection. They are for reference only and cannot be borrowed but you are welcome to photocopy any articles of interest. We ask you to return them when you have finished. You are not allowed to take fiction or any other books from the shelves into the cafe.\n\nNext to the cafe is the exit door leading to the stairs and escalator to the other floors. The largest collection of books in the library is fiction and the next largest is non-fiction which is in the corner of this floor opposite the cafe. These can all be borrowed as opposed to the reference books on the next floor, most of which cannot be taken out of the library - but they can be photocopied. There are several photocopiers available for this purpose downstairs in the basement. To one side of the issue desk is a door leading onto a gallery. This was added to the library as a public space where talks are given once a week on a Saturday by visiting authors of both fiction and non-fiction. It also houses the biography section. There are notices advertising the talks in the study area.\n\nAny books that you want to borrow should be taken to the issue desk. Before we leave this floor I will give you some information about using the library. There are also helpful notices by the information desk.\n\nTo join the library and take books out, you need a membership card. Take your passport or identity card, as well as proof of your home address, to the information desk and you will be issued with a card. After a period of two years, all readers are required to go to the desk with a document that has their name and current address on it so the library can keep up-to-date records of where people are living. There's no need to show a passport again and there is no charge for this but any lost cards are charged at £5.\n\nIf you can't find the book you want on the shelves, you can reserve it. If it's in another library in the city, we can usually get it for you within a week. If someone else has borrowed it, it can take a few weeks. Either way, we notify you by phone or email when the item is available to be picked up. We will hold it for you for five days.\n\nBooks can be borrowed for fourteen days and can be renewed for a further two weeks. Children's books also have a two-week borrowing period. The same system exists for CD-ROMs and CDs but DVDs, both children's and adults', can only be borrowed for up to seven days. It isn't possible to renew them. Some reference books can be borrowed but normally only for one day, so 24 hours.\n\nThe library opening hours have been changed slightly. Instead of opening late on Wednesday evenings till 8pm, we will be closing at 6, as on other weekdays, but we will close at 7 instead of 5.30 on Saturdays and - a new development - we are going to open on Sunday mornings from next month - 9 to 1. We are closed on public holidays and notices are posted in the library about these.\n\nBefore you go upstairs, please note that if you are going to the exhibition area on the third floor, large bags are not allowed. There are lockers beside the reference area on the second floor where you can deposit them. If you need change, you can get that from the information desk on the first floor.\n\nNow press 'pause' and proceed to the second floor. When you reach the top of the stairs press 'play'.",
+      "evidence": [
+        {
+          "start": 358,
+          "end": 471,
+          "quote": "shelves of books in the left-hand corner. This is where you will find a large number of novels and short stories.",
+          "questionIds": [
+            "lt5-q11"
+          ]
+        },
+        {
+          "start": 613,
+          "end": 682,
+          "quote": "directly opposite the issue desk, is a section where people can study",
+          "questionIds": [
+            "lt5-q12"
+          ]
+        },
+        {
+          "start": 1118,
+          "end": 1154,
+          "quote": "on the racks to the left of the cafe",
+          "questionIds": [
+            "lt5-q13"
+          ]
+        },
+        {
+          "start": 1608,
+          "end": 1674,
+          "quote": "non-fiction which is in the corner of this floor opposite the cafe",
+          "questionIds": [
+            "lt5-q14"
+          ]
+        },
+        {
+          "start": 1921,
+          "end": 1984,
+          "quote": "To one side of the issue desk is a door leading onto a gallery.",
+          "questionIds": [
+            "lt5-q15"
+          ]
+        },
+        {
+          "start": 2134,
+          "end": 2171,
+          "quote": "It also houses the biography section.",
+          "questionIds": [
+            "lt5-q15"
+          ]
+        },
+        {
+          "start": 2647,
+          "end": 2780,
+          "quote": "After a period of two years, all readers are required to go to the desk with a document that has their name and current address on it",
+          "questionIds": [
+            "lt5-q16"
+          ]
+        },
+        {
+          "start": 3191,
+          "end": 3265,
+          "quote": "we notify you by phone or email when the item is available to be picked up",
+          "questionIds": [
+            "lt5-q17"
+          ]
+        },
+        {
+          "start": 3494,
+          "end": 3570,
+          "quote": "DVDs, both children's and adults', can only be borrowed for up to seven days",
+          "questionIds": [
+            "lt5-q18"
+          ]
+        },
+        {
+          "start": 3848,
+          "end": 3895,
+          "quote": "we will close at 7 instead of 5.30 on Saturdays",
+          "questionIds": [
+            "lt5-q19"
+          ]
+        },
+        {
+          "start": 4202,
+          "end": 4293,
+          "quote": "There are lockers beside the reference area on the second floor where you can deposit them.",
+          "questionIds": [
+            "lt5-q20"
+          ]
+        }
+      ]
+    }
+  ]
+}

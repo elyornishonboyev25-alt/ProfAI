@@ -6,6 +6,8 @@ Bu hujjat bajarilgan tekshiruvlarni va hali tugallanmagan ishlarni ajratib ko‘
 
 - **2-test:** moa dinozavr emas, uchmaydigan qush; Part 3 nomi **The Moa** bo‘ldi. Part 2 dagi cocoa/chocolate va `beans need` matn xatolari tuzatildi. Audio kakao ishlab chiqarishdan kofe qovurishga o‘tadi; bu almashgan Part emas. Saqlangan Analyze ham tuzatiladi.
 - **3-test Q4:** eski manba/skrinshotdagi B audiodagi umumiy ferma sayri tavsifiga mos emas. Asl yozuvda 03:29–03:43 da boshqaruvchi sayrdagi odamlarga organik dehqonchilikni tushuntiradi; hayvon boqish faqat qiziqqanlar uchun qo‘shimcha mashg‘ulot. To‘g‘ri javob **A**. Q28 `journals`, Q30 `photocopies`, Q37 `mental abilities` shakllari ham qabul qilinadi. Eski Analyze nusxalari uchun ham shu tuzatishlar ishlaydi.
+- **6-test Part 4:** psixologning ismi **Harriet Rheingold** deb tuzatildi; eski Analyze nusxalariga ham qo‘llanadi. Q7 uchun saytning **B — lock may be broken** varianti to‘g‘ri: ayrim tashqi manbalarda ayni javob boshqa harf ostida berilgan. Harflar variant matnidan ajratib ko‘chirilmaydi.
+- **7-test:** Q22 uchun **A — setting personal goals**, Part 2 dagi Marytown uchun universitet ma’ruzasiga borish va qolgan javoblar asl yozuvga mos. Transkript manbasidagi `sick soon` jumlasi tug‘ilgan kun kontekstidagi **six soon**, harflab aytilgan sayt esa **www.rimona.com** deb yozildi.
 
 - **19-test olib tashlandi.** Katalog, audio, eski identifikatorlar va saqlangan nusxa orqali qayta ochilishdan chiqarildi. Boshqa testlarning asl raqamlari saqlandi.
 - **31-test, Part 1, Q2:** kalit **Market**. Manzil **102 Market Street**; bo‘sh joyning joylashuvi tuzatildi. Saqlangan Analyze nusxalariga ham tuzatish qo‘llanadi.
@@ -35,6 +37,10 @@ Tekshirilgan fayllar:
 | 2 | 1–4 | Asl yozuv va mustaqil ikkinchi model bilan tekshirilgan suhbat, 40 javob dalili |
 | 3 | 1–4 | Asl 29:59 yozuvdagi to‘rtta Part, tuzatilgan Q4, ko‘plik javoblari va talaba rollari |
 | 4 | 1–4 | Clive/Edwina va Chloe/Ivan suhbatlari, Cityscope xarita yo‘nalishlari, 40 javob dalili |
+| 5 | 1–4 | IELTS Trainer Test 6 kitob audioscripti va ayni yozuvga solishtirilgan rollar, xarita va 40 javob dalili |
+| 6 | 1–4 | Elinor/agent, John/Jane Lewis, Dr Azari/Simon rollari, variant tartibi bilan tekshirilgan 40 javob dalili |
+| 7 | 1–4 | Tracy/mijoz va Emma/John rollari, yozuv oxiridagi uzilishlar saqlangan, 40 javob dalili |
+| 8 | 1–4 | Jim/mijoz va Max/Abby rollari, Albany xaritasidagi olti yo‘nalish va 40 javob dalili |
 | 24 | 1 | To‘liq suhbat, 40 gapiruvchi navbati, 10 javob dalili |
 | 31 | 1–4 | To‘liq asosiy matn, gapiruvchi rollari, barcha 40 javob o‘rniga dalil |
 | 32 | 1–4 | To‘liq asosiy matn, gapiruvchi rollari, barcha 40 javob o‘rniga dalil |
@@ -43,7 +49,7 @@ Tekshirilgan fayllar:
 | 35 | 1–4 | To‘liq asosiy matn, gapiruvchi rollari, barcha 40 javob o‘rniga dalil |
 | 17 | 2 | Jonli urinishlar yopilgan; saqlangan Analyze uchun tekshirilgan matn |
 
-**33 ta faol testning 132 Partidan 37 tasi tayyor, 95 tasi hali tekshirilishi kerak.** Yopilgan 17-testni qo‘shganda 136 Partdan 38 ta transcript fayli mavjud. Avtomatik xizmatdan olingan tekshirilmagan matnlar ommaviy transcript bankiga kiritilmaydi.
+**33 ta faol testning 132 Partidan 53 tasi tayyor, 79 tasi hali tekshirilishi kerak.** Yopilgan 17-testni qo‘shganda 136 Partdan 54 ta transcript fayli mavjud. Avtomatik xizmatdan olingan tekshirilmagan matnlar ommaviy transcript bankiga kiritilmaydi.
 
 Analyze gapiruvchilarni alohida ko‘rsatadi, javobni asoslovchi aniq jumlalarni belgilaydi va savolga o‘tish tugmalarini beradi. Juft savollar 11–12 kabi birga ko‘rsatiladi. Hide answers butun transcriptni yashiradi. Test yechilayotganida transcript ochilmaydi. Bitta uzluksiz audio ishlatadigan testlar uchun ham yozuv identifikatori tekshiriladi.
 
@@ -51,6 +57,10 @@ Analyze gapiruvchilarni alohida ko‘rsatadi, javobni asoslovchi aniq jumlalarni
 
 - [IELTS Trainer, Test 1 audioscriptlari](https://ieltsvault.com/resources/listening/tests/ielts-trainer-1-listening-test-1): 1-testning to‘rtta Parti; tayyor matn aynan saytdagi 28:34 yozuv bilan solishtirildi.
 - [IELTS Trainer, Test 2 audioscriptlari](https://ieltsvault.com/resources/listening/tests/ielts-trainer-1-listening-test-2): 4-testning to‘rtta Parti, Cityscope xaritasidagi olti joylashuv dalili va juft savollarning umumiy dalillari. Manbadagi Cityscape yozilishi asl audio bo‘yicha Cityscope deb tuzatildi; kalitlar yozuvga mos.
+- [IELTS Trainer asl kitobi, 229–232-betlar](https://www.ircambridge.com/books/Cambridge-English-IELTS-Trainer.pdf#page=229) va [Test 6 audioscriptlari](https://ieltsvault.com/resources/listening/tests/ielts-trainer-1-listening-test-6): 5-testning to‘rtta Parti; gapiruvchilar, Selmore kutubxonasi xaritasi va barcha javoblar asl audio bilan solishtirildi.
+- [IELTS Vol 8 Test 8 audioscriptlari](https://engnovate.com/ielts-listening-tests/ielts-vol-8-academic-listening-test-8/): 6-testning to‘rtta Parti. Aralash yozilgan suhbat paragraflari alohida rollarga ajratildi. Psixolog ismi [Harriet Rheingoldning SRCD intervyusi](https://www.srcd.org/sites/default/files/file-attachments/rheingold_harriet_interview.pdf) orqali tekshirildi.
+- [Family Presents / Work Experience Programme audioscriptlari](https://mockonline.uz/listening/797a9a2f-4706-48a1-896c-64d31e288b68): 7-testning to‘rtta Parti; manbadagi aralashgan yakuniy Emma/John replikalari va yozuvga kirmagan davomlar tuzatildi.
+- [IELTS Vol 1 Test 4 audioscriptlari](https://engnovate.com/ielts-listening-tests/ielts-vol-1-academic-listening-test-4/): 8-testning to‘rtta Parti; ayni audio va Albany xaritasi bilan tekshirildi. Javob kalitlarini o‘zgartirish talab qilinmadi.
 - [IELTS Recent Actual Tests 4, Test 4 audioscriptlari](https://engnovate.com/ielts-listening-tests/ielts-recent-actual-test-4-academic-listening-test-4/): 2-test. Birinchi model ayol ovozining ayrim jumlalarini tashlab ketgani uchun Part 1 alohida Whisper va qisqa javob parchalari bilan qayta tekshirildi. Telefon **04196570156**, post, heater, microwave va airport tasdiqlandi.
 - [January 2026 Practice Test 1 audioscriptlari](https://mockonline.uz/listening/8156e3cf-2659-4466-9e9e-2f6103487923): 3-testning shu yozuvdagi to‘rtta Parti. Boshqa saytlarning o‘xshash birinchi uchta Partidan keyingi African Clawed Frog yozuvi bu testga qo‘shilmadi.
 - [Cambridge IELTS 11 savollar namunasi](https://assets.cambridge.org/97813165/03881/excerpt/9781316503881_excerpt.pdf): yangi 24-test Part 1.

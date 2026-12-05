@@ -1,0 +1,327 @@
+{
+  "sectionId": "lt6-part1",
+  "title": "Problems with Flat",
+  "audioUrl": "/audio/ielts-listening/listening-full-test-6.mp3",
+  "audioSha256": "07825505e2f268e8b44bff29f90c4b45e24ed1a525919e9836af9cb109c7f24a",
+  "source": {
+    "label": "IELTS Vol 8 · Test 8 · audioscript and speaker turns checked against the original recording",
+    "url": "https://engnovate.com/ielts-listening-tests/ielts-vol-8-academic-listening-test-8/"
+  },
+  "status": "verified",
+  "turns": [
+    {
+      "speaker": "Elinor",
+      "text": "Hello, I've come in because I've got some problems in the flat I'm renting.",
+      "evidence": []
+    },
+    {
+      "speaker": "Agent",
+      "text": "Oh, right. Can I have your name?",
+      "evidence": []
+    },
+    {
+      "speaker": "Elinor",
+      "text": "Yes, it's Elinor Wazinski.",
+      "evidence": []
+    },
+    {
+      "speaker": "Elinor",
+      "text": "I've been renting the flat at 13 Polworth Road for three months now.",
+      "evidence": []
+    },
+    {
+      "speaker": "Agent",
+      "text": "Let me see. I'll just get the details.",
+      "evidence": []
+    },
+    {
+      "speaker": "Agent",
+      "text": "Ah, yes, here we are. Are you alone in the flat?",
+      "evidence": []
+    },
+    {
+      "speaker": "Elinor",
+      "text": "No, I originally rented it with a friend, but now my cousin is there.",
+      "evidence": [
+        {
+          "start": 46,
+          "end": 68,
+          "quote": "now my cousin is there",
+          "questionIds": [
+            "lt6-q1"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Agent",
+      "text": "Right, so there's two of you.",
+      "evidence": []
+    },
+    {
+      "speaker": "Agent",
+      "text": "And what's the problem?",
+      "evidence": []
+    },
+    {
+      "speaker": "Elinor",
+      "text": "Loads of things have gone wrong or are not working. And my contract says the landlord is responsible for them.",
+      "evidence": []
+    },
+    {
+      "speaker": "Agent",
+      "text": "Yes, that's right.",
+      "evidence": []
+    },
+    {
+      "speaker": "Agent",
+      "text": "He will end up paying for the repairs, but in the first instance, you need to contact his service manager as he deals with the day-to-day running of the flats.",
+      "evidence": [
+        {
+          "start": 78,
+          "end": 105,
+          "quote": "contact his service manager",
+          "questionIds": [
+            "lt6-q2"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Elinor",
+      "text": "Oh, OK. How do I get hold of him?",
+      "evidence": []
+    },
+    {
+      "speaker": "Agent",
+      "text": "I've got the contact details here.",
+      "evidence": []
+    },
+    {
+      "speaker": "Agent",
+      "text": "I'll write them down for you. But anyway, just for our records, I should make a list of the problems.",
+      "evidence": []
+    },
+    {
+      "speaker": "Elinor",
+      "text": "Do you know how long they normally take to fix things?",
+      "evidence": []
+    },
+    {
+      "speaker": "Agent",
+      "text": "I'm afraid you'll have to wait till next week before they can come over.",
+      "evidence": []
+    },
+    {
+      "speaker": "Elinor",
+      "text": "Oh, dear. Don't they do things more quickly if they're urgent?",
+      "evidence": []
+    },
+    {
+      "speaker": "Agent",
+      "text": "Not in my experience. Now, just looking through your contract here, it says you are expected to pay £50 towards the cost of anything caused by wear and tear.",
+      "evidence": [
+        {
+          "start": 96,
+          "end": 120,
+          "quote": "pay £50 towards the cost",
+          "questionIds": [
+            "lt6-q3"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Elinor",
+      "text": "Yes, I realised that. That's not the problem. But I am worried about a couple of things getting worse over the next week.",
+      "evidence": []
+    },
+    {
+      "speaker": "Agent",
+      "text": "Well, in that case, you can get a private company to fix it and get the money back from the landlord. I can give you a list of names and you can try to get them out today.",
+      "evidence": [
+        {
+          "start": 28,
+          "end": 59,
+          "quote": "get a private company to fix it",
+          "questionIds": [
+            "lt6-q4"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Elinor",
+      "text": "OK.",
+      "evidence": []
+    },
+    {
+      "speaker": "Elinor",
+      "text": "I think I'll have to do that.",
+      "evidence": []
+    },
+    {
+      "speaker": "Agent",
+      "text": "Right. Now, where can the landlord get hold of you? We've only got your college phone number.",
+      "evidence": []
+    },
+    {
+      "speaker": "Agent",
+      "text": "Can we get you on that?",
+      "evidence": []
+    },
+    {
+      "speaker": "Elinor",
+      "text": "It's very difficult, but you could leave a message on my mobile if I'm in class. I'll give you the number, shall I?",
+      "evidence": [
+        {
+          "start": 35,
+          "end": 63,
+          "quote": "leave a message on my mobile",
+          "questionIds": [
+            "lt6-q5"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Agent",
+      "text": "OK, that'd be great. I'm sure the landlord will need to speak to you because you'll have to arrange to meet up with him after the work is completed to sign the agreement that the work has been done.",
+      "evidence": [
+        {
+          "start": 151,
+          "end": 197,
+          "quote": "sign the agreement that the work has been done",
+          "questionIds": [
+            "lt6-q6"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Elinor",
+      "text": "OK.",
+      "evidence": []
+    },
+    {
+      "speaker": "Agent",
+      "text": "Now, can you tell me exactly what's gone wrong?",
+      "evidence": []
+    },
+    {
+      "speaker": "Elinor",
+      "text": "Yeah, well, first of all, there's a window in the bathroom that wouldn't open. The paint seemed to be stuck. We've managed to get it open, though I don't know what damage it's caused.",
+      "evidence": []
+    },
+    {
+      "speaker": "Agent",
+      "text": "I see. Yes, the landlord may want to check that the lock on it still works. He checked all the taps and plumbing in the bathroom before you moved in, so they should be OK.",
+      "evidence": [
+        {
+          "start": 37,
+          "end": 74,
+          "quote": "check that the lock on it still works",
+          "questionIds": [
+            "lt6-q7"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Agent",
+      "text": "But it may be worth another look, so I'll ask him to do that too.",
+      "evidence": []
+    },
+    {
+      "speaker": "Elinor",
+      "text": "Oh, right. Then we've noticed that the lights keep flickering, so I'm worried it means there's a problem with the electricity.",
+      "evidence": []
+    },
+    {
+      "speaker": "Elinor",
+      "text": "Because we've also noticed that the washing machine keeps stopping and starting in the middle of a wash.",
+      "evidence": []
+    },
+    {
+      "speaker": "Agent",
+      "text": "Well, that'll need looking at separately by a washing machine repair company. We'll get them out and after they've looked at it, we can get someone else in to see if there's a more general problem with the electricity.",
+      "evidence": [
+        {
+          "start": 101,
+          "end": 217,
+          "quote": "after they've looked at it, we can get someone else in to see if there's a more general problem with the electricity",
+          "questionIds": [
+            "lt6-q8"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Agent",
+      "text": "The main switch may need replacing. It's quite old.",
+      "evidence": []
+    },
+    {
+      "speaker": "Elinor",
+      "text": "Actually, if we're getting an electrician out for that, he could look over the heating system before the winter sets in, couldn't he? It was new last year, though, so it shouldn't break down.",
+      "evidence": [
+        {
+          "start": 56,
+          "end": 93,
+          "quote": "he could look over the heating system",
+          "questionIds": [
+            "lt6-q9"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Agent",
+      "text": "That would be a good idea.",
+      "evidence": [
+        {
+          "start": 0,
+          "end": 26,
+          "quote": "That would be a good idea.",
+          "questionIds": [
+            "lt6-q9"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Elinor",
+      "text": "The only other thing is in the hall. The carpet had started curling up at the edges where the door opens, and we've had to stick it down.",
+      "evidence": [
+        {
+          "start": 37,
+          "end": 83,
+          "quote": "The carpet had started curling up at the edges",
+          "questionIds": [
+            "lt6-q10"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Elinor",
+      "text": "We just used ordinary glue so it didn't mark the paintwork. I hope that's OK.",
+      "evidence": []
+    },
+    {
+      "speaker": "Agent",
+      "text": "Hmm, you've had quite a few problems, haven't you? That's not very satisfactory.",
+      "evidence": []
+    },
+    {
+      "speaker": "Agent",
+      "text": "I will get on to the landlord. I'm really sorry about this.",
+      "evidence": []
+    },
+    {
+      "speaker": "Elinor",
+      "text": "Well, as long as it can all be sorted quickly.",
+      "evidence": []
+    }
+  ]
+}

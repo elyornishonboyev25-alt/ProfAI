@@ -1,0 +1,266 @@
+{
+  "sectionId": "lt8-part3",
+  "title": "End-of-year Art Exhibition",
+  "audioUrl": "/audio/ielts-listening/listening-full-test-8.mp3",
+  "audioSha256": "174d68b760dd40c96ac1d7a7be3b67ce54612d2544aa42ec7abc306bd0748ce4",
+  "source": {
+    "label": "IELTS Vol 1 · Test 4 · audioscript and map directions checked against the original recording",
+    "url": "https://engnovate.com/ielts-listening-tests/ielts-vol-1-academic-listening-test-4/"
+  },
+  "status": "verified",
+  "turns": [
+    {
+      "speaker": "Max",
+      "text": "So, Abby, we have to prepare our individual displays for the end-of-year exhibition to showcase all the work we've done for the first year of our art degree.",
+      "evidence": []
+    },
+    {
+      "speaker": "Abby",
+      "text": "Yeah, Max, I've been thinking about how to put it all together. I'm excited about letting my friends and family see all the stuff I've produced.",
+      "evidence": [
+        {
+          "start": 64,
+          "end": 144,
+          "quote": "I'm excited about letting my friends and family see all the stuff I've produced.",
+          "questionIds": [
+            "lt8-q21"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Max",
+      "text": "Me too. Actually, I'm really keen to see the work of the other students on our course. I mean, it'll be great to see all the finished displays.",
+      "evidence": [
+        {
+          "start": 0,
+          "end": 7,
+          "quote": "Me too.",
+          "questionIds": [
+            "lt8-q21"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Abby",
+      "text": "But we've seen what they've been doing throughout the year already, really. Anyway, what about getting feedback on our exhibition from our tutor? I wonder what that'll be like. Hmm.",
+      "evidence": []
+    },
+    {
+      "speaker": "Max",
+      "text": "I'm a bit nervous about that part.",
+      "evidence": []
+    },
+    {
+      "speaker": "Abby",
+      "text": "I hope our stuff ends up looking as good as some of the displays in last year's exhibition.",
+      "evidence": []
+    },
+    {
+      "speaker": "Max",
+      "text": "Yeah. Do you remember that display of printed textiles, fantastic mixtures of silk and wool, all coloured with natural dyes?",
+      "evidence": []
+    },
+    {
+      "speaker": "Abby",
+      "text": "Yeah. I can't actually remember that. What sticks in my mind are those ten wooden reproductions one student made. All of different types of transport, little cars and trains and stuff.",
+      "evidence": [
+        {
+          "start": 65,
+          "end": 112,
+          "quote": "those ten wooden reproductions one student made",
+          "questionIds": [
+            "lt8-q22"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Max",
+      "text": "Yes, it was really delicate work. Much harder to do than if he'd tried to construct them out of metal.",
+      "evidence": [
+        {
+          "start": 5,
+          "end": 32,
+          "quote": "it was really delicate work",
+          "questionIds": [
+            "lt8-q22"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Abby",
+      "text": "So our tutor asked us to come up with a name for our display which reflects the work we've done. What have you gone for?",
+      "evidence": []
+    },
+    {
+      "speaker": "Max",
+      "text": "Well, most of what I've done has focused on the countryside. So I've been thinking of things connected to that. A lot of my larger pieces are views of farmland. That's not a particularly memorable name, though. I've gone for Mother Nature in the end, though I did think about the name Seasons, as the fields are shown at different times over the farming year.",
+      "evidence": [
+        {
+          "start": 211,
+          "end": 249,
+          "quote": "I've gone for Mother Nature in the end",
+          "questionIds": [
+            "lt8-q23"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Abby",
+      "text": "Oh, okay.",
+      "evidence": []
+    },
+    {
+      "speaker": "Max",
+      "text": "Do you think it's going to be challenging putting our displays together?",
+      "evidence": []
+    },
+    {
+      "speaker": "Abby",
+      "text": "Well, I've pretty much come to a conclusion about which pieces I'll include now. I'll have to miss out some of my preparatory drawings for the bigger pieces to make sure my best work fits into the space we've been allocated. I'm more concerned about how long it will take me to put everything in place.",
+      "evidence": [
+        {
+          "start": 225,
+          "end": 302,
+          "quote": "I'm more concerned about how long it will take me to put everything in place.",
+          "questionIds": [
+            "lt8-q24"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Max",
+      "text": "We've got a day and a half. That'll be plenty.",
+      "evidence": []
+    },
+    {
+      "speaker": "Abby",
+      "text": "Mm. We'll see. What about writing the summary of our work? It's for people who visit the exhibition to read, and I'm absolutely certain they will. It explains the reasons behind our work, and they'll want to know what it all means. We've got a strict word limit to stick to. But I've got so much to say. It won't be easy to say it in so few words.",
+      "evidence": [
+        {
+          "start": 232,
+          "end": 347,
+          "quote": "We've got a strict word limit to stick to. But I've got so much to say. It won't be easy to say it in so few words.",
+          "questionIds": [
+            "lt8-q25"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Max",
+      "text": "Hmm. So what about other organisational stuff? We'll need good lighting, for one thing. The technical guys are doing that, aren't they?",
+      "evidence": []
+    },
+    {
+      "speaker": "Abby",
+      "text": "Yeah. One thing to do is copy a load of comment forms so people can write what they think of the exhibition. Hopefully they'll be kind.",
+      "evidence": [
+        {
+          "start": 25,
+          "end": 53,
+          "quote": "copy a load of comment forms",
+          "questionIds": [
+            "lt8-q26"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Max",
+      "text": "I'm sure they will. I don't know about the journalists who've been invited, though. They might not be quite as nice to us.",
+      "evidence": []
+    },
+    {
+      "speaker": "Abby",
+      "text": "Well, fingers crossed. You never know.",
+      "evidence": []
+    },
+    {
+      "speaker": "Max",
+      "text": "So our tutor suggested visiting a few exhibitions to look at the way work is presented and to give us a few ideas about improving and displaying our own work.",
+      "evidence": []
+    },
+    {
+      "speaker": "Abby",
+      "text": "Yeah, I liked the On the Water exhibition. The way the artist used the brush strokes in the oil painting to create a sense of movement was amazing.",
+      "evidence": [
+        {
+          "start": 43,
+          "end": 134,
+          "quote": "The way the artist used the brush strokes in the oil painting to create a sense of movement",
+          "questionIds": [
+            "lt8-q27"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Max",
+      "text": "Hmm. It takes a long time to develop skill like that. Maybe we'll get there one day. What I liked about the City Life exhibition was the fact that although the paintings themselves were of busy places, the display itself wasn't crowded at all. Perhaps the fact that the paintings were actually quite small was what created a more open feeling to the exhibition.",
+      "evidence": [
+        {
+          "start": 202,
+          "end": 242,
+          "quote": "the display itself wasn't crowded at all",
+          "questionIds": [
+            "lt8-q28"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Abby",
+      "text": "Yeah. Though the way they were arranged wasn't especially unusual.",
+      "evidence": []
+    },
+    {
+      "speaker": "Max",
+      "text": "And then there was the Faces exhibition.",
+      "evidence": []
+    },
+    {
+      "speaker": "Abby",
+      "text": "Yeah. I mean, painting people's portraits isn't a new thing, but what I did like was the way the artist managed to reproduce the exact tones of the skin and hair of the people in the pictures.",
+      "evidence": [
+        {
+          "start": 115,
+          "end": 161,
+          "quote": "reproduce the exact tones of the skin and hair",
+          "questionIds": [
+            "lt8-q29"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Max",
+      "text": "And the last exhibition we went to see was Moods. I expected that to show emotions. People laughing, crying, whatever. But it was about plants. You don't tend to think of trees and flowers having feelings.",
+      "evidence": [
+        {
+          "start": 123,
+          "end": 205,
+          "quote": "it was about plants. You don't tend to think of trees and flowers having feelings.",
+          "questionIds": [
+            "lt8-q30"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Abby",
+      "text": "And I'm not sure they do. But it certainly seemed that way in the pictures. Not the most obvious choice of subject, that's for sure.",
+      "evidence": []
+    },
+    {
+      "speaker": "Max",
+      "text": "Anyway, I guess we'd better get on with it.",
+      "evidence": []
+    }
+  ]
+}

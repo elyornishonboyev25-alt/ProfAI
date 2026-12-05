@@ -1,0 +1,373 @@
+{
+  "sectionId": "lt6-part3",
+  "title": "Notes on Presentation and Feedback",
+  "audioUrl": "/audio/ielts-listening/listening-full-test-6.mp3",
+  "audioSha256": "07825505e2f268e8b44bff29f90c4b45e24ed1a525919e9836af9cb109c7f24a",
+  "source": {
+    "label": "IELTS Vol 8 · Test 8 · audioscript and speaker turns checked against the original recording",
+    "url": "https://engnovate.com/ielts-listening-tests/ielts-vol-8-academic-listening-test-8/"
+  },
+  "status": "verified",
+  "turns": [
+    {
+      "speaker": "Dr Azari",
+      "text": "Good morning, Simon.",
+      "evidence": []
+    },
+    {
+      "speaker": "Dr Azari",
+      "text": "Come and sit down. How are you?",
+      "evidence": []
+    },
+    {
+      "speaker": "Simon",
+      "text": "Fine. Just a bit worried about the presentation.",
+      "evidence": []
+    },
+    {
+      "speaker": "Simon",
+      "text": "I wanted to clear up a few points with you, if that's OK, Dr Azari.",
+      "evidence": []
+    },
+    {
+      "speaker": "Dr Azari",
+      "text": "Of course.",
+      "evidence": []
+    },
+    {
+      "speaker": "Simon",
+      "text": "Well, first of all, I wonder if you've got any clearer idea of when it's going to be.",
+      "evidence": []
+    },
+    {
+      "speaker": "Simon",
+      "text": "Lots of the other students are talking about early June, around the 6th to the 7th.",
+      "evidence": []
+    },
+    {
+      "speaker": "Dr Azari",
+      "text": "No, it won't be as early as that. It won't be before the open day on the 11th.",
+      "evidence": []
+    },
+    {
+      "speaker": "Dr Azari",
+      "text": "The 14th to the 24th of June is the period we've been pencilling in.",
+      "evidence": []
+    },
+    {
+      "speaker": "Simon",
+      "text": "Oh, right. A bit of a breathing space then.",
+      "evidence": []
+    },
+    {
+      "speaker": "Dr Azari",
+      "text": "Yes. And you know that they take place in the lecture hall during the early evening.",
+      "evidence": [
+        {
+          "start": 59,
+          "end": 83,
+          "quote": "during the early evening",
+          "questionIds": [
+            "lt6-q21"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Simon",
+      "text": "Yes, I remember you saying that.",
+      "evidence": []
+    },
+    {
+      "speaker": "Dr Azari",
+      "text": "Yes, we discussed it.",
+      "evidence": []
+    },
+    {
+      "speaker": "Simon",
+      "text": "Can I also just check the format?",
+      "evidence": []
+    },
+    {
+      "speaker": "Dr Azari",
+      "text": "Yes. There are two parts.",
+      "evidence": []
+    },
+    {
+      "speaker": "Dr Azari",
+      "text": "The first part is about 40 minutes, and that's when you give the presentation to your seminar group.",
+      "evidence": [
+        {
+          "start": 81,
+          "end": 99,
+          "quote": "your seminar group",
+          "questionIds": [
+            "lt6-q22"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Simon",
+      "text": "OK, right. I've got that.",
+      "evidence": []
+    },
+    {
+      "speaker": "Dr Azari",
+      "text": "And that's followed by a 20-minute interview with Dr Brown.",
+      "evidence": []
+    },
+    {
+      "speaker": "Simon",
+      "text": "That's the part that I'm less clear about, to be honest. What sort of thing do I need to have with me for the interview? Just the materials I've used in the presentation?",
+      "evidence": []
+    },
+    {
+      "speaker": "Dr Azari",
+      "text": "Well, yes, of course.",
+      "evidence": []
+    },
+    {
+      "speaker": "Dr Azari",
+      "text": "And he specifically asked that students bring along a list of objectives as well. This will form the basis for the discussion.",
+      "evidence": [
+        {
+          "start": 52,
+          "end": 72,
+          "quote": "a list of objectives",
+          "questionIds": [
+            "lt6-q23"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Simon",
+      "text": "Yes, right.",
+      "evidence": []
+    },
+    {
+      "speaker": "Dr Azari",
+      "text": "And he's also asking each student to bring along their project outline.",
+      "evidence": [
+        {
+          "start": 49,
+          "end": 70,
+          "quote": "their project outline",
+          "questionIds": [
+            "lt6-q24"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Simon",
+      "text": "Oh, OK. I suppose it'll help him to see where the different parts of the presentation fit in.",
+      "evidence": []
+    },
+    {
+      "speaker": "Dr Azari",
+      "text": "Exactly. And because he's also interested in the sources you've drawn on, you should take your book list along. Everything that has informed your thinking.",
+      "evidence": []
+    },
+    {
+      "speaker": "Simon",
+      "text": "OK, got that. And will he be giving me feedback?",
+      "evidence": []
+    },
+    {
+      "speaker": "Dr Azari",
+      "text": "Oh, yes. That's the whole point of the exercise.",
+      "evidence": []
+    },
+    {
+      "speaker": "Dr Azari",
+      "text": "You'll get a checklist from him.",
+      "evidence": [
+        {
+          "start": 0,
+          "end": 32,
+          "quote": "You'll get a checklist from him.",
+          "questionIds": [
+            "lt6-q25"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Simon",
+      "text": "Immediately?",
+      "evidence": []
+    },
+    {
+      "speaker": "Dr Azari",
+      "text": "Yes, he'll fill it in on the spot. And you'll also get what we call thinking questions.",
+      "evidence": []
+    },
+    {
+      "speaker": "Simon",
+      "text": "Oh, yes. We had those for the formative essay, didn't we?",
+      "evidence": []
+    },
+    {
+      "speaker": "Dr Azari",
+      "text": "That's right, you did.",
+      "evidence": []
+    },
+    {
+      "speaker": "Simon",
+      "text": "And what sort of criteria will he use when giving feedback?",
+      "evidence": []
+    },
+    {
+      "speaker": "Dr Azari",
+      "text": "Well, basically, the kind of things he'll be looking for are whether you've done wide reading.",
+      "evidence": [
+        {
+          "start": 61,
+          "end": 93,
+          "quote": "whether you've done wide reading",
+          "questionIds": [
+            "lt6-q26"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Simon",
+      "text": "Well, I don't think I'll have any problems with that. My book list is six pages long.",
+      "evidence": []
+    },
+    {
+      "speaker": "Dr Azari",
+      "text": "Right.",
+      "evidence": []
+    },
+    {
+      "speaker": "Dr Azari",
+      "text": "But you also need to demonstrate that you can design research.",
+      "evidence": [
+        {
+          "start": 38,
+          "end": 61,
+          "quote": "you can design research",
+          "questionIds": [
+            "lt6-q27"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Simon",
+      "text": "Yes, that's been the hard part.",
+      "evidence": []
+    },
+    {
+      "speaker": "Dr Azari",
+      "text": "And of course, the usual requirement that you can set out a clear argument.",
+      "evidence": [
+        {
+          "start": 42,
+          "end": 74,
+          "quote": "you can set out a clear argument",
+          "questionIds": [
+            "lt6-q28"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Simon",
+      "text": "OK, that's very helpful. And can I ask about stage two after the presentation?",
+      "evidence": []
+    },
+    {
+      "speaker": "Dr Azari",
+      "text": "Well, if all goes well, which it should, you will need to write your theory chapters.",
+      "evidence": [
+        {
+          "start": 58,
+          "end": 84,
+          "quote": "write your theory chapters",
+          "questionIds": [
+            "lt6-q29"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Simon",
+      "text": "OK, right.",
+      "evidence": []
+    },
+    {
+      "speaker": "Simon",
+      "text": "I've already started thinking about those.",
+      "evidence": []
+    },
+    {
+      "speaker": "Dr Azari",
+      "text": "Good. And in addition to that, you'll have to do your data analysis.",
+      "evidence": []
+    },
+    {
+      "speaker": "Simon",
+      "text": "Oh, right. Should I be getting on with that now?",
+      "evidence": []
+    },
+    {
+      "speaker": "Dr Azari",
+      "text": "Don't worry, Simon. The best thing is to concentrate on the presentation.",
+      "evidence": []
+    },
+    {
+      "speaker": "Simon",
+      "text": "I know. I'm always looking ahead.",
+      "evidence": []
+    },
+    {
+      "speaker": "Dr Azari",
+      "text": "Well, if you do want further information on that, there's always the website.",
+      "evidence": []
+    },
+    {
+      "speaker": "Dr Azari",
+      "text": "Have you got the address?",
+      "evidence": []
+    },
+    {
+      "speaker": "Simon",
+      "text": "Yes, it's www.studentlink.",
+      "evidence": [
+        {
+          "start": 10,
+          "end": 25,
+          "quote": "www.studentlink",
+          "questionIds": [
+            "lt6-q30"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Dr Azari",
+      "text": "All one word for student link.",
+      "evidence": []
+    },
+    {
+      "speaker": "Simon",
+      "text": "OK, right. Well, thanks ever so much, Dr. Azari.",
+      "evidence": []
+    },
+    {
+      "speaker": "Simon",
+      "text": "I feel a lot clearer now.",
+      "evidence": []
+    },
+    {
+      "speaker": "Dr Azari",
+      "text": "Pleasure.",
+      "evidence": []
+    }
+  ]
+}

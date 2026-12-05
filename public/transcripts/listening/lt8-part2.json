@@ -1,0 +1,99 @@
+{
+  "sectionId": "lt8-part2",
+  "title": "Albany Fishing Competition",
+  "audioUrl": "/audio/ielts-listening/listening-full-test-8.mp3",
+  "audioSha256": "174d68b760dd40c96ac1d7a7be3b67ce54612d2544aa42ec7abc306bd0748ce4",
+  "source": {
+    "label": "IELTS Vol 1 · Test 4 · audioscript and map directions checked against the original recording",
+    "url": "https://engnovate.com/ielts-listening-tests/ielts-vol-1-academic-listening-test-4/"
+  },
+  "status": "verified",
+  "turns": [
+    {
+      "speaker": "Competition organiser",
+      "text": "Hello, everyone, and welcome to the Albany Fishing Competition. I'm going to give you some information you will need for the next two days. Right. Let's talk about registration. You'll need to head to the registration desk before the event starts. If you're here to compete rather than just watch, you'll have already paid your entrance fee online, and you will have been given a competitor number. But to fully complete your registration, we will need to see some form of identification today. So make sure you show that at the desk, otherwise you won't be properly entered.\n\nRight. So what do you get for your entrance fee? This is a fully catered competition. So whenever you're hungry, either today or tomorrow, just go down to the dining tent. As for things necessary for fishing, you know, your hooks, rods, all your gear, I'm sure you've brought all that with you. And if you fancy fishing from a boat, you'll need to cover the cost of petrol.\n\nOkay. Now, if you want to fish in this country, you must have a fishing licence and have it with you. If you don't have one, don't worry. You can always go online and they'll issue you one immediately. We wanted to be able to sell them here at the competition, but the council wouldn't allow it, sadly. I think it's also possible to call the Department of Fisheries, but they send them by post. So obviously you won't get that in time.\n\nOkay. So the competition starts today and ends on Sunday evening. At 5.30 p.m. you will all have to stop fishing, and at 6 p.m. exactly, the judges will start weighing the fish to see how heavy they are, in order to choose the winners. So you'll need to be in the judging area before then. The prize-giving will happen later in the evening.\n\nRight. Have a look at your maps and I'll point out the important places. First, the registration area. To get to it, go to the roundabout in the middle of your map. From there, take the road that heads to the east. You'll find the registration desk on that road. It's a nice, shady area surrounded by trees.\n\nOkay. If you're planning to fish from the shore tomorrow, then there's a specially designated area for you. The shore fishing area is in one particular spot. You can't just go anywhere on the coastline. You'll find the area directly to the north of the skate park.\n\nIf you're planning to fish from a boat, you'll need to go to the boat launching area. To reach it, you should go to the roundabout and take the road that's on the right. Follow that road to the beach and that's where you launch your boat.\n\nWhen the competition is over, you need to take your catch to the judging area so we can determine who the winner is. To get there, head out from the car park and take the first road on your left. Go past the first aid tent and the judging area will be set up down there.\n\nMeals will be served in the dining area. To get there, you will need to go to the roundabout and take the road that leads west. Follow that road. And just where there's a sharp bend, you'll find where you can eat. If you keep going, you'll come to a lighthouse.\n\nIf you're lucky enough to win or you just want to see the winners get their prizes, you'll need to head to the prize-giving area. It's north of the roundabout, past the playground. The prize-giving area is at the end of that road, right on the beach. Okay. It's going to be a real...",
+      "evidence": [
+        {
+          "start": 440,
+          "end": 493,
+          "quote": "we will need to see some form of identification today",
+          "questionIds": [
+            "lt8-q11"
+          ]
+        },
+        {
+          "start": 626,
+          "end": 748,
+          "quote": "This is a fully catered competition. So whenever you're hungry, either today or tomorrow, just go down to the dining tent.",
+          "questionIds": [
+            "lt8-q12"
+          ]
+        },
+        {
+          "start": 1090,
+          "end": 1153,
+          "quote": "You can always go online and they'll issue you one immediately.",
+          "questionIds": [
+            "lt8-q13"
+          ]
+        },
+        {
+          "start": 1507,
+          "end": 1565,
+          "quote": "at 6 p.m. exactly, the judges will start weighing the fish",
+          "questionIds": [
+            "lt8-q14"
+          ]
+        },
+        {
+          "start": 1908,
+          "end": 2038,
+          "quote": "take the road that heads to the east. You'll find the registration desk on that road. It's a nice, shady area surrounded by trees.",
+          "questionIds": [
+            "lt8-q15"
+          ]
+        },
+        {
+          "start": 2243,
+          "end": 2304,
+          "quote": "You'll find the area directly to the north of the skate park.",
+          "questionIds": [
+            "lt8-q16"
+          ]
+        },
+        {
+          "start": 2441,
+          "end": 2505,
+          "quote": "take the road that's on the right. Follow that road to the beach",
+          "questionIds": [
+            "lt8-q17"
+          ]
+        },
+        {
+          "start": 2677,
+          "end": 2768,
+          "quote": "head out from the car park and take the first road on your left. Go past the first aid tent",
+          "questionIds": [
+            "lt8-q18"
+          ]
+        },
+        {
+          "start": 2915,
+          "end": 2999,
+          "quote": "take the road that leads west. Follow that road. And just where there's a sharp bend",
+          "questionIds": [
+            "lt8-q19"
+          ]
+        },
+        {
+          "start": 3211,
+          "end": 3331,
+          "quote": "It's north of the roundabout, past the playground. The prize-giving area is at the end of that road, right on the beach.",
+          "questionIds": [
+            "lt8-q20"
+          ]
+        }
+      ]
+    }
+  ]
+}

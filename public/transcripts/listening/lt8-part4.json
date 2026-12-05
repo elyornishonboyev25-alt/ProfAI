@@ -1,0 +1,99 @@
+{
+  "sectionId": "lt8-part4",
+  "title": "The Mangrove Regeneration Project",
+  "audioUrl": "/audio/ielts-listening/listening-full-test-8.mp3",
+  "audioSha256": "174d68b760dd40c96ac1d7a7be3b67ce54612d2544aa42ec7abc306bd0748ce4",
+  "source": {
+    "label": "IELTS Vol 1 · Test 4 · audioscript and map directions checked against the original recording",
+    "url": "https://engnovate.com/ielts-listening-tests/ielts-vol-1-academic-listening-test-4/"
+  },
+  "status": "verified",
+  "turns": [
+    {
+      "speaker": "Presenter",
+      "text": "Today, I'm going to be talking about the first year of a regeneration project in a mangrove forest. Mangrove forests are found along river estuaries and coastlines and are important because they prevent flooding by acting as a barrier between the land and sea. The mangrove trees have special roots which can breathe and allow them to survive in thick, airless mud. They are also a very important habitat for wading birds, fish and other animals.\n\nIn the area where the project is taking place, there have been a number of problems since the area was first settled over 100 years ago. Many of the mangrove trees were initially burnt as firewood by local farmers. The mangrove forests were also poisoned by settlers' farming methods because the farmers used fertilizer to increase crop yields, and this started to seep into the water, eventually killing part of the mangrove forest. Farming in the area wasn't successful, and what was left of the mangrove forest area wasn't valued by local people as crops couldn't be grown there. And so what happened was that the area started to be used as somewhere to dump trash.\n\nAction was urgently needed to protect the mangrove forest and prevent flooding. And so the mangrove regeneration project was set up. The conservationists involved decided to construct a sand barrier around the forests, but unfortunately this proved to be ineffective. The only way forward appeared to be to grow new mangroves from seed. Several species of mangrove inhabit the forests in this area of the United States. But it is the gray mangroves that we are concerned with here. The seed of this plant is about the size of an almond, and most seeds fall only when they are fully ripe.\n\nThe Mangrove Regeneration Project first began three years ago. The first set of seedlings was planted in small pots and left to germinate in a hothouse. The plants thrived and large roots appeared at the bottom of the pots. Ideally, these seedlings should have been conditioned with increasingly salty water before being planted in the sea. They had, in fact, only been watered with rainwater. As the plants weren't used to a saline environment, it was decided to plant them out on the south side of a small island nearby. It was hoped that this would allow them to get used to salt water gradually, since this part of the island was flooded every day at high tide. There were over 100 plants planted in this particular spot, and it was necessary to protect them not from the large number of wading birds which visit the area looking for food, but from the large rabbit colony living in the area.\n\nThe process for the second set of seedlings was completely different. Young seedlings were collected from the forests and then taken to a new site. The seedlings were then planted in the seabed behind old mangrove roots for protection. However, this method did not prove very successful, and the vast majority of these seedlings were washed away in a storm. Luckily, the first set of seedlings survived, and this method is the one which the project will continue to use in the future. Now I'd like to describe in more detail the process...",
+      "evidence": [
+        {
+          "start": 190,
+          "end": 211,
+          "quote": "they prevent flooding",
+          "questionIds": [
+            "lt8-q31"
+          ]
+        },
+        {
+          "start": 627,
+          "end": 644,
+          "quote": "burnt as firewood",
+          "questionIds": [
+            "lt8-q32"
+          ]
+        },
+        {
+          "start": 744,
+          "end": 767,
+          "quote": "farmers used fertilizer",
+          "questionIds": [
+            "lt8-q33"
+          ]
+        },
+        {
+          "start": 1092,
+          "end": 1115,
+          "quote": "somewhere to dump trash",
+          "questionIds": [
+            "lt8-q34"
+          ]
+        },
+        {
+          "start": 1292,
+          "end": 1316,
+          "quote": "construct a sand barrier",
+          "questionIds": [
+            "lt8-q35"
+          ]
+        },
+        {
+          "start": 1548,
+          "end": 1566,
+          "quote": "the gray mangroves",
+          "questionIds": [
+            "lt8-q36"
+          ]
+        },
+        {
+          "start": 1835,
+          "end": 1858,
+          "quote": "germinate in a hothouse",
+          "questionIds": [
+            "lt8-q37"
+          ]
+        },
+        {
+          "start": 2077,
+          "end": 2099,
+          "quote": "watered with rainwater",
+          "questionIds": [
+            "lt8-q38"
+          ]
+        },
+        {
+          "start": 2560,
+          "end": 2583,
+          "quote": "the large rabbit colony",
+          "questionIds": [
+            "lt8-q39"
+          ]
+        },
+        {
+          "start": 2939,
+          "end": 2961,
+          "quote": "washed away in a storm",
+          "questionIds": [
+            "lt8-q40"
+          ]
+        }
+      ]
+    }
+  ]
+}

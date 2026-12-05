@@ -1,0 +1,99 @@
+{
+  "sectionId": "lt7-part2",
+  "title": "Several Places of Interest in the Area",
+  "audioUrl": "/audio/ielts-listening/listening-full-test-7.mp3",
+  "audioSha256": "ccce06dcb6c656465cc6aad980f22a9b037e8c29045400207f5260bf4ab4b5dc",
+  "source": {
+    "label": "Family Presents / Work Experience Programme · audioscript checked against the original recording",
+    "url": "https://mockonline.uz/listening/797a9a2f-4706-48a1-896c-64d31e288b68"
+  },
+  "status": "verified",
+  "turns": [
+    {
+      "speaker": "Tour guide",
+      "text": "We have some interesting places for you to visit. A well-rounded trip should always include several historical sites. A good place to start is the city's Chamber Museum. They cover a wide range of subjects from art to space exploration. Be sure to save time to see a 3D movie at the museum. There's no charge to see it, which is nice. Take some time, when you first go in, to look at the map of the museum and plan to see the areas that interest you most. There are so many to see. If you like monuments, Harris Park is well worth a visit, but do plan to walk a lot, as the monuments are quite spread out.\n\nThe ideal time to see them is after the sun has gone down, when they are illuminated. The contours of the monuments really stand out against the dark sky. And it's less crowded, so there's more space to stand back and view them.\n\nA visit to the state building is always a good idea. It is one of the more classically designed buildings. However, because of increased security, the State Building is open to the public for official guided tours only. These take place Monday through Saturday and last two hours. Visitors must obtain tickets, which are available either at the entrance or online.\n\nVisitors are allowed to attend the High Court. This is in session Monday through Wednesday until noon. The seating is very restricted in the viewing area, because the chairs are still the beautiful carved high back ones that are quite large, so arrive at least an hour early. Reservations aren't possible. Castle Mount is a 14-room mansion featuring 18th-century portraits and landscapes. It's situated on a 500-acre estate. It is an interesting tour, especially with the recent addition of the new museum and the state-of-the-art galleries.\n\nFor those of you who are interested in fun and relaxing things to do, Watertown has plenty to offer. Highlights include the King Center, where theatrical productions are live entertainment at their finest. You can see a free show at the main stage theater every night around six. Sometimes they do a scene from a popular movie. There is also a restaurant on site, the Roof Terrace, which offers interesting international dishes prepared by a local chef. If you like live music of any type, including pop, country, folk and blues, dance, or opera, you should check out a concert at T Park.\n\nIt has always been popular and traffic can be really bad, but the recent introduction of a round-trip bus service for summer performances has made this attraction even more popular. They have had to put on more outdoor concerts. Parents will still have to drive their children to the sing-along shows in the mornings. Marytown is another popular spot and is home to a university. Chances to hear a lecture are limited as they are usually restricted to students and professors. But this week they're holding a series of open lectures for visitors. Most visitors love its cobblestone streets lined with old houses. The area is also a wealthy shopper's paradise with lots of upscale stores.\n\nDon't expect discounts here. While in that neighborhood, the 18th-century canal offers a place to relax from the sounds of hectic city life. You can simply stroll along the canal path or watch local fishermen. Lots of tourists take a packed lunch along and eat it sitting on the grass. I should mention that the Park Service no longer offers guided canal boat rides, but you can explore the region's bike trails that go alongside the canal. Please note, though, that the bike rental places are located in town.\n\nWell, that's about it. I really encourage you to visit at least a few of these sites. As usual, in any big city at night, it's best to move about with a friend or in a group. Some sites are too far to walk, so some people use public buses. But it is better to take a cab or a hotel shuttle bus. This might sound odd, but be sure to carry some water with you wherever you go. Our summers here are very humid.",
+      "evidence": [
+        {
+          "start": 261,
+          "end": 318,
+          "quote": "see a 3D movie at the museum. There's no charge to see it",
+          "questionIds": [
+            "lt7-q11"
+          ]
+        },
+        {
+          "start": 607,
+          "end": 664,
+          "quote": "The ideal time to see them is after the sun has gone down",
+          "questionIds": [
+            "lt7-q12"
+          ]
+        },
+        {
+          "start": 1057,
+          "end": 1117,
+          "quote": "These take place Monday through Saturday and last two hours.",
+          "questionIds": [
+            "lt7-q13"
+          ]
+        },
+        {
+          "start": 1306,
+          "end": 1356,
+          "quote": "The seating is very restricted in the viewing area",
+          "questionIds": [
+            "lt7-q14"
+          ]
+        },
+        {
+          "start": 1543,
+          "end": 1590,
+          "quote": "featuring 18th-century portraits and landscapes",
+          "questionIds": [
+            "lt7-q15"
+          ]
+        },
+        {
+          "start": 1889,
+          "end": 1950,
+          "quote": "theatrical productions are live entertainment at their finest",
+          "questionIds": [
+            "lt7-q16"
+          ]
+        },
+        {
+          "start": 2398,
+          "end": 2516,
+          "quote": "the recent introduction of a round-trip bus service for summer performances has made this attraction even more popular",
+          "questionIds": [
+            "lt7-q17"
+          ]
+        },
+        {
+          "start": 2817,
+          "end": 2881,
+          "quote": "this week they're holding a series of open lectures for visitors",
+          "questionIds": [
+            "lt7-q18"
+          ]
+        },
+        {
+          "start": 3235,
+          "end": 3310,
+          "quote": "Lots of tourists take a packed lunch along and eat it sitting on the grass.",
+          "questionIds": [
+            "lt7-q19"
+          ]
+        },
+        {
+          "start": 3858,
+          "end": 3910,
+          "quote": "be sure to carry some water with you wherever you go",
+          "questionIds": [
+            "lt7-q20"
+          ]
+        }
+      ]
+    }
+  ]
+}

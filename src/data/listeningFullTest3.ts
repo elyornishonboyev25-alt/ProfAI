@@ -126,7 +126,7 @@ const part3: Section = {
     q(25, "Date of John's presentation on volcanoes", '29th May / 29 May / May 29 / May 29th', 'The volcanoes presentation is scheduled for 29th May.'),
     q(26, 'Presentations should last for', '30-40 minutes / 30 to 40 minutes', 'The presentation itself should last 30 to 40 minutes, with additional time afterwards.'),
     q(27, 'Additional time should be allowed for', 'question(s); discussion / questions / question / questions and discussion / question and discussion', 'The source accepts questions or discussion; the notes leave space for both activities.'),
-    q(28, 'Source of information besides bibliography and library books', 'articles (from journal) / articles / journal articles / articles from journal / journals / journal', 'The speaker suggests articles from journals. Both articles and journals identify this information source.'),
+    q(28, 'Source of information besides bibliography and library books', 'articles / journal articles / articles from journals / articles from journal / journals / journal', 'The speaker suggests articles from journals. Both articles and journals identify this information source.'),
     q(29, 'Another source of information', 'internet / the internet', 'The internet is also suggested as an information source.'),
     q(30, 'Presentation material besides the overhead projector and whiteboard', 'photocopies / photocopy', 'They will make photocopies of their notes so everyone can have a copy. The recording uses the plural photocopies; the earlier published singular is also accepted.'),
   ],
@@ -163,7 +163,7 @@ const part4: Section = {
   }], questions: [
     q(31, 'Change in the number of night workers', 'a huge increase / huge increase', 'There is a huge increase in night workers as shopping and services operate around the clock.'),
     q(32, 'Main cause A: what regulates daily life?', 'internal clock', 'The internal clock regulates daily life and the timing of waking and sleeping.'),
-    q(33, 'Cycles connected to behavioural patterns', 'light dark / light and dark', 'The internal clock is linked to light and dark. Both parts of the cycle belong in this blank.'),
+    q(33, 'Cycles connected to behavioural patterns', 'light and dark / light dark', 'The internal clock is linked to light and dark. Both parts of the cycle belong in this blank.'),
     q(34, 'Main cause C: different working and sleeping times', 'unsocial hours', 'Unsocial hours disrupt the alignment of working and sleeping times.'),
     q(35, 'Physical effects: higher incidence of which problems?', 'stomach', 'Physical effects include a higher incidence of stomach problems.'),
     q(36, 'Most common psychological effect', 'depression', 'Depression is identified as the most common psychological effect.'),

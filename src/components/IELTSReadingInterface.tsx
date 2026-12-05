@@ -42,6 +42,7 @@ import { IELTSTest, TestResult, Section, Question, ListeningGroup, ListeningBloc
 import SplitScreen from './SplitScreen'
 import AnswerEvidencePane from './ielts/AnswerEvidencePane'
 import IELTSPracticeSetup from './ielts/IELTSPracticeSetup'
+import ListeningTranscriptPane from './ielts/ListeningTranscriptPane'
 import SourceQuestionLayout, { sanitizeSourcePaper } from './ielts/SourceQuestionLayout'
 import Timer from './Timer'
 import { useListeningAutoSubmit } from '../hooks/useListeningAutoSubmit'
@@ -6642,8 +6643,8 @@ export default function IELTSReadingInterface({
             </div>
           </header>
           {listeningReviewSecondsRemaining !== null ? <ListeningReviewCountdown secondsRemaining={listeningReviewSecondsRemaining} /> : null}
-          <div className={`${isReviewMode && !isListening ? 'min-h-0' : ''} flex-1 relative overflow-hidden`} id="test-main-container" onClickCapture={event => {
-            if (!isReviewMode || isListening) return
+          <div className={`${isReviewMode ? 'min-h-0' : ''} flex-1 relative overflow-hidden`} id="test-main-container" onClickCapture={event => {
+            if (!isReviewMode) return
             const card = (event.target as HTMLElement).closest<HTMLElement>('[id^="question-card-"]')
             const id = card?.id.slice('question-card-'.length)
             const meta = sectionMeta[currentSectionIndex]
@@ -6652,6 +6653,11 @@ export default function IELTSReadingInterface({
           }}>
             {isReviewMode && !isListening && currentSection ? (
               <SplitScreen left={<AnswerEvidencePane section={currentSection} question={reviewFocusedQuestion} showAnswers={reviewShowCorrectAnswers} showParagraphLabels={sectionHasLabeledParagraphs(currentSection)} />} right={renderRightPanel()} fillHeight className="h-full" />
+            ) : isListening && isReviewMode && reviewShowCorrectAnswers && currentSection ? (
+              <SplitScreen left={<ListeningTranscriptPane section={currentSection} focusedQuestionId={reviewFocusedQuestion?.id} onQuestionFocus={id => {
+                setLastActiveQuestionIndex(getCurrentSectionGlobalIndex(id))
+                document.getElementById(`question-card-${id}`)?.scrollIntoView({ block: 'center', behavior: 'smooth' })
+              }} />} right={renderRightPanel()} fillHeight className="h-full" />
             ) : isListening ? (
               <div className="relative h-full overflow-hidden">
                 {renderMarkTools()}

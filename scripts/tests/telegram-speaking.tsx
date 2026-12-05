@@ -2,15 +2,14 @@ import assert from 'node:assert/strict'
 import papers from '../../src/data/telegramIeltsSpeaking.json'
 import { buildStages } from '../../src/components/speaking/ExaminerSession'
 import { getFullMockCatalog } from '../../src/utils/ieltsMockCatalog'
-import { act } from 'react'
-import { createRoot } from 'react-dom/client'
-import { MemoryRouter } from 'react-router-dom'
-import IELTS from '../../src/pages/IELTS'
+import { getIeltsFullTestCatalog, getIeltsReadingUnifiedCatalog } from '../../src/utils/ieltsTrackCatalog'
+import { getIeltsSpeakingFullMockCatalog } from '../../src/utils/ieltsSpeakingCatalog'
+import { getWritingFullTestCatalog } from '../../src/data/writingTestData'
 
 export async function run() {
   const mocks = getFullMockCatalog()
-  assert.equal(mocks.length, 35)
-  assert.ok(mocks.every(mock => mock.fullyReady && mock.readyCount === 4))
+  assert.equal(mocks.length, 34)
+  assert.ok(mocks.every(mock => mock.readyCount === mock.sections.filter(section => section.available).length))
   for (const paper of papers) {
     const seed = {
       sourceQuestionsOnly: true,
@@ -26,19 +25,14 @@ export async function run() {
     assert.deepEqual(stages[2].moves, seed.part3.map(text => ({ type: 'seed', text })))
     assert.ok(stages.every(stage => stage.moves.every(move => move.type !== 'followup')))
     assert.deepEqual(JSON.parse(JSON.stringify(stages)), stages, 'Saved sessions retain the exact original stages')
-    const mock = mocks[paper.index - 1]
+    const mock = mocks.find(mock => mock.index === paper.index)!
     assert.equal(mock.sections[3].launchPath, `/ielts/speaking/test/${paper.id}`)
     const legacy = buildStages({ mode: 'full_mock', mockSeed: { ...seed, sourceQuestionsOnly: false } })
     assert.ok(legacy[0].moves.some(move => move.type === 'followup'), 'Existing examiner behaviour remains available')
   }
-  const host = document.createElement('div')
-  document.body.append(host)
-  const root = createRoot(host)
-  await act(async () => root.render(<MemoryRouter><IELTS /></MemoryRouter>))
-  const cards = [...host.querySelectorAll('.ielts-skill-card')]
-  assert.equal(cards.length, 4)
-  assert.ok(cards.every(card => card.querySelector('.ielts-skill-mobile small')?.textContent?.startsWith('35 full tests')), 'IELTS overview shows the live count for every skill')
-  await act(async () => root.unmount())
-  host.remove()
-  console.log('PASS: all 35 Full Mocks resolve four sections; original Speaking runs and saved stages contain no generated extra questions')
+  assert.equal(getIeltsFullTestCatalog('listening').length, 34)
+  assert.equal(getIeltsReadingUnifiedCatalog().length, 35)
+  assert.equal(getIeltsSpeakingFullMockCatalog().length, 35)
+  assert.equal(getWritingFullTestCatalog().length, 35)
+  console.log('PASS: 34 Full Mocks retain their original section identities; Speaking stages contain no generated extra questions')
 }

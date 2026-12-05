@@ -46,12 +46,13 @@ export async function run() {
     speaking: getIeltsSpeakingFullMockCatalog().map((entry) => entry.id),
   }
   for (const [skill, ids] of Object.entries(catalogs)) {
-    assert.equal(ids.length, 35)
+    assert.equal(ids.length, skill === 'listening' ? 34 : 35)
     ids.forEach((id, index) => {
       const vocabulary = getIeltsTestVocabulary(id)!
       assert.ok(vocabulary, `${skill} ${id} has vocabulary`)
       assert.equal(vocabulary.test.sourceTestId, id)
-      assert.equal(vocabulary.href, `/vocabulary/ielts?skill=${skill}&test=${index + 1}`)
+      const number = skill === 'listening' ? id.match(/\d+$/)![0] : index + 1
+      assert.equal(vocabulary.href, `/vocabulary/ielts?skill=${skill}&test=${number}`)
       assert.ok(vocabulary.wordCount > 0)
     })
   }
@@ -60,7 +61,7 @@ export async function run() {
   assert.equal(speakingVocabularyTestId('Speaking Full Mock 23'), 'speaking-full-23')
   assert.equal(speakingVocabularyTestId('Speaking Full Test 23'), '')
   assert.equal(speakingVocabularyTestId('Speaking Full Mock 35'), 'speaking-full-35')
-  console.log('PASS: all 140 live full tests resolve their exact vocabulary')
+  console.log('PASS: all 139 live full tests resolve their exact vocabulary')
 
   for (const unsafe of ['https://example.com', '//example.com', '/vocabulary/ielts', '/test/listening/missing-test', '/test/listening/ielts-listening-1\\evil']) {
     assert.equal(getIeltsVocabularyReturnTo(unsafe), null)

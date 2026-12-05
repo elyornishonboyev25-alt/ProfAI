@@ -1436,9 +1436,9 @@
     },
     "deposit": {
       "term": "deposit",
-      "definition": "Money paid in advance to secure a booking or purchase.",
-      "synonym": "down payment",
-      "uzbek": "oldindan to‘lov"
+      "definition": "Money paid in advance as security.",
+      "synonym": "advance payment",
+      "uzbek": "garov puli"
     },
     "deadline": {
       "term": "deadline",
@@ -1838,7 +1838,7 @@
     },
     "caretaker": {
       "term": "caretaker",
-      "definition": "A person responsible for looking after a building or property.",
+      "definition": "A person responsible for looking after a building.",
       "synonym": "custodian",
       "uzbek": "bino qarovchisi"
     },
@@ -11837,6 +11837,12 @@
       "definition": "Collected or built up gradually over time.",
       "synonym": "amassed",
       "uzbek": "to‘plangan"
+    },
+    "venue": {
+      "term": "venue",
+      "definition": "The place where an event takes place.",
+      "synonym": "location",
+      "uzbek": "tadbir joyi"
     }
   },
   "books": [
@@ -15003,181 +15009,6 @@
           ]
         },
         {
-          "id": "listening_full_test_19",
-          "title": "Listening Full Test 19",
-          "sourceTestId": "ielts-listening-19",
-          "sections": [
-            {
-              "id": "listening_full_test_19_words",
-              "title": "1-4 parts",
-              "topic": "East Coast Employment Agency · Desert Holidays · Eucalyptus Research · The conservation of wombats",
-              "entries": [
-                {
-                  "term": "full-time",
-                  "example": "• full-time position (some night work) • free use of large",
-                  "sourceExcerpt": "• full-time position (some night work) • free use of large",
-                  "sourceSectionId": "lt19-part1",
-                  "sourceTitle": "East Coast Employment Agency",
-                  "sourceKind": "text"
-                },
-                {
-                  "term": "caretaker",
-                  "example": "… responding to • full-time position (some night work) • free use of large • salary based on experience • starts in November Caretaker • repairs and • maintaining the garden near the entrance • part-time position (3–4 days a week) • starts in • starting pay: $ per hour Phone number: ___ …",
-                  "sourceExcerpt": "… responding to • full-time position (some night work) • free use of large • salary based on experience • starts in November Caretaker • repairs and • maintaining the garden near the entrance • part-time position (3–4 days a week) • starts in • starting pay: $ per hour Phone number: ___ …",
-                  "sourceSectionId": "lt19-part1",
-                  "sourceTitle": "East Coast Employment Agency",
-                  "sourceKind": "text"
-                },
-                {
-                  "term": "maintaining",
-                  "example": "… position (some night work) • free use of large • salary based on experience • starts in November Caretaker • repairs and • maintaining the garden near the entrance • part-time position (3–4 days a week) • starts in • starting pay: $ per hour Phone number: ___ 0406774008 / 0406 774008 …",
-                  "sourceExcerpt": "… position (some night work) • free use of large • salary based on experience • starts in November Caretaker • repairs and • maintaining the garden near the entrance • part-time position (3–4 days a week) • starts in • starting pay: $ per hour Phone number: ___ 0406774008 / 0406 774008 …",
-                  "sourceSectionId": "lt19-part1",
-                  "sourceTitle": "East Coast Employment Agency",
-                  "sourceKind": "text"
-                },
-                {
-                  "term": "registration",
-                  "example": "East Coast Employment Agency Part 1 East Coast Employment Agency registration form Contact person: Kevin Lock Phone number: Name of holiday park: Holiday Park Address: 46 Road Business details: has been operating for years target …",
-                  "sourceExcerpt": "East Coast Employment Agency Part 1 East Coast Employment Agency registration form Contact person: Kevin Lock Phone number: Name of holiday park: Holiday Park Address: 46 Road Business details: has been operating for years target …",
-                  "sourceSectionId": "lt19-part1",
-                  "sourceTitle": "East Coast Employment Agency",
-                  "sourceKind": "text"
-                },
-                {
-                  "term": "part-time",
-                  "example": "• part-time position (3–4 days a week) • starts in",
-                  "sourceExcerpt": "• part-time position (3–4 days a week) • starts in",
-                  "sourceSectionId": "lt19-part1",
-                  "sourceTitle": "East Coast Employment Agency",
-                  "sourceKind": "text"
-                },
-                {
-                  "term": "maintenance",
-                  "example": "the amount of maintenance they require",
-                  "sourceExcerpt": "the amount of maintenance they require",
-                  "sourceSectionId": "lt19-part3",
-                  "sourceTitle": "Eucalyptus Research",
-                  "sourceKind": "text"
-                },
-                {
-                  "term": "wildlife",
-                  "example": "which builds up A B C D A stay in tented accommodation B go horseback riding C go mountain climbing D take trips to see wildlife Atacama Skeleton Coast Moroccan Sahara Almeria Gobi Thar Uluru-Kata What first attracted Naomi to deserts?",
-                  "sourceExcerpt": "which builds up A B C D A stay in tented accommodation B go horseback riding C go mountain climbing D take trips to see wildlife Atacama Skeleton Coast Moroccan Sahara Almeria Gobi Thar Uluru-Kata What first attracted Naomi to deserts?",
-                  "sourceSectionId": "lt19-part2",
-                  "sourceTitle": "Desert Holidays",
-                  "sourceKind": "text"
-                },
-                {
-                  "term": "horseback",
-                  "example": "experiences the fun company in the evenings the feeling of trust which builds up A B C D A stay in tented accommodation B go horseback riding C go mountain climbing D take trips to see wildlife Atacama Skeleton Coast Moroccan Sahara Almeria Gobi Thar Uluru-Kata What first attracted Naomi to deserts?",
-                  "sourceExcerpt": "experiences the fun company in the evenings the feeling of trust which builds up A B C D A stay in tented accommodation B go horseback riding C go mountain climbing D take trips to see wildlife Atacama Skeleton Coast Moroccan Sahara Almeria Gobi Thar Uluru-Kata What first attracted Naomi to deserts?",
-                  "sourceSectionId": "lt19-part2",
-                  "sourceTitle": "Desert Holidays",
-                  "sourceKind": "text"
-                },
-                {
-                  "term": "processing",
-                  "example": "Very little processing would be required",
-                  "sourceExcerpt": "Very little processing would be required",
-                  "sourceSectionId": "lt19-part3",
-                  "sourceTitle": "Eucalyptus Research",
-                  "sourceKind": "text"
-                },
-                {
-                  "term": "exploration",
-                  "example": "its role in mineral exploration",
-                  "sourceExcerpt": "its role in mineral exploration",
-                  "sourceSectionId": "lt19-part3",
-                  "sourceTitle": "Eucalyptus Research",
-                  "sourceKind": "text"
-                },
-                {
-                  "term": "plantations",
-                  "example": "have few other species to compete against They are quick to adapt to new environments Which TWO issues with eucalyptus plantations in Australia are the students worried about?",
-                  "sourceExcerpt": "have few other species to compete against They are quick to adapt to new environments Which TWO issues with eucalyptus plantations in Australia are the students worried about?",
-                  "sourceSectionId": "lt19-part3",
-                  "sourceTitle": "Eucalyptus Research",
-                  "sourceKind": "text"
-                },
-                {
-                  "term": "cultivation",
-                  "example": "in its numbers G its failure as a commercial product H its benefits for people's health I the use of technology in its cultivation Salmon Gum Tasmanian Blue Gum Blue Mallee Mountain Ash Which TWO factors about eucalyptus do the students decide to mention in their introduction?",
-                  "sourceExcerpt": "in its numbers G its failure as a commercial product H its benefits for people's health I the use of technology in its cultivation Salmon Gum Tasmanian Blue Gum Blue Mallee Mountain Ash Which TWO factors about eucalyptus do the students decide to mention in their introduction?",
-                  "sourceSectionId": "lt19-part3",
-                  "sourceTitle": "Eucalyptus Research",
-                  "sourceKind": "text"
-                },
-                {
-                  "term": "popularity",
-                  "example": "its popularity around the world",
-                  "sourceExcerpt": "its popularity around the world",
-                  "sourceSectionId": "lt19-part3",
-                  "sourceTitle": "Eucalyptus Research",
-                  "sourceKind": "text"
-                },
-                {
-                  "term": "timber",
-                  "example": "The house was built of timber.",
-                  "sourceExcerpt": "environmental problems it causes C its importance in dry areas D its role in mineral exploration E the quality and uses of its timber F the reduction in its numbers G its failure as a commercial product H its benefits for people's health I the use of technology in its cultivation Salmon …",
-                  "sourceSectionId": "lt19-part3",
-                  "sourceTitle": "Eucalyptus Research",
-                  "sourceKind": "text",
-                  "exampleUzbek": "Uy yog'ochdan qurilgan."
-                },
-                {
-                  "term": "efficient",
-                  "example": "The production of oil would become more efficient",
-                  "sourceExcerpt": "The production of oil would become more efficient",
-                  "sourceSectionId": "lt19-part3",
-                  "sourceTitle": "Eucalyptus Research",
-                  "sourceKind": "text"
-                },
-                {
-                  "term": "conservation",
-                  "example": "Conservation should include scientific value.",
-                  "sourceExcerpt": "The conservation of wombats Part 4 The conservation of wombats Background They are marsupials, related to the koala They make burrows and tunnels underground They feed …",
-                  "sourceSectionId": "lt19-part4",
-                  "sourceTitle": "The conservation of wombats",
-                  "sourceKind": "text"
-                },
-                {
-                  "term": "wombats",
-                  "example": "The conservation of wombats Part 4 The conservation of wombats Background They are marsupials, related to the koala They make burrows and tunnels underground They feed on plants, …",
-                  "sourceExcerpt": "The conservation of wombats Part 4 The conservation of wombats Background They are marsupials, related to the koala They make burrows and tunnels underground They feed on plants, …",
-                  "sourceSectionId": "lt19-part4",
-                  "sourceTitle": "The conservation of wombats",
-                  "sourceKind": "text"
-                },
-                {
-                  "term": "established",
-                  "example": "92% of wombats established wild burrows within six months",
-                  "sourceExcerpt": "92% of wombats established wild burrows within six months",
-                  "sourceSectionId": "lt19-part4",
-                  "sourceTitle": "The conservation of wombats",
-                  "sourceKind": "text"
-                },
-                {
-                  "term": "breeding",
-                  "example": "To improve the breeding rate, scientists now supply extra",
-                  "sourceExcerpt": "To improve the breeding rate, scientists now supply extra",
-                  "sourceSectionId": "lt19-part4",
-                  "sourceTitle": "The conservation of wombats",
-                  "sourceKind": "text"
-                },
-                {
-                  "term": "burrows",
-                  "example": "The conservation of wombats Part 4 The conservation of wombats Background They are marsupials, related to the koala They make burrows and tunnels underground They feed on plants, which they do frequently during the They prefer to live in wood Sydney Rewilding Project Wombats are raised …",
-                  "sourceExcerpt": "The conservation of wombats Part 4 The conservation of wombats Background They are marsupials, related to the koala They make burrows and tunnels underground They feed on plants, which they do frequently during the They prefer to live in wood Sydney Rewilding Project Wombats are raised …",
-                  "sourceSectionId": "lt19-part4",
-                  "sourceTitle": "The conservation of wombats",
-                  "sourceKind": "text"
-                }
-              ]
-            }
-          ]
-        },
-        {
           "id": "listening_full_test_20",
           "title": "Listening Full Test 20",
           "sourceTestId": "ielts-listening-20",
@@ -15886,28 +15717,28 @@
               "topic": "New Guinea · Photography Skills · Water Hyacinths · Nanotechnology",
               "entries": [
                 {
-                  "term": "inhabitants",
-                  "example": "Only 18% of the inhabitants of Papua New Guinea reside in .",
-                  "sourceExcerpt": "Only 18% of the inhabitants of Papua New Guinea reside in .",
-                  "sourceSectionId": "lt24-part1",
-                  "sourceTitle": "New Guinea",
+                  "term": "venue",
+                  "example": "The venue can seat two hundred guests.",
+                  "sourceExcerpt": "Venue for 100 guests.",
+                  "sourceSectionId": "lt24-public-room-part1",
+                  "sourceTitle": "Hiring a Public Room",
                   "sourceKind": "text"
                 },
                 {
-                  "term": "authenticity",
-                  "example": "The authenticity of the artifact was confirmed.",
-                  "sourceExcerpt": "look fiercer now perform dances for the benefit of begun by the in 1961 to bring together tribes in peace some loss of authenticity, such as the of natural dyes on their wonderful costumes with artificial ones The eastern side of the island, Papua New Guinea, became an ___ in 1975.",
-                  "sourceSectionId": "lt24-part1",
-                  "sourceTitle": "New Guinea",
+                  "term": "deposit",
+                  "example": "A deposit is required for the booking.",
+                  "sourceExcerpt": "The £250 security deposit must be paid in cash.",
+                  "sourceSectionId": "lt24-public-room-part1",
+                  "sourceTitle": "Hiring a Public Room",
                   "sourceKind": "text",
                   "exampleUzbek": "Artefaktning haqiqiyligi tasdiqlandi."
                 },
                 {
-                  "term": "neighbouring",
-                  "example": "There are a small number of tribes who have had with neighbouring groups and the world beyond.",
-                  "sourceExcerpt": "There are a small number of tribes who have had with neighbouring groups and the world beyond.",
-                  "sourceSectionId": "lt24-part1",
-                  "sourceTitle": "New Guinea",
+                  "term": "caretaker",
+                  "example": "Ask the caretaker about the microphones.",
+                  "sourceExcerpt": "Leave the volume controls alone; ask the caretaker about microphones.",
+                  "sourceSectionId": "lt24-public-room-part1",
+                  "sourceTitle": "Hiring a Public Room",
                   "sourceKind": "text"
                 },
                 {

@@ -24,7 +24,7 @@ const catalog = c.getIeltsSpeakingFullMockCatalog()
 assert.equal(papers.length, 5)
 assert.equal(evidence.length, 5)
 assert.equal(catalog.length, 35)
-assert.equal(c.getIeltsFullTestCatalog('listening').length, 35)
+assert.equal(c.getIeltsFullTestCatalog('listening').length, 34)
 assert.equal(c.getIeltsReadingUnifiedCatalog().length, 35)
 assert.equal(c.getWritingFullTestCatalog().length, 35)
 for (const [offset, paper] of papers.entries()) {
@@ -56,10 +56,10 @@ for (const [offset, paper] of papers.entries()) {
     assert.ok(!prompts.has(normalized), `Question already exists: ${question.q}`)
     prompts.add(normalized)
   }
-  const listening = c.getIeltsFullTestCatalog('listening')[paper.index - 1]
+  const listening = c.getIeltsFullTestCatalog('listening').find(entry => entry.index === paper.index)
   const reading = c.getIeltsReadingUnifiedCatalog()[paper.index - 1]
   assert.ok(c.isAvailableIeltsTrackTest('listening', listening.testId))
   assert.ok(c.isAvailableIeltsTrackTest('reading', reading.testId))
   assert.ok(c.getWritingFullTestCatalog()[paper.index - 1].available)
 }
-console.log('PASS: five original Speaking sets, unchanged source questions, no repeated prompts, and 35 available tests in every IELTS skill')
+console.log('PASS: five original Speaking sets, unchanged source questions, no repeated prompts, and all matching live IELTS tracks')

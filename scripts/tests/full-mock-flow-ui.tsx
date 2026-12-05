@@ -76,8 +76,8 @@ export async function run() {
     localStorage.clear()
     useAuthStore.getState().setSession({ user: { id: 'mock-flow-qa', fullName: 'QA', email: 'qa@example.test', role: 'USER', premium: true, xp: 0, level: 1, currentStreak: 0, onboardingCompleted: true }, accessToken: 'local-qa', refreshToken: 'local-qa' })
     const catalog = getFullMockCatalog()
-    assert.equal(catalog.length, 35)
-    assert.equal(catalog.filter(mock => mock.fullyReady).length, 34)
+    assert.equal(catalog.length, 34)
+    assert.equal(catalog.filter(mock => mock.fullyReady).length, 33)
     for (const mock of catalog) {
       if (mock.index === 10) {
         assert.equal(mock.fullyReady, false, 'withdrawn Reading paper cannot form a runnable full mock')

@@ -69,9 +69,10 @@ function sourceKey(number) {
   return key ?? (originalKey && retained ? retained.map(number => originalKey[number - 1]) : null)
 }
 
-assert.equal(tests.length, 30)
-for (const [index, test] of tests.entries()) {
-  assert.equal(test.id, `ielts-listening-${index + 1}`)
+assert.equal(tests.length, 29)
+assert.deepEqual(tests.map(test => test.id), numbers(30).filter(number => number !== 19).map(number => `ielts-listening-${number}`))
+for (const test of tests) {
+  const number = Number(test.id.split('-').at(-1))
   assert.equal(test.sections.length, 4)
   assert.equal(test.totalQuestions, 40)
   const questions = test.sections.flatMap(section => section.questions)
@@ -134,7 +135,7 @@ for (const [index, test] of tests.entries()) {
       assert.equal(evaluate(test.sections, { ...answers, ...duplicates }).summary.correctAnswers, 41 - pairIds.length)
     }
   }
-  const key = sourceKey(index + 1)
+  const key = sourceKey(number)
   assert.ok(key, `${test.id}: independent source key is required`)
   if (key) {
     assert.equal(key.length, 40)
@@ -146,8 +147,8 @@ for (const [index, test] of tests.entries()) {
     8: [[38, 'salty']],
     10: [[13, 'A'], [20, 'B']],
   }
-  for (const [number, wrong] of oldWrongAnswers[index + 1] ?? []) {
-    assert.equal(evaluate(test.sections, { ...answers, [questions[number - 1].id]: wrong }).summary.correctAnswers, 39, `${test.id} Q${number}: reject former incorrect key`)
+  for (const [questionNumber, wrong] of oldWrongAnswers[number] ?? []) {
+    assert.equal(evaluate(test.sections, { ...answers, [questions[questionNumber - 1].id]: wrong }).summary.correctAnswers, 39, `${test.id} Q${questionNumber}: reject former incorrect key`)
   }
   const audio = test.continuousAudioUrl ? [test.continuousAudioUrl] : test.sections.map(section => section.audioUrl)
   const hashes = audio.map(path => {
@@ -162,8 +163,8 @@ for (const [index, test] of tests.entries()) {
   assert.ok(!/\uFFFD|Ã.|â€|Â£/.test(JSON.stringify(test)), `${test.id}: corrupt text encoding`)
   console.log(`PASS ${test.id}: 40 questions/controls, all variants, grading, partial review, audio${key ? ', independent source key' : ''}`)
 }
-assert.equal(ids.size, 1200)
+assert.equal(ids.size, 1160)
 assert.equal(audioHashes.get('/audio/ielts-listening/listening-full-test-7.mp3'), 'ccce06dcb6c656465cc6aad980f22a9b037e8c29045400207f5260bf4ab4b5dc', 'Test 7: repaired MP3 metadata')
 assert.equal(audioHashes.get('/audio/ielts-listening/listening-full-test-10.mp3'), '8b0a971a59282b2cfce79be3dc1365fc3807d744f140a8047bc207a28b1ea5d3', 'Test 10: repaired MP3 metadata')
-console.log(`PASS: 1,200 unique question IDs; ${audioHashes.size} distinct audio paths.`)
+console.log(`PASS: 1,160 unique question IDs; ${audioHashes.size} distinct audio paths; withdrawn Test 19 is absent.`)
 await import('./validate-telegram-ielts.mjs')

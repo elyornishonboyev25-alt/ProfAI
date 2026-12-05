@@ -66,7 +66,6 @@ const LISTENING_FULL_TEST_SOURCE_IDS: Record<number, string> = {
   16: 'ielts-listening-16',
   17: 'ielts-listening-17',
   18: 'ielts-listening-18',
-  19: 'ielts-listening-19',
   20: 'ielts-listening-20',
   21: 'ielts-listening-21',
   22: 'ielts-listening-22',
@@ -179,7 +178,6 @@ const CURRENTLY_AVAILABLE_TRACK_TESTS: Record<IeltsTrackType, Set<string>> = {
     'ielts-listening-16',
     'ielts-listening-17',
     'ielts-listening-18',
-    'ielts-listening-19',
     'ielts-listening-20',
     'ielts-listening-21',
     'ielts-listening-22',
@@ -243,6 +241,7 @@ export function getIeltsPassageCatalog(track: IeltsTrackType): IeltsPassageEntry
 export function getIeltsFullTestCatalog(track: IeltsTrackType): IeltsFullTestEntry[] {
   const extra = track === 'reading' ? telegramReadingTests : telegramListeningTests
   return Array.from({ length: 30 + extra.length }, (_, index) => createFullTestEntry(track, index + 1))
+    .filter(entry => track !== 'listening' || entry.index !== 19)
 }
 
 /**

@@ -132,8 +132,9 @@ export function buildReadingRoadmapFullTest(index: number): IELTSTest | null {
   }
 }
 
-export function buildListeningDayTest(day: number): IELTSTest {
-  const seed = mockListeningTests[(Math.max(1, day) - 1) % mockListeningTests.length]
+export function buildListeningDayTest(day: number): IELTSTest | null {
+  const seed = mockListeningTests.find(test => test.id === `ielts-listening-${day}`)
+  if (!seed) return null
   const sectionIndex = (Math.max(1, day) - 1) % Math.min(3, seed.sections.length)
   const section = cloneSection(seed.sections[sectionIndex])
 
@@ -147,8 +148,9 @@ export function buildListeningDayTest(day: number): IELTSTest {
   }
 }
 
-export function buildListeningFullTest(index: number): IELTSTest {
-  const base = mockListeningTests[(Math.max(1, index) - 1) % mockListeningTests.length]
+export function buildListeningFullTest(index: number): IELTSTest | null {
+  const base = mockListeningTests.find(test => test.id === `ielts-listening-${index}`)
+  if (!base) return null
   return {
     ...base,
     id: `listening-full-${index}`,
@@ -167,6 +169,7 @@ export function resolveGeneratedTrackTest(type: GeneratedIeltsTrack, id: string)
   if (dayMatch) {
     const day = Number(dayMatch[2])
     if (day >= 1 && day <= 30) {
+      if (type === 'listening' && day === 19) return null
       return type === 'reading' ? buildReadingDayTest(day) : buildListeningDayTest(day)
     }
   }

@@ -49,8 +49,8 @@ const hospitalityQuestions = [
   { number: 11, prompt: 'What has the speaker enjoyed most about working in hospitality?', options: ['the range of jobs available', 'the range of countries he has visited', 'the range of people he has worked with'], answer: 'C', explanation: 'Choose the variety of people he has worked with.' },
   { number: 12, prompt: 'What point does the speaker make about kitchen assistants?', options: ['the long hours will not suit everyone', 'their work is sometimes quite boring', 'the pay is not particularly good'], answer: 'A', explanation: 'The concern is the long working hours.' },
   { number: 13, prompt: 'According to the speaker, which job is sometimes undervalued?', options: ['porter', 'cleaner', 'Dishwasher'], answer: 'A', explanation: 'Porter is the job described as sometimes undervalued.' },
-  { number: 14, prompt: 'Experience in reception may help employees', options: ['to learn foreign languages', 'to manage successfully situations', 'to get a better job eventually'], answer: 'C', explanation: 'Reception experience can help employees progress to a better job.' },
-  { number: 15, prompt: 'The speaker says that interview skills', options: ['are particularly important in hospitality', 'easy to learn if you have some practice', 'are understood better now than in the past'], answer: 'B', explanation: 'Practice makes interview skills easier to learn.' },
+  { number: 14, prompt: 'Experience in reception may help employees', options: ['to learn foreign languages', 'to manage situations successfully', 'to get a better job eventually'], answer: 'C', explanation: 'Reception experience can help employees progress to a better job.' },
+  { number: 15, prompt: 'The speaker says that interview skills', options: ['are particularly important in hospitality', 'are easy to learn if you have some practice', 'are understood better now than in the past'], answer: 'B', explanation: 'Practice makes interview skills easier to learn.' },
 ]
 const workshops = [
   { blank: 16, label: 'Restaurant Service' }, { blank: 17, label: 'Kitchen Hands' },

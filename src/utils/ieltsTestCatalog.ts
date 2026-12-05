@@ -38,13 +38,25 @@ const CATALOG: IELTSTest[] = [
 export function resolveIeltsTestById(testId: string, result?: Pick<TestResult, 'answers' | 'detailedBreakdown'>): IELTSTest | null {
   if (!testId) return null
   const normalized = testId.trim()
+  // Withdrawn paper must not reopen through saved snapshots or legacy aliases.
+  if (/^(?:ielts-listening-19|listening-full-19|listening-day-19)$/.test(normalized)) return null
   if (normalized === 'ielts-listening-3' && result && (
     Object.keys(result.answers ?? {}).some(id => /^lt3-q\d+$/.test(id))
     || result.detailedBreakdown?.activeSectionIds?.some(id => /^lt3-part[1-4]$/.test(id))
     || result.detailedBreakdown?.readingAnalysis?.sectionSummaries.some(section => /^lt3-part[1-4]$/.test(section.sectionId))
   )) return archivedListeningFullTest3
   const known = CATALOG.find((test) => test.id === normalized) ?? resolveGeneratedTestById(normalized)
-  const repairVerifiedReadingCorrections = (paper: IELTSTest): IELTSTest => {
+  const repairVerifiedCorrections = (paper: IELTSTest): IELTSTest => {
+    if (paper.module === 'Listening' && known) {
+      const sections = paper.sections.map(section => {
+        const current = known.sections.find(item => item.id === section.id)
+        if (!current) return section
+        if ((section.id === 'tg-l31-part1' && section.sourceQuestionsHtml?.includes('102 Street, Northbridge'))
+          || section.id === 'lt17-part2') return current
+        return section
+      })
+      return sections.some((section, index) => section !== paper.sections[index]) ? { ...paper, sections } : paper
+    }
     if (paper.module !== 'Reading' || !known) return paper
     // Source repairs include restored prose, diagrams, question formats and
     // passage order. IDs are unchanged, so submitted answers remain untouched.
@@ -82,9 +94,9 @@ export function resolveIeltsTestById(testId: string, result?: Pick<TestResult, '
     return repaired ? { ...paper, sections } : paper
   }
   const snapshot = result?.detailedBreakdown?.paperSnapshot
-  if (snapshot?.id === normalized && Array.isArray(snapshot.sections) && snapshot.sections.length) return repairVerifiedReadingCorrections(snapshot)
+  if (snapshot?.id === normalized && Array.isArray(snapshot.sections) && snapshot.sections.length) return repairVerifiedCorrections(snapshot)
   const stored = readIeltsPaperSnapshot(result?.detailedBreakdown?.paperSnapshotKey, normalized)
-  if (stored) return repairVerifiedReadingCorrections(stored)
+  if (stored) return repairVerifiedCorrections(stored)
   if (known) return known
   return resolveGeneratedTestById(normalized)
 }

@@ -1,0 +1,57 @@
+import assert from 'node:assert/strict'
+import { mockListeningTests } from '../../src/data/listeningPassages'
+import { getIeltsFullTestCatalog, isAvailableIeltsTrackTest } from '../../src/utils/ieltsTrackCatalog'
+import { getFullMockCatalog, getFullMockById } from '../../src/utils/ieltsMockCatalog'
+import { resolveIeltsTestById } from '../../src/utils/ieltsTestCatalog'
+import { getIeltsTestVocabulary } from '../../src/utils/ieltsTestVocabulary'
+import { evaluateReadingAnswers } from '../../src/utils/ieltsUtils'
+import { buildListeningDayTest } from '../../src/utils/generatedIeltsTests'
+import { getCatalogMockResults } from '../../src/utils/ieltsCatalogResults'
+import { accountStorageFor } from '../../src/utils/accountStorage'
+
+export async function run() {
+  assert.equal(mockListeningTests.length, 34)
+  const catalog = getIeltsFullTestCatalog('listening')
+  assert.equal(catalog.length, 34)
+  assert.equal(catalog.some(entry => entry.index === 19), false)
+  assert.equal(isAvailableIeltsTrackTest('listening', 'ielts-listening-19'), false)
+  assert.equal(getIeltsTestVocabulary('ielts-listening-19'), null)
+  for (const id of ['ielts-listening-19', 'listening-full-19', 'listening-day-19']) {
+    assert.equal(resolveIeltsTestById(id), null)
+    assert.equal(resolveIeltsTestById(id, { answers: {}, detailedBreakdown: { paperSnapshot: {
+      id, title: 'Old paper', type: 'Academic', module: 'Listening', duration: 40, totalQuestions: 40,
+      sections: [{ id: 'lt19-part1', title: 'Old questions', questions: [] }],
+    } } }), null, 'A withdrawn paper cannot reopen through a saved snapshot')
+  }
+  assert.equal(getFullMockCatalog().length, 34)
+  assert.equal(getFullMockById('full-mock-19'), null)
+  assert.equal(buildListeningDayTest(19), null)
+  assert.equal(buildListeningDayTest(20)?.sections[0].id, mockListeningTests.find(test => test.id === 'ielts-listening-20')?.sections[1].id)
+  const storage = accountStorageFor('listening-retirement-test')
+  storage.setItem('smarttest:full-mock-results:v1', JSON.stringify({
+    'full-mock-35': { listening: { testId: 'ielts-listening-35', band: 7, completedAt: '2026-12-05' } },
+    'full-mock-19': { listening: { testId: 'ielts-listening-19', band: 8, completedAt: '2026-12-04' } },
+  }))
+  assert.deepEqual(getCatalogMockResults('listening-retirement-test', 'listening').map(result => result.testId), ['ielts-listening-35'])
+  storage.removeItem('smarttest:full-mock-results:v1')
+  for (const number of [18, 20, 24, 31, 35]) {
+    assert.equal(catalog.find(entry => entry.index === number)?.testId, `ielts-listening-${number}`)
+    assert.equal(getFullMockById(`full-mock-${number}`)?.sections[0].launchPath, `/test/listening/ielts-listening-${number}`)
+  }
+  const test31 = resolveIeltsTestById('ielts-listening-31')!
+  const part = test31.sections[0]
+  const old = JSON.parse(JSON.stringify(test31))
+  old.sections[0].sourceQuestionsHtml = part.sourceQuestionsHtml!.replace('Address: 102 ', 'Address: ').replace('Street, Northbridge', '102 Street, Northbridge')
+  const repaired = resolveIeltsTestById(test31.id, { answers: {}, detailedBreakdown: { paperSnapshot: old } })!
+  assert.ok(repaired.sections[0].sourceQuestionsHtml?.includes('Address: 102 '))
+  const q2 = repaired.sections[0].questions.find(q => q.number === 2)!
+  assert.equal(evaluateReadingAnswers([repaired.sections[0]], { [q2.id]: 'Market' }).summary.correctAnswers, 1)
+  const test24 = resolveIeltsTestById('ielts-listening-24')!
+  assert.equal(test24.sections[0].title, 'Hiring a Public Room')
+  assert.notEqual(test24.sections[0].id, 'lt24-part1', 'Replacement questions get a new identity for saved attempts')
+  assert.ok(test24.sections[0].audioUrl?.includes('public-room'))
+  for (const [index, answer] of ['Charlton', '115', 'cash', 'parking', 'music', 'entry', 'stage', 'code', 'floor', 'decorations'].entries()) {
+    assert.equal(evaluateReadingAnswers([test24.sections[0]], { [test24.sections[0].questions[index].id]: answer }).summary.correctAnswers, 1)
+  }
+  console.log('PASS: withdrawn Listening 19, stable Full Mock identities, saved Q2 repair and new Part 1 answer key')
+}

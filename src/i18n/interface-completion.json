@@ -10433,5 +10433,25 @@
   "In Progress": {
     "uz": "Jarayonda",
     "ru": "\u0412 \u043f\u0440\u043e\u0446\u0435\u0441\u0441\u0435"
+  },
+  "Listening transcript": {
+    "uz": "Listening transkripti",
+    "ru": "Транскрипт аудиозаписи"
+  },
+  "Highlighted passages explain the correct answers.": {
+    "uz": "Belgilangan parchalar to‘g‘ri javoblarni asoslaydi.",
+    "ru": "Выделенные фрагменты обосновывают правильные ответы."
+  },
+  "Loading transcript…": {
+    "uz": "Transkript yuklanmoqda…",
+    "ru": "Загрузка транскрипта…"
+  },
+  "A verified transcript is not available for this recording yet.": {
+    "uz": "Bu audio uchun tekshirilgan transkript hali mavjud emas.",
+    "ru": "Для этой записи проверенный транскрипт пока недоступен."
+  },
+  "Answer evidence": {
+    "uz": "Javob dalillari",
+    "ru": "Подтверждение ответа"
   }
 }

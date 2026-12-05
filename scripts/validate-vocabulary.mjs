@@ -47,7 +47,8 @@ async function main() {
       const source = canonical[book.skill][index]
       assert.ok(source.test, `${test.title}: source test must exist`)
       assert.equal(test.sourceTestId, source.id, `${test.title}: use visible catalog numbering`)
-      assert.equal(test.title, `${book.skill[0].toUpperCase() + book.skill.slice(1)} Full Test ${index + 1}`)
+      const sourceNumber = book.skill === 'listening' ? Number(source.id.split('-').at(-1)) : index + 1
+      assert.equal(test.title, `${book.skill[0].toUpperCase() + book.skill.slice(1)} Full Test ${sourceNumber}`)
       assert.equal(test.available, true)
       assert.equal(test.sections.length, book.skill === 'listening' ? 1 : book.skill === 'writing' ? 2 : 3)
       const sourceParts = book.skill === 'writing' ? source.test.tasks : book.skill === 'speaking' ? Object.values(source.test.parts) : source.test.sections

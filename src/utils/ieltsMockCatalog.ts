@@ -45,19 +45,19 @@ export type FullMockEntry = {
   fullyReady: boolean
 }
 
-// A mock needs four distinct, runnable tests from the four track catalogs.
-export const TOTAL_FULL_MOCKS = Math.min(
-  getIeltsFullTestCatalog('listening').filter((entry) => isAvailableIeltsTrackTest('listening', entry.testId)).length,
-  // An unavailable slot must not hide or renumber later full mocks.
-  getIeltsReadingUnifiedCatalog().length,
-  getWritingFullTestCatalog().filter((entry) => entry.available).length,
-  getIeltsSpeakingFullMockCatalog().filter((entry) => entry.available).length,
-)
+// Preserve catalog identities even when another skill has an unavailable slot.
+const FULL_MOCK_INDICES = getIeltsFullTestCatalog('listening')
+  .filter(entry => isAvailableIeltsTrackTest('listening', entry.testId)
+    && getIeltsReadingUnifiedCatalog().some(reading => reading.index === entry.index)
+    && getWritingFullTestCatalog()[entry.index - 1]?.available
+    && getIeltsSpeakingFullMockCatalog()[entry.index - 1]?.available)
+  .map(entry => entry.index)
+export const TOTAL_FULL_MOCKS = FULL_MOCK_INDICES.length
 export const MOCK_SECTION_COUNT = 4
 
 function buildSections(index: number): MockSection[] {
   const readingEntry = getIeltsReadingUnifiedCatalog()[index - 1]
-  const listeningEntry = getIeltsFullTestCatalog('listening')[index - 1]
+  const listeningEntry = getIeltsFullTestCatalog('listening').find(entry => entry.index === index)
   const speakingEntry = getIeltsSpeakingFullMockCatalog()[index - 1]
   const writingEntry = getWritingFullTestCatalog()[index - 1]
 
@@ -127,14 +127,14 @@ export function buildFullMock(index: number): FullMockEntry {
 }
 
 export function getFullMockCatalog(): FullMockEntry[] {
-  return Array.from({ length: TOTAL_FULL_MOCKS }, (_, i) => buildFullMock(i + 1))
+  return FULL_MOCK_INDICES.map(buildFullMock)
 }
 
 export function getFullMockById(id: string): FullMockEntry | null {
   const match = id.match(/^full-mock-(\d{1,2})$/)
   if (!match) return null
   const index = Number(match[1])
-  if (index < 1 || index > TOTAL_FULL_MOCKS) return null
+  if (!FULL_MOCK_INDICES.includes(index)) return null
   return buildFullMock(index)
 }
 

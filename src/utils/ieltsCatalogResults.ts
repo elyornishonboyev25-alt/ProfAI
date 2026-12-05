@@ -2,7 +2,7 @@ import type { ReadingAnalysisHistoryEntry } from './readingAnalysisStorage'
 import type { WritingAnalysisEntry } from './writingAnalysisStorage'
 import type { SpeakingSessionRecord } from '@/store/speakingStore'
 import { accountStorageFor } from './accountStorage'
-import { TOTAL_FULL_MOCKS, getFullMockResults, type FullMockSectionResult, type MockSectionKey } from './ieltsMockCatalog'
+import { getFullMockCatalog, getFullMockResults, type FullMockSectionResult, type MockSectionKey } from './ieltsMockCatalog'
 
 export type IeltsCatalogResult = {
   partial?: boolean
@@ -21,8 +21,8 @@ const newest = <T,>(items: T[], date: (item: T) => string): T[] => [...items].so
 
 /** Mock sections finish without visiting the standalone Results page. */
 export function getCatalogMockResults(owner: string | undefined, skill: MockSectionKey): FullMockSectionResult[] {
-  return Array.from({ length: TOTAL_FULL_MOCKS }, (_, index) => index + 1).flatMap(index => {
-    const result = getFullMockResults(`full-mock-${index}`, owner ?? 'guest')[skill]
+  return getFullMockCatalog().flatMap(mock => {
+    const result = getFullMockResults(mock.id, owner ?? 'guest')[skill]
     return result ? [result] : []
   })
 }

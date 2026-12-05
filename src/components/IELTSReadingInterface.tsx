@@ -6654,7 +6654,7 @@ export default function IELTSReadingInterface({
             {isReviewMode && !isListening && currentSection ? (
               <SplitScreen left={<AnswerEvidencePane section={currentSection} question={reviewFocusedQuestion} showAnswers={reviewShowCorrectAnswers} showParagraphLabels={sectionHasLabeledParagraphs(currentSection)} />} right={renderRightPanel()} fillHeight className="h-full" />
             ) : isListening && isReviewMode && reviewShowCorrectAnswers && currentSection ? (
-              <SplitScreen left={<ListeningTranscriptPane section={currentSection} focusedQuestionId={reviewFocusedQuestion?.id} onQuestionFocus={id => {
+              <SplitScreen left={<ListeningTranscriptPane section={currentSection} audioUrl={test.continuousAudioUrl} focusedQuestionId={reviewFocusedQuestion?.id} onQuestionFocus={id => {
                 setLastActiveQuestionIndex(getCurrentSectionGlobalIndex(id))
                 document.getElementById(`question-card-${id}`)?.scrollIntoView({ block: 'center', behavior: 'smooth' })
               }} />} right={renderRightPanel()} fillHeight className="h-full" />

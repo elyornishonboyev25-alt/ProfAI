@@ -1,4 +1,5 @@
 import { fullReadingTest } from '@/data/fullReadingTest'
+import { hasIncompleteListeningRecording } from '@/data/listeningContentIntegrity'
 import { fullReadingTest2 } from '@/data/fullReadingTest2'
 import { fullReadingTest3 } from '@/data/fullReadingTest3'
 import { fullReadingTest4 } from '@/data/fullReadingTest4'
@@ -133,6 +134,7 @@ export function buildReadingRoadmapFullTest(index: number): IELTSTest | null {
 }
 
 export function buildListeningDayTest(day: number): IELTSTest | null {
+  if (hasIncompleteListeningRecording(`ielts-listening-${day}`)) return null
   const seed = mockListeningTests.find(test => test.id === `ielts-listening-${day}`)
   if (!seed) return null
   const sectionIndex = (Math.max(1, day) - 1) % Math.min(3, seed.sections.length)
@@ -149,6 +151,7 @@ export function buildListeningDayTest(day: number): IELTSTest | null {
 }
 
 export function buildListeningFullTest(index: number): IELTSTest | null {
+  if (hasIncompleteListeningRecording(`ielts-listening-${index}`)) return null
   const base = mockListeningTests.find(test => test.id === `ielts-listening-${index}`)
   if (!base) return null
   return {

@@ -1,0 +1,105 @@
+{
+  "sectionId": "lt17-part2",
+  "title": "Training Courses for the Hospitality Industry",
+  "audioUrl": "/audio/ielts-listening/listening-full-test-17.mp3",
+  "audioSha256": "374bd5f847d50bbfb88c20369f95b7b569a4a3423cec83bb43211a48327dda4a",
+  "source": {
+    "label": "Engnovate · Hospitality training audioscript · checked against Test 17 audio",
+    "url": "https://engnovate.com/ielts-listening-tests/ielts-vol-2-academic-listening-test-9/"
+  },
+  "status": "verified",
+  "turns": [
+    {
+      "speaker": "John",
+      "text": "Morning, everyone. My name is John. I've worked in the hospitality industry for 20 years, here and all around the world. I've done it all: washing dishes in cafes, waiting tables, hotel work. I've been better at some of these roles than others, to be honest. But what I've always loved is the incredible variety of workmates I've had over the years. Today I want to introduce some of the training courses available here at the college. So, today's programme: this morning there'll be short presentations about different hospitality jobs. Then this afternoon there'll be workshops where you can explore these ideas in more detail. So, your first presentation is on restaurant service. Another session focuses on kitchen assistants, who help the cooks in the kitchen. This is a great way to learn cooking skills. There's an amazing number of traditional techniques to learn. You'd be surprised how many top chefs in expensive restaurants started out as a kitchen assistant. But be warned, kitchen assistants arrive at work first and leave last. So think hard about whether you can cope with the commitment. The session about porters, cleaners and dishwashers is a popular one. These positions are good for students, especially because they require no experience. Dishwashers have to work late into the evening. No surprises there. A porter's role is more important than many people realise, because guests' first impressions are formed by the staff they meet on arrival. Cleaners will usually be doing shift work, which may or may not suit you, depending on your situation. Another popular session looks at the role of the receptionist. This is a key role; you have to deal with every part of the hotel. So having reception work on your CV or resume is often a good way of moving your career forward in the long run. But having said that, they can be challenging, you know, dealing with people from all around the world. You have to already be good at working under a lot of pressure. You can't work out how to do it on the job. For any of these jobs, you will usually have an interview. So there's also a session on interview skills. Now, frankly, for the less skilled roles, the interview will be pretty quick. But for some of the jobs I've mentioned, the interview is just as important as it is in other types of employment. Basically, the key to coming across well is the same today as it was when I started 20 years ago. And the good thing is it's not too difficult to develop these skills with a little training and rehearsal.",
+      "evidence": [
+        {
+          "start": 263,
+          "end": 349,
+          "quote": "what I've always loved is the incredible variety of workmates I've had over the years.",
+          "questionIds": [
+            "lt17-q11"
+          ]
+        },
+        {
+          "start": 987,
+          "end": 1104,
+          "quote": "kitchen assistants arrive at work first and leave last. So think hard about whether you can cope with the commitment.",
+          "questionIds": [
+            "lt17-q12"
+          ]
+        },
+        {
+          "start": 1329,
+          "end": 1468,
+          "quote": "A porter's role is more important than many people realise, because guests' first impressions are formed by the staff they meet on arrival.",
+          "questionIds": [
+            "lt17-q13"
+          ]
+        },
+        {
+          "start": 1705,
+          "end": 1814,
+          "quote": "having reception work on your CV or resume is often a good way of moving your career forward in the long run.",
+          "questionIds": [
+            "lt17-q14"
+          ]
+        },
+        {
+          "start": 2446,
+          "end": 2530,
+          "quote": "it's not too difficult to develop these skills with a little training and rehearsal.",
+          "questionIds": [
+            "lt17-q15"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "John",
+      "text": "Okay, then, this afternoon we'll have the workshops. They will be held in various classrooms around the college. So if you have a look at your college plan, I'll tell you where they're going to be. Now, at the moment we're in the hall; you'll see it at the bottom of your plan. So if you want to go to the workshop on restaurant service, go out of the hall and turn right, walk along to the office, and it's the classroom immediately next door to that. For kitchen hands, when you come out of the hall, you'll see the square in front of you. Cross to the other side of this square, and you'll see a block of two classrooms. You want the one on the left. Now, porters, cleaners and dishwashers: you want to find a block of classrooms on the northern side of the college. There's a long block of classrooms, and you want the one at the eastern end. For the receptionist workshop, turn right out of the hall and go past the office, then head up north between the two sets of classrooms. You'll come to the first aid room on your left, and it's the classroom directly opposite that. For those of you who are wanting to brush up on your interview skills, there's an interview skills workshop. You'll see that on the western side of the square, there's a single large classroom. That's in there. Okay, now let's move on to look at",
+      "evidence": [
+        {
+          "start": 281,
+          "end": 452,
+          "quote": "if you want to go to the workshop on restaurant service, go out of the hall and turn right, walk along to the office, and it's the classroom immediately next door to that.",
+          "questionIds": [
+            "lt17-q16"
+          ]
+        },
+        {
+          "start": 453,
+          "end": 653,
+          "quote": "For kitchen hands, when you come out of the hall, you'll see the square in front of you. Cross to the other side of this square, and you'll see a block of two classrooms. You want the one on the left.",
+          "questionIds": [
+            "lt17-q17"
+          ]
+        },
+        {
+          "start": 659,
+          "end": 846,
+          "quote": "porters, cleaners and dishwashers: you want to find a block of classrooms on the northern side of the college. There's a long block of classrooms, and you want the one at the eastern end.",
+          "questionIds": [
+            "lt17-q18"
+          ]
+        },
+        {
+          "start": 847,
+          "end": 1078,
+          "quote": "For the receptionist workshop, turn right out of the hall and go past the office, then head up north between the two sets of classrooms. You'll come to the first aid room on your left, and it's the classroom directly opposite that.",
+          "questionIds": [
+            "lt17-q19"
+          ]
+        },
+        {
+          "start": 1079,
+          "end": 1289,
+          "quote": "For those of you who are wanting to brush up on your interview skills, there's an interview skills workshop. You'll see that on the western side of the square, there's a single large classroom. That's in there.",
+          "questionIds": [
+            "lt17-q20"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,6 +1,7 @@
 import type { IELTSTest, ListeningOption, Question, Section } from '../types/ieltsTypes'
 
-// Questions and answers supplied by the user; Q10 verified against Test 73.
+// Supplied questions and published key. Q10 is absent from the recording;
+// new attempts are held. See docs/LISTENING_CONTENT_REVIEW_2026-12-05.md.
 // Audio and source verification: docs/LISTENING_FULL_TEST_17_SOURCE.md.
 function q(number: number, type: Question['type'], text: string, correctAnswer: string, explanation: string, options?: string[]): Question {
   return { id: `lt17-q${number}`, number, type, text, correctAnswer, strictAnswerMatch: true, explanation, location: `Part ${Math.ceil(number / 10)}, Question ${number}`, options }
@@ -127,7 +128,7 @@ const part4: Section = {
   groups: [{ range: 'Questions 31 - 40', instruction: 'Complete the notes below. Write ONE WORD ONLY for each answer.', blocks: [
     { kind: 'title', text: 'Early Migration to America' },
     { kind: 'text', text: 'Humans migrated from Northern Asia to Alaska via a land bridge' },
-    { kind: 'text', text: 'The area consists of a dry grassland plain up to 2000 km²' },
+    { kind: 'text', text: 'The land bridge consisted of a dry grassland plain about 2,000 km wide' },
     { kind: 'note', segments: ['The winter is cold and long with strong winds but free from ', { blank: 31 }] },
     { kind: 'note', segments: ['The earliest group of humans followed ', { blank: 32 }, ' to Alaska'] },
     { kind: 'note', segments: ['Anthropologists found similar shaped ', { blank: 33 }, ' in people in Northern Asia and in North America'] },

@@ -45,10 +45,9 @@ export type FullMockEntry = {
   fullyReady: boolean
 }
 
-// Preserve catalog identities even when another skill has an unavailable slot.
+// Keep unavailable slots visible without shifting any original test numbers.
 const FULL_MOCK_INDICES = getIeltsFullTestCatalog('listening')
-  .filter(entry => isAvailableIeltsTrackTest('listening', entry.testId)
-    && getIeltsReadingUnifiedCatalog().some(reading => reading.index === entry.index)
+  .filter(entry => getIeltsReadingUnifiedCatalog().some(reading => reading.index === entry.index)
     && getWritingFullTestCatalog()[entry.index - 1]?.available
     && getIeltsSpeakingFullMockCatalog()[entry.index - 1]?.available)
   .map(entry => entry.index)

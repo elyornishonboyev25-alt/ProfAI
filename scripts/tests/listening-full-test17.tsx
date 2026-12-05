@@ -1,5 +1,7 @@
 import React, { act } from 'react'
 import { createRoot } from 'react-dom/client'
+import { MemoryRouter } from 'react-router-dom'
+import i18n from '../../src/i18n'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { createHash } from 'node:crypto'
@@ -8,9 +10,10 @@ import { listeningFullTest17 as test } from '../../src/data/listeningFullTest17'
 import { mockListeningTests } from '../../src/data/listeningPassages'
 import { getIeltsFullTestCatalog, isAvailableIeltsTrackTest } from '../../src/utils/ieltsTrackCatalog'
 import { evaluateReadingAnswers } from '../../src/utils/ieltsUtils'
+import { accountStorageFor } from '../../src/utils/accountStorage'
 import type { TestResult } from '../../src/types/ieltsTypes'
 
-// Supplied key, with the missing Q10 independently recovered from Test 73.
+// Published key only. The incomplete recording is held from new attempts.
 const key = [
   'CWX576884', '9 months', 'GO194KE', 'Middle St.', 'wood', 'water', 'switched off', 'engineer', 'Tuesday', 'post office',
   'C', 'A', 'A', 'C', 'B', 'J', 'C', 'B', 'E', 'F',
@@ -21,8 +24,9 @@ const perfect = Object.fromEntries(key.map((answer, index) => [`lt17-q${index + 
 const container = document.getElementById('root')!
 const delay = (ms: number) => act(async () => { await new Promise(resolve => setTimeout(resolve, ms)) })
 async function part(number: number) {
-  const tab = [...container.querySelectorAll('span')].find(element => element.textContent === `Part ${number}`)
-  assert.ok(tab)
+  const tab = container.querySelector<HTMLButtonElement>(`button[aria-label="Go to Part ${number}"]`)
+    ?? [...container.querySelectorAll('span')].find(element => element.textContent === `Part ${number}`)
+  assert.ok(tab, `Part ${number} navigation: ${[...container.querySelectorAll('button[aria-label]')].map(button => button.getAttribute('aria-label')).join(' | ')}`)
   await act(async () => tab.click())
 }
 async function click(label: string) {
@@ -41,10 +45,11 @@ function diagram() {
 }
 
 export async function run() {
+  await i18n.changeLanguage('en')
   assert.equal(getIeltsFullTestCatalog('listening')[16].testId, test.id)
-  assert.ok(isAvailableIeltsTrackTest('listening', test.id))
+  assert.equal(isAvailableIeltsTrackTest('listening', test.id), false, 'The recording omits the Q10 answer; new scored attempts are held')
   assert.equal(mockListeningTests.filter(item => item.id === test.id).length, 1)
-  assert.ok(!isAvailableIeltsTrackTest('listening', getIeltsFullTestCatalog('listening')[18].testId))
+  assert.equal(getIeltsFullTestCatalog('listening').some(entry => entry.index === 19), false)
   const audio = readFileSync(`public${test.continuousAudioUrl}`)
   assert.equal(audio.length, 23874861)
   assert.equal(createHash('sha256').update(audio).digest('hex'), '374bd5f847d50bbfb88c20369f95b7b569a4a3423cec83bb43211a48327dda4a')
@@ -56,18 +61,18 @@ export async function run() {
   }
   assert.equal(evaluateReadingAnswers(test.sections, { ...perfect, 'lt17-q1': 'CWX 576884', 'lt17-q2': 'nine months', 'lt17-q3': 'GO19 4KE', 'lt17-q4': 'Middle Street', 'lt17-q10': 'POST OFFICE' }).summary.correctAnswers, 40)
   assert.ok(test.sections.every(section => section.questions.every(q => q.explanation && q.location)))
-  console.log('PASS: slot 17, audio checksum, supplied answer key, recovered Q10, strict marking and variants')
+  console.log('PASS: held slot 17, audio checksum, published key, strict marking and saved-review variants')
 
   localStorage.clear()
   let submitted: TestResult | undefined
   let root = createRoot(container)
-  const render = () => root.render(<IELTSReadingInterface test={test} launchPreset={{ mode: 'practice' }} onComplete={result => { submitted = result }} onExit={() => {}} />)
+  const render = () => root.render(<MemoryRouter><IELTSReadingInterface test={test} launchPreset={{ mode: 'practice' }} onComplete={result => { submitted = result }} onExit={() => {}} /></MemoryRouter>)
   await act(async () => render())
   await delay(2400)
   const audioElement = container.querySelector('audio')!
   assert.equal(audioElement.getAttribute('src'), test.continuousAudioUrl)
   audioElement.currentTime = 135
-  assert.match(container.textContent!, /0\/40 answered/)
+  assert.match(container.textContent!, /0\/40/)
   for (let n = 1; n <= 4; n++) {
     if (n > 1) await part(n)
     if (n === 2) diagram()
@@ -79,23 +84,38 @@ export async function run() {
         assert.equal(choices.length, 3)
         await act(async () => choices[key[question.number - 1].charCodeAt(0) - 65].click())
       } else {
+        const mapLocation = container.querySelector<HTMLInputElement>(`input[data-map-location-input="${key[question.number - 1]}"]`)
+        if (mapLocation) {
+          await act(async () => {
+            Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, 'value')!.set!.call(mapLocation, String(question.number))
+            mapLocation.dispatchEvent(new window.Event('input', { bubbles: true }))
+          })
+          continue
+        }
+        const choice = container.querySelector<HTMLButtonElement>(`button[aria-label="Question ${question.number}, choose ${key[question.number - 1]}"]`)
+        if (choice) {
+          await act(async () => choice.click())
+          continue
+        }
         const input = container.querySelector(`input[placeholder="${question.number}"]`)
-        assert.ok(input)
+          ?? container.querySelector(`#question-card-${question.id} select`)
+        assert.ok(input, `Q${question.number} control missing: ${container.querySelector(`#question-card-${question.id}`)?.outerHTML.slice(0, 2400)}`)
         await act(async () => {
-          Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, 'value')!.set!.call(input, key[question.number - 1])
-          input.dispatchEvent(new window.Event('input', { bubbles: true }))
+          const prototype = input.tagName === 'SELECT' ? window.HTMLSelectElement.prototype : window.HTMLInputElement.prototype
+          Object.getOwnPropertyDescriptor(prototype, 'value')!.set!.call(input, key[question.number - 1])
+          input.dispatchEvent(new window.Event(input.tagName === 'SELECT' ? 'change' : 'input', { bubbles: true }))
         })
       }
     }
   }
-  assert.match(container.textContent!, /40\/40 answered/)
-  const saved = JSON.parse(localStorage.getItem(`ielts_test_session_${test.id}`)!).answers
+  assert.match(container.textContent!, /40\/40/)
+  const saved = JSON.parse(accountStorageFor('guest').getItem(`ielts_test_session_${test.id}`)!).answers
   assert.equal(evaluateReadingAnswers(test.sections, saved).summary.correctAnswers, 40)
   await part(2)
   diagram()
   await click('Submit')
   await click('Submit test')
-  await click('Check score')
+  if ([...container.querySelectorAll('button')].some(button => button.textContent?.trim() === 'Check score')) await click('Check score')
   await delay(3200)
   assert.ok(submitted)
   assert.equal(submitted.correctAnswers, 40)
@@ -104,7 +124,7 @@ export async function run() {
   await act(async () => root.unmount())
   root = createRoot(container)
   // JSON round-trip represents saved attempts reopened by Results/Analyze.
-  await act(async () => root.render(<IELTSReadingInterface test={JSON.parse(JSON.stringify(test))} reviewPayload={{ result: JSON.parse(JSON.stringify(submitted)), showCorrectAnswers: true }} onComplete={() => {}} onExit={() => {}} />))
+  await act(async () => root.render(<MemoryRouter><IELTSReadingInterface test={JSON.parse(JSON.stringify(test))} reviewPayload={{ result: JSON.parse(JSON.stringify(submitted)), showCorrectAnswers: true }} onComplete={() => {}} onExit={() => {}} /></MemoryRouter>))
   for (let n = 1; n <= 4; n++) {
     if (n > 1) await part(n)
     if (n === 2) diagram()

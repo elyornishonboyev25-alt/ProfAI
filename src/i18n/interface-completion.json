@@ -10457,5 +10457,13 @@
   "Questions {{value1}}": {
     "uz": "Savollar {{value1}}",
     "ru": "Вопросы {{value1}}"
-}
+},
+  "Test temporarily unavailable": {
+    "uz": "Test vaqtincha mavjud emas",
+    "ru": "Тест временно недоступен"
+  },
+  "This recording is incomplete. The test will reopen after the full audio is restored.": {
+    "uz": "Audio yozuv to‘liq emas. To‘liq audio tiklangach, test yana ochiladi.",
+    "ru": "Аудиозапись неполная. Тест откроется после восстановления полной записи."
+  }
 }

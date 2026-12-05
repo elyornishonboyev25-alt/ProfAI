@@ -1,6 +1,7 @@
 ﻿export type IeltsTrackType = 'reading' | 'listening'
 
 import { telegramListeningTests, telegramReadingTests } from '@/data/telegramIeltsPapers'
+import { hasIncompleteListeningRecording } from '@/data/listeningContentIntegrity'
 
 export type PassageDifficulty = 'Easy' | 'Medium' | 'Hard'
 
@@ -285,6 +286,7 @@ export function getIeltsReadingUnifiedCatalog(): IeltsReadingUnifiedEntry[] {
 
 export function isIeltsTrackCatalogTest(track: IeltsTrackType, testId: string): boolean {
   if (!testId) return false
+  if (track === 'listening' && hasIncompleteListeningRecording(testId)) return true
 
   if (track === 'reading' && getIeltsReadingUnifiedCatalog().some((entry) => entry.testId === testId)) {
     return true
@@ -298,6 +300,7 @@ export function isIeltsTrackCatalogTest(track: IeltsTrackType, testId: string): 
 
 export function isAvailableIeltsTrackTest(track: IeltsTrackType, testId: string): boolean {
   if (!testId) return false
+  if (track === 'listening' && hasIncompleteListeningRecording(testId)) return false
   // Keep the withdrawn paper resolvable for saved attempts, but never launch it.
   if (track === 'reading' && testId === 'reading-roadmap-full-10') return false
   return CURRENTLY_AVAILABLE_TRACK_TESTS[track].has(testId)

@@ -5,7 +5,7 @@ import { getFullMockCatalog, getFullMockById } from '../../src/utils/ieltsMockCa
 import { resolveIeltsTestById } from '../../src/utils/ieltsTestCatalog'
 import { getIeltsTestVocabulary } from '../../src/utils/ieltsTestVocabulary'
 import { evaluateReadingAnswers } from '../../src/utils/ieltsUtils'
-import { buildListeningDayTest } from '../../src/utils/generatedIeltsTests'
+import { buildListeningDayTest, buildListeningFullTest } from '../../src/utils/generatedIeltsTests'
 import { getCatalogMockResults } from '../../src/utils/ieltsCatalogResults'
 import { accountStorageFor } from '../../src/utils/accountStorage'
 
@@ -26,6 +26,18 @@ export async function run() {
   assert.equal(getFullMockCatalog().length, 34)
   assert.equal(getFullMockById('full-mock-19'), null)
   assert.equal(buildListeningDayTest(19), null)
+  assert.ok(catalog.some(entry => entry.index === 17), 'An incomplete recording keeps its original catalog slot')
+  for (const id of ['ielts-listening-17', 'listening-full-17', 'listening-day-17']) assert.equal(isAvailableIeltsTrackTest('listening', id), false)
+  assert.equal(buildListeningDayTest(17), null)
+  assert.equal(buildListeningFullTest(17), null)
+  const heldMock = getFullMockById('full-mock-17')!
+  assert.equal(heldMock.sections[0].available, false)
+  assert.equal(heldMock.sections[0].launchPath, null)
+  const test17 = resolveIeltsTestById('ielts-listening-17')!
+  const old17 = JSON.parse(JSON.stringify(test17))
+  old17.sections[3].groups[0].blocks.find((block: { text?: string }) => block.text?.includes('2,000 km wide')).text = 'The area consists of a dry grassland plain up to 2000 km²'
+  const reviewed17 = resolveIeltsTestById(test17.id, { answers: { 'lt17-q31': 'ice' }, detailedBreakdown: { paperSnapshot: old17 } })!
+  assert.ok(reviewed17.sections[3].groups?.[0].blocks.some(block => block.kind === 'text' && block.text.includes('2,000 km wide')), 'Saved Analyze repairs the incorrect area unit without changing question identity')
   assert.equal(buildListeningDayTest(20)?.sections[0].id, mockListeningTests.find(test => test.id === 'ielts-listening-20')?.sections[1].id)
   const storage = accountStorageFor('listening-retirement-test')
   storage.setItem('smarttest:full-mock-results:v1', JSON.stringify({

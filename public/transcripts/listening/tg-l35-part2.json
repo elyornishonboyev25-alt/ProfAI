@@ -1,0 +1,99 @@
+{
+  "sectionId": "tg-l35-part2",
+  "title": "Weekend Dancing Course",
+  "audioUrl": "/audio/ielts-listening/telegram-16539.mp3",
+  "audioSha256": "afaa3139f7b63ac6e12c04f432be235a41fa80af38fd63719949d226e7b83f7e",
+  "source": {
+    "label": "MockOnline · Test 113 · Audioscript checked against the original recording",
+    "url": "https://mockonline.uz/listening/99df0c20-28f7-4877-80eb-006118b18ef0"
+  },
+  "status": "verified",
+  "turns": [
+    {
+      "speaker": "Organiser",
+      "text": "Hello everyone and welcome to this weekend dancing course. Nice that you're here safely. Since you've all just arrived, I'd like to tell you firstly a bit about today's programme and secondly how to get around this community centre.\n\nFirstly, straight after this talk you'll go off to the office where you should check in at the registration desk. Make sure you're wearing the name tags that we posted you out in the mail last week. The staff there will give you each a cloth bag as a little present from us to keep your dancing shoes in for the weekend. Other things useful to take to class each day will be a bottle of water, hopefully you've all brought one with you, and a towel for your face if it's hot and you feel you need one. Also at registration you can pick up a list for the level class that you're in so you can start learning people's names.\n\nAfter checking in, this first afternoon is free for everyone. You could use this time to start thinking about your costumes for the final show, but we won't be making them until tomorrow. For those of you who are interested, there's a lecture this afternoon in the main hall on the history of dance, or you could practise for Sunday's concert in the music room. There is also an informal gathering planned for tonight consisting of mainly easy dances where you can get to know each other. The tests of different levels won't be held until the final afternoon, so there's no need to worry about those yet.\n\nNow, I said I would tell you how to find your way around the community centre. Well, we're standing at the south end of the site. I'll tell you where the bathrooms are first. That's the most important thing. Walk straight ahead from here past this first big block on your left and you'll find the bathrooms on your left just after it.\n\nNow, equally important, of course, is where you'll sleep. So the bunkrooms are just here on our left. You can see them beside where we're standing now.\n\nNow, we also have a games room where you can entertain yourself during your free time. Well, you'll get there if you go straight ahead from where we're standing now, take the first turning right and carry on to the second building. It's on your right just before the bike racks. Games and books are in the cupboard there and there's a ping pong table, air hockey, things like that. Good for a rainy day.\n\nOK, what else? The hall is where we'll be for class photos. You can find that in the middle of the site just south of the music room. The medical room, in case any of you get injured while you're dancing, can be found in the centre of the site also. Go straight on from here past two pathways and it's on your right beside the music room. The nurse there is very good with sports injuries, so don't hesitate to visit her if you need to.\n\nAny questions? Oh yes, the reception office, of course. You'll need to go over there after this talk to register. That's quite a long walk away from here. Go straight ahead and take the third turning on your right, then you will find that the office is the second building on your left. The staff there are very friendly and if you have any problems during the weekend, go to see them and they'll help you out.",
+      "evidence": [
+        {
+          "start": 433,
+          "end": 554,
+          "quote": "The staff there will give you each a cloth bag as a little present from us to keep your dancing shoes in for the weekend.",
+          "questionIds": [
+            "tg-l35-q11"
+          ]
+        },
+        {
+          "start": 736,
+          "end": 856,
+          "quote": "Also at registration you can pick up a list for the level class that you're in so you can start learning people's names.",
+          "questionIds": [
+            "tg-l35-q11"
+          ]
+        },
+        {
+          "start": 1083,
+          "end": 1156,
+          "quote": "there's a lecture this afternoon in the main hall on the history of dance",
+          "questionIds": [
+            "tg-l35-q13"
+          ]
+        },
+        {
+          "start": 1220,
+          "end": 1346,
+          "quote": "There is also an informal gathering planned for tonight consisting of mainly easy dances where you can get to know each other.",
+          "questionIds": [
+            "tg-l35-q13"
+          ]
+        },
+        {
+          "start": 1672,
+          "end": 1798,
+          "quote": "Walk straight ahead from here past this first big block on your left and you'll find the bathrooms on your left just after it.",
+          "questionIds": [
+            "tg-l35-q15"
+          ]
+        },
+        {
+          "start": 1861,
+          "end": 1951,
+          "quote": "the bunkrooms are just here on our left. You can see them beside where we're standing now.",
+          "questionIds": [
+            "tg-l35-q16"
+          ]
+        },
+        {
+          "start": 2046,
+          "end": 2231,
+          "quote": "you'll get there if you go straight ahead from where we're standing now, take the first turning right and carry on to the second building. It's on your right just before the bike racks.",
+          "questionIds": [
+            "tg-l35-q17"
+          ]
+        },
+        {
+          "start": 2373,
+          "end": 2491,
+          "quote": "The hall is where we'll be for class photos. You can find that in the middle of the site just south of the music room.",
+          "questionIds": [
+            "tg-l35-q18"
+          ]
+        },
+        {
+          "start": 2608,
+          "end": 2696,
+          "quote": "Go straight on from here past two pathways and it's on your right beside the music room.",
+          "questionIds": [
+            "tg-l35-q19"
+          ]
+        },
+        {
+          "start": 2951,
+          "end": 3082,
+          "quote": "Go straight ahead and take the third turning on your right, then you will find that the office is the second building on your left.",
+          "questionIds": [
+            "tg-l35-q20"
+          ]
+        }
+      ]
+    }
+  ]
+}

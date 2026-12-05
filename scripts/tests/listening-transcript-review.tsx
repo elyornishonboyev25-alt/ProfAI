@@ -22,6 +22,7 @@ export async function run() {
   assert.equal(validListeningTranscript(transcript, section), true)
   assert.equal(validListeningTranscript({ ...transcript, status: 'unverified-draft' }, section), false)
   assert.equal(validListeningTranscript({ ...transcript, audioUrl: '/another-recording.mp3' }, section), false)
+  assert.equal(validListeningTranscript({ ...transcript, audioUrl: undefined }, { ...section, audioUrl: undefined }), false, 'A transcript needs an explicit recording identity')
   assert.equal(validListeningTranscript({ ...transcript, turns: [null] }, section), false)
   const corrupt = JSON.parse(JSON.stringify(transcript))
   corrupt.turns[0].evidence[0].quote = 'An invented answer'
@@ -62,6 +63,13 @@ export async function run() {
     assert.equal(await loadListeningTranscript({ ...section, audioUrl: '/different-recording.mp3' }), null, 'A cached section cannot leak the transcript for a different recording')
     await act(async () => root.render(<MemoryRouter key="practice"><IELTSReadingInterface test={test} onExit={() => {}} onComplete={() => {}} /></MemoryRouter>))
     assert.equal(host.querySelector('.listening-transcript'), null, 'A running or unopened test never reveals a transcript')
+
+    const continuousSection = { ...section, id: 'continuous-transcript-part', audioUrl: undefined }
+    const continuousTest = { ...test, id: 'continuous-transcript-test', sections: [continuousSection], continuousAudioUrl: section.audioUrl }
+    globalThis.fetch = (async () => ({ ok: true, json: async () => ({ ...transcript, sectionId: continuousSection.id }) })) as typeof fetch
+    await act(async () => root.render(<MemoryRouter key="continuous"><IELTSReadingInterface test={continuousTest} reviewPayload={{ result: { ...result, testId: continuousTest.id, detailedBreakdown: { activeSectionIds: [continuousSection.id] } }, showCorrectAnswers: true }} onExit={() => {}} onComplete={() => {}} /></MemoryRouter>))
+    await settle()
+    assert.equal(host.querySelector('.listening-transcript mark')?.textContent, 'Market', 'A full recording supplies audio identity to sections without individual audio URLs')
 
     const paired = test.sections[1]
     const pairedId = paired.questions[0].id

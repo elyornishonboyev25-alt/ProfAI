@@ -8,7 +8,7 @@ export function validListeningTranscript(value: unknown, section: Section): valu
   if (!value || typeof value !== 'object') return false
   const transcript = value as ListeningTranscript
   if (transcript.status !== 'verified' || transcript.sectionId !== section.id
-    || transcript.audioUrl !== section.audioUrl
+    || typeof transcript.audioUrl !== 'string' || !transcript.audioUrl.trim() || transcript.audioUrl !== section.audioUrl
     || !/^[a-f0-9]{64}$/.test(transcript.audioSha256) || typeof transcript.source?.label !== 'string'
     || !transcript.source.label.trim() || (transcript.source.url !== undefined && !/^https:\/\//.test(transcript.source.url))
     || !Array.isArray(transcript.turns) || !transcript.turns.length) return false

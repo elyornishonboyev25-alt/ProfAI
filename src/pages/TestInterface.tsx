@@ -1,4 +1,5 @@
 import { useCopy } from '@/i18n/interface'
+import { hasIncompleteListeningRecording } from '@/data/listeningContentIntegrity'
 import AttemptEntryBoundary from '@/components/tests/AttemptEntryBoundary'
 import { testReturnPath } from '@/utils/testNavigation'
 import { accountStorageFor } from '@/utils/accountStorage'
@@ -307,9 +308,11 @@ function TestInterfaceContent() {
           <span className="mx-auto inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-amber-100 text-amber-700">
             <Clock3 className="h-7 w-7" />
           </span>
-          <h1 className="mt-4 text-3xl font-black text-slate-900">{label} <UiText text={"Test Coming Soon"} /></h1>
+          <h1 className="mt-4 text-3xl font-black text-slate-900">{label} <UiText text={type === 'listening' && hasIncompleteListeningRecording(id ?? '') ? 'Test temporarily unavailable' : 'Test Coming Soon'} /></h1>
           <p className="mt-2 text-sm text-slate-600">
-            <UiText text="This test is currently in preview mode. Choose an available test from the catalog." />
+            {type === 'listening' && hasIncompleteListeningRecording(id ?? '')
+              ? <UiText text="This recording is incomplete. The test will reopen after the full audio is restored." />
+              : <UiText text="This test is currently in preview mode. Choose an available test from the catalog." />}
           </p>
           <div className="mt-5 flex flex-wrap justify-center gap-2">
             <button

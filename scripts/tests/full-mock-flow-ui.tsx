@@ -77,8 +77,13 @@ export async function run() {
     useAuthStore.getState().setSession({ user: { id: 'mock-flow-qa', fullName: 'QA', email: 'qa@example.test', role: 'USER', premium: true, xp: 0, level: 1, currentStreak: 0, onboardingCompleted: true }, accessToken: 'local-qa', refreshToken: 'local-qa' })
     const catalog = getFullMockCatalog()
     assert.equal(catalog.length, 34)
-    assert.equal(catalog.filter(mock => mock.fullyReady).length, 33)
+    assert.equal(catalog.filter(mock => mock.fullyReady).length, 32)
     for (const mock of catalog) {
+      if (mock.index === 17) {
+        assert.equal(mock.fullyReady, false, 'incomplete Listening recording cannot form a runnable full mock')
+        assert.equal(mock.sections.find(section => section.key === 'listening')!.available, false)
+        continue
+      }
       if (mock.index === 10) {
         assert.equal(mock.fullyReady, false, 'withdrawn Reading paper cannot form a runnable full mock')
         assert.equal(mock.sections.find(section => section.key === 'reading')!.available, false)

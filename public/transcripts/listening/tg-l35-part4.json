@@ -1,0 +1,99 @@
+{
+  "sectionId": "tg-l35-part4",
+  "title": "Canadian Maple Syrup",
+  "audioUrl": "/audio/ielts-listening/telegram-16539.mp3",
+  "audioSha256": "afaa3139f7b63ac6e12c04f432be235a41fa80af38fd63719949d226e7b83f7e",
+  "source": {
+    "label": "MockOnline · Test 113 · Audioscript checked against the original recording",
+    "url": "https://mockonline.uz/listening/99df0c20-28f7-4877-80eb-006118b18ef0"
+  },
+  "status": "verified",
+  "turns": [
+    {
+      "speaker": "Lecturer",
+      "text": "Maple syrup can be described as very sweet. Canadians pour it generously over things like pancakes for breakfast. The syrup is produced from the maple tree, and it actually comes from the tree's sap, which is the watery substance that comes out of the trunk of the tree when this is cut. In order for enough sap to be produced, very special climate conditions are needed. In spring, the temperatures need to drop to well below zero at night, but then they need to rise sharply during the day, so they're hugely different over a 24-hour period. And that's exactly what happens in northeastern Canada every spring.\n\nThe indigenous peoples of North America, known as the First Nations, discovered the maple secret long before the Europeans arrived. Early folk stories say it was first discovered by a chief who threw his tomahawk, which is similar to an axe, into the trunk of a tree. Clear sap started to run from the cut. His wife used this sap to boil meat, and the heat turned it into a sweet syrup, which they found delicious.\n\nWhether or not that story is true, we do know that the maple tree was very important to First Nations peoples for hundreds of years. Collecting the sap each spring became a tradition among them. Whole families would migrate to the areas where the maple trees grew and set up camp there. They collected the sap from the trees using buckets. Then they needed to concentrate the sap, removing some of the water from it to create syrup. They had two ways of doing this. One way was to drop hot stones from a fire into the buckets to create steam. If repeated often enough, this would eventually concentrate the syrup. Another method that they used to concentrate the syrup was to leave the sap outside overnight, exposed to freezing temperatures. This would mean that a thick layer of ice would form on top, which could be discarded, leaving the sugary sap below. Again, this process could be repeated over several days, and eventually a sweet brown syrup was produced.\n\nThe First Nations people had various uses for the sap and syrup. They drank the sap fresh from the tree as a tonic, knowing that it was an important source of energy. But for the most part, they reduced the syrup further and then cooled it so that it crystallised into sugar. This was easy to carry and kept indefinitely.\n\nEuropean settlers who arrived in Canada began to learn about the syrup from First Nations peoples and further expanded its uses. For example, they incorporated it into medicine of different kinds. They also discovered that by adding yeast to the sap, they could make a maple drink. And by throwing the hot syrup into the snow, they could make a toffee-like candy. But, like the First Nations, they turned most of their sap into maple sugar. For most people, it was the only type of sugar they could afford, since the only alternative was the sugar imported from the Caribbean, which was made from sugar cane, and this was very expensive. However, after 1880, the Canadian government decided to stop charging tax on Caribbean sugar, and this made it much cheaper. That meant it was no longer cost-effective to produce maple sugar, and so syrup-making became the only viable industry remaining for Canadians, and that's what we've been doing ever since.\n\nAt present, maple syrup is enjoying a boom. In the last two decades, production has doubled in Canada. However, serious threats remain. Like any agricultural product, the harvest is subject to such things as major storms or the arrival of invasive insects, both of which have happened, and these could destroy everything. It is predicted with some certainty that, in the longer term, climate change will also have an adverse effect on the sap run.\n\nThen there are the social factors. Producing maple syrup is a very labour-intensive process, making it an expensive purchase. And of equal concern is the fact that nowadays there's a lot of competition from cheaper, artificially flavoured brands. Furthermore, we're at a time when obesity is a major issue, making a product that is 67% sugar increasingly difficult to sell.\n\nNevertheless, there are reasons to be optimistic. Producers are developing markets abroad. Our syrup is currently being exported to over 50 countries. Back here at home, chefs use it enthusiastically. It's certainly high in calories, but it also contains proteins, minerals and antioxidants. As such, it is still relatively healthy when you compare it with sugar or corn syrup.\n\nCanadians are proud of maple syrup and its deep roots in our history and geography. However, the primary reason for maple syrup's success around the world remains its taste. There's nothing quite like it.",
+      "evidence": [
+        {
+          "start": 372,
+          "end": 543,
+          "quote": "In spring, the temperatures need to drop to well below zero at night, but then they need to rise sharply during the day, so they're hugely different over a 24-hour period.",
+          "questionIds": [
+            "tg-l35-q31"
+          ]
+        },
+        {
+          "start": 921,
+          "end": 999,
+          "quote": "His wife used this sap to boil meat, and the heat turned it into a sweet syrup",
+          "questionIds": [
+            "tg-l35-q32"
+          ]
+        },
+        {
+          "start": 1163,
+          "end": 1224,
+          "quote": "Collecting the sap each spring became a tradition among them.",
+          "questionIds": [
+            "tg-l35-q33"
+          ]
+        },
+        {
+          "start": 1496,
+          "end": 1572,
+          "quote": "One way was to drop hot stones from a fire into the buckets to create steam.",
+          "questionIds": [
+            "tg-l35-q34"
+          ]
+        },
+        {
+          "start": 1794,
+          "end": 1889,
+          "quote": "a thick layer of ice would form on top, which could be discarded, leaving the sugary sap below.",
+          "questionIds": [
+            "tg-l35-q35"
+          ]
+        },
+        {
+          "start": 2462,
+          "end": 2516,
+          "quote": "they incorporated it into medicine of different kinds.",
+          "questionIds": [
+            "tg-l35-q36"
+          ]
+        },
+        {
+          "start": 2967,
+          "end": 3082,
+          "quote": "after 1880, the Canadian government decided to stop charging tax on Caribbean sugar, and this made it much cheaper.",
+          "questionIds": [
+            "tg-l35-q37"
+          ]
+        },
+        {
+          "start": 3440,
+          "end": 3528,
+          "quote": "the harvest is subject to such things as major storms or the arrival of invasive insects",
+          "questionIds": [
+            "tg-l35-q38"
+          ]
+        },
+        {
+          "start": 3895,
+          "end": 3968,
+          "quote": "there's a lot of competition from cheaper, artificially flavoured brands.",
+          "questionIds": [
+            "tg-l35-q39"
+          ]
+        },
+        {
+          "start": 4398,
+          "end": 4474,
+          "quote": "it is still relatively healthy when you compare it with sugar or corn syrup.",
+          "questionIds": [
+            "tg-l35-q40"
+          ]
+        }
+      ]
+    }
+  ]
+}

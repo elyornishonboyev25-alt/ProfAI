@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { useCopy } from '@/i18n/interface'
 import type { Section } from '@/types/ieltsTypes'
 import type { ListeningTranscript } from '@/types/listeningTranscript'
@@ -7,18 +7,19 @@ import { formatCorrectAnswer } from '@/utils/readingReview'
 import { getQuestionSlotCount } from '@/utils/ieltsQuestionSlots'
 import '@/styles/listening-transcript.css'
 
-type Props = { section: Section; focusedQuestionId?: string; onQuestionFocus?: (questionId: string) => void }
+type Props = { section: Section; audioUrl?: string; focusedQuestionId?: string; onQuestionFocus?: (questionId: string) => void }
 
-export default function ListeningTranscriptPane({ section, focusedQuestionId, onQuestionFocus }: Props) {
+export default function ListeningTranscriptPane({ section, audioUrl, focusedQuestionId, onQuestionFocus }: Props) {
   const { c } = useCopy()
+  const recordingSection = useMemo(() => audioUrl ? { ...section, audioUrl } : section, [section, audioUrl])
   const [loaded, setLoaded] = useState<{ sectionId: string; audioUrl: string | undefined; transcript: ListeningTranscript | null } | null>(null)
   const pane = useRef<HTMLElement>(null)
   useEffect(() => {
     let active = true
-    void loadListeningTranscript(section).then(transcript => { if (active) setLoaded({ sectionId: section.id, audioUrl: section.audioUrl, transcript }) })
+    void loadListeningTranscript(recordingSection).then(transcript => { if (active) setLoaded({ sectionId: recordingSection.id, audioUrl: recordingSection.audioUrl, transcript }) })
     return () => { active = false }
-  }, [section])
-  const current = loaded?.sectionId === section.id && loaded.audioUrl === section.audioUrl ? loaded : null
+  }, [recordingSection])
+  const current = loaded?.sectionId === section.id && loaded.audioUrl === recordingSection.audioUrl ? loaded : null
   const questions = new Map(section.questions.map(question => [question.id, question]))
   useEffect(() => {
     if (!focusedQuestionId) return

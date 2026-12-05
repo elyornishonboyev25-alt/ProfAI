@@ -1,0 +1,216 @@
+{
+  "sectionId": "tg-l35-part1",
+  "title": "Asia-Pacific Tours Activity Holidays",
+  "audioUrl": "/audio/ielts-listening/telegram-16539.mp3",
+  "audioSha256": "afaa3139f7b63ac6e12c04f432be235a41fa80af38fd63719949d226e7b83f7e",
+  "source": {
+    "label": "MockOnline · Test 113 · Audioscript checked against the original recording",
+    "url": "https://mockonline.uz/listening/99df0c20-28f7-4877-80eb-006118b18ef0"
+  },
+  "status": "verified",
+  "turns": [
+    {
+      "speaker": "Agent",
+      "text": "Asia Pacific Tours, can I help you?",
+      "evidence": []
+    },
+    {
+      "speaker": "Caller",
+      "text": "Yes, I've been looking at your website, and I'd like some more information about your activity holidays.",
+      "evidence": []
+    },
+    {
+      "speaker": "Agent",
+      "text": "Certainly. You know, of course, the prices of the tours include stays in three-star hotels, and they include airfares.",
+      "evidence": []
+    },
+    {
+      "speaker": "Caller",
+      "text": "Great. What about your tour of Vietnam? My sister went there last year and loved it.",
+      "evidence": []
+    },
+    {
+      "speaker": "Agent",
+      "text": "Yes, it's a really beautiful place, and probably our fastest-growing destination. Now that package includes several opportunities to take courses.",
+      "evidence": []
+    },
+    {
+      "speaker": "Caller",
+      "text": "Don't you have a cookery course of some kind?",
+      "evidence": []
+    },
+    {
+      "speaker": "Agent",
+      "text": "We certainly do. If you love eating out in Vietnam like most people do, and want to know how to prepare a meal, you can learn how from a master in a five-star hotel. On another day, you have a choice of two activities. The first is instruction in diving in the South China Sea. Not a certificate course, but just an introduction. Most people think it's wonderful. Or, if you want to stay dry, but still want some exercise, you can spend the day on a trek through the jungle near the beach. It's not difficult, and everyone seems to enjoy it.",
+      "evidence": [
+        {
+          "start": 219,
+          "end": 277,
+          "quote": "The first is instruction in diving in the South China Sea.",
+          "questionIds": [
+            "tg-l35-q1"
+          ]
+        },
+        {
+          "start": 423,
+          "end": 489,
+          "quote": "you can spend the day on a trek through the jungle near the beach.",
+          "questionIds": [
+            "tg-l35-q2"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Caller",
+      "text": "Anything cultural on offer?",
+      "evidence": []
+    },
+    {
+      "speaker": "Agent",
+      "text": "We used to take people to a Vietnamese opera, but that didn't prove so popular. So now we include a dance show, and our clients all rave about that. They say the colours are just magnificent.",
+      "evidence": [
+        {
+          "start": 80,
+          "end": 110,
+          "quote": "So now we include a dance show",
+          "questionIds": [
+            "tg-l35-q3"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Caller",
+      "text": "What's the cost?",
+      "evidence": []
+    },
+    {
+      "speaker": "Agent",
+      "text": "I've just noticed it's now a special price. The holiday used to be £1,600, but it's just been reduced to £1,450, so you do save quite a bit, and as I said, it seems to be our up-and-coming tour.",
+      "evidence": [
+        {
+          "start": 79,
+          "end": 111,
+          "quote": "it's just been reduced to £1,450",
+          "questionIds": [
+            "tg-l35-q4"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Caller",
+      "text": "Well, let's see. Perhaps you could tell me a little about the Hong Kong tour. I notice it includes a walk in the hills of one of their country parks, where you have the chance to see birds of all sorts.",
+      "evidence": [
+        {
+          "start": 99,
+          "end": 202,
+          "quote": "a walk in the hills of one of their country parks, where you have the chance to see birds of all sorts.",
+          "questionIds": [
+            "tg-l35-q5"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Agent",
+      "text": "Yes, that's a very popular activity. People don't realise that Hong Kong isn't just a crowded city. That's a half-day activity, and you go with a trained escort, and it includes dinner in a monastery where you end your day. And then we wouldn't want you to miss out altogether on shopping, so there's another day when we take you round an electronics factory. Now, that might sound like an odd thing to do, but it's actually really fascinating, and not like your usual ceramics factory. And you can buy their products there quite cheaply. Now, the whole Hong Kong package is just £1,320 per person.",
+      "evidence": [
+        {
+          "start": 166,
+          "end": 223,
+          "quote": "it includes dinner in a monastery where you end your day.",
+          "questionIds": [
+            "tg-l35-q6"
+          ]
+        },
+        {
+          "start": 318,
+          "end": 359,
+          "quote": "we take you round an electronics factory.",
+          "questionIds": [
+            "tg-l35-q7"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Caller",
+      "text": "Sounds interesting.",
+      "evidence": []
+    },
+    {
+      "speaker": "Caller",
+      "text": "But let me find out about one more place. I've always wanted to go to Korea, but not on this trip. And I've been to Thailand, which I loved, but what about your Japan package?",
+      "evidence": [
+        {
+          "start": 145,
+          "end": 175,
+          "quote": "what about your Japan package?",
+          "questionIds": [
+            "tg-l35-q8"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Agent",
+      "text": "Good choice. Well, that tour includes a terrific trip to a museum of traditional costume. The exhibits are gorgeous. They've got an absolutely priceless collection.",
+      "evidence": [
+        {
+          "start": 19,
+          "end": 89,
+          "quote": "that tour includes a terrific trip to a museum of traditional costume.",
+          "questionIds": [
+            "tg-l35-q9"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Caller",
+      "text": "And I think the website says you take your clients to a market, don't you? A crafts market, I think.",
+      "evidence": []
+    },
+    {
+      "speaker": "Agent",
+      "text": "Well, we do go to a market, but it's one that sells fish, and it's one of the largest in the world. And you have the chance to sample the wares in a little restaurant nearby. We also give you plenty of free time to wander around the city with our guides if you want.",
+      "evidence": [
+        {
+          "start": 0,
+          "end": 56,
+          "quote": "Well, we do go to a market, but it's one that sells fish",
+          "questionIds": [
+            "tg-l35-q10"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Caller",
+      "text": "And what's the cost of all that?",
+      "evidence": []
+    },
+    {
+      "speaker": "Agent",
+      "text": "£1,800.",
+      "evidence": []
+    },
+    {
+      "speaker": "Caller",
+      "text": "Well, you've been ever so helpful. I've noted all the details down, and I'll get back to you when I've made up my mind.",
+      "evidence": []
+    },
+    {
+      "speaker": "Agent",
+      "text": "If we can give you any more help, do ring back.",
+      "evidence": []
+    },
+    {
+      "speaker": "Caller",
+      "text": "Thanks, I will.",
+      "evidence": []
+    }
+  ]
+}

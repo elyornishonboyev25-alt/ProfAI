@@ -73,6 +73,8 @@ Word counts include source introductory/glossary material. Paragraph boundaries 
 
 Canonical source repairs refresh known Reading snapshots by stable section/question IDs. Existing submitted answers remain intact. Complete papers return in canonical order; partial reviews retain their selected sections. Known obsolete keys trigger regrading through the existing history/full-mock mechanisms.
 
+Vocabulary excerpts for restored passages were also refreshed from the actual source sentences. Twenty-two terms inherited from adapted text/question summaries were replaced with existing reviewed lexicon terms present in the passage; Test 16's vocabulary parts follow the repaired order. Original imported answer fixtures retain their historical keys with separately documented, sourced accepted corrections.
+
 `node scripts/validate-reading-bank.mjs` now also runs the content-integrity guard. It verifies all catalog references, all active papers' 40 slots, the 13 transcription checksums, restored order, retired Test 10, diagrams, corrected keys and saved-paper restoration. UI and browser validation results are recorded with the release handoff.
 
 Release checks passed: TypeScript, Vite production build, Reading bank/content guard, paired Reading/Listening 23–30 source-key/audio integrity checks, 147 rendered passage layouts with 1,882 saved question cards, practice/simulation persistence, saved-review/history/full-mock regrading, and interface translations. Edge browser checks at 1366px and 390px verified both source diagrams, flowchart/timeline controls, answer persistence after reload, read-only review and Test 16's visible question cards. Diagram screenshots were also visually compared with the scans.

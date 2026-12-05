@@ -108,6 +108,34 @@
       "url": "https://audio.jukehost.co.uk/01a11514-0263-72ce-80fc-db8171718519",
       "bytes": 28934121,
       "sha256": "63f2319c2b4fe4eb6501a343c586043556a798cc04eccb0d4b7b9abdc39134d2"
+    },
+    "acceptedAnswerCorrections": {
+      "reading": {
+        "2": {
+          "accepted": [
+            "NOT GIVEN"
+          ],
+          "reason": "The passage records use and a tributary offering in Mexico; it does not state where extraction took place.",
+          "source": "https://www.nextbandielts.com/ielts-reading-answers/rubber"
+        },
+        "5": {
+          "accepted": [
+            "NOT GIVEN"
+          ],
+          "reason": "The original text never says whether vulcanisation was discovered by accident.",
+          "source": "https://engnovate.com/ielts-reading-answers/rubber/"
+        },
+        "12": {
+          "accepted": [
+            "first pneumatic tyre",
+            "pneumatic tyre",
+            "pneumatic tire",
+            "first pneumatic tire"
+          ],
+          "reason": "All are source-supported tyre/tire spelling and optional first variants within the three-word limit.",
+          "source": "https://www.nextbandielts.com/ielts-reading-answers/rubber"
+        }
+      }
     }
   },
   {

@@ -68,11 +68,11 @@ for (const [offset, source] of evidence.entries()) {
       dom.window.close()
       for (const question of section.questions) {
         if (Array.isArray(question.correctAnswer)) {
-          const original = question.correctAnswer.map((_, i) => sourceAnswer(source.answers[kind][question.number + i]))
+          const original = question.correctAnswer.map((_, i) => sourceAnswer(source.acceptedAnswerCorrections?.[kind]?.[question.number + i]?.accepted ?? source.answers[kind][question.number + i]))
           assert.deepEqual(question.correctAnswer.map(normalize), original.map(normalize))
           answers[question.id] = original
         } else {
-          const expected = source.answers[kind][question.number]
+          const expected = source.acceptedAnswerCorrections?.[kind]?.[question.number]?.accepted ?? source.answers[kind][question.number]
           assert.deepEqual(question.correctAnswer.split(' / ').map(normalize), (Array.isArray(expected) ? expected : [expected]).map(normalize))
           answers[question.id] = sourceAnswer(expected)
         }

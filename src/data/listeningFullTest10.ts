@@ -1,6 +1,8 @@
 import type { IELTSTest, ListeningOption, Question, Section } from '../types/ieltsTypes'
 
-const AUDIO_URL = '/audio/ielts-listening/listening-full-test-10.mp3'
+// The original assembled file played Parts 4, 3, 2, 1. This recording preserves
+// the original speech frames in question order and removes the unrelated dye intro.
+const AUDIO_URL = '/audio/ielts-listening/listening-full-test-10-ordered.mp3'
 
 function q(number: number, type: Question['type'], text: string, correctAnswer: string, options?: string[]): Question {
   return { id: `lt10-q${number}`, number, type, text, correctAnswer, options }

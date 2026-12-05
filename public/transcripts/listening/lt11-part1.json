@@ -1,0 +1,288 @@
+{
+  "sectionId": "lt11-part1",
+  "title": "Ohope Holiday Park: Accommodation",
+  "audioUrl": "/audio/ielts-listening/listening-full-test-11.mp3",
+  "audioSha256": "d14c1bea2d40edff094e7292c2e444ef30b5dd9dd86ea3abfca91272a23f1cd1",
+  "source": {
+    "label": "DOL · audioscript and speaker turns checked against the existing recording",
+    "url": "https://tuhoc.dolenglish.vn/ohope-holiday-park-accommodation-de"
+  },
+  "status": "verified",
+  "turns": [
+    {
+      "speaker": "Holiday park staff",
+      "text": "Good morning, Ohope Holiday Park.",
+      "evidence": []
+    },
+    {
+      "speaker": "Customer",
+      "text": "Oh, hello. We're planning on coming to Ohope for a couple of weeks during the summer holidays, and some friends of mine recommended your holiday park, particularly the wooden cabins you have.",
+      "evidence": []
+    },
+    {
+      "speaker": "Holiday park staff",
+      "text": "That's good to hear. Well, we have different types of cabin available.",
+      "evidence": []
+    },
+    {
+      "speaker": "Customer",
+      "text": "Can you tell me about the most basic type?",
+      "evidence": []
+    },
+    {
+      "speaker": "Holiday park staff",
+      "text": "Yes. We have a couple of cabins still available which are right beside the pool.",
+      "evidence": []
+    },
+    {
+      "speaker": "Customer",
+      "text": "That sounds great.",
+      "evidence": []
+    },
+    {
+      "speaker": "Holiday park staff",
+      "text": "Yes, they are in a good spot. They have one main living area and there's another room with the beds. If you want to do any cooking, there's a communal kitchen that everyone uses, but otherwise the kitchen in the cabin just has a fridge, a small one, and also a microwave for heating things up.",
+      "evidence": [
+        {
+          "start": 259,
+          "end": 270,
+          "quote": "a microwave",
+          "questionIds": [
+            "lt11-q1"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Customer",
+      "text": "I see. And what's the cost of that?",
+      "evidence": []
+    },
+    {
+      "speaker": "Holiday park staff",
+      "text": "That's $35 per night.",
+      "evidence": []
+    },
+    {
+      "speaker": "Customer",
+      "text": "OK. And what other types of cabin do you have?",
+      "evidence": []
+    },
+    {
+      "speaker": "Holiday park staff",
+      "text": "Right. We have our standard cabins. These are near reception, so that's handy if you want to come in and get us to book a trip or anything. The kitchen is fully equipped too, so you can do all your cooking there.",
+      "evidence": [
+        {
+          "start": 46,
+          "end": 60,
+          "quote": "near reception",
+          "questionIds": [
+            "lt11-q2"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Customer",
+      "text": "What other facilities does it have? Is there a television?",
+      "evidence": []
+    },
+    {
+      "speaker": "Holiday park staff",
+      "text": "In the standard cabin, I'm afraid not. But it has a shower, which you don't get in the basic cabin.",
+      "evidence": [
+        {
+          "start": 43,
+          "end": 58,
+          "quote": "it has a shower",
+          "questionIds": [
+            "lt11-q3"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Customer",
+      "text": "OK.",
+      "evidence": []
+    },
+    {
+      "speaker": "Holiday park staff",
+      "text": "And that's $55 a night inclusive.",
+      "evidence": []
+    },
+    {
+      "speaker": "Customer",
+      "text": "And is there another cabin type?",
+      "evidence": []
+    },
+    {
+      "speaker": "Holiday park staff",
+      "text": "Yes, the standard plus. All of these cabins are directly opposite the lake and they all come with a private spa as well.",
+      "evidence": [
+        {
+          "start": 48,
+          "end": 74,
+          "quote": "directly opposite the lake",
+          "questionIds": [
+            "lt11-q4"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Customer",
+      "text": "Sounds good.",
+      "evidence": []
+    },
+    {
+      "speaker": "Holiday park staff",
+      "text": "I should tell you that these cabins are quite popular, so I'd advise you to book as soon as possible.",
+      "evidence": []
+    },
+    {
+      "speaker": "Customer",
+      "text": "I don't suppose there's a discount for booking for a longer period?",
+      "evidence": []
+    },
+    {
+      "speaker": "Holiday park staff",
+      "text": "There is, actually, for the standard plus. Once you go up to five nights, there's a 15% discount, and anything more than 10 nights, it's 18%.",
+      "evidence": [
+        {
+          "start": 102,
+          "end": 140,
+          "quote": "anything more than 10 nights, it's 18%",
+          "questionIds": [
+            "lt11-q5"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Customer",
+      "text": "I'll give it some thought. I think we'll probably go for the standard.",
+      "evidence": []
+    },
+    {
+      "speaker": "Holiday park staff",
+      "text": "All right.",
+      "evidence": []
+    },
+    {
+      "speaker": "Customer",
+      "text": "So for children, what kind of activities can they do at the holiday park? Do you have a trampoline or anything?",
+      "evidence": []
+    },
+    {
+      "speaker": "Holiday park staff",
+      "text": "No, but a lot of the kids who come here do tennis. It costs nothing to use our court, and they can come borrow the rackets from us as long as they bring them back, of course.",
+      "evidence": [
+        {
+          "start": 17,
+          "end": 84,
+          "quote": "the kids who come here do tennis. It costs nothing to use our court",
+          "questionIds": [
+            "lt11-q6"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Customer",
+      "text": "Great. My kids would be into that. And we're planning to bring our boat with us and get out on the water. Is it possible for an afternoon or something to hire some equipment? We're hoping to go fishing, but we don't have our own stuff.",
+      "evidence": [
+        {
+          "start": 175,
+          "end": 201,
+          "quote": "We're hoping to go fishing",
+          "questionIds": [
+            "lt11-q7"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Holiday park staff",
+      "text": "Yes, for a small charge, we can let you have some equipment.",
+      "evidence": []
+    },
+    {
+      "speaker": "Customer",
+      "text": "Fantastic. Is there anything else for kids to do in the Ohope area?",
+      "evidence": []
+    },
+    {
+      "speaker": "Holiday park staff",
+      "text": "Well, on Saturday or Sunday, you might like to go to the farm. It's only a short drive from the holiday park. You can go riding there and see how everything works. It's quite a popular thing to do.",
+      "evidence": [
+        {
+          "start": 29,
+          "end": 61,
+          "quote": "you might like to go to the farm",
+          "questionIds": [
+            "lt11-q8"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Customer",
+      "text": "OK, I'll just make a note of that.",
+      "evidence": []
+    },
+    {
+      "speaker": "Holiday park staff",
+      "text": "Actually, one thing I would recommend, depending on whether your children don't mind a late night...",
+      "evidence": []
+    },
+    {
+      "speaker": "Customer",
+      "text": "I'm sure they wouldn't.",
+      "evidence": []
+    },
+    {
+      "speaker": "Holiday park staff",
+      "text": "Well, it's a guided tour, $20 for a family, every evening, and you go along with the guide into the forest. That's when the native birds wake up, and it's a great chance to see them in their natural habitat.",
+      "evidence": [
+        {
+          "start": 91,
+          "end": 106,
+          "quote": "into the forest",
+          "questionIds": [
+            "lt11-q9"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Customer",
+      "text": "My daughter would love that. Now, I just want to check all this with my wife. Will you still be there in 30 minutes?",
+      "evidence": []
+    },
+    {
+      "speaker": "Holiday park staff",
+      "text": "No, I'm going on my lunch break, but I'll pass your details on to someone else who can confirm your reservation. Her name's Arataki. That's A-R-A-T-A-K-I.",
+      "evidence": [
+        {
+          "start": 133,
+          "end": 154,
+          "quote": "That's A-R-A-T-A-K-I.",
+          "questionIds": [
+            "lt11-q10"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Customer",
+      "text": "All right. Thank you.",
+      "evidence": []
+    },
+    {
+      "speaker": "Holiday park staff",
+      "text": "You're welcome.",
+      "evidence": []
+    }
+  ]
+}

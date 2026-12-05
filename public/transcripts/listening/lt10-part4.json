@@ -1,0 +1,99 @@
+{
+  "sectionId": "lt10-part4",
+  "title": "After Action Review Process",
+  "audioUrl": "/audio/ielts-listening/listening-full-test-10-ordered.mp3",
+  "audioSha256": "99847468fb11993e8bf68d7895a570c97a10ee3dd56877eb26138238dd60eada",
+  "source": {
+    "label": "Original speech checked; encoded audio frames restored to Part 1–4 order",
+    "url": "https://mockonline.uz/listening/c929bb82-19b4-452e-b527-3f60b4320fd1"
+  },
+  "status": "verified",
+  "turns": [
+    {
+      "speaker": "Lecturer",
+      "text": "In the last lecture we looked at managing a project to completion. Today we're going to be looking at a way of judging just how successful your project has been. It's called the after action review process. A typical project review is completed long after the project is finished and so it's too late to change the outcome. Wouldn't it be better to evaluate it along the way so you can learn from your mistakes at each stage and improve on them? It was for this reason that the Army devised the after-action review process as a way for everyone to learn quickly from experiences in the field. Okay, so what are the benefits of using an after-action review?\n\nFirstly, it's not just limited to very large or very formal projects, but is useful for all sorts of things. For example, you may want to use it to debrief following a staff meeting or any other regular operational function. In the same manner, it's an extremely effective tool to use following a safety incident and can reveal important lessons so that accidents can be avoided in the future. So you can see that this would definitely be a positive step for any business. An added benefit of the review is that because the focus is on learning, it really improves communication within working groups. So let's have a look at what an After Action review is.\n\nIt's a structured session or meeting that does the following. It focuses on the resulting outcomes and the reasons for these. It encourages active participation among the team and, very importantly, emphasizes how vital it is for the team to trust one another. Here are some of the key elements to remember for when you're conducting an after-action review. Where possible, it's really good to have an external person to facilitate the process. This helps to direct the discussion and can also prevent a stronger member of the review from dominating the others. Make sure that you encourage active involvement.\n\nOften shy members won't say anything, so one way to encourage them to get involved is to ask people to put their comments in writing. If they aren't given the opportunity to do this, they may be intimidated by other members of the group. Another key element is to be aware of the type of questions you ask. In order to make sure that participants don't search for what they think is the perfect answer. Always ask open questions. For example, what would you do differently next time? Ensure that every member of the team has the chance to speak. It's also important to make sure you write down the specific recommendations made by everyone. But don't forget to pass this information on to non-participating team leaders so that they too can learn from the experience.\n\nThis is how after-action reviews contribute to organization-wide learning and improvement. However, if no one follows up on these recommendations then the process is wasted. You should also ensure that the ideas from the after-action review are incorporated into your business by organizing staff training around them. Finally, the last thing you want is to find that you don't get through everything because you've been talking too much so make sure you keep a constant eye on the time. An after action review is not something that you should ever plan on conducting in two sessions. Now, before we go on to look at the next type of project review...",
+      "evidence": [
+        {
+          "start": 474,
+          "end": 490,
+          "quote": "the Army devised",
+          "questionIds": [
+            "lt10-q31"
+          ]
+        },
+        {
+          "start": 953,
+          "end": 970,
+          "quote": "a safety incident",
+          "questionIds": [
+            "lt10-q32"
+          ]
+        },
+        {
+          "start": 1178,
+          "end": 1202,
+          "quote": "the focus is on learning",
+          "questionIds": [
+            "lt10-q33"
+          ]
+        },
+        {
+          "start": 1407,
+          "end": 1441,
+          "quote": "outcomes and the reasons for these",
+          "questionIds": [
+            "lt10-q34"
+          ]
+        },
+        {
+          "start": 1559,
+          "end": 1576,
+          "quote": "trust one another",
+          "questionIds": [
+            "lt10-q35"
+          ]
+        },
+        {
+          "start": 2032,
+          "end": 2061,
+          "quote": "put their comments in writing",
+          "questionIds": [
+            "lt10-q36"
+          ]
+        },
+        {
+          "start": 2332,
+          "end": 2358,
+          "quote": "Always ask open questions.",
+          "questionIds": [
+            "lt10-q37"
+          ]
+        },
+        {
+          "start": 2618,
+          "end": 2648,
+          "quote": "non-participating team leaders",
+          "questionIds": [
+            "lt10-q38"
+          ]
+        },
+        {
+          "start": 2989,
+          "end": 3003,
+          "quote": "staff training",
+          "questionIds": [
+            "lt10-q39"
+          ]
+        },
+        {
+          "start": 3158,
+          "end": 3184,
+          "quote": "a constant eye on the time",
+          "questionIds": [
+            "lt10-q40"
+          ]
+        }
+      ]
+    }
+  ]
+}

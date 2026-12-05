@@ -8,6 +8,8 @@ Bu hujjat bajarilgan tekshiruvlarni va hali tugallanmagan ishlarni ajratib ko‘
 - **3-test Q4:** eski manba/skrinshotdagi B audiodagi umumiy ferma sayri tavsifiga mos emas. Asl yozuvda 03:29–03:43 da boshqaruvchi sayrdagi odamlarga organik dehqonchilikni tushuntiradi; hayvon boqish faqat qiziqqanlar uchun qo‘shimcha mashg‘ulot. To‘g‘ri javob **A**. Q28 `journals`, Q30 `photocopies`, Q37 `mental abilities` shakllari ham qabul qilinadi. Eski Analyze nusxalari uchun ham shu tuzatishlar ishlaydi.
 - **6-test Part 4:** psixologning ismi **Harriet Rheingold** deb tuzatildi; eski Analyze nusxalariga ham qo‘llanadi. Q7 uchun saytning **B — lock may be broken** varianti to‘g‘ri: ayrim tashqi manbalarda ayni javob boshqa harf ostida berilgan. Harflar variant matnidan ajratib ko‘chirilmaydi.
 - **7-test:** Q22 uchun **A — setting personal goals**, Part 2 dagi Marytown uchun universitet ma’ruzasiga borish va qolgan javoblar asl yozuvga mos. Transkript manbasidagi `sick soon` jumlasi tug‘ilgan kun kontekstidagi **six soon**, harflab aytilgan sayt esa **www.rimona.com** deb yozildi.
+- **9-test:** manzil `117 Garden Road` emas, **117 Green Road**; kotibning ismi **Jane Caulfield**. Q24 uchun **C — taking them from man-made structures** to‘g‘ri: 16:05–16:18 oralig‘ida aynan bino devoridan namuna olish muhokama qilinadi. Oldingi A kaliti va saqlangan Analyze nusxalari tuzatildi.
+- **10-test:** avvalgi audio haqiqatan ham **4 → 3 → 2 → 1** tartibida yig‘ilgan edi. U **1 → 2 → 3 → 4** tartibiga keltirildi; Part 3 dan keyingi, bu savollarga tegishli bo‘lmagan **purple dyes** kirish yo‘riqnomasi olib tashlandi. Tanlangan qismlarning barcha MP3 audio kadrlari qayta kodlamasdan aynan saqlandi. Yangi manzil eski audio keshi bilan aralashmaydi; saqlangan Analyze ham yangilangan audioni oladi. Batafsil dalil: `docs/LISTENING_FULL_TEST_10_AUDIO_REPAIR.md`.
 
 - **19-test olib tashlandi.** Katalog, audio, eski identifikatorlar va saqlangan nusxa orqali qayta ochilishdan chiqarildi. Boshqa testlarning asl raqamlari saqlandi.
 - **31-test, Part 1, Q2:** kalit **Market**. Manzil **102 Market Street**; bo‘sh joyning joylashuvi tuzatildi. Saqlangan Analyze nusxalariga ham tuzatish qo‘llanadi.
@@ -41,6 +43,10 @@ Tekshirilgan fayllar:
 | 6 | 1–4 | Elinor/agent, John/Jane Lewis, Dr Azari/Simon rollari, variant tartibi bilan tekshirilgan 40 javob dalili |
 | 7 | 1–4 | Tracy/mijoz va Emma/John rollari, yozuv oxiridagi uzilishlar saqlangan, 40 javob dalili |
 | 8 | 1–4 | Jim/mijoz va Max/Abby rollari, Albany xaritasidagi olti yo‘nalish va 40 javob dalili |
+| 9 | 1–4 | Jane/mijoz, Sandra va Andrew/Sarah rollari; Green Road hamda Q24 tuzatilgan, 40 javob dalili |
+| 10 | 1–4 | Audio tartibi tuzatilgan; ranger/mijoz, suhbat boshlovchisi/Jim va Tutor/Daniel/Fiona rollari, 40 javob dalili |
+| 11 | 1–4 | Ohope xodimi/mijoz, boshlovchi/Joan hamda Dr Chang/Ravi rollari, juft savollar uchun umumiy dalillar |
+| 12 | 1–4 | Film klubi, extrahands.com, Lorna/Charles va Office Design; 40 javob dalili, Q21 B tasdiqlangan |
 | 24 | 1 | To‘liq suhbat, 40 gapiruvchi navbati, 10 javob dalili |
 | 31 | 1–4 | To‘liq asosiy matn, gapiruvchi rollari, barcha 40 javob o‘rniga dalil |
 | 32 | 1–4 | To‘liq asosiy matn, gapiruvchi rollari, barcha 40 javob o‘rniga dalil |
@@ -49,7 +55,7 @@ Tekshirilgan fayllar:
 | 35 | 1–4 | To‘liq asosiy matn, gapiruvchi rollari, barcha 40 javob o‘rniga dalil |
 | 17 | 2 | Jonli urinishlar yopilgan; saqlangan Analyze uchun tekshirilgan matn |
 
-**33 ta faol testning 132 Partidan 53 tasi tayyor, 79 tasi hali tekshirilishi kerak.** Yopilgan 17-testni qo‘shganda 136 Partdan 54 ta transcript fayli mavjud. Avtomatik xizmatdan olingan tekshirilmagan matnlar ommaviy transcript bankiga kiritilmaydi.
+**33 ta faol testning 132 Partidan 69 tasi tayyor, 63 tasi hali tekshirilishi kerak.** Yopilgan 17-testni qo‘shganda 136 Partdan 70 ta transcript fayli mavjud. Avtomatik xizmatdan olingan tekshirilmagan matnlar ommaviy transcript bankiga kiritilmaydi.
 
 Analyze gapiruvchilarni alohida ko‘rsatadi, javobni asoslovchi aniq jumlalarni belgilaydi va savolga o‘tish tugmalarini beradi. Juft savollar 11–12 kabi birga ko‘rsatiladi. Hide answers butun transcriptni yashiradi. Test yechilayotganida transcript ochilmaydi. Bitta uzluksiz audio ishlatadigan testlar uchun ham yozuv identifikatori tekshiriladi.
 
@@ -61,6 +67,10 @@ Analyze gapiruvchilarni alohida ko‘rsatadi, javobni asoslovchi aniq jumlalarni
 - [IELTS Vol 8 Test 8 audioscriptlari](https://engnovate.com/ielts-listening-tests/ielts-vol-8-academic-listening-test-8/): 6-testning to‘rtta Parti. Aralash yozilgan suhbat paragraflari alohida rollarga ajratildi. Psixolog ismi [Harriet Rheingoldning SRCD intervyusi](https://www.srcd.org/sites/default/files/file-attachments/rheingold_harriet_interview.pdf) orqali tekshirildi.
 - [Family Presents / Work Experience Programme audioscriptlari](https://mockonline.uz/listening/797a9a2f-4706-48a1-896c-64d31e288b68): 7-testning to‘rtta Parti; manbadagi aralashgan yakuniy Emma/John replikalari va yozuvga kirmagan davomlar tuzatildi.
 - [IELTS Vol 1 Test 4 audioscriptlari](https://engnovate.com/ielts-listening-tests/ielts-vol-1-academic-listening-test-4/): 8-testning to‘rtta Parti; ayni audio va Albany xaritasi bilan tekshirildi. Javob kalitlarini o‘zgartirish talab qilinmadi.
+- [MockOnline Test 114](https://mockonline.uz/listening/3a361128-77ac-46ac-8006-99688f237e7e): 9-testning faqat dastlabki uchta Parti. Bu sahifadagi umbrella mavzusi o‘rniga yozuvdagi [Crisis Communication Theory](https://engnovate.com/ielts-listening-tests/ielts-vol-6-academic-listening-test-1/) ishlatildi. Q24 bo‘yicha tashqi A kaliti yozuvdagi bino devori muhokamasiga mos emas.
+- [IELTS Vol 9 Test 2](https://engnovate.com/ielts-listening-tests/ielts-vol-9-academic-listening-test-2/), [debate rollari](https://tuhoc.dolenglish.vn/luyen-thi-ielts/rt-ielts-2026-q1-test-2-listening) va [After Action Review](https://mockonline.uz/listening/c929bb82-19b4-452e-b527-3f60b4320fd1): 10-testning ayni yozuvdagi to‘rtta mavzusi alohida tekshirildi.
+- [Ohope Holiday Park](https://tuhoc.dolenglish.vn/ohope-holiday-park-accommodation-de), [Joan Gilbert va RDA](https://tuhoc.dolenglish.vn/luyen-thi-ielts/ielts-listening-practice-joan-gilbert-and-riding-for-the-disabled-rt-2026-q2-test-5-section-2-questions-answer-key-de-bai-dap-an-giai-thich-chi-tiet-free-pdf-download), [Children Playing Outdoors](https://tuhoc.dolenglish.vn/children-playing-outdoors-de), [Heat Pump Technology](https://tuhoc.dolenglish.vn/field-trial-heat-pump-technology-de): 11-testning to‘rtta Parti ayni audio bilan solishtirildi. Kalitlar to‘g‘ri.
+- [IELTS Vol 3 Test 10](https://engnovate.com/ielts-listening-tests/ielts-vol-3-academic-listening-test-10/): 12-testning barcha to‘rtta Parti. Film Club bilan boshlanadigan boshqa to‘plamlarning qolgan mavzulari qo‘shilmadi; Bob Lacey manbadagi `Latey` xatosidan tuzatildi. Savol kalitlari yozuvga mos.
 - [IELTS Recent Actual Tests 4, Test 4 audioscriptlari](https://engnovate.com/ielts-listening-tests/ielts-recent-actual-test-4-academic-listening-test-4/): 2-test. Birinchi model ayol ovozining ayrim jumlalarini tashlab ketgani uchun Part 1 alohida Whisper va qisqa javob parchalari bilan qayta tekshirildi. Telefon **04196570156**, post, heater, microwave va airport tasdiqlandi.
 - [January 2026 Practice Test 1 audioscriptlari](https://mockonline.uz/listening/8156e3cf-2659-4466-9e9e-2f6103487923): 3-testning shu yozuvdagi to‘rtta Parti. Boshqa saytlarning o‘xshash birinchi uchta Partidan keyingi African Clawed Frog yozuvi bu testga qo‘shilmadi.
 - [Cambridge IELTS 11 savollar namunasi](https://assets.cambridge.org/97813165/03881/excerpt/9781316503881_excerpt.pdf): yangi 24-test Part 1.

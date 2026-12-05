@@ -395,7 +395,7 @@
       "A",
       "C",
       "C",
-      "A",
+      "C",
       "B",
       "D",
       "A",
@@ -412,7 +412,8 @@
       "threat",
       "apology",
       "compensation"
-    ]
+    ],
+    "note": " Audio review: Q24 asks about a wall of a building (man-made structures), so C replaces the earlier A key. Green Road and Jane Caulfield also match the recording."
   },
   "10": {
     "source": "https://www.scribd.com/document/1077055343/VOL-9-Listening-Parts-1-2-Audio-Scripts",

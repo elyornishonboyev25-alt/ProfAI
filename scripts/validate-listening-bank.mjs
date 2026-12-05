@@ -165,6 +165,6 @@ for (const test of tests) {
 }
 assert.equal(ids.size, 1160)
 assert.equal(audioHashes.get('/audio/ielts-listening/listening-full-test-7.mp3'), 'ccce06dcb6c656465cc6aad980f22a9b037e8c29045400207f5260bf4ab4b5dc', 'Test 7: repaired MP3 metadata')
-assert.equal(audioHashes.get('/audio/ielts-listening/listening-full-test-10.mp3'), '8b0a971a59282b2cfce79be3dc1365fc3807d744f140a8047bc207a28b1ea5d3', 'Test 10: repaired MP3 metadata')
+assert.equal(audioHashes.get('/audio/ielts-listening/listening-full-test-10-ordered.mp3'), '99847468fb11993e8bf68d7895a570c97a10ee3dd56877eb26138238dd60eada', 'Test 10: speech frames preserved in Part 1–4 order; unrelated introduction removed')
 console.log(`PASS: 1,160 unique question IDs; ${audioHashes.size} distinct audio paths; withdrawn Test 19 is absent.`)
 await import('./validate-telegram-ielts.mjs')

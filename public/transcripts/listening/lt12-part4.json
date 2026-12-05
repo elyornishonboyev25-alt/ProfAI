@@ -1,0 +1,99 @@
+{
+  "sectionId": "lt12-part4",
+  "title": "Office Design",
+  "audioUrl": "/audio/ielts-listening/listening-full-test-12.mp3",
+  "audioSha256": "2e1a1b08a2e2b0b2ea34641f28af201096b8e4e92fb51aa3b4971b3f7b64d55b",
+  "source": {
+    "label": "IELTS Vol 3 · Test 10 · four matching parts checked against the existing recording",
+    "url": "https://engnovate.com/ielts-listening-tests/ielts-vol-3-academic-listening-test-10/"
+  },
+  "status": "verified",
+  "turns": [
+    {
+      "speaker": "Presenter",
+      "text": "Hello everyone. I recently completed some important research into the way office space is designed and its impact on employees.\n\nThe open-plan office has been the norm for offices around the world. I'm sure you can picture one: a big room with maybe 50 or 100 workers sitting at their workstations. You might think open-plan designs are a recent phenomenon. But they actually came about in the early 20th century, when businesses needed large numbers of people to do typing. These employees, usually women, used to have to sit in rows working away at their typewriters under the watchful eye of their supervisor.\n\nOver the years, designers have come up with several variations on the open theme. In particular, this has been achieved through furnishings. The early designs featured separate desks. A subsequent design introduced the concept of the cubicle. These can have either high screens that workers can't see over, or a screen just low enough to keep a lookout for the manager. And nowadays, with the increase in large call centres, a phenomenon known as hot-desking is common. In this system, employees working on different shifts are asked to share the same workstation. As you can imagine, this is not very popular with staff, as there is little opportunity to personalise your workspace.\n\nIn fact, my research shows that employees in general dislike the open-plan design. As part of my research, I conducted a survey of the staff in several large companies with open-plan offices. The employees all voiced similar concerns about the design. Firstly, they felt that the open plan took away their privacy. But many also felt the need to carry their valuables with them at all times, so to some extent they also felt there was less security with these designs. Another common complaint, which may be something for employers to consider when choosing this type of design, was that these types of office space are bad for health. I was intrigued by this possibility, but looking at staff records, it does seem to be borne out.\n\nSo if this design is so unpopular, why is it so commonplace? Well, the answer to that is in the benefits that the employers feel this type of design has. Of course, there is the obvious benefit that this design significantly reduces costs, both in terms of rent and even in terms of energy use. Employers also argue that an open-plan design leads to better teamwork and communication. They also feel that new staff can learn from observing other workers, so this design can actually help in training staff.\n\nHowever, the complaints voiced by employees seem to suggest that the disadvantages far outweigh the advantages. The reality is that unhappy workers are unlikely to work well together. And there is plenty of evidence to suggest workers are frequently distracted from their work by the noise that is all around them. What is clear is that, as designers, we need to think carefully about the impact that our design has, both on the staff involved and the work that they do.",
+      "evidence": [
+        {
+          "start": 454,
+          "end": 473,
+          "quote": "people to do typing",
+          "questionIds": [
+            "lt12-q31"
+          ]
+        },
+        {
+          "start": 782,
+          "end": 796,
+          "quote": "separate desks",
+          "questionIds": [
+            "lt12-q32"
+          ]
+        },
+        {
+          "start": 879,
+          "end": 891,
+          "quote": "high screens",
+          "questionIds": [
+            "lt12-q33"
+          ]
+        },
+        {
+          "start": 1151,
+          "end": 1177,
+          "quote": "share the same workstation",
+          "questionIds": [
+            "lt12-q34"
+          ]
+        },
+        {
+          "start": 1589,
+          "end": 1612,
+          "quote": "took away their privacy",
+          "questionIds": [
+            "lt12-q35"
+          ]
+        },
+        {
+          "start": 1734,
+          "end": 1747,
+          "quote": "less security",
+          "questionIds": [
+            "lt12-q36"
+          ]
+        },
+        {
+          "start": 1919,
+          "end": 1933,
+          "quote": "bad for health",
+          "questionIds": [
+            "lt12-q37"
+          ]
+        },
+        {
+          "start": 2316,
+          "end": 2326,
+          "quote": "energy use",
+          "questionIds": [
+            "lt12-q38"
+          ]
+        },
+        {
+          "start": 2516,
+          "end": 2538,
+          "quote": "help in training staff",
+          "questionIds": [
+            "lt12-q39"
+          ]
+        },
+        {
+          "start": 2791,
+          "end": 2830,
+          "quote": "distracted from their work by the noise",
+          "questionIds": [
+            "lt12-q40"
+          ]
+        }
+      ]
+    }
+  ]
+}

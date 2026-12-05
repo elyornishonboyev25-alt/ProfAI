@@ -1,0 +1,304 @@
+{
+  "sectionId": "lt10-part3",
+  "title": "Organising a Debate",
+  "audioUrl": "/audio/ielts-listening/listening-full-test-10-ordered.mp3",
+  "audioSha256": "99847468fb11993e8bf68d7895a570c97a10ee3dd56877eb26138238dd60eada",
+  "source": {
+    "label": "Original speech checked; encoded audio frames restored to Part 1–4 order",
+    "url": "https://tuhoc.dolenglish.vn/luyen-thi-ielts/rt-ielts-2026-q1-test-2-listening"
+  },
+  "status": "verified",
+  "turns": [
+    {
+      "speaker": "Tutor",
+      "text": "Right, now you wanted to organise a formal discussion of some sort in the class. Is that right, Daniel?",
+      "evidence": []
+    },
+    {
+      "speaker": "Daniel",
+      "text": "Yes, we thought it would be really good to end our psychology course with a formal debate. You know, where there's a statement and people argue for or against it.",
+      "evidence": []
+    },
+    {
+      "speaker": "Tutor",
+      "text": "Good idea. Where did the enthusiasm come from? Have either of you organised debates before? Fiona?",
+      "evidence": []
+    },
+    {
+      "speaker": "Fiona",
+      "text": "No, but one of my friends did in his last year at secondary school and he says he got a lot out of doing it. And I know they have debates in lots of other departments here at the University.",
+      "evidence": [
+        {
+          "start": 8,
+          "end": 107,
+          "quote": "one of my friends did in his last year at secondary school and he says he got a lot out of doing it",
+          "questionIds": [
+            "lt10-q21"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Tutor",
+      "text": "I see. So what do you think the students, you and the others, would get out of this?",
+      "evidence": []
+    },
+    {
+      "speaker": "Fiona",
+      "text": "Well, a debate will encourage people to study all sides of the subject matter. And I also think listening to other people's ideas can have a focusing effect on your own. Sometimes you kind of don't know what you truly believe until you hear something you disagree with.",
+      "evidence": [
+        {
+          "start": 96,
+          "end": 168,
+          "quote": "listening to other people's ideas can have a focusing effect on your own",
+          "questionIds": [
+            "lt10-q22"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Tutor",
+      "text": "OK, what about the topic for the debate?",
+      "evidence": []
+    },
+    {
+      "speaker": "Daniel",
+      "text": "We've got three to choose from. We'll show you in a minute to check they're OK. At first, we thought we'd ask the other students to suggest something, but we were afraid we'd get 30 different topics. So instead, we brainstormed some, just the two of us, then made a shortlist and we'll get them to vote for the one they like best.",
+      "evidence": [
+        {
+          "start": 280,
+          "end": 329,
+          "quote": "we'll get them to vote for the one they like best",
+          "questionIds": [
+            "lt10-q23"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Tutor",
+      "text": "Right.",
+      "evidence": []
+    },
+    {
+      "speaker": "Daniel",
+      "text": "But the thing is, if people don't know how debates work, they could feel at a disadvantage. I mean, it wouldn't affect their grades or anything, but it could put them off.",
+      "evidence": []
+    },
+    {
+      "speaker": "Fiona",
+      "text": "So we thought we should have a meeting beforehand to make sure everyone's clear about what's involved in a debate and how to prepare for it.",
+      "evidence": []
+    },
+    {
+      "speaker": "Tutor",
+      "text": "I think that's a good idea.",
+      "evidence": []
+    },
+    {
+      "speaker": "Fiona",
+      "text": "And we thought we could establish some key points of a successful debate there, like that debates are effective methods for considering an issue and that you need to understand both sides of an argument in order to support one side effectively. We think it'll be best if we can use an issue that the students already have strong opinions about.",
+      "evidence": [
+        {
+          "start": 282,
+          "end": 343,
+          "quote": "an issue that the students already have strong opinions about",
+          "questionIds": [
+            "lt10-q24"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Daniel",
+      "text": "Then some people will be happy to speak in support of it and others to oppose it.",
+      "evidence": []
+    },
+    {
+      "speaker": "Tutor",
+      "text": "Right. What else do you want to do at the meeting?",
+      "evidence": []
+    },
+    {
+      "speaker": "Daniel",
+      "text": "Well, we've got to think about how people will do the background research for the debate. We could organise everyone into two teams. That should save time for the main speakers. They won't have to do it on their own. And we'll need to decide on some rules, like how long each person speaks for, and to select a chair for the debate, someone who's really confident.",
+      "evidence": [
+        {
+          "start": 99,
+          "end": 216,
+          "quote": "organise everyone into two teams. That should save time for the main speakers. They won't have to do it on their own.",
+          "questionIds": [
+            "lt10-q25"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Tutor",
+      "text": "Fine. Now, I think you should have some sort of follow-up to the debate. After it's over, I'd like you to get everyone to write a short essay, focusing on what they gain from participating in it. And in turn, that can feed into the work we've been doing on learning and motivation.",
+      "evidence": [
+        {
+          "start": 122,
+          "end": 141,
+          "quote": "write a short essay",
+          "questionIds": [
+            "lt10-q26"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Fiona",
+      "text": "But would you be willing to read them and report back? I mean, give some feedback on them?",
+      "evidence": [
+        {
+          "start": 63,
+          "end": 90,
+          "quote": "give some feedback on them?",
+          "questionIds": [
+            "lt10-q26"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Tutor",
+      "text": "I wouldn't have made the suggestion if I wasn't.",
+      "evidence": [
+        {
+          "start": 0,
+          "end": 48,
+          "quote": "I wouldn't have made the suggestion if I wasn't.",
+          "questionIds": [
+            "lt10-q26"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Fiona",
+      "text": "Thanks.",
+      "evidence": []
+    },
+    {
+      "speaker": "Tutor",
+      "text": "OK, now let's think a bit more about the meeting. You need to decide exactly how you'll introduce the students to different features of a debate.",
+      "evidence": []
+    },
+    {
+      "speaker": "Daniel",
+      "text": "Well, first of all, we need to inform everyone about what actually happens at a debate, the procedures and so on. We could talk about that and write the main information on the board.",
+      "evidence": []
+    },
+    {
+      "speaker": "Fiona",
+      "text": "Or instead of that, we could make a summary of the main stages and hand that out.",
+      "evidence": [
+        {
+          "start": 29,
+          "end": 80,
+          "quote": "make a summary of the main stages and hand that out",
+          "questionIds": [
+            "lt10-q27"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Daniel",
+      "text": "Then talk it through. Yes. OK, that's better.",
+      "evidence": []
+    },
+    {
+      "speaker": "Fiona",
+      "text": "OK, but we do need to talk about body language as well.",
+      "evidence": []
+    },
+    {
+      "speaker": "Tutor",
+      "text": "Yes, that's a very important tool. I've got an interesting article on that with some good diagrams of techniques for things like eye contact. I'll make some copies for you to give out.",
+      "evidence": [
+        {
+          "start": 44,
+          "end": 98,
+          "quote": "an interesting article on that with some good diagrams",
+          "questionIds": [
+            "lt10-q28"
+          ]
+        },
+        {
+          "start": 142,
+          "end": 184,
+          "quote": "I'll make some copies for you to give out.",
+          "questionIds": [
+            "lt10-q28"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Fiona",
+      "text": "Great.",
+      "evidence": []
+    },
+    {
+      "speaker": "Daniel",
+      "text": "Then we need to think about where people will find the information on the debate topic. So they'll need to know where to look for the information. We could compile a list of sources, textbooks and articles and so on.",
+      "evidence": []
+    },
+    {
+      "speaker": "Fiona",
+      "text": "We could, but couldn't people offer their own suggestions and advice on that at the meeting instead?",
+      "evidence": [
+        {
+          "start": 14,
+          "end": 100,
+          "quote": "couldn't people offer their own suggestions and advice on that at the meeting instead?",
+          "questionIds": [
+            "lt10-q29"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Tutor",
+      "text": "Yes, get everyone involved.",
+      "evidence": []
+    },
+    {
+      "speaker": "Daniel",
+      "text": "Right.",
+      "evidence": []
+    },
+    {
+      "speaker": "Fiona",
+      "text": "What about preparation for asking and answering questions? We could try to demonstrate that, but I'm not sure how.",
+      "evidence": []
+    },
+    {
+      "speaker": "Daniel",
+      "text": "Maybe we could put up a list of points on the board, then discuss them.",
+      "evidence": [
+        {
+          "start": 15,
+          "end": 70,
+          "quote": "put up a list of points on the board, then discuss them",
+          "questionIds": [
+            "lt10-q30"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Fiona",
+      "text": "Yes, that sounds better. Thanks.",
+      "evidence": []
+    },
+    {
+      "speaker": "Tutor",
+      "text": "OK, well, let's meet up again.",
+      "evidence": []
+    }
+  ]
+}

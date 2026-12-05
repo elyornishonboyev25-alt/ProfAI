@@ -1,0 +1,131 @@
+{
+  "sectionId": "lt12-part2",
+  "title": "extrahands.com",
+  "audioUrl": "/audio/ielts-listening/listening-full-test-12.mp3",
+  "audioSha256": "2e1a1b08a2e2b0b2ea34641f28af201096b8e4e92fb51aa3b4971b3f7b64d55b",
+  "source": {
+    "label": "IELTS Vol 3 · Test 10 · four matching parts checked against the existing recording",
+    "url": "https://engnovate.com/ielts-listening-tests/ielts-vol-3-academic-listening-test-10/"
+  },
+  "status": "verified",
+  "turns": [
+    {
+      "speaker": "Radio host",
+      "text": "Stephen Jennings has been involved with an intriguing organisation called extrahands.com. I'll let him explain.",
+      "evidence": []
+    },
+    {
+      "speaker": "Stephen Jennings",
+      "text": "Thanks. Yes, extrahands.com was started 15 years ago by two New Zealanders who had bought an old farm building and some land. They wanted to go organic, but they realised they'd need help clearing the fields for cultivation. And they just didn't have the money to pay for it. But they knew lots of people wanted to visit New Zealand. So they set up a website and advertised for volunteers to come and help on the farm there. Anyway, they got lots of volunteers, and they got their farm going, and extrahands.com was born.\n\nToday, the organisation matches people who need help with people who are willing to work as a way of seeing the world. You can either be a host, if you need assistance, or a volunteer, if you're offering to work. In either case, to become a member, you just fill out a form on the extrahands.com website and pay a $25 subscription. You only have to do that once. But for your membership to stay active, every 12 months you have to go back to the website and check the details on your form, adding information about any help you requested or work you did over that period.\n\nSo how does it work? Well, if a host has some work that needs to be done, he or she goes to the extrahands.com website and posts a description of the work. The way most volunteers access these details on the website is by specifying the country or region they're interested in working in, but a few search according to how long they want to work for. Not many people have strong feelings about what sort of work they want to do. They're mostly fairly open about it.\n\nIf you're interested in volunteering for a particular job, you can email your host to arrange the dates and establish things like accommodation and hours of work. It's all fairly informal. There are no legal documents or anything like that. But you do both need to have some sort of written record of what's been agreed before you actually arrive.",
+      "evidence": [
+        {
+          "start": 229,
+          "end": 274,
+          "quote": "they just didn't have the money to pay for it",
+          "questionIds": [
+            "lt12-q11"
+          ]
+        },
+        {
+          "start": 926,
+          "end": 1011,
+          "quote": "every 12 months you have to go back to the website and check the details on your form",
+          "questionIds": [
+            "lt12-q12"
+          ]
+        },
+        {
+          "start": 1318,
+          "end": 1383,
+          "quote": "specifying the country or region they're interested in working in",
+          "questionIds": [
+            "lt12-q13"
+          ]
+        },
+        {
+          "start": 1833,
+          "end": 1909,
+          "quote": "some sort of written record of what's been agreed before you actually arrive",
+          "questionIds": [
+            "lt12-q14"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Radio host",
+      "text": "What about problems?",
+      "evidence": []
+    },
+    {
+      "speaker": "Stephen Jennings",
+      "text": "Well, there are too many members for the organisation to be able to investigate them all. But there is an online message board where members can post details of any difficulties. They've had things like unsatisfactory accommodation, or volunteers who haven't done the work agreed. And this works very well.",
+      "evidence": [
+        {
+          "start": 103,
+          "end": 126,
+          "quote": "an online message board",
+          "questionIds": [
+            "lt12-q15"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Radio host",
+      "text": "I know you've personally had lots of extrahands.com placements, Stephen. Tell us about them.",
+      "evidence": []
+    },
+    {
+      "speaker": "Stephen Jennings",
+      "text": "Well, my first placement was in Portugal, where I helped a local guy with a guide book he'd written in English. I read what he'd written and corrected the English and made some suggestions for improving it. I was very pleased with it when I finished, and I learned lots about the country.\n\nThe next placement was on the other side of the world, in Australia. I was on a farm in the middle of nowhere, and since I'm pretty good in the kitchen, they had me fixing meals for 30 sheep shearers. I stayed two months, and it was a lot of fun. But I can tell you, I was glad to get back home to California and just lie on a beach and relax.\n\nOkay, then, after a well-deserved rest, I did a job in South Korea for a small company that wanted an English speaker to show visiting Americans around. They gave me some books to read, and I learned as I worked. I loved it. And I developed a real taste for Korean food.\n\nMy most difficult job was for an older lady in the USA. She had a gigantic house and grounds, but she couldn't maintain them all herself. So I worked for her, digging and planting flowers and stuff around her swimming pool. And she grew tons of vegetables too. She was nice, but she fed me hot dogs morning, noon and night.\n\nNow, my most recent placement was last summer in Italy. I helped a family add a room onto their house. I didn't speak Italian or know the first thing about building, but the husband had an English-Italian phrasebook and, together with sign language, showed me exactly what to do. And the wife's cooking was out of this world.",
+      "evidence": [
+        {
+          "start": 141,
+          "end": 188,
+          "quote": "corrected the English and made some suggestions",
+          "questionIds": [
+            "lt12-q16"
+          ]
+        },
+        {
+          "start": 455,
+          "end": 489,
+          "quote": "fixing meals for 30 sheep shearers",
+          "questionIds": [
+            "lt12-q17"
+          ]
+        },
+        {
+          "start": 756,
+          "end": 786,
+          "quote": "show visiting Americans around",
+          "questionIds": [
+            "lt12-q18"
+          ]
+        },
+        {
+          "start": 1066,
+          "end": 1094,
+          "quote": "digging and planting flowers",
+          "questionIds": [
+            "lt12-q19"
+          ]
+        },
+        {
+          "start": 1306,
+          "end": 1333,
+          "quote": "add a room onto their house",
+          "questionIds": [
+            "lt12-q20"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Radio host",
+      "text": "Thanks, Stephen. And if you want more information about...",
+      "evidence": []
+    }
+  ]
+}

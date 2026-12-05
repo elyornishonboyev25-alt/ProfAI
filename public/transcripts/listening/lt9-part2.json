@@ -1,0 +1,99 @@
+{
+  "sectionId": "lt9-part2",
+  "title": "Clifton Bird Park Volunteers",
+  "audioUrl": "/audio/ielts-listening/listening-full-test-9.mp3",
+  "audioSha256": "97333770538c8400285fca53593a5aab5e916bbd025f713e00843ff30482c3fc",
+  "source": {
+    "label": "MockOnline · Test 114 · matching part checked against the original recording",
+    "url": "https://mockonline.uz/listening/3a361128-77ac-46ac-8006-99688f237e7e"
+  },
+  "status": "verified",
+  "turns": [
+    {
+      "speaker": "Sandra",
+      "text": "Hello, my name is Sandra Hayes and I'm from Clifton Bird Park. It's great to see so many possible volunteers here. The park is now a very popular attraction in this area. I think people love coming to see so many different types of birds in a beautiful environment. For some species that we have here, there aren't many still alive in the wild. So a big part of our job is to make sure we help their numbers increase. All the birds are native species.\n\nWe need volunteers to help the bird park officers with different jobs. One of these is gardening. Obviously summer is the time when we have most visitors, but the park needs looking after all year round. If you want to help, you can choose which day, although we do already have plenty of volunteers working Saturdays and Sundays. But one day every four weeks is the minimum commitment that we ask for.\n\nSo, who's the ideal volunteer for gardening work? If you have expert knowledge about flowers and trees, great. But we're looking more for people who are flexible and turn up no matter whether it's raining or baking hot. That's what'll make you the best person for the job. It's all teamwork, so you'll have plenty of support.\n\nWhat about volunteer guides? A guide's role is to point out the birds and talk about the conservation programme. In general, it's people in a foreign tour group that you're responsible for. The Clifton residents who come to the park usually know their way around. We get a few teachers bringing in classes, but they're the park officers' responsibility.\n\nThe last thing to mention is the park's maintenance day, which is coming up soon. We're hoping to get as many volunteers as possible to come and help tidy things up. If anyone is able to drive some other volunteers to the event, please let me know because we need help there. The park officers will provide you with spades and drills and hammers, all of that stuff. And they'll be offering you some refreshments too, so it should be a good day out.\n\nSo, here's a map of Clifton Bird Park. As you can see, the railway line runs along the north-west of the park and road access is on that side too, from Clifton Lane. We want volunteers to work on a few different areas on maintenance day, which is coming up soon.\n\nFirstly, the wooden bridge. I'll explain where that is. You can see Clifton Lane and the main gate into the park. On the southern side of Clifton Lane is one of our car parks, and below that, there are two similar sized ponds. The wooden bridge runs between those two ponds. We just need to make it a bit stronger.\n\nSome volunteers will be doing a bit of painting at the observation tower. The tower's in the south-east corner of the map. You see there are two different sized ponds there. The tower's on the south side of the larger pond at the end of the path. We'll need about three people to help out.\n\nWe need to replace the windows in the visitor cabins. So, on the map, you can see our car park on the north side of Clifton Lane. There's the woods and on the left-hand side of the map, the railway line. The visitors' cabins are marked there, between the woods and the railway station.\n\nYou'll also be repairing some nesting boxes. See the picnic area? The path you want is between there and the big pond. Follow it round all the way to the end. So, as we're looking at the map now, the nesting boxes are on the right of that pond.\n\nFinally, the boat sheds. Towards the top of the map, you've got that smallish pond quite near the railway line and there are two places marked up there. The boat sheds are on the same side of the pond as the woods, not the place marked at the top of the park. What we want you to do…",
+      "evidence": [
+        {
+          "start": 302,
+          "end": 417,
+          "quote": "there aren't many still alive in the wild. So a big part of our job is to make sure we help their numbers increase.",
+          "questionIds": [
+            "lt9-q11"
+          ]
+        },
+        {
+          "start": 788,
+          "end": 838,
+          "quote": "one day every four weeks is the minimum commitment",
+          "questionIds": [
+            "lt9-q12"
+          ]
+        },
+        {
+          "start": 1031,
+          "end": 1075,
+          "quote": "no matter whether it's raining or baking hot",
+          "questionIds": [
+            "lt9-q13"
+          ]
+        },
+        {
+          "start": 1324,
+          "end": 1344,
+          "quote": "a foreign tour group",
+          "questionIds": [
+            "lt9-q14"
+          ]
+        },
+        {
+          "start": 1726,
+          "end": 1766,
+          "quote": "drive some other volunteers to the event",
+          "questionIds": [
+            "lt9-q15"
+          ]
+        },
+        {
+          "start": 2433,
+          "end": 2527,
+          "quote": "below that, there are two similar sized ponds. The wooden bridge runs between those two ponds.",
+          "questionIds": [
+            "lt9-q16"
+          ]
+        },
+        {
+          "start": 2743,
+          "end": 2815,
+          "quote": "The tower's on the south side of the larger pond at the end of the path.",
+          "questionIds": [
+            "lt9-q17"
+          ]
+        },
+        {
+          "start": 3103,
+          "end": 3144,
+          "quote": "between the woods and the railway station",
+          "questionIds": [
+            "lt9-q18"
+          ]
+        },
+        {
+          "start": 3343,
+          "end": 3390,
+          "quote": "the nesting boxes are on the right of that pond",
+          "questionIds": [
+            "lt9-q19"
+          ]
+        },
+        {
+          "start": 3565,
+          "end": 3606,
+          "quote": "on the same side of the pond as the woods",
+          "questionIds": [
+            "lt9-q20"
+          ]
+        }
+      ]
+    }
+  ]
+}

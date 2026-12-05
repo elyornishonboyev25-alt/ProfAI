@@ -69,6 +69,19 @@ export async function run() {
     assert.equal(getFullMockById(`full-mock-${number}`)?.sections[0].launchPath, `/test/listening/ielts-listening-${number}`)
   }
   const test31 = resolveIeltsTestById('ielts-listening-31')!
+  const test9 = resolveIeltsTestById('ielts-listening-9')!
+  const old9 = JSON.parse(JSON.stringify(test9))
+  old9.sections[0].groups[0].blocks.find((block: { text?: string }) => block.text?.startsWith('Mailing address:')).text = 'Mailing address: 117 Garden Road, Prestwin'
+  old9.sections[2].questions[3].correctAnswer = 'A'
+  const reviewed9 = resolveIeltsTestById(test9.id, { answers: { 'lt9-q24': 'C' }, detailedBreakdown: { paperSnapshot: old9 } })!
+  assert.ok(reviewed9.sections[0].groups?.[0].blocks.some(block => block.kind === 'text' && block.text.includes('117 Green Road')))
+  assert.equal(evaluateReadingAnswers(reviewed9.sections, { 'lt9-q24': 'C' }).summary.correctAnswers, 1)
+  assert.equal(evaluateReadingAnswers(reviewed9.sections, { 'lt9-q24': 'A' }).summary.correctAnswers, 0)
+  const test10 = resolveIeltsTestById('ielts-listening-10')!
+  const old10 = JSON.parse(JSON.stringify(test10))
+  old10.continuousAudioUrl = '/audio/ielts-listening/listening-full-test-10.mp3'
+  const reviewed10 = resolveIeltsTestById(test10.id, { answers: {}, detailedBreakdown: { paperSnapshot: old10 } })!
+  assert.ok(reviewed10.continuousAudioUrl?.endsWith('listening-full-test-10-ordered.mp3'), 'Saved review plays corrected Parts 1–4 audio')
   const part = test31.sections[0]
   const old = JSON.parse(JSON.stringify(test31))
   old.sections[0].sourceQuestionsHtml = part.sourceQuestionsHtml!.replace('Address: 102 ', 'Address: ').replace('Street, Northbridge', '102 Street, Northbridge')

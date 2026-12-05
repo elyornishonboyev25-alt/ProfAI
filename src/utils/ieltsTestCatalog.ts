@@ -54,10 +54,15 @@ export function resolveIeltsTestById(testId: string, result?: Pick<TestResult, '
         if ((section.id === 'tg-l31-part1' && section.sourceQuestionsHtml?.includes('102 Street, Northbridge'))
           || section.id === 'lt17-part2' || section.id === 'lt17-part4'
           || section.id === 'lt2-part2' || section.id === 'lt2-part3' || section.id === 'lt6-part4'
+          || section.id === 'lt9-part1' || section.id === 'lt9-part3'
+          || /^lt10-part[1-4]$/.test(section.id)
           || /^lt3-jan2026-part[134]$/.test(section.id)) return current
         return section
       })
-      return sections.some((section, index) => section !== paper.sections[index]) ? { ...paper, sections } : paper
+      const repairedAudio = sections.some(section => /^lt10-part[1-4]$/.test(section.id))
+        ? { continuousAudioUrl: known.continuousAudioUrl }
+        : {}
+      return sections.some((section, index) => section !== paper.sections[index]) ? { ...paper, ...repairedAudio, sections } : paper
     }
     if (paper.module !== 'Reading' || !known) return paper
     // Source repairs include restored prose, diagrams, question formats and

@@ -228,6 +228,26 @@ test('a reserved teacher discount cannot be used for another class invoice', asy
   assert.equal((await core.botInvoice(second.id, '100')).discountPercent, 0)
   await pay(first); assert.ok(db.wheelSpin[0].usedAt)
 })
+test('unpaid class links cancel after five minutes and release the wheel for a new invoice', async () => {
+  const c = await classroom(); await student(c)
+  db.wheelSpin.push({ id: 'spin-expiry', telegramId: '100', percent: 20, usedAt: null, expiresAt: new Date(Date.now() + 3600000) })
+  const order = await orders.createBotOrder(c.id, '100')
+  assert.ok(order.expiresAt.getTime() - order.createdAt.getTime() <= 5 * 60000)
+  const old = db.botOrder.find(o => o.id === order.id)
+  old.createdAt = new Date(Date.now() - 5 * 60000)
+  const request = { merchant_trans_id: order.id, click_trans_id: 'expired', amount: String(order.amountUzs), action: '0', error: 0 }
+  assert.equal((await orders.processBotClick(request)).error, -9)
+  assert.equal(old.status, 'CANCELED')
+  const fresh = await orders.createBotOrder(c.id, '100')
+  assert.notEqual(fresh.id, old.id); assert.equal(fresh.discountPercent, 20)
+  assert.equal(db.wheelSpin[0].usedAt, null)
+  await orders.processBotClick({ ...request, merchant_trans_id: fresh.id, click_trans_id: 'prepared', amount: String(fresh.amountUzs) })
+  const active = db.botOrder.find(o => o.id === fresh.id)
+  active.createdAt = new Date(Date.now() - 10 * 60000); active.expiresAt = new Date(Date.now() - 1)
+  assert.equal((await orders.processBotClick({ ...request, merchant_trans_id: fresh.id, click_trans_id: 'prepared', amount: String(fresh.amountUzs), action: '1', merchant_prepare_id: fresh.id })).error, 0)
+  assert.equal(active.status, 'PAID')
+})
+
 test('bot Gmail codes are separate from login codes, expire, and lock after five incorrect attempts', async () => {
   await requestBotEmailVerification('200', 'student@gmail.com', 'JOIN_EMAIL', 'invite')
   assert.equal(emails.length, 1); const code = emails[0].text.match(/Verification code: (\d{6})/)[1]

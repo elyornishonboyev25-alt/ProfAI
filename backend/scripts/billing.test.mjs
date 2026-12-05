@@ -51,7 +51,7 @@ const tx = {
     findUnique: async ({ where }) => state.order && (where.id === state.order.id || where.providerId === state.order.providerId) ? { ...state.order } : null,
     findUniqueOrThrow: async args => { const order = await tx.paymentRequest.findUnique(args); assert.ok(order); return order },
     update: async ({ data }) => { Object.assign(state.order, data); return { ...state.order } },
-    updateMany: async ({ where, data }) => { if (!where.status.in.includes(state.order.status)) return { count: 0 }; Object.assign(state.order, data); return { count: 1 } },
+    updateMany: async ({ where, data }) => { if (!(where.status.in ?? [where.status]).includes(state.order.status)) return { count: 0 }; Object.assign(state.order, data); return { count: 1 } },
   },
 }
 let queue = Promise.resolve()
@@ -285,7 +285,7 @@ test('Click rejects forged and unprepared callbacks and fulfills a signed order 
   reset(); env.AUTOMATED_BILLING_ENABLED = true; env.CLICK_MERCHANT_ID = 'test'; env.CLICK_SERVICE_ID = 'test-service'; env.CLICK_SECRET_KEY = 'test-secret'
   const product = billingProduct('MAX_1')
   state.order = { id: 'click-order', userId: 'u', ...product, plan: product.code, currency: 'UZS', method: 'CLICK', amountMinor: 6999900,
-    status: 'PENDING', wheelSpinId: null, providerId: null, preparedAt: null, providerSequence: 42 }
+    status: 'PENDING', wheelSpinId: null, providerId: null, preparedAt: null, providerSequence: 42, createdAt: new Date() }
   const app = express(); app.use(express.json()); app.use(paymentCallbacks)
   const server = app.listen(0, '127.0.0.1'); await new Promise(resolve => server.once('listening', resolve))
   const send = async (action, changes = {}, forged = false) => {
@@ -299,9 +299,17 @@ test('Click rejects forged and unprepared callbacks and fulfills a signed order 
     assert.equal((await send('1')).error, -6)
     assert.equal((await send('0', { amount: '1.00' })).error, -2)
     assert.equal((await send('0')).merchant_prepare_id, 42)
+    state.order.createdAt = new Date(Date.now() - 10 * 60000)
     assert.equal((await send('1')).error, 0)
     assert.equal((await send('1')).error, -4)
     assert.equal(state.subscriptions[0]?.audience, product.audience)
+    reset()
+    state.order = { id: 'click-order', userId: 'u', ...product, plan: product.code, currency: 'UZS', method: 'CLICK', amountMinor: 6999900,
+      status: 'PENDING', wheelSpinId: null, providerId: null, preparedAt: null, providerSequence: 42, createdAt: new Date(Date.now() - 5 * 60000) }
+    assert.equal((await send('0')).error, -9, 'a signed Prepare cannot revive an unpaid order after five minutes')
+    assert.equal(state.order.status, 'CANCELED')
+    assert.equal((await send('1')).error, -9)
+    assert.equal(state.subscriptions.length, 0)
   } finally { await new Promise(resolve => server.close(resolve)) }
 })
 

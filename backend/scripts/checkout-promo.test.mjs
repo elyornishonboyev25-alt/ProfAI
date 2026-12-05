@@ -20,6 +20,11 @@ const { checkoutAmounts, checkoutPromotion, parseCheckoutPromotions } = await im
 const { billingProduct } = await import('../dist/utils/billingCatalog.js')
 const { default: router } = await import('../dist/routes/billing.routes.js')
 let spin = null, orders = [], subscriptions = []
+const matchesOrder = (order, where) => Object.entries(where).every(([key, value]) => {
+  if (value && typeof value === 'object' && 'in' in value) return value.in.includes(order[key])
+  if (value && typeof value === 'object' && 'lte' in value) return order[key] <= value.lte
+  return order[key] === value
+})
 prisma.telegramLink.findUnique = async () => null
 prisma.wheelSpin.findFirst = async () => spin
 const tx = {
@@ -28,8 +33,8 @@ const tx = {
   $queryRaw: async () => [],
   paymentRequest: {
     findFirst: async () => orders.find(order => order.status === 'PENDING') ?? null,
-    create: async ({ data }) => { const order = { id: `order-${orders.length}`, status: 'PENDING', ...data }; orders.push(order); return order },
-    updateMany: async ({ where, data }) => { const order = orders.find(order => order.id === where.id && (where.status.in ?? [where.status]).includes(order.status)); if (!order) return { count: 0 }; Object.assign(order, data); return { count: 1 } },
+    create: async ({ data }) => { const order = { id: `order-${orders.length}`, status: 'PENDING', createdAt: new Date(), preparedAt: null, providerId: null, ...data }; orders.push(order); return order },
+    updateMany: async ({ where, data }) => { const matched = orders.filter(order => matchesOrder(order, where)); matched.forEach(order => Object.assign(order, data)); return { count: matched.length } },
   },
   billingSubscription: {
     findUnique: async () => subscriptions[0] ?? null,
@@ -104,6 +109,19 @@ test('quote and checkout use the same discounted amount; altered codes, accounts
   assert.equal(fixed.amountUzs, 670369)
   await checkout(fixed)
   assert.equal(orders[0].amountMinor, 67036900)
+})
+
+test('checkout releases an expired Click order but keeps a fresh unpaid order blocking duplicate checkout', async t => {
+  const date = new Date().toISOString().slice(0, 10).split('-').reverse().join('.')
+  t.mock.method(globalThis, 'fetch', async () => ({ ok: true, json: async () => [{ Ccy: 'USD', Nominal: '1', Rate: '13100', Date: date }] }))
+  spin = null
+  orders = [{ id: 'old-click', userId: 'u', method: 'CLICK', status: 'PENDING', providerId: null, preparedAt: null,
+    createdAt: new Date(Date.now() - 5 * 60000) }]
+  const value = await quote('SAVE20')
+  assert.equal((await checkout(value)).status, 201)
+  assert.equal(orders[0].status, 'CANCELED'); assert.ok(orders[0].canceledAt instanceof Date)
+  assert.equal(orders[1].status, 'PENDING')
+  await assert.rejects(checkout(value), error => error.code === 'REQUEST_OPEN')
 })
 
 test('USD percentage promos do not need a rate; a zero invoice activates once without a payment provider', async t => {

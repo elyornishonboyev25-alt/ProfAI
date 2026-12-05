@@ -7,6 +7,7 @@ import { botInvoice, BotClassError, extendBillingExpiry, lockBot, syncBotClass }
 import { chatLang, escapeHtml, siteUrl, send, type Keyboard } from './telegramApi.js'
 import { botText } from './botClassroomText.js'
 import { botInvoiceMessages } from './botInvoicePresentation.js'
+import { cancelExpiredBotClickPayments, pendingBotClickExpired, PENDING_CLICK_TTL_MS } from './paymentExpiry.service.js'
 
 export const botClickEnabled = () => Boolean(paymentProviders().find(p => p.code === 'CLICK')?.enabled)
 export function botClickUrl(order: { id: string; amountUzs: number }) {
@@ -17,6 +18,7 @@ export function botClickUrl(order: { id: string; amountUzs: number }) {
 
 export async function quoteBotOrder(classId: string | null, telegramId: string) {
   if (!classId) throw new BotClassError('PERSONAL_CHECKOUT_ON_WEBSITE')
+  await cancelExpiredBotClickPayments(telegramId)
   // Authorize and validate the roster before requesting an external rate.
   await botInvoice(classId, telegramId)
   const pending = await prisma.botOrder.findFirst({ where: { classId, payerTelegramId: telegramId,
@@ -35,7 +37,7 @@ export async function quoteBotOrder(classId: string | null, telegramId: string) 
     if (existing) return existing
     await tx.botOrder.updateMany({ where: { classId, payerTelegramId: telegramId, status: 'PENDING', expiresAt: { lte: now } }, data: { status: 'EXPIRED' } })
     const invoice = await botInvoice(classId, telegramId, tx, now)
-    const expiresAt = new Date(now.getTime() + 15 * 60000)
+    const expiresAt = new Date(now.getTime() + PENDING_CLICK_TTL_MS)
     if (invoice.wheelSpinId) {
       const spin = await tx.wheelSpin.findUniqueOrThrow({ where: { id: invoice.wheelSpinId } })
       if (spin.expiresAt < expiresAt) expiresAt.setTime(spin.expiresAt.getTime())
@@ -52,6 +54,7 @@ export async function quoteBotOrder(classId: string | null, telegramId: string) 
 
 export async function createBotOrder(classId: string | null, telegramId: string, quoteId?: string) {
   if (!classId) throw new BotClassError('PERSONAL_CHECKOUT_ON_WEBSITE')
+  await cancelExpiredBotClickPayments(telegramId)
   if (!botClickEnabled()) {
     await botInvoice(classId, telegramId)
     await prisma.botCheckoutIntent.upsert({ where: { id: classId ? `class:${classId}` : `personal:${telegramId}` },
@@ -91,8 +94,8 @@ export async function processBotClick(p: ClickParams) {
     if (!['PENDING', 'PROCESSING'].includes(order.status)) return { error: -9, note: 'Canceled or expired' }
     // Honor an already prepared legacy transaction, but never start a new personal bot payment.
     if (!order.classId && order.status !== 'PROCESSING') return { error: -9, note: 'Personal checkout is on the website' }
-    if (order.status === 'PENDING' && order.expiresAt <= new Date()) {
-      await tx.botOrder.update({ where: { id: order.id }, data: { status: 'EXPIRED' } })
+    if (pendingBotClickExpired(order)) {
+      await tx.botOrder.update({ where: { id: order.id }, data: { status: 'CANCELED' } })
       return { error: -9, note: 'Quote expired' }
     }
     if (p.error < 0) {

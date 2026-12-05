@@ -6,6 +6,7 @@ import { asyncHandler } from '../utils/asyncHandler.js'
 import { fulfillPayment, lockBilling } from '../services/billing.service.js'
 import { clickSignature, paymentProviders, safeEqual, verifyStripeSignature } from '../services/paymentProviders.service.js'
 import { processBotClick, notifyBotOrder } from '../services/botOrders.service.js'
+import { pendingClickExpired } from '../services/paymentExpiry.service.js'
 
 export const paymentCallbacks = Router()
 const clickSchema = z.object({ click_trans_id: z.coerce.string(), service_id: z.coerce.string(), merchant_trans_id: z.string(),
@@ -35,6 +36,10 @@ paymentCallbacks.post('/click', asyncHandler(async (req, res) => {
     if (order.providerId && order.providerId !== providerId) return { error: -4, note: 'Another transaction exists' }
     if (order.status === 'APPROVED') return { error: -4, note: 'Already paid', sequence: order.providerSequence }
     if (order.status === 'CANCELED' || order.status === 'REJECTED') return { error: -9, note: 'Canceled' }
+    if (pendingClickExpired(order)) {
+      await tx.paymentRequest.updateMany({ where: { id: order.id, status: 'PENDING' }, data: { status: 'CANCELED', canceledAt: new Date() } })
+      return { error: -9, note: 'Payment time expired' }
+    }
     if (p.action === '1' && (!order.preparedAt || p.merchant_prepare_id !== String(order.providerSequence))) return { error: -6, note: 'Transaction not prepared' }
     if (p.error < 0) {
       await tx.paymentRequest.update({ where: { id: order.id }, data: { status: 'CANCELED', canceledAt: new Date() } })

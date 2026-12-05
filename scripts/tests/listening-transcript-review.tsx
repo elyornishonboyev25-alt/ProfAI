@@ -6,7 +6,7 @@ import '../../src/i18n'
 import IELTSReadingInterface from '../../src/components/IELTSReadingInterface'
 import ListeningTranscriptPane from '../../src/components/ielts/ListeningTranscriptPane'
 import { telegramListeningTests } from '../../src/data/telegramIeltsPapers'
-import { validListeningTranscript, transcriptHighlights } from '../../src/utils/listeningTranscript'
+import { loadListeningTranscript, validListeningTranscript, transcriptHighlights } from '../../src/utils/listeningTranscript'
 import type { ListeningTranscript } from '../../src/types/listeningTranscript'
 
 export async function run() {
@@ -59,6 +59,7 @@ export async function run() {
     await settle()
     assert.equal(host.querySelector('.listening-transcript mark')?.textContent, 'Market')
     assert.equal(requested.filter(url => url.includes('/transcripts/listening/')).length, 1, 'Reopening the same transcript uses the checked cache')
+    assert.equal(await loadListeningTranscript({ ...section, audioUrl: '/different-recording.mp3' }), null, 'A cached section cannot leak the transcript for a different recording')
     await act(async () => root.render(<MemoryRouter key="practice"><IELTSReadingInterface test={test} onExit={() => {}} onComplete={() => {}} /></MemoryRouter>))
     assert.equal(host.querySelector('.listening-transcript'), null, 'A running or unopened test never reveals a transcript')
 

@@ -10453,5 +10453,9 @@
   "Answer evidence": {
     "uz": "Javob dalillari",
     "ru": "Подтверждение ответа"
-  }
+  },
+  "Questions {{value1}}": {
+    "uz": "Savollar {{value1}}",
+    "ru": "Вопросы {{value1}}"
+}
 }

@@ -38,6 +38,24 @@ export async function run() {
   old17.sections[3].groups[0].blocks.find((block: { text?: string }) => block.text?.includes('2,000 km wide')).text = 'The area consists of a dry grassland plain up to 2000 km²'
   const reviewed17 = resolveIeltsTestById(test17.id, { answers: { 'lt17-q31': 'ice' }, detailedBreakdown: { paperSnapshot: old17 } })!
   assert.ok(reviewed17.sections[3].groups?.[0].blocks.some(block => block.kind === 'text' && block.text.includes('2,000 km wide')), 'Saved Analyze repairs the incorrect area unit without changing question identity')
+  const test2 = resolveIeltsTestById('ielts-listening-2')!
+  const old2 = JSON.parse(JSON.stringify(test2))
+  old2.sections[2].title = 'Moa Dinosaur'
+  old2.sections[1].questions[0].text = 'Chocolate beans are ___ and then bags are shipped.'
+  const reviewed2 = resolveIeltsTestById(test2.id, { answers: {}, detailedBreakdown: { paperSnapshot: old2 } })!
+  assert.equal(reviewed2.sections[2].title, 'The Moa')
+  assert.ok(reviewed2.sections[1].questions[0].text.startsWith('Cocoa beans'))
+  const test3 = resolveIeltsTestById('ielts-listening-3')!
+  const old3 = JSON.parse(JSON.stringify(test3))
+  old3.sections[0].questions[3].correctAnswer = 'B'
+  old3.sections[2].questions[9].correctAnswer = 'photocopy'
+  old3.sections[3].questions[6].correctAnswer = 'mental ability'
+  const reviewed3 = resolveIeltsTestById(test3.id, { answers: { 'lt3-jan2026-q4': 'A' }, detailedBreakdown: { paperSnapshot: old3 } })!
+  assert.equal(evaluateReadingAnswers([reviewed3.sections[0]], { 'lt3-jan2026-q4': 'A' }).summary.correctAnswers, 1)
+  assert.equal(evaluateReadingAnswers([reviewed3.sections[0]], { 'lt3-jan2026-q4': 'B' }).summary.correctAnswers, 0)
+  for (const [number, answer] of [[28, 'journals'], [30, 'photocopies'], [37, 'mental abilities']] as const) {
+    assert.equal(evaluateReadingAnswers(reviewed3.sections, { [`lt3-jan2026-q${number}`]: answer }).summary.correctAnswers, 1, `Recorded answer for Q${number} must be accepted`)
+  }
   assert.equal(buildListeningDayTest(20)?.sections[0].id, mockListeningTests.find(test => test.id === 'ielts-listening-20')?.sections[1].id)
   const storage = accountStorageFor('listening-retirement-test')
   storage.setItem('smarttest:full-mock-results:v1', JSON.stringify({

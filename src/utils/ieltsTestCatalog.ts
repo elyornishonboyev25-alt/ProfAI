@@ -52,7 +52,9 @@ export function resolveIeltsTestById(testId: string, result?: Pick<TestResult, '
         const current = known.sections.find(item => item.id === section.id)
         if (!current) return section
         if ((section.id === 'tg-l31-part1' && section.sourceQuestionsHtml?.includes('102 Street, Northbridge'))
-          || section.id === 'lt17-part2' || section.id === 'lt17-part4') return current
+          || section.id === 'lt17-part2' || section.id === 'lt17-part4'
+          || section.id === 'lt2-part2' || section.id === 'lt2-part3'
+          || /^lt3-jan2026-part[134]$/.test(section.id)) return current
         return section
       })
       return sections.some((section, index) => section !== paper.sections[index]) ? { ...paper, sections } : paper

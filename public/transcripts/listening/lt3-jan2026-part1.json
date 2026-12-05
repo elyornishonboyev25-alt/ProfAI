@@ -1,0 +1,272 @@
+{
+  "sectionId": "lt3-jan2026-part1",
+  "title": "Winsham Farm",
+  "audioUrl": "/audio/ielts-listening/listening-full-test-3.mp3",
+  "audioSha256": "95f1c226a60f064a8982036a90d83be8bd11e0f2aa1718a1759bbc1910944979",
+  "source": {
+    "label": "January 2026 Practice Test 1 · audioscript checked against the original recording",
+    "url": "https://mockonline.uz/listening/8156e3cf-2659-4466-9e9e-2f6103487923"
+  },
+  "status": "verified",
+  "turns": [
+    {
+      "speaker": "Woman",
+      "text": "Hello, Winsham Farm Centre.",
+      "evidence": []
+    },
+    {
+      "speaker": "Man",
+      "text": "Oh, hello. I want to arrange a weekend away for myself and some people from work, and we heard about your centre. I wonder if you could give me some details.",
+      "evidence": []
+    },
+    {
+      "speaker": "Woman",
+      "text": "Yes, certainly. We are a residential centre attached to a working farm, and we organise educational activities for those guests who want them. What else would you like to know?",
+      "evidence": []
+    },
+    {
+      "speaker": "Man",
+      "text": "Well, firstly, what kind of accommodation have you got?",
+      "evidence": []
+    },
+    {
+      "speaker": "Woman",
+      "text": "We've got eight rooms altogether and we can sleep 38 at any one time. Three of the rooms have got six bunks and five of them have got four bunks.",
+      "evidence": [
+        {
+          "start": 37,
+          "end": 68,
+          "quote": "we can sleep 38 at any one time",
+          "questionIds": [
+            "lt3-jan2026-q1"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Man",
+      "text": "Right, and what other facilities are there?",
+      "evidence": []
+    },
+    {
+      "speaker": "Woman",
+      "text": "We have separate toilets and showers for each of the rooms. There's a large dining room and a large meeting room, which can be booked by groups in advance, but I'm afraid we had a flood in there last month, and the floor was slightly damaged, so unfortunately it's out of use just now. We've got workmen coming in next week. When were you thinking of staying?",
+      "evidence": [
+        {
+          "start": 246,
+          "end": 284,
+          "quote": "unfortunately it's out of use just now",
+          "questionIds": [
+            "lt3-jan2026-q2"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Man",
+      "text": "In three weeks' time, the 28th of September.",
+      "evidence": []
+    },
+    {
+      "speaker": "Woman",
+      "text": "Oh, it should be okay by then.",
+      "evidence": []
+    },
+    {
+      "speaker": "Man",
+      "text": "Oh, well, that's okay then. And what about food? Do you provide meals or is it self-catering?",
+      "evidence": []
+    },
+    {
+      "speaker": "Woman",
+      "text": "We're very flexible. As long as you give us enough notice, we can cater for you. Or, if you prefer, you can just bring your own food and use the kitchen facilities. And some people prefer to eat out, which is also fine.",
+      "evidence": [
+        {
+          "start": 21,
+          "end": 80,
+          "quote": "As long as you give us enough notice, we can cater for you.",
+          "questionIds": [
+            "lt3-jan2026-q3"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Man",
+      "text": "Fine. And I heard that your farm is organic. Does that mean that you only have crops and no animals?",
+      "evidence": []
+    },
+    {
+      "speaker": "Woman",
+      "text": "It doesn't actually. A lot of people seem to think that, but we do rear livestock as well. And so we have a wide range of food. Organic means it's all produced without the use of artificial fertilisers or pesticides.",
+      "evidence": []
+    },
+    {
+      "speaker": "Man",
+      "text": "I see. That sounds good. Could you tell me what sort of recreational activities are available, either at the centre or in the area?",
+      "evidence": []
+    },
+    {
+      "speaker": "Woman",
+      "text": "Yes. Here at the centre, we offer farm tours. They're very popular. One of the farm managers shows people around and explains some of the principles of organic farming. And for any visitors who are really keen, he'll let them drive a tractor, or feed the animals, and so on. With supervision, of course.",
+      "evidence": [
+        {
+          "start": 68,
+          "end": 168,
+          "quote": "One of the farm managers shows people around and explains some of the principles of organic farming.",
+          "questionIds": [
+            "lt3-jan2026-q4"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Man",
+      "text": "I think a lot of our group would be interested in that. It'd make a change from factory work.",
+      "evidence": []
+    },
+    {
+      "speaker": "Woman",
+      "text": "Well, if they fancy it, tell them to come prepared. Plenty of old clothing, especially footwear. It can be very messy and wet.",
+      "evidence": []
+    },
+    {
+      "speaker": "Man",
+      "text": "OK, I'll warn them.",
+      "evidence": []
+    },
+    {
+      "speaker": "Woman",
+      "text": "And another type of activity we do is survival courses, but that's only for groups of 5 or more. and they've got to be acquaintances, they have to cooperate closely. These courses are very popular, especially with school groups, but adults seem to enjoy them too.",
+      "evidence": []
+    },
+    {
+      "speaker": "Man",
+      "text": "What do they involve? Things like map reading?",
+      "evidence": []
+    },
+    {
+      "speaker": "Woman",
+      "text": "Well, not exactly. What it is, we've got a large area of woodland on the farm and we run this course there. It's mainly about collecting food and water, lighting a fire without any equipment, that kind of thing.",
+      "evidence": [
+        {
+          "start": 108,
+          "end": 190,
+          "quote": "It's mainly about collecting food and water, lighting a fire without any equipment",
+          "questionIds": [
+            "lt3-jan2026-q5"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Man",
+      "text": "This weekend could be hard work. What about the area around the centre? What is there to do?",
+      "evidence": []
+    },
+    {
+      "speaker": "Woman",
+      "text": "If you look at a map you'll see that we're very well situated here. Our centre is about midway between the Exmoor National Park, which is very popular for hill walking, and the South Coast, which has very good beaches.",
+      "evidence": []
+    },
+    {
+      "speaker": "Man",
+      "text": "Are they both within walking distance?",
+      "evidence": []
+    },
+    {
+      "speaker": "Woman",
+      "text": "Well they're both a bit far, unless you're very fit, but they're only about 30 minutes by road, and there's also a cycle path which starts quite near here, about 10 minutes walk away. You can hire bikes at the starting point.",
+      "evidence": [
+        {
+          "start": 113,
+          "end": 182,
+          "quote": "a cycle path which starts quite near here, about 10 minutes walk away",
+          "questionIds": [
+            "lt3-jan2026-q6"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Man",
+      "text": "What is there to do if the weather's bad? I hope it won't be, but you never know.",
+      "evidence": []
+    },
+    {
+      "speaker": "Woman",
+      "text": "Yes, that's right. Well, on most Saturday evenings we show films here, and then once a month a group of local musicians performs in our meeting room. And then Sherborne is only 14 miles away. It's only a small town but it's got a very good museum and an old abbey which is well worth a visit.",
+      "evidence": [
+        {
+          "start": 219,
+          "end": 246,
+          "quote": "it's got a very good museum",
+          "questionIds": [
+            "lt3-jan2026-q7"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Man",
+      "text": "Well it sounds perfect for our purposes. One last thing, what about prices? I'm not sure yet but there'll probably be about 15 of us.",
+      "evidence": []
+    },
+    {
+      "speaker": "Woman",
+      "text": "We charge a standard fourteen pounds a head for accommodation, whether there are ten or twenty of you or whatever, and about seven pounds for cooked meals, depending on the menu you want. Use of the kitchen facilities is extra, as is the hire of the meeting room. It depends really what exactly you want and for how many people. Right.",
+      "evidence": []
+    },
+    {
+      "speaker": "Man",
+      "text": "Well, I've made a note of all that, and I'll discuss it with the rest of the group. Then I'll get back to you with a firm booking. Can I do that by phone?",
+      "evidence": []
+    },
+    {
+      "speaker": "Woman",
+      "text": "Yes, you can. But once you've made a booking, we would need a deposit within five days to secure it. Then you just pay the balance when you're here.",
+      "evidence": [
+        {
+          "start": 46,
+          "end": 99,
+          "quote": "we would need a deposit within five days to secure it",
+          "questionIds": [
+            "lt3-jan2026-q8"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Man",
+      "text": "Oh, yes, of course. Could you give me the address, please?",
+      "evidence": []
+    },
+    {
+      "speaker": "Woman",
+      "text": "Yes, it's Winsham Farm, Cotehele Road, that's C-O-T-E-H-E-L-E, near Sherborne. And the postcode is S-H-12-1-L-Q.",
+      "evidence": [
+        {
+          "start": 24,
+          "end": 37,
+          "quote": "Cotehele Road",
+          "questionIds": [
+            "lt3-jan2026-q9"
+          ]
+        },
+        {
+          "start": 99,
+          "end": 111,
+          "quote": "S-H-12-1-L-Q",
+          "questionIds": [
+            "lt3-jan2026-q10"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Man",
+      "text": "Thank you.",
+      "evidence": []
+    }
+  ]
+}

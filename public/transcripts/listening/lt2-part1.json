@@ -1,0 +1,246 @@
+{
+  "sectionId": "lt2-part1",
+  "title": "Car Rental Inquiry",
+  "audioUrl": "/audio/ielts-listening/test2-part1-car-rental.mp3",
+  "audioSha256": "5cd8d697a27e8a747cc6e21583984383fe9fb26200953377bab08483700289b8",
+  "source": {
+    "label": "IELTS Recent Actual Tests 4 · Test 4 · audioscript checked against the original recording",
+    "url": "https://engnovate.com/ielts-listening-tests/ielts-recent-actual-test-4-academic-listening-test-4/"
+  },
+  "status": "verified",
+  "turns": [
+    {
+      "speaker": "Man",
+      "text": "Hello, First Choice Car Rental! How may I help you?",
+      "evidence": []
+    },
+    {
+      "speaker": "Caroline",
+      "text": "Oh, good morning. Um, I'm calling for some information about your car renting services. I'm an American, and I will be going on a family holiday to your city from Ohio next month.",
+      "evidence": []
+    },
+    {
+      "speaker": "Man",
+      "text": "OK, no problem. It's our pleasure to serve you. Could you please tell me your name and contact information first?",
+      "evidence": []
+    },
+    {
+      "speaker": "Caroline",
+      "text": "I'm Caroline, that's C-A-R-O-L-I-N-E, and my telephone number is 04196570156.",
+      "evidence": [
+        {
+          "start": 42,
+          "end": 76,
+          "quote": "my telephone number is 04196570156",
+          "questionIds": [
+            "lt2-q1"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Man",
+      "text": "OK, I've got that. And how can I send you our quotation, if you are satisfied with our arrangement? Is email all right, or should I send it by post?",
+      "evidence": [
+        {
+          "start": 100,
+          "end": 148,
+          "quote": "Is email all right, or should I send it by post?",
+          "questionIds": [
+            "lt2-q2"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Caroline",
+      "text": "The latter, please! I'm afraid I'd prefer to read it on paper.",
+      "evidence": [
+        {
+          "start": 0,
+          "end": 19,
+          "quote": "The latter, please!",
+          "questionIds": [
+            "lt2-q2"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Man",
+      "text": "That's no problem.",
+      "evidence": []
+    },
+    {
+      "speaker": "Caroline",
+      "text": "I'm considering renting a caravan for a week, but I don't really know the price range for it, since I haven't rented any car through that method before. I think it should be within my budget of $50.",
+      "evidence": []
+    },
+    {
+      "speaker": "Man",
+      "text": "You know, we have various caravans at different renting prices, according to the class of vehicle, facilities inside, mileage, etc. I'd recommend the 'Explorer', taking your budget into consideration, which is of good value and will cost you $39 per day. Is that OK?",
+      "evidence": [
+        {
+          "start": 228,
+          "end": 253,
+          "quote": "will cost you $39 per day",
+          "questionIds": [
+            "lt2-q3"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Caroline",
+      "text": "Of course, that's fine for me! I know the 'Explorer'. That could save me $11 each day! You know a family holiday will be costly. That van is perfect!",
+      "evidence": []
+    },
+    {
+      "speaker": "Man",
+      "text": "I'm glad that you like it. So do you have any particular requirements about your room in the van?",
+      "evidence": []
+    },
+    {
+      "speaker": "Caroline",
+      "text": "Um, how many beds are there?",
+      "evidence": []
+    },
+    {
+      "speaker": "Man",
+      "text": "One twin bed.",
+      "evidence": []
+    },
+    {
+      "speaker": "Caroline",
+      "text": "But there are three of us, my mum, daughter and me. So can we add another bed?",
+      "evidence": [
+        {
+          "start": 52,
+          "end": 78,
+          "quote": "So can we add another bed?",
+          "questionIds": [
+            "lt2-q4"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Man",
+      "text": "No problem.",
+      "evidence": []
+    },
+    {
+      "speaker": "Caroline",
+      "text": "For the facilities, I think a kitchen is the most important, and of course the stove.",
+      "evidence": [
+        {
+          "start": 28,
+          "end": 59,
+          "quote": "a kitchen is the most important",
+          "questionIds": [
+            "lt2-q5"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Man",
+      "text": "In our vans, such as 'Explorer', there are all the basic bedding materials you need, like pillows and blankets, as well as some equipment for daily life. And many things can be added into your room according to your needs, such as a coffee maker.",
+      "evidence": []
+    },
+    {
+      "speaker": "Caroline",
+      "text": "Well, I need to have a heater, in case it'll be cold at night, and a microwave of course.",
+      "evidence": [
+        {
+          "start": 6,
+          "end": 29,
+          "quote": "I need to have a heater",
+          "questionIds": [
+            "lt2-q6"
+          ]
+        },
+        {
+          "start": 63,
+          "end": 88,
+          "quote": "and a microwave of course",
+          "questionIds": [
+            "lt2-q7"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Man",
+      "text": "All right, I've taken notes of all these things. Actually, all our vans should be taken from our company, which is not too far from the city centre, so we can pick you up from the centre for free. Is that OK?",
+      "evidence": []
+    },
+    {
+      "speaker": "Caroline",
+      "text": "Oh, I'm afraid we'd better be picked up from the airport, as we are foreigners in your country and not familiar with the transport system. Is that alright?",
+      "evidence": [
+        {
+          "start": 15,
+          "end": 56,
+          "quote": "we'd better be picked up from the airport",
+          "questionIds": [
+            "lt2-q8"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Man",
+      "text": "Yes, it is no problem. With that comes the information for the insurance. I need the driver's name and age.",
+      "evidence": []
+    },
+    {
+      "speaker": "Caroline",
+      "text": "That is my daughter Chris, who is 19, the youngest driver amongst us three.",
+      "evidence": []
+    },
+    {
+      "speaker": "Man",
+      "text": "I'm sorry, but our company only accepts caravan drivers aged 25 or over, according to our regulations. So...",
+      "evidence": []
+    },
+    {
+      "speaker": "Caroline",
+      "text": "Well, that would be me, Caroline, and I'm 49 years old.",
+      "evidence": [
+        {
+          "start": 38,
+          "end": 54,
+          "quote": "I'm 49 years old",
+          "questionIds": [
+            "lt2-q9"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Man",
+      "text": "And where was your driving licence issued? I mean the country.",
+      "evidence": []
+    },
+    {
+      "speaker": "Caroline",
+      "text": "I've got a licence in America, but I've also got one in Australia which is still valid. Is it better for me to register the local one from your country?",
+      "evidence": [
+        {
+          "start": 35,
+          "end": 86,
+          "quote": "I've also got one in Australia which is still valid",
+          "questionIds": [
+            "lt2-q10"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Man",
+      "text": "Yes, that might be better. So your registration number is...",
+      "evidence": []
+    }
+  ]
+}

@@ -1,0 +1,99 @@
+{
+  "sectionId": "ielts-listening-test1-part4",
+  "title": "Exotic Pests",
+  "audioUrl": "/audio/ielts-listening/test1-part1.mp3",
+  "audioSha256": "c8557705b1dc44ab238fe4807faf28af5fc0d7c50f6243e41eeda0afad3bc21f",
+  "source": {
+    "label": "IELTS Trainer · Test 1 · audioscript checked against the original recording",
+    "url": "https://ieltsvault.com/resources/listening/tests/ielts-trainer-1-listening-test-1"
+  },
+  "status": "verified",
+  "turns": [
+    {
+      "speaker": "Lecturer",
+      "text": "Good afternoon. I want this afternoon as an introduction to our ecology module to offer examples of exotic pests - non-native animals or plants which are, or may be, causing problems - which might prove a fruitful topic for seminar papers later in the term. People and products are criss-crossing the world as never before, and on these new global highways, plants and animals are travelling too.\n\nExotic plants and animals are turning up in Antarctica and on the most remote islands on Earth. For example, the Australian red-backed spider - it's made its way to countries fairly near home, such as New Zealand and Japan, as some of you may know - well, it's also been found on Tristan da Cunha, which is a remote island, thousands of miles from anywhere, way out in the middle of the Atlantic.\n\nNow, another famous animal invader in the other direction, so to speak, from England to Australia in the southern hemisphere, is the rabbit. This was in 1830 and it might seem less of a threat, but it became an extraordinarily destructive pest. The fact that rabbits increased so rapidly is perhaps more understandable when we remind ourselves that they had originally been introduced to England from continental Europe eight centuries earlier. This was because they were regarded as a luxury food source, and in spite of having warm fur, they probably originated on the hot dry plains of Spain, which of course explains why they thrive in the climate of Australia.\n\nA much less cuddly example of a pest introduced to Australia, this time from America, is fire ants. These are increasing and spreading very fast. Their huge nests can now be found in gardens in the city of Brisbane and they are costing the Australian government a great deal of money in control measures. These were an accidental introduction, rather than a deliberate one, brought to Australia, probably in horticultural imports or in mud on second-hand machinery.\n\nAs a biologist and conservationist, I have become increasingly concerned about these matters. Exotic invasions are irreversible and deserve to be taken more seriously even when they aren't particularly damaging. For example, something that is not necessarily a major disaster compared to other ecological experiments: in 1975 an Australian species of earthworm was deliberately introduced to the northern hemisphere, in Scotland, because they were bigger than the natives. The aim was that they would be more effective than native species, but in fact they don't do more for the soil condition than the smaller locals which they displace. Although they don't do a lot of harm, as far as we know up to now, this will probably prove to have been a mistake.\n\nA much more serious case, also in Scotland, as well as other countries, along with the latest victim, Iceland, is the New Zealand flatworm. This is a most unwelcome newcomer in these regions of north-west Europe. Basically, this flatworm came into these countries by accident. It's now been realised that it was actually carried in the plant pots containing exotic ornamental shrubs and so on, and as it eats local earthworms, and doesn't benefit the local ecology in any way, it is a real pest.\n\nNext, there's a further instance, this time in the water and it's come from Japan. It's a delicious but very fast-spreading seaweed and is one of many exotic species, large and small, in the seas covering the rocks around Australia. Unfortunately, it is replacing indigenous seaweeds and permanently altering the ecosystem. However, to look at the situation from a business point of view - it is now being harvested and exported, dried, back to Japan, its original home, where it's particularly popular. So sometimes we may find accidental benefits from apparently harmful arrivals.\n\nWell, you could say that world ecology is now going the same way as popular culture. Global music and fashions, food and drinks are taking over from local ones in every land. And in ecosystems, we find vigorous exotic invaders overwhelming native species and natural habitats.\n\nBut can we find any examples of invaders which appear to be a problem and then find that in fact they may not be such a big issue after all? We might take as an example a native of Australia, the budgerigar, the most common pet parrot in the world, of course. Because there have been many escapes over the years, it is now to be found flying about in feral flocks where the climate suits it. So, these flocks of budgerigars have been getting very numerous in the south-east of the United States, particularly in residential areas. People have been getting quite worried about this, but it has been observed that the size of the flocks has diminished somewhat recently. The fact that they are smaller is thought to be due to the fact that new competitors for their habitat have arrived from other places.\n\nThat's the last example for now. What I'd like you to consider is this: Is the planet Earth moving towards a one-world ecosystem? How far would it be a wholly bad development?",
+      "evidence": [
+        {
+          "start": 756,
+          "end": 793,
+          "quote": "way out in the middle of the Atlantic",
+          "questionIds": [
+            "ls1-q31"
+          ]
+        },
+        {
+          "start": 1258,
+          "end": 1300,
+          "quote": "they were regarded as a luxury food source",
+          "questionIds": [
+            "ls1-q32"
+          ]
+        },
+        {
+          "start": 1609,
+          "end": 1677,
+          "quote": "Their huge nests can now be found in gardens in the city of Brisbane",
+          "questionIds": [
+            "ls1-q33"
+          ]
+        },
+        {
+          "start": 2256,
+          "end": 2290,
+          "quote": "an Australian species of earthworm",
+          "questionIds": [
+            "ls1-q34"
+          ]
+        },
+        {
+          "start": 2482,
+          "end": 2547,
+          "quote": "they don't do more for the soil condition than the smaller locals",
+          "questionIds": [
+            "ls1-q35"
+          ]
+        },
+        {
+          "start": 2863,
+          "end": 2897,
+          "quote": "these regions of north-west Europe",
+          "questionIds": [
+            "ls1-q36"
+          ]
+        },
+        {
+          "start": 3007,
+          "end": 3032,
+          "quote": "carried in the plant pots",
+          "questionIds": [
+            "ls1-q37"
+          ]
+        },
+        {
+          "start": 3271,
+          "end": 3314,
+          "quote": "a delicious but very fast-spreading seaweed",
+          "questionIds": [
+            "ls1-q38"
+          ]
+        },
+        {
+          "start": 4504,
+          "end": 4539,
+          "quote": "the south-east of the United States",
+          "questionIds": [
+            "ls1-q39"
+          ]
+        },
+        {
+          "start": 4783,
+          "end": 4847,
+          "quote": "new competitors for their habitat have arrived from other places",
+          "questionIds": [
+            "ls1-q40"
+          ]
+        }
+      ]
+    }
+  ]
+}

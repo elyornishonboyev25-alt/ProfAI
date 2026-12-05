@@ -1,0 +1,187 @@
+{
+  "sectionId": "lt2-part3",
+  "title": "The Moa",
+  "audioUrl": "/audio/ielts-listening/test2-part3-moa-dinosaur.mp3",
+  "audioSha256": "bbd23d1771a22491be924e821efa9298a4144d834ed14b974713913d9d59e61f",
+  "source": {
+    "label": "IELTS Recent Actual Tests 4 · Test 4 · audioscript checked against the original recording",
+    "url": "https://engnovate.com/ielts-listening-tests/ielts-recent-actual-test-4-academic-listening-test-4/"
+  },
+  "status": "verified",
+  "turns": [
+    {
+      "speaker": "Lecturer",
+      "text": "Thank you all for coming here today to hear about the Moa, a kind of animal which has been extinct for a long time. Well, first of all we'll look at what the Moa are. The Moa are nine species of flightless birds endemic to New Zealand. They were the dominant herbivores in New Zealand's forest, shrubland and subalpine ecosystems for thousands of years, but around 500 years ago, they all went extinct. When I mention extinct animals during ancient times, you may immediately think of dinosaurs, which disappeared around 66 million years ago. Fossils of dinosaurs which we use to study are large in number, but not many of those of Moa remain, though both animals appeal to people today.",
+      "evidence": [
+        {
+          "start": 651,
+          "end": 686,
+          "quote": "both animals appeal to people today",
+          "questionIds": [
+            "lt2-q21"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Female student",
+      "text": "So the Moa sound more mysterious now. But sir, I've got a question about these flightless birds. How can we distinguish them from other birds?",
+      "evidence": []
+    },
+    {
+      "speaker": "Lecturer",
+      "text": "That's a good question! Birds are commonly characterised by being warm-blooded, having feathers and wings usually capable of flight, and laying eggs, while the flightless Moa, until their extinction, were the largest birds in the world. Their heads are relatively small in relation to their bodies, and they are the only wingless birds lacking even the vestigial wings and substantial tail bones in their family.",
+      "evidence": [
+        {
+          "start": 312,
+          "end": 368,
+          "quote": "the only wingless birds lacking even the vestigial wings",
+          "questionIds": [
+            "lt2-q22"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Male student",
+      "text": "That's impressive. But were they born to be like that? I mean when they were chicks.",
+      "evidence": []
+    },
+    {
+      "speaker": "Lecturer",
+      "text": "Yes, absolutely! So let's move onto the chicks. The eggs of Moa were laid in nests and incubated for about two months. The chicks would be well-developed upon hatching and probably would be able to leave the nests to feed on their own almost immediately.",
+      "evidence": [
+        {
+          "start": 190,
+          "end": 253,
+          "quote": "able to leave the nests to feed on their own almost immediately",
+          "questionIds": [
+            "lt2-q23"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Female student",
+      "text": "I've heard that the male Moa are thought to have incubated the eggs. Is that true?",
+      "evidence": []
+    },
+    {
+      "speaker": "Lecturer",
+      "text": "I think there is a possibility for that. I've read somewhere that the sex-specific DNA recovered from the outer surfaces of eggshells suggested that these eggs were likely to have been hatched by the male, but we still need to consult more.\n\nBut I have a question. There has been some occasional speculation that the Moa were still alive, because someone said they had caught sight of them in New Zealand in the late 19th century or even the 20th. Do you think it's possible?",
+      "evidence": [
+        {
+          "start": 0,
+          "end": 40,
+          "quote": "I think there is a possibility for that.",
+          "questionIds": [
+            "lt2-q24"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Male student",
+      "text": "I'm not amazed by that, since that kind of thing has been claimed several times, but I find it funny because no reliable evidence of Moa tracks has ever been found, and experts still contend that Moa survival is extremely unlikely.",
+      "evidence": [
+        {
+          "start": 85,
+          "end": 100,
+          "quote": "I find it funny",
+          "questionIds": [
+            "lt2-q25"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Female student",
+      "text": "So what was the reason for the Moa's extinction? I wonder if it was global warming or some other factors related to their living environment.",
+      "evidence": []
+    },
+    {
+      "speaker": "Lecturer",
+      "text": "Well, before the arrival of human settlers in New Zealand, the Moa's only predator was the massive Haast’s eagle. Then the Maori arrived sometime before CE 1300, and all Moa genera were soon driven to extinction by hunting. What a horrible thing!",
+      "evidence": [
+        {
+          "start": 191,
+          "end": 222,
+          "quote": "driven to extinction by hunting",
+          "questionIds": [
+            "lt2-q26"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Lecturer",
+      "text": "All right. Now let's look at the features of some species of Moa. The South Island Giant Moa may have been the tallest birds ever known, and the second tallest of the nine moa species is the North Island Giant Moa, with the females being markedly larger than males both in weight and height.",
+      "evidence": [
+        {
+          "start": 220,
+          "end": 290,
+          "quote": "the females being markedly larger than males both in weight and height",
+          "questionIds": [
+            "lt2-q27"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Male student",
+      "text": "And I've heard that the smallest of the Moa birds are the Coastal Moa. Is that right?",
+      "evidence": []
+    },
+    {
+      "speaker": "Lecturer",
+      "text": "Yes, you're right. And have you heard about any other kinds of Moa before?",
+      "evidence": []
+    },
+    {
+      "speaker": "Female student",
+      "text": "I know the Crested Moa. The eggs they laid may be larger than others'.",
+      "evidence": []
+    },
+    {
+      "speaker": "Lecturer",
+      "text": "As they mainly lived in the remote interior of the Southern Island, their fossils are rare or absent in archaeological sites, and no egg remains have yet been identified.",
+      "evidence": [
+        {
+          "start": 68,
+          "end": 124,
+          "quote": "their fossils are rare or absent in archaeological sites",
+          "questionIds": [
+            "lt2-q28"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Female student",
+      "text": "Are there any species of Moa that have got more fossils?",
+      "evidence": []
+    },
+    {
+      "speaker": "Lecturer",
+      "text": "Yes, of course. A considerable amount of remains of the Stout-legged Moa exist, due to the well-preserved properties of their habitat. Their skulls reveal relatively bad vision, a good sense of smell, and a very short bill.\n\nThen there is the Eastern Moa. They were remarkable in having very long and narrow windpipes, which probably enabled them to make louder, more resonant calls than those of other Moa, and have the greatest vocal abilities, so they could communicate when they could not see each other in the forest or at night. They used a range of senses, apart from sound in their search for food, such as their sense of smell and vision.",
+      "evidence": [
+        {
+          "start": 135,
+          "end": 176,
+          "quote": "Their skulls reveal relatively bad vision",
+          "questionIds": [
+            "lt2-q29"
+          ]
+        },
+        {
+          "start": 350,
+          "end": 406,
+          "quote": "make louder, more resonant calls than those of other Moa",
+          "questionIds": [
+            "lt2-q30"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -19,13 +19,21 @@ The four parts are Winsham Farm, Vacation Jobs, Study Syndicates and Health on t
 
 Q27 accepts question, questions, discussion, and questions and discussion. Q28 treats the journal qualifier as optional, as shown in the source key. Q33 accepts light dark and light and dark; both components are required. Q40 accepts either peer group or friends. Completion grading requires the complete answer, with case/punctuation normalization and explicitly listed variants; isolated first words are rejected. Every question includes a contextual explanation and part/question location for Analyze. No unverified timestamps or transcript are supplied.
 
+## Audio audit correction — 2026-12-05
+
+The answer table above records the earlier screenshot/source key. Checking the original recording now corrects **Q4 from B to A**: at 03:29 the farm manager explains organic farming to the tour group; at 03:36 driving a tractor or feeding animals is an optional activity for visitors who are especially keen. The former explanation incorrectly treated this optional activity as the general tour provision. The public transcript highlights the actual general-tour statement.
+
+The recording also says **photocopies** (Q30) and **mental abilities** (Q37); these plurals are now accepted alongside the earlier singular keys. Q28 accepts journals as well as articles. Saved Analyze snapshots receive the corrected sections without changing question IDs or submitted answers.
+
+The four complete main audioscripts are in `public/transcripts/listening/lt3-jan2026-part*.json`; repeated examples and examination directions are excluded from the main transcript. The night-shift lecture belongs to this actual recording, even though other sources combine the first three parts with a different fourth part.
+
 ## Original audio
 
 The original source page embeds this continuous MP3:
 
 https://ieltsonlinetests.oss-ap-southeast-1.aliyuncs.com/Audio/Mock%20Test%202026/01/Test%201/Jan%202026%20-%20Practice%20Test%201.mp3
 
-It is stored unchanged at `public/audio/ielts-listening/listening-full-test-3.mp3`: 10,606,015 bytes; decoded duration approximately 1,799.6 seconds (29:59.6); SHA-256 `95f1c226a60f064a8982036a90d83be8bd11e0f2aa1718a1759bbc1910944979`. It is one continuous recording, so changing parts keeps the same playback position. The shared runner submits 20 seconds after the final recording ends and displays no separate Listening countdown.
+It is stored unchanged at `public/audio/ielts-listening/listening-full-test-3.mp3`: 10,606,015 bytes; decoded duration approximately 1,799.6 seconds (29:59.6); SHA-256 `95f1c226a60f064a8982036a90d83be8bd11e0f2aa1718a1759bbc1910944979`. It is one continuous recording, so changing parts keeps the same playback position. The current shared runner displays the required two-minute review countdown after the final audio ends, preserves the original deadline on reload, and submits at expiry. The 20-second checks below describe historical verification before that timing change.
 
 ## Catalog and saved attempts
 

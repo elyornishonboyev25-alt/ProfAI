@@ -299,6 +299,8 @@ export function isIeltsTrackCatalogTest(track: IeltsTrackType, testId: string): 
 
 export function isAvailableIeltsTrackTest(track: IeltsTrackType, testId: string): boolean {
   if (!testId) return false
+  // Keep the withdrawn paper resolvable for saved attempts, but never launch it.
+  if (track === 'reading' && testId === 'reading-roadmap-full-10') return false
   return CURRENTLY_AVAILABLE_TRACK_TESTS[track].has(testId)
     || (track === 'reading' ? telegramReadingTests : telegramListeningTests).some(test => test.id === testId)
 }

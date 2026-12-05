@@ -48,7 +48,8 @@ export type FullMockEntry = {
 // A mock needs four distinct, runnable tests from the four track catalogs.
 export const TOTAL_FULL_MOCKS = Math.min(
   getIeltsFullTestCatalog('listening').filter((entry) => isAvailableIeltsTrackTest('listening', entry.testId)).length,
-  getIeltsReadingUnifiedCatalog().filter((entry) => isAvailableIeltsTrackTest('reading', entry.testId)).length,
+  // An unavailable slot must not hide or renumber later full mocks.
+  getIeltsReadingUnifiedCatalog().length,
   getWritingFullTestCatalog().filter((entry) => entry.available).length,
   getIeltsSpeakingFullMockCatalog().filter((entry) => entry.available).length,
 )

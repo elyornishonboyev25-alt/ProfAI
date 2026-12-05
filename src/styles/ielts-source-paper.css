@@ -111,3 +111,8 @@
   .ielts-source-paper .source-map-mobile-hint { display: block; }
   .ielts-source-paper .help-select-row > select, .ielts-source-paper .tfng-row > select { margin-left: auto; }
 }
+.ielts-source-paper .reading-source-diagram { margin: 16px auto; max-width: 620px; }
+.ielts-source-paper .reading-source-diagram svg { display: block; width: 100%; height: auto; background: white; }
+.ielts-source-paper .source-question-group { margin: 0 0 26px; }
+.ielts-source-paper .source-flow-step { margin: 8px 0; padding: 12px 15px; border: 1px solid #cbd5e1; border-radius: 8px; background: #f8fafc; }
+.ielts-source-paper .source-flow-arrow { margin: 3px 0; text-align: center; font-size: 22px; line-height: 1; }

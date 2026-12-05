@@ -1432,6 +1432,18 @@
             "arms dealer"
           ],
           "reason": "Remove source variants that exceed the question word limit or repeat the article already supplied before the blank."
+        },
+        "39": {
+          "accepted": [
+            "A"
+          ],
+          "reason": "Previously verified original passage correction; retained by the reviewed source-evidence regression suite."
+        },
+        "40": {
+          "accepted": [
+            "D"
+          ],
+          "reason": "Previously verified original passage correction; retained by the reviewed source-evidence regression suite."
         }
       }
     },
@@ -1671,6 +1683,38 @@
         "38": "C",
         "39": "A",
         "40": "D"
+      },
+      "acceptedAnswerCorrections": {
+        "4": {
+          "accepted": [
+            "series of ridges"
+          ],
+          "reason": "Previously verified correction against the exact user-supplied original text; the current MK084 adapted edition is not authoritative for this paper."
+        },
+        "5": {
+          "accepted": [
+            "houses"
+          ],
+          "reason": "Previously verified correction against the exact user-supplied original text; the current MK084 adapted edition is not authoritative for this paper."
+        },
+        "6": {
+          "accepted": [
+            "A"
+          ],
+          "reason": "Previously verified correction against the exact user-supplied original text; the current MK084 adapted edition is not authoritative for this paper."
+        },
+        "12": {
+          "accepted": [
+            "FALSE"
+          ],
+          "reason": "Previously verified correction against the exact user-supplied original text; the current MK084 adapted edition is not authoritative for this paper."
+        },
+        "19": {
+          "accepted": [
+            "F"
+          ],
+          "reason": "Previously verified correction against the exact user-supplied original text; the current MK084 adapted edition is not authoritative for this paper."
+        }
       }
     },
     "29": {
@@ -1786,6 +1830,15 @@
         "38": "E",
         "39": "G",
         "40": "A"
+      },
+      "acceptedAnswerCorrections": {
+        "24": {
+          "accepted": [
+            "working environment"
+          ],
+          "reason": "The original passage and question require working environment; company-name alternatives are absent from the passage.",
+          "source": "https://mini-ielts.com/1373/view-solution/reading/we-have-star-performers"
+        }
       }
     }
   }

@@ -106,7 +106,7 @@ const day1Questions: Question[] = [
     number: 10,
     type: 'summary-completion',
     text: 'Marie and Irene Curie developed X-radiography which was used as a medical technique for ______.',
-    correctAnswer: 'treatment',
+    correctAnswer: 'soldiers',
     location: 'Paragraph H',
   },
   {
@@ -354,7 +354,7 @@ const day3Questions: Question[] = [
     id: 'day3-q34',
     number: 34,
     type: 'multiple-choice',
-    text: 'Experts must balance historical evidence with the need to present exhibits attractively.',
+    text: 'The writer says that in preparing exhibits for museums, experts',
     options: [
       'should pursue a single objective.',
       'have to do a certain amount of language translation.',
@@ -395,18 +395,18 @@ const day3Questions: Question[] = [
   {
     id: 'day3-q37',
     number: 37,
-    type: 'yes-no-not-given',
+    type: 'true-false-not-given',
     groupTitle: 'Questions 37-40',
     instruction:
-      'Choose YES if the statement agrees with the information, choose NO if it contradicts the information, or choose NOT GIVEN if there is no information on this.',
+      'Choose TRUE if the statement agrees with the information, FALSE if it contradicts the information, or NOT GIVEN if there is no information on this.',
     text: 'Consumers prefer theme parks which avoid serious issues.',
-    correctAnswer: 'NOT GIVEN',
+    correctAnswer: 'FALSE',
     location: 'Paragraph D',
   },
   {
     id: 'day3-q38',
     number: 38,
-    type: 'yes-no-not-given',
+    type: 'true-false-not-given',
     text: 'More people visit museums than theme parks.',
     correctAnswer: 'NOT GIVEN',
     location: 'Paragraph D',
@@ -414,17 +414,17 @@ const day3Questions: Question[] = [
   {
     id: 'day3-q39',
     number: 39,
-    type: 'yes-no-not-given',
+    type: 'true-false-not-given',
     text: 'The boundaries of Leyden have changed little since the seventeenth century.',
-    correctAnswer: 'NO',
+    correctAnswer: 'FALSE',
     location: 'Paragraph F',
   },
   {
     id: 'day3-q40',
     number: 40,
-    type: 'yes-no-not-given',
+    type: 'true-false-not-given',
     text: 'Museums can give a false impression of how life used to be.',
-    correctAnswer: 'YES',
+    correctAnswer: 'TRUE',
     location: 'Paragraph F',
   },
 ]
@@ -899,47 +899,39 @@ const day2Section: Section = {
   id: 'day2-identity-p2',
   title: "Day 2 Passage 2: Young children's sense of identity",
   paragraphs: [
-    {
-      label: 'A',
-      content:
-        'A sense of self develops in young children by degrees. The process can usefully be thought of in terms of the gradual emergence of two somewhat separate features: the self as a subject, and the self as an object. William James introduced the distinction in 1892, and contemporaries of his, such as Charles Cooley, added to the developing debate. Ever since then psychologists have continued building on the theory.',
-    },
-    {
-      label: 'B',
-      content:
-        "According to James, a child's first step on the road to self-understanding can be seen as the recognition that he or she exists. This is an aspect of the self that he labelled 'self-as-subject', and he gave it various elements. These included an awareness of one's own agency and an awareness of one's distinctiveness from other people. Cooley suggested that a sense of the self-as-subject was primarily concerned with being able to exercise power. He proposed that the earliest examples of this are an infant's attempts to control physical objects, followed by attempts to affect the behaviour of other people.",
-    },
-    {
-      label: 'C',
-      content:
-        "Another powerful source of information for infants about the effects they can have on the world around them is provided when others mimic them. Many parents spend a lot of time copying their infant's vocalizations and expressions. In addition, young children enjoy looking in mirrors, where the movements they can see are dependent on their own movements. Lewis and Brooks-Gunn suggest that this growing understanding leads to an awareness that infants are distinct from other people.",
-    },
-    {
-      label: 'D',
-      content:
-        "This understanding that children gain of themselves as active agents continues to develop in their attempts to co-operate with others in play. Dunn points out that it is in day-to-day relationships and interactions that a child's understanding of self emerges. Empirical investigations of the self-as-subject in young children are, however, rather scarce because of difficulties of communication.",
-    },
-    {
-      label: 'E',
-      content:
-        "Once children have acquired a certain level of self-awareness, they begin to place themselves in a whole series of categories. This second step in the development of a full sense of self is what James called the self-as-object. It has been seen by many to be the aspect of the self most influenced by social elements, made up of social roles and characteristics which derive meaning from comparison or interaction with other people.",
-    },
-    {
-      label: 'F',
-      content:
-        "Cooley and other researchers suggested a close connection between a person's own understanding of identity and other people's understanding of it. Cooley believed that people build up identity from the reactions of others. Mead went even further and saw the self and the social world as inextricably bound together, arguing that it is impossible to conceive of a self arising outside social experience.",
-    },
-    {
-      label: 'G',
-      content:
-        'Lewis and Brooks-Gunn argued that an important development milestone is reached when children become able to recognize themselves visually without the support of contingent movement. This recognition occurs around their second birthday. In one experiment they put red powder on the noses of children playing in front of a mirror and then observed how often they touched their noses. They also found that children of 15 to 18 months are generally not able to recognize themselves unless cues such as movement are present.',
-    },
-    {
-      label: 'H',
-      content:
-        "Displays of rage are common from 18 months to 3 years of age. In a longitudinal study, Bronson found that the intensity of frustration and anger in children's disagreements increased sharply between the ages of 1 and 2 years. These disagreements often involved disputes over ownership rather than a wish to play with the toy itself. Although this may be less marked in other societies, the link between the sense of self and ownership is notable in Western childhood.",
-    },
-  ],
+  {
+    "label": "A",
+    "content": "A sense of self develops in young children by degrees. The process can usefully be thought of in terms of the gradual emergence of two somewhat separate features: the self as a subject, and the self as an object. William James introduced the distinction in 1892, and contemporaries of his, such as Charles Cooley, added to the developing debate. Ever since then psychologists have continued building on the theory."
+  },
+  {
+    "label": "B",
+    "content": "According to James, a child's first step on the road to self-understanding can be seen as the recognition that he or she exists. This is an aspect of the self that he labelled 'self-as-subject', and he gave it various elements. These included an awareness of one's own agency (i.e. one's power to act), and an awareness of one's distinctiveness from other people. These features gradually emerge as infants explore their world and interact with caregivers. Cooley (1902) suggested that a sense of the self-as-subject was primarily concerned with being able to exercise power. He proposed that the earliest examples of this are an infant's attempts to control physical objects, such as toys or his or her own limbs. This is followed by attempts to affect the behaviour of other people. For example, infants learn that when they cry or smile someone responds to them."
+  },
+  {
+    "label": "C",
+    "content": "Another powerful source of information for infants about the effects they can have on the world around them is provided when others mimic them. Many parents spend a lot of time, particularly in the early months, copying their infant's vocalizations and expressions. In addition, young children enjoy looking in mirrors, where the movements they can see are dependent upon their own movements.\n\nThis is not to say that infants recognize the reflection as their own image (a later development). However, Lewis and Brooks-Gunn (1979) suggest that infants' developing understanding that the movements they see in the mirror are contingent on their own, leads to a growing awareness that they are distinct from other people. This is because they, and only they, can change the reflection in the mirror."
+  },
+  {
+    "label": "D",
+    "content": "This understanding that children gain of themselves as active agents continues to develop in their attempts to co-operate with others in play. Dunn (1988) points out that it is in such day-to-day relationships and interactions that the child's understanding of his- or herself emerges. Empirical investigations of the self-as-subject in young children are, however, rather scarce because of difficulties of communication: even if young infants can reflect on their experience, they certainly cannot express this aspect of the self directly."
+  },
+  {
+    "label": "E",
+    "content": "Once children have acquired a certain level of self-awareness, they begin to place themselves in a whole series of categories, which together play such an important part in defining them uniquely as 'themselves'. This second step in the development of a full sense of self is what James called the 'self-as-object'. This has been seen by many to be the aspect of the self which is most influenced by social elements, since it is made up of social roles (such as student, brother, colleague) and characteristics which derive their meaning from comparison or interaction with other people (such as trustworthiness, shyness, sporting ability)."
+  },
+  {
+    "label": "F",
+    "content": "Cooley and other researchers suggested a close connection between a person's own understanding of their identity and other people's understanding of it. Cooley believed that people build up their sense of identity from the reactions of others to them, and from the view they believe others have of them. He called the self-as-object the 'looking-glass self', since people come to see themselves as they are reflected in others. Mead (1934) went even further, and saw the self and the social world as inextricably bound together: 'The self is essentially a social structure, and it arises in social experience ... it is impossible to conceive of a self arising outside of social experience.'"
+  },
+  {
+    "label": "G",
+    "content": "Lewis and Brooks-Gunn argued that an important developmental milestone is reached when children become able to recognize themselves visually without the support of seeing contingent movement. This recognition occurs around their second birthday. In one experiment, Lewis and Brooks-Gunn (1979) dabbed some red powder on the noses of children who were playing in front of a mirror, and then observed how often they touched their noses. The psychologists reasoned that if the children knew what they usually looked like, they would be surprised by the unusual red mark and would start touching it. On the other hand, they found that children of 15 to 18 months are generally not able to recognize themselves unless other cues such as movement are present."
+  },
+  {
+    "label": "H",
+    "content": "Finally, perhaps the most graphic expressions of self-awareness in general can be seen in the displays of rage which are most common from 18 months to 3 years of age. In a longitudinal study of groups of three or four children, Bronson (1975) found that the intensity of the frustration and anger in their disagreements increased sharply between the ages of 1 and 2 years. Often, the children's disagreements involved a struggle over a toy that none of them had played with before or after the tug-of-war: the children seemed to be disputing ownership rather than wanting to play with it. Although it may be less marked in other societies, the link between the sense of 'self' and of 'ownership' is a notable feature of childhood in Western societies."
+  }
+],
   questions: day2Questions,
 }
 
@@ -1038,42 +1030,39 @@ const day5Section: Section = {
   id: 'day5-venus-transit-p2',
   title: 'Day 5 Passage 2: Venus in Transit',
   paragraphs: [
-    {
-      label: 'A',
-      content:
-        "On 8 June 2004, more than half the population of the world were treated to a rare astronomical event. For over six hours, the planet Venus steadily inched its way over the surface of the Sun. This 'transit' of Venus was the first since 6 December 1882. On that occasion, the American astronomer Professor Simon Newcomb led a party to South Africa to observe the event. They were based at a girls' school, where - it is alleged - the combined forces of three schoolmistresses outperformed the professionals with the accuracy of their observations.",
-    },
-    {
-      label: 'B',
-      content:
-        "For centuries, transits of Venus have drawn explorers and astronomers alike to the four corners of the globe. And you can put it all down to the extraordinary polymath Edmond Halley. In November 1677, Halley observed a transit of the innermost planet, Mercury, from the desolate island of St Helena in the south Pacific. He realized that, from different latitudes, the passage of the planet across the Sun's disc would appear to differ. By timing the transit from two widely-separated locations, teams of astronomers could calculate the parallax angle - the apparent difference in position of an astronomical body due to a difference in the observer's position. Calculating this angle would allow astronomers to measure what was then the ultimate goal: the distance of the Earth from the Sun. This distance is known as the astronomical unit (AU).",
-    },
-    {
-      label: 'C',
-      content:
-        "Halley was aware that the AU was one of the most fundamental of all astronomical measurements. Johannes Kepler, in the early 17th century, had shown that the distances of the planets from the Sun governed their orbital speeds, which were easily measurable. But no-one had found a way to calculate accurate distances to the planets from the Earth. The goal was to measure the AU; then, knowing the orbital speeds of all the other planets round the Sun, the scale of the Solar System would fall into place. However, Halley realised that Mercury was so far away that its parallax angle would be very difficult to determine. As Venus was closer to the Earth, its parallax angle would be larger, and Halley worked out that by using Venus it would be possible to measure the Sun's distance to 1 part in 500. But there was a problem: transits of Venus, unlike those of Mercury, are rare, occurring in pairs roughly eight years apart every hundred or so years. Nevertheless, he accurately predicted that Venus would cross the face of the Sun in both 1761 and 1769 - though he didn't survive to see either.",
-    },
-    {
-      label: 'D',
-      content:
-        "Inspired by Halley's suggestion of a way to pin down the scale of the Solar System, teams of British and French astronomers set out on expeditions to places as diverse as India and Siberia. But things weren't helped by Britain and France being at war. The person who deserves most sympathy is the French astronomer Guillaume Le Gentil. He was thwarted by the fact that the British were besieging his observation site at Pondicherry in India. Fleeing on a French warship crossing the Indian Ocean, Le Gentil saw a wonderful transit - but the ship's pitching and rolling ruled out any attempt at making accurate observations. Undaunted, he remained south of the equator, keeping himself busy by studying the islands of Mauritius and Madagascar before setting off to observe the next transit in the Philippines. Ironically, after travelling nearly 50,000 kilometres, his view was clouded out at the last moment, a very dispiriting experience.",
-    },
-    {
-      label: 'E',
-      content:
-        "While the early transit timings were as precise as instruments would allow, the measurements were dogged by the 'black drop' effect. When Venus begins to cross the Sun's disc, it looks smeared, not circular - which makes it difficult to establish timings. This is due to diffraction of light. The second problem is that Venus exhibits a halo of light when it is seen just outside the Sun's disc. While this showed astronomers that Venus was surrounded by a thick layer of gases refracting sunlight around it, both effects made it impossible to obtain accurate timings.",
-    },
-    {
-      label: 'F',
-      content:
-        "But astronomers laboured hard to analyse the results of these expeditions to observe Venus transits. Johann Franz Encke, Director of the Berlin Observatory, finally determined a value for the AU based on all these parallax measurements: 153,340,000km. Reasonably accurate for the time, that is quite close to today's value of 149,597,870km. The AU is a cosmic measuring rod, and the basis of how we scale the Universe today. The parallax principle can be extended to measure the distances to the stars. If we look at a star in January - when Earth is at one point in its orbit - it will seem to be in a different position from where it appears six months later. Knowing the width of Earth's orbit, the parallax shift lets astronomers calculate the distance.",
-    },
-    {
-      label: 'G',
-      content:
-        "June 2004's transit of Venus was thus more of an astronomical spectacle than a scientifically important event. But such transits have paved the way for what might prove to be one of the most vital breakthroughs in the cosmos - detecting Earth-sized planets orbiting other stars.",
-    },
-  ],
+  {
+    "label": "",
+    "content": "June 2004 saw the first passage, known as a ‘transit’, of the planet Venus across the face of the Sun in 122 years. Transits have helped shape our view of the whole Universe, as Heather Cooper and Nigel Henbest explain"
+  },
+  {
+    "label": "A",
+    "content": "On 8 June 2004, more than half the population of the world were treated to a rare astronomical event. For over six hours, the planet Venus steadily inched its way over the surface of the Sun. This ‘transit’ of Venus was the first since 6 December 1882. On that occasion, the American astronomer Professor Simon Newcomb led a party to South Africa to observe the event. They were based at a girls’ school, where - it is alleged - the combined forces of three schoolmistresses outperformed the professionals with the accuracy of their observations."
+  },
+  {
+    "label": "B",
+    "content": "For centuries, transits of Venus have drawn explorers and astronomers alike to the four corners of the globe. And you can put it all down to the extraordinary polymath Edmond Halley. In November 1677, Halley observed a transit of the innermost planet, Mercury, from the desolate island of St Helena in the South Pacific. He realised that, from different latitudes, the passage of the planet across the Sun’s disc would appear to differ. By timing the transit from two widely-separated locations, teams of astronomers could calculate the parallax angle - the apparent difference in position of an astronomical body due to a difference in the observer’s position. Calculating this angle would allow astronomers to measure what was then the ultimate goal: the distance of the Earth from the Sun. This distance is known as the astronomical unit’ or AU."
+  },
+  {
+    "label": "C",
+    "content": "Halley was aware that the AU was one of the most fundamental of all astronomical measurements. Johannes Kepler, in the early 17th century, had shown that the distances of the planets from the Sun governed their orbital speeds, which were easily measurable. But no-one had found a way to calculate accurate distances to the planets from the Earth. The goal was to measure the AU; then, knowing the orbital speeds of all the other planets round the Sun, the scale of the Solar System would fall into place. However, Halley realised that Mercury was so far away that its parallax angle would be very difficult to determine. As Venus was closer to the Earth, its parallax angle would be larger, and Halley worked out that by using Venus it would be possible to measure the Suns distance to 1 part in 500. But there was a problem: transits of Venus, unlike those of Mercury, are rare, occurring in pairs roughly eight years apart every hundred or so years. Nevertheless, he accurately predicted that Venus would cross the face of the Sun in both 1761 and 1769 - though he didn’t survive to see either."
+  },
+  {
+    "label": "D",
+    "content": "Inspired by Halley’s suggestion of a way to pin down the scale of the Solar System, teams of British and French astronomers set out on expeditions to places as diverse as India and Siberia. But things weren’t helped by Britain and France being at war. The person who deserves most sympathy is the French astronomer Guillaume Le Gentil.\n\nHe was thwarted by the fact that the British were besieging his observation site at Pondicherry in India. Fleeing on a French warship crossing the Indian Ocean, Le Gentil saw a wonderful transit - but the ship’s pitching and rolling ruled out any attempt at making accurate observations. Undaunted, he remained south of the equator, keeping himself busy by studying the islands of Mauritius and Madagascar before setting off to observe the next transit in the Philippines. Ironically after travelling nearly 50,000 kilometres, his view was clouded out at the last moment, a very dispiriting experience."
+  },
+  {
+    "label": "E",
+    "content": "While the early transit timings were as precise as instruments would allow, the measurements were dogged by the ‘black drop’ effect. When Venus begins to cross the Sun’s disc, it looks smeared not circular - which makes it difficult to establish timings. This is due to diffraction of light. The second problem is that Venus exhibits a halo of light when it is seen just outside the Sun’s disc. While this showed astronomers that Venus was surrounded by a thick layer of gases refracting sunlight around it, both effects made it impossible to obtain accurate timings."
+  },
+  {
+    "label": "F",
+    "content": "But astronomers laboured hard to analyse the results of these expeditions to observe Venus transits. Johann Franz Encke, Director of the Berlin Observatory, finally determined a value for the AU based on all these parallax measurements:\n\n153,340,000 km. Reasonably accurate for the time, that is quite close to today’s value of 149,597,870 km, determined by radar, which has now superseded transits and all other methods in accuracy. The AU is a cosmic measuring rod, and the basis of how we scale the Universe today. The parallax principle can be extended to measure the distances to the stars. If we look at a star in January - when Earth is at one point in its orbit - it will seem to be in a different position from where it appears six months later. Knowing the width of Earth’s orbit, the parallax shift lets astronomers calculate the distance."
+  },
+  {
+    "label": "G",
+    "content": "June 2004’s transit of Venus was thus more of an astronomical spectacle than a scientifically important event. But such transits have paved the way for what might prove to be one of the most vital breakthroughs in the cosmos - detecting Earth-sized planets orbiting other stars."
+  }
+],
   questions: day5Questions,
 }
 

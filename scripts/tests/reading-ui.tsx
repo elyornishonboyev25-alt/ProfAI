@@ -3,7 +3,7 @@ import { createRoot } from 'react-dom/client'
 import { MemoryRouter, Route, Routes, useInRouterContext } from 'react-router-dom'
 import assert from 'node:assert/strict'
 import ReadingInterface from '../../src/components/IELTSReadingInterface'
-import '@/i18n'
+import i18n from '@/i18n'
 import { readingTests, answerKey } from './reading-bank'
 import { optionDisplayText } from '../../src/utils/readingPresentation'
 import { saveReviewState, loadReviewState } from '../../src/utils/resultsReviewState'
@@ -21,6 +21,7 @@ function IELTSReadingInterface(props: React.ComponentProps<typeof ReadingInterfa
 }
 const compact = (text: string) => text.replace(/\s+/g, ' ').trim()
 export async function run() {
+  await i18n.changeLanguage('en')
   const seen = new Set<string>()
   let reviewed = 0
   for (const test of readingTests) for (const section of test.sections) {

@@ -43,9 +43,20 @@ export function resolveIeltsTestById(testId: string, result?: Pick<TestResult, '
     || result.detailedBreakdown?.activeSectionIds?.some(id => /^lt3-part[1-4]$/.test(id))
     || result.detailedBreakdown?.readingAnalysis?.sectionSummaries.some(section => /^lt3-part[1-4]$/.test(section.sectionId))
   )) return archivedListeningFullTest3
-  const known = CATALOG.find((test) => test.id === normalized)
+  const known = CATALOG.find((test) => test.id === normalized) ?? resolveGeneratedTestById(normalized)
   const repairVerifiedReadingCorrections = (paper: IELTSTest): IELTSTest => {
     if (paper.module !== 'Reading' || !known) return paper
+    // Source repairs include restored prose, diagrams, question formats and
+    // passage order. IDs are unchanged, so submitted answers remain untouched.
+    // Refresh complete known papers in catalog order; preserve partial reviews.
+    if (paper.sections.every(section => known.sections.some(current => current.id === section.id))) {
+      const complete = paper.sections.length === known.sections.length
+      return {
+        ...paper,
+        sections: complete ? known.sections : paper.sections.map(section => known.sections.find(current => current.id === section.id)!),
+        totalQuestions: complete ? known.totalQuestions : paper.totalQuestions,
+      }
+    }
     let repaired = false
     const sections = paper.sections.map(section => {
       const current = known.sections.find(item => item.id === section.id)

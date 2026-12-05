@@ -5357,73 +5357,73 @@ export default function IELTSReadingInterface({
           }
 
           if (currentSection?.id === 'pacific-voyaging-p2-v4') {
-            if (q.number === 14) {
+            if (q.number === 27) {
               return (
                 <div key="v4-pacific-yng-group">
                   {renderStatementChoiceGroup(
-                    currentSection.questions.filter((entry) => entry.number >= 14 && entry.number <= 18),
-                    'Questions 14-18',
-                    'Do the following statements agree with the claims of the writer in Reading Passage 2? Write YES if the statement agrees with the claims of the writer, NO if the statement contradicts the claims of the writer, or NOT GIVEN if it is impossible to say what the writer thinks about this.',
+                    currentSection.questions.filter((entry) => entry.number >= 27 && entry.number <= 31),
+                    'Questions 27-31',
+                    'Do the following statements agree with the claims of the writer in Reading Passage 3? Write YES if the statement agrees with the claims of the writer, NO if the statement contradicts the claims of the writer, or NOT GIVEN if it is impossible to say what the writer thinks about this.',
                     ['YES', 'NO', 'NOT GIVEN'],
                   )}
                 </div>
               )
             }
-            if (q.number > 14 && q.number <= 18) return null
-            if (q.number === 24) {
+            if (q.number > 27 && q.number <= 31) return null
+            if (q.number === 37) {
               return (
                 <div key="v4-pacific-endings-group">
                   {renderMatchingSelectGroup(
-                    currentSection.questions.filter((entry) => entry.number >= 24 && entry.number <= 27),
-                    'Questions 24-27',
-                    'Complete each sentence with the correct ending, A-F, below. Write the correct letter, A-F, in boxes 24-27 on your answer sheet.',
+                    currentSection.questions.filter((entry) => entry.number >= 37 && entry.number <= 40),
+                    'Questions 37-40',
+                    'Complete each sentence with the correct ending, A-F, below. Write the correct letter, A-F, in boxes 37-40 on your answer sheet.',
                     'List of Sentence Endings',
                   )}
                 </div>
               )
             }
-            if (q.number > 24 && q.number <= 27) return null
+            if (q.number > 37 && q.number <= 40) return null
           }
 
           if (currentSection?.id === 'dingo-debate-p3-v4') {
-            if (q.number === 28) {
+            if (q.number === 14) {
               return (
                 <div key="v4-dingo-sections-group">
                   {renderMatchingSelectGroup(
-                    currentSection.questions.filter((entry) => entry.number >= 28 && entry.number <= 34),
-                    'Questions 28-34',
-                    'Reading Passage 3 has eight sections, A-H. Which section contains the following information? Write the correct letter, A-H, in boxes 28-34. NB You may use any letter more than once.',
+                    currentSection.questions.filter((entry) => entry.number >= 14 && entry.number <= 20),
+                    'Questions 14-20',
+                    'Reading Passage 2 has eight sections, A-H. Which section contains the following information? Write the correct letter, A-H, in boxes 14-20. NB You may use any letter more than once.',
                     'Sections A-H',
                   )}
                 </div>
               )
             }
-            if (q.number > 28 && q.number <= 34) return null
-            if (q.number === 35) {
+            if (q.number > 14 && q.number <= 20) return null
+            if (q.number === 21) {
               return (
                 <div key="v4-dingo-people-group">
                   {renderMatchingSelectGroup(
-                    currentSection.questions.filter((entry) => entry.number >= 35 && entry.number <= 37),
-                    'Questions 35-37',
-                    'Look at the following statements (Questions 35-37) and the list of people below. Match each statement with the correct person, A, B, C or D.',
+                    currentSection.questions.filter((entry) => entry.number >= 21 && entry.number <= 23),
+                    'Questions 21-23',
+                    'Look at the following statements (Questions 21-23) and the list of people below. Match each statement with the correct person, A, B, C or D.',
                     'List of People',
                   )}
                 </div>
               )
             }
-            if (q.number > 35 && q.number <= 37) return null
-            if (q.number === 38) {
+            if (q.number > 21 && q.number <= 23) return null
+            if (q.number === 24) {
               return (
                 <div key="v4-dingo-completion-group">
                   {renderSentenceCompletionGroup(
-                    currentSection.questions.filter((entry) => entry.number >= 38 && entry.number <= 40),
-                    'Questions 38-40',
+                    currentSection.questions.filter((entry) => entry.number >= 24 && entry.number <= 26),
+                    'Questions 24-26',
                     'Complete the sentences below. Choose NO MORE THAN TWO WORDS from the passage for each answer.',
                   )}
                 </div>
               )
             }
-            if (q.number > 38 && q.number <= 40) return null
+            if (q.number > 24 && q.number <= 26) return null
           }
 
           if (currentSection?.id === 'metropolis-p3') {

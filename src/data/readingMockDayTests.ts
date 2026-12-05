@@ -169,7 +169,7 @@ const katherineQuestions: Question[] = [
     ['How Pearl Button Was Kidnapped portrayed Māori people favourably.', 'TRUE', 'Paragraph 2'],
     ["While at Queen's College, Mansfield planned to become a professional writer.", 'FALSE', 'Paragraph 3'],
     ["Mansfield was unpopular with the other students at Queen's College.", 'FALSE', 'Paragraph 3'],
-    ['In London, Mansfield showed little interest in politics.', 'NOT GIVEN', 'Paragraph 3'],
+    ['In London, Mansfield showed little interest in politics.', 'TRUE', 'Paragraph 3'],
   ].map(([text, answer, location], index) =>
     q(`day20-katherine-q${index + 1}`, index + 1, 'true-false-not-given', text, answer, {
       groupTitle: 'Questions 1-6', instruction: 'Choose TRUE, FALSE or NOT GIVEN.', location,
@@ -300,7 +300,7 @@ const mindMusicQuestions: Question[] = [
   ...[
     ['Volunteers recorded the rhythm of imagined music using a monitor on their ______.', 'wrist', 'B'],
     ['People who hear earworms frequently may process ______ differently.', 'emotions', 'B'],
-    ['Dr Stewart believes the brain is kept ______ by earworms when it is not focused on a task.', 'unoccupied', 'C'],
+    ['Dr Stewart believes the brain is kept ______ by earworms when it is not focused on a task.', 'entertained', 'C'],
     ['Earworms occurred less often as a task became more ______.', 'challenging', 'C'],
   ].map(([text, answer, paragraph], index) =>
     q(`day30-mindmusic-q${index + 18}`, index + 18, 'summary-completion', text, answer, {

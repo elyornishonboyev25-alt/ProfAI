@@ -50,7 +50,7 @@ export default function IELTSSectionTests({ sectionOverride, embedded = false }:
         subtitle: entry.source === 'roadmap' ? 'Original passages combined' : 'Independent academic test',
         badge: 'Full test',
         durationMinutes: 60,
-        detail: `3 passages · ${entry.index === 10 ? 41 : 40} questions`,
+        detail: '3 passages · 40 questions',
         available: isAvailableIeltsTrackTest('reading', entry.testId),
         ...objectiveCatalogResult(history, entry.testId, 3, undefined, mockResults),
       }))

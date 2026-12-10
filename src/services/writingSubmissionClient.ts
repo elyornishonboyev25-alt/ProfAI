@@ -3,7 +3,7 @@ import { useAuthStore } from '@/store/authStore'
 import type { WritingEvaluation } from '@/services/geminiAI'
 
 export type WritingProgress = { stage: 'saving' | 'queued' | 'processing' | 'waiting' | 'reconnecting'; saved: boolean }
-export type WritingSubmissionOptions = { signal?: AbortSignal; onProgress?: (progress: WritingProgress) => void }
+export type WritingSubmissionOptions = { signal?: AbortSignal; onProgress?: (progress: WritingProgress) => void; retryVerification?: boolean }
 type Submission = { id: string; status: string; result?: WritingEvaluation; retryAfterMs?: number }
 type Input = { taskType: 'task1' | 'task2'; prompt: string; response: string; visualContext?: string }
 
@@ -33,10 +33,11 @@ export async function waitForWritingAssessment(input: Input, options: WritingSub
       try {
         submission = submission
           ? await apiClient.get<Submission>(`/ai/generate/writing/submissions/${encodeURIComponent(submission.id)}`, { signal: controller.signal, expectedUserId: owner })
-          : await apiClient.post<Submission>('/ai/generate/writing/submissions', input, { signal: controller.signal, expectedUserId: owner })
+          : await apiClient.post<Submission>('/ai/generate/writing/submissions', { ...input, ...(options.retryVerification ? { retryVerification: true } : {}) }, { signal: controller.signal, expectedUserId: owner })
       } finally { clearTimeout(timeout); options.signal?.removeEventListener('abort', abort) }
       failures = 0
       if (submission.status === 'COMPLETED' && submission.result) return submission.result
+      if (submission.status === 'REVIEW_REQUIRED') throw new ApiError('Writing feedback could not be verified. Your answer is saved. Please retry the assessment.', 422)
       progress(submission.status === 'PROCESSING' ? 'processing' : submission.status === 'WAITING_CONFIGURATION' ? 'waiting' : 'queued')
       await wait(Math.max(1000, Math.min(30_000, submission.retryAfterMs ?? 3000)), options.signal)
     } catch (error) {

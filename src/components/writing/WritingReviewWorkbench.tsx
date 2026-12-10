@@ -21,7 +21,7 @@ export function InlineCorrections({ text, errors }: { text: string; errors: Writ
   })}{text.slice(end)}</p>
 }
 
-type Review = Pick<WritingEvaluation, 'overallBand' | 'correctedAssessment' | 'assessment' | 'criterionFeedback' | 'correctedVersion' | 'improvedVersion' | 'errors' | 'strengths' | 'improvements'>
+type Review = Pick<WritingEvaluation, 'overallBand' | 'correctedAssessment' | 'assessment' | 'criterionFeedback' | 'criterionEvidence' | 'correctedVersion' | 'improvedVersion' | 'errors' | 'strengths' | 'improvements'>
 export default function WritingReviewWorkbench({ evaluation, original }: { evaluation: Review; original: string }) {
   const { language } = useCopy()
   const t = (en: string, uz: string, ru: string) => language.startsWith('uz') ? uz : language.startsWith('ru') ? ru : en
@@ -31,6 +31,7 @@ export default function WritingReviewWorkbench({ evaluation, original }: { evalu
   const [copyError, setCopyError] = useState(false)
   const tabs = [t('Corrections', 'Tuzatishlar', 'Исправления'), t('Corrected text', 'Tuzatilgan matn', 'Исправленный текст'), t('Stronger version', 'Yaxshilangan versiya', 'Улучшенная версия'), t('Next steps', 'Keyingi qadamlar', 'Следующие шаги')]
   const corrected = evaluation.correctedAssessment
+  if (evaluation.criterionEvidence) tabs.push(t('Band evidence', 'Band dalillari', 'Обоснование баллов'))
   const unchanged = evaluation.correctedVersion === original
   const labels = { taskAchievement: t('Task fulfilment', 'Vazifaga javob', 'Выполнение задания'), coherenceCohesion: t('Coherence', 'Izchillik', 'Связность'), lexicalResource: t('Vocabulary', 'Lug‘at', 'Лексика'), grammaticalRange: t('Grammar', 'Grammatika', 'Грамматика') }
   const copy = async () => {
@@ -55,6 +56,16 @@ export default function WritingReviewWorkbench({ evaluation, original }: { evalu
       {tab === 1 && <><div className="assessment-panel-heading"><h3>{tabs[1]}</h3><button type="button" className="assessment-secondary" onClick={() => void copy()}>{copied ? <Check size={15} /> : <Copy size={15} />}{copied ? t('Copied', 'Nusxalandi', 'Скопировано') : t('Copy', 'Nusxalash', 'Копировать')}</button></div>{copyError && <p role="status">{t('Select the text and copy it manually.', 'Matnni belgilab qo‘lda nusxalang.', 'Выделите текст и скопируйте вручную.')}</p>}<p className="assessment-annotated">{evaluation.correctedVersion || original}</p>{corrected && <div className="assessment-score-reasons"><h3>{t('Why this version earns this estimate', 'Bu versiya nega shu bahoni oldi', 'Обоснование оценки этой версии')}</h3><p>{corrected.summary}</p>{Object.entries(labels).map(([key, label]) => <details key={key}><summary>{label}<b>{corrected[key as keyof typeof labels].toFixed(1)}</b></summary><p>{corrected.criterionFeedback[key as keyof typeof labels]}</p></details>)}</div>}</>}
       {tab === 2 && <><p className="assessment-note">{t('A coaching rewrite of your ideas. Your band is based on your original response.', 'O‘z g‘oyalaringiz asosida yaxshilangan namuna. Band asl javobingizga berilgan.', 'Учебная версия ваших идей. Балл выставлен за ваш исходный ответ.')}</p><p className="assessment-annotated">{evaluation.improvedVersion || t('A stronger rewrite is unavailable for this saved attempt.', 'Bu urinish uchun yaxshilangan namuna mavjud emas.', 'Улучшенная версия для этой попытки недоступна.')}</p></>}
       {tab === 3 && <div className="assessment-next"><div><h3>{t('Keep doing', 'Davom ettiring', 'Продолжайте')}</h3>{evaluation.strengths.map(item => <p key={item}>{item}</p>)}</div><div><h3>{t('Try next', 'Keyingi mashq', 'Попробуйте дальше')}</h3>{evaluation.improvements.map(item => <p key={item}>{item}</p>)}</div></div>}
+      {tab === 4 && evaluation.criterionEvidence && <div className="assessment-score-reasons assessment-band-evidence">
+        <h3>{tabs[4]}</h3>
+        <p className="assessment-note">{t('Quotes from your original answer support each practice estimate. AI feedback can contain mistakes.', 'Har bir taxminiy baho asl javobingizdan olingan dalilga tayanadi. AI tahlilida xatolar bo‘lishi mumkin.', 'Цитаты из вашего ответа обосновывают учебную оценку. В анализе ИИ возможны ошибки.')}</p>
+        {(Object.keys(labels) as Array<keyof typeof labels>).map(key => <details key={key} open>
+          <summary>{labels[key]}</summary>
+          <p>{evaluation.criterionFeedback?.[key]}</p>
+          {evaluation.criterionEvidence![key].quotes.map((quote, index) => <blockquote key={index} className="assessment-annotated">{quote}</blockquote>)}
+          <p><strong>{t('Next step', 'Keyingi qadam', 'Следующий шаг')}: </strong>{evaluation.criterionEvidence![key].nextStep}</p>
+        </details>)}
+      </div>}
     </div>
     {evaluation.assessment && <footer className="assessment-provenance">{evaluation.assessment.model} · {t('IELTS public descriptors · AI practice estimates', 'IELTS rasmiy mezonlari · AI taxminiy bahosi', 'Официальные критерии IELTS · учебная оценка ИИ')}</footer>}
   </section>

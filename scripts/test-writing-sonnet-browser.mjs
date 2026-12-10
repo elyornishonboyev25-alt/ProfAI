@@ -20,7 +20,10 @@ import {saveWritingAnalysis,getWritingAnalysisHistory} from './src/utils/writing
 const original='Many student believes that public transport can reduce noise pollution. They argue that fewer cars would make city centres quieter and improve the quality of life for local residents.\n\nHowever, some people is concerned about the cost of improving bus and train services. Governments should explain how the proposed changes would benefit communities.';
 const errors=[{original:'Many student believes',corrected:'Many students believe',explanation:'Use a plural noun after many and match the verb to the plural subject.',category:'grammar'},{original:'some people is',corrected:'some people are',explanation:'People is a plural noun, so it takes are.',category:'grammar'}];
 const criterionFeedback={taskAchievement:'The position addresses the question, but the supporting example needs development.',coherenceCohesion:'The two paragraphs progress logically from benefits to a counterargument.',lexicalResource:'Relevant vocabulary includes noise pollution and quality of life.',grammaticalRange:'Agreement errors occur in both paragraphs, although the meaning remains clear.'};
+const criterionEvidence={taskAchievement:{quotes:['Many student believes that public transport can reduce noise pollution.'],nextStep:'Develop one example of a quieter city centre.'},coherenceCohesion:{quotes:['However, some people is concerned'],nextStep:'Link the counterargument back to your position.'},lexicalResource:{quotes:['noise pollution','quality of life'],nextStep:'Practise precise collocations about transport.'},grammaticalRange:{quotes:['Many student believes','some people is'],nextStep:'Check plural subject and verb agreement.'}};
 const evaluation={overallBand:6,taskAchievement:6,coherenceCohesion:6.5,lexicalResource:6,grammaticalRange:5.5,criterionFeedback,summary:'A relevant response with clear progression. Develop the supporting evidence and check plural agreement.',errors,strengths:['A clear position and a relevant counterargument.'],improvements:['Develop one concrete example.','Review plural subject and verb agreement.'],correctedVersion:errors.reduce((text,error)=>text.replace(error.original,error.corrected),original),improvedVersion:'Many students believe that public transport can reduce noise pollution by taking cars off the road. This could make city centres quieter and improve residents’ quality of life.\n\nHowever, some people are concerned about the cost of improving bus and train services. Governments should therefore explain the benefits of their proposals to local communities.',xpAwarded:60,assessment:{provider:'vertex',model:'claude-sonnet-5-5',assessedAt:new Date().toISOString(),rubricVersion:'ielts-public-2023',analysisVersion:'single-pass-v1'}};
+evaluation.criterionEvidence=criterionEvidence;
+evaluation.assessment.provider='anthropic'; evaluation.assessment.analysisVersion='evidence-checked-v2';
 if(!getWritingAnalysisHistory('sonnet-browser-fixture').length) saveWritingAnalysis('sonnet-browser-fixture','writing-fixture','Writing fixture','task2',35,30,false,original,evaluation);
 const saved=getWritingAnalysisHistory('sonnet-browser-fixture')[0];
 const root=createRoot(document.getElementById('root'));
@@ -74,6 +77,10 @@ try {
   await page.getByRole('tab', { name: 'Corrections' }).waitFor()
   assert.equal(await page.locator('.assessment-annotated del').count(), 2, 'Saved analysis keeps the corrections after reload')
   assert.match(await page.locator('.assessment-provenance').innerText(), /claude-sonnet-5-5/)
+  await page.getByRole('tab', { name: 'Band evidence', exact: true }).click()
+  assert.equal(await page.locator('.assessment-band-evidence blockquote').count(), 6)
+  assert.match(await page.locator('.assessment-band-evidence').innerText(), /Develop one example of a quieter city centre\./)
+  assert.ok(await page.locator('.assessment-band-evidence').innerText().then(text => text.includes('AI feedback can contain mistakes.')))
   await page.setViewportSize({ width: 390, height: 844 })
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), 'No mobile page overflow')
   await page.screenshot({ path: 'artifacts/vertex-writing/writing-mobile.png', fullPage: true })

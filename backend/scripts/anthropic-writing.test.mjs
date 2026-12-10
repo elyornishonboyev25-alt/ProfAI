@@ -17,6 +17,7 @@ const { writingRetry, writingFingerprint } = await import('../dist/services/writ
 const essay = 'These student learns English. They practise with their classmates every day because learning another language helps them communicate with people from different countries and gives them access to new opportunities.'
 const feedback = { taskAchievement: 'The relevant position needs an example.', coherenceCohesion: 'The reason follows the position logically.', lexicalResource: 'Vocabulary communicates the ideas with some repetition.', grammaticalRange: 'Plural agreement is inaccurate in the first sentence.' }
 const report = {
+  criterionEvidence: Object.fromEntries(Object.keys(feedback).map(key => [key, { quotes: [essay.slice(0, 28)], nextStep: 'Practise one developed example and check subject-verb agreement.' }])),
   taskAchievement: 6, coherenceCohesion: 7, lexicalResource: 6, grammaticalRange: 5,
   criterionFeedback: feedback, summary: 'Develop the example and check agreement.',
   strengths: ['A clear main idea.'], improvements: ['Add one specific example.'],
@@ -67,6 +68,8 @@ for (const taskType of ['task1', 'task2']) {
       assert.equal(schema.type, 'object')
       assert.equal(schema.properties.criterionFeedback.additionalProperties, false)
       assert.equal(schema.properties.errors.items.additionalProperties, false)
+      assert.equal(schema.properties.criterionEvidence.properties.grammaticalRange.additionalProperties, false)
+      assert.ok(schema.required.includes('criterionEvidence'))
       assert.match(body.system, /estimated practice bands/)
       assert.equal(JSON.parse(body.messages[0].content[0].text).taskType, taskType)
       return Response.json(message())
@@ -80,6 +83,8 @@ for (const taskType of ['task1', 'task2']) {
     assert.equal(result.correctedAssessment, undefined)
     assert.equal(result.assessment.provider, 'anthropic')
     assert.equal(result.assessment.model, 'claude-sonnet-5-5')
+    assert.equal(result.assessment.analysisVersion, 'evidence-checked-v2')
+    assert.deepEqual(result.criterionEvidence, report.criterionEvidence)
     assert.equal(usage[0].inputTokens, 6100)
     assert.equal(usage[0].outputTokens, 4000)
     assert.equal(usage[0].fallbackUsed, false)
@@ -93,8 +98,27 @@ test('direct Writing leaves chat and Speaking on their existing provider', async
     assert.match(String(url), /^https:\/\/generativelanguage\.googleapis\.com\//)
     return Response.json({ candidates: [{ content: { parts: [{ text: '{"reply":"unchanged"}' }] } }] })
   })
-  for (const purpose of ['assistant_chat', 'speaking_evaluation']) assert.equal((await generateAiText({ ...input, purpose })).provider, 'gemini')
+  for (const purpose of ['assistant_chat', 'speaking_evaluation', 'speaking_examiner', 'speaking_response_analysis', 'word_explanation', 'weekly_plan', 'coach_report', 'center_performance_analysis', 'legacy_ai_chat']) {
+    assert.equal((await generateAiText({ ...input, purpose })).provider, 'gemini')
+  }
 })
+
+for (const [label, override] of [
+  ['missing evidence', { criterionEvidence: undefined }],
+  ['invented evidence', { criterionEvidence: { ...report.criterionEvidence, lexicalResource: { quotes: ['This quotation was never written.'], nextStep: 'Practise precise vocabulary.' } } }],
+  ['invalid half band', { lexicalResource: 6.3 }],
+]) {
+  test(`${label} cannot become a Claude Writing score`, async t => {
+    setup(t)
+    let calls = 0
+    t.mock.method(globalThis, 'fetch', async () => {
+      calls++
+      return Response.json(message({ content: [{ type: 'text', text: JSON.stringify({ ...report, ...override }) }] }))
+    })
+    await assert.rejects(assessWriting('student-a', writingInput), { code: 'WRITING_RESULT_INCOMPLETE' })
+    assert.equal(calls, 1, 'Validation does not issue another paid call inside an assessment')
+  })
+}
 
 test('explicit Anthropic selection without a key waits for setup without contacting another provider', async t => {
   setup(t)

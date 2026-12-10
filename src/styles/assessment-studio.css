@@ -144,6 +144,11 @@
   border-radius: 3px;
   padding: 1px 2px
 }
+.writing-review-workbench del {
+  color: #b01935;
+  text-decoration-color: #b01935;
+  background: #fff0f2
+}
 .assessment-legend {
   display: flex;
   gap: 20px;

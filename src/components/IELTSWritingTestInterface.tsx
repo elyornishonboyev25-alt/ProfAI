@@ -353,7 +353,7 @@ export default function IELTSWritingTestInterface({
     handleStart(autoTimerEnabled ?? true)
   }, [autoStart, autoTimerEnabled, handleStart])
 
-  const handleSubmit = useCallback(async () => {
+  const handleSubmit = useCallback(async (retryVerification = false) => {
     if (submittingRef.current) return
     // Non-premium learners get a limited number of free AI checks. Once spent,
     // show the premium gate instead of running another evaluation.
@@ -375,7 +375,7 @@ export default function IELTSWritingTestInterface({
     setAiEvaluation(null)
 
     try {
-      const result = await evaluateWriting(task.taskType, task.prompt, answer, wordCount, writingVisualContext(task), { signal: controller.signal, onProgress: setSubmissionProgress })
+      const result = await evaluateWriting(task.taskType, task.prompt, answer, wordCount, writingVisualContext(task), { signal: controller.signal, onProgress: setSubmissionProgress, retryVerification })
       if ((useAuthStore.getState().user?.id ?? 'guest') !== (user?.id ?? 'guest')) return
       setAiEvaluation(result)
       if (answer.trim()) writingTrial.consume()
@@ -616,7 +616,7 @@ export default function IELTSWritingTestInterface({
             <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
               <button
                 type="button"
-                onClick={() => void handleSubmit()}
+                onClick={() => void handleSubmit(true)}
                 className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-ivy-600 to-ivy-600 px-5 py-2.5 text-sm font-bold text-white shadow-lg shadow-ivy-500/20 hover:brightness-105 transition"
               >
                 <RotateCcw className="h-4 w-4" />
@@ -837,7 +837,7 @@ export default function IELTSWritingTestInterface({
                 </button>
                 <button
                   type="button"
-                  onClick={handleSubmit}
+                  onClick={() => void handleSubmit()}
                   className="rounded-xl bg-gradient-to-r from-emerald-600 to-green-600 px-4 py-2.5 text-sm font-bold text-white shadow-lg shadow-emerald-500/20 hover:brightness-105"
                 >
                   <UiText text={"Submit"} />

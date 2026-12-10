@@ -15,6 +15,7 @@ const { prisma } = await import('../dist/lib/prisma.js')
 
 const response = 'These student learns English. They study every day. Regular practice gives them opportunities to develop their skills, and they can use what they have learned when communicating with people from different countries.'
 const result = { taskAchievement: 6, coherenceCohesion: 7, lexicalResource: 6, grammaticalRange: 5,
+  criterionEvidence: Object.fromEntries(['taskAchievement', 'coherenceCohesion', 'lexicalResource', 'grammaticalRange'].map(key => [key, { quotes: [response.slice(0, 28)], nextStep: 'Develop a specific example and check agreement.' }])),
   criterionFeedback: { taskAchievement: 'The response addresses the task but needs supporting details.', coherenceCohesion: 'The ideas progress logically.', lexicalResource: 'The vocabulary conveys clear meaning.', grammaticalRange: 'Agreement errors limit accuracy.' },
   overallBand: 9, xpAwarded: 9999, summary: 'An estimated practice score.', strengths: ['Clear main idea.'], improvements: ['Check agreement.'], correctedVersion: 'These students learn English. They study every day.',
   improvedVersion: 'These students learn English and study every day.',
@@ -87,7 +88,7 @@ test('Writing returns original bands, reasons and grounded corrections in one mo
   assert.equal(checked.overallBand, 6)
   assert.equal(checked.correctedAssessment, undefined)
   assert.deepEqual(checked.criterionFeedback, result.criterionFeedback)
-  assert.equal(checked.assessment.analysisVersion, 'single-pass-v1')
+  assert.equal(checked.assessment.analysisVersion, 'evidence-checked-v2')
   assert.equal(checked.correctedVersion, response.replace('These student learns', 'These students learn'), 'Model rewrites cannot silently replace the corrected original')
   assert.equal(checked.xpAwarded, 60, 'Corrected potential never inflates original rewards')
   assert.equal(checked.assessment.model, 'gemini-3.1-pro-preview')

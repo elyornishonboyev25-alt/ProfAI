@@ -24,6 +24,7 @@ export interface WritingEvaluation {
   lexicalResource: number
   grammaticalRange: number
   criterionFeedback?: { taskAchievement: string; coherenceCohesion: string; lexicalResource: string; grammaticalRange: string }
+  criterionEvidence?: Record<'taskAchievement' | 'coherenceCohesion' | 'lexicalResource' | 'grammaticalRange', { quotes: string[]; nextStep: string }>
   summary: string
   strengths: string[]
   improvements: string[]

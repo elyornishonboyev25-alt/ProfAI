@@ -2,7 +2,7 @@
 // Keep assessment anchored to performance, never a user's target or population average.
 export const IELTS_SOURCES = {
   scoring: 'https://ielts.org/take-a-test/your-results/ielts-scoring-in-detail',
-  writing: 'https://ielts.org/cdn/ielts-guides/ielts-writing-band-descriptors.pdf',
+  writing: 'https://ielts.org/cdn/ielts-downloadable-assets/ielts-guidance-and-support/ielts-guides/ielts-writing-band-descriptors.pdf',
   speaking: 'https://ielts.org/cdn/ielts-guides/ielts-speaking-band-descriptors.pdf',
 } as const
 

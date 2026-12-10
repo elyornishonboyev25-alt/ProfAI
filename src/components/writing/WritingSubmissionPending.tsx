@@ -12,7 +12,7 @@ export default function WritingSubmissionPending({ progress, onLeave }: { progre
     : progress.saved ? t('Your Writing is safely saved', 'Writing javobingiz saqlandi', 'Ваш Writing сохранён')
     : t('Saving your Writing', 'Writing javobingiz saqlanmoqda', 'Сохраняем ваш Writing')
   const description = processing
-    ? t('Checking all four IELTS criteria, your corrections and a separate score for the corrected text.', 'IELTSning to‘rtta mezoni, xatolar va tuzatilgan matn uchun alohida baho tekshirilmoqda.', 'Проверяем четыре критерия IELTS, исправления и отдельно оцениваем исправленный текст.')
+    ? t('Checking all four IELTS criteria, evidence from your answer and language corrections.', 'IELTSning to‘rtta mezoni, javobingizdagi dalillar va til xatolari tekshirilmoqda.', 'Проверяем четыре критерия IELTS, примеры из вашего ответа и языковые исправления.')
     : reconnecting ? progress.saved
       ? t('Reconnecting automatically. Your submitted work remains saved on your account.', 'Aloqa avtomatik tiklanmoqda. Yuborgan matningiz akkauntingizda saqlangan.', 'Восстанавливаем связь. Отправленный текст сохранён в вашем аккаунте.')
       : t('Reconnecting automatically. Keep this page open until your submission is confirmed.', 'Aloqa avtomatik tiklanmoqda. Saqlash tasdiqlanguncha shu sahifani ochiq qoldiring.', 'Восстанавливаем связь. Дождитесь подтверждения отправки на этой странице.')

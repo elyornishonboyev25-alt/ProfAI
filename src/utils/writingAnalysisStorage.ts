@@ -21,6 +21,7 @@ export interface WritingAnalysisEntry {
   lexicalResource: number
   grammaticalRange: number
   criterionFeedback?: WritingEvaluation['criterionFeedback']
+  criterionEvidence?: WritingEvaluation['criterionEvidence']
   summary: string
   strengths: string[]
   improvements: string[]
@@ -90,6 +91,7 @@ export function saveWritingAnalysis(
     lexicalResource: evaluation.lexicalResource,
     grammaticalRange: evaluation.grammaticalRange,
     criterionFeedback: evaluation.criterionFeedback,
+    criterionEvidence: evaluation.criterionEvidence,
     summary: evaluation.summary,
     strengths: evaluation.strengths,
     improvements: evaluation.improvements,

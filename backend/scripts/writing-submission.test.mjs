@@ -32,7 +32,7 @@ function database(t) {
     let count = 0
     for (const row of rows.values()) {
       if (where.id && row.id !== where.id || where.lockToken && row.lockToken !== where.lockToken || where.status && row.status !== where.status || where.OR && !due(row)) continue
-      const attempts = data.attempts ? row.attempts + data.attempts.increment : row.attempts
+      const attempts = typeof data.attempts === 'number' ? data.attempts : data.attempts ? row.attempts + data.attempts.increment : row.attempts
       Object.assign(row, structuredClone(data), { attempts }); count++
     }
     return { count }
@@ -95,6 +95,40 @@ test('retry scheduling distinguishes permanent setup problems from overload and 
   assert.equal(retry.status, 'QUEUED')
   assert.ok(retry.delayMs >= 62_500)
   assert.equal(writingRetry(new AiGenerationError(503, 'AI_NOT_CONFIGURED', 'Missing key'), 1).status, 'WAITING_CONFIGURATION')
+  for (const code of ['WRITING_RESULT_INCOMPLETE', 'ANTHROPIC_WRITING_INCOMPLETE', 'ANTHROPIC_WRITING_REFUSED', 'VERTEX_WRITING_EMPTY']) {
+    assert.equal(writingRetry(new AiGenerationError(502, code, 'Invalid result'), 2).status, 'QUEUED')
+    assert.equal(writingRetry(new AiGenerationError(502, code, 'Invalid result'), 3).status, 'REVIEW_REQUIRED')
+  }
+  assert.equal(writingRetry(new AiGenerationError(503, 'ANTHROPIC_WRITING_429', 'Busy'), 4).status, 'QUEUED')
+})
+
+test('invalid feedback stops after three attempts and resumes only on explicit resubmission', async t => {
+  const rows = database(t)
+  env.GEMINI_API_KEY = 'writing-verification-retry-test-key'
+  let calls = 0
+  t.mock.method(globalThis, 'fetch', async () => {
+    calls++
+    return Response.json({ candidates: [{ content: { parts: [{ text: '{}' }] } }] })
+  })
+  const job = await submitWriting('student-a', input)
+  const row = rows.get(job.id)
+  for (let attempt = 1; attempt <= 3; attempt++) {
+    row.nextAttemptAt = new Date(0)
+    await drainWritingSubmissions()
+    await until(() => row.attempts === attempt && row.status !== 'PROCESSING')
+  }
+  assert.equal(calls, 3)
+  assert.equal(row.status, 'REVIEW_REQUIRED')
+  assert.equal(row.result, null)
+  assert.equal(row.input.response, input.response)
+  await drainWritingSubmissions()
+  assert.equal(calls, 3)
+  const restored = await submitWriting('student-a', input)
+  assert.equal(restored.status, 'REVIEW_REQUIRED', 'Page restoration must not reset the attempt budget')
+  const resumed = await submitWriting('student-a', { ...input, retryVerification: true })
+  assert.equal(resumed.id, job.id)
+  assert.equal(resumed.status, 'QUEUED')
+  assert.equal(row.attempts, 0)
 })
 
 test('configuration and zero-quota retries honor a longer provider cooldown', () => {

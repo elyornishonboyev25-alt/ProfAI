@@ -59,6 +59,8 @@ export async function run() {
     assert.deepEqual(normalized.errors, [])
     apiClient.post = (async () => ({ id: 'writing-job', status: 'COMPLETED', result: { ...evaluation, grammaticalRange: NaN } })) as typeof apiClient.post
     await assert.rejects(evaluateWriting('task2', 'Prompt', 'Original response', 2), /incomplete/)
+    apiClient.post = (async () => ({ id: 'writing-job', status: 'REVIEW_REQUIRED' })) as typeof apiClient.post
+    await assert.rejects(evaluateWriting('task2', 'Prompt', 'Original response', 2), /feedback could not be verified.*answer is saved/)
 
     const sessionKey = `profai:writing:draft:guest:${writing.id}:session`
     storage.setItem(sessionKey, JSON.stringify({ phase: 'submitted', answers: responses, evaluations: { [writing.tasks[0].id]: evaluation }, timeRemaining: 1200, timerEnabled: true, deadline: Date.now() - 1000 }))

@@ -248,7 +248,7 @@ export default function IELTSWritingFullTestInterface({
     try { accountStorageFor(user?.id ?? 'guest').removeItem(sessionKey); clearActiveTestPaper(sessionKey, user?.id ?? 'guest') } catch { /* No persisted session. */ }
   }, [draftKey, effectiveDuration, sessionKey, tasks])
 
-  const handleSubmit = useCallback(async () => {
+  const handleSubmit = useCallback(async (retryVerification = false) => {
     if (submittingRef.current) return
     if (writingTrial.locked && !inFullMock) {
       setShowSubmitConfirm(false)
@@ -275,7 +275,7 @@ export default function IELTSWritingFullTestInterface({
       const results = await Promise.all(tasks.map(async task => {
         const answer = answers[task.id] ?? ''
         const cached = assessmentCache.current[task.id]
-        const evaluation = cached?.answer === answer ? cached.evaluation : await evaluateWriting(task.taskType, task.prompt, answer, wordCounts[task.id], writingVisualContext(task), { signal: controller.signal, onProgress: progress => {
+        const evaluation = cached?.answer === answer ? cached.evaluation : await evaluateWriting(task.taskType, task.prompt, answer, wordCounts[task.id], writingVisualContext(task), { signal: controller.signal, retryVerification, onProgress: progress => {
           progressByTask.set(task.id, progress)
           const saved = tasks.filter(item => (answers[item.id] ?? '').trim()).every(item => assessmentCache.current[item.id]?.answer === answers[item.id] || progressByTask.get(item.id)?.saved)
           setSubmissionProgress({ ...progress, saved })
@@ -489,7 +489,7 @@ export default function IELTSWritingFullTestInterface({
             <h2 className="mt-4 text-2xl font-black text-slate-900"><UiText text={"Evaluation failed"} /></h2>
             <p className="mt-2 text-sm text-slate-600">{evalError}</p>
             <div className="mt-6 flex justify-center gap-2">
-              <button type="button" onClick={() => void handleSubmit()} className="rounded-xl bg-ivy-600 px-4 py-2 text-sm font-bold text-white"><UiText text={"Retry"} /></button>
+              <button type="button" onClick={() => void handleSubmit(true)} className="rounded-xl bg-ivy-600 px-4 py-2 text-sm font-bold text-white"><UiText text={"Retry"} /></button>
               <button type="button" onClick={() => setPhase('writing')} className="rounded-xl border border-slate-200 px-4 py-2 text-sm font-bold text-slate-700"><UiText text={"Back to editing"} /></button>
             </div>
           </div>

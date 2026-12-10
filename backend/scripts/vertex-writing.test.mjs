@@ -19,6 +19,7 @@ const { writingRetry } = await import('../dist/services/writingSubmission.servic
 const essay = 'These student learns English. They practise with their classmates every day because learning another language helps them communicate with people from different countries and gives them access to new opportunities.'
 const feedback = { taskAchievement: 'The position is relevant but needs a developed example.', coherenceCohesion: 'The reason follows the position logically.', lexicalResource: 'Vocabulary communicates the ideas with some repetition.', grammaticalRange: 'Plural agreement is inaccurate in the first sentence.' }
 const assessment = {
+  criterionEvidence: Object.fromEntries(Object.keys(feedback).map(key => [key, { quotes: [essay.slice(0, 28)], nextStep: 'Practise one developed example and check subject-verb agreement.' }])),
   taskAchievement: 6, coherenceCohesion: 7, lexicalResource: 6, grammaticalRange: 5,
   criterionFeedback: feedback, summary: 'A relevant answer; develop your supporting example and check agreement.',
   strengths: ['A clear main idea.'], improvements: ['Add one specific example.'],
@@ -97,7 +98,7 @@ for (const taskType of ['task1', 'task2']) {
     assert.equal(result.correctedAssessment, undefined)
     assert.equal(result.assessment.provider, 'vertex')
     assert.equal(result.assessment.model, 'claude-sonnet-5-5')
-    assert.equal(result.assessment.analysisVersion, 'single-pass-v1')
+    assert.equal(result.assessment.analysisVersion, 'evidence-checked-v2')
     assert.equal(usage.length, 1)
     assert.equal(usage[0].inputTokens, 6000)
     assert.equal(usage[0].outputTokens, 4000)

@@ -33,6 +33,16 @@ server validates the report, calculates the overall band and only applies
 corrections quoting the original essay. Review shows red struck-through errors
 followed by green corrections. The API does not modify Claude's model weights.
 
+New assessments use `evidence-checked-v2`. Each of the four criteria includes
+1-3 exact quotes from the original response and a specific practice step, shown
+under **Band evidence** and preserved in saved analysis. A missing criterion,
+invented quote or score outside half-band increments rejects the whole report;
+the server never repairs an invalid score by rounding it into a plausible band.
+The prompt checks task coverage, source fidelity, progression, vocabulary and
+grammar independently, accepts legitimate English variants, and distinguishes
+actual errors from optional stylistic edits. These are prompt and validation
+improvements, not model training or proof of examiner agreement.
+
 Task 1 and Task 2 each receive their own assessment; a full Writing mock assesses
 both essays. A complete checkpoint resumes without another inference request.
 Failures can be retried by the durable queue, so one successful assessment does
@@ -41,6 +51,14 @@ request, unavailable model and billing errors wait for configuration. Throttling
 uses Retry-After. Provider bodies and credentials are never returned to clients
 or stored in the usage ledger. The ledger records `anthropic`, model, counts and
 allowlisted status codes.
+
+Invalid, empty, truncated or refused reports stop automatic processing after
+three attempts with `REVIEW_REQUIRED`. The original answer stays saved, the
+client reports verification failure, and an explicit resubmission resumes the
+same job. Reloads and deployments do not restart these stopped jobs. Ordinary
+capacity errors retain their existing backoff. A new rubric fingerprint keeps
+new submissions separate from older reports; existing checkpoints still resume
+without a paid regrade.
 
 Chat, Speaking and other features keep their existing provider routing.
 `WRITING_AI_PROVIDER=auto` selects direct Anthropic when the key is set, then

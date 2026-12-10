@@ -44,7 +44,7 @@ test('Speaking media, chat and final assessment have independent per-user rate l
 test('speaking audio preserves voice profiles, retries and MP4 transcription', async (t) => {
   const app = express()
   app.use(express.json())
-  app.use((req, _res, next) => { req.user = { id: 'test-speaker' }; next() })
+  app.use((req, _res, next) => { req.user = { id: req.headers['x-fixture-user'] ?? 'test-speaker' }; next() })
   app.use(routes)
   app.use(errorHandler)
   const server = app.listen(0)
@@ -88,6 +88,10 @@ test('speaking audio preserves voice profiles, retries and MP4 transcription', a
     assert.equal((await request('/voice', body)).status, 200)
     assert.equal(calls.length, before + 1)
   }
+  const sharedPromptCalls = calls.length
+  const sharedPrompt = await nativeFetch(`${base}/voice`, { method: 'POST', headers: { 'Content-Type': 'application/json', 'x-fixture-user': 'another-learner' }, body: JSON.stringify({ text: 'Could you tell me your full name, please?', voice: 'cedar' }) })
+  assert.equal(sharedPrompt.status, 200)
+  assert.equal(calls.length, sharedPromptCalls, 'Identical synthesized examiner prompts reuse audio across learners without another paid call')
   assert.equal((await request('/voice', { text: 'Question?', language: 'invalid' })).status, 400)
   let releaseAudio
   let generationStarted

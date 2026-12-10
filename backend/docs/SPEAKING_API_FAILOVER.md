@@ -18,17 +18,27 @@ are skipped for every model. Existing optional keys 4 and 5 and comma-separated
 key lists also work. Duplicate keys are tried only once.
 
 Examiner audio, transcription, question generation and Speaking assessment use
-this pool. Live voice setup also skips rejected keys on subsequent connections.
+this pool. Live voice also switches credentials after a quota rejection,
+temporary transport failure or provider shutdown notice during a conversation.
+It keeps the same browser WebSocket, microphone, reservation and original
+deadline, and restores conversation history without replaying the greeting.
+Recovery stops after a bounded number of attempts and each negotiation has a
+25-second total deadline. The client pauses capture and cancels incomplete
+playback while reconnecting; audio spoken during this short pause is not
+replayed or fabricated. Permanent invalid requests stay visible.
 Cooldown state is shared within one backend process and resets on restart; it
-is not shared across replicas. An existing live WebSocket cannot change its
-credential in place. Speaking mock prompts use separate requests and continue
-with reserves without restarting the test. Provider failures can add latency;
+is not shared across replicas. The server replaces the provider WebSocket while
+retaining the browser connection. Speaking mock prompts use separate requests
+and continue with reserves without restarting the test. Provider failures can add latency;
 availability is not guaranteed when all keys are exhausted or disconnected.
 
 Speaking uses natural AI audio only. The device-voice action is removed. If no
 AI voice can play, the current question stays paused with a retry action;
 candidate recording never starts before the examiner audio finishes. Existing
 audio caching and in-flight deduplication avoid regenerating a repeated prompt.
+Identical synthesis inputs (text, voice, language, purpose and delivery) share
+audio across learners for 30 minutes, with a 16 MiB / 128-entry memory bound.
+Student recordings, transcripts and assessment reports are never shared by this cache.
 
 Use keys from projects with independently available quota. Google applies rate
 limits **per project**, so multiple keys in one project do not add capacity.
@@ -41,11 +51,7 @@ Never add them to the browser, source control or chat. No new credentials are
 included in this change; reserves become usable after the owner configures them
 and the backend redeploys.
 
-Writing already has a separate Claude integration. When ready, configure
-`WRITING_AI_PROVIDER=anthropic` and secret `ANTHROPIC_API_KEY` as described in
-[Anthropic Writing setup](ANTHROPIC_WRITING.md). Selecting Claude does not
-consume the Speaking Gemini keys. Leave the existing Writing provider active
-until the Claude credentials are available.
+Writing provider configuration is a separate rollout from Speaking.
 
 Validation (no paid API calls):
 

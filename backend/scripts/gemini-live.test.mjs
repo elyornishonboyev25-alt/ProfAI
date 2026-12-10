@@ -181,7 +181,10 @@ test('readiness requires two generated audio turns with PCM input and reports a 
     const event = JSON.parse(String(raw))
     if (event.setup) socket.send(JSON.stringify({ setupComplete: {} }))
     if (event.realtimeInput?.audio) audioIn++
-    if (event.clientContent) {
+    if (event.clientContent && !event.clientContent.turns?.length) {
+      socket.send(JSON.stringify({ serverContent: { turnComplete: true } })); return
+    }
+    if (event.clientContent || event.realtimeInput?.text) {
       if (request.headers['x-goog-api-key'] === 'reject-generation') { socket.close(1008, 'Fixture rejects generation after setup'); return }
       setTimeout(() => socket.send(JSON.stringify({ serverContent: { modelTurn: { parts: [{ inlineData: { mimeType: 'audio/pcm;rate=24000', data: Buffer.alloc(4800).toString('base64') } }] }, turnComplete: true } })), 160)
     }
@@ -191,11 +194,123 @@ test('readiness requires two generated audio turns with PCM input and reports a 
   const result = await verifyGeminiLiveAudio(socket, AbortSignal.timeout(2000))
   assert.equal(result.turns, 2); assert.equal(result.audioFrames, 2); assert.ok(audioIn >= 2)
   socket.close()
+  const initialHistory = await openGeminiLive({ setup: {} }, ['initial-history-audio'], undefined, factory)
+  assert.equal((await verifyGeminiLiveAudio(initialHistory, AbortSignal.timeout(2000), true)).turns, 2, 'A silent history acknowledgement is not mistaken for a completed audible response')
+  initialHistory.close()
   const rejected = await openGeminiLive({ setup: {} }, ['reject-generation'], undefined, factory)
   await assert.rejects(verifyGeminiLiveAudio(rejected, AbortSignal.timeout(2000)), error => error.providerCloseCode === 1008)
 })
 
-async function waitFor(check) {
-  for (let index = 0; index < 200; index++) { if (check()) return; await new Promise(resolve => setTimeout(resolve, 10)) }
+async function waitFor(check, attempts = 200) {
+  for (let index = 0; index < attempts; index++) { if (check()) return; await new Promise(resolve => setTimeout(resolve, 10)) }
   throw new Error('Fixture timed out')
 }
+
+async function recoveringCall(t, suffix, keyCount = 3) {
+  const saved = { ...env }
+  const keys = Array.from({ length: keyCount }, (_, n) => `recover-${suffix}-${n}`)
+  for (let n = 0; n < 5; n++) env[n ? `GEMINI_API_KEY_${n + 1}` : 'GEMINI_API_KEY'] = keys[n] ?? ''
+  const provider = new WebSocketServer({ port: 0 })
+  await once(provider, 'listening')
+  const fixture = { sockets: [], attempts: [], frames: [], holdSetup: false, heldSignal: null, events: [] }
+  provider.on('connection', (socket, request) => {
+    const index = fixture.sockets.length
+    fixture.sockets.push(socket); fixture.attempts.push(request.headers['x-goog-api-key'])
+    socket.on('message', raw => {
+      const event = JSON.parse(String(raw)); fixture.frames.push({ index, event })
+      if (event.setup && !fixture.holdSetup) socket.send(JSON.stringify({ setupComplete: {} }))
+    })
+  })
+  const connect = (setup, keys, signal) => {
+    if (fixture.holdSetup) fixture.heldSignal = signal
+    return openGeminiLive(setup, keys, signal, (_url, options) => new WebSocket(`ws://127.0.0.1:${provider.address().port}`, options))
+  }
+  const http = createServer(), gateway = attachGeminiVoice(http)
+  await new Promise(resolve => http.listen(0, '127.0.0.1', resolve))
+  const countBefore = reservations.size
+  const call = await startGeminiVoiceCall('learner', assistantContextSchema.parse({ mode: 'examiner', language: 'en' }), [{ role: 'user', content: 'My name is Elyor. I am preparing for IELTS.' }], undefined, connect)
+  const client = new WebSocket(`ws://127.0.0.1:${http.address().port}/ws/ai-coach`)
+  client.on('message', raw => fixture.events.push(JSON.parse(String(raw))))
+  await once(client, 'open'); client.send(JSON.stringify({ ticket: call.ticket }))
+  await waitFor(() => fixture.events.some(event => event.type === 'ready'))
+  client.send(JSON.stringify({ type: 'start' }))
+  await waitFor(() => fixture.frames.some(({ event }) => event.realtimeInput?.text))
+  t.after(async () => {
+    await endGeminiVoiceCall('learner', call.id)
+    client.terminate()
+    for (const socket of provider.clients) socket.terminate()
+    gateway.close(); provider.close(); http.closeAllConnections(); http.close()
+    Object.assign(env, saved)
+  })
+  return { ...fixture, fixture, call, client, keys, countBefore }
+}
+
+test('a live quota rejection switches reserves without replacing the browser session or deadline', async t => {
+  const { fixture: f, call, client, keys, countBefore } = await recoveringCall(t, 'quota', 4)
+  const deadline = reservations.get(call.id).expiresAt.getTime()
+  f.sockets[0].send(JSON.stringify({ serverContent: { inputTranscription: { text: 'I enjoy studying physics.', finished: true } } }))
+  await waitFor(() => f.events.some(event => event.content?.inputTranscription))
+  f.sockets[0].send(JSON.stringify({ error: { code: 429 } }))
+  await waitFor(() => f.events.some(event => event.type === 'reconnected'))
+  await waitFor(() => f.frames.some(({ index, event }) => index === 1 && event.realtimeInput?.text))
+  assert.deepEqual(f.attempts, keys.slice(0, 2))
+  assert.equal(client.readyState, WebSocket.OPEN)
+  assert.equal(reservations.size, countBefore + 1, 'Recovery does not reserve or bill a second session')
+  assert.equal(reservations.get(call.id).expiresAt.getTime(), deadline)
+  assert.equal(reservations.get(call.id).endedAt, null)
+  const restored = JSON.stringify(f.frames.filter(({ index }) => index === 1))
+  assert.match(restored, /My name is Elyor/)
+  assert.match(restored, /I enjoy studying physics/)
+  assert.match(restored, /SAME IELTS Speaking mock/)
+  assert.ok(!f.events.some(event => event.type === 'error'))
+  assert.ok(!JSON.stringify(f.events).includes(keys[0]), 'Browser envelopes never contain credentials')
+  f.sockets[1].send(JSON.stringify({ error: { code: 429 } }))
+  await waitFor(() => f.events.filter(event => event.type === 'reconnected').length === 2)
+  assert.deepEqual(f.attempts, keys.slice(0, 3), 'An exhausted reserve moves to the third key')
+  f.sockets[2].send(JSON.stringify({ error: { code: 429 } }))
+  await waitFor(() => f.events.filter(event => event.type === 'reconnected').length === 3)
+  assert.deepEqual(f.attempts, keys, 'The fourth key is also used as a reserve')
+  client.send(JSON.stringify({ type: 'audio', data: Buffer.alloc(3200).toString('base64') }))
+  await waitFor(() => f.frames.some(({ index, event }) => index === 3 && event.realtimeInput?.audio))
+})
+
+test('provider transport loss recovers and all exhausted reserves stop without a reconnect loop', async t => {
+  const { fixture: f, call, keys } = await recoveringCall(t, 'transport', 2)
+  f.sockets[0].terminate()
+  await waitFor(() => f.events.some(event => event.type === 'reconnected'))
+  assert.deepEqual(f.attempts, keys)
+  f.sockets[1].send(JSON.stringify({ error: { code: 429 } }))
+  await waitFor(() => f.events.some(event => event.code === 'GEMINI_LIVE_CAPACITY_UNAVAILABLE'))
+  await waitFor(() => reservations.get(call.id).endedAt !== null)
+  assert.equal(f.events.find(event => event.code === 'GEMINI_LIVE_CAPACITY_UNAVAILABLE').retryable, false)
+  assert.equal(f.attempts.length, 2, 'Cooling-down credentials are not retried in a loop')
+})
+
+test('closing the browser during provider recovery cancels negotiation and settles the original session', async t => {
+  const { fixture: f, call, client, countBefore } = await recoveringCall(t, 'cancel', 2)
+  f.holdSetup = true
+  f.sockets[0].send(JSON.stringify({ error: { code: 429 } }))
+  await waitFor(() => f.heldSignal && f.sockets.length === 2)
+  client.close()
+  await waitFor(() => reservations.get(call.id).endedAt !== null)
+  assert.equal(f.heldSignal.aborted, true)
+  await waitFor(() => f.sockets[1].readyState === WebSocket.CLOSED)
+  assert.equal(reservations.size, countBefore + 1)
+  assert.equal(f.events.filter(event => event.type === 'reconnected').length, 0)
+})
+
+test('an invalid live provider request remains visible and never loops through reserve keys', async t => {
+  const { fixture: f, call } = await recoveringCall(t, 'invalid', 3)
+  f.sockets[0].send(JSON.stringify({ error: { code: 400 } }))
+  await waitFor(() => f.events.some(event => event.code === 'VOICE_PROVIDER_REJECTED'))
+  await waitFor(() => reservations.get(call.id).endedAt !== null)
+  assert.equal(f.attempts.length, 1)
+})
+
+test('a silent completed live turn triggers a reserve instead of leaving the learner without audio', async t => {
+  const { fixture: f } = await recoveringCall(t, 'silent', 2)
+  f.sockets[0].send(JSON.stringify({ serverContent: { outputTranscription: { text: 'Unheard response.' }, turnComplete: true } }))
+  await waitFor(() => f.events.some(event => event.type === 'reconnected'), 900)
+  assert.equal(f.attempts.length, 2)
+  assert.ok(!JSON.stringify(f.frames.filter(({ index }) => index === 1)).includes('Unheard response.'), 'Silent output is never restored as heard conversation history')
+})

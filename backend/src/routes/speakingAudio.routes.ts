@@ -11,8 +11,15 @@ import { assessPronunciationPractice, pronunciationPracticeSchema } from '../ser
 import { novaPerformanceSchema } from '../services/novaPersona.js'
 
 const router = Router()
-const voiceCache = new Map<string, { audio: VoiceAudio; expires: number }>()
+const voiceCache = new Map<string, { audio: VoiceAudio; expires: number; bytes: number }>()
+const maxVoiceCacheBytes = 16 * 1024 * 1024
+let voiceCacheBytes = 0
 const voiceInFlight = new Map<string, Promise<VoiceAudio | null>>()
+
+function removeCachedVoice(key: string) {
+  voiceCacheBytes -= voiceCache.get(key)?.bytes ?? 0
+  voiceCache.delete(key)
+}
 
 router.post('/pronunciation', asyncHandler(async (req, res) => {
   const input = pronunciationPracticeSchema.parse(req.body)
@@ -82,15 +89,22 @@ router.post('/voice', asyncHandler(async (req, res) => {
     purpose: z.enum(['examiner', 'nova']).default('examiner'),
     performance: novaPerformanceSchema.optional(),
   }).strict().parse(req.body)
-  const cacheKey = JSON.stringify([req.user!.id, voice, language, text, purpose, performance])
+  // Synthesis depends only on these exact inputs. Reuse identical examiner
+  // prompts across users; recordings, transcripts and assessments are not cached here.
+  const cacheKey = JSON.stringify([voice, language, text, purpose, performance])
+  for (const [key, entry] of voiceCache) if (entry.expires <= Date.now()) removeCachedVoice(key)
   const cached = voiceCache.get(cacheKey)
   if (cached && cached.expires > Date.now()) return res.json(cached.audio)
   let pending = voiceInFlight.get(cacheKey)
   if (!pending) {
     pending = generateExaminerAudio(text, voice, language, purpose === 'nova' ? { performance } : undefined).then((audio) => {
       if (audio) {
-        if (voiceCache.size >= 24) voiceCache.delete(voiceCache.keys().next().value!)
-        voiceCache.set(cacheKey, { audio, expires: Date.now() + 10 * 60_000 })
+        const bytes = (cacheKey.length + audio.audioBase64.length) * 2
+        while (voiceCache.size && (voiceCache.size >= 128 || voiceCacheBytes + bytes > maxVoiceCacheBytes)) removeCachedVoice(voiceCache.keys().next().value!)
+        if (bytes <= maxVoiceCacheBytes) {
+          voiceCache.set(cacheKey, { audio, expires: Date.now() + 30 * 60_000, bytes })
+          voiceCacheBytes += bytes
+        }
       }
       return audio
     }).finally(() => voiceInFlight.delete(cacheKey))

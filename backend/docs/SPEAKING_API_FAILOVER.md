@@ -53,6 +53,29 @@ and the backend redeploys.
 
 Writing provider configuration is a separate rollout from Speaking.
 
+## Speaking assessment model
+
+To explicitly use a model available on the free tier for Speaking only, set:
+
+| Variable | Value |
+| --- | --- |
+| `GEMINI_SPEAKING_ASSESSMENT_MODEL` | `gemini-2.5-flash` |
+| `GEMINI_SPEAKING_ASSESSMENT_FALLBACK_MODELS` | `gemini-3-flash-preview` |
+
+Verify availability and audio assessment with the actual project keys before
+activation. Free-tier capacity is limited and can change. This selection covers
+audio grading, transcript-only feedback and Speaking rewrites. Writing, chat,
+examiner voice and Live retain their existing models. Omitting the Speaking
+model retains the original shared assessment selection.
+
+Both configured models receive every submitted recording and the same rubric,
+evidence validation and server-computed bands. The returned assessment records
+the model that answered. Structured response schemas require numeric target
+bands, candidate-indexed feedback and the coaching object before validation.
+No failed request is converted into a fabricated band.
+Fixture tests establish routing and validation, not agreement with human IELTS
+examiners; validate scoring quality separately with teacher-marked recordings.
+
 Validation (no paid API calls):
 
 ```powershell

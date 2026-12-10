@@ -47,6 +47,9 @@ const envSchema = z.object({
   GEMINI_MODELS: z.string().default('gemini-2.5-flash,gemini-2.5-flash-lite'),
   GEMINI_ASSESSMENT_MODEL: z.string().trim().min(1).default('gemini-3.1-pro-preview'),
   GEMINI_ASSESSMENT_FALLBACK_MODELS: z.string().default(''),
+  // Optional Speaking-only selection; Writing retains its own assessor.
+  GEMINI_SPEAKING_ASSESSMENT_MODEL: z.string().trim().default(''),
+  GEMINI_SPEAKING_ASSESSMENT_FALLBACK_MODELS: z.string().default(''),
   OPENAI_ASSESSMENT_MODEL: z.string().trim().default(''),
   HF_ASSESSMENT_MODEL: z.string().trim().default(''),
   // Writing-only providers. Explicit selection never changes assessor on failure.

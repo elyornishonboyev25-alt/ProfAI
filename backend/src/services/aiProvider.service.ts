@@ -85,6 +85,9 @@ function getGeminiKeys() {
 }
 
 function getGeminiModels(purpose: AiGenerationPurpose) {
+  if (purpose === 'speaking_evaluation' && env.GEMINI_SPEAKING_ASSESSMENT_MODEL) {
+    return splitConfiguredValues([env.GEMINI_SPEAKING_ASSESSMENT_MODEL, env.GEMINI_SPEAKING_ASSESSMENT_FALLBACK_MODELS])
+  }
   if (isAssessmentPurpose(purpose)) return splitConfiguredValues([env.GEMINI_ASSESSMENT_MODEL, env.GEMINI_ASSESSMENT_FALLBACK_MODELS])
   return splitConfiguredValues([env.GEMINI_MODELS])
 }

@@ -357,37 +357,33 @@ export async function run() {
   console.log('PASS: Speaking reload in StrictMode keeps its examiner, question sequence, transcript and current move')
 
   voiceFails = true
-  for (const [mock, name, voiceName] of [[1, 'Alex', 'Daniel'], [2, 'Maya', 'Google UK English Female']] as const) {
+  for (const [mock, name] of [[1, 'Alex'], [2, 'Maya']] as const) {
     localStorage.clear()
     const fallbackRoot = createRoot(container)
     requestedVoices = []
     await act(async () => fallbackRoot.render(<ExaminerSession config={{ mode: 'part1' }} modeLabel={`Speaking Mock ${mock}`} onExit={() => {}} onSaved={() => {}} />))
     try {
       const before = recorderStarts
+      const spokenBefore = utterances.length
       await click('Begin speaking test')
       await wait(40)
       assert.match(container.textContent!, new RegExp(name))
-      assert.match(container.textContent!, /English device voice/)
-      assert.equal(utterances.at(-1)!.voice?.name, voiceName)
-      assert.equal(recorderStarts, before, 'Fallback cannot record before the question ends')
-      await act(async () => utterances.at(-1)!.onend?.()) // greeting -> Part 1 instructions
-      await wait(40)
-      assert.equal(requestedVoices.length, 2, 'A temporary device fallback avoids repeated failed provider requests')
-      const now = Date.now
+      assert.ok(button('Play examiner'), 'An unavailable AI voice leaves a retry action')
+      assert.doesNotMatch(container.textContent!, /Use matching device voice|English device voice/)
+      assert.equal(utterances.length, spokenBefore, 'Speaking never replaces the examiner with device speech')
+      assert.equal(recorderStarts, before, 'A failed prompt cannot start recording')
       voiceFails = false
-      try {
-        Date.now = () => now() + 61_000
-        await act(async () => utterances.at(-1)!.onend?.())
-        await wait(40)
-      } finally { Date.now = now }
-      assert.equal(requestedVoices.length, 3, 'A later question retries the recovered provider after the fallback cooldown')
+      await click('Play examiner')
+      await wait(40)
       assert.match(container.textContent!, /Natural AI voice/)
       await endAudio()
-      assert.ok(button('Finish answer'), 'Provider failure automatically recovers to the matching device voice')
+      await endAudio()
+      await endAudio()
+      assert.ok(button('Finish answer'), 'A recovered AI prompt completes before candidate recording begins')
     } finally { voiceFails = true; await act(async () => fallbackRoot.unmount()) }
   }
   voiceFails = false
-  console.log('PASS: unavailable natural voice uses a matching device voice, then retries the recovered provider')
+  console.log('PASS: Speaking offers only AI voice recovery and preserves question/recording order')
 
   const normalEvaluation = evaluationPayload
   const history = [{ role: 'candidate' as const, text: 'I like music. I actually enjoy playing piano every day with my friends.' }]

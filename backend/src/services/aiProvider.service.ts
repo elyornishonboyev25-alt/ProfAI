@@ -2,6 +2,7 @@ import { env } from '../config/env.js'
 import { prisma } from '../lib/prisma.js'
 import { readEventStream } from '../utils/eventStream.js'
 import { setTimeout as delay } from 'node:timers/promises'
+import { configuredGeminiKeys, geminiKeyPool, readGeminiFailure } from './geminiKeyPool.js'
 
 export type AiProviderName = 'gemini' | 'openai' | 'hf'
 
@@ -77,13 +78,7 @@ function splitConfiguredValues(values: string[]) {
 }
 
 function getGeminiKeys() {
-  return splitConfiguredValues([
-    env.GEMINI_API_KEY,
-    env.GEMINI_API_KEY_2,
-    env.GEMINI_API_KEY_3,
-    env.GEMINI_API_KEY_4,
-    env.GEMINI_API_KEY_5,
-  ])
+  return configuredGeminiKeys()
 }
 
 function getGeminiModels(purpose: AiGenerationPurpose) {
@@ -94,14 +89,7 @@ function getGeminiModels(purpose: AiGenerationPurpose) {
 // Keep only allowlisted diagnostics. Provider bodies may contain request data;
 // never return them to clients or write them to logs.
 export async function geminiFailure(response: Response) {
-  const payload = await response.json().catch(() => null)
-  const details = Array.isArray(payload?.error?.details) ? payload.error.details : []
-  const retry = details.find((entry: { retryDelay?: unknown }) => typeof entry.retryDelay === 'string')?.retryDelay
-  const seconds = typeof retry === 'string' && /^\d+(?:\.\d+)?s$/.test(retry) ? parseFloat(retry) : 0
-  const header = response.headers.get('retry-after')
-  const headerMs = header ? (/^\d+(?:\.\d+)?$/.test(header) ? Number(header) * 1000 : Math.max(0, Date.parse(header) - Date.now())) : 0
-  const retryAfterMs = Math.min(3_600_000, Math.max(seconds * 1000, Number.isFinite(headerMs) ? headerMs : 0))
-  const zeroQuota = response.status === 429 && typeof payload?.error?.message === 'string' && /limit:\s*0(?:\D|$)/i.test(payload.error.message)
+  const { retryAfterMs, zeroQuota } = await readGeminiFailure(response)
   return new ProviderRequestError(zeroQuota ? 'GEMINI_QUOTA_UNAVAILABLE' : `GEMINI_${response.status}`,
     zeroQuota ? 'The configured Gemini project has no assessment quota.' : 'Gemini rejected the request.', retryAfterMs)
 }
@@ -156,7 +144,13 @@ async function requestGemini(input: GenerateAiTextInput): Promise<ProviderResult
   let lastError = new ProviderRequestError('GEMINI_UNAVAILABLE', 'Gemini is unavailable.')
 
   for (const model of models) {
-    for (const key of keys) {
+    const readyKeys = geminiKeyPool.available(model, keys)
+    if (!readyKeys.length && keys.length) {
+      const next = keys.map(key => geminiKeyPool.failure(model, key)).filter(value => value !== undefined).sort((a, b) => a.retryAfterMs - b.retryAfterMs)[0]
+      if (next) lastError = new ProviderRequestError(next.zeroQuota ? 'GEMINI_QUOTA_UNAVAILABLE' : `GEMINI_${next.status}`, 'Gemini capacity is cooling down.', next.retryAfterMs)
+    }
+    for (const [keyIndex, key] of readyKeys.entries()) {
+      if (geminiKeyPool.retryAfter(model, key)) continue
       const imageParts = (input.images ?? []).map((image) => {
         const parsed = parseDataUrl(image)
         return { inlineData: parsed }
@@ -198,13 +192,23 @@ async function requestGemini(input: GenerateAiTextInput): Promise<ProviderResult
           response = await request(schema)
         }
         if (!response.ok) {
+          const status = response.status
           lastError = await geminiFailure(response)
+          geminiKeyPool.failed(key, model, { status, retryAfterMs: lastError.retryAfterMs, zeroQuota: lastError.code === 'GEMINI_QUOTA_UNAVAILABLE' })
+          // A reserve key can answer immediately. Do not spend the user's
+          // deadline waiting for an exhausted primary credential to recover.
+          if (keyIndex < readyKeys.length - 1) continue
           // Configuration and zero quota require an operator action. Retry only
           // short transient overloads, honoring the provider's waiting period.
-          if (!['GEMINI_429', 'GEMINI_503', 'GEMINI_502', 'GEMINI_500'].includes(lastError.code) || lastError.retryAfterMs > 3000) continue
+          if (!['GEMINI_503', 'GEMINI_502', 'GEMINI_500'].includes(lastError.code) || lastError.retryAfterMs > 3000) continue
           await delay(Math.max(1000, lastError.retryAfterMs) + Math.random() * 250, undefined, { signal: input.signal })
           response = await request(schema)
-          if (!response.ok) { lastError = await geminiFailure(response); continue }
+          if (!response.ok) {
+            const retryStatus = response.status
+            lastError = await geminiFailure(response)
+            geminiKeyPool.failed(key, model, { status: retryStatus, retryAfterMs: lastError.retryAfterMs, zeroQuota: lastError.code === 'GEMINI_QUOTA_UNAVAILABLE' })
+            continue
+          }
         }
       } catch (error) {
         if (input.signal?.aborted) throw error

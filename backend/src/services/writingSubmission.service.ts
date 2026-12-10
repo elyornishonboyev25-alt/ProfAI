@@ -8,6 +8,7 @@ import { assessWriting, writingRequestSchema, type WritingCheckpoint } from './w
 
 const RUBRIC_VERSION = 'ielts-public-2023-writing-v4-evidence'
 type Input = ReturnType<typeof writingRequestSchema.parse>
+export const writingSubmissionRequestSchema = writingRequestSchema.extend({ retryVerification: z.boolean().default(false) })
 
 export function writingFingerprint(input: Input) {
   const provider = selectedWritingProvider()
@@ -37,7 +38,7 @@ export function publicWritingSubmission(row: WritingSubmission) {
 }
 
 export async function submitWriting(userId: string, raw: unknown) {
-  const { retryVerification, ...input } = writingRequestSchema.extend({ retryVerification: z.boolean().default(false) }).parse(raw)
+  const { retryVerification, ...input } = writingSubmissionRequestSchema.parse(raw)
   // An exact resubmission reuses both work and the resulting band. Two tabs or
   // an ambiguous POST timeout cannot create duplicate paid assessments.
   const row = await prisma.writingSubmission.upsert({ where: { userId_fingerprint: { userId, fingerprint: writingFingerprint(input) } },

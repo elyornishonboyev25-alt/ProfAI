@@ -40,7 +40,7 @@ export default function Membership() {
   const [quote, setQuote] = useState<Quote | null>(null)
   const [quoteError, setQuoteError] = useState(false)
   const [quoteVersion, setQuoteVersion] = useState(0)
-  const [promoInput, setPromoInput] = useState((params.get('promo') ?? '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 40))
+  const [promoInput, setPromoInput] = useState((params.get('promo') ?? '').toUpperCase().replace(/[^A-Z0-9_]/g, '').slice(0, 40))
   const [appliedPromo, setAppliedPromo] = useState('')
   const [promoError, setPromoError] = useState<'INVALID_PROMO_CODE' | 'PROMO_EXPIRED' | null>(null)
   const [busy, setBusy] = useState(false)
@@ -172,7 +172,7 @@ export default function Membership() {
         <p>{text('One payment for the full period. No automatic charges.', 'Butun muddat uchun bir martalik to‘lov. Avtomatik pul yechilmaydi.', 'Один платёж за весь срок. Без автоматических списаний.')}</p>
         <form className="billing-checkout-promo" onSubmit={applyPromo} aria-busy={!!appliedPromo && !quoteReady && !quoteError && !promoError}>
           <label htmlFor="checkout-promo-code"><TicketPercent size={16} />{text('Promo code', 'Promokod', 'Промокод')}</label>
-          <div className="billing-checkout-promo-input"><input id="checkout-promo-code" value={promoInput} onChange={event => setPromoInput(event.target.value.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 40))} placeholder={text('Enter promo code', 'Promokodni kiriting', 'Введите промокод')} autoComplete="off" autoCapitalize="characters" spellCheck={false} maxLength={40} disabled={busy} aria-describedby={promoError ? 'checkout-promo-error' : undefined} aria-invalid={!!promoError} />
+          <div className="billing-checkout-promo-input"><input id="checkout-promo-code" value={promoInput} onChange={event => setPromoInput(event.target.value.toUpperCase().replace(/[^A-Z0-9_]/g, '').slice(0, 40))} placeholder={text('Enter promo code', 'Promokodni kiriting', 'Введите промокод')} autoComplete="off" autoCapitalize="characters" spellCheck={false} maxLength={40} disabled={busy} aria-describedby={promoError ? 'checkout-promo-error' : undefined} aria-invalid={!!promoError} />
             <button type="submit" className="billing-secondary" disabled={busy || promoInput.length < 3 || (!!appliedPromo && !quoteReady && !quoteError && !promoError)}>{!!appliedPromo && !quoteReady && !quoteError && !promoError ? <Loader2 size={15} className="animate-spin" /> : text('Apply', 'Qo‘llash', 'Применить')}</button>
           </div>
           {appliedPromo && <div className="billing-checkout-promo-applied">{quoteReady && <CheckCircle2 size={15} />}<span>{appliedPromo}{quoteReady ? ` · ${text('Applied', 'Qo‘llandi', 'Применён')}` : ''}</span><button type="button" className="billing-text-button" onClick={removePromo} disabled={busy}>{text('Remove', 'Olib tashlash', 'Удалить')}</button></div>}

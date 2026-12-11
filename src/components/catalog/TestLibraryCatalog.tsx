@@ -1,5 +1,6 @@
 import DraftActions from '@/components/tests/DraftActions'
 import ProgressiveCatalog from './ProgressiveCatalog'
+import CambridgeBookFilter from './CambridgeBookFilter'
 import CatalogPracticeResults from './CatalogPracticeResults'
 import '@/styles/full-mock-catalog.css'
 import { useContext, useMemo, useState, type ComponentProps } from 'react'
@@ -28,6 +29,7 @@ const meta = {
 }
 const statuses = [
   { id: 'all', label: 'All Practices', icon: Layers3 },
+  { id: 'cambridge', label: 'Cambridge', icon: BookOpenText },
   { id: 'new', label: 'New', icon: Sparkles },
   { id: 'free', label: 'Free', icon: BookOpenText },
   { id: 'active', label: 'In Progress', icon: Clock3 },
@@ -74,8 +76,10 @@ function PremiumCatalog({ search, resetSearch, ...props }: Props & { search: str
   const savedAttempts = useMemo(() => getInProcessAttempts('IELTS', owner), [owner, revision])
   const [sort, setSort] = useState('catalog')
   const [status, setStatus] = useState<Status>('all')
+  const [cambridgeBook, setCambridgeBook] = useState(0)
   const [savedOnly, setSavedOnly] = useState(false)
   const info = meta[section]
+  const objective = section === 'reading' || section === 'listening'
   const Icon = info.icon
   const available = rows.filter(row => row.available)
   const completed = available.filter(row => row.completed).length
@@ -84,6 +88,7 @@ function PremiumCatalog({ search, resetSearch, ...props }: Props & { search: str
   const resumeFor = (row: CompactIeltsTestRow) => savedAttempts.find(attempt =>
     !attempt.mockId && attempt.pathname.endsWith(`/${row.id}`) && attempt.detail.toLowerCase() === section)
   const matchesStatus = (row: CompactIeltsTestRow, filter: Status) => {
+    if (filter === 'cambridge') return Boolean(row.cambridge && row.available)
     if (filter === 'completed') return Boolean(row.completed || row.practiceResults?.length)
     if (filter === 'active') return Boolean(resumeFor(row))
     if (filter === 'free') return row.available && isFreeStudyResource(`test:${section}:${row.id}`)
@@ -93,7 +98,8 @@ function PremiumCatalog({ search, resetSearch, ...props }: Props & { search: str
   }
   const matchingRows = rows.filter(row => (!query || `${row.title} ${row.subtitle} ${row.badge} ${section}`.toLowerCase().includes(query))
     && (!savedOnly || bookmarks.includes(`${section}:${row.id}`)))
-  const visible = matchingRows.filter(row => matchesStatus(row, status)).sort((a, b) =>
+  const visible = matchingRows.filter(row => matchesStatus(row, status)
+    && (status !== 'cambridge' || !cambridgeBook || row.cambridge?.book === cambridgeBook)).sort((a, b) =>
     sort === 'newest' ? b.number - a.number : sort === 'title' ? a.title.localeCompare(b.title, undefined, { numeric: true }) : a.number - b.number)
   const toggleBookmark = (id: string) => {
     const current = readBookmarks(owner)
@@ -126,7 +132,7 @@ function PremiumCatalog({ search, resetSearch, ...props }: Props & { search: str
     </header>
     <div className="tl-toolbar">
       <div className="tl-status-bar" role="group" aria-label={uiCopy('Test status')}>
-        {statuses.map(({ id, label, icon: StatusIcon }) => <button key={id} type="button" aria-pressed={status === id} data-status={id}
+        {statuses.filter(item => item.id !== 'cambridge' || objective).map(({ id, label, icon: StatusIcon }) => <button key={id} type="button" aria-pressed={status === id} data-status={id}
           title={id === 'new' ? 'New to you: no saved progress or completed work.' : undefined} onClick={() => setStatus(id)}>
           <StatusIcon size={19} aria-hidden="true" /><span><UiText text={label} /></span><b>{matchingRows.filter(row => matchesStatus(row, id)).length}</b>
         </button>)}
@@ -141,20 +147,22 @@ function PremiumCatalog({ search, resetSearch, ...props }: Props & { search: str
         </div>
       </details>
     </div>
+    {status === 'cambridge' && objective && <CambridgeBookFilter rows={matchingRows} selectedBook={cambridgeBook} onSelect={setCambridgeBook} />}
     {headerExtra && <div className="tl-access-note">{headerExtra}</div>}
-    <ProgressiveCatalog items={visible} resetKey={JSON.stringify([owner, section, query, status, sort, savedOnly, props.activeFilter, visible.map(row => row.id)])}>{shown => <div className="tl-grid" aria-live="polite" aria-relevant="additions removals">
+    <ProgressiveCatalog items={visible} resetKey={JSON.stringify([owner, section, query, status, cambridgeBook, sort, savedOnly, props.activeFilter, visible.map(row => row.id)])}>{shown => <div className="tl-grid" aria-live="polite" aria-relevant="additions removals">
       {shown.map(row => {
         const saved = bookmarks.includes(`${section}:${row.id}`)
         const resume = resumeFor(row)
         const details = (row.detail ?? '').split(/\s*[·•]\s*/).filter(Boolean)
         return <article key={row.id} className={`tl-card ielts-catalog-card${row.completed ? ' is-completed' : ''}${!row.available ? ' is-unavailable' : ''}`}>
-          <img className="tl-card-landscape" src={`/assets/test-library/${section}/${row.number}.webp`} alt="" width={640} height={180} loading={row.number <= 6 ? 'eager' : 'lazy'} decoding="async" />
+          <img className="tl-card-landscape" src={`/assets/test-library/${section}/${row.coverNumber ?? row.number}.webp`} alt="" width={640} height={180} loading={row.number <= 6 ? 'eager' : 'lazy'} decoding="async" />
           <div className="tl-card-top">
             {resume ? <span className="tl-status is-progress"><Play size={13} aria-hidden="true" /><UiText text="In Progress" /></span>
               : row.completed ? <span className="tl-status is-completed"><Check size={13} aria-hidden="true" /><UiText text="Completed" /></span> : row.assessmentPending ? <span className="tl-status is-progress"><Clock3 size={13} /><UiText text="Assessment pending" /></span> : row.practiceResults?.length ? <span className="tl-status is-progress"><Check size={13} aria-hidden="true" /><UiText text="Practice results" /></span> : <StudyAccessChip resource={`test:${section}:${row.id}`} />}
             <button className="tl-bookmark" type="button" aria-label={uiCopy(saved ? 'Remove bookmark' : 'Bookmark test')} aria-pressed={saved} onClick={() => toggleBookmark(`${section}:${row.id}`)}><Bookmark size={19} fill={saved ? 'currentColor' : 'none'} aria-hidden="true" /></button>
           </div>
           <h3><Icon size={24} strokeWidth={1.7} aria-hidden="true" />{row.title}</h3>
+          {row.cambridge && <p className="tl-card-subtitle">{row.subtitle}</p>}
           <div className="tl-card-access">
             <StudyAccessChip resource={`test:${section}:${row.id}`} />
             {row.badge && <><i aria-hidden="true" /><span><UiText text={row.badge} /></span></>}
@@ -184,7 +192,7 @@ function PremiumCatalog({ search, resetSearch, ...props }: Props & { search: str
         </article>
       })}
     </div>}</ProgressiveCatalog>
-    {!visible.length && <div className="tl-empty" role="status"><Search size={26} aria-hidden="true" /><p><UiText text="No tests found." /></p><button type="button" onClick={() => { setStatus('all'); setSavedOnly(false); props.onSearchChange(''); resetSearch() }}><UiText text="Reset filters" /></button></div>}
+    {!visible.length && <div className="tl-empty" role="status"><Search size={26} aria-hidden="true" /><p><UiText text={status === 'cambridge' && !rows.some(row => row.cambridge) ? 'Cambridge tests are being prepared.' : 'No tests found.'} /></p><button type="button" onClick={() => { setStatus('all'); setCambridgeBook(0); setSavedOnly(false); props.onSearchChange(''); resetSearch() }}><UiText text="Reset filters" /></button></div>}
   </section>
 }
 

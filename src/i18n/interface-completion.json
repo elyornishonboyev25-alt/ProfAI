@@ -10462,6 +10462,26 @@
     "uz": "Test vaqtincha mavjud emas",
     "ru": "Тест временно недоступен"
   },
+  "Cambridge": {
+    "uz": "Cambridge",
+    "ru": "Cambridge"
+  },
+  "Cambridge books": {
+    "uz": "Cambridge kitoblari",
+    "ru": "Книги Cambridge"
+  },
+  "All books": {
+    "uz": "Barcha kitoblar",
+    "ru": "Все книги"
+  },
+  "{{value1}} of 4 tests available": {
+    "uz": "4 ta testdan {{value1}} tasi mavjud",
+    "ru": "Доступно {{value1}} из 4 тестов"
+  },
+  "Cambridge tests are being prepared.": {
+    "uz": "Cambridge testlari tayyorlanmoqda.",
+    "ru": "Тесты Cambridge готовятся."
+  },
   "This recording is incomplete. The test will reopen after the full audio is restored.": {
     "uz": "Audio yozuv to‘liq emas. To‘liq audio tiklangach, test yana ochiladi.",
     "ru": "Аудиозапись неполная. Тест откроется после восстановления полной записи."

@@ -32,7 +32,7 @@ export async function run() {
   try {
     await render()
     assert.equal(cards().length, 3)
-    assert.equal(container.querySelectorAll('.tl-status-bar button').length, 5, 'five real status filters replace the part navigation')
+    assert.equal(container.querySelectorAll('.tl-status-bar button').length, 6, 'Cambridge joins the five existing status filters for Reading and Listening')
     assert.equal(container.querySelector('.tl-segments'), null, 'parts are configured inside a paper')
     assert.equal(container.querySelector('.tl-sort'), null, 'no separate sort block')
     await act(async () => container.querySelector<HTMLButtonElement>('.tl-status-bar [data-status="new"]')!.click())

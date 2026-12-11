@@ -18,6 +18,9 @@ import {
   type IeltsTrackType,
 } from '@/utils/ieltsTrackCatalog'
 import { useAuthStore, type AuthState } from '@/store/authStore'
+import { cambridgeIeltsPairs } from '@/data/cambridgeIeltsTests'
+import { buildCambridgeTrackCatalog } from '@/utils/cambridgeIelts'
+import { resolveIeltsTestById } from '@/utils/ieltsTestCatalog'
 
 const CARD_EASE = [0.22, 1, 0.36, 1] as const
 
@@ -42,12 +45,18 @@ export default function IELTSSectionTests({ sectionOverride, embedded = false }:
   const mockResults = useMemo(() => getCatalogMockResults(user?.id, track), [user?.id, track, revision])
 
   const rows = useMemo<CompactIeltsTestRow[]>(() => {
+    const legacy = track === 'reading' ? getIeltsReadingUnifiedCatalog() : getIeltsFullTestCatalog('listening')
+    const { entries } = buildCambridgeTrackCatalog(track, legacy, cambridgeIeltsPairs, resolveIeltsTestById)
     if (track === 'reading') {
-      const liveRows = getIeltsReadingUnifiedCatalog().map((entry) => ({
+      const liveRows = entries.map((entry) => ({
         id: entry.testId,
         number: entry.index,
         title: entry.title,
-        subtitle: entry.source === 'cambridge' ? `Cambridge IELTS 1 · ${entry.testType === 'General Training' ? 'General Training' : `Academic Test ${entry.index}`}` : entry.source === 'roadmap' ? 'Original passages combined' : 'Independent academic test',
+        cambridge: entry.cambridge,
+        coverNumber: entry.coverNumber,
+        subtitle: entry.cambridge ? `Cambridge IELTS ${entry.cambridge.book} · Test ${entry.cambridge.test}`
+          : entry.source === 'cambridge' ? `Cambridge IELTS 1 · ${entry.testType === 'General Training' ? 'General Training' : `Academic Test ${entry.testId.split('-').at(-1)}`}`
+            : entry.source === 'roadmap' ? 'Original passages combined' : 'Independent academic test',
         badge: 'Full test',
         durationMinutes: 60,
         detail: `${entry.testType === 'General Training' ? '3 parts' : '3 passages'} · ${entry.totalQuestions ?? 40} questions`,
@@ -58,11 +67,14 @@ export default function IELTSSectionTests({ sectionOverride, embedded = false }:
       return liveRows
     }
 
-    return getIeltsFullTestCatalog('listening').map((entry) => ({
+    return entries.map((entry) => ({
       id: entry.testId,
       number: entry.index,
-      title: `Listening Full Test ${entry.index}`,
-      subtitle: isAvailableIeltsTrackTest('listening', entry.testId) ? 'Complete academic listening simulation' : 'New full test in preparation',
+      title: entry.title,
+      cambridge: entry.cambridge,
+      coverNumber: entry.coverNumber,
+      subtitle: entry.cambridge ? `Cambridge IELTS ${entry.cambridge.book} · Test ${entry.cambridge.test}`
+        : isAvailableIeltsTrackTest('listening', entry.testId) ? 'Complete academic listening simulation' : 'New full test in preparation',
       badge: 'Full test',
       durationMinutes: entry.testId === 'ielts-listening-15' ? 32 : 30,
       detail: '4 parts · 40 questions',

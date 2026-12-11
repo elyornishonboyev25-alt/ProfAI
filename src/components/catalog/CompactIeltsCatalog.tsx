@@ -6,6 +6,7 @@ import UiText from '@/components/common/UiText'
 import CatalogScore, { type CatalogResult } from './CatalogScore'
 import type { ReactNode } from 'react'
 import type { IeltsCatalogResult } from '@/utils/ieltsCatalogResults'
+import type { CambridgeCoordinate } from '@/utils/cambridgeIelts'
 import '@/styles/exam-catalog.css'
 import {
   ArrowLeft,
@@ -32,6 +33,8 @@ export type CompactIeltsTestRow = IeltsCatalogResult & {
   durationMinutes?: number
   detail?: string
   available: boolean
+  cambridge?: CambridgeCoordinate
+  coverNumber?: number
   result?: CatalogResult
 }
 

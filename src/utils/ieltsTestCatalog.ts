@@ -19,8 +19,10 @@ import { mockReadingTests } from '../data/ieltsReadingPassages'
 import { mockListeningTests } from '../data/listeningPassages'
 import { resolveGeneratedTestById } from './generatedIeltsTests'
 import { readingEvidenceKeyConflicts } from '../data/readingAnswerEvidence'
+import { cambridgeIeltsPairs } from '../data/cambridgeIeltsTests'
 
 const CATALOG: IELTSTest[] = [
+  ...cambridgeIeltsPairs.flatMap(pair => [pair.reading.paper, pair.listening.paper]),
   ...cambridge1ReadingTests,
   fullReadingTest,
   fullReadingTest2,

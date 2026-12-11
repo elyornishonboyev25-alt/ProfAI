@@ -4,6 +4,7 @@ import { telegramListeningTests, telegramReadingTests } from '@/data/telegramIel
 import { cambridge1ReadingTests } from '@/data/cambridge1ReadingTests'
 import type { IELTSTest } from '@/types/ieltsTypes'
 import { hasIncompleteListeningRecording } from '@/data/listeningContentIntegrity'
+import { findCambridgeIeltsTest } from '@/data/cambridgeIeltsTests'
 
 export type PassageDifficulty = 'Easy' | 'Medium' | 'Hard'
 
@@ -300,6 +301,7 @@ export function getIeltsReadingUnifiedCatalog(): IeltsReadingUnifiedEntry[] {
 
 export function isIeltsTrackCatalogTest(track: IeltsTrackType, testId: string): boolean {
   if (!testId) return false
+  if (findCambridgeIeltsTest(testId)?.module.toLowerCase() === track) return true
   if (track === 'listening' && hasIncompleteListeningRecording(testId)) return true
 
   if (track === 'reading' && getIeltsReadingUnifiedCatalog().some((entry) => entry.testId === testId)) {
@@ -325,6 +327,7 @@ export function withReadingCatalogTitle(test: IELTSTest): IELTSTest {
 
 export function isAvailableIeltsTrackTest(track: IeltsTrackType, testId: string): boolean {
   if (!testId) return false
+  if (findCambridgeIeltsTest(testId)?.module.toLowerCase() === track) return true
   if (track === 'listening' && hasIncompleteListeningRecording(testId)) return false
   // Keep the withdrawn paper resolvable for saved attempts, but never launch it.
   if (track === 'reading' && testId === 'reading-roadmap-full-10') return false

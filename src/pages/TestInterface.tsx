@@ -212,7 +212,7 @@ function TestInterfaceContent() {
           ?? mockReadingTests.find((test) => test.id === id)
       }
     } else if (type === 'listening') {
-      foundTest = mockListeningTests.find((test) => test.id === id) ?? resolveGeneratedTrackTest('listening', id)
+      foundTest = resolveIeltsTestById(id) ?? mockListeningTests.find((test) => test.id === id) ?? resolveGeneratedTrackTest('listening', id)
     }
 
     if (id === 'random' && foundTest) {

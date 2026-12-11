@@ -10,6 +10,7 @@ import { getWritingTaskById } from '@/data/writingTestData'
 import { television, radio } from '@/data/writingAudienceSource'
 import { saveWritingAnalysis, getWritingAnalysisHistory } from '@/utils/writingAnalysisStorage'
 import { useAuthStore } from '@/store/authStore'
+import { useWritingReviewShellStore } from '@/hooks/useWritingReviewShell'
 
 export async function run() {
   await i18n.changeLanguage('en')
@@ -56,5 +57,9 @@ export async function run() {
     await act(async () => root.render(<MemoryRouter><WritingMockResponse item={{ label: 'Task 1', response: original }} testId="writing-full-21" completedAt="2000-01-01T00:00:00.000Z" /></MemoryRouter>))
     assert.equal(document.querySelector('.writing-review-heading'), null, 'A different attempt cannot supply a missing grade')
     console.log('PASS: compact saved and full-mock Writing, factual red/green edits, inline source maps and shared chart context without paid regrading')
-  } finally { await act(async () => root.unmount()); useAuthStore.setState({ user: previousUser }) }
+  } finally {
+    await act(async () => root.unmount())
+    assert.deepEqual(useWritingReviewShellStore.getState().leases, {}, 'Closing Writing review releases its route shell')
+    useAuthStore.setState({ user: previousUser })
+  }
 }

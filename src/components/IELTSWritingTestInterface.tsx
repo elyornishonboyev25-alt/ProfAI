@@ -1,12 +1,13 @@
+import WritingSubmissionFailure from '@/components/writing/WritingSubmissionFailure'
 import { useCheckpointState } from '@/hooks/useCheckpointState'
 import { useSessionCheckpoint } from '@/hooks/useSessionCheckpoint'
 import WritingSubmissionPending from '@/components/writing/WritingSubmissionPending'
 import type { WritingProgress } from '@/services/writingSubmissionClient'
-import WritingReviewWorkbench from '@/components/writing/WritingReviewWorkbench'
+import WritingReviewPage from '@/components/writing/WritingReviewPage'
+import { useWritingReviewShell } from '@/hooks/useWritingReviewShell'
 import { useCopy } from '@/i18n/interface'
 import UiText from '@/components/common/UiText'
 import { useActiveTest } from '@/hooks/useActiveTest'
-import SubmittedWritingAnswers from '@/components/ielts/SubmittedWritingAnswers'
 import { saveActiveTestPaper, clearActiveTestPaper } from '@/utils/activeTestPaper'
 import { useIeltsAttemptResume } from '@/hooks/useIeltsAttemptResume'
 import { accountStorageFor } from '@/utils/accountStorage'
@@ -15,7 +16,6 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { ArrowLeft, Clock, RotateCcw, Send, Timer, TimerOff, Sparkles, Pen, AlertCircle, Crown, Lock } from 'lucide-react'
 import { evaluateWriting, type WritingEvaluation } from '@/services/geminiAI'
 import { writingVisualContext } from '@/lib/writingScoring'
-import WritingSourceVisual from '@/components/writing/WritingSourceVisual'
 import { saveWritingAnalysis } from '@/utils/writingAnalysisStorage'
 import { useAuthStore, type AuthState } from '@/store/authStore'
 import { useFeatureTrial } from '@/hooks/useFeatureTrial'
@@ -187,6 +187,7 @@ export default function IELTSWritingTestInterface({
   const { c: uiCopy } = useCopy()
   const [searchParams] = useSearchParams()
   const [phase, setPhase] = useState<'landing' | 'writing' | 'submitted'>('landing')
+  useWritingReviewShell(phase === 'submitted')
   const [timerEnabled, setTimerEnabled] = useState(true)
   const [timeRemaining, setTimeRemaining] = useState(task.durationMinutes * 60)
   const [isTimerRunning, setIsTimerRunning] = useState(false)
@@ -548,102 +549,18 @@ export default function IELTSWritingTestInterface({
   if (phase === 'submitted') {
 
     // ── Loading state while AI evaluates ──
-    if (evaluating || resumePending.current) return <WritingSubmissionPending progress={submissionProgress} onLeave={onExit} />
+    if (evaluating || resumePending.current) return <WritingSubmissionPending progress={submissionProgress} onLeave={onExit} title={task.title} />
 
-    if (evalError) {
-      return (
-        <div className="min-h-screen bg-[linear-gradient(160deg,#fff7f7_0%,#fee2e2_52%,#fff_100%)] flex items-center justify-center p-6">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="relative z-10 w-full max-w-md rounded-3xl border border-ivy-200 bg-white p-8 text-center shadow-[0_30px_60px_rgb(var(--ivy-primary-600-rgb)/0.15)]"
-          >
-            <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-ivy-100 text-ivy-600">
-              <AlertCircle className="h-8 w-8" />
-            </div>
-            <h2 className="mt-5 text-2xl font-black text-slate-900"><UiText text={"Evaluation Failed"} /></h2>
-            <p className="mt-2 text-sm text-slate-600">{evalError}</p>
-            <SubmittedWritingAnswers tasks={[task]} answers={{ [task.id]: answer }} />
-            <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
-              <button
-                type="button"
-                onClick={() => void handleSubmit(true)}
-                className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-ivy-600 to-ivy-600 px-5 py-2.5 text-sm font-bold text-white shadow-lg shadow-ivy-500/20 hover:brightness-105 transition"
-              >
-                <RotateCcw className="h-4 w-4" />
-                <UiText text={"Retry Evaluation"} />
-              </button>
-              <button
-                type="button"
-                onClick={() => setPhase('writing')}
-                className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-5 py-2.5 text-sm font-bold text-slate-700 hover:bg-slate-50 transition"
-              >
-                <Pen className="h-4 w-4" />
-                <UiText text={"Back to Editing"} />
-              </button>
-            </div>
-          </motion.div>
-        </div>
-      )
-    }
+    if (evalError) return <WritingSubmissionFailure title={task.title} error={evalError} tasks={[task]} answers={{ [task.id]: answer }} onRetry={() => void handleSubmit(true)} onEdit={() => setPhase('writing')} onExit={onExit} />
 
-    // ── Full AI results ──
     const ev = aiEvaluation
-    return (
-      <div className="workspace-page ielts-writing-review min-h-screen relative overflow-hidden">
-        <div className="pointer-events-none absolute inset-0">
-          <div className="absolute -left-32 -top-32 h-96 w-96 rounded-full bg-ivy-200/30 blur-3xl" />
-          <div className="absolute -bottom-32 -right-32 h-96 w-96 rounded-full bg-orange-200/20 blur-3xl" />
-        </div>
-
-        <div className="relative z-10 mx-auto w-full max-w-5xl px-4 py-6 sm:px-6 lg:py-10">
-          {/* Header bar */}
-          <div className="flex items-center justify-between gap-3 mb-6">
-            <button
-              type="button"
-              onClick={onExit}
-              className="inline-flex items-center gap-2 rounded-xl border border-ivy-200 bg-white px-4 py-2 text-sm font-bold text-slate-700 shadow-sm hover:bg-ivy-50 transition"
-            >
-              <ArrowLeft className="h-4 w-4" />
-              <UiText text={"Back to Tests"} />
-            </button>
-            <div className="flex items-center gap-2">
-              <button
-                type="button"
-                onClick={() => {
-                  setAnswer('')
-                  setAiEvaluation(null)
-                  setEvalError(null)
-                  setTimeRemaining(task.durationMinutes * 60)
-                  setPhase('landing')
-                  autoSubmittedRef.current = false
-                  accountStorageFor(user?.id ?? 'guest').removeItem(draftKey)
-                  accountStorageFor(user?.id ?? 'guest').removeItem(sessionKey)
-                  clearActiveTestPaper(sessionKey, user?.id ?? 'guest')
-                }}
-                className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-ivy-600 to-ivy-600 px-4 py-2 text-sm font-bold text-white shadow-lg shadow-ivy-500/20 hover:brightness-105 transition"
-              >
-                <RotateCcw className="h-4 w-4" />
-                <UiText text={"Try Again"} />
-              </button>
-            </div>
-          </div>
-
-          {ev && (
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              className="space-y-5"
-            >
-              <WritingReviewWorkbench evaluation={ev} original={answer} />
-              <WritingSourceVisual task={task} />
-
-
-            </motion.div>
-          )}
-        </div>
-      </div>
-    )
+    return ev ? <WritingReviewPage title={task.title} onExit={onExit} onNewWriting={() => {
+      setAnswer(''); setAiEvaluation(null); setEvalError(null)
+      setTimeRemaining(task.durationMinutes * 60); setPhase('landing'); autoSubmittedRef.current = false
+      accountStorageFor(user?.id ?? 'guest').removeItem(draftKey)
+      accountStorageFor(user?.id ?? 'guest').removeItem(sessionKey)
+      clearActiveTestPaper(sessionKey, user?.id ?? 'guest')
+    }} reports={[{ id: task.id, taskType: task.taskType, task, original: answer, evaluation: ev, wordCount, assessedAt: ev.assessment?.assessedAt }]} /> : null
   }
 
   return (

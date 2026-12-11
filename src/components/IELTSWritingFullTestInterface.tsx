@@ -1,9 +1,11 @@
+import WritingSubmissionFailure from '@/components/writing/WritingSubmissionFailure'
 import type { FullMockSectionResult } from '@/utils/ieltsMockCatalog'
 import { useCheckpointState } from '@/hooks/useCheckpointState'
 import { useSessionCheckpoint } from '@/hooks/useSessionCheckpoint'
 import WritingSubmissionPending from '@/components/writing/WritingSubmissionPending'
 import type { WritingProgress } from '@/services/writingSubmissionClient'
-import WritingReviewWorkbench from '@/components/writing/WritingReviewWorkbench'
+import WritingReviewPage from '@/components/writing/WritingReviewPage'
+import { useWritingReviewShell } from '@/hooks/useWritingReviewShell'
 import { useCopy } from '@/i18n/interface'
 import UiText from '@/components/common/UiText'
 import { useActiveTest } from '@/hooks/useActiveTest'
@@ -16,7 +18,6 @@ import { AlertCircle, ArrowLeft, ArrowRight, CheckCircle2, Crown, Lightbulb, Max
 
 import { AnimatedBackground } from '@/components/AnimatedBackground'
 import TestLaunchOverlay from '@/components/common/TestLaunchOverlay'
-import SubmittedWritingAnswers from '@/components/ielts/SubmittedWritingAnswers'
 import { useMotionPreferences } from '@/hooks/useMotionPreferences'
 import WritingTaskDiagram from '@/components/writing/WritingTaskDiagram'
 import WritingDataVisual from '@/components/writing/WritingDataVisual'
@@ -28,7 +29,6 @@ import WritingTaskPrompt from '@/components/writing/WritingTaskPrompt'
 import { markXpActivitySynced, recordXpActivity } from '@/lib/xpApi'
 import { evaluateWriting, type WritingEvaluation } from '@/services/geminiAI'
 import { writingSectionBand, writingVisualContext } from '@/lib/writingScoring'
-import WritingSourceVisual from '@/components/writing/WritingSourceVisual'
 import { useAuthStore, type AuthState } from '@/store/authStore'
 import { useAiAssistantStore } from '@/store/aiAssistantStore'
 import { useBadgeStore } from '@/store/badgeStore'
@@ -76,6 +76,7 @@ export default function IELTSWritingFullTestInterface({
     autoDurationMinutes && autoDurationMinutes > 0 ? autoDurationMinutes : defaultDuration
 
   const [phase, setPhase] = useState<Phase>('landing')
+  useWritingReviewShell(phase === 'submitted')
   const [activeTaskIndex, setActiveTaskIndex, taskCheckpoint] = useCheckpointState(0)
   const [timerEnabled, setTimerEnabled] = useState(true)
   const [timeRemaining, setTimeRemaining] = useState(effectiveDuration * 60)
@@ -478,75 +479,13 @@ export default function IELTSWritingFullTestInterface({
   }
 
   if (phase === 'submitted') {
-    if (evaluating || resumePending.current) return <WritingSubmissionPending progress={submissionProgress} onLeave={onExit} />
+    if (evaluating || resumePending.current) return <WritingSubmissionPending progress={submissionProgress} onLeave={onExit} title={fullTest.title} />
 
-    if (evalError) {
-      return (
-        <div className="min-h-screen bg-red-50 p-6">
-          <div role="alert" className="mx-auto w-full max-w-md rounded-3xl border border-red-200 bg-white p-8 text-center shadow-xl">
-            <AlertCircle className="mx-auto h-12 w-12 text-red-500" />
-            <h2 className="mt-4 text-2xl font-black text-slate-900"><UiText text={"Evaluation failed"} /></h2>
-            <p className="mt-2 text-sm text-slate-600">{evalError}</p>
-            <div className="mt-6 flex justify-center gap-2">
-              <button type="button" onClick={() => void handleSubmit(true)} className="rounded-xl bg-ivy-600 px-4 py-2 text-sm font-bold text-white"><UiText text={"Retry"} /></button>
-              <button type="button" onClick={() => setPhase('writing')} className="rounded-xl border border-slate-200 px-4 py-2 text-sm font-bold text-slate-700"><UiText text={"Back to editing"} /></button>
-            </div>
-          </div>
-          <SubmittedWritingAnswers tasks={tasks} answers={answers} />
-        </div>
-      )
-    }
+    if (evalError) return <WritingSubmissionFailure title={fullTest.title} error={evalError} tasks={tasks} answers={answers} onRetry={() => void handleSubmit(true)} onEdit={() => setPhase('writing')} onExit={onExit} />
 
     const overallBand = weightedBand(evaluations, tasks.map((task) => task.id))
-    return (
-      <div className="workspace-page ielts-writing-review min-h-screen px-4 py-6 sm:px-6 lg:py-10">
-        <div className="mx-auto max-w-5xl">
-          <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
-            <button type="button" onClick={onExit} className="inline-flex items-center gap-2 rounded-xl border border-ivy-200 bg-white px-4 py-2 text-sm font-bold text-slate-700 shadow-sm">
-              <ArrowLeft className="h-4 w-4" /> <UiText text={"Back to Tests"} />
-            </button>
-            <button type="button" onClick={resetTest} className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-ivy-600 to-ivy-600 px-4 py-2 text-sm font-bold text-white shadow-lg shadow-ivy-500/20">
-              <RotateCcw className="h-4 w-4" /> <UiText text={"Try Again"} />
-            </button>
-          </div>
-
-          <div className="rounded-3xl border border-ivy-100 bg-white p-6 shadow-[0_24px_55px_-36px_rgb(var(--ivy-primary-500-rgb)/0.45)]">
-            <div className="flex flex-wrap items-center justify-between gap-4">
-              <div>
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-[11px] font-black uppercase tracking-widest text-emerald-700">
-                  <CheckCircle2 className="h-3.5 w-3.5" /> <UiText text={"Full test completed"} />
-                </span>
-                <h1 className="mt-3 text-3xl font-black text-slate-900"><UiText text={"Estimated Overall Band"} /> {overallBand.toFixed(1)}</h1>
-                <p className="mt-1 text-sm text-slate-500"><UiText text={"Task 2 carries twice the weight of Task 1. This AI estimate is not an official IELTS result."} /></p>
-              </div>
-              <div className="rounded-2xl bg-gradient-to-br from-ivy-600 to-ivy-500 px-6 py-4 text-center text-white shadow-lg shadow-ivy-500/20">
-                <p className="text-[10px] font-bold uppercase tracking-widest text-ivy-100"><UiText text={"Total words"} /></p>
-                <p className="text-3xl font-black">{totalWordCount}</p>
-              </div>
-            </div>
-          </div>
-
-          <div className="mt-5 space-y-5">
-            {tasks.map((task, index) => {
-              const evaluation = evaluations[task.id]
-              if (!evaluation) return null
-              return (
-                <section key={task.id} className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
-                  <div className="flex flex-wrap items-start justify-between gap-3">
-                    <div>
-                      <p className="text-[11px] font-black uppercase tracking-[0.16em] text-ivy-500"><UiText text={"Task"} /> {index + 1}</p>
-                    </div>
-                    <span className="rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-xs font-bold text-slate-600">{wordCounts[task.id]} <UiText text={"words"} /></span>
-                  </div>
-                  <WritingReviewWorkbench evaluation={evaluation} original={answers[task.id] || ""} />
-                  <WritingSourceVisual task={task} />
-                </section>
-              )
-            })}
-          </div>
-        </div>
-      </div>
-    )
+    return <WritingReviewPage title={fullTest.title} sectionBand={overallBand} onExit={onExit} onNewWriting={resetTest}
+      reports={tasks.flatMap(task => evaluations[task.id] ? [{ id: task.id, taskType: task.taskType, task, original: answers[task.id] ?? '', evaluation: evaluations[task.id], wordCount: wordCounts[task.id], assessedAt: evaluations[task.id].assessment?.assessedAt }] : [])} />
   }
 
   return (

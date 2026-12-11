@@ -204,6 +204,8 @@ export default function Profile() {
   }
   const formatTime = (time: number) => new Date(time).toLocaleTimeString(dateLocale, { hour: '2-digit', minute: '2-digit' })
 
+  if (writingEntry) return <WritingResultModal entry={writingEntry} onClose={() => setWritingEntry(null)} />
+
   return (
     <div className="my-results workspace-page relative min-h-screen w-full overflow-x-clip px-4 py-8 sm:px-6 lg:px-8">
       <div className="relative mx-auto w-full max-w-7xl">
@@ -497,7 +499,6 @@ export default function Profile() {
         </Reveal>
       </div>
 
-      {writingEntry ? <WritingResultModal entry={writingEntry} onClose={() => setWritingEntry(null)} /> : null}
 
       {speakingView ? createPortal(
         <div className="fixed inset-0 z-[250] overflow-y-auto bg-slate-950/60 p-3 backdrop-blur-sm sm:p-6" role="dialog" aria-modal="true" aria-label={c('Speaking review')}>

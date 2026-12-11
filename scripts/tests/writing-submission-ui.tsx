@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import React, { act } from 'react'
 import { createRoot } from 'react-dom/client'
+import { MemoryRouter } from 'react-router-dom'
 import { apiClient, ApiError } from '@/lib/apiClient'
 import { evaluateWriting } from '@/services/geminiAI'
 import { waitForWritingAssessment } from '@/services/writingSubmissionClient'
@@ -34,10 +35,11 @@ export async function run() {
     apiClient.post = (async () => { throw new ApiError('Login required', 401) }) as typeof apiClient.post
     await assert.rejects(waitForWritingAssessment(input), { status: 401 }, 'Authentication problems must not spin forever')
 
-    await act(async () => root.render(<WritingSubmissionPending progress={{ stage: 'reconnecting', saved: false }} onLeave={() => {}} />))
-    assert.equal(document.querySelector('button'), null, 'Leaving is only offered after server acceptance')
+    await act(async () => root.render(<MemoryRouter><WritingSubmissionPending progress={{ stage: 'reconnecting', saved: false }} onLeave={() => {}} /></MemoryRouter>))
+    assert.equal(document.querySelector('.wr-pending-card .wr-secondary'), null, 'Leaving is only offered after server acceptance')
+    assert.equal(document.querySelector<HTMLButtonElement>('.wr-breadcrumbs button')?.disabled, true)
     assert.ok(document.body.textContent?.includes('Keep this page open'))
-    await act(async () => root.render(<WritingSubmissionPending progress={{ stage: 'waiting', saved: true }} onLeave={() => {}} />))
+    await act(async () => root.render(<MemoryRouter><WritingSubmissionPending progress={{ stage: 'waiting', saved: true }} onLeave={() => {}} /></MemoryRouter>))
     assert.ok(document.body.textContent?.includes('Your Writing is safely saved'))
     assert.ok(document.querySelector('button'))
     assert.equal(document.body.textContent?.includes('6.5'), false, 'Queued work has no invented band')

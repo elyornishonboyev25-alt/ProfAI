@@ -1,4 +1,7 @@
-import { useState } from 'react'
+import { useId, useState, type ReactNode } from 'react'
+import { ArrowRight, CheckCircle2, Info } from 'lucide-react'
+import WritingAnnotatedResponse, { locateWritingEdits } from './WritingAnnotatedResponse'
+import './writing-review.css'
 import type { WritingEvaluation, WritingError } from '@/services/geminiAI'
 import { useCopy } from '@/i18n/interface'
 import '@/styles/assessment-studio.css'
@@ -30,18 +33,49 @@ export function InlineCorrections({ text, errors, showReasons = false }: { text:
 }
 
 type Review = Pick<WritingEvaluation, 'overallBand' | 'errors'>
-export default function WritingReviewWorkbench({ evaluation, original }: { evaluation: Review; original: string }) {
+export default function WritingReviewWorkbench({ evaluation, original, taskSelector }: { evaluation: Review; original: string; taskSelector?: ReactNode }) {
   const { language } = useCopy()
   const t = (en: string, uz: string, ru: string) => language.startsWith('uz') ? uz : language.startsWith('ru') ? ru : en
-  return <section className="assessment-studio writing-review-workbench writing-review-compact" aria-label={t('Writing analysis', 'Writing tahlili', 'Анализ Writing')}>
-    <header className="writing-review-heading">
-      <div><span>{t('Your original response', 'Siz yozgan javob', 'Ваш исходный ответ')}</span><h3>Band <strong>{evaluation.overallBand.toFixed(1)}</strong><small> / 9</small></h3></div>
-      <span className="writing-review-estimate">{t('AI practice estimate', 'AI taxminiy bahosi', 'Учебная оценка ИИ')}</span>
-    </header>
-    <div className="assessment-panel">
-      <div className="assessment-legend"><span><del>Aa</del> {t('Error', 'Xato', 'Ошибка')}</span><span><ins>Aa</ins> {t('Correction', 'To‘g‘ri shakli', 'Исправление')}</span></div>
-      <InlineCorrections text={original} errors={evaluation.errors} showReasons />
-      {!evaluation.errors.length && <p className="writing-review-clear">{t('No clear errors were identified in this response.', 'Bu javobda aniq xato topilmadi.', 'Явных ошибок в этом ответе не обнаружено.')}</p>}
+  const id = useId()
+  const [selected, setSelected] = useState<number | null>(null)
+  const [expanded, setExpanded] = useState(false)
+  const edits = locateWritingEdits(original, evaluation.errors)
+  const band = Number.isFinite(evaluation.overallBand) && evaluation.overallBand >= 0 && evaluation.overallBand <= 9 ? evaluation.overallBand : null
+  const circumference = 2 * Math.PI * 54
+  const selectCorrection = (index: number) => {
+    setSelected(index)
+    const target = document.getElementById(`${id}-edit-${index}`)
+    target?.focus({ preventScroll: true })
+    target?.scrollIntoView({ behavior: window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' })
+  }
+  return <section className="assessment-studio writing-review-workbench writing-review-compact wr-review" aria-label={t('Writing analysis', 'Writing tahlili', 'Анализ Writing')}>
+    <div className="wr-review-grid">
+      <article className="wr-paper wr-glass">
+        <header className="wr-paper-heading"><h2>{t('Your response', 'Sizning javobingiz', 'Ваш ответ')}</h2>{taskSelector}
+          <div className="assessment-legend wr-legend"><span><del>Aa</del>{t('Error', 'Xato', 'Ошибка')}</span><span><ins>Aa</ins>{t('Correction', 'To‘g‘ri shakli', 'Исправление')}</span></div>
+        </header>
+        <div className="assessment-panel wr-essay-body">{original.trim() ? <WritingAnnotatedResponse text={original} edits={edits} selected={selected} onSelect={setSelected} idPrefix={id} /> : <p className="wr-empty-answer">{t('No response recorded.', 'Javob yozilmagan.', 'Ответ не записан.')}</p>}</div>
+      </article>
+      <aside className="wr-insights" aria-label={t('Band and corrections', 'Band va tuzatishlar', 'Балл и исправления')}>
+        <section className="wr-score wr-glass" aria-label={t('Band score', 'Band bahosi', 'Балл')}>
+          <div className="wr-score-ring"><svg viewBox="0 0 128 128" aria-hidden="true"><defs><linearGradient id={`${id}-ring`} x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stopColor="#527eb5" /><stop offset="100%" stopColor="#152236" /></linearGradient></defs><circle cx="64" cy="64" r="54" fill="none" stroke="#d9e6f7" strokeWidth="10" /><circle cx="64" cy="64" r="54" fill="none" stroke={`url(#${id}-ring)`} strokeWidth="10" strokeLinecap="round" strokeDasharray={circumference} strokeDashoffset={circumference * (1 - (band ?? 0) / 9)} transform="rotate(-90 64 64)" /></svg>
+            <div className="writing-review-heading"><span className="wr-sr-only">Band </span><strong>{band === null ? '—' : band.toFixed(1)}</strong><small>/ 9</small></div>
+          </div>
+          <div className="wr-score-copy"><h2>{t('Band score', 'Band bahosi', 'Балл')}</h2><p>{t('AI practice estimate', 'AI taxminiy bahosi', 'Учебная оценка ИИ')}</p><span className="wr-complete"><CheckCircle2 size={14} />{t('Assessment complete', 'Tekshiruv yakunlandi', 'Проверка завершена')}</span></div>
+        </section>
+        <section className="wr-corrections wr-glass" aria-labelledby={`${id}-corrections-title`}>
+          <header><h2 id={`${id}-corrections-title`}>{t('Corrections', 'Tuzatishlar', 'Исправления')}</h2><span className="wr-count">{edits.length}</span></header>
+          {edits.length ? <>
+            <ol className="wr-correction-list">{edits.slice(0, expanded ? edits.length : 6).map((edit, index) => <li key={`${edit.start}-${edit.end}`}>
+              <button type="button" id={`${id}-correction-${index}`} className="wr-correction" aria-pressed={selected === index} aria-controls={`${id}-edit-${index}`} onClick={() => selectCorrection(index)}>
+                <span className="wr-reference" aria-hidden="true">{index + 1}</span><span className="wr-correction-content"><span className="wr-correction-pair"><del>{edit.error.original}</del><ArrowRight size={15} aria-hidden="true" /><ins>{edit.error.corrected}</ins></span><span className="wr-explanation">{edit.error.explanation}</span></span>
+              </button>
+            </li>)}</ol>
+            {edits.length > 6 && <button type="button" className="wr-show-more" aria-expanded={expanded} onClick={() => setExpanded(value => !value)}>{expanded ? t('Show fewer corrections', 'Kamroq ko‘rsatish', 'Показать меньше') : `${t('Show all corrections', 'Barcha tuzatishlar', 'Все исправления')} (${edits.length})`}</button>}
+            <p className="wr-hint"><Info size={15} /><span>{t('Select a correction to find it in your response.', 'Tuzatishni tanlab, matndagi joyini ko‘ring.', 'Выберите исправление, чтобы найти его в ответе.')}</span></p>
+          </> : <p className="writing-review-clear"><CheckCircle2 size={20} /><span>{t('No clear errors were identified in this response.', 'Bu javobda aniq xato topilmadi.', 'Явных ошибок в этом ответе не обнаружено.')}</span></p>}
+        </section>
+      </aside>
     </div>
   </section>
 }

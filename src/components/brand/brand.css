@@ -3,7 +3,7 @@
   position: relative;
   display: inline-block;
   flex: none;
-  width: calc(var(--brand-logo-height) * 844 / 310);
+  width: calc(var(--brand-logo-height) * 552 / 150);
   height: var(--brand-logo-height);
   vertical-align: middle;
 }

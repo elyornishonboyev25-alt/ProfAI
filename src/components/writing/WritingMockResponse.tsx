@@ -4,8 +4,10 @@ import { getWritingAnalysisHistory } from '@/utils/writingAnalysisStorage'
 import { useAuthStore } from '@/store/authStore'
 import WritingReviewWorkbench from './WritingReviewWorkbench'
 import WritingSourceVisual from './WritingSourceVisual'
+import { useWritingReviewShell } from '@/hooks/useWritingReviewShell'
 
 export default function WritingMockResponse({ item, testId, completedAt }: { item: NonNullable<FullMockSectionResult['review']>[number]; testId?: string; completedAt?: string }) {
+  useWritingReviewShell()
   const owner = useAuthStore(state => state.user?.id)
   const task = item.writingTask ?? getWritingFullTestById(testId ?? '')?.tasks.find((_task, index) => item.label === `Task ${index + 1}`)
   // Older mocks stored only text. Recover the matching saved attempt locally,

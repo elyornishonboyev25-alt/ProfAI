@@ -1,3 +1,4 @@
+import { useIsWritingReviewShell } from '@/hooks/useWritingReviewShell'
 import { useCopy } from '@/i18n/interface'
 import '@/styles/catalog-glass-finish.css'
 import { useAccountDataSync } from '@/hooks/useAccountDataSync'
@@ -220,6 +221,7 @@ function App() {
   useProfileIdentitySync()
   const location = useLocation()
   const pathname = location.pathname
+  const isWritingReview = useIsWritingReviewShell(pathname)
   const user = useAuthStore((state: AuthState) => state.user)
   const accountData = useAccountDataSync(user?.id)
   const hydrated = useAuthStore((state: AuthState) => state.hydrated)
@@ -334,17 +336,13 @@ function App() {
   const showSidebar =
     !isPublicStandalone &&
     !isClassWorkspaceMode &&
-    !isTestMode &&
-    (!isFocusContentMode || isSatLibrary) &&
-    !isIeltsMockMode
+    (isWritingReview || (!isTestMode && (!isFocusContentMode || isSatLibrary) && !isIeltsMockMode))
   const isAiTutorMode = pathname === '/ai-tutor'
   const isVocabularyPracticeMode = /^\/vocabulary\/my-words\/?$/.test(pathname) || /^\/vocabulary\/(?:ielts\/[^/]+\/[^/]+\/[^/]+|sat\/[^/]+\/[^/]+|articles\/[^/]+|my-words\/[^/]+\/(?:flashcards|matching|quiz|typing))(?:\/(?:flashcards|matching|quiz|typing))?\/?$/.test(pathname)
   const showMobileNav =
     !isPublicStandalone &&
     !isClassWorkspaceMode &&
-    !isTestMode &&
-    (!isFocusContentMode || isSatLibrary) &&
-    !isIeltsMockMode &&
+    (isWritingReview || (!isTestMode && (!isFocusContentMode || isSatLibrary) && !isIeltsMockMode)) &&
     pathname !== '/onboarding' && pathname !== '/focus' &&
     !isLiveCommunityMode
   const showAmbientBackground = !isTestMode && !isFocusContentMode && !isLiveCommunityMode && !isGuestDiagnostic
@@ -424,7 +422,7 @@ function App() {
   }
 
   return (
-    <div data-material={!isTestMode && !isFocusContentMode && !isExamModeActive ? 'silver-glass' : undefined} className={`app-shell relative min-h-screen text-[#1E293B] selection:bg-ivy-100 ${pathname === '/dashboard' || (pathname === '/' && user) ? 'app-shell-dashboard' : ''} ${pathname === '/account' || isGuestLanding ? 'app-shell-sticky-content' : ''} ${isAiTutorMode ? 'app-shell-ai-tutor' : ''} ${isCommunityPeopleMode ? 'app-shell-community-people' : ''}`}>
+    <div data-material={isWritingReview || (!isTestMode && !isFocusContentMode && !isExamModeActive) ? 'silver-glass' : undefined} className={`app-shell ${isWritingReview ? 'app-shell-writing-review' : ''} relative min-h-screen text-[#1E293B] selection:bg-ivy-100 ${pathname === '/dashboard' || (pathname === '/' && user) ? 'app-shell-dashboard' : ''} ${pathname === '/account' || isGuestLanding ? 'app-shell-sticky-content' : ''} ${isAiTutorMode ? 'app-shell-ai-tutor' : ''} ${isCommunityPeopleMode ? 'app-shell-community-people' : ''}`}>
       {showAmbientBackground ? <AnimatedBackground /> : null}
       <ToastViewport />
       <XpNotification deferActivityRewards={isTestMode || isExamModeActive} />
@@ -448,7 +446,7 @@ function App() {
       <div className={`relative z-10 flex min-h-screen flex-col ${isAiTutorMode || isVocabularyPracticeMode ? 'h-dvh overflow-hidden' : ''}`}>
         <WorkspaceFrame showSidebar={showSidebar} isAiTutorMode={isAiTutorMode} isVocabularyPracticeMode={isVocabularyPracticeMode}>
             <div
-              className={`flex flex-col ${isFullMockExam ? 'full-mock-exam-shell' : ''} ${isAiTutorMode || isVocabularyPracticeMode
+              className={`flex flex-col ${isFullMockExam && !isWritingReview ? 'full-mock-exam-shell' : ''} ${isAiTutorMode || isVocabularyPracticeMode
                 ? 'min-h-0 flex-1 overflow-hidden'
                 : isTestMode
                   ? location.pathname.startsWith('/results/')

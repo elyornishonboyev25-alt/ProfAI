@@ -75,7 +75,7 @@ export async function run() {
     await mount(<IELTSWritingFullTestInterface fullTest={writing} onExit={() => {}} />)
     assert.ok(container.textContent?.includes('Estimated Overall Band 6.5'))
     assert.equal(requests, 1, 'Reload displays the saved report without new grading')
-    await click('Try Again')
+    await click('New Writing')
     assert.equal(storage.getItem(sessionKey), null)
 
     const task = writing.tasks[0]
@@ -84,7 +84,7 @@ export async function run() {
     await mount(<IELTSWritingTestInterface task={task} onExit={() => {}} />)
     assert.ok(container.textContent?.includes('Band 6.5'))
     assert.ok(container.textContent?.includes(responses[task.id]))
-    await click('Try Again')
+    await click('New Writing')
     assert.equal(storage.getItem(singleKey), null)
 
     const history = [{ role: 'examiner', text: 'What do you enjoy?' }, { role: 'candidate', text: 'I enjoy reading books at home.' }] as const

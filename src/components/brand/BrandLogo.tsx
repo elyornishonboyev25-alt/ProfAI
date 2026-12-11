@@ -33,7 +33,7 @@ export function BrandLogo({ height = 48, className }: BrandLogoProps) {
         className="brand-logo-artwork"
         src="/brand/ivygoo-logo.png?v=20261129-approved"
         width={552}
-        height={149}
+        height={150}
         alt=""
         aria-hidden="true"
         decoding="async"
@@ -61,4 +61,3 @@ export function BrandLockup({
     </div>
   )
 }
-

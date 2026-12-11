@@ -109,7 +109,7 @@ export async function run() {
       submitted.push(body.response)
       return { id: 'writing-'+submitted.length, status: 'COMPLETED', result: { overallBand: 6, taskAchievement: 6, coherenceCohesion: 6, lexicalResource: 6, grammaticalRange: 6, summary: 'Original response feedback', strengths: [], improvements: [], errors: [], correctedVersion: body.response, improvedVersion: `Improved: ${body.response}`, xpAwarded: 0 } }
     }) as typeof apiClient.post
-    let completed: Array<{ response: string; improvedVersion?: string }> = []
+    let completed: Array<{ response: string; improvedVersion?: string; writing?: { overallBand: number } }> = []
     await render(<IELTSWritingFullTestInterface fullTest={fullTest} inFullMock fullMockId="review-test" onExit={() => {}} onComplete={(_band, _summary, review) => { completed = review }} />)
     await act(async () => [...container.querySelectorAll('button')].find(button => button.textContent?.includes('Next: Task 2'))!.click())
     const submit = [...container.querySelectorAll('button')].find(button => button.textContent?.includes('Submit'))!
@@ -121,9 +121,10 @@ export async function run() {
     assert.ok(confirm, 'The confirmation has its own submission action')
     await act(async () => confirm.click())
     assert.deepEqual(submitted, responses)
-    assert.deepEqual(completed.map(item => item.improvedVersion), responses.map(response => `Improved: ${response}`))
-    for (const button of [...container.querySelectorAll<HTMLButtonElement>('[role="tab"]')].filter(button => button.textContent?.includes('Stronger version'))) await act(async () => button.click())
-    for (const response of responses) assert.ok(container.textContent!.includes(`Improved: ${response}`), 'Both tasks retain their own stronger answer in the compact review')
+    assert.deepEqual(completed.map(item => item.improvedVersion), [undefined, undefined])
+    assert.deepEqual(completed.map(item => item.writing?.overallBand), [6, 6], 'Both task bands persist in mock review data')
+    assert.equal(container.querySelectorAll('[role="tab"]').length, 0)
+    for (const response of responses) assert.equal(container.textContent!.includes(`Improved: ${response}`), false, 'Legacy stronger answers are hidden from Writing review')
     assert.deepEqual(getWritingAnalysisHistory().slice(0, 2).map(item => item.improvedVersion).sort(), responses.map(response => `Improved: ${response}`).sort())
     console.log('PASS: translated resource navigation, grounded Speaking rewrites, empty/legacy answers, both Writing tasks and persisted mock review data')
   } finally {

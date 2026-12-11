@@ -1,3 +1,5 @@
+import type { WritingEvaluation } from '@/services/geminiAI'
+import type { WritingTask } from '@/data/writingTestData'
 import { accountStorage, accountStorageFor } from '@/utils/accountStorage'
 import { useAuthStore } from '@/store/authStore'
 import { compactIeltsResult } from './ieltsPaperSnapshots'
@@ -197,7 +199,7 @@ export type FullMockSectionResult = {
   testId: string
   result?: TestResult
   summary?: string
-  review?: { label: string; response: string; feedback?: string; improvedVersion?: string }[]
+  review?: { label: string; response: string; feedback?: string; improvedVersion?: string; writing?: Pick<WritingEvaluation, 'overallBand' | 'errors'>; writingTask?: WritingTask }[]
 }
 
 const RESULT_STORAGE_KEY = 'smarttest:full-mock-results:v1'

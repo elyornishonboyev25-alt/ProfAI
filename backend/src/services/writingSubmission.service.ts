@@ -6,7 +6,7 @@ import { env } from '../config/env.js'
 import { AiGenerationError, selectedWritingProvider } from './aiProvider.service.js'
 import { assessWriting, writingRequestSchema, type WritingCheckpoint } from './writingAssessment.service.js'
 
-const RUBRIC_VERSION = 'ielts-public-2023-writing-v4-evidence'
+const RUBRIC_VERSION = 'ielts-public-2023-writing-v5-compact-source'
 type Input = ReturnType<typeof writingRequestSchema.parse>
 export const writingSubmissionRequestSchema = writingRequestSchema.extend({ retryVerification: z.boolean().default(false) })
 

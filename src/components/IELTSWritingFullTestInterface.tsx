@@ -1,3 +1,4 @@
+import type { FullMockSectionResult } from '@/utils/ieltsMockCatalog'
 import { useCheckpointState } from '@/hooks/useCheckpointState'
 import { useSessionCheckpoint } from '@/hooks/useSessionCheckpoint'
 import WritingSubmissionPending from '@/components/writing/WritingSubmissionPending'
@@ -6,7 +7,6 @@ import WritingReviewWorkbench from '@/components/writing/WritingReviewWorkbench'
 import { useCopy } from '@/i18n/interface'
 import UiText from '@/components/common/UiText'
 import { useActiveTest } from '@/hooks/useActiveTest'
-import TestLeaderboard from '@/components/results/TestLeaderboard'
 import { useIeltsAttemptResume } from '@/hooks/useIeltsAttemptResume'
 import { saveActiveTestPaper, clearActiveTestPaper } from '@/utils/activeTestPaper'
 import { accountStorageFor } from '@/utils/accountStorage'
@@ -28,7 +28,7 @@ import WritingTaskPrompt from '@/components/writing/WritingTaskPrompt'
 import { markXpActivitySynced, recordXpActivity } from '@/lib/xpApi'
 import { evaluateWriting, type WritingEvaluation } from '@/services/geminiAI'
 import { writingSectionBand, writingVisualContext } from '@/lib/writingScoring'
-import WritingScoreExplanation from '@/components/writing/WritingScoreExplanation'
+import WritingSourceVisual from '@/components/writing/WritingSourceVisual'
 import { useAuthStore, type AuthState } from '@/store/authStore'
 import { useAiAssistantStore } from '@/store/aiAssistantStore'
 import { useBadgeStore } from '@/store/badgeStore'
@@ -39,14 +39,13 @@ import { learningCenterApi } from '@/features/learningCenter/api'
 type Props = {
   fullTest: WritingFullTest
   onExit: () => void
-  onComplete?: (band: number, summary: string, review: { label: string; response: string; feedback?: string; improvedVersion?: string }[]) => void
+  onComplete?: (band: number, summary: string, review: NonNullable<FullMockSectionResult['review']>) => void
   autoStart?: boolean
   autoTimerEnabled?: boolean
   autoDurationMinutes?: number
   inFullMock?: boolean
   fullMockId?: string
 }
-
 type Phase = 'landing' | 'writing' | 'submitted'
 
 function countWords(value: string): number {
@@ -69,7 +68,7 @@ export default function IELTSWritingFullTestInterface({
   inFullMock = false,
   fullMockId,
 }: Props) {
-  const { c: uiCopy, language } = useCopy()
+  const { c: uiCopy } = useCopy()
   const [searchParams] = useSearchParams()
   const tasks = fullTest.tasks
   const defaultDuration = tasks.reduce((total, task) => total + task.durationMinutes, 0)
@@ -369,8 +368,8 @@ export default function IELTSWritingFullTestInterface({
         tasks.map((task, index) => ({
           label: `Task ${index + 1}`,
           response: answers[task.id] ?? '',
-          feedback: results[index]?.summary,
-          improvedVersion: results[index]?.improvedVersion,
+          writing: { overallBand: results[index].overallBand, errors: results[index].errors },
+          writingTask: task,
         })),
       )
       // Clear recovery only after both tasks and the mock result are durable.
@@ -499,8 +498,6 @@ export default function IELTSWritingFullTestInterface({
     }
 
     const overallBand = weightedBand(evaluations, tasks.map((task) => task.id))
-    const correctedOverall = tasks.every(task => !answers[task.id]?.trim() || evaluations[task.id]?.correctedAssessment)
-      ? writingSectionBand(evaluations[tasks[0]?.id]?.correctedAssessment, evaluations[tasks[1]?.id]?.correctedAssessment) : null
     return (
       <div className="workspace-page ielts-writing-review min-h-screen px-4 py-6 sm:px-6 lg:py-10">
         <div className="mx-auto max-w-5xl">
@@ -520,7 +517,6 @@ export default function IELTSWritingFullTestInterface({
                   <CheckCircle2 className="h-3.5 w-3.5" /> <UiText text={"Full test completed"} />
                 </span>
                 <h1 className="mt-3 text-3xl font-black text-slate-900"><UiText text={"Estimated Overall Band"} /> {overallBand.toFixed(1)}</h1>
-                {correctedOverall !== null && <p className="mt-2 text-sm font-semibold text-emerald-700">{language.startsWith('uz') ? 'Tuzatilgan ikkala javob uchun umumiy taxminiy band' : language.startsWith('ru') ? 'Общая оценка исправленных ответов' : 'Estimated overall with both answers corrected'}: {correctedOverall.toFixed(1)}</p>}
                 <p className="mt-1 text-sm text-slate-500"><UiText text={"Task 2 carries twice the weight of Task 1. This AI estimate is not an official IELTS result."} /></p>
               </div>
               <div className="rounded-2xl bg-gradient-to-br from-ivy-600 to-ivy-500 px-6 py-4 text-center text-white shadow-lg shadow-ivy-500/20">
@@ -531,7 +527,6 @@ export default function IELTSWritingFullTestInterface({
           </div>
 
           <div className="mt-5 space-y-5">
-            <details className="ir-glass p-5 mt-5"><summary className="cursor-pointer font-bold"><UiText text={"Test leaderboard"} /></summary><div className="mt-5"><TestLeaderboard testId={fullTest.id} title={fullTest.title} /></div></details>
             {tasks.map((task, index) => {
               const evaluation = evaluations[task.id]
               if (!evaluation) return null
@@ -540,42 +535,11 @@ export default function IELTSWritingFullTestInterface({
                   <div className="flex flex-wrap items-start justify-between gap-3">
                     <div>
                       <p className="text-[11px] font-black uppercase tracking-[0.16em] text-ivy-500"><UiText text={"Task"} /> {index + 1}</p>
-                      <h2 className="mt-1 text-xl font-black text-slate-900"><UiText text={"Band"} /> {evaluation.overallBand.toFixed(1)}</h2>
-                      <p className="mt-1 max-w-3xl text-sm leading-6 text-slate-600">{evaluation.summary}</p>
                     </div>
                     <span className="rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-xs font-bold text-slate-600">{wordCounts[task.id]} <UiText text={"words"} /></span>
                   </div>
-                  <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
-                    <Score label={task.taskType === 'task1' ? 'Task Achievement' : 'Task Response'} value={evaluation.taskAchievement} />
-                    <Score label={uiCopy("Coherence")} value={evaluation.coherenceCohesion} />
-                    <Score label={uiCopy("Vocabulary")} value={evaluation.lexicalResource} />
-                    <Score label={uiCopy("Grammar")} value={evaluation.grammaticalRange} />
-                  </div>
-                  <WritingScoreExplanation feedback={evaluation.criterionFeedback} taskType={task.taskType} />
-                  {task.diagram ? (
-                    <details className="mt-5 rounded-2xl border border-slate-200 bg-white p-4">
-                      <summary className="cursor-pointer text-sm font-bold text-slate-800"><UiText text={"Review Task 1 chart"} /></summary>
-                      <div className="mx-auto mt-4 max-w-[650px]"><WritingTaskDiagram diagram={task.diagram} /></div>
-                    </details>
-                  ) : null}
-                  {task.visual ? (
-                    <details className="mt-5 rounded-2xl border border-slate-200 bg-white p-4">
-                      <summary className="cursor-pointer text-sm font-bold text-slate-800"><UiText text={"Review Task 1 data"} /></summary>
-                      <div className="mx-auto mt-4 max-w-[750px]"><WritingDataVisual visual={task.visual} /></div>
-                    </details>
-                  ) : null}
-                  {task.imageUrl ? (
-                    <details className="mt-5 rounded-2xl border border-slate-200 bg-white p-4">
-                      <summary className="cursor-pointer text-sm font-bold text-slate-800"><UiText text={"Review task visual"} /></summary>
-                      <WritingTaskImage task={task} className="mx-auto mt-4 h-auto max-w-full object-contain" />
-                    </details>
-                  ) : null}
-                  <details className="mt-4 rounded-2xl border border-ivy-100 bg-ivy-50/30 p-4">
-                    <summary className="cursor-pointer text-sm font-bold text-slate-800"><UiText text={"Task prompt"} /></summary>
-                    <p className="mt-3 whitespace-pre-line text-sm leading-6 text-slate-700">{task.promptLead ?? task.prompt}</p>
-                    {task.promptQuestion ? <p className="mt-3 whitespace-pre-line text-sm font-semibold leading-6 text-slate-800">{task.promptQuestion}</p> : null}
-                  </details>
                   <WritingReviewWorkbench evaluation={evaluation} original={answers[task.id] || ""} />
+                  <WritingSourceVisual task={task} />
                 </section>
               )
             })}
@@ -722,8 +686,4 @@ function ConfirmModal({ open, icon, title, description, cancelLabel, confirmLabe
       ) : null}
     </AnimatePresence>
   )
-}
-
-function Score({ label, value }: { label: string; value: number }) {
-  return <div className="rounded-2xl border border-slate-200 bg-slate-50/70 p-3 text-center"><p className="text-2xl font-black text-slate-900">{value.toFixed(1)}</p><p className="mt-0.5 text-[10px] font-bold uppercase tracking-wide text-slate-500"><UiText text={label} /></p></div>
 }

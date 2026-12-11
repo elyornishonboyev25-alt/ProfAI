@@ -1,3 +1,4 @@
+import { radio, television } from '@/data/writingAudienceSource'
 import type { WritingTask } from '@/data/writingTestData'
 import { RenewableTransportChart, SmokedFishDiagram } from './LegacyWritingTaskDiagrams'
 import { MajorSportsChart, SchoolTravelChart, SuppliedBrickManufacturing } from './SuppliedWritingTaskDiagrams'
@@ -63,18 +64,6 @@ function FurtherEducationChart() {
 }
 
 // Hours continue past midnight to the following morning, as in the source graph.
-const television: [number, number][] = [
-  [6, 0], [7, 4], [8, 6], [9, 6.5], [10, 5], [11, 3.5], [12, 3.5],
-  [13, 5], [14, 13], [15, 15], [16, 14], [17, 23], [18, 39],
-  [19, 43], [20, 45], [21, 47], [22, 45], [23, 45], [24, 41],
-  [25, 35], [26, 27], [27, 10], [28, 4], [29, 1.5], [30, 1],
-]
-const radio: [number, number][] = [
-  [6, 5], [7, 14], [8, 22], [8.6, 27], [9, 24], [10, 22], [11, 21],
-  [12, 19], [13, 17], [14, 15], [15, 12], [16, 11], [17, 14],
-  [18, 14], [19, 11], [20, 9], [21, 8], [22, 7.5], [23, 7],
-  [24, 6], [25, 7], [26, 6], [27, 4], [28, 2], [29, 1], [30, 1.5],
-]
 
 function RadioTelevisionChart() {
   const left = 74

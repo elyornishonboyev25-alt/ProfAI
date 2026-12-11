@@ -534,3 +534,19 @@
     animation: none!important
   }
 }
+
+/* Writing shows only the submitted answer, its band and grounded edits. */
+.writing-review-compact { margin-top: 1rem; }
+.writing-review-heading { display:flex; justify-content:space-between; align-items:center; gap:1rem; padding:1.2rem 1.4rem; border-bottom:1px solid #e2e8f0; }
+.writing-review-heading span { color:#52647c; font-size:.8rem; }
+.writing-review-heading h3 { margin:.25rem 0 0; font-size:1.65rem; color:#0f172a; }
+.writing-review-heading h3 small { font-size:.85rem; font-weight:500; color:#64748b; }
+.writing-review-estimate { text-align:right; }
+.writing-review-compact .assessment-edit { position:relative; cursor:help; border-radius:4px; }
+.writing-edit-reason { display:none; position:absolute; z-index:20; bottom:calc(100% + 8px); left:0; width: min(280px, 65vw); padding:10px 12px; border:1px solid #cbd5e1; border-radius:10px; background:#fff; color:#334155; box-shadow:0 8px 24px #0f172a22; font-size:.8rem; line-height:1.5; white-space:normal; overflow-wrap:anywhere; }
+.writing-review-compact .assessment-edit:hover .writing-edit-reason,
+.writing-review-compact .assessment-edit:focus .writing-edit-reason { display:block; }
+.writing-review-compact .assessment-edit[data-dismissed] .writing-edit-reason { display:none; }
+.writing-review-compact .assessment-edit:focus-visible { outline:2px solid #5670b1; outline-offset:3px; }
+.writing-review-clear { color:#14704b; font-size:.85rem; margin-top:1rem; }
+@media(max-width:480px) { .writing-review-heading { padding:1rem; } .writing-review-compact .assessment-panel { padding:1rem; } .writing-edit-reason { position:static; margin:.3rem 0; } }

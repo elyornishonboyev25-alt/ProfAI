@@ -15,6 +15,8 @@ export interface WritingError {
   corrected: string
   explanation: string
   category: 'grammar' | 'vocabulary' | 'spelling' | 'punctuation' | 'coherence' | 'task'
+  sourceEvidence?: string
+  impact?: 'language' | 'detail' | 'key'
 }
 
 export interface WritingEvaluation {

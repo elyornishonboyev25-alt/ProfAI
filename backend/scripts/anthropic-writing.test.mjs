@@ -63,6 +63,25 @@ function setup(t) {
   return usage
 }
 
+test('the compact Claude protocol grades without generating either full rewrite', async t => {
+  setup(t)
+  let calls = 0
+  const compact = Object.fromEntries(['taskAchievement', 'coherenceCohesion', 'lexicalResource', 'grammaticalRange', 'criterionEvidence', 'errors'].map(key => [key, report[key]]))
+  t.mock.method(globalThis, 'fetch', async (_url, options) => {
+    calls++
+    const body = JSON.parse(options.body)
+    assert.deepEqual(Object.keys(body.output_config.format.schema.properties).sort(), Object.keys(compact).sort())
+    return Response.json(message({ content: [{ type: 'text', text: JSON.stringify(compact) }] }))
+  })
+  const checked = await assessWriting('student-a', writingInput)
+  assert.equal(calls, 1)
+  assert.equal(checked.overallBand, 6)
+  assert.equal(checked.improvedVersion, undefined)
+  assert.equal(checked.correctedVersion, essay.replace('These student learns', 'These students learn'))
+  assert.deepEqual(checked.improvements, [])
+  assert.deepEqual(checked.strengths, [])
+})
+
 for (const taskType of ['task1', 'task2']) {
   test(`${taskType}: direct Anthropic grades once with reasons and grounded corrections`, async t => {
     const usage = setup(t)
@@ -82,7 +101,10 @@ for (const taskType of ['task1', 'task2']) {
       assert.equal(body.output_config.effort, 'high')
       const schema = body.output_config.format.schema
       assert.equal(schema.type, 'object')
-      assert.equal(schema.properties.criterionFeedback.additionalProperties, false)
+      assert.equal(schema.properties.criterionFeedback, undefined)
+      assert.equal(schema.properties.correctedVersion, undefined)
+      assert.equal(schema.properties.improvedVersion, undefined)
+      assert.equal(body.max_tokens, 8192)
       assert.equal(schema.properties.errors.items.additionalProperties, false)
       assert.equal(schema.properties.criterionEvidence.properties.grammaticalRange.additionalProperties, false)
       assert.ok(schema.required.includes('criterionEvidence'))
@@ -99,7 +121,7 @@ for (const taskType of ['task1', 'task2']) {
     assert.equal(result.correctedAssessment, undefined)
     assert.equal(result.assessment.provider, 'anthropic')
     assert.equal(result.assessment.model, 'claude-sonnet-5-5')
-    assert.equal(result.assessment.analysisVersion, 'evidence-checked-v2')
+    assert.equal(result.assessment.analysisVersion, 'compact-source-checked-v3')
     assert.deepEqual(result.criterionEvidence, report.criterionEvidence)
     assert.equal(usage[0].inputTokens, 6100)
     assert.equal(usage[0].outputTokens, 4000)

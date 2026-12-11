@@ -27,21 +27,32 @@ jobs waiting for configuration; it does not grade them with a fallback.
 
 The server sends one successful generation request per essay to
 `https://api.anthropic.com/v1/messages`, with API version `2026-10-21`, adaptive
-thinking, high effort and structured JSON output. The response includes the
-original criterion bands, reasons, corrections and a coaching rewrite. The
-server validates the report, calculates the overall band and only applies
-corrections quoting the original essay. Review shows red struck-through errors
-followed by green corrections. The API does not modify Claude's model weights.
+thinking, high effort and structured JSON output. The compact response includes only original criterion bands, short exact-quote evidence and errors.
+The model no longer generates full corrected essays, stronger versions, long score explanations,
+strengths or improvement lists. Maximum output is 8192 tokens (including provider reasoning),
+down from 16384. This is a ceiling, not a fixed charge; actual usage determines cost.
+The server calculates the overall band and reconstructs language corrections locally.
+Review shows only the original band and answer with red errors and green minimal corrections.
+An error's short explanation is available on focus/tap/hover. Legacy saved rewrites and
+corrected-text scores remain readable in storage but are hidden in all Writing review surfaces.
+Original SVG maps remain available through the compact source-map disclosure.
 
-New assessments use `evidence-checked-v2`. Each of the four criteria includes
-1-3 exact quotes from the original response and a specific practice step, shown
-under **Band evidence** and preserved in saved analysis. A missing criterion,
-invented quote or score outside half-band increments rejects the whole report;
-the server never repairs an invalid score by rounding it into a plausible band.
-The prompt checks task coverage, source fidelity, progression, vocabulary and
-grammar independently, accepts legitimate English variants, and distinguishes
-actual errors from optional stylistic edits. These are prompt and validation
-improvements, not model training or proof of examiner agreement.
+New assessments use `compact-source-checked-v3`. Each criterion has exact original quotes
+and a short descriptor justification; missing evidence, invented quotes and non-half-band
+scores reject the report. The rubric requires demonstrated performance, with no target-band
+anchoring, blanket subtraction or automatic ceiling on strong work.
+
+Task 1 checks dates, units, comparisons, map locations, retained/replaced/added facilities,
+process sequence and proposed versus completed changes. Factual correction overlays require
+an exact original quote and `sourceEvidence` copied from the supplied visual context.
+Unsupported claims are excluded. Source-grounded contradictions of key features cap Task
+Achievement at 5 in line with the descriptor's inaccurate-key-material limitation; local
+detail lapses have no fixed cap. Language criteria are assessed independently. Sparse or
+ambiguous source data is never treated as candidate error, and reasonable graph estimates
+are accepted. The radio/television SVG and assessment context share the same point data.
+
+These changes configure prompts and validate evidence; they do not train model weights.
+No available teacher-marked benchmark establishes ±0.5 accuracy or guarantees no overrating.
 
 Task 1 and Task 2 each receive their own assessment; a full Writing mock assesses
 both essays. A complete checkpoint resumes without another inference request.

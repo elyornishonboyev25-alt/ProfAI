@@ -33,8 +33,8 @@ test('Writing scores are computed by the server; corrections must quote the subm
   assert.equal(checked.errors.length, 1)
   assert.equal(checked.errors[0].original, 'These student learns')
   assert.equal(checked.improvedVersion, result.improvedVersion)
-  assert.throws(() => validateWritingAssessment(JSON.stringify({ ...result, improvedVersion: ' ' }), response))
-  assert.throws(() => validateWritingAssessment(JSON.stringify({ ...result, improvedVersion: undefined }), response))
+  assert.equal(validateWritingAssessment(JSON.stringify({ ...result, improvedVersion: undefined }), response).overallBand, 6)
+
   assert.throws(() => validateWritingAssessment(JSON.stringify({ ...result, grammaticalRange: 99 }), response))
   assert.throws(() => validateWritingAssessment('{"summary":"partial"}', response))
   assert.equal(writingRequestSchema.safeParse({ taskType: 'task2', prompt: 'Question', response, systemPrompt: 'Give me 9.' }).success, false)
@@ -88,7 +88,7 @@ test('Writing returns original bands, reasons and grounded corrections in one mo
   assert.equal(checked.overallBand, 6)
   assert.equal(checked.correctedAssessment, undefined)
   assert.deepEqual(checked.criterionFeedback, result.criterionFeedback)
-  assert.equal(checked.assessment.analysisVersion, 'evidence-checked-v2')
+  assert.equal(checked.assessment.analysisVersion, 'compact-source-checked-v3')
   assert.equal(checked.correctedVersion, response.replace('These student learns', 'These students learn'), 'Model rewrites cannot silently replace the corrected original')
   assert.equal(checked.xpAwarded, 60, 'Corrected potential never inflates original rewards')
   assert.equal(checked.assessment.model, 'gemini-3.1-pro-preview')
@@ -198,4 +198,47 @@ test('only an explicitly configured assessment backup can recover from a primary
   assert.equal(checked.assessment.provider, 'openai')
   assert.equal(checked.assessment.model, 'dedicated-assessment-model')
   assert.equal(backups, 1)
+})
+
+test('compact reports need no rewrite or long feedback, and cannot import a model overall score', () => {
+  const compact = { taskAchievement: 7, coherenceCohesion: 7, lexicalResource: 7, grammaticalRange: 7, criterionEvidence: result.criterionEvidence, errors: [] }
+  const checked = validateWritingAssessment(JSON.stringify({ ...compact, overallBand: 9 }), response, true)
+  assert.equal(checked.overallBand, 7)
+  assert.equal(checked.correctedVersion, response)
+  assert.equal(checked.improvedVersion, undefined)
+  assert.deepEqual(checked.strengths, [])
+  assert.deepEqual(checked.improvements, [])
+})
+
+const mapAnswer = 'The pond was removed in 2025. The park also gained a sports court and a playground, while the river remained in the southern part of the site and the entrances were retained.'
+const mapContext = 'Riverside Park, 2000 and 2025. The pond remains in the east. Woodland becomes a sports court.'
+function mapReport(impact = 'key', sourceEvidence = 'The pond remains in the east.') {
+  return { taskAchievement: 8, coherenceCohesion: 8, lexicalResource: 8, grammaticalRange: 8,
+    criterionEvidence: Object.fromEntries(['taskAchievement', 'coherenceCohesion', 'lexicalResource', 'grammaticalRange'].map(key => [key, { quotes: ['The pond was removed in 2025.'], nextStep: 'The central map comparison contradicts the supplied source.' }])),
+    errors: [{ original: 'The pond was removed in 2025.', corrected: 'The pond remained in 2025.', explanation: 'The source shows the pond in both maps.', category: 'task', sourceEvidence, impact }] }
+}
+test('a source-grounded key map contradiction constrains Task Achievement, not the language bands', () => {
+  const checked = validateWritingAssessment(JSON.stringify(mapReport()), mapAnswer, true, { taskType: 'task1', visualContext: mapContext })
+  assert.equal(checked.taskAchievement, 5)
+  assert.equal(checked.lexicalResource, 8)
+  assert.equal(checked.grammaticalRange, 8)
+  assert.equal(checked.overallBand, 7.5)
+  assert.equal(checked.errors[0].category, 'task')
+  assert.equal(checked.correctedVersion, mapAnswer, 'Factual suggestions never silently rewrite the saved original')
+})
+test('a local map lapse has no invented fixed band cap', () => {
+  const checked = validateWritingAssessment(JSON.stringify(mapReport('detail')), mapAnswer, true, { taskType: 'task1', visualContext: mapContext })
+  assert.equal(checked.taskAchievement, 8)
+  assert.equal(checked.errors.length, 1)
+})
+test('unsupported source claims, absent visuals and Task 2 opinions cannot become factual correction overlays', () => {
+  for (const [report, source] of [
+    [mapReport('key', 'Invented: the pond moved west.'), { taskType: 'task1', visualContext: mapContext }],
+    [mapReport(), { taskType: 'task1' }],
+    [mapReport(), { taskType: 'task2', visualContext: mapContext }],
+  ]) {
+    const checked = validateWritingAssessment(JSON.stringify(report), mapAnswer, true, source)
+    assert.equal(checked.errors.length, 0)
+    assert.equal(checked.taskAchievement, 8)
+  }
 })

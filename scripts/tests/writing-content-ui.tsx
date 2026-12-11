@@ -9,7 +9,7 @@ import { getWritingFullTestById } from '../../src/data/writingTestData'
 import { getWritingAnalysisHistory, saveWritingAnalysis } from '../../src/utils/writingAnalysisStorage'
 import { accountStorageFor } from '../../src/utils/accountStorage'
 import type { WritingEvaluation } from '../../src/services/geminiAI'
-import '@/i18n'
+import i18n from '@/i18n'
 
 const container = document.getElementById('root')!
 let root: ReturnType<typeof createRoot> | undefined
@@ -29,6 +29,7 @@ const evaluation: WritingEvaluation = {
 }
 
 export async function run() {
+  await i18n.changeLanguage('en')
   const suppliedDetails: Record<number, string[]> = {
     6: ['International students at a UK university', '1995', '2000', '2005', '2010', '2015', 'Students', 'Year', 'Asia', 'Africa', 'Europe', 'North America', '140'],
     8: ['Comparison of Energy Production', '1995', '2005', 'Coal', 'Gas', 'Petro', 'Nuclear', 'Other', '29.80%', '29.63%', '29.27%', '6.40%', '4.90%', '30.93%', '30.31%', '19.55%', '10.10%', '9.10%'],
@@ -83,10 +84,10 @@ export async function run() {
     assert.equal(saved.improvedVersion, evaluation.improvedVersion)
     // A changed catalog ID must not change the saved question or drawing.
     await render(<WritingResultModal entry={{ ...saved, testId: 'writing-full-21-task-1' }} onClose={() => {}} />)
-    assert.ok(document.body.textContent?.includes(evaluation.improvedVersion!), 'Saved Writing review displays the personal rewrite without expanding a panel')
+    assert.equal(document.body.textContent?.includes(evaluation.improvedVersion!), false, 'Saved Writing hides legacy rewrites')
     assert.ok(document.querySelector('svg[data-supplied-writing-diagram]'))
     for (const detail of suppliedDetails[index] ?? []) assert.ok(document.querySelector('svg[data-supplied-writing-diagram]')?.textContent?.includes(detail), `Saved review ${index} source detail: ${detail}`)
-    assert.ok(document.body.textContent?.includes(task.promptLead!))
+    assert.equal(document.body.textContent?.includes(task.promptLead!), false)
     assert.ok(document.body.textContent?.includes('My saved response'))
     console.log(`PASS: Full Test ${index}: resumed test, SVG details, enlargement, Task 2 navigation, saved Analyze review`)
   }
@@ -114,9 +115,9 @@ export async function run() {
   const essay = getWritingFullTestById('writing-full-30')!.tasks[1]
   saveWritingAnalysis(undefined, essay.id, essay.title, 'task2', 260, 2400, true, 'My essay', evaluation, undefined, essay)
   await render(<WritingResultModal entry={getWritingAnalysisHistory()[0]} onClose={() => {}} />)
-  assert.ok(document.body.textContent?.includes(essay.promptQuestion!))
+  assert.equal(document.body.textContent?.includes(essay.promptQuestion!), false)
   assert.equal(document.querySelector<HTMLAnchorElement>('a[href="' + essay.source!.url + '"]'), null, 'Source references stay out of the review UI')
-  console.log('PASS: saved Task 2 review retains the full question without source links')
+  console.log('PASS: saved Task 2 review shows the original answer without a repeated prompt or source links')
   // Existing attempts without snapshots remain readable.
   const legacy = { ...getWritingAnalysisHistory()[0], taskSnapshot: undefined, testId: 'writing-full-18-task-1' }
   await render(<WritingResultModal entry={legacy} onClose={() => {}} />)

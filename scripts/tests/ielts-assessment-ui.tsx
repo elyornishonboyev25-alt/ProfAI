@@ -10,7 +10,7 @@ import { getWritingTaskById } from '@/data/writingTestData'
 import type { WritingEvaluation } from '@/services/geminiAI'
 import SpeakingResult from '@/components/speaking/SpeakingResult'
 import { saveWritingAnalysis, getWritingAnalysisHistory } from '@/utils/writingAnalysisStorage'
-import WritingScoreExplanation from '@/components/writing/WritingScoreExplanation'
+import WritingReviewWorkbench from '@/components/writing/WritingReviewWorkbench'
 import IELTSSpeakingTest from '@/pages/IELTSSpeakingTest'
 import { findIeltsSpeakingDay } from '@/utils/ieltsSpeakingCatalog'
 import { accountStorageFor } from '@/utils/accountStorage'
@@ -123,9 +123,9 @@ export async function run() {
     saveWritingAnalysis('assessment-user', day1.id, day1.title, 'task1', 180, 1200, true, 'Original essay.', { ...first, criterionFeedback: feedback, errors: [], strengths: [], improvements: [], summary: 'Feedback', correctedVersion: '', xpAwarded: 0 })
     const entry = getWritingAnalysisHistory('assessment-user')[0]
     assert.deepEqual(entry.criterionFeedback, feedback)
-    await act(async () => root.render(<WritingScoreExplanation feedback={entry.criterionFeedback} taskType={entry.taskType} />))
-    assert.ok(document.body.textContent?.includes(feedback.taskAchievement))
-    assert.ok(document.body.textContent?.includes('Task Achievement'))
+    await act(async () => root.render(<WritingReviewWorkbench evaluation={entry} original={entry.studentResponse} />))
+    assert.equal(document.body.textContent?.includes(feedback.taskAchievement), false)
+    assert.ok(document.body.textContent?.includes('Band 6.0'))
     const day = findIeltsSpeakingDay('speaking-day-1')!
     assert.equal(day.content.kind, 'part1')
     const questions = day.content.topic.questions

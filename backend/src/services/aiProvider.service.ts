@@ -33,6 +33,8 @@ export type AiGenerationResult = {
 type ProviderResult = Omit<AiGenerationResult, 'provider' | 'fallbackUsed'>
 
 export type GenerateAiTextInput = {
+  /** Internal Speaking coaching hint; scored assessments retain high reasoning. */
+  speakingTask?: 'assessment' | 'rewrite'
   userId: string
   onModelRequest?: () => void
   purpose: AiGenerationPurpose
@@ -88,6 +90,9 @@ function getGeminiModels(purpose: AiGenerationPurpose) {
   if (purpose === 'speaking_evaluation' && env.GEMINI_SPEAKING_ASSESSMENT_MODEL) {
     return splitConfiguredValues([env.GEMINI_SPEAKING_ASSESSMENT_MODEL, env.GEMINI_SPEAKING_ASSESSMENT_FALLBACK_MODELS])
   }
+  if (['speaking_examiner', 'speaking_response_analysis'].includes(purpose) && env.GEMINI_SPEAKING_MODELS) {
+    return splitConfiguredValues([env.GEMINI_SPEAKING_MODELS])
+  }
   if (isAssessmentPurpose(purpose)) return splitConfiguredValues([env.GEMINI_ASSESSMENT_MODEL, env.GEMINI_ASSESSMENT_FALLBACK_MODELS])
   return splitConfiguredValues([env.GEMINI_MODELS])
 }
@@ -110,9 +115,9 @@ export function selectedWritingProvider(): 'anthropic' | 'vertex' | undefined {
   if (env.VERTEX_WRITING_PROJECT_ID) return 'vertex'
 }
 
-export function assessmentThinkingConfig(model: string, purpose: AiGenerationPurpose) {
+export function assessmentThinkingConfig(model: string, purpose: AiGenerationPurpose, speakingTask?: GenerateAiTextInput['speakingTask']) {
   if (!isAssessmentPurpose(purpose)) return {}
-  if (/^gemini-[34](?:\.|-)/.test(model)) return { thinkingConfig: { thinkingLevel: 'high' } }
+  if (/^gemini-[34](?:\.|-)/.test(model)) return { thinkingConfig: { thinkingLevel: purpose === 'speaking_evaluation' && speakingTask === 'rewrite' ? 'low' : 'high' } }
   if (/^gemini-2\.5-pro(?:-|$)/.test(model)) return { thinkingConfig: { thinkingBudget: 8192 } }
   return {}
 }
@@ -188,8 +193,11 @@ async function requestGemini(input: GenerateAiTextInput): Promise<ProviderResult
             generationConfig: {
               temperature: 0.45,
               maxOutputTokens: input.maxOutputTokens,
-              // Scoring receives deliberate reasoning; chat keeps its latency profile.
-              ...assessmentThinkingConfig(model, input.purpose),
+              // Scoring receives deliberate reasoning; conversational Speaking
+              // tasks need prompt responses and do not change chat's settings.
+              ...(['speaking_examiner', 'speaking_response_analysis'].includes(input.purpose) && /^gemini-[34](?:\.|-)/.test(model)
+                ? { thinkingConfig: { thinkingLevel: 'low' } }
+                : assessmentThinkingConfig(model, input.purpose, input.speakingTask)),
               ...(input.jsonMode === false ? {} : { responseMimeType: 'application/json' }),
               ...(responseSchema ? { responseSchema } : {}),
             },

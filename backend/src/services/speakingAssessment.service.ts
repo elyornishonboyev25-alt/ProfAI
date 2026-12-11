@@ -33,21 +33,27 @@ export function speakingAssessmentResponseSchema(answerCount: number, hasAudio: 
   const band = { type: 'NUMBER', minimum: 0, maximum: 9, description: 'Numeric IELTS practice band from 0 to 9, in 0.5 steps.' }
   const index = { type: 'INTEGER', minimum: 0, maximum: Math.max(0, answerCount - 1), description: 'Zero-based candidate-only answer index.' }
   const object = (properties: Record<string, unknown>) => ({ type: 'OBJECT', properties, required: Object.keys(properties) })
-  const list = (items: unknown, maxItems: number) => ({ type: 'ARRAY', items, maxItems })
+  // Nested array bounds multiply Gemini's grammar states on full mocks.
+  // Keep the generation grammar compact; runtime validation enforces all limits
+  // and requires feedback for every submitted answer before accepting a score.
+  const list = (items: unknown) => ({ type: 'ARRAY', items })
   return object({
     fluencyBand: band, lexicalBand: band, grammarBand: band,
     pronunciationBand: hasAudio ? band : { type: 'NUMBER', minimum: 0, maximum: 0 },
-    summary: text, strengths: list(text, 5), weaknesses: list(text, 5),
-    improvementPriorities: list(object({ area: text, target: { ...band, description: 'A NUMBER: the target band, e.g. 7.5. Put the improvement advice in action, never in target.' }, action: text }), 4),
-    evidence: { ...list(object({
+    summary: text, strengths: list(text), weaknesses: list(text),
+    improvementPriorities: list(object({ area: text, target: { ...band, description: 'A NUMBER: the target band, e.g. 7.5. Put the improvement advice in action, never in target.' }, action: text })),
+    evidence: list(object({
       criterion: { type: 'STRING', enum: hasAudio ? ['fluency', 'lexical', 'grammar', 'pronunciation'] : ['fluency', 'lexical', 'grammar'] },
-      answerIndex: index, quote: text, explanation: text, exercise: text,
-    }), 8), minItems: hasAudio ? 4 : 3 },
-    answerFeedback: { ...list(object({ answerIndex: index, summary: text, corrections: list(object({ original: text, corrected: text, explanation: text }), 6) }), answerCount), minItems: answerCount },
+      answerIndex: index,
+      quote: { ...text, description: 'Copy ONE exact contiguous substring of the indexed candidate transcript. Never shorten it with ellipses or paraphrase it. For purely acoustic fluency/pronunciation observations, use an empty string instead.' },
+      explanation: text,
+      exercise: { ...text, description: 'A specific practice activity for this observation, not a section title.' },
+    })),
+    answerFeedback: list(object({ answerIndex: index, summary: text, corrections: list(object({ original: text, corrected: text, explanation: text })) })),
     pronunciationTargets: { ...list(object({
       answerIndex: index, word: text, ipa: text, heard: text, tip: text, example: text,
       confidence: { type: 'NUMBER', minimum: 0, maximum: 1 },
-    }), hasAudio ? 12 : 0), description: 'Only actionable mistakes actually heard in supplied recordings; never list correctly pronounced words. Empty is valid.' },
+    })), ...(!hasAudio ? { maxItems: 0 } : {}), description: 'Only actionable mistakes actually heard in supplied recordings; never list correctly pronounced words. Empty is valid.' },
   })
 }
 
@@ -167,7 +173,7 @@ export async function generateSpeakingRewrites(userId: string, history: z.infer<
     if (!turns.some(turn => turn.text.trim())) return
     signal?.throwIfAborted()
     for (let attempt = 0; attempt < 2; attempt++) {
-      const generated = await generateAiText({ userId, purpose: 'speaking_evaluation', signal,
+      const generated = await generateAiText({ userId, purpose: 'speaking_evaluation', speakingTask: 'rewrite', signal,
         geminiResponseSchema: speakingRewriteResponseSchema(turns.length, turns.filter(turn => turn.text.trim()).length),
         systemPrompt: `You are an English speaking coach. Return ONLY JSON with improvedAnswers. ${SPEAKING_REWRITE_INSTRUCTIONS}${attempt ? ' The previous coaching response was incomplete. Include every answer, exact originals and local zero-based indices.' : ''}`,
         userMessage: JSON.stringify({ history: turns.map(turn => ({ role: 'candidate', text: turn.text })) }), maxOutputTokens: 8192,

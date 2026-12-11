@@ -111,7 +111,8 @@ export async function transcribeSpeakingAudio(audioBase64: string, mimeType: str
   // Safari records AAC in an MP4/M4A container. Gemini accepts audio/m4a,
   // while the OpenAI file endpoint above expects the original audio/mp4.
   const geminiMimeType = mimeType === 'audio/mp4' ? 'audio/m4a' : mimeType
-  for (const model of env.GEMINI_MODELS.split(',').map((value) => value.trim()).filter(Boolean)) {
+  const transcriptionModels = !nova && env.GEMINI_SPEAKING_MODELS ? env.GEMINI_SPEAKING_MODELS : env.GEMINI_MODELS
+  for (const model of new Set(transcriptionModels.split(',').map((value) => value.trim()).filter(Boolean))) {
     for (const key of geminiKeyPool.available(model)) {
       if (geminiKeyPool.retryAfter(model, key)) continue
       const text = await request(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`, {
@@ -119,7 +120,9 @@ export async function transcribeSpeakingAudio(audioBase64: string, mimeType: str
         body: JSON.stringify({
           systemInstruction: { parts: [{ text: `${prompt} Return JSON: {"text":"verbatim transcript"}.` }] },
           contents: [{ role: 'user', parts: [{ inlineData: { mimeType: geminiMimeType, data: audioBase64 } }] }],
-          generationConfig: { temperature: 0, maxOutputTokens: 4096, responseMimeType: 'application/json' },
+          generationConfig: { temperature: 0, maxOutputTokens: 4096, responseMimeType: 'application/json',
+            ...(!nova && /^gemini-[34](?:\.|-)/.test(model) ? { thinkingConfig: { thinkingLevel: 'low' } } : {}),
+          },
         }),
       }, budget, async (response) => {
         const payload = await response.json() as GeminiPayload

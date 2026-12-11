@@ -59,20 +59,29 @@ To explicitly use a model available on the free tier for Speaking only, set:
 
 | Variable | Value |
 | --- | --- |
-| `GEMINI_SPEAKING_ASSESSMENT_MODEL` | `gemini-2.5-flash` |
-| `GEMINI_SPEAKING_ASSESSMENT_FALLBACK_MODELS` | `gemini-3-flash-preview` |
+| `GEMINI_SPEAKING_MODELS` | `gemini-3.5-flash-lite` |
+| `GEMINI_SPEAKING_ASSESSMENT_MODEL` | `gemini-3.5-flash-lite` |
+| `GEMINI_SPEAKING_ASSESSMENT_FALLBACK_MODELS` | empty |
 
 Verify availability and audio assessment with the actual project keys before
 activation. Free-tier capacity is limited and can change. This selection covers
-audio grading, transcript-only feedback and Speaking rewrites. Writing, chat,
-examiner voice and Live retain their existing models. Omitting the Speaking
-model retains the original shared assessment selection.
+audio grading, transcript-only feedback and Speaking rewrites. The separate
+Speaking model list covers mock transcription, examiner questions and answer
+analysis, avoiding older models that new projects cannot access. Writing, Nova
+chat/transcription, examiner voice and Live retain their existing models.
+Omitting the Speaking settings retains the original shared selections.
+Check [Google's current pricing and availability](https://ai.google.dev/gemini-api/docs/pricing).
 
-Both configured models receive every submitted recording and the same rubric,
+The selected model receives every submitted recording and the same rubric,
 evidence validation and server-computed bands. The returned assessment records
 the model that answered. Structured response schemas require numeric target
 bands, candidate-indexed feedback and the coaching object before validation.
 No failed request is converted into a fabricated band.
+Scoring retains high reasoning. Transcription, examiner follow-ups, answer
+analysis and unscored coaching rewrites use low reasoning to fit their separate
+deadlines; they never change the validated score. All configured keys are tried
+for the selected model. Add a fallback model only after verifying its audio
+support, quota and response latency with the actual keys.
 Fixture tests establish routing and validation, not agreement with human IELTS
 examiners; validate scoring quality separately with teacher-marked recordings.
 
@@ -80,6 +89,6 @@ Validation (no paid API calls):
 
 ```powershell
 npm.cmd --prefix backend run build
-node --test backend/scripts/gemini-key-failover.test.mjs backend/scripts/speaking-audio.test.mjs backend/scripts/gemini-live.test.mjs
+node --test backend/scripts/gemini-key-failover.test.mjs backend/scripts/speaking-audio.test.mjs backend/scripts/gemini-live.test.mjs backend/scripts/speaking-model-selection.test.mjs backend/scripts/ielts-assessment.test.mjs
 npm.cmd run test:speaking-ui
 ```

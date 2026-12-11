@@ -190,6 +190,22 @@ test('failed deletion rolls back dependent rows and deletion racing redemption n
   assert.equal(state.codes.length, 0); assert.equal(state.events.length, 1)
 })
 
+test('redemption rechecks the current reward after a concurrent delete and recreation', async t => {
+  reset(t)
+  await create('REPLACED', 'MONTH')
+  const original = prisma.ownerPromoCode.findUnique
+  // Simulate a replacement after the first read, before its transaction locks the row.
+  prisma.ownerPromoCode.findUnique = async args => {
+    const old = await original(args)
+    state.codes = [{ ...old, kind: 'DISCOUNT', percent: 10, duration: null }]
+    return old
+  }
+  try {
+    assert.deepEqual(await redeemOwnerPromo('u', 'REPLACED'), { ok: false, code: 'INVALID_CODE' })
+    assert.equal(state.events.length, 0); assert.equal(state.subscriptions.length, 0)
+  } finally { prisma.ownerPromoCode.findUnique = original }
+})
+
 test('management endpoints enforce authentication and existing owner access', async t => {
   reset(t)
   const restore = installSessionFixtures(prisma)

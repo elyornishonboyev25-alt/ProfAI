@@ -99,8 +99,9 @@ router.post('/checkout', requireAuth, asyncHandler(async (req, res) => {
   const order = await prisma.$transaction(async tx => {
     if (promo?.ownerPromoKey) {
       await tx.$queryRaw`SELECT "key" FROM "OwnerPromoCode" WHERE "key" = ${promo.ownerPromoKey} FOR SHARE`
-      if (!(await tx.ownerPromoCode.findUnique({ where: { key: promo.ownerPromoKey } }))?.active) {
-        throw new BillingError('INVALID_PROMO_CODE', 'This promo code is no longer active.', 400)
+      const currentPromo = await tx.ownerPromoCode.findUnique({ where: { key: promo.ownerPromoKey } })
+      if (!currentPromo?.active || currentPromo.kind !== 'DISCOUNT' || currentPromo.percent !== promo.percent) {
+        throw new BillingError('INVALID_PROMO_CODE', 'This promo code has changed or is no longer active.', 400)
       }
     }
     if (discount) {

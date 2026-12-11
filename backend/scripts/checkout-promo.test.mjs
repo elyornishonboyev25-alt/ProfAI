@@ -164,3 +164,19 @@ test('new owner discounts reach signed checkout immediately and deactivated code
     assert.equal(orders[0].amountMinor, value.amountUzs * 100)
   } finally { ownerPromo = null }
 })
+
+test('a deleted code recreated during checkout cannot apply its old discount', async t => {
+  const date = new Date().toISOString().slice(0, 10).split('-').reverse().join('.')
+  t.mock.method(globalThis, 'fetch', async () => ({ ok: true, json: async () => [{ Ccy: 'USD', Nominal: '1', Rate: '13100', Date: date }] }))
+  orders = []; spin = null
+  ownerPromo = { key: 'REPLACED', code: 'REPLACED', active: true, kind: 'DISCOUNT', percent: 20 }
+  const value = await quote('REPLACED')
+  const original = tx.ownerPromoCode.findUnique
+  try {
+    for (const replacement of [{ kind: 'PREMIUM', percent: null }, { kind: 'DISCOUNT', percent: 10 }]) {
+      tx.ownerPromoCode.findUnique = async () => ({ ...ownerPromo, ...replacement })
+      await assert.rejects(checkout(value), error => error.code === 'INVALID_PROMO_CODE')
+      assert.equal(orders.length, 0)
+    }
+  } finally { ownerPromo = null; tx.ownerPromoCode.findUnique = original }
+})

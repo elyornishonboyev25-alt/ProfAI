@@ -61,7 +61,8 @@ export async function redeemOwnerPromo(userId: string, key: string): Promise<Own
     await lockBilling(tx, userId)
     // A concurrent deactivation must complete before (or after) this redemption.
     await tx.$queryRaw`SELECT "key" FROM "OwnerPromoCode" WHERE "key" = ${key} FOR UPDATE`
-    if (!(await tx.ownerPromoCode.findUnique({ where: { key } }))?.active) return { ok: false, code: 'INVALID_CODE' }
+    const promo = await tx.ownerPromoCode.findUnique({ where: { key } })
+    if (!promo?.active || promo.kind !== 'PREMIUM') return { ok: false, code: 'INVALID_CODE' }
     if (await tx.ownerPromoRedemption.findUnique({ where: { userId_promoKey: { userId, promoKey: key } } })) return { ok: false, code: 'ALREADY_USED' }
     // A deleted and recreated name cannot award the same account a second time.
     const originKey = `owner-promo:${userId}:${key}`

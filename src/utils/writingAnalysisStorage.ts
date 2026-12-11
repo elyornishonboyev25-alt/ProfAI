@@ -31,7 +31,7 @@ export interface WritingAnalysisEntry {
   correctedAssessment?: WritingEvaluation['correctedAssessment']
   assessment?: WritingEvaluation['assessment']
   xpAwarded: number
-  fullTest?: { id: string; overallBand: number }
+  fullTest?: { id: string; overallBand: number; attemptId?: string }
   taskSnapshot?: WritingTask
 }
 
@@ -72,7 +72,7 @@ export function saveWritingAnalysis(
   timerEnabled: boolean,
   studentResponse: string,
   evaluation: WritingEvaluation,
-  fullTest?: { id: string; overallBand: number },
+  fullTest?: WritingAnalysisEntry['fullTest'],
   taskSnapshot?: WritingTask,
 ): WritingAnalysisEntry {
   const entry: WritingAnalysisEntry = {

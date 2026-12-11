@@ -293,7 +293,7 @@ export function getIeltsReadingUnifiedCatalog(): IeltsReadingUnifiedEntry[] {
   const previousTests = [...roadmapTests, ...libraryTests, ...newTests, ...telegramTests].map(entry => ({
     ...entry, index: entry.index + cambridgeTests.length,
     title: `Reading Full Test ${entry.index + cambridgeTests.length}`,
-    totalQuestions: entry.index === 10 ? 41 : 40, testType: 'Academic' as const,
+    totalQuestions: 40, testType: 'Academic' as const,
   }))
   return [...cambridgeTests, ...previousTests]
 }

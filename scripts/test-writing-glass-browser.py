@@ -141,16 +141,32 @@ with sync_playwright() as p:
         page.locator('.wr-review-grid').wait_for()
         assert len(jobs) == 2, 'Saved review reloads without another paid assessment'
         page.locator('.liquid-sidebar a[href="/profile"]').click()
-        page.locator('.my-results').wait_for()
-        page.get_by_role('button', name='Analyze', exact=True).first.click()
+        page.locator('.my-results').wait_for(timeout=120000)
+        writing_row = page.locator('.mr-writing-row')
+        assert writing_row.count() == 1, 'A full Writing test counts as one result'
+        assert page.locator('.mr-rows>.mr-row').count() == 1
+        assert writing_row.locator('.mr-score b').inner_text() == '7.0'
+        writing_row.locator('.mr-writing-toggle').click()
+        assert writing_row.locator('.mr-writing-task-band b').all_inner_texts() == ['6.5', '7.0']
+        assert writing_row.locator('.mr-stats').count() == 0
+        writing_row.screenshot(path=str(OUT / 'grouped-result-desktop.png'))
+        page.set_viewport_size({'width':390,'height':844})
+        assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1')
+        writing_row.screenshot(path=str(OUT / 'grouped-result-mobile.png'))
+        page.set_viewport_size({'width':1600,'height':1000})
+        page.get_by_role('button', name='Analyze Task 2', exact=True).click()
         page.locator('.writing-review-page').wait_for()
         assert sidebar.is_visible()
         assert page.locator('.wr-paper').count() == 1
         assert page.locator('.writing-review-page [role="dialog"]').count() == 0, 'Saved Writing is a page, not a nested scrolling modal'
         assert len(jobs) == 2, 'My Results opens saved analysis without regrading'
+        assert page.locator('[data-writing-criterion]').count() == 4
+        assert page.locator('[data-writing-criterion="TA"] dd>strong').inner_text() == '7.0'
+        assert page.locator('.wr-word-count strong').inner_text() == str(len(essay.split()))
         page.screenshot(path=str(OUT / 'saved-review-desktop.png'), full_page=True)
         page.get_by_role('button', name='Back to Tests', exact=True).click()
-        page.locator('.my-results').wait_for()
+        page.locator('.my-results').wait_for(timeout=120000)
+        assert page.locator('.mr-writing-toggle').get_attribute('aria-expanded') == 'true'
         page.goto(BASE + '/ielts/analysis/writing/writing-full-4', wait_until='networkidle')
         page.locator('.writing-review-page').wait_for()
         assert sidebar.is_visible()

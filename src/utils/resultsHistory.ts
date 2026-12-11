@@ -7,6 +7,7 @@ import type { ProfileOverview } from '@/types/platform'
 import { resolveIeltsTestById } from '@/utils/ieltsTestCatalog'
 import { getReadingAnalysisHistory } from '@/utils/readingAnalysisStorage'
 import { getWritingAnalysisHistory, type WritingAnalysisEntry } from '@/utils/writingAnalysisStorage'
+import { groupWritingAttempts, writingAttemptTitle } from '@/utils/writingAttemptGroups'
 import { getIeltsAttemptResumes } from '@/utils/ieltsAttemptResume'
 import { getFullMockById, getFullMockResultGroups, type FullMockMode, type FullMockResultGroup, type MockSectionKey } from '@/utils/ieltsMockCatalog'
 import type { ExaminerTurn, SpeakingEvaluation } from '@/services/speakingAI'
@@ -51,6 +52,7 @@ export type ResultRecord = {
   /** 1 = the learner's first saved result; assigned in chronological order. */
   sequence: number
   sourceKey?: string
+  sourceKeys?: string[]
   exam: ResultExam
   skill: ResultSkill
   satSection?: 'math' | 'reading-writing' | 'full'
@@ -68,6 +70,7 @@ export type ResultRecord = {
   analyze: ResultAnalyzeTarget | null
   /** Present on a full mock record: its four sections open beneath it. */
   mock?: MockResultDetail
+  writing?: { entries: WritingAnalysisEntry[]; fullTestId: string }
 }
 
 type UnsequencedRecord = Omit<ResultRecord, 'sequence'>
@@ -133,29 +136,29 @@ function readingRecords(userId: string): UnsequencedRecord[] {
 }
 
 function writingRecords(userId: string): UnsequencedRecord[] {
-  return safeRead(() => getWritingAnalysisHistory(userId)).map((entry) => {
-    const ratio = entry.overallBand / 9
+  return groupWritingAttempts(safeRead(() => getWritingAnalysisHistory(userId))).map(group => {
+    const entry = group.entries[0]
+    const full = entry.fullTest
+    const score = full?.overallBand ?? entry.overallBand
+    const ratio = score / 9
+    const sourceKeys = group.entries.map(item => item.fullTest ? `writing-full-${item.fullTest.id}-${item.attemptKey}` : item.attemptKey)
     return {
-      id: `writing-${entry.attemptKey}`,
-      sourceKey: entry.fullTest ? `writing-full-${entry.fullTest.id}-${entry.attemptKey}` : entry.attemptKey,
+      id: full ? `writing-full-${group.id}` : `writing-${entry.attemptKey}`,
+      sourceKey: sourceKeys[0],
+      sourceKeys,
       exam: 'IELTS',
       skill: 'writing',
-      skillLabel: entry.taskType === 'task1' ? 'Writing · Task 1' : 'Writing · Task 2',
-      title: entry.testTitle,
+      skillLabel: full ? 'Writing' : entry.taskType === 'task1' ? 'Writing · Task 1' : 'Writing · Task 2',
+      title: full ? writingAttemptTitle(entry.testTitle) : entry.testTitle,
       completedAt: timeOf(entry.savedAt),
       durationSec: entry.timeSpent > 0 ? Math.round(entry.timeSpent) : null,
-      score: { value: band(entry.overallBand), label: 'Band' },
+      score: { value: band(score), label: full ? 'Overall' : 'Band' },
       scoreRatio: ratio,
       tone: toneFor(ratio),
-      stats: [
-        { label: 'TA', value: band(entry.taskAchievement) },
-        { label: 'CC', value: band(entry.coherenceCohesion) },
-        { label: 'LR', value: band(entry.lexicalResource) },
-        { label: 'GRA', value: band(entry.grammaticalRange) },
-        { label: 'Words', value: String(entry.wordCount) },
-      ],
+      stats: [],
       partial: false,
       analyze: { type: 'writing', entry },
+      ...(full ? { writing: { entries: group.entries, fullTestId: full.id } } : {}),
     }
   })
 }
@@ -256,7 +259,7 @@ function serverRecords(
       const time = timeOf(attempt.completedAt)
       const sourceKey = attempt.assessment?.sourceKey
       return !local.some((record) => record.exam === exam && (
-        sourceKey && record.sourceKey === sourceKey
+        sourceKey && (record.sourceKey === sourceKey || record.sourceKeys?.includes(sourceKey))
         || record.title.trim().toLowerCase() === attempt.test.title.trim().toLowerCase() && Math.abs(record.completedAt - time) <= 1000
       ))
     })
@@ -401,7 +404,8 @@ export function getResultsHistory(
   ]
   // A full mock is one result: its sections are listed beneath it, not on their own.
   const mocks = mockRecords(userId, speakingSessions)
-  const standalone = local.filter((record) => !mocks.owned.has(record.id))
+  const standalone = local.filter((record) => !mocks.owned.has(record.id)
+    && !record.writing?.entries.some(entry => mocks.owned.has(`writing-${entry.attemptKey}`)))
   const unique = [...new Map([...standalone, ...mocks.records, ...serverRecords(serverAttempts, local)].map((record) => [record.id, record])).values()]
   return unique
     .sort((left, right) => left.completedAt - right.completedAt)

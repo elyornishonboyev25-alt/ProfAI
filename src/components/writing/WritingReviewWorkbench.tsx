@@ -32,8 +32,8 @@ export function InlineCorrections({ text, errors, showReasons = false }: { text:
   })}{text.slice(end)}</p>
 }
 
-type Review = Pick<WritingEvaluation, 'overallBand' | 'errors'>
-export default function WritingReviewWorkbench({ evaluation, original, taskSelector }: { evaluation: Review; original: string; taskSelector?: ReactNode }) {
+type Review = Pick<WritingEvaluation, 'overallBand' | 'errors'> & Partial<Pick<WritingEvaluation, 'taskAchievement' | 'coherenceCohesion' | 'lexicalResource' | 'grammaticalRange'>>
+export default function WritingReviewWorkbench({ evaluation, original, taskSelector, wordCount, taskType }: { evaluation: Review; original: string; taskSelector?: ReactNode; wordCount?: number; taskType?: 'task1' | 'task2' }) {
   const { language } = useCopy()
   const t = (en: string, uz: string, ru: string) => language.startsWith('uz') ? uz : language.startsWith('ru') ? ru : en
   const id = useId()
@@ -42,6 +42,13 @@ export default function WritingReviewWorkbench({ evaluation, original, taskSelec
   const edits = locateWritingEdits(original, evaluation.errors)
   const band = Number.isFinite(evaluation.overallBand) && evaluation.overallBand >= 0 && evaluation.overallBand <= 9 ? evaluation.overallBand : null
   const circumference = 2 * Math.PI * 54
+  const criteria = [
+    { code: 'TA', label: taskType === 'task2' ? t('Task response', 'Topshiriqqa javob', 'Ответ на задание') : t('Task achievement', 'Topshiriqning bajarilishi', 'Выполнение задания'), value: evaluation.taskAchievement },
+    { code: 'CC', label: t('Coherence & cohesion', 'Mantiq va bog‘liqlik', 'Связность и логика'), value: evaluation.coherenceCohesion },
+    { code: 'LR', label: t('Lexical resource', 'Lug‘at boyligi', 'Лексический запас'), value: evaluation.lexicalResource },
+    { code: 'GRA', label: t('Grammar range & accuracy', 'Grammatika va aniqlik', 'Грамматика и точность'), value: evaluation.grammaticalRange },
+  ]
+  const words = typeof wordCount === 'number' && Number.isFinite(wordCount) && wordCount >= 0 ? Math.round(wordCount) : original.trim() ? original.trim().split(/\s+/).length : 0
   const selectCorrection = (index: number) => {
     setSelected(index)
     const target = document.getElementById(`${id}-edit-${index}`)
@@ -62,6 +69,13 @@ export default function WritingReviewWorkbench({ evaluation, original, taskSelec
             <div className="writing-review-heading"><span className="wr-sr-only">Band </span><strong>{band === null ? '—' : band.toFixed(1)}</strong><small>/ 9</small></div>
           </div>
           <div className="wr-score-copy"><h2>{t('Band score', 'Band bahosi', 'Балл')}</h2><p>{t('AI practice estimate', 'AI taxminiy bahosi', 'Учебная оценка ИИ')}</p><span className="wr-complete"><CheckCircle2 size={14} />{t('Assessment complete', 'Tekshiruv yakunlandi', 'Проверка завершена')}</span></div>
+        </section>
+        <section className="wr-metrics wr-glass" aria-label={t('Assessment breakdown', 'Baholash mezonlari', 'Критерии оценки')}>
+          <header><h2>{t('Assessment breakdown', 'Baholash mezonlari', 'Критерии оценки')}</h2><span className="wr-word-count"><strong>{words}</strong>{t('words', 'so‘z', 'слов')}</span></header>
+          <dl>{criteria.map(criterion => {
+            const value = typeof criterion.value === 'number' && Number.isFinite(criterion.value) && criterion.value >= 0 && criterion.value <= 9 ? criterion.value : null
+            return <div key={criterion.code} data-writing-criterion={criterion.code}><dt><abbr title={criterion.label}>{criterion.code}</abbr><span>{criterion.label}</span></dt><dd><span className="wr-criterion-track" aria-hidden="true"><span style={{ width: `${(value ?? 0) / 9 * 100}%` }} /></span><strong>{value === null ? '—' : value.toFixed(1)}</strong></dd></div>
+          })}</dl>
         </section>
         <section className="wr-corrections wr-glass" aria-labelledby={`${id}-corrections-title`}>
           <header><h2 id={`${id}-corrections-title`}>{t('Corrections', 'Tuzatishlar', 'Исправления')}</h2><span className="wr-count">{edits.length}</span></header>

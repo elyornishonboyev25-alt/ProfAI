@@ -1,4 +1,5 @@
 import UiText from '@/components/common/UiText'
+import { BrandLogo } from '@/components/brand/BrandLogo'
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
 import { ApiError, apiClient } from '@/lib/apiClient'
 import { useCountdown } from '@/features/billing/useWheelDiscount'
@@ -8,7 +9,7 @@ import '@/styles/spin-wheel.css'
 
 type Lang = 'uz' | 'ru' | 'en'
 type Spin = { percent: number; expiresAt: string; used: boolean; active: boolean }
-type WheelState = { subscribed: boolean | null; linked: boolean; channelUrl: string; segments: number[]; spin: Spin | null; language?: Lang; test?: boolean }
+type WheelState = { subscribed: boolean | null; linked: boolean; botUsername?: string; channelUrl: string; segments: number[]; spin: Spin | null; language?: Lang; test?: boolean }
 type Phase = 'idle' | 'windup' | 'spinning' | 'settled'
 
 const DEFAULT_SEGMENTS = [50, 10, 15, 5, 25, 15, 20, 10]
@@ -16,8 +17,8 @@ const PRIZES = [50, 25, 20, 15, 10, 5]
 const SPIN_MS = 6400
 const WINDUP_DEG = 16
 const BULBS = 20
-const SITE = typeof window === 'undefined' ? '' : window.location.origin
 const MUTE_KEY = 'ivygoo-wheel-muted'
+const CLASS_ID = typeof window === 'undefined' ? '' : new URLSearchParams(window.location.search).get('class') ?? ''
 const RUSSIAN_SPEAKING = ['ru', 'uk', 'be', 'kk', 'ky', 'tg', 'tk', 'az', 'hy']
 // Local development can preview the wheel without Telegram at /spin?demo
 const DEMO = import.meta.env.DEV && typeof window !== 'undefined' && new URLSearchParams(window.location.search).has('demo')
@@ -104,7 +105,7 @@ export default function SpinWheel() {
     setError('')
     if (DEMO) { setState({ subscribed: true, linked: true, channelUrl: 'https://t.me/IvyGoo', segments: DEFAULT_SEGMENTS, spin: null }); return }
     try {
-      const value = await apiClient.post<WheelState>('/wheel/state', { initData: webApp.initData }, { auth: false })
+      const value = await apiClient.post<WheelState>('/wheel/state', { initData: webApp.initData, ...(CLASS_ID ? { classId: CLASS_ID } : {}) }, { auth: false })
       setState(value)
       if (value.spin) setRotation(restingRotation(value.segments, value.spin.percent))
     } catch (failure) {
@@ -175,7 +176,7 @@ export default function SpinWheel() {
       const percent = segments[Math.floor(Math.random() * segments.length)]
       return { percent, expiresAt: new Date(Date.now() + (percent === 50 ? 600_000 : 86_400_000)).toISOString(), used: false, active: true }
     }
-    const response = await apiClient.post<{ spin: Spin }>('/wheel/spin', { initData: app!.initData }, { auth: false })
+    const response = await apiClient.post<{ spin: Spin }>('/wheel/spin', { initData: app!.initData, ...(CLASS_ID ? { classId: CLASS_ID } : {}) }, { auth: false })
     return response.spin
   }
 
@@ -268,7 +269,7 @@ export default function SpinWheel() {
 
   if (app === undefined) return <main className="spin-page"><div className="spin-loader" /></main>
   if (app === null) return <main className="spin-page"><section className="spin-card">
-    <img src="/ivygoo-icon-192.png?v=20261128-arctic" alt="" className="spin-card-logo" />
+    <img src="/ivygoo-icon-192.png?v=20261129-approved" alt="" className="spin-card-logo" />
     <h1>{t('Chegirma barabani', 'Колесо скидок', 'Discount wheel')}</h1>
     <p><UiText text="Open the wheel inside the Telegram bot." /></p>
     <a className="spin-primary" href="https://t.me/IvyGoo_bot?start=spin">@IvyGoo_bot</a>
@@ -280,7 +281,7 @@ export default function SpinWheel() {
   return <main className={`spin-page is-${phase} ${jackpotRevealed ? 'is-jackpot' : ''}`}>
     <div className="spin-aura" aria-hidden="true" />
     <header className="spin-top">
-      <span className="spin-logo"><img src="/ivygoo-icon-192.png?v=20261128-arctic" alt="" />Ivy<b>goo</b>{state?.test && <em className="spin-test-badge">TEST</em>}</span>
+      <span className="spin-logo"><BrandLogo height={36} />{state?.test && <em className="spin-test-badge">TEST</em>}</span>
       <button type="button" className="spin-mute" onClick={toggleMute} aria-pressed={muted}
         aria-label={muted ? t('Ovozni yoqish', 'Включить звук', 'Turn sound on') : t('Ovozni o‘chirish', 'Выключить звук', 'Turn sound off')}>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" />{muted ? <path d="M16 9l5 6M21 9l-5 6" className="spin-mute-x" /> : <path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" className="spin-mute-wave" />}</svg>
@@ -337,10 +338,14 @@ export default function SpinWheel() {
         <p className="spin-result-note">{t('Test rejimi: natija saqlanmaydi, chegirma berilmaydi.', 'Тестовый режим: результат не сохраняется, скидка не выдаётся.', 'Test mode: nothing is saved and no discount is given.')}</p>
       </> : result.active ? <>
         {countdown && <span className="spin-timer"><i />{t('Amal qiladi', 'Действует', 'Valid for')} <b>{countdown.label}</b></span>}
-        <button type="button" className="spin-primary" onClick={() => app.openLink(`${SITE}/premium`)}>{t('Chegirma bilan olish', 'Купить со скидкой', 'Buy with discount')}</button>
-        <p className="spin-result-note">{state?.linked
-          ? t('Chegirma saytda avtomatik qo‘llanadi. Taymer tugashidan oldin to‘lang.', 'Скидка применится на сайте автоматически. Оплатите до конца таймера.', 'The discount applies on the website automatically. Pay before the timer ends.')
-          : t('Saytda shu Telegram ulangan hisob bilan kiring — chegirma avtomatik qo‘llanadi.', 'Войдите на сайте в аккаунт, привязанный к этому Telegram, — скидка применится сама.', 'Sign in on the website with the account linked to this Telegram — the discount applies automatically.')}</p>
+        <button type="button" className="spin-primary" onClick={() => CLASS_ID
+          ? app.openTelegramLink(`https://t.me/${state?.botUsername ?? 'IvyGoo_bot'}?start=bill_${encodeURIComponent(CLASS_ID)}`)
+          : app.openLink(new URL('/premium', window.location.origin).href)}>{CLASS_ID ? t('Class hisobiga qo‘llash', 'Применить к счёту класса', 'Apply to class invoice') : t('Saytda chegirma bilan olish', 'Купить со скидкой на сайте', 'Buy with discount on the website')}</button>
+        <p className="spin-result-note">{CLASS_ID
+          ? t('Bitta chegirma ustoz va barcha o‘quvchilarga qo‘llanadi. Tugmani bosing — bot yangilangan hisobni so‘mda ko‘rsatadi.', 'Одна скидка для преподавателя и всех учеников. Нажмите кнопку — бот покажет обновлённый счёт в сумах.', 'One discount applies to the teacher and every student. Tap the button to see the updated invoice in UZS.')
+          : state?.linked
+            ? t('Saytda hisobingizga kirib, tarifni tanlang. Amaldagi chegirma narxga avtomatik qo‘llanadi; to‘lov saytda amalga oshiriladi.', 'Войдите на сайт и выберите тариф. Действующая скидка применится автоматически; оплата проходит на сайте.', 'Sign in on the website and choose a plan. Your valid discount applies automatically; payment takes place on the website.')
+            : t('Saytda hisobingizga kiring va Hisob → Telegram orqali shu Telegram hisobingizni ulang. So‘ng Premium sahifasida chegirmali narxni tekshirib, to‘lang.', 'Войдите на сайт и подключите этот Telegram через Аккаунт → Telegram. Затем проверьте цену со скидкой на странице Premium и оплатите.', 'Sign in on the website and connect this Telegram through Account → Telegram. Then review the discounted price on the Premium page and pay.')}</p>
       </> : <p className="spin-result-note">{result.used ? t('Bu chegirmadan foydalangansiz. Rahmat!', 'Вы уже воспользовались этой скидкой. Спасибо!', 'You have already used this discount. Thank you!') : t('Chegirma muddati tugagan. Barabanni har kim bir marta aylantiradi.', 'Срок скидки истёк. Крутить можно один раз.', 'This discount has expired. Everyone spins once.')}</p>}
     </section>}
 

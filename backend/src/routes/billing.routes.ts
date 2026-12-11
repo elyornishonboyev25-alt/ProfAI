@@ -10,12 +10,14 @@ import { extendPremiumExpiry, type PaidPlan } from '../utils/premiumPlans.js'
 import { BILLING_PRODUCTS, GROUP_MIN_SIZE, GROUP_MONTHLY_USD, PLAN_MONTHLY_USD, PLAN_QUOTAS, billingProduct, extendBillingExpiry, tierOfAudience } from '../utils/billingCatalog.js'
 import { ownerPremiumSelect, ownerPremiumSummary, recordPremiumEvent } from '../services/premiumHistory.service.js'
 import { activeDiscount } from '../services/wheel.service.js'
+import { lockBot } from '../services/botClassroom.service.js'
 import { accessStatus, unlockResource, accountOverview, usageSnapshot, lockBilling, fulfillPayment, BillingError } from '../services/billing.service.js'
 import { paymentProviders, checkoutUrl, expireStripeCheckout } from '../services/paymentProviders.service.js'
 import { approvedMedia } from '../services/educationalMedia.service.js'
 import { voiceUsageSnapshot } from '../services/voiceAllowance.service.js'
 import { createPaymentQuote, dollarRate, readPaymentQuote, verifyPaymentQuote } from '../services/billingQuote.service.js'
 import { checkoutAmounts, checkoutPromotion } from '../services/checkoutPromo.service.js'
+import { cancelExpiredUserClickPayments } from '../services/paymentExpiry.service.js'
 
 const router = Router()
 const grantSchema = z.object({
@@ -50,6 +52,7 @@ router.get('/quote', requireAuth, asyncHandler(async (req, res) => {
 
 router.get('/account', requireAuth, asyncHandler(async (req, res) => {
   res.setHeader('Cache-Control', 'no-store')
+  await cancelExpiredUserClickPayments(req.user!.id)
   const [wallet, orders] = await Promise.all([accountOverview(req.user!.id).then(async overview => ({ ...overview, usage: await usageSnapshot(req.user!.id, overview.tier) })), prisma.paymentRequest.findMany({
     where: { userId: req.user!.id }, orderBy: { createdAt: 'desc' }, take: 20,
     select: { id: true, plan: true, currency: true, amountMinor: true, status: true, method: true, checkoutUrl: true, createdAt: true } })])
@@ -93,7 +96,13 @@ router.post('/checkout', requireAuth, asyncHandler(async (req, res) => {
   if (!free && !provider?.enabled) throw new BillingError('PAYMENTS_UNAVAILABLE', 'This payment method is not available yet.', 503)
   const amountUzs = payload.currency === 'UZS' ? amounts.amountUzs : 0
   const order = await prisma.$transaction(async tx => {
-    await lockBilling(tx, req.user!.id)
+    if (discount) {
+      await lockBot(tx)
+      const reserved = await tx.botOrder.count({ where: { wheelSpinId: discount.id, OR: [{ status: 'PROCESSING' }, { status: 'PENDING', expiresAt: { gt: new Date() } }] } })
+      const spin = await tx.wheelSpin.findUnique({ where: { id: discount.id } })
+      if (reserved || !spin || spin.usedAt || spin.expiresAt <= new Date()) throw new BillingError('DISCOUNT_RESERVED', 'This discount is used or reserved for a bot invoice. Refresh your checkout.', 409)
+    }
+    await cancelExpiredUserClickPayments(req.user!.id, new Date(), tx)
     const existing = await tx.paymentRequest.findFirst({ where: { userId: req.user!.id, status: { in: ['PENDING', 'SUBMITTED', 'PROCESSING'] } } })
     if (existing) throw new BillingError('REQUEST_OPEN', 'Finish or cancel your existing order first.', 409)
     const order = await tx.paymentRequest.create({ data: { userId: req.user!.id, plan: product.code, audience: product.audience, months: product.months,
@@ -118,6 +127,7 @@ router.post('/checkout', requireAuth, asyncHandler(async (req, res) => {
 
 router.get('/', requireAuth, asyncHandler(async (req, res) => {
   res.setHeader('Cache-Control', 'no-store')
+  await cancelExpiredUserClickPayments(req.user!.id)
   const [grant, requests] = await Promise.all([
     prisma.premiumGrant.findUnique({ where: { userId: req.user!.id }, select: { plan: true, source: true, startsAt: true, expiresAt: true } }),
     prisma.paymentRequest.findMany({ where: { userId: req.user!.id }, orderBy: { createdAt: 'desc' }, take: 10,

@@ -1,23 +1,33 @@
 import { createHash, randomUUID } from 'node:crypto'
+import { z } from 'zod'
 import { Prisma, type WritingSubmission } from '@prisma/client'
 import { prisma } from '../lib/prisma.js'
 import { env } from '../config/env.js'
-import { AiGenerationError } from './aiProvider.service.js'
+import { AiGenerationError, selectedWritingProvider } from './aiProvider.service.js'
+import { CLAUDE_WRITING_MODEL } from './claudeWritingProtocol.js'
 import { assessWriting, writingRequestSchema, type WritingCheckpoint } from './writingAssessment.service.js'
 
-const RUBRIC_VERSION = 'ielts-public-2023-writing-v2'
+const RUBRIC_VERSION = 'ielts-public-2023-writing-v5-compact-source'
 type Input = ReturnType<typeof writingRequestSchema.parse>
+export const writingSubmissionRequestSchema = writingRequestSchema.extend({ retryVerification: z.boolean().default(false) })
 
 export function writingFingerprint(input: Input) {
-  return createHash('sha256').update(JSON.stringify([RUBRIC_VERSION, input.taskType, input.prompt, input.response, input.visualContext ?? ''])).digest('hex')
+  const provider = selectedWritingProvider()
+  const assessor = provider ? `${provider}:${CLAUDE_WRITING_MODEL}` : 'configured-assessor'
+  return createHash('sha256').update(JSON.stringify([RUBRIC_VERSION, assessor, input.taskType, input.prompt, input.response, input.visualContext ?? ''])).digest('hex')
 }
 
 export function writingRetry(error: unknown, attempts: number) {
   const code = error instanceof AiGenerationError ? error.code : 'WRITING_WORKER_INTERRUPTED'
-  const configuration = ['AI_NOT_CONFIGURED', 'GEMINI_QUOTA_UNAVAILABLE', 'GEMINI_400', 'GEMINI_401', 'GEMINI_403', 'GEMINI_404', 'OPENAI_401', 'OPENAI_402', 'OPENAI_403', 'HF_401', 'HF_402', 'HF_403'].includes(code)
+  const configuration = ['AI_NOT_CONFIGURED', 'GEMINI_QUOTA_UNAVAILABLE', 'GEMINI_400', 'GEMINI_401', 'GEMINI_403', 'GEMINI_404', 'OPENAI_401', 'OPENAI_402', 'OPENAI_403', 'HF_401', 'HF_402', 'HF_403', 'VERTEX_WRITING_AUTH', 'VERTEX_WRITING_NOT_CONFIGURED', 'VERTEX_WRITING_400', 'VERTEX_WRITING_401', 'VERTEX_WRITING_402', 'VERTEX_WRITING_403', 'VERTEX_WRITING_404'].includes(code)
   const wait = Math.min(900_000, 5000 * 2 ** Math.min(attempts - 1, 8))
   const retryAfter = error instanceof AiGenerationError ? error.retryAfterMs : 0
-  return { code, status: configuration ? 'WAITING_CONFIGURATION' : 'QUEUED', delayMs: Math.max(configuration ? 300_000 : wait, retryAfter) + Math.round(Math.random() * 1000) }
+  const anthropicSetup = /^ANTHROPIC_WRITING_(?:NOT_CONFIGURED|400|401|402|403|404)$/.test(code)
+  const waiting = configuration || anthropicSetup
+  // A repeatedly invalid/refused report must not generate unbounded paid calls.
+  const invalidReport = /^WRITING_RESULT_INCOMPLETE$|^(?:ANTHROPIC|VERTEX)_WRITING_(?:REFUSED|INCOMPLETE|EMPTY)$/.test(code)
+  const reviewRequired = invalidReport && attempts >= 3
+  return { code, status: reviewRequired ? 'REVIEW_REQUIRED' : waiting ? 'WAITING_CONFIGURATION' : 'QUEUED', delayMs: Math.max(waiting ? 300_000 : wait, retryAfter) + Math.round(Math.random() * 1000) }
 }
 
 export function publicWritingSubmission(row: WritingSubmission) {
@@ -29,12 +39,19 @@ export function publicWritingSubmission(row: WritingSubmission) {
 }
 
 export async function submitWriting(userId: string, raw: unknown) {
-  const input = writingRequestSchema.parse(raw)
+  const { retryVerification, ...input } = writingSubmissionRequestSchema.parse(raw)
   // An exact resubmission reuses both work and the resulting band. Two tabs or
   // an ambiguous POST timeout cannot create duplicate paid assessments.
   const row = await prisma.writingSubmission.upsert({ where: { userId_fingerprint: { userId, fingerprint: writingFingerprint(input) } },
     create: { userId, fingerprint: writingFingerprint(input), input }, update: {},
   })
+  if (row.status === 'REVIEW_REQUIRED' && retryVerification) {
+    // Only an explicit submission retries a report that exhausted verification.
+    // The compare-and-swap prevents two tabs from resetting an active job.
+    const resumed = await prisma.writingSubmission.updateMany({ where: { id: row.id, status: 'REVIEW_REQUIRED' },
+      data: { status: 'QUEUED', attempts: 0, nextAttemptAt: new Date(), lastErrorCode: null } })
+    if (resumed.count) Object.assign(row, { status: 'QUEUED', nextAttemptAt: new Date() })
+  }
   wakeWritingWorker()
   return publicWritingSubmission(row)
 }

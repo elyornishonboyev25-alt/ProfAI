@@ -13,13 +13,13 @@ const promotionSchema = z.object({
   'Specify exactly one discount: percent, amountUsd (cents), or amountUzs (soum).')
 
 export type CheckoutPromotion = z.infer<typeof promotionSchema>
-export const normalizeCheckoutCode = (value: string) => value.trim().toUpperCase().replace(/[^A-Z0-9]/g, '')
+export const normalizeCheckoutCode = (value: string) => value.trim().toUpperCase().replace(/[^A-Z0-9_]/g, '')
 
 // Server-only configuration: reward codes that grant access days keep their existing meaning.
 export function parseCheckoutPromotions(value: string) {
   const promotions = z.record(promotionSchema).parse(JSON.parse(value))
   if (Object.keys(promotions).some(code => code !== normalizeCheckoutCode(code) || code.length < 3 || code.length > 40)) {
-    throw new Error('Checkout promo codes must contain 3–40 uppercase letters or numbers.')
+    throw new Error('Checkout promo codes must contain 3–40 uppercase letters, numbers, or underscores.')
   }
   return promotions
 }

@@ -1,3 +1,5 @@
+import DraftActions from '@/components/tests/DraftActions'
+import ProgressiveCatalog from './ProgressiveCatalog'
 import CatalogPracticeResults from './CatalogPracticeResults'
 import '@/styles/full-mock-catalog.css'
 import { useContext, useMemo, useState, type ComponentProps } from 'react'
@@ -66,7 +68,7 @@ function PremiumCatalog({ search, resetSearch, ...props }: Props & { search: str
   const location = useLocation()
   const access = useStudyAccessPrompt()
   const owner = useAuthStore(state => state.user?.id ?? 'guest')
-  const revision = useAccountDataRevision()
+  const revision = useAccountDataRevision('catalog')
   const [bookmarkRevision, setBookmarkRevision] = useState(0)
   const bookmarks = useMemo(() => readBookmarks(owner), [owner, revision, bookmarkRevision])
   const savedAttempts = useMemo(() => getInProcessAttempts('IELTS', owner), [owner, revision])
@@ -140,8 +142,8 @@ function PremiumCatalog({ search, resetSearch, ...props }: Props & { search: str
       </details>
     </div>
     {headerExtra && <div className="tl-access-note">{headerExtra}</div>}
-    <div className="tl-grid" aria-live="polite" aria-relevant="additions removals">
-      {visible.map(row => {
+    <ProgressiveCatalog items={visible} resetKey={JSON.stringify([owner, section, query, status, sort, savedOnly, props.activeFilter, visible.map(row => row.id)])}>{shown => <div className="tl-grid" aria-live="polite" aria-relevant="additions removals">
+      {shown.map(row => {
         const saved = bookmarks.includes(`${section}:${row.id}`)
         const resume = resumeFor(row)
         const details = (row.detail ?? '').split(/\s*[·•]\s*/).filter(Boolean)
@@ -149,22 +151,27 @@ function PremiumCatalog({ search, resetSearch, ...props }: Props & { search: str
           <img className="tl-card-landscape" src={`/assets/test-library/${section}/${row.number}.webp`} alt="" width={640} height={180} loading={row.number <= 6 ? 'eager' : 'lazy'} decoding="async" />
           <div className="tl-card-top">
             {resume ? <span className="tl-status is-progress"><Play size={13} aria-hidden="true" /><UiText text="In Progress" /></span>
-              : row.completed ? <span className="tl-status is-completed"><Check size={13} aria-hidden="true" /><UiText text="Completed" /></span> : row.practiceResults?.length ? <span className="tl-status is-progress"><Check size={13} aria-hidden="true" /><UiText text="Practice results" /></span> : <StudyAccessChip resource={`test:${section}:${row.id}`} />}
+              : row.completed ? <span className="tl-status is-completed"><Check size={13} aria-hidden="true" /><UiText text="Completed" /></span> : row.assessmentPending ? <span className="tl-status is-progress"><Clock3 size={13} /><UiText text="Assessment pending" /></span> : row.practiceResults?.length ? <span className="tl-status is-progress"><Check size={13} aria-hidden="true" /><UiText text="Practice results" /></span> : <StudyAccessChip resource={`test:${section}:${row.id}`} />}
             <button className="tl-bookmark" type="button" aria-label={uiCopy(saved ? 'Remove bookmark' : 'Bookmark test')} aria-pressed={saved} onClick={() => toggleBookmark(`${section}:${row.id}`)}><Bookmark size={19} fill={saved ? 'currentColor' : 'none'} aria-hidden="true" /></button>
           </div>
           <h3><Icon size={24} strokeWidth={1.7} aria-hidden="true" />{row.title}</h3>
           <div className="tl-card-access">
             <StudyAccessChip resource={`test:${section}:${row.id}`} />
             {row.badge && <><i aria-hidden="true" /><span><UiText text={row.badge} /></span></>}
-            {row.completed && <><i aria-hidden="true" /><span className="tl-completion-label"><Check size={14} aria-hidden="true" /><UiText text="Completed" /></span></>}
+            {row.completed && !resume && <><i aria-hidden="true" /><span className="tl-completion-label"><Check size={14} aria-hidden="true" /><UiText text="Completed" /></span></>}
           </div>
           <div className="tl-card-meta">
             {row.durationMinutes ? <span><Clock3 size={16} aria-hidden="true" />{row.durationMinutes} <UiText text="min" /></span> : null}
             {details.map((detail, index) => <span key={detail}>{index === 0 ? <Layers3 size={17} aria-hidden="true" /> : <FileText size={16} aria-hidden="true" />}<UiText text={detail} /></span>)}
           </div>
-          {(row.completed || row.progressLabel || row.scoreLabel) ? <Performance row={row} /> : <p className="tl-no-result"><UiText text="No completed attempt yet." /></p>}
-          <CatalogPracticeResults results={row.practiceResults} />
-          {resume && <div className="tl-saved-progress"><span><UiText text="Saved progress" /><b>{resume.answered}/{resume.total}</b></span><progress value={resume.answered} max={Math.max(1, resume.total)} /></div>}
+          {resume ? <p className="tl-no-result">{resume.total > 0 ? `${resume.answered}/${resume.total} ` : ''}<UiText text="Saved progress" /></p>
+            : row.partial ? <div className="tl-practice-summary">
+              {(!row.practiceResults?.length || row.practiceResults.length > 1) && <div className="tl-score-line"><span><UiText text={row.progressLabel ?? 'Practice results'} /></span><strong><UiText text={row.scoreLabel ?? ''} /></strong></div>}
+              <CatalogPracticeResults results={row.practiceResults} />
+            </div> : <>
+              {(row.completed || row.progressLabel || row.scoreLabel) ? <Performance row={row} /> : <p className="tl-no-result"><UiText text="No completed attempt yet." /></p>}
+              {!row.completed && <CatalogPracticeResults results={row.practiceResults} />}
+            </>}
           {section === 'writing' && !/^(Complete academic|New full test)/.test(row.subtitle) && <p className="tl-card-subtitle">{row.subtitle}</p>}
           <div className="tl-card-actions">
             <button type="button" className={`tl-launch${row.completed || resume ? ' tl-dark' : ''}`} disabled={!row.available} onClick={() => launch(row)}>
@@ -172,10 +179,11 @@ function PremiumCatalog({ search, resetSearch, ...props }: Props & { search: str
               <UiText text={!row.available ? 'Coming soon' : resume ? 'Continue' : row.completed ? 'Retake' : 'Open'} /><ArrowRight size={20} aria-hidden="true" />
             </button>
             <button type="button" className="tl-card-secondary" disabled={!row.completed && !row.progressLabel && !row.practiceResults?.length} aria-label={`${uiCopy('Analyze')} ${row.title}`} title={uiCopy(row.completed || row.progressLabel || row.practiceResults?.length ? 'Analyze' : 'No completed attempt yet.')} onClick={() => navigate(`/ielts/analysis/${section}/${encodeURIComponent(row.id)}`, { state: { returnTo: location.pathname + location.search + location.hash, testTitle: row.title } })}><BarChart3 size={19} aria-hidden="true" /></button>
+            {resume && <DraftActions attempt={resume} />}
           </div>
         </article>
       })}
-    </div>
+    </div>}</ProgressiveCatalog>
     {!visible.length && <div className="tl-empty" role="status"><Search size={26} aria-hidden="true" /><p><UiText text="No tests found." /></p><button type="button" onClick={() => { setStatus('all'); setSavedOnly(false); props.onSearchChange(''); resetSearch() }}><UiText text="Reset filters" /></button></div>}
   </section>
 }

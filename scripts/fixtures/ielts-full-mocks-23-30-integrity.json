@@ -151,34 +151,36 @@
       "source": "https://murodkamilov.uz/listening/mkl005/",
       "answers": {
         "1": [
-          "independent country"
+          "Charlton"
         ],
         "2": [
-          "urban areas"
+          "115"
         ],
         "3": [
-          "social groups"
+          "cash"
         ],
         "4": [
-          "no contact"
+          "parking"
         ],
         "5": [
-          "yellow paint"
+          "music"
         ],
         "6": [
-          "river spirits"
+          "entry"
         ],
         "7": [
-          "terrifying masks"
+          "stage"
         ],
         "8": [
-          "tourists"
+          "code"
         ],
         "9": [
-          "government"
+          "floor",
+          "floors"
         ],
         "10": [
-          "replacement"
+          "decoration",
+          "decorations"
         ],
         "11": [
           "A"
@@ -275,9 +277,9 @@
       },
       "audio": [
         {
-          "filename": "test24-part1.mp3",
-          "sha256": "422ffe83c3f9cd78323a23cc99c8dfe1f02acb095facd2a2f6408bcdd75bc4f8",
-          "bytes": 1470072
+          "filename": "test24-part1-public-room.mp3",
+          "sha256": "b5c22feee5364b92282876d5593eb4880d1a594d9b810e86b4a6eee55156d90b",
+          "bytes": 7133446
         },
         {
           "filename": "test24-part2.mp3",
@@ -294,7 +296,12 @@
           "sha256": "af743e52d10943f2bf23948fc6478baab2cc51b1c135931c72c9889ad75b8cbe",
           "bytes": 2479173
         }
-      ]
+      ],
+      "part1Replacement": {
+        "source": "https://assets.cambridge.org/97813165/03881/excerpt/9781316503881_excerpt.pdf",
+        "audioSource": "https://www.izone.edu.vn/wp-content/uploads/2024/12/Audioscripts-Hiring-A-Public-Room.m4a",
+        "note": "Part 1 replaced with Cambridge IELTS 11 Test 1, Hiring a Public Room. Booking notes are faithfully adapted; Parts 2?4 retain their original recordings and IDs."
+      }
     },
     "25": {
       "source": "https://murodkamilov.uz/listening/mkl007/",
@@ -1432,6 +1439,18 @@
             "arms dealer"
           ],
           "reason": "Remove source variants that exceed the question word limit or repeat the article already supplied before the blank."
+        },
+        "39": {
+          "accepted": [
+            "A"
+          ],
+          "reason": "Previously verified original passage correction; retained by the reviewed source-evidence regression suite."
+        },
+        "40": {
+          "accepted": [
+            "D"
+          ],
+          "reason": "Previously verified original passage correction; retained by the reviewed source-evidence regression suite."
         }
       }
     },
@@ -1671,6 +1690,38 @@
         "38": "C",
         "39": "A",
         "40": "D"
+      },
+      "acceptedAnswerCorrections": {
+        "4": {
+          "accepted": [
+            "series of ridges"
+          ],
+          "reason": "Previously verified correction against the exact user-supplied original text; the current MK084 adapted edition is not authoritative for this paper."
+        },
+        "5": {
+          "accepted": [
+            "houses"
+          ],
+          "reason": "Previously verified correction against the exact user-supplied original text; the current MK084 adapted edition is not authoritative for this paper."
+        },
+        "6": {
+          "accepted": [
+            "A"
+          ],
+          "reason": "Previously verified correction against the exact user-supplied original text; the current MK084 adapted edition is not authoritative for this paper."
+        },
+        "12": {
+          "accepted": [
+            "FALSE"
+          ],
+          "reason": "Previously verified correction against the exact user-supplied original text; the current MK084 adapted edition is not authoritative for this paper."
+        },
+        "19": {
+          "accepted": [
+            "F"
+          ],
+          "reason": "Previously verified correction against the exact user-supplied original text; the current MK084 adapted edition is not authoritative for this paper."
+        }
       }
     },
     "29": {
@@ -1786,6 +1837,15 @@
         "38": "E",
         "39": "G",
         "40": "A"
+      },
+      "acceptedAnswerCorrections": {
+        "24": {
+          "accepted": [
+            "working environment"
+          ],
+          "reason": "The original passage and question require working environment; company-name alternatives are absent from the passage.",
+          "source": "https://mini-ielts.com/1373/view-solution/reading/we-have-star-performers"
+        }
       }
     }
   }

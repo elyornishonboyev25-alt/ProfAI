@@ -24,7 +24,7 @@ with sync_playwright() as p:
   page.wait_for_timeout(250)
   # Lazy catalogs can finish after the network becomes briefly idle. Wait for
   # their actual content so a loading screenshot cannot count as a page review.
-  page.wait_for_function("[...document.querySelectorAll('.arctic-penguin')].every(e=>e.getClientRects().length===0)",timeout=180000)
+  page.wait_for_function("[...document.querySelectorAll('.brand-page-loader')].every(e=>e.getClientRects().length===0)",timeout=180000)
   if route=='/ielts/tests':page.locator('.tl-card, .exam-catalog-card').first.wait_for(timeout=180000)
   if route=='/sat/mocks':page.locator('.ss-test-card').first.wait_for(timeout=180000)
   if page.locator('.companion-dialog').count():page.keyboard.press('Escape');page.wait_for_timeout(100)

@@ -4,7 +4,7 @@ import type { IELTSTest, Question, Section } from '../types/ieltsTypes'
 // IELTS Listening Full Test 2  (IELTSXpress practice recordings)
 //   Part 1 – Car Rental Inquiry               (Q1-10  note completion)
 //   Part 2 – Harvesting & Processing Cocoa     (Q11-16 flow chart, Q17-20 matching)
-//   Part 3 – Moa Dinosaur                      (Q21-26 multiple choice, Q27-30 matching)
+//   Part 3 – The Moa                           (Q21-26 multiple choice, Q27-30 matching)
 //   Part 4 – History of Time-measurement       (Q31-35 notes, Q36-40 table)
 // Audio + answer keys supplied by the user. Blanks accept "/"-separated variants.
 // =============================================================================
@@ -79,11 +79,11 @@ const cocoaTasteOptions = [
 ]
 
 const part2Questions: Question[] = [
-  q(11, 'note-completion', 'Chocolate beans are ___ and then bags are shipped.', 'harvested'),
+  q(11, 'note-completion', 'Cocoa beans are ___ and then bags are shipped.', 'harvested'),
   q(12, 'note-completion', 'Bags are then ___ and weighed by machines.', 'opened'),
-  q(13, 'note-completion', 'Next chocolate beans are ___ in a hopper.', 'cleaned'),
-  q(14, 'note-completion', 'Boiled chocolate beans are ___ and cracked.', 'expanded'),
-  q(15, 'note-completion', 'Roasted beans needs to be ___', 'cooled'),
+  q(13, 'note-completion', 'Next cocoa beans are ___ in a hopper.', 'cleaned'),
+  q(14, 'note-completion', 'Boiled cocoa beans are ___ and cracked.', 'expanded'),
+  q(15, 'note-completion', 'Roasted beans need to be ___', 'cooled'),
   q(16, 'note-completion', 'Roasted beans are ___ in the pocket.', 'sealed'),
   q(17, 'matching-information', 'First Crack', 'B', ['intense', 'mild', 'chocolaty', 'smoky']),
   q(18, 'matching-information', 'Green Beans', 'D', ['intense', 'mild', 'chocolaty', 'smoky']),
@@ -106,12 +106,12 @@ const part2: Section = {
         {
           kind: 'flow',
           boxes: [
-            { segments: ['Chocolate beans are ', { blank: 11, width: 'md' }, ' and then bags are shipped.'] },
+            { segments: ['Cocoa beans are ', { blank: 11, width: 'md' }, ' and then bags are shipped.'] },
             { segments: ['Bags are then ', { blank: 12, width: 'md' }, ' and weighed by machines.'] },
-            { segments: ['Next chocolate beans are ', { blank: 13, width: 'md' }, ' in a hopper.'] },
+            { segments: ['Next cocoa beans are ', { blank: 13, width: 'md' }, ' in a hopper.'] },
             { segments: ['After being roasted at a high temperature'] },
-            { segments: ['Boiled chocolate beans are ', { blank: 14, width: 'md' }, ' and cracked.'] },
-            { segments: ['Roasted beans needs to be ', { blank: 15, width: 'md' }] },
+            { segments: ['Boiled cocoa beans are ', { blank: 14, width: 'md' }, ' and cracked.'] },
+            { segments: ['Roasted beans need to be ', { blank: 15, width: 'md' }] },
             { segments: ['Roasted beans are ', { blank: 16, width: 'md' }, ' in the pocket.'] },
           ],
         },
@@ -188,7 +188,7 @@ const part3Questions: Question[] = [
 
 const part3: Section = {
   id: 'lt2-part3',
-  title: 'Moa Dinosaur',
+  title: 'The Moa',
   audioUrl: `${AUDIO_BASE}/test2-part3-moa-dinosaur.mp3`,
   partLabel: 'Part 3',
   partInstruction: 'Listen and answer questions 21 - 30.',

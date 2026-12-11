@@ -1,0 +1,318 @@
+{
+  "sectionId": "lt14-part1",
+  "title": "Getting a Job with an Airline",
+  "audioUrl": "/audio/ielts-listening/listening-full-test-14.mp3",
+  "audioSha256": "1477a38c2688f98884f47d04f756f16708eddcfcaf822fae9ffbb1852e94c572",
+  "source": {
+    "label": "IELTS Vol 4 · Test 9 · main speech and individual speaker turns checked against the original recording",
+    "url": "https://engnovate.com/ielts-listening-tests/ielts-vol-4-academic-listening-test-9/"
+  },
+  "status": "verified",
+  "turns": [
+    {
+      "speaker": "Greg",
+      "text": "Hello?",
+      "evidence": []
+    },
+    {
+      "speaker": "Ellie",
+      "text": "Oh, hello. This is Ellie Fisher. We were at school together.",
+      "evidence": []
+    },
+    {
+      "speaker": "Greg",
+      "text": "Oh, hi Ellie. How are you? What are you doing these days?",
+      "evidence": []
+    },
+    {
+      "speaker": "Ellie",
+      "text": "Well, actually, I'm looking for a job and I was wondering about applying to an airline. You know, looking after the passengers. And I heard you're doing something like that.",
+      "evidence": []
+    },
+    {
+      "speaker": "Greg",
+      "text": "Yeah, I'm working as a cabin crew attendant.",
+      "evidence": []
+    },
+    {
+      "speaker": "Ellie",
+      "text": "Right. So what does that involve?",
+      "evidence": []
+    },
+    {
+      "speaker": "Greg",
+      "text": "Well, you might have to give them the initial safety demonstration before take-off, for example. You've probably seen that when you've made a journey by air.",
+      "evidence": []
+    },
+    {
+      "speaker": "Ellie",
+      "text": "Actually, I've never flown. But I'd love to. That's why I'd like a job with an airline.",
+      "evidence": []
+    },
+    {
+      "speaker": "Greg",
+      "text": "Oh, right. And during the flight, you'd also be going round to see if anyone wants to buy anything.",
+      "evidence": []
+    },
+    {
+      "speaker": "Ellie",
+      "text": "So I'd be dealing with money.",
+      "evidence": [
+        {
+          "start": 3,
+          "end": 29,
+          "quote": "I'd be dealing with money.",
+          "questionIds": [
+            "lt14-q1"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Greg",
+      "text": "That's right. You'd be responsible for that. And then of course you'd be serving meals and snacks and things.",
+      "evidence": []
+    },
+    {
+      "speaker": "Ellie",
+      "text": "OK. So can anyone apply?",
+      "evidence": []
+    },
+    {
+      "speaker": "Greg",
+      "text": "Well, there are certain requirements. You must be at least 19 years old and there's also a minimum height. That's 168 centimetres. That's to make sure you can reach the higher cupboards in the plane.",
+      "evidence": [
+        {
+          "start": 107,
+          "end": 130,
+          "quote": "That's 168 centimetres.",
+          "questionIds": [
+            "lt14-q2"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Ellie",
+      "text": "Right. I'm 169 centimetres, I think. What about qualifications?",
+      "evidence": []
+    },
+    {
+      "speaker": "Greg",
+      "text": "You need to show that you have a good level of English, that's written and spoken, and also maths.",
+      "evidence": [
+        {
+          "start": 87,
+          "end": 97,
+          "quote": "also maths",
+          "questionIds": [
+            "lt14-q3"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Ellie",
+      "text": "OK. Well, I passed my exams in both those subjects, fortunately.",
+      "evidence": []
+    },
+    {
+      "speaker": "Greg",
+      "text": "And it's an advantage if you can speak another language, although for cabin crew it's not essential.",
+      "evidence": [
+        {
+          "start": 33,
+          "end": 55,
+          "quote": "speak another language",
+          "questionIds": [
+            "lt14-q4"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Ellie",
+      "text": "I can speak Spanish. I did that at school until I was 16.",
+      "evidence": []
+    },
+    {
+      "speaker": "Greg",
+      "text": "Excellent. That'll be very useful.",
+      "evidence": []
+    },
+    {
+      "speaker": "Ellie",
+      "text": "And I'm pretty fit. I don't have any medical problems.",
+      "evidence": []
+    },
+    {
+      "speaker": "Greg",
+      "text": "OK. Oh, and can you swim?",
+      "evidence": [
+        {
+          "start": 12,
+          "end": 25,
+          "quote": "can you swim?",
+          "questionIds": [
+            "lt14-q5"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Ellie",
+      "text": "Yes.",
+      "evidence": []
+    },
+    {
+      "speaker": "Greg",
+      "text": "Good, because that's another requirement.",
+      "evidence": []
+    },
+    {
+      "speaker": "Greg",
+      "text": "Now, if you're accepted, you'll get a six-week training course.",
+      "evidence": []
+    },
+    {
+      "speaker": "Ellie",
+      "text": "Right.",
+      "evidence": []
+    },
+    {
+      "speaker": "Greg",
+      "text": "So that'll cover all aspects of the job, all the basic things you need to know. And then some special things, like what action to take if a passenger suddenly has some sort of illness while you're in the air, for example.",
+      "evidence": [
+        {
+          "start": 163,
+          "end": 183,
+          "quote": "some sort of illness",
+          "questionIds": [
+            "lt14-q6"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Ellie",
+      "text": "Right. I suppose you can't always count on a doctor being on board.",
+      "evidence": []
+    },
+    {
+      "speaker": "Greg",
+      "text": "No. And then you'll have to do a lot of work during the training on becoming aware of the variety of cultures that your passengers may come from, and the implications of that.",
+      "evidence": [
+        {
+          "start": 86,
+          "end": 109,
+          "quote": "the variety of cultures",
+          "questionIds": [
+            "lt14-q7"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Ellie",
+      "text": "That's really interesting, actually. OK. Well, I'd definitely like to apply. Um, what airline do you actually work for?",
+      "evidence": []
+    },
+    {
+      "speaker": "Greg",
+      "text": "It's a small airline called Eurontas. That's E-U-R-O-N-T-A-S.",
+      "evidence": [
+        {
+          "start": 38,
+          "end": 61,
+          "quote": "That's E-U-R-O-N-T-A-S.",
+          "questionIds": [
+            "lt14-q8"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Ellie",
+      "text": "Is that N or M in the middle?",
+      "evidence": []
+    },
+    {
+      "speaker": "Greg",
+      "text": "N for November.",
+      "evidence": []
+    },
+    {
+      "speaker": "Ellie",
+      "text": "OK.",
+      "evidence": []
+    },
+    {
+      "speaker": "Greg",
+      "text": "They're good people to work for. Have a look at their website. You can download the application form from there.",
+      "evidence": []
+    },
+    {
+      "speaker": "Ellie",
+      "text": "Right. I don't have much in the way of experience, though.",
+      "evidence": []
+    },
+    {
+      "speaker": "Greg",
+      "text": "Well, what have you done since leaving school?",
+      "evidence": []
+    },
+    {
+      "speaker": "Ellie",
+      "text": "I worked in a supermarket for a bit, on the information desk. I was helping deal with queries from customers.",
+      "evidence": []
+    },
+    {
+      "speaker": "Greg",
+      "text": "OK, put that down. That's one of the most important aspects of the job, in fact.",
+      "evidence": []
+    },
+    {
+      "speaker": "Ellie",
+      "text": "Oh, right. And last year I also did some voluntary work as part of a team. Should I put that down, too?",
+      "evidence": [
+        {
+          "start": 41,
+          "end": 73,
+          "quote": "voluntary work as part of a team",
+          "questionIds": [
+            "lt14-q9"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Greg",
+      "text": "Of course. That's something else they'll be looking for, being able to work with others.",
+      "evidence": []
+    },
+    {
+      "speaker": "Ellie",
+      "text": "Right.",
+      "evidence": []
+    },
+    {
+      "speaker": "Greg",
+      "text": "And a lot of airlines expect you to pay for your own uniform, but the good thing about this airline is that they provide it for you.",
+      "evidence": [
+        {
+          "start": 108,
+          "end": 131,
+          "quote": "they provide it for you",
+          "questionIds": [
+            "lt14-q10"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Ellie",
+      "text": "Great. Well, thanks so much, Greg …",
+      "evidence": []
+    }
+  ]
+}

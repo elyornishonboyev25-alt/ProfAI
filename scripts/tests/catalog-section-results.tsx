@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict'
 import { getSATCatalogSectionResults } from '@/features/sat/catalogResults'
+import { getSATCatalogEntries } from '@/features/sat/catalogEntries'
 import { getSATSectionTest, getSATReviewTests } from '@/features/sat/catalog'
 import { createSATAttempt } from '@/features/sat/practiceTest4'
 import { saveSATAttempt, loadSATAttempt } from '@/features/sat/attemptStorage'
@@ -35,12 +36,30 @@ export async function run() {
     assert.equal(subjects.length,2)
     assert.deepEqual(subjects.map(item=>[item.section,item.score,item.total]),[['reading-writing',200,54],['math',200,44]])
     assert.equal(loadSATAttempt(getSATSectionTest(3).id),null,'subject practice never manufactures a full SAT attempt')
+    let entries=getSATCatalogEntries(3)
+    assert.deepEqual(entries.map(row=>[row.section,row.score,row.maximum]),[['reading-writing',200,800],['math',200,800]],'completed subjects replace the unused full mock card')
+    const fullPaper=getSATSectionTest(3)
+    const fullAttempt=createSATAttempt(fullPaper.id,fullPaper.modules,'exam');fullAttempt.status='submitted';fullAttempt.submittedAt=Date.now()-10000;saveSATAttempt(fullAttempt)
+    assert.equal(getSATCatalogEntries(3).some(row=>!row.section),false,'subject cards never mix their result with a historical full mock score')
+    assert.equal(loadSATAttempt(fullPaper.id)?.attemptId,fullAttempt.attemptId,'hiding the full card preserves its actual result')
+    const activeFull=createSATAttempt(fullPaper.id,fullPaper.modules,'exam');saveSATAttempt(activeFull)
+    entries=getSATCatalogEntries(3)
+    assert.equal(entries.length,2,'an empty full launch cannot displace actual subject results')
+    activeFull.answers[fullPaper.modules[0].questions[0].id]='A';saveSATAttempt(activeFull)
+    entries=getSATCatalogEntries(3)
+    assert.equal(entries.length,3,'a full mock with real answers remains resumable alongside subjects')
+    assert.equal(entries[0].active,true)
+    const newerFull={...fullAttempt,submittedAt:Date.now()+10000};saveSATAttempt(newerFull)
+    assert.equal(getSATCatalogEntries(3)[0].section,undefined,'a newer completed full mock replaces older subject work')
+    assert.equal(getSATCatalogEntries(3).length,1)
     const historical=getSATReviewTests().find(paper=>paper.mockId===3&&paper.id!==getSATSectionTest(3,'math').id&&paper.modules.length===2&&paper.modules.every(module=>module.section==='math'))!
     assert.ok(historical)
     const latest=createSATAttempt(historical.id,historical.modules,'practice');latest.status='submitted';latest.submittedAt=Date.now()+5000;saveSATAttempt(latest)
     assert.equal(getSATCatalogSectionResults(3).find(item=>item.section==='math')?.attempt.attemptId,latest.attemptId,'latest historical subject remains reviewable')
     useAuthStore.setState({user:{id:'different-owner'} as AuthUser})
     assert.equal(getSATCatalogSectionResults(3).length,0,'results cannot leak to another account')
+    assert.equal(getSATCatalogEntries(3).length,1)
+    assert.equal(getSATCatalogEntries(3)[0].completed,false,'subject card status belongs to its account')
     console.log('PASS: latest IELTS part results, preserved full bands, individual Writing task bands, SAT /800 subjects and historical review, without fabricated full totals or cross-account results')
   } finally { useAuthStore.setState({user:null});localStorage.clear() }
 }

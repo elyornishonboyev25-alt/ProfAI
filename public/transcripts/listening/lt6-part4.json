@@ -1,0 +1,99 @@
+{
+  "sectionId": "lt6-part4",
+  "title": "Research in Child Psychology",
+  "audioUrl": "/audio/ielts-listening/listening-full-test-6.mp3",
+  "audioSha256": "07825505e2f268e8b44bff29f90c4b45e24ed1a525919e9836af9cb109c7f24a",
+  "source": {
+    "label": "IELTS Vol 8 · Test 8 · audioscript and speaker turns checked against the original recording",
+    "url": "https://engnovate.com/ielts-listening-tests/ielts-vol-8-academic-listening-test-8/"
+  },
+  "status": "verified",
+  "turns": [
+    {
+      "speaker": "Lecturer",
+      "text": "Good afternoon.\n\nThe subject of my lecture today is child psychology. I'm going to talk about research in that area, how it has changed in recent years, and how it's likely to develop in future. First of all, there's the way we look at the subject of child psychology itself.\n\nTraditionally, we used to talk about three different aspects of a child's development. Social development, that's how the child relates to other people. Cognitive development, how a child reasons or explains things to himself.\n\nAnd emotional development, how the child feels about people and things and events in the world around him. And those three areas were kept very separate, and different psychologists used to work in different areas. But what you have now is the growing realisation that you can't draw those hard and fast boundaries.\n\nThe three aspects are all seen to be connected. So that's the first thing. Another thing.\n\nIn the past, people tended to study behaviour in artificial contexts. Take, for example, the type of behaviour referred to as learning. Traditionally, it was investigated by studying how animals behave in laboratories.\n\nBut now, thanks to psychologists like Vygotsky, there's a growing realisation that you can't isolate things that happen during childhood. Behaviour is very much influenced by the child's background, and by the particular situation that he or she is in at the moment. Is he with peers? Is he with teachers? Is he with parents? And so on.\n\nAnother far-reaching change that has taken place within the last 20 or 30 years concerns the way children themselves are regarded. Formerly, the developing child was regarded as passive, as merely reacting to outside stimulation. Let's take the parent-child relationship.\n\nThis was seen as something that parents did to children. And if something then went wrong, then you blame the parents. But this is a view that simply can't be upheld, because we know now that there are no simple, straightforward correlations between the early influences on a child and its personality.\n\nThe reason being that our genes also play a part. And this brings me to the next point. In the past, ideas were very much influenced by the child psychologist, Piaget.\n\nPiaget was very insistent that for the first 5 or 6 years, all children are self-centred. He meant that they project their own feelings and thoughts onto other people. But recently, people have started to listen to other views.\n\nFor example, the American psychologist Harriet Rheingold said all along that we must listen to young children and the way they talk, and observe them in all sorts of social situations with an open mind. And she gave examples which illustrate children's awareness of other people very clearly. They are not just thinking of themselves all the time.\n\nAnd other psychologists have taken up that suggestion. And yes, we have no end of examples now. Then there's another area where things have changed.\n\nIn the past, we psychologists had a rather lazy attitude towards culture. It was a factor that we just ignored. If we wanted to study children, we just popped round the corner and got hold of the nearest, most available group of children, and then assumed that what we observed applied to children right across the world.\n\nLet's take one example. The importance of stimulation during the first few weeks of life. It was generally thought that if babies are not sung to, talked to, taken out for walks, shown objects, played with, and so on, then their development was going to be held back.\n\nBut a study in Guatemala showed that this is not the case, at least not in all contexts. It is the custom for mothers in one area of that country to keep their babies in the house during the first year. They never take them out, and they don't encourage visitors or noise.\n\nIn other words, they actually prevent them from being exposed to the outside world. I won't go into the reasons for this, but the point is that these babies develop into perfectly normal, healthy, intelligent, bright, and active children. And what happens in that first year or so of life apparently has absolutely no negative implications for later development.\n\nSo we have to be very careful about the extent to which we make assumptions that everything that we see under our own noses is necessarily universal. So those are some of the changes that have taken place in psychology in recent years. But what about the future? There's already been some very interesting work, which suggests that learning is possible even at the prenatal stage.\n\nThe most obvious example is the infant's ability to recognise voices. It's been shown that the moment a child is born, and as soon as one can possibly test it, it is already capable of differentiating the mother's voice from that of another female stranger.\n\nAnd there's simply no explanation other than that the child has acquired this knowledge in the womb. So if I'm asked what's likely to attract a lot of interesting work in future, I'd say it's this combination.",
+      "evidence": [
+        {
+          "start": 822,
+          "end": 869,
+          "quote": "The three aspects are all seen to be connected.",
+          "questionIds": [
+            "lt6-q31"
+          ]
+        },
+        {
+          "start": 1002,
+          "end": 1047,
+          "quote": "the type of behaviour referred to as learning",
+          "questionIds": [
+            "lt6-q32"
+          ]
+        },
+        {
+          "start": 1100,
+          "end": 1130,
+          "quote": "animals behave in laboratories",
+          "questionIds": [
+            "lt6-q33"
+          ]
+        },
+        {
+          "start": 1294,
+          "end": 1330,
+          "quote": "influenced by the child's background",
+          "questionIds": [
+            "lt6-q34"
+          ]
+        },
+        {
+          "start": 1612,
+          "end": 1656,
+          "quote": "the developing child was regarded as passive",
+          "questionIds": [
+            "lt6-q35"
+          ]
+        },
+        {
+          "start": 1946,
+          "end": 2045,
+          "quote": "no simple, straightforward correlations between the early influences on a child and its personality",
+          "questionIds": [
+            "lt6-q36"
+          ]
+        },
+        {
+          "start": 2276,
+          "end": 2305,
+          "quote": "all children are self-centred",
+          "questionIds": [
+            "lt6-q37"
+          ]
+        },
+        {
+          "start": 3292,
+          "end": 3357,
+          "quote": "The importance of stimulation during the first few weeks of life.",
+          "questionIds": [
+            "lt6-q38"
+          ]
+        },
+        {
+          "start": 3686,
+          "end": 3738,
+          "quote": "keep their babies in the house during the first year",
+          "questionIds": [
+            "lt6-q39"
+          ]
+        },
+        {
+          "start": 4507,
+          "end": 4554,
+          "quote": "learning is possible even at the prenatal stage",
+          "questionIds": [
+            "lt6-q40"
+          ]
+        }
+      ]
+    }
+  ]
+}

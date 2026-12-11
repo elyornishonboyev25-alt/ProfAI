@@ -1,0 +1,363 @@
+{
+  "sectionId": "lt10-part1",
+  "title": "Poppy Reserve",
+  "audioUrl": "/audio/ielts-listening/listening-full-test-10-ordered.mp3",
+  "audioSha256": "99847468fb11993e8bf68d7895a570c97a10ee3dd56877eb26138238dd60eada",
+  "source": {
+    "label": "Original speech checked; encoded audio frames restored to Part 1–4 order",
+    "url": "https://engnovate.com/ielts-listening-tests/ielts-vol-9-academic-listening-test-2/"
+  },
+  "status": "verified",
+  "turns": [
+    {
+      "speaker": "Ranger",
+      "text": "Almond Valley Poppy Reserve, may I help you?",
+      "evidence": []
+    },
+    {
+      "speaker": "Caller",
+      "text": "Is the Nature Reserve open now?",
+      "evidence": []
+    },
+    {
+      "speaker": "Ranger",
+      "text": "Yes, we are actually open all year, although this is the best time of year to see the wildflowers.",
+      "evidence": []
+    },
+    {
+      "speaker": "Caller",
+      "text": "Are the poppies blooming yet?",
+      "evidence": []
+    },
+    {
+      "speaker": "Ranger",
+      "text": "Absolutely. They started to bloom last week and are already beautiful, but they should peak and be in full bloom at the end of the month.",
+      "evidence": [
+        {
+          "start": 113,
+          "end": 136,
+          "quote": "at the end of the month",
+          "questionIds": [
+            "lt10-q1"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Caller",
+      "text": "Oh, I was planning on coming at the end of this week.",
+      "evidence": []
+    },
+    {
+      "speaker": "Caller",
+      "text": "Is that too early?",
+      "evidence": []
+    },
+    {
+      "speaker": "Ranger",
+      "text": "No, not at all. The hills are already covered with orange poppies.",
+      "evidence": [
+        {
+          "start": 38,
+          "end": 65,
+          "quote": "covered with orange poppies",
+          "questionIds": [
+            "lt10-q2"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Caller",
+      "text": "I thought poppies were red.",
+      "evidence": []
+    },
+    {
+      "speaker": "Ranger",
+      "text": "Not in California. I've never seen a red poppy here.",
+      "evidence": []
+    },
+    {
+      "speaker": "Caller",
+      "text": "The poppy reserve is in Ocean County, right?",
+      "evidence": []
+    },
+    {
+      "speaker": "Ranger",
+      "text": "Right.",
+      "evidence": []
+    },
+    {
+      "speaker": "Ranger",
+      "text": "From Lakeside, you'll need to drive about an hour east.",
+      "evidence": [
+        {
+          "start": 30,
+          "end": 54,
+          "quote": "drive about an hour east",
+          "questionIds": [
+            "lt10-q3"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Caller",
+      "text": "What time does the reserve open?",
+      "evidence": []
+    },
+    {
+      "speaker": "Ranger",
+      "text": "The reserve is open from sunrise to sunset. It's best to come early in the morning to beat the crowds, but for the best photography, you might want to consider a mid-afternoon visit on a weekday.",
+      "evidence": []
+    },
+    {
+      "speaker": "Caller",
+      "text": "I heard that there are a lot of rattlesnakes in the desert. Is it dangerous to walk about?",
+      "evidence": []
+    },
+    {
+      "speaker": "Ranger",
+      "text": "Most wildlife is quite safe. There are very few people bitten by rattlesnakes, so we do recommend wearing trousers just to be on the safe side.",
+      "evidence": [
+        {
+          "start": 88,
+          "end": 114,
+          "quote": "recommend wearing trousers",
+          "questionIds": [
+            "lt10-q4"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Caller",
+      "text": "All right. I was hoping that I might have the chance to see some wildlife too. Oh, how much is the admission to the reserve?",
+      "evidence": []
+    },
+    {
+      "speaker": "Ranger",
+      "text": "It's $5.",
+      "evidence": []
+    },
+    {
+      "speaker": "Caller",
+      "text": "Can I use my National Park Pass to enter the reserve?",
+      "evidence": []
+    },
+    {
+      "speaker": "Ranger",
+      "text": "Unfortunately not, since it is a state park, not a national park.",
+      "evidence": [
+        {
+          "start": 25,
+          "end": 43,
+          "quote": "it is a state park",
+          "questionIds": [
+            "lt10-q5"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Caller",
+      "text": "All right. I heard from a friend that there is a nature tour available.",
+      "evidence": []
+    },
+    {
+      "speaker": "Caller",
+      "text": "Can you tell me about it?",
+      "evidence": []
+    },
+    {
+      "speaker": "Ranger",
+      "text": "Certainly, but can you excuse me just a sec? I'll be right back.",
+      "evidence": []
+    },
+    {
+      "speaker": "Caller",
+      "text": "Okay.",
+      "evidence": []
+    },
+    {
+      "speaker": "Ranger",
+      "text": "Hello?",
+      "evidence": []
+    },
+    {
+      "speaker": "Caller",
+      "text": "Yes, I'm still here.",
+      "evidence": []
+    },
+    {
+      "speaker": "Ranger",
+      "text": "Now, you are interested in the nature tours, right?",
+      "evidence": []
+    },
+    {
+      "speaker": "Caller",
+      "text": "Oh, there's more than one?",
+      "evidence": []
+    },
+    {
+      "speaker": "Ranger",
+      "text": "Yes.",
+      "evidence": []
+    },
+    {
+      "speaker": "Ranger",
+      "text": "We have the general tour, which is the one your friend may have taken, but we also have two more specialised tours. Starting at 7.30 a.m. is our general tour. That's early for some people, I know.",
+      "evidence": [
+        {
+          "start": 141,
+          "end": 157,
+          "quote": "our general tour",
+          "questionIds": [
+            "lt10-q6"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Ranger",
+      "text": "It's offered every hour too. But it's a great time, and it only lasts 30 minutes.",
+      "evidence": []
+    },
+    {
+      "speaker": "Caller",
+      "text": "Is that the tour that takes you to the vista points?",
+      "evidence": []
+    },
+    {
+      "speaker": "Ranger",
+      "text": "Yes, that is one of the highlights, along with a film introducing the park and the museum.",
+      "evidence": [
+        {
+          "start": 66,
+          "end": 89,
+          "quote": "the park and the museum",
+          "questionIds": [
+            "lt10-q7"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Ranger",
+      "text": "You're welcome to tour the museum at your leisure. It's a great tour for those who just want to take panoramic pictures with automatic cameras.",
+      "evidence": []
+    },
+    {
+      "speaker": "Caller",
+      "text": "Well, if I come all that way, I'd like to have a more detailed tour.",
+      "evidence": []
+    },
+    {
+      "speaker": "Ranger",
+      "text": "Then you are in luck, because we have a wonderful wildflower tour every two hours from 8 a.m. It lasts one hour, and the volunteer will give you information about many of the flowers on the reserve.",
+      "evidence": [
+        {
+          "start": 94,
+          "end": 111,
+          "quote": "It lasts one hour",
+          "questionIds": [
+            "lt10-q8"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Caller",
+      "text": "Besides the poppies, will cream cups be in bloom?",
+      "evidence": []
+    },
+    {
+      "speaker": "Ranger",
+      "text": "Yes, and you will see lots of sage too. We have a volunteer who is really good at giving tips on close-up photography.",
+      "evidence": []
+    },
+    {
+      "speaker": "Caller",
+      "text": "You mentioned another tour.",
+      "evidence": []
+    },
+    {
+      "speaker": "Ranger",
+      "text": "Yes, the last one is the wildlife tour, but it is offered at very limited times.",
+      "evidence": []
+    },
+    {
+      "speaker": "Caller",
+      "text": "Is that because most of the wildlife is nocturnal?",
+      "evidence": []
+    },
+    {
+      "speaker": "Ranger",
+      "text": "Yes, so we offer this tour only two times, 5.30 a.m. or 7 p.m.",
+      "evidence": [
+        {
+          "start": 43,
+          "end": 62,
+          "quote": "5.30 a.m. or 7 p.m.",
+          "questionIds": [
+            "lt10-q9"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Caller",
+      "text": "Wow, that early? But don't the snakes and lizards like the sun?",
+      "evidence": []
+    },
+    {
+      "speaker": "Ranger",
+      "text": "Right.",
+      "evidence": []
+    },
+    {
+      "speaker": "Ranger",
+      "text": "First, let me say it takes about an hour and a half, but you will have the opportunity to see other animals, like coyotes, quail, and roadrunners. You have to get here before the crowds arrive or after most of them leave.",
+      "evidence": []
+    },
+    {
+      "speaker": "Caller",
+      "text": "Well, that makes sense.",
+      "evidence": []
+    },
+    {
+      "speaker": "Caller",
+      "text": "Does it require a lot of walking?",
+      "evidence": []
+    },
+    {
+      "speaker": "Ranger",
+      "text": "More like a lot of standing, but most of the time you will be at one or two locations, so we recommend bringing a tripod and zoom lens if you want to take pictures.",
+      "evidence": [
+        {
+          "start": 112,
+          "end": 134,
+          "quote": "a tripod and zoom lens",
+          "questionIds": [
+            "lt10-q10"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Caller",
+      "text": "Well, thank you very much. You've been extremely helpful and informative.",
+      "evidence": []
+    },
+    {
+      "speaker": "Ranger",
+      "text": "You're welcome. Glad I could be of service. Goodbye.",
+      "evidence": []
+    },
+    {
+      "speaker": "Caller",
+      "text": "Goodbye.",
+      "evidence": []
+    }
+  ]
+}

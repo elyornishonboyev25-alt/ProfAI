@@ -1,0 +1,268 @@
+{
+  "sectionId": "lt7-part3",
+  "title": "Work Experience Programme",
+  "audioUrl": "/audio/ielts-listening/listening-full-test-7.mp3",
+  "audioSha256": "ccce06dcb6c656465cc6aad980f22a9b037e8c29045400207f5260bf4ab4b5dc",
+  "source": {
+    "label": "Family Presents / Work Experience Programme · audioscript checked against the original recording",
+    "url": "https://mockonline.uz/listening/797a9a2f-4706-48a1-896c-64d31e288b68"
+  },
+  "status": "verified",
+  "turns": [
+    {
+      "speaker": "Emma",
+      "text": "Hi John, you wanted some advice about the work experience programme?",
+      "evidence": []
+    },
+    {
+      "speaker": "John",
+      "text": "Yeah, I wanted to check I've understood what I'm supposed to do.",
+      "evidence": []
+    },
+    {
+      "speaker": "Emma",
+      "text": "Sure.",
+      "evidence": []
+    },
+    {
+      "speaker": "John",
+      "text": "For a start, we have to work for a company in the holidays between the first and second year, and again between the second and third year, right?",
+      "evidence": []
+    },
+    {
+      "speaker": "Emma",
+      "text": "Yes, usually you do around 50 days with two different employers, like 100 days in total.",
+      "evidence": []
+    },
+    {
+      "speaker": "John",
+      "text": "I see. You know, there's one aspect of the work experience programme I'm unhappy with. I mean, considering we have to attend a preparation course for it, and that it's a big investment in terms of time...",
+      "evidence": []
+    },
+    {
+      "speaker": "Emma",
+      "text": "What's the problem?",
+      "evidence": []
+    },
+    {
+      "speaker": "John",
+      "text": "Just the fact that no matter how well we perform on the programme, it makes no difference whatsoever to our final grade for our degree. It goes unrecognised.",
+      "evidence": [
+        {
+          "start": 67,
+          "end": 134,
+          "quote": "it makes no difference whatsoever to our final grade for our degree",
+          "questionIds": [
+            "lt7-q21"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Emma",
+      "text": "I know, but there are lots of advantages too. Anyway, when does your preparation course for the work experience start?",
+      "evidence": []
+    },
+    {
+      "speaker": "John",
+      "text": "Soon. We're starting with a session on interview technique. How to respond to questions, that stuff.",
+      "evidence": []
+    },
+    {
+      "speaker": "Emma",
+      "text": "That can be useful, but I remember we had to make up a list of things we wanted to achieve during the time with the employer. That was a bit pointless.",
+      "evidence": [
+        {
+          "start": 35,
+          "end": 151,
+          "quote": "we had to make up a list of things we wanted to achieve during the time with the employer. That was a bit pointless.",
+          "questionIds": [
+            "lt7-q22"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "John",
+      "text": "My thoughts exactly. You can't decide on your aims until you've started work for real.",
+      "evidence": []
+    },
+    {
+      "speaker": "Emma",
+      "text": "The tutor will give you some good advice about presenting your resume though, So don't miss that session.",
+      "evidence": []
+    },
+    {
+      "speaker": "John",
+      "text": "When the work experience starts for real, it would be great if I could actually do a bit of software design.",
+      "evidence": []
+    },
+    {
+      "speaker": "Emma",
+      "text": "That's highly unlikely on a work experience course. You'll be doing more basic things than that, but they might start you off on the IT help desk. That's often where they need extra people. But then you'll move on to work in areas that suit your field of study. I mean, whatever you focused on this year at college, you need to be able to put it into practice during work experience. There has to be a match.",
+      "evidence": [
+        {
+          "start": 270,
+          "end": 382,
+          "quote": "whatever you focused on this year at college, you need to be able to put it into practice during work experience",
+          "questionIds": [
+            "lt7-q23"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "John",
+      "text": "And then we do work experience again after we finish our second year, right? I saw somewhere you can expect to earn between $20 to $25 per hour. I suppose that's roughly what recent graduates get.",
+      "evidence": []
+    },
+    {
+      "speaker": "Emma",
+      "text": "Yes, not bad.",
+      "evidence": []
+    },
+    {
+      "speaker": "John",
+      "text": "But I also read employers don't necessarily have to pay you anything. Because you're not technically a real employee when you're doing work experience.",
+      "evidence": [
+        {
+          "start": 16,
+          "end": 68,
+          "quote": "employers don't necessarily have to pay you anything",
+          "questionIds": [
+            "lt7-q24"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Emma",
+      "text": "Correct, but I haven't heard of that happening to anyone.",
+      "evidence": []
+    },
+    {
+      "speaker": "John",
+      "text": "Unless you do IT work for some kind of volunteer organisation. I'd like to do that kind of thing, but not with my financial situation. Right.",
+      "evidence": []
+    },
+    {
+      "speaker": "John",
+      "text": "Okay, and once I've decided which company I want to do my work experience with, what's the process? Do I have to fill a form out first? saying why I'd be interested to work for the company and what kind of qualifications I have?",
+      "evidence": [
+        {
+          "start": 113,
+          "end": 228,
+          "quote": "fill a form out first? saying why I'd be interested to work for the company and what kind of qualifications I have?",
+          "questionIds": [
+            "lt7-q25"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Emma",
+      "text": "Yes, you can ask your tutor for a standard one to use, or download one off the department's website.",
+      "evidence": []
+    },
+    {
+      "speaker": "John",
+      "text": "OK, then after that, do I have to sign something with the employer, like something that guarantees I'll be given the work over a specific period of time?",
+      "evidence": []
+    },
+    {
+      "speaker": "Emma",
+      "text": "Actually, the next stage is you checking with the college that the kind of work you're applying for is appropriate, so you'll need to send them a brief outline of what your responsibilities will be.",
+      "evidence": [
+        {
+          "start": 144,
+          "end": 197,
+          "quote": "a brief outline of what your responsibilities will be",
+          "questionIds": [
+            "lt7-q26"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "John",
+      "text": "Alright.",
+      "evidence": []
+    },
+    {
+      "speaker": "Emma",
+      "text": "And then, if the college approves, they'll speak to the company and get the name and email address of the managers that'll be in charge of you.",
+      "evidence": [
+        {
+          "start": 72,
+          "end": 142,
+          "quote": "the name and email address of the managers that'll be in charge of you",
+          "questionIds": [
+            "lt7-q27"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "John",
+      "text": "Okay. So, after that, is there some kind of interview?",
+      "evidence": []
+    },
+    {
+      "speaker": "Emma",
+      "text": "No, but the company are legally responsible for you. And they don't want you getting hurt by any equipment, so they'll set up a meeting.",
+      "evidence": []
+    },
+    {
+      "speaker": "John",
+      "text": "So we can talk about accident prevention and that kind of thing.",
+      "evidence": [
+        {
+          "start": 10,
+          "end": 63,
+          "quote": "talk about accident prevention and that kind of thing",
+          "questionIds": [
+            "lt7-q28"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Emma",
+      "text": "Exactly. And once you've started, remember to keep writing down what you had to do every day. Be detailed so you can show which skills you developed.",
+      "evidence": [
+        {
+          "start": 46,
+          "end": 92,
+          "quote": "keep writing down what you had to do every day",
+          "questionIds": [
+            "lt7-q29"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "John",
+      "text": "Right, and at what point might I receive a payment?",
+      "evidence": []
+    },
+    {
+      "speaker": "Emma",
+      "text": "Not sure, but once it's over the college sends the employer a form which they can choose to fill out or not about how well you did and what they recommend you focus on next time.",
+      "evidence": [
+        {
+          "start": 29,
+          "end": 130,
+          "quote": "the college sends the employer a form which they can choose to fill out or not about how well you did",
+          "questionIds": [
+            "lt7-q30"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "John",
+      "text": "Do the tutors actually …",
+      "evidence": []
+    }
+  ]
+}

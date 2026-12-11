@@ -1,0 +1,283 @@
+{
+  "sectionId": "lt8-part1",
+  "title": "Music Alive Agency",
+  "audioUrl": "/audio/ielts-listening/listening-full-test-8.mp3",
+  "audioSha256": "174d68b760dd40c96ac1d7a7be3b67ce54612d2544aa42ec7abc306bd0748ce4",
+  "source": {
+    "label": "IELTS Vol 1 · Test 4 · audioscript and map directions checked against the original recording",
+    "url": "https://engnovate.com/ielts-listening-tests/ielts-vol-1-academic-listening-test-4/"
+  },
+  "status": "verified",
+  "turns": [
+    {
+      "speaker": "Jim",
+      "text": "Hello. Music Alive. How can I help you?",
+      "evidence": []
+    },
+    {
+      "speaker": "Caller",
+      "text": "Hi. I've just moved to the area and I saw your advert. I wanted to find out about your services.",
+      "evidence": []
+    },
+    {
+      "speaker": "Jim",
+      "text": "Sure. What would you like to know?",
+      "evidence": []
+    },
+    {
+      "speaker": "Caller",
+      "text": "Well, I've got a number of questions, if that's okay. Have you got a few minutes?",
+      "evidence": []
+    },
+    {
+      "speaker": "Jim",
+      "text": "Of course.",
+      "evidence": []
+    },
+    {
+      "speaker": "Caller",
+      "text": "Can I make a note of your name?",
+      "evidence": []
+    },
+    {
+      "speaker": "Jim",
+      "text": "Yes. I'm Jim. Jim Granley.",
+      "evidence": []
+    },
+    {
+      "speaker": "Caller",
+      "text": "Thanks. And do you represent every type of musician? Can you tell me a bit about that?",
+      "evidence": []
+    },
+    {
+      "speaker": "Jim",
+      "text": "Well, we're basically a networking agency for musicians. But we don't actually find you work. We have all our members on our database, the type of music they play. And also, we can put people in touch if they want to form a band, for example.",
+      "evidence": [
+        {
+          "start": 102,
+          "end": 133,
+          "quote": "all our members on our database",
+          "questionIds": [
+            "lt8-q1"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Caller",
+      "text": "Is there a lot of live music here?",
+      "evidence": []
+    },
+    {
+      "speaker": "Jim",
+      "text": "Yes. And venues contact us when they need musicians, etc. We deal with modern music, especially rock, which is what most people seem to enjoy around here. But we do also represent some jazz musicians. We don't accept classical music, I'm afraid.",
+      "evidence": [
+        {
+          "start": 85,
+          "end": 100,
+          "quote": "especially rock",
+          "questionIds": [
+            "lt8-q2"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Caller",
+      "text": "No, that's fine.",
+      "evidence": []
+    },
+    {
+      "speaker": "Jim",
+      "text": "What do you play?",
+      "evidence": []
+    },
+    {
+      "speaker": "Caller",
+      "text": "Guitar and violin and a bit of flute. As I'm new here, I thought you could help me get in touch with people.",
+      "evidence": []
+    },
+    {
+      "speaker": "Jim",
+      "text": "I see. Sure. We actually have a newsletter I could send you that would give you a good idea of what we do and how you can benefit from joining. The latest one came out this week. Would you like me to send you a copy?",
+      "evidence": []
+    },
+    {
+      "speaker": "Caller",
+      "text": "That would be great. Is it weekly?",
+      "evidence": []
+    },
+    {
+      "speaker": "Jim",
+      "text": "No. Every month. Weekly would be too much work, I think.",
+      "evidence": [
+        {
+          "start": 4,
+          "end": 16,
+          "quote": "Every month.",
+          "questionIds": [
+            "lt8-q3"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Caller",
+      "text": "Right. And what are the costs for joining? And becoming a member. Is it expensive? I'm on a tight budget.",
+      "evidence": []
+    },
+    {
+      "speaker": "Jim",
+      "text": "You and every other musician in the region? No. We do everything to keep costs down because we know what it's like. We're pretty much all musicians ourselves too. So to join is just £35, and that's a one-off payment. Oh, actually, that's the discounted rate for young musicians under 18s. The standard rate is £45.",
+      "evidence": [
+        {
+          "start": 289,
+          "end": 314,
+          "quote": "The standard rate is £45.",
+          "questionIds": [
+            "lt8-q4"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Caller",
+      "text": "Unfortunately, I'm over 18. And how about joining? Can I join when I want, now, for example? Or do you have a limit on numbers?",
+      "evidence": []
+    },
+    {
+      "speaker": "Jim",
+      "text": "No. You can join any time. We don't have a limit on the number of members we can have. The more the merrier. In fact, our membership has gone up recently from 700 to 750.",
+      "evidence": [
+        {
+          "start": 154,
+          "end": 169,
+          "quote": "from 700 to 750",
+          "questionIds": [
+            "lt8-q5"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Caller",
+      "text": "That's good. And your ad says you also have facilities there that musicians can use. Can you explain a bit about that?",
+      "evidence": []
+    },
+    {
+      "speaker": "Jim",
+      "text": "Sure. Well, it's not huge, but we do have a couple of rooms where you can rehearse. They're soundproof. And we've just opened a studio, a small one, and it's already proving popular with bands that want to send demo tapes to venues and record labels.",
+      "evidence": [
+        {
+          "start": 108,
+          "end": 134,
+          "quote": "we've just opened a studio",
+          "questionIds": [
+            "lt8-q6"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Caller",
+      "text": "Wow, that sounds brilliant. And is that free? I guess not.",
+      "evidence": []
+    },
+    {
+      "speaker": "Jim",
+      "text": "No, that's extra. But we do have some free services. For example, we can offer legal advice if you need it for contracts and things like that. Pretty useful stuff, you know.",
+      "evidence": [
+        {
+          "start": 66,
+          "end": 91,
+          "quote": "we can offer legal advice",
+          "questionIds": [
+            "lt8-q7"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Caller",
+      "text": "Great. So if I'm interested, what's the next step? How do I become a member?",
+      "evidence": []
+    },
+    {
+      "speaker": "Jim",
+      "text": "Well, simple, really. Just send us a letter with your contact details and a recording made within the last couple of months. That'll give other members an idea of what you play.",
+      "evidence": [
+        {
+          "start": 74,
+          "end": 123,
+          "quote": "a recording made within the last couple of months",
+          "questionIds": [
+            "lt8-q8"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Caller",
+      "text": "And where are you based?",
+      "evidence": []
+    },
+    {
+      "speaker": "Jim",
+      "text": "We're at 707 Kippax Street, Marbury.",
+      "evidence": []
+    },
+    {
+      "speaker": "Caller",
+      "text": "How do you spell Kippax?",
+      "evidence": []
+    },
+    {
+      "speaker": "Jim",
+      "text": "It's K-I-double P-A-X.",
+      "evidence": [
+        {
+          "start": 0,
+          "end": 22,
+          "quote": "It's K-I-double P-A-X.",
+          "questionIds": [
+            "lt8-q9"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Caller",
+      "text": "And is there an email address?",
+      "evidence": []
+    },
+    {
+      "speaker": "Jim",
+      "text": "Yes. It's music dot talent at B S U dot co dot U K.",
+      "evidence": [
+        {
+          "start": 10,
+          "end": 50,
+          "quote": "music dot talent at B S U dot co dot U K",
+          "questionIds": [
+            "lt8-q10"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Caller",
+      "text": "Talent as in the word?",
+      "evidence": []
+    },
+    {
+      "speaker": "Jim",
+      "text": "Yes.",
+      "evidence": []
+    },
+    {
+      "speaker": "Caller",
+      "text": "Right. Just one last thing.",
+      "evidence": []
+    }
+  ]
+}

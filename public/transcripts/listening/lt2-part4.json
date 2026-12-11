@@ -1,0 +1,99 @@
+{
+  "sectionId": "lt2-part4",
+  "title": "History of Time-measurement",
+  "audioUrl": "/audio/ielts-listening/test2-part4-time-measurement.mp3",
+  "audioSha256": "ba6feb8ba511fb27f0be5f8b87b4b2e9637fde274b201595cc6957ba14eb0a5b",
+  "source": {
+    "label": "IELTS Recent Actual Tests 4 · Test 4 · audioscript checked against the original recording",
+    "url": "https://engnovate.com/ielts-listening-tests/ielts-recent-actual-test-4-academic-listening-test-4/"
+  },
+  "status": "verified",
+  "turns": [
+    {
+      "speaker": "Lecturer",
+      "text": "Good morning, everyone. Today, I'm going to talk about the research project I've been involved in on time measurement.\n\nDo you know how time is measured? Consider how we measure length, and how with time we encounter a difficulty. Before we could grasp it, it would slip through our fingers. In fact, as we can see, we are forced to have the recourse to measure something else—the movement of something in space, or a set of movements in space. All the methods that have been employed so far really measure time by a motion in space. The measurement of time is no easy matter; a scientific unit only arrived at after much thought and reflection.\n\nAs the most primitive form of measurement, the sun seems to be natural. Ever since man first noticed the regular movements of the sun and stars, we have wondered about the passage of time. Prehistoric people first recorded time according to the sun's position. To start off, let us take noon, which is when the sun is on the meridian at the highest point of its course across the heavens, and when it casts the shortest shadow. But this measurement, which was regarded as a major one in ancient times, was less important than the natural events that occurred.\n\nThe earliest natural events that had been recognised were in the heavens, but during the course of the year there were many other events that indicated significant changes in the environment. Seasonal winds and rains, the flooding of rivers, the flowering of trees and plants, and the breeding cycles or migration of animals, all led to natural divisions of the year, and further observation and local customs led to the recognition of the seasons.\n\nYears later, precise measurements were invented, because the passage of time was extremely important for astronomers and priests who were responsible for determining the exact hour for daily rituals and for important religious festivals. Apart from the connection with religion, accurate time measurement was also related to the government, since they divided the day or the night into different periods in order to regulate work and various events.\n\nFor thousands of years, devices have been used to measure and keep track of time. The current sexagesimal system of time measurement, dates back to approximately 2000 BCE from the Sumerians. It was found that the earliest ancient time keepers were mainly invented and used in Mesopotamia, where the water clock was introduced from, as well as in North Africa, especially in the area of ancient Egypt.\n\nSo now, I'd like to introduce you to some of the most well-known ancient timekeepers, as well as the disadvantages of them, for which they were replaced by various new forms of clocks that were used afterwards.\n\nA sundial is a device that tells the time of day by the apparent positioning of the Sun in the sky. In the narrowest sense of the word, it consists of a flat plate and a gnomon which casts a shadow onto the dial. As the sun appears to move across the sky, the shadow aligns with different hour-lines which are marked on the dial to indicate the time of day. However, it was quickly noted that the length of the day varied at different times of the year, therefore there could have been a difference between 'clock time' and 'sundial time'. In addition, the sundial was of no use at night, so a water clock was invented.\n\nThe water clock, or clepsydra, appeared to have been invented around 1,500 BCE and was a device which relied on the steady flow of water from or into a container. Measurements could be marked on the container or on a receptacle for the water. It was reliable, but the water flow still depended on the variation of pressure and temperature from the top of water in the container.\n\nAs the technology of glass-blowing developed, from some time in the 14th century, it became possible to make sandglasses. Originally, they were used as a measurement for periods of time like lamps or candles, but as clocks became more accurate they were calibrated to measure specific periods of time. The drawback however, as you can imagine, was the limited length of time they could measure.\n\nThe last timekeeper to be introduced is the fire candle clock. Candle clocks take advantage of a simple concept: the slow and consistent nature of a burning wax candle. By utilising this process, our ancestors were able to keep steady track of the time. The clocks were created by engraving the length of the candle with evenly spaced markings. Each marking represented a single unit of time, and as the wax burned down, each hour would disappear. However, the draughts and the variable quality of the wax mainly influenced the time of burning. Like oil lamps, candles were used to mark the pattern of passage of time from one event to another, rather than tell the time of day...",
+      "evidence": [
+        {
+          "start": 836,
+          "end": 907,
+          "quote": "Prehistoric people first recorded time according to the sun's position.",
+          "questionIds": [
+            "lt2-q31"
+          ]
+        },
+        {
+          "start": 1489,
+          "end": 1532,
+          "quote": "the breeding cycles or migration of animals",
+          "questionIds": [
+            "lt2-q32"
+          ]
+        },
+        {
+          "start": 1896,
+          "end": 1935,
+          "quote": "Apart from the connection with religion",
+          "questionIds": [
+            "lt2-q33"
+          ]
+        },
+        {
+          "start": 1937,
+          "end": 1997,
+          "quote": "accurate time measurement was also related to the government",
+          "questionIds": [
+            "lt2-q34"
+          ]
+        },
+        {
+          "start": 2441,
+          "end": 2467,
+          "quote": "as well as in North Africa",
+          "questionIds": [
+            "lt2-q35"
+          ]
+        },
+        {
+          "start": 3116,
+          "end": 3175,
+          "quote": "the length of the day varied at different times of the year",
+          "questionIds": [
+            "lt2-q36"
+          ]
+        },
+        {
+          "start": 3641,
+          "end": 3682,
+          "quote": "the variation of pressure and temperature",
+          "questionIds": [
+            "lt2-q37"
+          ]
+        },
+        {
+          "start": 3806,
+          "end": 3844,
+          "quote": "it became possible to make sandglasses",
+          "questionIds": [
+            "lt2-q38"
+          ]
+        },
+        {
+          "start": 4072,
+          "end": 4117,
+          "quote": "the limited length of time they could measure",
+          "questionIds": [
+            "lt2-q39"
+          ]
+        },
+        {
+          "start": 4644,
+          "end": 4663,
+          "quote": "the time of burning",
+          "questionIds": [
+            "lt2-q40"
+          ]
+        }
+      ]
+    }
+  ]
+}

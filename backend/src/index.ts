@@ -9,6 +9,7 @@ import { verifyAccessToken } from './utils/jwt.js'
 import { acquireSessionUsage } from './services/authActivity.service.js'
 import { attachGeminiVoice } from './services/geminiLive.service.js'
 import { startWritingAssessmentWorker, stopWritingAssessmentWorker } from './services/writingSubmission.service.js'
+import { startPaymentExpiryWorker, stopPaymentExpiryWorker } from './services/paymentExpiry.service.js'
 
 async function bootstrap() {
   await runStartupHealthChecks()
@@ -38,12 +39,14 @@ async function bootstrap() {
     console.log(`Ivygoo API running on http://localhost:${env.PORT}`)
     console.log('Speaking signaling WebSocket ready at /ws/speaking')
     startWritingAssessmentWorker()
+    startPaymentExpiryWorker()
     void startTelegramBot().catch(error => console.error('Telegram bot failed to start:', error instanceof Error ? error.message : error))
   })
 
   const shutdown = async () => {
     console.log('Shutting down server...')
     await stopWritingAssessmentWorker()
+    await stopPaymentExpiryWorker()
     server.close(async () => {
       await prisma.$disconnect()
       process.exit(0)

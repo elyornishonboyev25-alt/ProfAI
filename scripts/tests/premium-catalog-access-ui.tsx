@@ -7,6 +7,8 @@ import { routeStudyResource } from '@/features/billing/BillingBoundary'
 import BillingBoundary from '@/features/billing/BillingBoundary'
 import UsageBalance from '@/features/billing/UsageBalance'
 import BillingNotice from '@/features/billing/BillingNotice'
+import SATLibrary from '@/pages/SATLibrary'
+import { CATALOG_BATCH_DELAY } from '@/components/catalog/ProgressiveCatalog'
 import { getIeltsFullTestCatalog, getIeltsReadingUnifiedCatalog } from '@/utils/ieltsTrackCatalog'
 import { getWritingFullTestCatalog } from '@/data/writingTestData'
 import { getIeltsSpeakingFullMockCatalog } from '@/utils/ieltsSpeakingCatalog'
@@ -37,10 +39,12 @@ export async function run() {
   getFullMockCatalog().forEach((mock, index) => assert.equal(isFreeStudyResource(`mock:ielts:${mock.id}`), index < 5))
   vocabularyCollections.sat.forEach((pack, index) => {
     const route = routeStudyResource(`/vocabulary/sat/${pack.id}/${pack.sections[0].id}`, '')!
-    assert.equal(isFreeStudyResource(route.resource), index < 5)
+    assert.equal(isFreeStudyResource(route.resource), index < 25 || /^December Prediction [1-3]$/.test(pack.title))
   })
   assert.equal(isFreeStudyResource(routeStudyResource('/vocabulary/ielts', '?skill=reading&test=6')!.resource), false)
-  assert.equal(isFreeStudyResource(routeStudyResource('/vocabulary/sat', '?mock=sat_full_mock_6&module=rw1')!.resource), false)
+  assert.equal(isFreeStudyResource(routeStudyResource('/vocabulary/sat', '?mock=sat_full_mock_6&module=rw1')!.resource), true)
+  assert.equal(isFreeStudyResource(routeStudyResource('/vocabulary/sat', '?mock=sat_full_mock_25&module=rw1')!.resource), true)
+  assert.equal(isFreeStudyResource(routeStudyResource('/vocabulary/sat', '?mock=sat_full_mock_26&module=rw1')!.resource), false)
   assert.equal(routeStudyResource('/vocabulary/articles/example', ''), null)
   assert.equal(isFreeStudyResource('test:writing:writing-full-5-task-2'), true)
   assert.equal(isFreeStudyResource('test:writing:writing-full-6-task-1'), false)
@@ -69,10 +73,15 @@ export async function run() {
     await settle()
   }
   try {
-    for (const path of ['/test/reading/reading-roadmap-full-5', '/ielts/writing/test/writing-full-5', '/ielts/speaking/test/speaking-full-5', '/vocabulary/sat/sat_full_mock_5/rw1', '/mock/ielts/full-mock-5']) {
+    for (const path of ['/test/reading/reading-roadmap-full-5', '/ielts/writing/test/writing-full-5', '/ielts/speaking/test/speaking-full-5', '/vocabulary/sat/sat_full_mock_5/rw1', '/vocabulary/sat/sat_full_mock_6/rw1', '/vocabulary/sat/sat_full_mock_25/rw1', '/mock/sat/25', '/sat/mock/25/run', '/mock/sat/25?section=math', '/mock/sat/25?section=reading-writing', '/mock/ielts/full-mock-5']) {
       await render(path); assert.ok(element.querySelector('[data-study-content]'), `free access: ${path}`)
     }
-    for (const path of ['/test/reading/reading-roadmap-full-6', '/test/listening/ielts-listening-6', '/ielts/writing/test/writing-full-6', '/ielts/speaking/test/speaking-full-6', '/vocabulary/sat/sat_full_mock_6/rw1', '/vocabulary/ielts?skill=reading&test=6', '/mock/ielts/full-mock-6']) {
+    for (const id of [41, 42, 43]) {
+      for (const path of [`/mock/sat/${id}`, `/sat/mock/${id}/run`, `/sat/mock/${id}/run?section=math`, `/sat/mock/${id}/run?section=reading-writing`, `/vocabulary/sat/sat_full_mock_${id}/rw1`]) {
+        await render(path); assert.ok(element.querySelector('[data-study-content]'), `free December prediction: ${path}`)
+      }
+    }
+    for (const path of ['/test/reading/reading-roadmap-full-6', '/test/listening/ielts-listening-6', '/ielts/writing/test/writing-full-6', '/ielts/speaking/test/speaking-full-6', '/vocabulary/sat/sat_full_mock_26/rw1', '/mock/sat/26', '/sat/mock/26/run', '/mock/sat/26?section=math', '/mock/sat/26?section=reading-writing', '/mock/sat/44', '/vocabulary/ielts?skill=reading&test=6', '/mock/ielts/full-mock-6']) {
       await render(path); assert.equal(element.querySelector('[data-study-content]'), null, `locked direct route: ${path}`)
       assert.ok(element.textContent?.includes('IvyGoo Pro'))
     }
@@ -85,6 +94,28 @@ export async function run() {
     assert.ok(retakeFullMock(mock.id))
     await render('/mock/ielts/full-mock-6')
     assert.equal(element.querySelector('[data-study-content]'), null, 'retaking a paid mock checks the plan again')
+    await act(async () => root.render(<MemoryRouter initialEntries={['/sat/mocks']}><SATLibrary /></MemoryRouter>))
+    await settle()
+    const catalogTitles = () => [...element.querySelectorAll('[data-sat-mock] h3')].map(title => title.textContent)
+    const predictions = ['December Prediction 1', 'December Prediction 2', 'December Prediction 3']
+    const revealCatalog = async () => {
+      for (let batch = 0; batch < 30; batch++) {
+        const more = element.querySelector<HTMLButtonElement>('[data-catalog-sentinel] button')
+        if (!more) return
+        await act(async () => more.click())
+        await act(async () => { await new Promise(resolve => setTimeout(resolve, CATALOG_BATCH_DELAY + 30)) })
+      }
+      assert.fail('Catalog pagination must finish')
+    }
+    assert.deepEqual(catalogTitles(), [...predictions, 'Full Mock 1', 'Full Mock 2', 'Full Mock 3'], 'Only two rows are initially rendered')
+    await revealCatalog()
+    assert.deepEqual(catalogTitles(), [...predictions, ...Array.from({ length: 85 }, (_, index) => `Full Mock ${index + 1}`)], 'Default catalog pins predictions, then sorts every full mock by its visible number regardless of release date')
+    const freeFilter = [...element.querySelectorAll<HTMLButtonElement>('.ss-status button')].find(button => button.textContent?.includes('Free Tests'))!
+    assert.equal(freeFilter.querySelector('b')?.textContent, '28', 'Three predictions plus 25 full mocks are free')
+    await act(async () => freeFilter.click())
+    await revealCatalog()
+    assert.deepEqual(catalogTitles(), [...predictions, ...Array.from({ length: 25 }, (_, index) => `Full Mock ${index + 1}`)], 'Free filter preserves the same prediction-first numeric order')
+    assert.equal(element.querySelectorAll('.ss-badge.is-free').length, 28)
     await act(async () => root.render(<MemoryRouter><UsageBalance /><BillingNotice /></MemoryRouter>))
     await settle()
     assert.ok(element.textContent?.includes('98%'))
@@ -100,7 +131,7 @@ export async function run() {
     await act(async () => { useBillingStore.setState({ wallet: { ...wallet } }) })
     await act(async () => window.dispatchEvent(new CustomEvent('profai:premium-required', { detail: 'Your Live AI time is used up.' })))
     assert.ok(document.querySelector('[role="dialog"]')?.textContent?.includes('IvyGoo Elite'))
-    console.log('PASS: live catalog first-five policy, vocabulary parity, direct-route locks, private percentage balance, accessible contextual upgrade prompts')
+    console.log('PASS: prediction-first Full Mock 1–85 order, 28 free SAT tests, vocabulary parity, direct-route locks, unchanged IELTS access and accessible upgrade prompts')
   } finally {
     await act(async () => root.unmount())
     apiClient.get = previousGet

@@ -2,8 +2,14 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/png" sizes="1254x1254" href="/favicon.png?v=20261129-original" />
-    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=20261128-arctic" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png?v=20261129-approved" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=20261129-approved" />
+    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png?v=20261129-approved" />
+    <link rel="shortcut icon" href="/favicon.ico?v=20261129-approved" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=20261129-approved" />
+    <link rel="stylesheet" href="/brand/brand-loading.css?v=20261129-approved" />
+    <link rel="preload" as="image" href="/brand/ivygoo-symbol.png?v=20261129-approved" />
+    <link rel="preload" as="image" href="/brand/ivygoo-wordmark.png?v=20261129-approved" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>IvyGoo — Your Path to Top Universities Abroad</title>
     <meta name="description" content="ivyGoo: prepare for SAT and IELTS, improve English, research universities and build a step-by-step study-abroad application plan with AI." />
@@ -20,8 +26,8 @@
     <meta property="og:title" content="IvyGoo — Prepare. Prove. Get Admitted." />
     <meta property="og:description" content="One AI-powered roadmap for SAT, IELTS, English skills and study-abroad admissions." />
     <meta property="og:url" content="https://ivygoo.com/" />
-    <meta property="og:image" content="https://ivygoo.com/og-image.png?v=20261128-arctic" />
-    <meta property="og:image:secure_url" content="https://ivygoo.com/og-image.png?v=20261128-arctic" />
+    <meta property="og:image" content="https://ivygoo.com/og-image.png?v=20261129-approved" />
+    <meta property="og:image:secure_url" content="https://ivygoo.com/og-image.png?v=20261129-approved" />
     <meta property="og:image:type" content="image/png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
@@ -31,7 +37,7 @@
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="IvyGoo — Prepare. Prove. Get Admitted." />
     <meta name="twitter:description" content="One AI-powered roadmap for SAT, IELTS, English skills and study-abroad admissions." />
-    <meta name="twitter:image" content="https://ivygoo.com/og-image.png?v=20261128-arctic" />
+    <meta name="twitter:image" content="https://ivygoo.com/og-image.png?v=20261129-approved" />
 
     <script type="application/ld+json">
       {
@@ -44,7 +50,7 @@
             "url": "https://ivygoo.com/",
             "logo": {
               "@type": "ImageObject",
-              "url": "https://ivygoo.com/brand/ivygoo-horizontal.png?v=20261128-arctic"
+              "url": "https://ivygoo.com/brand/ivygoo-horizontal.png?v=20261129-approved"
             }
           },
           {
@@ -78,14 +84,8 @@
     </script>
 
     <style>
-      #profai-boot{min-height:70vh;display:grid;place-items:center;background:linear-gradient(145deg,#f1f5fc,#e4ebf8);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#344968}
-      .profai-boot-card{display:flex;flex-direction:column;align-items:center;gap:12px;width:min(84vw,384px);padding:20px;text-align:center}
-      .profai-boot-logo{width:36px;height:36px}
-      .profai-boot-title{margin:0;font-size:14px;line-height:20px;font-weight:600}.profai-boot-copy{display:none;margin:0;font-size:12px;color:#64748b}
-      .profai-boot-track{width:16px;height:16px}.profai-boot-bar{box-sizing:border-box;width:100%;height:100%;border:2px solid #ceddf1;border-top-color:#37659c;border-radius:50%;animation:profaiLoad .8s linear infinite}
+      .profai-boot-copy{display:none;margin:16px -70px 0;font:12px/1.5 system-ui,sans-serif;color:#64748b;text-align:center}
       .profai-boot-retry{display:none;margin:18px auto 0;padding:10px 18px;border:1px solid #aec9eba6;border-radius:999px;background:linear-gradient(155deg,#425b76,#263b53 30%,#101a2b);color:#fff;font:700 13px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;cursor:pointer}
-      @keyframes profaiLoad{to{transform:rotate(360deg)}}
-      @media(prefers-reduced-motion:reduce){.profai-boot-logo,.profai-boot-bar{animation:none}}
     </style>
     <script>
       // The boot screen is plain HTML and remains visible when an older service
@@ -109,6 +109,10 @@
           var button = document.getElementById('profai-boot-retry');
           if (copy) { copy.textContent = 'Loading was interrupted. Please try again.'; copy.style.display = 'block'; }
           if (button) button.style.display = 'block';
+          var boot = document.getElementById('profai-boot');
+          if (boot) boot.setAttribute('aria-busy', 'false');
+          var progress = document.querySelector('#profai-boot .brand-loading-track');
+          if (progress) progress.style.display = 'none';
         }
 
         async function recoverBoot(force) {
@@ -174,12 +178,12 @@
   <body>
     <noscript><main style="max-width:48rem;margin:3rem auto;padding:1.5rem;font-family:system-ui,sans-serif;line-height:1.7"><h1>ivyGoo - IELTS, SAT and Study Abroad</h1><p>Prepare for IELTS Academic, IELTS General Training and the Digital SAT. Practice English with an AI coach, review your results and plan your university journey.</p><p>Enable JavaScript to use your learning workspace.</p><a href="/register">Create an account</a> | <a href="/login">Sign in</a></main></noscript>
     <div id="root">
-      <div id="profai-boot" role="status" aria-label="Loading ivyGoo">
-        <div class="profai-boot-card">
-          <img class="profai-boot-logo" src="/brand/ivygoo-loader.svg?v=20261128-arctic" alt="" />
-          <h1 class="profai-boot-title">Opening your workspace</h1>
+      <div id="profai-boot" class="brand-loading-screen" role="status" aria-label="Loading ivyGoo" aria-busy="true">
+        <div class="brand-loading-composition">
+          <img class="brand-loading-icon" src="/brand/ivygoo-symbol.png?v=20261129-approved" width="72" height="72" alt="" />
+          <img class="brand-loading-wordmark" src="/brand/ivygoo-wordmark.png?v=20261129-approved" width="372" height="122" alt="" />
           <p class="profai-boot-copy"></p>
-          <div class="profai-boot-track"><div class="profai-boot-bar"></div></div>
+          <div class="brand-loading-track" aria-hidden="true"><div class="brand-loading-fill"></div></div>
           <button id="profai-boot-retry" class="profai-boot-retry" type="button" onclick="window.__profaiRetryBoot()">Try again</button>
         </div>
       </div>

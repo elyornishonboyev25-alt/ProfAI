@@ -1,3 +1,4 @@
+import DraftActions from './DraftActions'
 import { useCopy } from '@/i18n/interface'
 import UiText from '@/components/common/UiText'
 import { Link, useLocation } from 'react-router-dom'
@@ -27,13 +28,10 @@ export default function InProcessPanel({ exam, showEmpty = false }: { exam: 'IEL
         <div className="test-card-heading">
           <span className="test-card-icon"><FolderClock size={21} strokeWidth={1.7} aria-hidden="true" /></span>
           <h3 className="test-card-title">{attempt.title}</h3>
+          <DraftActions attempt={attempt} restartOnly />
           <button type="button" className="in-process-delete" aria-label={uiCopy("Delete unfinished test: {{value1}}", { value1: String(attempt.title) })} onClick={() => setPending({ owner, attempt })}><Trash2 size={16} aria-hidden="true" /></button>
         </div>
         <p className="test-card-note"><UiText text={attempt.detail} /></p>
-        {attempt.total ? <div className="test-card-progress">
-          <span><UiText text="Saved progress" /></span><span>{attempt.answered}/{attempt.total}</span>
-          <progress value={attempt.answered} max={attempt.total} aria-label={uiCopy('Saved progress')} />
-        </div> : <p className="test-card-note">{text('Answers autosaved', 'Javoblar saqlangan', 'Ответы сохранены')}</p>}
         <Link className="test-card-action" to={{ pathname: attempt.pathname, search: attempt.search }} state={{ ...(attempt.state as object ?? {}), resumeIntent: true, returnTo: `${location.pathname}${location.search}${location.hash}` }}><UiText text="Continue" /><ArrowRight size={16} aria-hidden="true" /></Link>
       </article>)}</div> : <p className="in-process-empty">{text('Start a test. Save & exit to continue it here later.', 'Testni boshlang. Saqlash va chiqish orqali uni keyin shu yerdan davom ettiring.', 'Начните тест и выберите «Сохранить и выйти», чтобы продолжить позже.')}</p>}
     </section>

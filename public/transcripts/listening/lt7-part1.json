@@ -1,0 +1,322 @@
+{
+  "sectionId": "lt7-part1",
+  "title": "Family Presents",
+  "audioUrl": "/audio/ielts-listening/listening-full-test-7.mp3",
+  "audioSha256": "ccce06dcb6c656465cc6aad980f22a9b037e8c29045400207f5260bf4ab4b5dc",
+  "source": {
+    "label": "Family Presents / Work Experience Programme · audioscript checked against the original recording",
+    "url": "https://mockonline.uz/listening/797a9a2f-4706-48a1-896c-64d31e288b68"
+  },
+  "status": "verified",
+  "turns": [
+    {
+      "speaker": "Tracy",
+      "text": "Hello, Ramona Toys. You're through to Tracy. How can I help you?",
+      "evidence": []
+    },
+    {
+      "speaker": "Man",
+      "text": "Good morning. I want to buy birthday presents for my sister's children. She's very keen on educational toys. Do you sell that sort of thing?",
+      "evidence": []
+    },
+    {
+      "speaker": "Tracy",
+      "text": "Yes, actually we specialise in those types of toys. How old are the children?",
+      "evidence": []
+    },
+    {
+      "speaker": "Man",
+      "text": "Well, Peter, he's the oldest. He's going to be nine next week.",
+      "evidence": []
+    },
+    {
+      "speaker": "Tracy",
+      "text": "Did you have anything particular in mind for him?",
+      "evidence": []
+    },
+    {
+      "speaker": "Man",
+      "text": "I got him a jigsaw last year, but I'd like to get him something a bit more challenging this time, perhaps something he could make himself.",
+      "evidence": []
+    },
+    {
+      "speaker": "Tracy",
+      "text": "How about a model truck? Might that be any good? It's made of wood, it comes in a kit so you get all the pieces and then there are the electrical components.",
+      "evidence": [
+        {
+          "start": 10,
+          "end": 23,
+          "quote": "a model truck",
+          "questionIds": [
+            "lt7-q1"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Man",
+      "text": "Oh it's not just mechanical then?",
+      "evidence": []
+    },
+    {
+      "speaker": "Tracy",
+      "text": "Oh no, it's quite sophisticated. It's recommended for children over eight and you also get a sheet of stickers to decorate it.",
+      "evidence": []
+    },
+    {
+      "speaker": "Man",
+      "text": "That sounds just up his street. And I'm sure it'd help him to understand technology, even if it's only basic.",
+      "evidence": [
+        {
+          "start": 62,
+          "end": 83,
+          "quote": "understand technology",
+          "questionIds": [
+            "lt7-q2"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Tracy",
+      "text": "Well yes. And it is a change from the chemistry sets we used to get.",
+      "evidence": []
+    },
+    {
+      "speaker": "Man",
+      "text": "Oh, you had one of those too, did you? What about price?",
+      "evidence": []
+    },
+    {
+      "speaker": "Tracy",
+      "text": "It's £17.50.",
+      "evidence": []
+    },
+    {
+      "speaker": "Man",
+      "text": "It's not too expensive then. I could get him something else as well. Well, he's always been interested in animals.",
+      "evidence": []
+    },
+    {
+      "speaker": "Tracy",
+      "text": "How about a book about jungle animals?",
+      "evidence": []
+    },
+    {
+      "speaker": "Man",
+      "text": "Hmm, I think he's already got one.",
+      "evidence": []
+    },
+    {
+      "speaker": "Tracy",
+      "text": "OK. Well, how about a bird feeder instead? That's a kit as well. You even get some paints and a brush so you can decorate it how you like.",
+      "evidence": [
+        {
+          "start": 20,
+          "end": 33,
+          "quote": "a bird feeder",
+          "questionIds": [
+            "lt7-q3"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Man",
+      "text": "Well, that sounds just a thing. And it'll give him contact with wildlife.",
+      "evidence": []
+    },
+    {
+      "speaker": "Tracy",
+      "text": "Oh, I've just noticed something else in its favour. It's only £8.99 now. It's been reduced from £14.50.",
+      "evidence": [
+        {
+          "start": 57,
+          "end": 71,
+          "quote": "only £8.99 now",
+          "questionIds": [
+            "lt7-q4"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Man",
+      "text": "Even better. I'm sure my nephew would like both those things. Now, I've also got to find something for Natalie. That's his sister. She's going to be six soon.",
+      "evidence": []
+    },
+    {
+      "speaker": "Tracy",
+      "text": "Well, one item that we've just added to our catalogue is a chocolate pack.",
+      "evidence": []
+    },
+    {
+      "speaker": "Man",
+      "text": "Mmm, that doesn't sound very educational. Don't you just eat it?",
+      "evidence": []
+    },
+    {
+      "speaker": "Tracy",
+      "text": "Not straight away. It's a kit for making individual chocolates. You heat the chocolate and pour it into special moulds. They're provided as well. And you also get some little boxes to put the chocolates in once you've made them.",
+      "evidence": [
+        {
+          "start": 163,
+          "end": 180,
+          "quote": "some little boxes",
+          "questionIds": [
+            "lt7-q5"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Man",
+      "text": "Oh, I see. I suppose it helps to develop artistic skills then.",
+      "evidence": []
+    },
+    {
+      "speaker": "Tracy",
+      "text": "Yes, and it says here that it helps children to understand how temperature can affect things. Seeing chocolate melt and solidify, I suppose. It's just six pounds.",
+      "evidence": [
+        {
+          "start": 59,
+          "end": 92,
+          "quote": "how temperature can affect things",
+          "questionIds": [
+            "lt7-q6"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Man",
+      "text": "OK, that's great. Thank you for all your suggestions.",
+      "evidence": []
+    },
+    {
+      "speaker": "Man",
+      "text": "Can I just ask you about ordering?",
+      "evidence": []
+    },
+    {
+      "speaker": "Tracy",
+      "text": "Well, you can order by phone if you like, or we have a website.",
+      "evidence": []
+    },
+    {
+      "speaker": "Man",
+      "text": "Oh, can you give me the web address please?",
+      "evidence": []
+    },
+    {
+      "speaker": "Tracy",
+      "text": "Of course. It's very simple. It's just www.rimona.com",
+      "evidence": []
+    },
+    {
+      "speaker": "Man",
+      "text": "How do you spell that?",
+      "evidence": []
+    },
+    {
+      "speaker": "Man",
+      "text": "Is it R-E-M-O-N-A?",
+      "evidence": []
+    },
+    {
+      "speaker": "Tracy",
+      "text": "It's R-I-M at the beginning.",
+      "evidence": [
+        {
+          "start": 0,
+          "end": 28,
+          "quote": "It's R-I-M at the beginning.",
+          "questionIds": [
+            "lt7-q7"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Man",
+      "text": "Ah, OK.",
+      "evidence": []
+    },
+    {
+      "speaker": "Tracy",
+      "text": "And then, as you already know what you want, you could just do a search.",
+      "evidence": []
+    },
+    {
+      "speaker": "Man",
+      "text": "OK.",
+      "evidence": []
+    },
+    {
+      "speaker": "Tracy",
+      "text": "Oh, and I've just seen here, if you order the things before Friday, you don't have to pay for postage. There's a special offer on at the moment.",
+      "evidence": [
+        {
+          "start": 68,
+          "end": 101,
+          "quote": "you don't have to pay for postage",
+          "questionIds": [
+            "lt7-q8"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Man",
+      "text": "Oh, good. And I'd probably get the present sent straight to them. So can I get them wrapped?",
+      "evidence": []
+    },
+    {
+      "speaker": "Tracy",
+      "text": "You can. Then click on packaging options and you just select gift by ticking one of the boxes, then it'll be wrapped specially.",
+      "evidence": [
+        {
+          "start": 54,
+          "end": 93,
+          "quote": "select gift by ticking one of the boxes",
+          "questionIds": [
+            "lt7-q9"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Man",
+      "text": "OK, but how will they know who the things are from? Will I be able to send a message?",
+      "evidence": [
+        {
+          "start": 52,
+          "end": 85,
+          "quote": "Will I be able to send a message?",
+          "questionIds": [
+            "lt7-q10"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Tracy",
+      "text": "Yes, you can. That option's on the same menu.",
+      "evidence": [
+        {
+          "start": 0,
+          "end": 13,
+          "quote": "Yes, you can.",
+          "questionIds": [
+            "lt7-q10"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Man",
+      "text": "OK, well, thanks very much. I'm sure they're going to …",
+      "evidence": []
+    }
+  ]
+}

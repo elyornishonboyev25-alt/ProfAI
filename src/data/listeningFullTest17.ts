@@ -1,6 +1,7 @@
 import type { IELTSTest, ListeningOption, Question, Section } from '../types/ieltsTypes'
 
-// Questions and answers supplied by the user; Q10 verified against Test 73.
+// Supplied questions and published key. Q10 is absent from the recording;
+// new attempts are held. See docs/LISTENING_CONTENT_REVIEW_2026-12-05.md.
 // Audio and source verification: docs/LISTENING_FULL_TEST_17_SOURCE.md.
 function q(number: number, type: Question['type'], text: string, correctAnswer: string, explanation: string, options?: string[]): Question {
   return { id: `lt17-q${number}`, number, type, text, correctAnswer, strictAnswerMatch: true, explanation, location: `Part ${Math.ceil(number / 10)}, Question ${number}`, options }
@@ -49,8 +50,8 @@ const hospitalityQuestions = [
   { number: 11, prompt: 'What has the speaker enjoyed most about working in hospitality?', options: ['the range of jobs available', 'the range of countries he has visited', 'the range of people he has worked with'], answer: 'C', explanation: 'Choose the variety of people he has worked with.' },
   { number: 12, prompt: 'What point does the speaker make about kitchen assistants?', options: ['the long hours will not suit everyone', 'their work is sometimes quite boring', 'the pay is not particularly good'], answer: 'A', explanation: 'The concern is the long working hours.' },
   { number: 13, prompt: 'According to the speaker, which job is sometimes undervalued?', options: ['porter', 'cleaner', 'Dishwasher'], answer: 'A', explanation: 'Porter is the job described as sometimes undervalued.' },
-  { number: 14, prompt: 'Experience in reception may help employees', options: ['to learn foreign languages', 'to manage successfully situations', 'to get a better job eventually'], answer: 'C', explanation: 'Reception experience can help employees progress to a better job.' },
-  { number: 15, prompt: 'The speaker says that interview skills', options: ['are particularly important in hospitality', 'easy to learn if you have some practice', 'are understood better now than in the past'], answer: 'B', explanation: 'Practice makes interview skills easier to learn.' },
+  { number: 14, prompt: 'Experience in reception may help employees', options: ['to learn foreign languages', 'to manage situations successfully', 'to get a better job eventually'], answer: 'C', explanation: 'Reception experience can help employees progress to a better job.' },
+  { number: 15, prompt: 'The speaker says that interview skills', options: ['are particularly important in hospitality', 'are easy to learn if you have some practice', 'are understood better now than in the past'], answer: 'B', explanation: 'Practice makes interview skills easier to learn.' },
 ]
 const workshops = [
   { blank: 16, label: 'Restaurant Service' }, { blank: 17, label: 'Kitchen Hands' },
@@ -127,7 +128,7 @@ const part4: Section = {
   groups: [{ range: 'Questions 31 - 40', instruction: 'Complete the notes below. Write ONE WORD ONLY for each answer.', blocks: [
     { kind: 'title', text: 'Early Migration to America' },
     { kind: 'text', text: 'Humans migrated from Northern Asia to Alaska via a land bridge' },
-    { kind: 'text', text: 'The area consists of a dry grassland plain up to 2000 km²' },
+    { kind: 'text', text: 'The land bridge consisted of a dry grassland plain about 2,000 km wide' },
     { kind: 'note', segments: ['The winter is cold and long with strong winds but free from ', { blank: 31 }] },
     { kind: 'note', segments: ['The earliest group of humans followed ', { blank: 32 }, ' to Alaska'] },
     { kind: 'note', segments: ['Anthropologists found similar shaped ', { blank: 33 }, ' in people in Northern Asia and in North America'] },

@@ -13,6 +13,9 @@ const { default: router } = await import('../dist/routes/learningCenters.routes.
 const { default: testsRouter } = await import('../dist/routes/tests.routes.js')
 const { default: dashboardRouter } = await import('../dist/routes/dashboard.routes.js')
 const { prisma } = await import('../dist/lib/prisma.js')
+prisma.botEnrollment.findMany = async () => []
+prisma.botEnrollment.updateMany = async () => ({ count: 0 })
+prisma.botClass.findMany = async () => []
 const { fixtureAccessToken: signAccessToken, installSessionFixtures } = await import('./helpers/authSessions.mjs')
 const { summarizeStudent, normalizeTestAttempt, classifyResult, buildDataDrivenInsight } = await import('../dist/services/learningCenterAnalytics.service.js')
 
@@ -26,6 +29,9 @@ let server, base, claimed
 const members = Object.entries(roles).filter(([, role]) => role).map(([userId, role]) => ({ id: 'member-' + userId, userId, role, centerId: center.id, center, status: 'ACTIVE', joinedAt: new Date(), user: { id: userId, fullName: userId, email: userId + '@example.test' }, groups: [] }))
 const assignment = { title: 'SAT practice', kind: 'TEST', examTrack: 'SAT', routePath: '/sat', dueAt: new Date(Date.now() + 86_400_000).toISOString() }
 const defaults = {
+  'botEnrollment.findMany': () => [],
+  'botEnrollment.updateMany': () => ({ count: 0 }),
+  'botClass.findMany': () => [],
   'learningCenterMember.findFirst': ({ where }) => where.userId ? members.find(m => m.userId === where.userId && (!where.role?.in || where.role.in.includes(m.role))) ?? null : members.find(m => m.id === where.id) ?? null,
   'learningCenterMember.findUnique': ({ where }) => members.find(m => m.userId === where.centerId_userId.userId) ?? null,
   'learningCenterMember.findMany': ({ where }) => where.role === 'STUDENT' ? members.filter(m => m.role === 'STUDENT') : members,

@@ -1,0 +1,107 @@
+{
+  "sectionId": "lt3-jan2026-part4",
+  "title": "Health on the Night Shift",
+  "audioUrl": "/audio/ielts-listening/listening-full-test-3.mp3",
+  "audioSha256": "95f1c226a60f064a8982036a90d83be8bd11e0f2aa1718a1759bbc1910944979",
+  "source": {
+    "label": "January 2026 Practice Test 1 · audioscript checked against the original recording",
+    "url": "https://mockonline.uz/listening/8156e3cf-2659-4466-9e9e-2f6103487923"
+  },
+  "status": "verified",
+  "turns": [
+    {
+      "speaker": "Lecturer",
+      "text": "Good afternoon, everybody. In this session, I want to continue looking at health issues relating to the workplace. And I'd like to focus today on night shift workers and the health problems that are associated with their working hours. I'm sure you're all aware that there has been a huge increase in the number of workers doing regular night shifts in recent years, Mainly because of the number of shops and services now open 24 hours, 7 days a week. And we need to look more closely at the consequences of changing work and sleep patterns like this. So that's what I'd like us to do today. Now, research that has been carried out in both the U.S.\n\nand Britain on night working suggests that it leads to a lot of health problems for the workers, and they point to three main reasons for this. The first one is what they call the internal clock, and this is a basic sort of program in our brains. This tells us that at certain times we should feel hungry, at other times we should be awake, at other times we should be asleep, and so on. And it seems to be generally accepted by all the experts in the field that this clock is linked to not just our behavioral habits, but to cycles of light and dark, and that means that we're programmed to be awake when it's light, i.e. during the day, and asleep when it's dark.\n\nThe second thing is that night workers are continually fighting against what is termed a sleep debt, and by this the researchers mean that it's just practically impossible for them to get a sufficient amount of sleep in daylight hours. In fact, studies suggest that, on average, night workers only get between five and six hours of sleep rather than the eight they need. And the effects of not getting enough sleep can also lead to all sorts of problems, and we'll talk about those in a minute. The third cause of these problems is the unsocial hours that night workers have to keep. The fact that they are working when their families, their friends are sleeping, and vice versa, And that kind of dislocation from their social group can be very damaging.\n\nOkay, so let's take a closer look at some of these effects. And if we have a look at the physical effects first, we can see that studies on long-term shift workers found that they were much more likely to get heart problems than day workers. In addition, there seems to be a very high incidence of stomach problems, for example, ulcers among night shift workers. And although this may be partly due to the wrong sort of diet, you know, snacking on fast food, it can't be just explained by eating habits. And finally, there is evidence to suggest that night shift workers also get ill more frequently with minor problems like colds and infections.\n\nThe frequency of these illnesses is much higher than among day workers and this indicates that night working can damage immunity to illness. And of course this leads to a lot of absence from work too. However, although the physical impact of working nights can be severe, perhaps the real problems are psychological ones. And the most common problem is depression. This seems to be the inevitable result of the constant feeling of tiredness and a lack of energy that night workers universally complain of. Secondly, there is a lot of evidence from accident statistics to suggest that mental abilities are badly affected, and that means, for example, decision-making ability and planning ability.\n\nAnd these are what control our performance. For example, we can see that the highest number of errors on the roads occur between 3 a.m. and 5 a.m., the point in our internal clock when we feel most sleepy. Okay, finally there are the social problems where night working impacts on the family and social life of the employees. The first one is obviously the breakup of family life, and here we can see from the divorce statistics that this occurs more frequently in the case of night workers. But there's also the breakdown of other relationships, not just within the family, but among the peer group.\n\nNight workers tend to lose touch with friends. And these relationships, especially for the long-term night workers, are very difficult to rebuild. And so this eventually leads to social isolation for the individual. And, of course, that has consequences for the whole community, too. So we can begin to see the real cost of night working. What we need to do now is to look at …",
+      "evidence": [
+        {
+          "start": 282,
+          "end": 297,
+          "quote": "a huge increase",
+          "questionIds": [
+            "lt3-jan2026-q31"
+          ]
+        },
+        {
+          "start": 811,
+          "end": 844,
+          "quote": "what they call the internal clock",
+          "questionIds": [
+            "lt3-jan2026-q32"
+          ]
+        },
+        {
+          "start": 1186,
+          "end": 1200,
+          "quote": "light and dark",
+          "questionIds": [
+            "lt3-jan2026-q33"
+          ]
+        },
+        {
+          "start": 1853,
+          "end": 1867,
+          "quote": "unsocial hours",
+          "questionIds": [
+            "lt3-jan2026-q34"
+          ]
+        },
+        {
+          "start": 2346,
+          "end": 2387,
+          "quote": "a very high incidence of stomach problems",
+          "questionIds": [
+            "lt3-jan2026-q35"
+          ]
+        },
+        {
+          "start": 3047,
+          "end": 3084,
+          "quote": "the most common problem is depression",
+          "questionIds": [
+            "lt3-jan2026-q36"
+          ]
+        },
+        {
+          "start": 3305,
+          "end": 3340,
+          "quote": "mental abilities are badly affected",
+          "questionIds": [
+            "lt3-jan2026-q37"
+          ]
+        },
+        {
+          "start": 3422,
+          "end": 3460,
+          "quote": "these are what control our performance",
+          "questionIds": [
+            "lt3-jan2026-q38"
+          ]
+        },
+        {
+          "start": 3771,
+          "end": 3797,
+          "quote": "the breakup of family life",
+          "questionIds": [
+            "lt3-jan2026-q39"
+          ]
+        },
+        {
+          "start": 3997,
+          "end": 4017,
+          "quote": "among the peer group",
+          "questionIds": [
+            "lt3-jan2026-q40"
+          ]
+        },
+        {
+          "start": 4042,
+          "end": 4065,
+          "quote": "lose touch with friends",
+          "questionIds": [
+            "lt3-jan2026-q40"
+          ]
+        }
+      ]
+    }
+  ]
+}

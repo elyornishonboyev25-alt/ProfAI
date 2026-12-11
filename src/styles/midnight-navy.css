@@ -1,3 +1,5 @@
+@import './catalog-performance.css';
+
 /* ivyGoo's material foundation. Semantic red, green and medal gold stay independent. */
 :root {
   --ivy-arctic-700: #254c80;

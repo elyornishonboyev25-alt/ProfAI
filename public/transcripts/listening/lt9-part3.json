@@ -1,0 +1,266 @@
+{
+  "sectionId": "lt9-part3",
+  "title": "Geology Field Trip to Iceland",
+  "audioUrl": "/audio/ielts-listening/listening-full-test-9.mp3",
+  "audioSha256": "97333770538c8400285fca53593a5aab5e916bbd025f713e00843ff30482c3fc",
+  "source": {
+    "label": "MockOnline · Test 114 · matching part checked against the original recording",
+    "url": "https://mockonline.uz/listening/3a361128-77ac-46ac-8006-99688f237e7e"
+  },
+  "status": "verified",
+  "turns": [
+    {
+      "speaker": "Andrew",
+      "text": "Hi Sarah, it's great that we've got some free time this afternoon to decide what advice to give when we talk to the students on the geology field trip to Iceland.",
+      "evidence": []
+    },
+    {
+      "speaker": "Sarah",
+      "text": "Hi Andrew, yes, I've already jotted down a few ideas about the issues that come up on these trips. We should include something about existing rules and laws that apply, like the country code.",
+      "evidence": []
+    },
+    {
+      "speaker": "Andrew",
+      "text": "Or the mountain code.",
+      "evidence": []
+    },
+    {
+      "speaker": "Sarah",
+      "text": "Yes, the country code is mainly just common sense, so let's include the mountain one. That's what they need to know about for geology.",
+      "evidence": [
+        {
+          "start": 86,
+          "end": 134,
+          "quote": "That's what they need to know about for geology.",
+          "questionIds": [
+            "lt9-q21"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Andrew",
+      "text": "Then there are similar guidelines for caving, but they won't need those in the part of Iceland we're going to.",
+      "evidence": []
+    },
+    {
+      "speaker": "Sarah",
+      "text": "OK.",
+      "evidence": []
+    },
+    {
+      "speaker": "Andrew",
+      "text": "Right, let's think about when they're on site and looking after the environment. I don't mean not dropping litter, that's obvious, or like closing gates. But what about not scaring birds or damaging rare plant life?",
+      "evidence": []
+    },
+    {
+      "speaker": "Sarah",
+      "text": "Actually, what I think happens is that they all become so focused on what they're doing that they forget about other things around them. It's not intentional damage.",
+      "evidence": [
+        {
+          "start": 55,
+          "end": 135,
+          "quote": "so focused on what they're doing that they forget about other things around them",
+          "questionIds": [
+            "lt9-q22"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Andrew",
+      "text": "And we have to include something about collecting samples. That's vital for geology students.",
+      "evidence": []
+    },
+    {
+      "speaker": "Sarah",
+      "text": "Yeah, there's quite a list of rules about that. For example, only take minute samples and only if necessary.",
+      "evidence": [
+        {
+          "start": 61,
+          "end": 108,
+          "quote": "only take minute samples and only if necessary.",
+          "questionIds": [
+            "lt9-q23"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Andrew",
+      "text": "Yes, that's the golden rule. That has to come first and then I guess never take a fossil away from the area.",
+      "evidence": [
+        {
+          "start": 0,
+          "end": 28,
+          "quote": "Yes, that's the golden rule.",
+          "questionIds": [
+            "lt9-q23"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Sarah",
+      "text": "And when you do disturb an area to take a sample, make sure you leave it as you found it.",
+      "evidence": []
+    },
+    {
+      "speaker": "Andrew",
+      "text": "OK. And there's something we still have to find out about. Isn't there something about how you can never take a sample from a wall?",
+      "evidence": []
+    },
+    {
+      "speaker": "Sarah",
+      "text": "You mean a man-made wall or something like a natural rock face?",
+      "evidence": []
+    },
+    {
+      "speaker": "Andrew",
+      "text": "A wall, like of a building.",
+      "evidence": [
+        {
+          "start": 0,
+          "end": 27,
+          "quote": "A wall, like of a building.",
+          "questionIds": [
+            "lt9-q24"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Sarah",
+      "text": "Don't you just have to get permission from the owner? But I'm not sure, to be honest, so we need to check that.",
+      "evidence": [
+        {
+          "start": 86,
+          "end": 111,
+          "quote": "so we need to check that.",
+          "questionIds": [
+            "lt9-q24"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Andrew",
+      "text": "Another really important thing is advice on safety, especially as a lot of our trips are along the coast.",
+      "evidence": []
+    },
+    {
+      "speaker": "Sarah",
+      "text": "Yes, well, you can usually hear if any large boulders start to tumble down a cliff. And you realise you're on soft sand when you start sinking. But when people are working on the seashore, they often fail to notice that the tides come in and they're cut off by water. That's what we should make a point about.",
+      "evidence": [
+        {
+          "start": 220,
+          "end": 266,
+          "quote": "the tides come in and they're cut off by water",
+          "questionIds": [
+            "lt9-q25"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Andrew",
+      "text": "OK.",
+      "evidence": []
+    },
+    {
+      "speaker": "Andrew",
+      "text": "Before we do anything else, could we just talk about the reading packs we put together for the students to read before they go on the field trip to Iceland?",
+      "evidence": []
+    },
+    {
+      "speaker": "Sarah",
+      "text": "Absolutely. They'll need to do most of the reading beforehand because there won't be time while we're away and there's a lot of technical data. That's certainly the case in the pack called Geothermal Fields.",
+      "evidence": []
+    },
+    {
+      "speaker": "Andrew",
+      "text": "Does that cover industrial uses of geothermal energy?",
+      "evidence": []
+    },
+    {
+      "speaker": "Sarah",
+      "text": "No, it deals with harnessing the heat generated from the earth in geothermal areas to grow vegetables for local consumption. They'll need to understand the geological characteristics that make this possible.",
+      "evidence": [
+        {
+          "start": 86,
+          "end": 123,
+          "quote": "grow vegetables for local consumption",
+          "questionIds": [
+            "lt9-q26"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Andrew",
+      "text": "Right. The reading pack called The Hot Spot will help them understand how Iceland differs from other islands formed at the same time, like Bermuda and the Canary Islands. It's the existence of the hot spot that explains the rock formations of this island and makes it unlike any of the others.",
+      "evidence": [
+        {
+          "start": 259,
+          "end": 292,
+          "quote": "makes it unlike any of the others",
+          "questionIds": [
+            "lt9-q27"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Sarah",
+      "text": "Now I definitely think they should read the pack about glaciers. They need to be aware that although the ice and glaciers up in the mountains can stay frozen for thousands of years, if anything happens to make the glaciers melt suddenly, the water produced pours down the valleys and it can mean that whole villages suddenly have to be evacuated.",
+      "evidence": [
+        {
+          "start": 301,
+          "end": 345,
+          "quote": "whole villages suddenly have to be evacuated",
+          "questionIds": [
+            "lt9-q28"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Andrew",
+      "text": "Right.",
+      "evidence": []
+    },
+    {
+      "speaker": "Sarah",
+      "text": "Then the basalt rock pack shows how Iceland's landscape, like many other islands, has been moulded over millions of years by lava flows from volcanic eruptions, especially the area in the northwest of the island.",
+      "evidence": [
+        {
+          "start": 91,
+          "end": 159,
+          "quote": "moulded over millions of years by lava flows from volcanic eruptions",
+          "questionIds": [
+            "lt9-q29"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Andrew",
+      "text": "And lastly, reading about geothermal power plants will inform them of Iceland's plan to stop using energy derived from carbon in the future. Heating and electricity will come from sustainable sources which won't cause any pollution.",
+      "evidence": [
+        {
+          "start": 88,
+          "end": 125,
+          "quote": "stop using energy derived from carbon",
+          "questionIds": [
+            "lt9-q30"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Sarah",
+      "text": "I think that'll be all the reading they'll have time for.",
+      "evidence": []
+    }
+  ]
+}

@@ -24,6 +24,7 @@ import { sendAuthCode, type AuthCodePurpose } from '../services/authEmail.servic
 import { AuthSessionError, assertDeviceAvailable, createAuthSession, requestDevice, sessionDeviceKey, DEVICE_USAGE_WINDOW_MS, type DeviceSignals } from '../services/authActivity.service.js'
 import activityRoutes from './authActivity.routes.js'
 import { verifyInitData } from '../services/wheel.service.js'
+import { syncBotAccount } from '../services/botClassroom.service.js'
 
 const router = Router()
 
@@ -146,6 +147,7 @@ async function sanitizeUser(user: {
   avatarUrl?: string | null
   profile?: { onboardingCompletedAt: Date | null } | null
 }) {
+  await syncBotAccount(user.id)
   const wallet = await accountOverview(user.id)
   const premium = wallet.access.active && wallet.access.kind !== 'TRIAL'
   return {

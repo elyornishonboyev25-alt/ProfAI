@@ -31,11 +31,29 @@ Cheksiz huquqli akkauntlarda katta Unlimited kartasi ko‘rsatilmaydi; chap past
 1. [Click Business](https://business.click.uz/) orqali biznesingiz uchun merchant arizasi bering. Click talab qiladigan yuridik ma’lumotlar, hisob raqami va sayt haqidagi ma’lumotlarni tayyorlang; aniq ro‘yxatni Click bilan tasdiqlang.
 2. Saytda haqiqiy xizmat tavsifi, tariflar, yordam uchun aloqa, maxfiylik va qaytarish shartlari bo‘lsin. Hujjatlar biznesingizning haqiqiy ma’lumotlari bilan to‘ldirilishi kerak.
 3. Click’dan Shop API uchun `merchant_id`, `service_id`, `secret_key` va test tartibini oling.
-4. Prepare va Complete callback manzillariga bir xil HTTPS endpoint kiriting: `https://profai.uz/api/v1/billing/callbacks/click`. Haqiqiy domeningiz boshqa bo‘lsa, uni qo‘llang.
+4. Prepare va Complete callback manzillariga bir xil HTTPS endpoint kiriting: `https://ivygoo.com/api/v1/billing/callbacks/click`. Haqiqiy domeningiz boshqa bo‘lsa, uni qo‘llang.
 5. Hosting server sozlamalariga `CLICK_MERCHANT_ID`, `CLICK_SERVICE_ID`, `CLICK_SECRET_KEY` ni kiriting. Sayt narxi va buyurtma ID serverda belgilanadi; callback imzosi, summa va holat tekshiriladi.
 6. Click testlari bilan noto‘g‘ri imzo, noto‘g‘ri summa, Prepare/Complete takrori va bekor qilingan buyurtmani tekshiring. Faqat provayder tasdiqlagandan keyin production to‘lovlarini yoqing.
 
 Rasmiy hujjatlar: [Click hujjatlari](https://docs.click.uz/). Merchant yoqilishi va fiskal ma’lumotlarga qo‘yiladigan talablarni Click bilan yakunlang.
+
+CLICK checkout buyurtma yaratilgach saytda qoladi: server bergan bitta to‘lov havolasi uchun **CLICK to‘lovini ochish** tugmasi va mahalliy SVG QR-kod ko‘rsatiladi. Bu QR — Billing buyurtmasining havolasi; u Indoor yoki Click Pass xizmatiga aylantirilmaydi. Karta ma’lumotlari CLICK to‘lov oynasida kiritiladi, saytda saqlanmaydi. Bu integratsiya avtomatik oylik yechishni yoqmaydi.
+
+Buyurtma backendda saqlanadi va sahifa qayta ochilganda o‘sha havola tiklanadi. Ochiq CLICK buyurtmasi holati sahifa ko‘rinib turganda har 5 soniyada va unga qaytilganda tekshiriladi; tasdiqlangan yoki bekor qilingan buyurtmaning QR-kodi olib tashlanadi. QR ochilishi, tugma bosilishi yoki brauzerning qaytish manzili obunani faollashtirmaydi — muvaffaqiyatli, tekshirilgan Complete tasdig‘i kerak.
+
+Ishga tushirishdan oldin merchant guruhi bilan servis aktivatsiyasi, server TAS-IX tashqarisida bo‘lsa statik IP/domen/port uchun whitelist va IKPU bo‘yicha fiskalizatsiya talablarini tasdiqlang. Test servisida forma (`application/x-www-form-urlencoded`) orqali Prepare/Complete, noto‘g‘ri summa/imzo, bekor qilish va takroriy tasdiqni tekshiring. Jonli kartalar yoki jonli kalitlar bilan avtomatik sinov o‘tkazmang.
+
+CLICK buyurtmasi `PENDING` bo‘lib to‘lanmasa, yaratilganidan 5 daqiqa o‘tgach `CANCELED` qilinadi. Server ishga tushganda va har 5 soniyada eski buyurtmalarni tekshiradi; hisob yangilanganda yoki yangi xarid boshlanganda ham muddati o‘tgan buyurtma bekor qilinadi. 5 daqiqadan keyin kelgan yangi Prepare rad etiladi. Qabul qilingan Prepare sabab `PROCESSING` bo‘lgan va allaqachon tasdiqlangan buyurtmalar bu qoida bilan bekor qilinmaydi. Promo obunalar va chegirma muddati o‘zgarmaydi; to‘lanmagan buyurtma bekor qilinishi ishlatilmagan chegirmani sarflamaydi.
+
+### Telegram botdagi guruh xaridi
+
+Botdagi CLICK havolasi faqat sinf/guruh hisobi uchun yaratiladi. Ustoz Gmail’ini tasdiqlaydi, sinf yaratadi, o‘quvchilarning Gmail’larini tasdiqlaydi va hisobni ochadi. Hisobda to‘lanishi kerak bo‘lgan har bir akkaunt, amaldagi ustoz barabani chegirmasi va Markaziy bank kursi bo‘yicha yakuniy so‘m summasi ko‘rsatiladi. «To‘lov havolasini olish» tugmasi saqlangan hisob summasi va `bot_...` buyurtma ID’si bilan CLICK havolasini beradi. Bot karta ma’lumotlarini so‘ramaydi va QR yubormaydi.
+
+Ko‘rsatilgan hisob va CLICK havolasidagi summa bir xil qoladi. Hisob 5 daqiqa yoki chegirma muddati tugaguncha amal qiladi; ro‘yxat yoki chegirma o‘zgarsa, yangi hisob kerak. Oldindan to‘langan faol joylar qayta hisobga qo‘shilmaydi. Prepare/Complete shu mavjud `/api/v1/billing/callbacks/click` endpointida `bot_` buyurtmalarni tekshiradi. Tasdiqlangan Complete har bir hisobdagi a’zoga obunani bir marta beradi; havola ochilishi yoki botga qaytish to‘lov tasdig‘i hisoblanmaydi.
+
+Shaxsiy xarid uchun botdagi «O‘zim uchun Premium» va eski shaxsiy to‘lov tugmalari saytga yo‘naltiradi. Foydalanuvchi botda barabanni aylantiradi, saytda o‘z akkauntiga kiradi va **Hisob → Telegram** orqali shu Telegram hisobini ulaydi. `/premium` sahifasida amaldagi chegirma avtomatik hisoblanadi va to‘lov saytda bajariladi. Shaxsiy barabanning natija tugmasi ham saytni ochadi; sinf barabanining tugmasi guruh hisobiga qaytadi. Yangi shaxsiy bot buyurtmalari va ular uchun kechiktirilgan CLICK havolalari yaratilmaydi. Oldin Prepare tasdig‘ini olgan shaxsiy tranzaksiyalarni yakunlash va to‘langan obunalar saqlanadi.
+
+Mahalliy tekshiruvlar haqiqiy karta, jonli kalit yoki Telegram xabarisiz, test ma’lumotlari bilan bajariladi: `backend/scripts/bot-classroom.test.mjs` va `scripts/tests/bot-class-wheel-ui.tsx` (guruh va `WHEEL_UI_CONTEXT=personal` rejimlari).
 
 ## Payme bilan ishlash
 

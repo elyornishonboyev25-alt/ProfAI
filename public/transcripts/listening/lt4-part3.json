@@ -1,0 +1,308 @@
+{
+  "sectionId": "lt4-part3",
+  "title": "Business Studies Course",
+  "audioUrl": "/audio/ielts-listening/listening-full-test-4.mp3",
+  "audioSha256": "c7e4668f0a86364579f917dd666d6f6b39456154d0fd2abe7f818ca4c462e971",
+  "source": {
+    "label": "IELTS Trainer · Test 2 · audioscript checked against the original recording",
+    "url": "https://ieltsvault.com/resources/listening/tests/ielts-trainer-1-listening-test-2"
+  },
+  "status": "verified",
+  "turns": [
+    {
+      "speaker": "Chloe",
+      "text": "Oh, hi Ivan.",
+      "evidence": []
+    },
+    {
+      "speaker": "Ivan",
+      "text": "Oh, hi Chloe.",
+      "evidence": []
+    },
+    {
+      "speaker": "Chloe",
+      "text": "I'm glad I bumped into you because I've been looking at this prospectus about courses at the university. I'm thinking of doing a business studies degree. Isn't that what you're doing?",
+      "evidence": []
+    },
+    {
+      "speaker": "Ivan",
+      "text": "Yes, I'm about to start my third year. I think you'd enjoy it. Is there something on the course that you're not sure about?",
+      "evidence": []
+    },
+    {
+      "speaker": "Chloe",
+      "text": "Well, you know I've been working for a publisher for the last four years as a production assistant ...",
+      "evidence": []
+    },
+    {
+      "speaker": "Ivan",
+      "text": "That will be really valuable experience because a lot of people go to university straight from school and don't have that kind of background.",
+      "evidence": []
+    },
+    {
+      "speaker": "Chloe",
+      "text": "Yeah, I know and I'm used to dealing with figures and percentages and things, but it's been a while since I've sat down and put my ideas into an essay. I was never that good at it and I'm not sure I can do it now.",
+      "evidence": [
+        {
+          "start": 82,
+          "end": 213,
+          "quote": "it's been a while since I've sat down and put my ideas into an essay. I was never that good at it and I'm not sure I can do it now.",
+          "questionIds": [
+            "lt4-q21"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Ivan",
+      "text": "But you did OK at school, so I'm sure you'll soon get into it again. I was worried about different things when I started, like if I'd be able to use all the computer programs, but you only really need the basics. You have to do a lot of presentations and I thought that would be hard, but we'd actually had such a lot of practice at school it was fine.",
+      "evidence": []
+    },
+    {
+      "speaker": "Chloe",
+      "text": "But did you find writing essays easy?",
+      "evidence": []
+    },
+    {
+      "speaker": "Ivan",
+      "text": "It was OK but I was hopeless at getting them in by the deadline and I was always late for lectures, so I had to work hard at that and I tend to be early now.",
+      "evidence": [
+        {
+          "start": 14,
+          "end": 157,
+          "quote": "I was hopeless at getting them in by the deadline and I was always late for lectures, so I had to work hard at that and I tend to be early now.",
+          "questionIds": [
+            "lt4-q22"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Chloe",
+      "text": "It's good that you've sorted yourself out before you go and get a job or you might not have it very long! I think the course looks really interesting.",
+      "evidence": []
+    },
+    {
+      "speaker": "Ivan",
+      "text": "It is and it also gave me the chance to spend six months working in a local business last year.",
+      "evidence": []
+    },
+    {
+      "speaker": "Chloe",
+      "text": "That's not so important for me unless I could go abroad to use my foreign languages but that doesn't seem to be on offer, which is a shame. What really appeals to me, though, is the idea of being assessed throughout the year. I think that's a much more productive way of learning instead of everything being decided in an exam at the end.",
+      "evidence": [
+        {
+          "start": 178,
+          "end": 224,
+          "quote": "the idea of being assessed throughout the year",
+          "questionIds": [
+            "lt4-q23"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Ivan",
+      "text": "It's good for people like you who are hard-working all year round. You'll be spending all your time in the library. They've just expanded it too.",
+      "evidence": []
+    },
+    {
+      "speaker": "Chloe",
+      "text": "That's good.",
+      "evidence": []
+    },
+    {
+      "speaker": "Ivan",
+      "text": "Well, yes and no. They've made the study area bigger but it means they've taken some of the magazines and periodicals away, so I think it was better as it was. The university's expanding all the time and there are lots of new courses coming next year.",
+      "evidence": [
+        {
+          "start": 160,
+          "end": 251,
+          "quote": "The university's expanding all the time and there are lots of new courses coming next year.",
+          "questionIds": [
+            "lt4-q24"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Chloe",
+      "text": "Well, that's great news, isn't it? It means the college will have a better reputation as more people will hear about it, so that's good for us.",
+      "evidence": []
+    },
+    {
+      "speaker": "Ivan",
+      "text": "Mm, I agree but they really need to add more lecture rooms as we often have lectures in tiny rooms.",
+      "evidence": []
+    },
+    {
+      "speaker": "Chloe",
+      "text": "Well, you obviously think overall it's a good place to do a degree. I should probably go and have a look round.",
+      "evidence": []
+    },
+    {
+      "speaker": "Ivan",
+      "text": "Well, it's holidays now and there's not much going on there.",
+      "evidence": []
+    },
+    {
+      "speaker": "Chloe",
+      "text": "Oh, so it's probably not worth going in now.",
+      "evidence": []
+    },
+    {
+      "speaker": "Ivan",
+      "text": "But you could email my tutor - I know he'd be happy to answer any questions. I can give you his email address. I looked at quite a lot of other universities and read loads of prospectuses but I thought this one was the best.",
+      "evidence": [
+        {
+          "start": 4,
+          "end": 28,
+          "quote": "you could email my tutor",
+          "questionIds": [
+            "lt4-q25"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Chloe",
+      "text": "I was a bit unsure about all the different subjects you can choose on this course.",
+      "evidence": []
+    },
+    {
+      "speaker": "Ivan",
+      "text": "Well, I can tell you a bit about them. There are some subjects you have to do and some that you can choose. The most interesting course I've done is public relations.",
+      "evidence": []
+    },
+    {
+      "speaker": "Chloe",
+      "text": "From what I've read it doesn't look very demanding - some of it is really just common sense.",
+      "evidence": []
+    },
+    {
+      "speaker": "Ivan",
+      "text": "But it will be really useful if you want to go into marketing or advertising.",
+      "evidence": []
+    },
+    {
+      "speaker": "Chloe",
+      "text": "That's true, but I need to find out a bit more about it first before I decide - if it will really help me. It's difficult to tell from the prospectus.",
+      "evidence": [
+        {
+          "start": 17,
+          "end": 77,
+          "quote": "I need to find out a bit more about it first before I decide",
+          "questionIds": [
+            "lt4-q26"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Ivan",
+      "text": "But you are interested in marketing?",
+      "evidence": []
+    },
+    {
+      "speaker": "Chloe",
+      "text": "Oh, yes.",
+      "evidence": []
+    },
+    {
+      "speaker": "Ivan",
+      "text": "Well, you can choose a marketing course. I wasn't very impressed with that course actually. The tutor didn't make it very interesting.",
+      "evidence": []
+    },
+    {
+      "speaker": "Chloe",
+      "text": "Mm, it's good to put on your CV that you've done a marketing course, though, so that would be a definite for me and maybe I'd get a different tutor. What other courses did you choose?",
+      "evidence": [
+        {
+          "start": 80,
+          "end": 111,
+          "quote": "that would be a definite for me",
+          "questionIds": [
+            "lt4-q27"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Ivan",
+      "text": "I'm doing taxation as I was thinking of training to be an accountant but I'm not sure now.",
+      "evidence": []
+    },
+    {
+      "speaker": "Chloe",
+      "text": "Oh, that will be a good option for me because I enjoy working with figures. Although I don't want to be an accountant, it'll be good to have an understanding of taxation, especially if I ever run my own business.",
+      "evidence": [
+        {
+          "start": 4,
+          "end": 74,
+          "quote": "that will be a good option for me because I enjoy working with figures",
+          "questionIds": [
+            "lt4-q28"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Ivan",
+      "text": "Then there's the most popular course, which is human resources and a lot of people seem to get jobs in that field.",
+      "evidence": []
+    },
+    {
+      "speaker": "Chloe",
+      "text": "My friend works in human resources and she's really good at it, but I don't think I've got the right personality so I'd give that one a miss. I'm more interested in how businesses actually work - the structure.",
+      "evidence": [
+        {
+          "start": 68,
+          "end": 140,
+          "quote": "I don't think I've got the right personality so I'd give that one a miss",
+          "questionIds": [
+            "lt4-q29"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Ivan",
+      "text": "That's a compulsory course - the structure of business - but you might find information systems helpful.",
+      "evidence": []
+    },
+    {
+      "speaker": "Chloe",
+      "text": "Is that kind of computer programs?",
+      "evidence": []
+    },
+    {
+      "speaker": "Ivan",
+      "text": "Some of it is, but also databases, project management, and other things.",
+      "evidence": []
+    },
+    {
+      "speaker": "Chloe",
+      "text": "Oh, sounds useful, but I'll have to look at some of the other possibilities first. You know, Ivan, this course sounds as though it would suit me. I'm going to apply.",
+      "evidence": [
+        {
+          "start": 23,
+          "end": 81,
+          "quote": "I'll have to look at some of the other possibilities first",
+          "questionIds": [
+            "lt4-q30"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Ivan",
+      "text": "Great! If there's anything else you want to ask me, you've got my number.",
+      "evidence": []
+    },
+    {
+      "speaker": "Chloe",
+      "text": "Thanks!",
+      "evidence": []
+    }
+  ]
+}

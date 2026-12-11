@@ -1,0 +1,303 @@
+{
+  "sectionId": "ielts-listening-test1-part3",
+  "title": "Film Project",
+  "audioUrl": "/audio/ielts-listening/test1-part1.mp3",
+  "audioSha256": "c8557705b1dc44ab238fe4807faf28af5fc0d7c50f6243e41eeda0afad3bc21f",
+  "source": {
+    "label": "IELTS Trainer · Test 1 · audioscript checked against the original recording",
+    "url": "https://ieltsvault.com/resources/listening/tests/ielts-trainer-1-listening-test-1"
+  },
+  "status": "verified",
+  "turns": [
+    {
+      "speaker": "Reza",
+      "text": "Hi Mike.",
+      "evidence": []
+    },
+    {
+      "speaker": "Mike",
+      "text": "Hi Reza, this is Helen.",
+      "evidence": []
+    },
+    {
+      "speaker": "Helen",
+      "text": "Hello!",
+      "evidence": []
+    },
+    {
+      "speaker": "Mike",
+      "text": "We're really pleased you've agreed to join us on this film project.",
+      "evidence": []
+    },
+    {
+      "speaker": "Helen",
+      "text": "Yes, your experience is going to be so useful.",
+      "evidence": []
+    },
+    {
+      "speaker": "Reza",
+      "text": "Well, I hope so. It's the technical side I know best - lighting, sound and stuff.",
+      "evidence": []
+    },
+    {
+      "speaker": "Mike",
+      "text": "But you think the script is OK?",
+      "evidence": []
+    },
+    {
+      "speaker": "Reza",
+      "text": "Yes, I think it's great! Um, have you decided where you're going to shoot?",
+      "evidence": []
+    },
+    {
+      "speaker": "Helen",
+      "text": "Well, there's the water-mill scene at the end. And we've thought about some locations in town we can use. They're behind the shopping mall and on a couple of residential streets. And in an empty shop on campus. It means we don't have to worry about getting permission from a shopowner.",
+      "evidence": []
+    },
+    {
+      "speaker": "Mike",
+      "text": "So do you think we should go to all the locations with you?",
+      "evidence": []
+    },
+    {
+      "speaker": "Reza",
+      "text": "It would be a good idea. We need to talk about the levels of background noise so we know they're all going to be reasonable places to film.",
+      "evidence": [
+        {
+          "start": 25,
+          "end": 77,
+          "quote": "We need to talk about the levels of background noise",
+          "questionIds": [
+            "ls1-q21"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Mike",
+      "text": "But the sounds of traffic will make it more natural.",
+      "evidence": []
+    },
+    {
+      "speaker": "Helen",
+      "text": "I think Reza means things like aeroplanes, trains and so on that would mean we have to stop filming.",
+      "evidence": []
+    },
+    {
+      "speaker": "Reza",
+      "text": "Exactly. And also I'll make notes for myself about what lighting I'm going to need. I think the university department has a good range of equipment, but I'll need to make a list for each location for my own reference. Anyway, once we've had a look round, you can do the roadworks check.",
+      "evidence": []
+    },
+    {
+      "speaker": "Mike",
+      "text": "What do you mean?",
+      "evidence": []
+    },
+    {
+      "speaker": "Reza",
+      "text": "You need to find out about building work or roadworks. Because you could start filming one day and come back in the morning to find one of the roads has been dug up! The local council have to be informed about things like that so you can find out from them.",
+      "evidence": [
+        {
+          "start": 166,
+          "end": 257,
+          "quote": "The local council have to be informed about things like that so you can find out from them.",
+          "questionIds": [
+            "ls1-q22"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Mike",
+      "text": "OK. Then I think we need to work from the script and put together a list of all the scenes and decide which ones we're going to film when. We need to prepare the shooting schedule, day by day.",
+      "evidence": [
+        {
+          "start": 139,
+          "end": 192,
+          "quote": "We need to prepare the shooting schedule, day by day.",
+          "questionIds": [
+            "ls1-q23"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Reza",
+      "text": "You're right. Then when you know how long filming is going to last, you can tell everyone when they're needed.",
+      "evidence": []
+    },
+    {
+      "speaker": "Helen",
+      "text": "OK, so as soon as we can, we'll audition, and then when we contact people to offer them parts we can send the exact dates and make really sure they are free. Because often the actors are all enthusiastic but then when you try to pin them down about whether they're really free at that time, you find they've got exams or something, or they're off to a festival just before and you have to rush about looking for replacements.",
+      "evidence": [
+        {
+          "start": 172,
+          "end": 289,
+          "quote": "the actors are all enthusiastic but then when you try to pin them down about whether they're really free at that time",
+          "questionIds": [
+            "ls1-q24"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Mike",
+      "text": "Then, we need people who can take over the main parts if one of our stars falls ill or something.",
+      "evidence": []
+    },
+    {
+      "speaker": "Reza",
+      "text": "Yes, I agree. So offer the main parts to the people we really want, and then look at other volunteers who were OK.",
+      "evidence": []
+    },
+    {
+      "speaker": "Helen",
+      "text": "Yes. We can select the understudies once the main roles have been confirmed. So, once we've got that sorted and we've held all the rehearsals of the main scenes, we'll be ready to start filming.",
+      "evidence": [
+        {
+          "start": 5,
+          "end": 76,
+          "quote": "We can select the understudies once the main roles have been confirmed.",
+          "questionIds": [
+            "ls1-q25"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Reza",
+      "text": "Yes, that sounds good. Anything else?",
+      "evidence": []
+    },
+    {
+      "speaker": "Mike",
+      "text": "Er, well, just housekeeping, really. We don't actually need costumes because actors will wear their own clothes. My family has agreed to lend us some pieces of furniture which we need, so we'll go and fetch those the weekend before we start.",
+      "evidence": [
+        {
+          "start": 113,
+          "end": 183,
+          "quote": "My family has agreed to lend us some pieces of furniture which we need",
+          "questionIds": [
+            "ls1-q26"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Helen",
+      "text": "We'll provide food and drink during shooting so I'm going to borrow some cool-boxes.",
+      "evidence": []
+    },
+    {
+      "speaker": "Mike",
+      "text": "And I've got a little van. Most of the locations are within walking distance of the halls of residence anyway. The only one further away is the water-mill.",
+      "evidence": []
+    },
+    {
+      "speaker": "Reza",
+      "text": "Ah, yes, can you tell me about that?",
+      "evidence": []
+    },
+    {
+      "speaker": "Mike",
+      "text": "Um, OK. Er, hang on a minute, I'll get my notes. There's a plan in them.",
+      "evidence": []
+    },
+    {
+      "speaker": "Mike",
+      "text": "Here's the mill. You see, basically you have a vertical water-wheel which was used to power the grinding stones.",
+      "evidence": []
+    },
+    {
+      "speaker": "Reza",
+      "text": "Mm, it sounds really interesting. Will we film inside?",
+      "evidence": []
+    },
+    {
+      "speaker": "Helen",
+      "text": "Yes. That's where the final scene between the girl and the man takes place. Our plan is to fix one camera outside by the window next to the door, to film through the window, and then have another handheld camera inside the mill. That means we can get two views of the same scene. We were going to do something using a mirror, but we decided that would be too complicated.",
+      "evidence": [
+        {
+          "start": 91,
+          "end": 144,
+          "quote": "fix one camera outside by the window next to the door",
+          "questionIds": [
+            "ls1-q27"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Mike",
+      "text": "Yes, by doing it that way, all we'll need is lights on the inside, next to the wall behind the wheel which can shine across to the opposite wall.",
+      "evidence": [
+        {
+          "start": 45,
+          "end": 100,
+          "quote": "lights on the inside, next to the wall behind the wheel",
+          "questionIds": [
+            "ls1-q28"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Reza",
+      "text": "Hmm. Will that give enough light?",
+      "evidence": []
+    },
+    {
+      "speaker": "Helen",
+      "text": "I think so, because the scene is in the evening; it shouldn't be too bright. The actors will be carrying torches too.",
+      "evidence": []
+    },
+    {
+      "speaker": "Mike",
+      "text": "And we'll have an old screen made of wood just inside the door, because it's a new door and it'll look wrong. The lights won't shine directly on it so it'll be fine.",
+      "evidence": [
+        {
+          "start": 15,
+          "end": 62,
+          "quote": "an old screen made of wood just inside the door",
+          "questionIds": [
+            "ls1-q29"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Reza",
+      "text": "So you won't actually show the door open?",
+      "evidence": []
+    },
+    {
+      "speaker": "Mike",
+      "text": "No. There's a huge box on the floor against the wall farthest from the wheel. We'll see the girl approaching the mill on her bike. Then we see through the window and the man is inside looking at it, then the next shot is the girl, in the room with him, opening the box.",
+      "evidence": [
+        {
+          "start": 12,
+          "end": 76,
+          "quote": "a huge box on the floor against the wall farthest from the wheel",
+          "questionIds": [
+            "ls1-q30"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Reza",
+      "text": "So it'll be a mysterious ending! Well, I think it's going to be a great project.",
+      "evidence": []
+    },
+    {
+      "speaker": "Mike",
+      "text": "Good.",
+      "evidence": []
+    },
+    {
+      "speaker": "Helen",
+      "text": "Thanks!",
+      "evidence": []
+    }
+  ]
+}

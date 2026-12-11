@@ -8,7 +8,7 @@ export function selectHardQuestions(section: SATSection): QuestionRow[] {
   const groups = new Map<string, QuestionRow[]>()
   const seen = new Set<string>()
   allQuestions.filter(({ question, testNumber }) =>
-    testNumber >= 10 && question.section === section && question.difficulty === 'Advanced' &&
+    testNumber >= 10 && testNumber <= 40 && question.section === section && question.difficulty === 'Advanced' &&
     question.sourceContent?.explanation.trim() && question.correctAnswer.trim(),
   ).sort((a, b) => a.key.localeCompare(b.key, 'en')).forEach((row) => {
     const fingerprint = JSON.stringify([row.question.sourceContent?.context, row.question.sourceContent?.task, row.question.choices])
@@ -42,7 +42,7 @@ function selectLevel(section: SATSection, level: PracticeLevel): QuestionRow[] {
   if (level === 'hard') return HARD_QUESTIONS[section]
   const groups = new Map<string, QuestionRow[]>()
   const seen = new Set<string>()
-  allQuestions.filter(row => row.testNumber >= 10 && row.question.section === section && practiceLevel(row.question.difficulty) === level &&
+  allQuestions.filter(row => row.testNumber >= 10 && row.testNumber <= 40 && row.question.section === section && practiceLevel(row.question.difficulty) === level &&
     row.question.correctAnswer.trim() && row.question.sourceContent?.explanation.trim())
     .sort((a, b) => a.key.localeCompare(b.key, 'en')).forEach(row => {
       const fingerprint = JSON.stringify([row.question.sourceContent?.context, row.question.sourceContent?.task, row.question.choices])

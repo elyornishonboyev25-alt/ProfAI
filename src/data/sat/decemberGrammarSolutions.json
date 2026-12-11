@@ -1,0 +1,673 @@
+{
+  "hard-grammar-106": {
+    "answer": "C",
+    "skill": "Boundaries",
+    "score": 8,
+    "sourceCorrection": true,
+    "choiceCorrections": {"C": "history, the"},
+    "explanation": "The sentence’s independent clause ends with ‘important events in US civil rights history.’ The following absolute phrase, ‘the former establishing ... and the latter legally affirming ...’, has no finite verb and must attach with a comma. Choice C has been corrected from the source’s erroneous semicolon to a comma. The other options either omit the boundary or create a fragment with a period or conjunction."
+  },
+  "hard-grammar-4": {
+    "answer": "D",
+    "skill": "Boundaries",
+    "score": 8,
+    "explanation": "The first independent clause ends with the proposed expectation that such cases are rare. The second says that they are counted among many examples of Stigler's law. Join these independent clauses with a semicolon, and follow the contrasting transition 'on the contrary' with a comma. A comma alone would create a comma splice, while placing the semicolon after the transition would attach that transition to the wrong clause."
+  },
+  "hard-grammar-5": {
+    "answer": "B",
+    "skill": "Boundaries",
+    "score": 7,
+    "explanation": "The clause ending 'many are still well known' is complete. The example about celebrated playwright Koulsy Lamko illustrates and explains that claim, so a colon correctly introduces it. No punctuation or a comma alone would improperly join the two independent clauses. 'And' would require the appropriate coordination of the complete clauses rather than simply being inserted after 'known.'"
+  },
+  "hard-grammar-6": {
+    "answer": "D",
+    "skill": "Form, Structure, and Sense",
+    "score": 8,
+    "explanation": "The main subject is 'an ecological study,' and its main verb is 'found.' The restrictive clause 'that compared the lengths of eggs produced by different bird species' identifies which study found the result. It therefore needs 'study that' without a comma. A comma before 'that' improperly sets off a restrictive relative clause; omitting 'that' would leave 'compared' and 'found' without the required connection."
+  },
+  "hard-grammar-7": {
+    "answer": "C",
+    "skill": "Form, Structure, and Sense",
+    "score": 8,
+    "explanation": "The main clause is 'Antiquarians ... might instead procure a copy.' The phrase describing which antiquarians are meant must modify that subject without supplying another main verb. 'Hoping to read one of Suetonius's extant works' is the appropriate present-participial modifier. 'Hope,' 'hoped,' and 'have hoped' would introduce an unconnected finite verb before 'might ... procure.'"
+  },
+  "hard-grammar-8": {
+    "answer": "B",
+    "skill": "Form, Structure, and Sense",
+    "score": 9,
+    "explanation": "The sentence's main statement is that the Suzuki method 'is an approach to music instruction.' Within the relative clause modifying 'approach,' the pronoun 'that' is the subject of 'emphasizes.' The intervening participial phrase 'aiming to teach music in the same natural way children learn language' is supplementary and is set off by commas. Thus 'that, aiming' preserves the relative clause's subject–verb structure; adding 'is aiming,' 'aims,' or 'has aimed' would introduce an extra finite verb without a conjunction."
+  },
+  "hard-grammar-9": {
+    "answer": "A",
+    "skill": "Boundaries",
+    "score": 8,
+    "explanation": "The statement that Chambers did not play on 'Rapper's Delight' is one complete clause; the statement that he joined the label afterward is another. 'However' is a parenthetical transition attached to the first statement, so it is separated by the preceding comma and followed by a period. The capitalized 'He' then starts the next sentence. A comma or no boundary before 'he joined' would create a comma splice or a run-on."
+  },
+  "hard-grammar-10": {
+    "answer": "B",
+    "skill": "Form, Structure, and Sense",
+    "score": 8,
+    "explanation": "The main subject and verb are 'The powerful blast ... ejected particles.' The words explaining the blast's cause must modify 'blast' rather than introduce a second finite verb. 'Resulting from the collapse of the star's core' is a participial modifier that leaves 'ejected' as the main verb. The finite forms 'results,' 'had resulted,' and 'resulted' would require a connection to 'ejected' that the sentence does not provide."
+  },
+  "hard-grammar-13": {
+    "answer": "D",
+    "skill": "Form, Structure, and Sense",
+    "score": 8,
+    "explanation": "The head of the subject is the singular noun 'language,' so the finite verb must be the singular 'is,' not 'are' or 'have been.' The descriptions of its ancestry and the comparison 'like all protolanguages' are supplementary; their surrounding commas do not change the subject's number. The chosen form supplies the singular finite verb and preserves the comma setting off the comparison before the predicate adjective 'hypothetical.'"
+  },
+  "hard-grammar-15": {
+    "answer": "B",
+    "skill": "Form, Structure, and Sense",
+    "score": 8,
+    "explanation": "The main clause already says that whether a tax cut increases revenue 'is dependent on' the country's position. The Laffer curve is then explained by the appositive noun phrase 'a theoretical relationship ... famously sketched on a napkin.' That appositive calls for a past-participial modifier, not a new finite predicate. Inserting only 'famously' lets the existing word 'sketched' perform that modifying role; adding 'was,' 'were,' or 'had been' would disrupt the appositive structure."
+  },
+  "hard-grammar-16": {
+    "answer": "A",
+    "skill": "Boundaries",
+    "score": 8,
+    "explanation": "The complete clause says that the poem contains three signature elements of Brooks's poetic style. A colon can introduce the promised list: terse lines, syncopated rhythms, and attention to everyday life. The internal commas in the list help explain why its major items are divided by semicolons. A period would leave the following list as a fragment, and a comma or semicolon alone cannot introduce this list after 'style' in the same way a colon can."
+  },
+  "hard-grammar-17": {
+    "answer": "B",
+    "skill": "Boundaries",
+    "score": 8,
+    "explanation": "The clause ending 'what kanoite's classification should be' is grammatically complete. The single word 'transparent' then specifies that classification, so a colon is appropriate. A semicolon requires an independent clause after it, and 'transparent' is not a clause. Neither an unpunctuated continuation nor 'and' correctly introduces this explanatory identification."
+  },
+  "hard-grammar-18": {
+    "answer": "B",
+    "skill": "Boundaries",
+    "score": 8,
+    "explanation": "The dash before 'including Iceland' opens a supplementary list of NATO members and their joining dates. A second dash must close that entire supplement before the main verb 'are committed.' Therefore the date 2004 is followed by a dash. The semicolons inside the supplement separate complex list items; another semicolon or a comma would not supply the matching boundary for the opening dash."
+  },
+  "hard-grammar-19": {
+    "answer": "A",
+    "skill": "Boundaries",
+    "score": 9,
+    "explanation": "The text lists three factors: size and composition, entry velocity, and atmospheric fluctuations. The second and third items contain internal commas and explanations, so semicolons separate the major items. 'Meteoroids; their' ends the first factor and begins the second. A comma would blur the two levels of punctuation, a period would break the list, and a dash would close the introductory explanation before the list was complete."
+  },
+  "hard-grammar-21": {
+    "answer": "C",
+    "skill": "Boundaries",
+    "score": 9,
+    "explanation": "The statement that Vermelha Beach's sand is a strikingly different shade is complete. The material following it explains the difference: though ordinary sand gets its color from quartz and feldspar, iron oxide and organic matter make this beach red. A colon introduces that explanation, and 'though' makes the ordinary-sand clause subordinate to the red-sand clause. The other options either create a comma splice or break the concessive structure into a fragment."
+  },
+  "hard-grammar-23": {
+    "answer": "B",
+    "skill": "Boundaries",
+    "score": 9,
+    "explanation": "The sentence lists three painters, each accompanied by an identifying description containing a comma. Semicolons must separate these complex list items. Therefore the description ending 'Venetian School' is followed by a semicolon, and 'Adriaen Brouwer' is followed by the comma introducing his description. This preserves the same name-and-description pattern already used before 'and Jose Guerrero.'"
+  },
+  "hard-grammar-24": {
+    "answer": "D",
+    "skill": "Boundaries",
+    "score": 8,
+    "explanation": "The main subject is 'Helical swimming,' and its main verb is 'bestows.' The intervening description beginning 'widely understood to confer stability and efficiency' is supplementary and must be introduced by a comma after 'swimming.' Forms such as 'swimming is' or 'swimming has been' would insert an additional finite verb before the existing main verb 'bestows,' producing an unconnected predicate."
+  },
+  "hard-grammar-25": {
+    "answer": "B",
+    "skill": "Form, Structure, and Sense",
+    "score": 7,
+    "explanation": "The subject 'its merchants' performs two coordinated actions in the past: they 'exported' some goods and 'imported' others. The parallel finite verb 'imported' completes that coordination. 'To import,' 'importing,' and 'having imported' are nonfinite forms and would not match the past-tense predicate 'exported' in the construction 'merchants exported ... and imported ... .'"
+  },
+  "hard-grammar-26": {
+    "answer": "C",
+    "skill": "Boundaries",
+    "score": 8,
+    "explanation": "The independent clause reports the astronomers' detection of an unusual phenomenon. The following noun phrase names that phenomenon as the explosion of a massive star, so a colon appropriately introduces the explanation. A period would leave 'The explosion ...' without a finite predicate, and the option adding 'it was' after only a comma would create a comma splice. Omitting a boundary fails to connect the identification clearly to the completed clause."
+  },
+  "hard-grammar-27": {
+    "answer": "D",
+    "skill": "Boundaries",
+    "score": 8,
+    "explanation": "The name 'Arturo Longoria' identifies which nonfiction writer the editors chose, so no comma separates 'writer' from that essential name. The phrase 'author of Adios to the Brushlands' then provides supplementary information about Longoria and is introduced by a comma after his name. Choice D supplies precisely that pattern; the other choices either isolate the essential name or fail to mark the supplementary description."
+  },
+  "hard-grammar-28": {
+    "answer": "C",
+    "skill": "Boundaries",
+    "score": 9,
+    "explanation": "The phrase 'in this case, Jean-Robert Argand' interrupts the noun phrase 'a mathematician who was not the first to describe the diagram.' A matched pair of dashes can enclose that supplementary identification, leaving the restrictive 'who' clause attached to 'mathematician.' A dash on only one side, or a colon after 'mathematician,' would not preserve that balanced interruption."
+  },
+  "hard-grammar-30": {
+    "answer": "A",
+    "skill": "Boundaries",
+    "score": 8,
+    "explanation": "The names 'undecane and hexafluorobenzene' identify the two liquid compounds, so they are essential to the subject rather than a nonessential aside. No commas should separate those names from 'compounds' or separate the complete subject from its verb 'have.' Choice A preserves the uninterrupted subject 'The liquid compounds undecane and hexafluorobenzene' followed by the plural verb."
+  },
+  "hard-grammar-31": {
+    "answer": "C",
+    "skill": "Form, Structure, and Sense",
+    "score": 8,
+    "explanation": "Inside the supplementary relative clause, the subject is the plural phrase 'no copies,' which requires the finite plural verb 'survive.' The larger sentence already has the main predicate 'is a lost work.' Participles such as 'surviving' or 'having survived' cannot serve as the relative clause's finite verb. The present tense also expresses the current lack of surviving copies, matching the contrast with an extant work."
+  },
+  "hard-grammar-34": {
+    "answer": "A",
+    "skill": "Boundaries",
+    "score": 9,
+    "explanation": "'However' interrupts the statement that relatively few particles reach Earth's surface, so commas set it off as a supplementary transition. The following 'since' clause gives the reason: most particles burn up in the mesosphere. A semicolon before this dependent clause would be invalid because the words beginning with 'since' do not form a separate independent clause. The commas in choice A preserve the main statement, interruption, and causal explanation."
+  },
+  "hard-grammar-36": {
+    "answer": "C",
+    "skill": "Form, Structure, and Sense",
+    "score": 8,
+    "explanation": "The subject of the clause after the semicolon is 'such symbiotic relationships,' a plural noun phrase. The intervening 'wherein' clause supplies extra information without changing that subject. The sentence therefore needs the finite plural verb 'form': these relationships form extensive networks. 'To form,' 'having formed,' and 'forming' are nonfinite and would leave this clause without its required main verb."
+  },
+  "hard-grammar-37": {
+    "answer": "B",
+    "skill": "Boundaries",
+    "score": 8,
+    "explanation": "'The human body has three types of muscle tissue' is a complete clause. The three names that follow—smooth, cardiac, and skeletal—supply the promised list, which a colon can introduce. A period would leave those names as a sentence fragment, while an unmarked continuation or comma does not properly introduce the list. Thus 'tissue: smooth,' correctly begins the enumeration."
+  },
+  "hard-grammar-38": {
+    "answer": "D",
+    "skill": "Boundaries",
+    "score": 9,
+    "explanation": "The sentence's subject is a three-item list of programming languages, each followed by a developer and date. Because those descriptions contain commas, semicolons separate the major items: COBOL ... 1959; Java ... 1995; and Clojure ... 2007. A comma after 'Clojure' opens its supplementary developer description. Choice D preserves both the list boundaries and the descriptive commas before the shared predicate 'are ... translated.'"
+  },
+  "hard-grammar-39": {
+    "answer": "A",
+    "skill": "Boundaries",
+    "score": 8,
+    "explanation": "The sentence lists three key years, and each year has an explanatory 'when' clause containing a comma. Semicolons separate these complex items. Thus the clause about the 1936 study must end 'released; and' before the final item, 1943. A period would abandon the original list, while a comma would incorrectly use the same punctuation for both an item's internal description and the boundary between items."
+  },
+  "hard-grammar-40": {
+    "answer": "D",
+    "skill": "Boundaries",
+    "score": 8,
+    "explanation": "The opening phrase 'With over three millennia of climate data in its tree rings' modifies the following noun phrase 'a single tree like this.' A comma ends that introductory prepositional phrase before the main clause begins. The sentence then continues to the predicate 'can tell the history of the world.' A semicolon or period would incorrectly treat the introductory phrase as an independent clause."
+  },
+  "hard-grammar-41": {
+    "answer": "D",
+    "skill": "Boundaries",
+    "score": 7,
+    "explanation": "'Between 2006 and 2012' is an introductory time phrase. A comma should separate it from the complete main clause 'these lions prowled the ... reserve.' Choice D supplies the comma and the main clause's subject. 'When' or 'because' would make the following clause subordinate and leave the sentence without the intended main statement; a period would make the introductory phrase a fragment."
+  },
+  "hard-grammar-43": {
+    "answer": "B",
+    "skill": "Boundaries",
+    "score": 10,
+    "explanation": "The clause ending 'they exhibit striking differences in behavior' is complete and can be followed by a colon introducing an explanation. Within that explanation, 'while' subordinates the active-centaur statement and contrasts it with the main statement that 2014 YX49 is dormant. Without 'while,' those two full statements would be joined only by the comma before '2014 YX49,' creating a comma splice even if the earlier boundary after 'behavior' were a period or semicolon."
+  },
+  "hard-grammar-45": {
+    "answer": "B",
+    "skill": "Boundaries",
+    "score": 8,
+    "explanation": "The complete clause says the Geological Survey compiles the data 'in several ways.' A colon introduces the parallel list explaining those ways: by exchanging information, by linking maps, and by maintaining a database. The list's 'by' phrases are not independent clauses, so a semicolon or period would be inappropriate. The colon belongs after the completed clause, not after the preposition 'by.'"
+  },
+  "hard-grammar-47": {
+    "answer": "A",
+    "skill": "Form, Structure, and Sense",
+    "score": 9,
+    "explanation": "The main subject and predicate are 'Such a compensatory measure ... offers an evolutionary explanation.' 'Counteracting the organelle's decline' is a participial phrase modifying 'measure' and can intervene before the main verb. The finite forms 'counteracted,' 'had counteracted,' and 'counteracts' would create an extra predicate without a conjunction, leaving 'offers' improperly connected."
+  },
+  "hard-grammar-48": {
+    "answer": "B",
+    "skill": "Boundaries",
+    "score": 9,
+    "explanation": "The preposition 'between' takes two coordinated objects: 'the physical location in which a social media post was created' and 'the post's content.' No comma separates these two objects. The larger subject 'researchers studying connections ...' then takes the main verb 'analyzed,' so no comma should separate the end of that subject from its verb either. Choice B preserves both relationships."
+  },
+  "hard-grammar-49": {
+    "answer": "C",
+    "skill": "Form, Structure, and Sense",
+    "score": 8,
+    "explanation": "The text refers to two constitutions and the lengths of both. The plural possessive 'constitutions’' correctly marks ownership, and the plural noun 'lengths' matches the two measured word counts. The comma after 'lengths' begins the supplementary attribution 'according to research ...,' whose other boundary is already supplied. Singular 'constitution’s' or 'length' would misrepresent the two constitutions and their two lengths."
+  },
+  "hard-grammar-50": {
+    "answer": "D",
+    "skill": "Form, Structure, and Sense",
+    "score": 8,
+    "explanation": "Several astronomers perform the modeling, so the possessive is the plural 'astronomers’.' The trajectory belongs to one celestial object, 2060 Chiron, so the singular possessive is 'object’s.' Choice D uses both forms correctly. 'Astronomer’s' would refer to a single astronomer, and a bare 'astronomers' or 'objects' would fail to mark the required possessive relationship."
+  },
+  "hard-grammar-32": {
+    "answer": "C",
+    "skill": "Boundaries",
+    "score": 8,
+    "explanation": "The complete phrase is “is an arid desert with a total area of about 200,000 km².” The prepositional phrase beginning “with” directly modifies “desert” and needs no preceding punctuation or conjunction. The semicolon already separates that independent clause from “it is one of the largest deserts of any type.” Choice C is grammatical; the supplied key D incorrectly inserts “and” without a coordinated complement.",
+    "sourceCorrection": true
+  },
+  "hard-grammar-51": {
+    "answer": "B",
+    "skill": "Boundaries",
+    "score": 8,
+    "explanation": "The dash before “or” opens an explanatory aside identifying Mirounga angustirostris as northern elephant seals. A second dash must close that aside. The main sentence then reads “Focusing on Mirounga angustirostris, a 2021 study ... found ...”. Choice B closes the dash pair and supplies “a” for the main subject; commas or a period would leave mismatched boundaries."
+  },
+  "hard-grammar-52": {
+    "answer": "D",
+    "skill": "Form, Structure, and Sense",
+    "score": 8,
+    "explanation": "Two samples are being discussed, so the possessive of samples is the plural “samples’.” Each has an odor with primary descriptors, so the second possessive is also plural: “odors’.” The combined noun phrase is “the samples’ odors’ primary descriptors.” Neither ordinary plurals nor singular possessives express those relationships. Choose D."
+  },
+  "hard-grammar-53": {
+    "answer": "B",
+    "skill": "Form, Structure, and Sense",
+    "score": 8,
+    "explanation": "The passive verb phrase “were projected” takes an infinitive complement describing the predicted result: lawyers “were projected to gain” jobs. The finite verb forms “are gaining,” “had gained,” and “gains” cannot complete that construction. Choose B."
+  },
+  "hard-grammar-55": {
+    "answer": "C",
+    "skill": "Boundaries",
+    "score": 8,
+    "explanation": "The clause “a nickname that alludes to what the area is well known for” is complete. The following phrase “its lush greenery” specifies what the area is known for, so a colon can introduce it. A semicolon cannot introduce this noun phrase, and a colon between “known” and “for” would split the fixed expression. Choose C."
+  },
+  "hard-grammar-56": {
+    "answer": "C",
+    "skill": "Form, Structure, and Sense",
+    "score": 8,
+    "explanation": "The main subject is the plural noun “reforms.” The phrase “by helping ... assert their prerogatives” modifies that subject and is set off by commas. The sentence still needs its main finite verb: “reforms ... contributed to the Soviet Union’s breakup.” The other choices supply only a dependent or participial structure. Choose C."
+  },
+  "hard-grammar-57": {
+    "answer": "A",
+    "skill": "Boundaries",
+    "score": 8,
+    "explanation": "The first sentence is complete after “which is classified as transparent.” Start a new sentence with “Allowing only some light to pass through,” which correctly modifies mixite, the next subject. Joining “allowing” to hoelite would incorrectly suggest that the transparent mineral lets only some light pass. Choose A."
+  },
+  "hard-grammar-58": {
+    "answer": "D",
+    "skill": "Form, Structure, and Sense",
+    "score": 8,
+    "explanation": "The main clause already has the subject “painting” and finite verb “is.” Between commas, the participial phrase “functioning symbolically to portray ...” describes the painting. Another finite verb in that phrase would leave two uncoordinated predicates. Choose D."
+  },
+  "hard-grammar-61": {
+    "answer": "A",
+    "skill": "Boundaries",
+    "score": 8,
+    "explanation": "The opening clause states that collective defense confers benefits and obligations. A colon introduces an explanation containing a contrast: “while the ... members ... are all bound to defend Canada, the reverse is also true.” The subordinate while-clause connects to the following main clause, expressing both sides of the obligation. Choice A supplies that complete structure."
+  },
+  "hard-grammar-62": {
+    "answer": "C",
+    "skill": "Boundaries",
+    "score": 8,
+    "explanation": "The first independent clause ends with “physical dimensions and geological features.” The next sentence begins “For the Imperial fault ... the US Geological Survey compiles such data ...”. A period separates the complete clauses and capitalizes the introductory preposition. The other choices fail to create the required sentence boundary. Choose C."
+  },
+  "hard-grammar-63": {
+    "answer": "B",
+    "skill": "Form, Structure, and Sense",
+    "score": 8,
+    "explanation": "The narrative starts with Zewail’s work in 1987 and looks forward from that past point to honors received years later. “Would be honored” expresses that future relative to the past and parallels “would become known” later in the sentence. “Had been honored” would place the honors before the reference event. Choose B."
+  },
+  "hard-grammar-64": {
+    "answer": "A",
+    "skill": "Boundaries",
+    "score": 8,
+    "explanation": "The phrase “including Whiteface, Hairy Belly, and Ginger” gives parenthetical examples of the Matimba coalition. A dash already closes it after “Ginger,” so the blank must open it with a matching dash. The main clause remains “the lions of the Matimba coalition ... thrived.” Choose A."
+  },
+  "hard-grammar-66": {
+    "answer": "C",
+    "skill": "Boundaries",
+    "score": 8,
+    "explanation": "The main assertion is “a single tree like this ... can tell the history of the world.” The reporting aside “claims dendrochronologist Valerie Trouet” is nonessential and has a closing comma after “Trouet.” A matching comma after “this” opens that aside. A colon or semicolon would interrupt the subject before its verb. Choose C."
+  },
+  "hard-grammar-67": {
+    "answer": "D",
+    "skill": "Boundaries",
+    "score": 8,
+    "explanation": "“The impact of Simpson’s work is threefold” is a complete independent clause. The following three participial phrases specify those three effects: expanding, challenging, and shedding light. A colon properly introduces the explanatory series. A period or semicolon would leave a fragment after it. Choose D."
+  },
+  "hard-grammar-68": {
+    "answer": "C",
+    "skill": "Form, Structure, and Sense",
+    "score": 8,
+    "explanation": "The relative clause already has the finite verb “traces”: the resource “that, ... , traces the history.” The words between the commas must be a modifying participial phrase, “integrating text and music clips.” The finite alternatives create competing verbs without a conjunction. Choose C."
+  },
+  "hard-grammar-69": {
+    "answer": "C",
+    "skill": "Boundaries",
+    "score": 8,
+    "explanation": "There are two independent clauses: “the guide soon grew in scope and influence” and “its modest French eateries were replaced ...”. Coordinate them with a comma followed by “and.” The earlier “and” joins scope and influence and does not join the clauses. Choose C."
+  },
+  "hard-grammar-70": {
+    "answer": "C",
+    "skill": "Boundaries",
+    "score": 8,
+    "explanation": "The first independent clause ends with “grew in scope and influence”; the next starts “its modest French eateries were replaced.” A comma plus “and” correctly joins these clauses. A comma alone is a splice, while “and” without the clause-separating comma does not supply the required punctuation. Choose C."
+  },
+  "hard-grammar-73": {
+    "answer": "D",
+    "skill": "Boundaries",
+    "score": 8,
+    "explanation": "The statement that travelers flew with increasing frequency is complete. The specific Dulles passenger statistics form a separate independent clause. End the first sentence with a period, then begin “For example,” followed by that illustration. The other choices either splice the clauses or attach the transition to the wrong sentence. Choose D."
+  },
+  "hard-grammar-74": {
+    "answer": "B",
+    "skill": "Boundaries",
+    "score": 8,
+    "explanation": "The clause “no birder has ever achieved the ultimate goal” is complete. The phrase “catching an in-person glimpse of all 10,000-plus species” explains what that goal is, so a colon correctly introduces it. The phrase is not an independent clause and cannot follow a semicolon or stand alone as a sentence. Choose B."
+  },
+  "hard-grammar-75": {
+    "answer": "A",
+    "skill": "Boundaries",
+    "score": 8,
+    "explanation": "The first independent clause describes the guide’s current reputation. The second, beginning “when brothers ... created the guide ... it was ...”, contrasts its original purpose. Use a semicolon to join the clauses and place a comma after the transitional adverb “however.” This is choice A."
+  },
+  "hard-grammar-76": {
+    "answer": "B",
+    "skill": "Form, Structure, and Sense",
+    "score": 8,
+    "explanation": "The sentence describes the Heritage Area’s present identity and longstanding attributes: it “is a region of New Mexico.” The introductory phrase records its recognition in 2006 but does not change that ongoing description into a past or future state. The simple present “is,” choice B, fits."
+  },
+  "hard-grammar-78": {
+    "answer": "A",
+    "skill": "Boundaries",
+    "score": 8,
+    "explanation": "The first independent clause says SN 2011fe “was a supernova,” with the parenthetical definition “the explosion of a massive star.” Close the parenthesis and end that sentence. “Occurring in the constellation ...” then modifies “the transient yet powerful blast,” the next sentence’s subject. Choose A."
+  },
+  "hard-grammar-79": {
+    "answer": "B",
+    "skill": "Boundaries",
+    "score": 8,
+    "explanation": "“Not all plants benefit equally or from the same kind of mycorrhizae” is a complete statement. The rest of the sentence elaborates with three categories separated by semicolons. A colon introduces that explanatory series while keeping its lowercase beginning. A semicolon or period before lowercase “okra” does not supply the intended construction. Choose B."
+  },
+  "hard-grammar-81": {
+    "answer": "D",
+    "skill": "Form, Structure, and Sense",
+    "score": 8,
+    "explanation": "“Enacted in 1987 and containing four of these features” is a coordinated pair of modifiers describing Haiti’s constitution. The sentence’s main verb is already “became.” The participle “containing” parallels “enacted” in this modifying structure; a finite form such as “contains” cannot serve that role. Choose D."
+  },
+  "hard-grammar-83": {
+    "answer": "A",
+    "skill": "Form, Structure, and Sense",
+    "score": 8,
+    "explanation": "The verb “allows” takes an object followed by a to-infinitive: the technique “allows researchers to study” reactions. Neither “will study,” “who study,” nor “studying” completes that construction. Choose A."
+  },
+  "hard-grammar-84": {
+    "answer": "A",
+    "skill": "Form, Structure, and Sense",
+    "score": 8,
+    "explanation": "The main clause is “the researchers ... aimed to shed light.” The commas enclose a nonessential modifier describing how they worked: “using computer imaging to compare ...”. The participle “using” supplies that modifier without creating a second main verb. Choose A."
+  },
+  "hard-grammar-85": {
+    "answer": "A",
+    "skill": "Boundaries",
+    "score": 8,
+    "explanation": "“Some of these appear as lists” is a complete independent clause. The following clause gives an example of such a list, so a colon is appropriate. After it, “in ‘Things That Arouse a Fond Memory of the Past’” introduces the example before its subject and verb, “Shonagon catalogs.” Choose A."
+  },
+  "hard-grammar-86": {
+    "answer": "B",
+    "skill": "Boundaries",
+    "score": 8,
+    "explanation": "The descriptive titles “acclaimed Cahuilla artist and 2007 Eiteljorg Fellowship recipient” directly identify Gerald Clarke. They lead into the essential name without a separating comma or dash. There is also no comma between the two coordinated titles. The main clause then reads “Gerald Clarke uses ...”. Choose B."
+  },
+  "hard-grammar-87": {
+    "answer": "A",
+    "skill": "Boundaries",
+    "score": 8,
+    "explanation": "“For one” comments on the preceding example, the 1948 founding of the American GI Forum, so it follows that example with a comma. A period then separates the next independent clause about the Mendez court decision. Putting “For one” at the next sentence’s beginning would attach it to the wrong example. Choose A."
+  },
+  "hard-grammar-88": {
+    "answer": "A",
+    "skill": "Boundaries",
+    "score": 8,
+    "explanation": "“Okinaka doesn’t make such decisions single-handedly” is complete. The contrasting adverb “however” belongs to the end of that clause and is set off by the existing comma. End the sentence after it and start “All historical designations must be approved ...”. A comma alone would splice the clauses. Choose A."
+  },
+  "hard-grammar-89": {
+    "answer": "A",
+    "skill": "Boundaries",
+    "score": 8,
+    "explanation": "The example marker “for example” refers to the preceding statement about the photography festival in Italy and is set off by a comma. The next independent clause begins “the exhibited photographs ... captivated audiences,” so a semicolon separates it from the first. Choice A gives the correct boundary and places the transition with the example it marks."
+  },
+  "hard-grammar-91": {
+    "answer": "B",
+    "skill": "Boundaries",
+    "score": 8,
+    "explanation": "“However” qualifies the preceding statement that Chambers did not play on the song. It is separated from the song title by a comma. A semicolon then joins the following independent clause explaining that he joined the label later. The full stop in A would attach “However” to the explanatory clause rather than the preceding contrast. Choose B."
+  },
+  "hard-grammar-92": {
+    "answer": "C",
+    "skill": "Boundaries",
+    "score": 8,
+    "explanation": "The description “which is 4 miles long” is a nonessential relative clause identifying the length of the named path. It must be enclosed by matching commas. The main clause remains “local bicycle paths like the El Dorado Park bicycle path ... have become ...”. Choice C closes the aside without separating its subject from its verb improperly."
+  },
+  "hard-grammar-93": {
+    "answer": "C",
+    "skill": "Boundaries",
+    "score": 8,
+    "explanation": "“Sweden” supplies the essential name of the member nation in this construction, so no punctuation separates “nation” from “Sweden.” The complete phrase is “in fellow OECD member nation Sweden.” A comma, dash, or colon would interrupt that essential identification. Choose C."
+  },
+  "hard-grammar-94": {
+    "answer": "C",
+    "skill": "Boundaries",
+    "score": 8,
+    "explanation": "The clause ending “an important new initiative” is complete. The rest identifies and describes that initiative, the Timeline of African American Music. A colon introduces this explanation. A semicolon or period cannot precede a noun phrase with no main verb. Choose C."
+  },
+  "hard-grammar-95": {
+    "answer": "B",
+    "skill": "Form, Structure, and Sense",
+    "score": 8,
+    "explanation": "The main clause must read “Udé ... honors its legacy.” The intervening phrase describes his earlier characterization of Nollywood: “having referred to Nollywood ... as ‘Africa’s vivid mirror par excellence.’” The comma opens that participial modifier and the existing comma closes it. A finite “has” would conflict with the later main verb. Choose B."
+  },
+  "hard-grammar-96": {
+    "answer": "A",
+    "skill": "Boundaries",
+    "score": 8,
+    "explanation": "The clause says Dortmund was a member of an alliance that dominated trade between the thirteenth and seventeenth centuries. It is complete there. The noun phrase “the Hanseatic League, a loose confederation ...” explains the alliance’s identity. A colon correctly introduces that phrase; a semicolon or period would leave it as a fragment. Choose A."
+  },
+  "hard-grammar-97": {
+    "answer": "D",
+    "skill": "Boundaries",
+    "score": 8,
+    "explanation": "The Antarctic monitoring statement and the Canadian monitoring statement are both independent clauses. A semicolon joins them. “In Canada” introduces the second clause and is followed by its own subject and verb. A comma alone would be a splice, while the unpunctuated alternatives do not mark the clause boundary. Choose D."
+  },
+  "hard-grammar-99": {
+    "answer": "C",
+    "skill": "Boundaries",
+    "score": 8,
+    "explanation": "“Estonia and Norway” are the essential names identifying the two OECD nations whose prices were just given. They directly follow “fellow OECD nations” without a comma, colon, or semicolon. The word “respectively” then matches the amounts to those names in order. Choose C."
+  },
+  "hard-grammar-100": {
+    "answer": "D",
+    "skill": "Boundaries",
+    "score": 8,
+    "explanation": "The restrictive relative clause begins “efforts that ... aim to bring adjutants back.” Within that clause, “through community involvement and scientific study” is a nonessential modifying phrase. The comma after “that” matches the existing comma after “study.” A dash would not match that closing comma, and a colon or semicolon would split the clause improperly. Choose D."
+  },
+  "hard-grammar-101": {
+    "choiceCorrections": {"B": "documented and"},
+    "sourceCorrection": true,
+    "answer": "C",
+    "skill": "Boundaries",
+    "score": 8,
+    "explanation": "The statement “the mycorrhizal association ... is well documented” is complete. The next independent clause has the subject “the organisms” and verb “form,” preceded by the introductory phrase “sharing nutrients ...”. A semicolon can separate those complete clauses, and choice C supplies it. A comma alone would splice them."
+  },
+  "hard-grammar-102": {
+    "answer": "B",
+    "skill": "Boundaries",
+    "score": 8,
+    "explanation": "The three parallel past participles are “cut,” “bent,” and “welded.” Use commas to separate the first two and a comma before the final “and”: “cut, bent, and welded.” No punctuation belongs between “and” and “welded.” A semicolon would separate items within this simple list incorrectly. Choose B."
+  },
+  "hard-grammar-103": {
+    "answer": "C",
+    "skill": "Boundaries",
+    "score": 8,
+    "explanation": "The sentence about the prize’s criterion is complete after the quoted word “direction.” The next independent clause begins “in 1947, for instance, judges recognized ...”. A semicolon correctly joins the clauses outside the closing quotation mark. A comma alone makes a splice; “and,” with a misplaced following comma, does not supply the correct coordination. Choose C."
+  },
+  "hard-grammar-104": {
+    "answer": "D",
+    "skill": "Boundaries",
+    "score": 8,
+    "explanation": "The clause about biographical sketches of two other Americans who served in Congress is complete. The names “Robert Brown Elliott ... and Ronald V. Dellums ...” identify those two people. A colon introduces this explanatory pair. Neither a period nor a semicolon can introduce the name list as an independent sentence. Choose D."
+  },
+  "hard-grammar-105": {
+    "answer": "C",
+    "skill": "Boundaries",
+    "score": 8,
+    "explanation": "“Which assume that people are consistently rational decision-makers” is a nonessential relative clause modifying “models.” A dash already closes it after “decision-makers,” so a matching dash must open it before “which.” The main clause remains “models ... cannot explain.” Choose C."
+  },
+  "hard-grammar-107": {
+    "answer": "D",
+    "skill": "Form, Structure, and Sense",
+    "score": 8,
+    "explanation": "The introductory modifier “A calculation that assumes ideal viewing conditions” must describe the subject immediately following it. That subject must be “the ZHR,” not a viewer, a measured count, or an unspecified “there.” Choice D correctly states that the ZHR may differ from the actual observed count."
+  },
+  "hard-grammar-108": {
+    "answer": "B",
+    "skill": "Boundaries",
+    "score": 8,
+    "explanation": "The phrase “or SuperDARN, as space physicists like Pavlo Ponomarenko call it” is a parenthetical alternative name. A dash closes it after “it,” so a matching dash must open it after “Network.” The main sentence then runs “the observatory sites that form the ... Network ... number nearly five dozen.” Choose B."
+  },
+  "hard-grammar-109": {
+    "answer": "C",
+    "skill": "Form, Structure, and Sense",
+    "score": 8,
+    "explanation": "The two named muscles form a compound subject. Place the explanatory relative clause “which are skeletal muscles” immediately after the full subject and set it off with commas. Then supply the parallel predicates “are cylindrical in shape and help move ...”. Choice C keeps those grammatical relationships clear."
+  },
+  "hard-grammar-110": {
+    "answer": "B",
+    "skill": "Boundaries",
+    "score": 8,
+    "explanation": "The statement that Van Gogh completed Study of Two Peasants in April 1885 is a complete independent clause. End it with a period. The next sentence has subject “The drawing” and predicate “is an important part,” with “one of dozens to be featured ...” enclosed by commas. Only B gives both complete sentences."
+  },
+  "hard-grammar-111": {
+    "answer": "A",
+    "skill": "Form, Structure, and Sense",
+    "score": 8,
+    "explanation": "The subject is the plural noun “writers,” with “including Lamko” as an intervening aside. It requires the plural auxiliary “have.” The phrase “In recent years” describes a development extending to the present, fitting the present perfect “have begun.” Choose A."
+  },
+  "hard-grammar-114": {
+    "answer": "A",
+    "skill": "Form, Structure, and Sense",
+    "score": 8,
+    "explanation": "The critic’s watching and reviewing took place at last year’s festival. “Before that” places the earlier least-favorite film before that past event, so the past perfect “had been” correctly marks the earlier state. Present and present-perfect forms would shift the time reference incorrectly. Choose A."
+  },
+  "hard-grammar-115": {
+    "answer": "C",
+    "skill": "Form, Structure, and Sense",
+    "score": 8,
+    "explanation": "Within the relative clause, the subject is “work” and the finite main verb is “encourages.” The intervening phrase describes that work: “highlighting the richness ... and the poet’s historical importance.” The participle “highlighting” supplies the modifier; another finite verb would compete with “encourages.” Choose C."
+  },
+  "hard-grammar-116": {
+    "answer": "C",
+    "skill": "Boundaries",
+    "score": 8,
+    "explanation": "The first independent clause states that the stability is not perfect; its trailing contrast marker “though” belongs with that clause and follows a comma. The next independent clause says spacecraft still need adjustments. A semicolon after “though” separates the clauses. The alternative with “though” starting the second clause leaves a subordinate clause without a main clause. Choose C."
+  },
+  "hard-grammar-117": {
+    "answer": "B",
+    "skill": "Boundaries",
+    "score": 8,
+    "explanation": "The sentence lists three paired measurements: 17.9°C at 3:00 p.m., 16°C at 5:00 p.m., and 16.2°C at 8:30 p.m. Commas separate the list items, while each temperature stays directly joined to its corresponding time. Choice B supplies both required separators without inserting a comma inside an item."
+  },
+  "hard-grammar-118": {
+    "answer": "A",
+    "skill": "Form, Structure, and Sense",
+    "score": 8,
+    "explanation": "The main predicate is “led developers to invent ...”. Its subject is the gerund phrase “Hitting a ‘power wall’ in which ...”. “Hitting” allows that entire event to function as a noun. The other choices introduce a finite or prepositional structure that leaves the sentence without a suitable subject for “led.” Choose A."
+  },
+  "hard-grammar-119": {
+    "answer": "C",
+    "skill": "Form, Structure, and Sense",
+    "score": 8,
+    "explanation": "The main subject is the singular noun “reliability,” not the plural nouns “dates,” “processes,” or “grains” in its modifiers. It therefore takes the singular finite verb “depends.” Participles would leave the clause without a main verb, and “depend” would disagree with the subject. Choose C."
+  },
+  "hard-grammar-120": {
+    "answer": "D",
+    "skill": "Boundaries",
+    "score": 8,
+    "explanation": "“Dodecane (C12H26)” is the essential identification of the liquid compound. No punctuation separates the descriptive words “liquid compound” from that name, or the completed subject from the predicate “has a molar mass ...”. Choice D supplies that continuous subject."
+  },
+  "hard-grammar-121": {
+    "answer": "A",
+    "skill": "Boundaries",
+    "score": 8,
+    "explanation": "The sentence’s main assertion is “she’s best known ... as a novelist.” The intervening “ever since her 2020 novel ... saw widespread ... success” clause is an aside and already has a closing comma. A comma after “known” opens that aside. A colon or semicolon would split “known” from its complement “as a novelist.” Choose A."
+  },
+  "hard-grammar-122": {
+    "answer": "A",
+    "skill": "Boundaries",
+    "score": 8,
+    "explanation": "The first independent clause identifies the magazine: “Among the small magazines ... was the Poetry Review of America.” The next begins with the participial modifiers “Edited by ... and featuring ...,” followed by the subject and main verb “this magazine publicized.” A period before “Edited” creates those two complete sentences. Choose A."
+  },
+  "hard-grammar-123": {
+    "answer": "C",
+    "skill": "Boundaries",
+    "score": 8,
+    "explanation": "The prepositional phrase “in favor of a direct trade system” directly completes the verb “eschew” by explaining the preferred alternative. The following restrictive clause “that requires ...” directly describes that system. Neither phrase should be separated by commas or a dash. Choice C keeps those essential relationships intact."
+  },
+  "hard-grammar-124": {
+    "answer": "A",
+    "skill": "Boundaries",
+    "score": 8,
+    "explanation": "“Though” is a parenthetical contrast marker in “Axial tilt is not the only factor that affects the Sun’s position, though, as ...”. Commas set it off on both sides. The following as-clause supplies the reason for the assertion, so it remains attached to the main clause rather than being separated by a semicolon. Choose A."
+  },
+  "hard-grammar-125": {
+    "answer": "D",
+    "skill": "Boundaries",
+    "score": 8,
+    "explanation": "The correlative conjunctions are “not only ... but also ...”. They connect the parallel prepositional phrases “by cyclones” and “by vapor streams.” No punctuation belongs inside that coordinated complement. The commas or dashes in the alternatives would split the correlative structure. Choose D."
+  },
+  "hard-grammar-127": {
+    "answer": "A",
+    "skill": "Boundaries",
+    "score": 8,
+    "explanation": "The main clause says the two specimens “have been preserved as exemplars of their respective species.” The following “the former in ... and the latter in ...” is an absolute phrase supplying their locations; it has no finite verb of its own. A comma attaches it to the main clause. A semicolon or period would make it an independent-sentence fragment, while “and” does not remedy the missing predicate. Choose A."
+  },
+  "hard-grammar-132": {
+    "answer": "C",
+    "skill": "Boundaries",
+    "score": 8,
+    "explanation": "A dash opens the explanatory relative clause after “postmodern dance.” The list of movement features closes with a parenthesis, and the same aside then needs a matching closing dash. The main sentence resumes “bringing the principles of postmodern dance ... to video.” Choice C closes both boundaries in order."
+  },
+  "hard-grammar-133": {
+    "answer": "B",
+    "skill": "Boundaries",
+    "score": 8,
+    "explanation": "“To collect such data by means of social media does raise a serious ethical concern” is a complete clause. A colon introduces the explanation: although terms of service permit analysis, users are not informed about inclusion in studies. “Though” introduces the subordinate concessive clause within that explanation. Choice B supplies “concern: though,” preserving the full structure."
+  },
+  "hard-grammar-134": {
+    "answer": "B",
+    "skill": "Form, Structure, and Sense",
+    "score": 8,
+    "explanation": "The main subject is the singular noun phrase “MindMaze’s technology.” The intervening phrase beginning “alongside” does not make that subject plural. The singular finite predicate “is paving” agrees with it. “Are paving” and “have paved” are plural, while “paving” alone is not a finite verb. Choose B."
+  },
+  "hard-grammar-135": {
+    "answer": "A",
+    "skill": "Boundaries",
+    "score": 8,
+    "explanation": "The phrase “roughly six weeks earlier” explains April 10, 1906 relative to the Wright brothers’ May 22 patent date. A dash attaches it to that date. A period then ends the patent sentence before the next independent clause, “Page’s only model had been ... destroyed ...”. The other choices either attach the time phrase to the wrong event or run the independent clauses together. Choose A."
+  },
+  "hard-grammar-138": {
+    "answer": "C",
+    "skill": "Form, Structure, and Sense",
+    "score": 8,
+    "explanation": "The subject is “Popper’s theory,” whose main finite verb is “rejects.” The participial phrase “dictating scientific hypotheses must be refutable” modifies that theory. The other choices insert another finite verb before “rejects” without coordination. Choose C."
+  },
+  "hard-grammar-139": {
+    "answer": "D",
+    "skill": "Form, Structure, and Sense",
+    "score": 8,
+    "explanation": "The main subject and predicate are “This cadre of renowned authors ... helped sow the seeds ...”. The comma opens the modifier “asserting that ...,” and a later comma closes it. A finite verb such as “asserted” would conflict with the existing main predicate unless a conjunction were added. Choose D."
+  },
+  "hard-grammar-140": {
+    "answer": "A",
+    "skill": "Form, Structure, and Sense",
+    "score": 8,
+    "explanation": "The subject “The researchers” needs a finite verb after the nonessential modifier “finding that ...”. “Recommended” supplies the sentence’s main predicate. “Recommending,” “to recommend,” and “having recommended” do not form a complete main clause in this position. Choose A."
+  },
+  "hard-grammar-141": {
+    "answer": "D",
+    "skill": "Form, Structure, and Sense",
+    "score": 8,
+    "explanation": "The main predicate is “was thereby empowered.” Its subject must be Pennsylvania, followed by the comma-enclosed modifier “having officially become a US state when ...”. Choice D supplies that structure. The alternatives insert an uncoordinated finite verb before the existing main predicate. The perfect participle also places statehood before the later empowerment."
+  },
+  "hard-grammar-142": {
+    "answer": "B",
+    "skill": "Form, Structure, and Sense",
+    "score": 8,
+    "explanation": "The main subject is plural: “Jessie Redmon Fauset’s contributions.” The singular nouns inside the long modifiers, including “editor,” “periodical,” and “influence,” do not change agreement. The main verb must be plural and finite: “have been revisited.” Choose B."
+  },
+  "hard-grammar-144": {
+    "answer": "A",
+    "skill": "Boundaries",
+    "score": 8,
+    "explanation": "The phrase “now known as the Maunder Minimum” is an aside opened by a dash before “now.” It needs a matching closing dash after “Minimum.” The relative adverb “when” then connects the 1645–1715 period to the scarcity of sunspots. Choose A."
+  },
+  "hard-grammar-145": {
+    "answer": "D",
+    "skill": "Boundaries",
+    "score": 8,
+    "explanation": "The introductory phrase “Attempting to explain ...” modifies the main subject, art historian Margaret B. Freeman. Her surname directly completes her name and is followed by the main verb “noted.” No comma belongs between the subject and that verb, and “who noted” or “noting” would leave no main predicate. Choose D."
+  },
+  "hard-grammar-146": {
+    "answer": "B",
+    "skill": "Boundaries",
+    "score": 8,
+    "explanation": "“Contrast Panama with the Netherlands, which ceased to be part of the empire in 1648” is a complete imperative clause. The next independent clause explains the comparison by describing the Netherlands’ attenuated connection to Spanish. A colon introduces that explanation. A comma alone creates a splice, and “and” without suitable clause punctuation does not fit. Choose B."
+  }
+}

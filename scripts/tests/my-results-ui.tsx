@@ -11,7 +11,10 @@ import type { TestResult } from '@/types/ieltsTypes'
 import { resolveIeltsTestById } from '@/utils/ieltsTestCatalog'
 import { saveReadingAnalysisHistory } from '@/utils/readingAnalysisStorage'
 import { saveWritingAnalysis } from '@/utils/writingAnalysisStorage'
-import { getSATReviewTests, isSATTestComplete } from '@/features/sat/catalog'
+import { getSATReviewTests, getSATSectionTest, isSATTestComplete } from '@/features/sat/catalog'
+import { createSATAttempt } from '@/features/sat/practiceTest4'
+import { saveSATAttempt } from '@/features/sat/attemptStorage'
+import { getResultsHistory } from '@/utils/resultsHistory'
 import { accountStorageFor } from '@/utils/accountStorage'
 import { getFullMockCatalog, getFullMockAttempts, retakeFullMock, saveFullMockSectionResult } from '@/utils/ieltsMockCatalog'
 import type { WritingEvaluation } from '@/services/geminiAI'
@@ -81,9 +84,24 @@ export async function run() {
     await act(async () => sortButton.click())
     assert.deepEqual(rows().map((row) => row.querySelector('.mr-seq')?.textContent), ['#1', '#2', '#3'], 'Oldest-first ordering')
 
-    const satFilter = [...container.querySelectorAll<HTMLButtonElement>('.mr-filter')].find((button) => button.textContent?.includes('Digital SAT'))!
+    assert.equal(container.querySelectorAll('.mr-filters > .mr-filter').length, 9, 'All nine result categories are visible immediately')
+    for (const [key, label] of [['sat-math', 'SAT Math'], ['sat-reading-writing', 'SAT English'], ['sat-mock', 'SAT Full mocks']]) {
+      assert.equal(container.querySelector(`[data-result-filter="${key}"] .mr-filter-copy strong`)?.textContent, label)
+    }
+    assert.equal(container.querySelector('[data-exam-filter="sat"]'), null, 'The combined Digital SAT card is replaced by its three categories')
+    assert.equal(container.querySelectorAll('.mr-filters > .mr-filter.mr-glass').length, 9, 'Every category keeps the original silver glass card design')
+    assert.equal(container.querySelector('.mr-result-filters, .mr-exam-switch, .mr-skill-choices'), null, 'The grouped results redesign is removed')
+    const listeningFilter = container.querySelector<HTMLButtonElement>('[data-result-filter="listening"]')!
+    await act(async () => listeningFilter.click())
+    assert.equal(rows().length, 1, 'The restored Listening card isolates its results')
+    assert.equal(container.querySelector('[data-result-filter="sat-reading-writing"] .mr-filter-meta > b')?.textContent, '0', 'An empty SAT subject remains available')
+    await act(async () => container.querySelector<HTMLButtonElement>('[data-result-filter="sat-reading-writing"]')!.click())
+    assert.equal(rows().length, 0, 'An empty SAT English filter does not show unrelated results')
+    assert.equal(container.querySelectorAll('.mr-filter').length, 9, 'An empty category keeps all filters available')
+    const satFilter = container.querySelector<HTMLButtonElement>('[data-result-filter="sat-mock"]')!
     await act(async () => satFilter.click())
     assert.equal(rows().length, 1, 'SAT filter isolates SAT results')
+    assert.ok(container.querySelector('#mr-list-title')?.textContent?.startsWith('SAT'))
     await act(async () => rows()[0].querySelector<HTMLButtonElement>('.mr-analyze')!.click())
     assert.ok(container.querySelector('[data-testid="location"]')?.textContent?.startsWith(`/sat/results/${encodeURIComponent(`${sat.id}-${startedAt}`)}`), 'SAT Analyze opens the exact attempt review without the retired lab')
     console.log('PASS: sorting, filtering and SAT analyze link')
@@ -108,8 +126,46 @@ export async function run() {
     const writingRow = rows().find((row) => row.textContent?.includes('Writing'))!
     assert.ok(writingRow.textContent?.includes('6.5') && writingRow.textContent?.includes('268'), 'Writing band and word count are shown')
     await act(async () => writingRow.querySelector<HTMLButtonElement>('.mr-analyze')!.click())
-    assert.ok(document.body.textContent?.includes('Writing review'), 'Writing Analyze opens the saved feedback')
+    const writingReview = container.querySelector('.writing-review-page')!
+    assert.ok(writingReview, 'Writing Analyze opens the saved review page')
+    assert.equal(writingReview.querySelector('.wr-annotated')?.textContent, 'Essay', 'The saved original response is preserved')
+    assert.equal(writingReview.querySelector('.writing-review-heading strong')?.textContent, '6.5', 'The saved band is preserved')
+    assert.equal(writingReview.querySelector('[role="dialog"]'), null, 'Writing review uses the workspace without a modal')
+    await act(async () => writingReview.querySelector<HTMLButtonElement>('.wr-breadcrumbs button')!.click())
+    assert.ok(container.querySelector('.my-results'), 'Back returns to the result list')
     console.log('PASS: IELTS Listening and Writing analyze actions')
+
+    for (const section of ['math', 'reading-writing'] as const) {
+      const paper = getSATSectionTest(3, section)
+      const attempt = createSATAttempt(paper.id, paper.modules, 'practice')
+      attempt.status = 'submitted'
+      attempt.submittedAt = Date.now()
+      saveSATAttempt(attempt)
+    }
+    await act(async () => root.render(
+      <MemoryRouter key="subject-filters" initialEntries={['/profile']}>
+        <Routes><Route path="/profile" element={<Profile />} /></Routes>
+      </MemoryRouter>,
+    ))
+    assert.equal(container.querySelectorAll('.mr-filters > .mr-filter').length, 9, 'All categories remain directly available after saving SAT subjects')
+    assert.equal(container.querySelector('[data-result-filter="sat-mock"] .mr-filter-meta > b')?.textContent, '1', 'SAT Full mocks excludes the two standalone subjects from its count')
+    for (const [key, label, scale] of [['sat-math', 'Math', 'Math'], ['sat-reading-writing', 'Reading & Writing', 'R&W'], ['sat-mock', 'Full test', 'SAT score']]) {
+      const button = container.querySelector<HTMLButtonElement>(`[data-result-filter="${key}"]`)!
+      await act(async () => button.click())
+      assert.equal(button.getAttribute('aria-pressed'), 'true')
+      assert.equal(container.querySelectorAll('.mr-filter[aria-pressed="true"]').length, 1, 'Only the chosen result category is active')
+      assert.equal(container.querySelectorAll('.mr-filter').length, 9, 'Switching categories keeps every subject visible')
+      assert.equal(rows().length, 1, `${label} filter excludes other SAT and IELTS results`)
+      assert.ok(rows()[0].textContent?.includes(label) && rows()[0].textContent?.includes(scale))
+    }
+    const allButton = container.querySelector<HTMLButtonElement>('.mr-all-results')!
+    await act(async () => allButton.click())
+    assert.equal(rows().length, 5, 'All results restores both exams and all SAT subjects')
+    const remote = getResultsHistory(user.id, [], [
+      ['math', 'SAT_MATH', 800], ['rw', 'SAT_READING_WRITING', 800], ['mock', 'SAT_OVERALL', 1600],
+    ].map(([id, skill, maxScore]) => ({ id: String(id), test: { category: 'SAT', title: `Remote ${id}` }, completedAt: '2026-11-01', percentage: 60, assessment: { sourceKey: `remote-${id}`, skill: String(skill), score: 600, maxScore: Number(maxScore) } })) as never).filter(record => record.id.startsWith('server-'))
+    assert.deepEqual(remote.map(record => record.satSection), ['math', 'reading-writing', 'full'], 'Synced results use their assessment subject, even without a subject in the title')
+    console.log('PASS: nine visible result categories, separate SAT Math, English and Full mocks, and synced subject metadata')
 
     const mock = getFullMockCatalog()[0]
     await act(async () => {

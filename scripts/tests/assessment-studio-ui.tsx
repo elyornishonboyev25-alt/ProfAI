@@ -32,20 +32,19 @@ export async function run() {
     assert.equal(host.querySelector('.assessment-annotated del')?.textContent, errors[0].original)
     assert.equal(host.querySelector('ins')?.textContent, 'Aa', 'Legend is rendered separately from actual corrections')
     assert.ok([...host.querySelectorAll('ins')].some(item => item.textContent === errors[0].corrected))
-    assert.ok(host.textContent?.includes('6.0') && host.textContent.includes('6.5'))
-    await click('Corrected text')
-    assert.ok(host.textContent?.includes(evaluation.correctedVersion))
-    assert.ok(host.textContent?.includes(evaluation.correctedAssessment!.summary))
-    await click('Stronger version')
-    assert.ok(host.textContent?.includes(evaluation.improvedVersion!))
-    await click('Next steps')
-    assert.ok(host.textContent?.includes(evaluation.improvements[0]))
+    assert.ok(host.textContent?.includes('6.0'))
+    assert.equal(host.textContent?.includes('6.5'), false, 'Old corrected-text scores are hidden')
+    assert.equal(host.querySelector('[role="tab"]'), null)
+    assert.equal(host.textContent?.includes(evaluation.improvedVersion!), false)
+    assert.equal(host.textContent?.includes(evaluation.summary), false)
     saveWritingAnalysis('studio-user', 'task-fixture', 'Fixture', 'task2', 35, 30, false, original, evaluation)
     const saved = getWritingAnalysisHistory('studio-user')[0]
     assert.deepEqual(saved.correctedAssessment, evaluation.correctedAssessment)
     assert.equal(saved.assessment?.model, evaluation.assessment?.model)
     await render(<WritingReviewWorkbench evaluation={{ ...evaluation, correctedAssessment: undefined }} original={original} />)
-    assert.ok(host.textContent?.includes('predates separate corrected-text scoring'))
+    assert.ok(host.textContent?.includes('AI practice estimate'))
+    assert.equal(host.querySelectorAll('.writing-review-heading strong').length, 1)
+    assert.equal(host.textContent?.includes('With these corrections'), false)
 
     const history = [{ role: 'examiner' as const, text: 'What do you enjoy?' }, { role: 'candidate' as const, text: 'I like read books.' }, { role: 'examiner' as const, text: 'Where do you read?' }, { role: 'candidate' as const, text: 'At home.' }]
     const speaking = { overallBand: 6, fluencyBand: 6, lexicalBand: 6, grammarBand: 6, pronunciationBand: 6, summary: 'Audio estimate.', strengths: [], weaknesses: [], improvementPriorities: [], source: 'ai' as const, assessmentMode: 'audio' as const, stats: analyseTranscript('I like read books. At home.', 10), improvedAnswers: history.filter(turn => turn.role === 'candidate').map((turn, answerIndex) => ({ answerIndex, original: turn.text, improved: `Improved ${turn.text}` })), answerFeedback: [{ answerIndex: 0, summary: 'Check the verb pattern.', corrections: [{ original: 'like read', corrected: 'like reading', explanation: 'Use the gerund after like here.' }] }, { answerIndex: 1, summary: 'Natural short answer.', corrections: [] }], pronunciationTargets: [] }

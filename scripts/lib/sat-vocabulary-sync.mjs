@@ -89,7 +89,7 @@ export async function syncVocabulary({ catalog, curated, cacheDirectory, outputP
       const module = test.modules.find((module) => module.id === moduleId && module.section === 'reading-writing')
       if (!module || !module.questions.length) throw new Error(`${test.title}: missing English ${moduleId}.`)
       const curatedSection = existingPack?.sections.find((section) => section.id === `${packId}_${moduleId}`)
-      if (test.modules.some(item => item.adaptive)) {
+      if (test.modules.some(item => item.adaptive) || test.collection) {
         // Reallocate reviewed vocabulary with the new question order. Reuse
         // existing meanings/examples locally; builds never need AI for this.
         const entries = [], terms = new Set(), meanings = new Set()
@@ -136,7 +136,7 @@ export async function syncVocabulary({ catalog, curated, cacheDirectory, outputP
       }
       sections.push(sectionFrom(test, module, entries))
     }
-    packs.push({ id: packId, title: `SAT Full Mock ${test.mockId}`, sections })
+    packs.push({ id: packId, title: test.collection ? test.title : `SAT Full Mock ${test.mockId}`, sections })
   }
   // Publish only complete, validated catalogs; a failed module never leaves a
   // half-written file for Vite or replaces the last successful artifact.

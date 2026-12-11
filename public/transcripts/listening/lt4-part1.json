@@ -1,0 +1,353 @@
+{
+  "sectionId": "lt4-part1",
+  "title": "Prime Recruitment",
+  "audioUrl": "/audio/ielts-listening/listening-full-test-4.mp3",
+  "audioSha256": "c7e4668f0a86364579f917dd666d6f6b39456154d0fd2abe7f818ca4c462e971",
+  "source": {
+    "label": "IELTS Trainer · Test 2 · audioscript checked against the original recording",
+    "url": "https://ieltsvault.com/resources/listening/tests/ielts-trainer-1-listening-test-2"
+  },
+  "status": "verified",
+  "turns": [
+    {
+      "speaker": "Clive",
+      "text": "Hello, Edwina, is it? Have a seat.",
+      "evidence": []
+    },
+    {
+      "speaker": "Edwina",
+      "text": "Yes, Edwina. Thanks. I'm looking for a job as a nanny. I like working with children. I talked to you yesterday?",
+      "evidence": []
+    },
+    {
+      "speaker": "Clive",
+      "text": "Oh, yes. Well, we covered most of the ground on the phone yesterday. I've got a form I need to complete for my records. So, you're Edwina Riley, and how should we contact you?",
+      "evidence": []
+    },
+    {
+      "speaker": "Edwina",
+      "text": "By email, I check it regularly.",
+      "evidence": []
+    },
+    {
+      "speaker": "Clive",
+      "text": "What's the address?",
+      "evidence": []
+    },
+    {
+      "speaker": "Edwina",
+      "text": "It's Edwina like my name then R-I, the first two letters of my surname, at worldnet dot com.",
+      "evidence": []
+    },
+    {
+      "speaker": "Clive",
+      "text": "E-D-W-I-N-A-R-I at worldnet dot com?",
+      "evidence": [
+        {
+          "start": 0,
+          "end": 15,
+          "quote": "E-D-W-I-N-A-R-I",
+          "questionIds": [
+            "lt4-q1"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Edwina",
+      "text": "Yes.",
+      "evidence": []
+    },
+    {
+      "speaker": "Clive",
+      "text": "Good. And you're from Australia?",
+      "evidence": []
+    },
+    {
+      "speaker": "Edwina",
+      "text": "Actually, I'm a New Zealander.",
+      "evidence": [
+        {
+          "start": 10,
+          "end": 29,
+          "quote": "I'm a New Zealander",
+          "questionIds": [
+            "lt4-q2"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Clive",
+      "text": "Oh, I'm sorry. I bet it's really irritating being told you're an Australian. Like Canadians being asked what part of the States they're from.",
+      "evidence": []
+    },
+    {
+      "speaker": "Edwina",
+      "text": "I'm used to it. It happens to us all the time.",
+      "evidence": []
+    },
+    {
+      "speaker": "Clive",
+      "text": "And now, you said on the phone that you could bring me some references? One from someone who's known you in a professional capacity and one personal one?",
+      "evidence": []
+    },
+    {
+      "speaker": "Edwina",
+      "text": "Ah, yeah. Here's one from John Keen, who was the manager at the play centre in Wellington where I worked for three years after I left school. It's got all his contact details on.",
+      "evidence": [
+        {
+          "start": 45,
+          "end": 89,
+          "quote": "the manager at the play centre in Wellington",
+          "questionIds": [
+            "lt4-q3"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Clive",
+      "text": "Thank you. So this was your last employer?",
+      "evidence": []
+    },
+    {
+      "speaker": "Edwina",
+      "text": "Yes, apart from a bit of waitressing recently, but that was just temporary. I'm sure John will answer any questions if you contact him.",
+      "evidence": []
+    },
+    {
+      "speaker": "Clive",
+      "text": "We do run checks, yes. And a personal reference?",
+      "evidence": []
+    },
+    {
+      "speaker": "Edwina",
+      "text": "Ah, you can contact the friend of my mother's I'm staying with here in London: Eileen Dorsini. She's a professor. She's known me all my life because she used to be our neighbour back home when she was a primary school teacher there. Now she's working here at the Institute of Education.",
+      "evidence": [
+        {
+          "start": 95,
+          "end": 112,
+          "quote": "She's a professor",
+          "questionIds": [
+            "lt4-q4"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Clive",
+      "text": "Oh good!",
+      "evidence": []
+    },
+    {
+      "speaker": "Edwina",
+      "text": "I've got her contact details here for you.",
+      "evidence": []
+    },
+    {
+      "speaker": "Clive",
+      "text": "Thanks. I think I have some jobs to suit you. Oh, do you have any practical qualifications, by the way? Life-saving, music, anything?",
+      "evidence": []
+    },
+    {
+      "speaker": "Edwina",
+      "text": "Um, I've got an up-to-date first aid certificate. I did a course when I was working.",
+      "evidence": [
+        {
+          "start": 13,
+          "end": 48,
+          "quote": "an up-to-date first aid certificate",
+          "questionIds": [
+            "lt4-q5"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Clive",
+      "text": "That's good. First aid. Anything else?",
+      "evidence": []
+    },
+    {
+      "speaker": "Edwina",
+      "text": "Well, I've got a driving licence, as I told you on the phone. But that's not special, you said, almost everyone needs that really. I've got a sailing qualification, it's a certificate of competence.",
+      "evidence": [
+        {
+          "start": 131,
+          "end": 163,
+          "quote": "I've got a sailing qualification",
+          "questionIds": [
+            "lt4-q6"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Clive",
+      "text": "So you're a yachtswoman?",
+      "evidence": []
+    },
+    {
+      "speaker": "Edwina",
+      "text": "I love sailing.",
+      "evidence": []
+    },
+    {
+      "speaker": "Clive",
+      "text": "Well, I'll note you have a certificate. Hmm.",
+      "evidence": []
+    },
+    {
+      "speaker": "Clive",
+      "text": "Now, as I mentioned yesterday, there are three families and the job description is much the same for all of them, as I explained. There are a few other things you need to know. Anyway, the first family's here in London.",
+      "evidence": []
+    },
+    {
+      "speaker": "Edwina",
+      "text": "Yes, I did make a few notes. London, er, that's the Bentons? With two children?",
+      "evidence": []
+    },
+    {
+      "speaker": "Clive",
+      "text": "Yes. That's right, a girl of three and her brother who's eight. The little boy has a quite serious food allergy. Did you learn about things like that on your course?",
+      "evidence": []
+    },
+    {
+      "speaker": "Edwina",
+      "text": "Oh, well, I know what to do if someone has an allergic reaction.",
+      "evidence": []
+    },
+    {
+      "speaker": "Clive",
+      "text": "Good, but what they mainly want is someone with an interest in sport, as that's the kind of family they are.",
+      "evidence": [
+        {
+          "start": 35,
+          "end": 68,
+          "quote": "someone with an interest in sport",
+          "questionIds": [
+            "lt4-q7"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Edwina",
+      "text": "Oh that's OK. I'll enjoy that.",
+      "evidence": []
+    },
+    {
+      "speaker": "Clive",
+      "text": "Good. Now the next people are in the country, near Oxford.",
+      "evidence": []
+    },
+    {
+      "speaker": "Edwina",
+      "text": "Oh yeah, the Grangers?",
+      "evidence": []
+    },
+    {
+      "speaker": "Clive",
+      "text": "So, they have twin boys of five, who are a bit of a handful, I suspect, but it's a lovely place, quite a grand house, and the family is extremely welcoming. They keep horses. Do you ride?",
+      "evidence": [
+        {
+          "start": 14,
+          "end": 31,
+          "quote": "twin boys of five",
+          "questionIds": [
+            "lt4-q8"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Edwina",
+      "text": "I did when I was younger. I like animals generally.",
+      "evidence": []
+    },
+    {
+      "speaker": "Clive",
+      "text": "Well, 'animal-lover' was their special request, so you'd be fine there. The last family ...",
+      "evidence": []
+    },
+    {
+      "speaker": "Edwina",
+      "text": "Yes?",
+      "evidence": []
+    },
+    {
+      "speaker": "Clive",
+      "text": "I don't think I told you they live in Scotland.",
+      "evidence": [
+        {
+          "start": 25,
+          "end": 46,
+          "quote": "they live in Scotland",
+          "questionIds": [
+            "lt4-q9"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Edwina",
+      "text": "Really? What's their name?",
+      "evidence": []
+    },
+    {
+      "speaker": "Clive",
+      "text": "Campbell.",
+      "evidence": []
+    },
+    {
+      "speaker": "Edwina",
+      "text": "Oh, yes. And they have four girls under ten?",
+      "evidence": []
+    },
+    {
+      "speaker": "Clive",
+      "text": "That's it. They have a lovely city flat, and they own a small island.",
+      "evidence": []
+    },
+    {
+      "speaker": "Edwina",
+      "text": "Wow!",
+      "evidence": []
+    },
+    {
+      "speaker": "Clive",
+      "text": "Actually, you might get on with them very well. They particularly wanted someone who would be prepared to cook when they go camping on the island.",
+      "evidence": [
+        {
+          "start": 94,
+          "end": 145,
+          "quote": "prepared to cook when they go camping on the island",
+          "questionIds": [
+            "lt4-q10"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Edwina",
+      "text": "Camping would really suit me and I'm used to taking my turn doing the food. But it is a long way from London.",
+      "evidence": []
+    },
+    {
+      "speaker": "Clive",
+      "text": "Mm. Yeah, well, you can think about it. Um, then as soon as I've checked your references, we can arrange for you to talk to all of the families.",
+      "evidence": []
+    },
+    {
+      "speaker": "Edwina",
+      "text": "Right. Thanks very much!",
+      "evidence": []
+    },
+    {
+      "speaker": "Clive",
+      "text": "Thank you! I'll email you as soon as I can.",
+      "evidence": []
+    }
+  ]
+}

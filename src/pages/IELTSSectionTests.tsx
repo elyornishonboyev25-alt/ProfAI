@@ -37,7 +37,7 @@ export default function IELTSSectionTests({ sectionOverride, embedded = false }:
   const [activeFilter, setActiveFilter] = useState(embedded ? 'full' : navigationState?.catalogSkill === track ? navigationState.catalogFilter ?? 'full' : 'full')
   const deferredSearchTerm = useDeferredValue(searchTerm)
   const fromMock = navigationState?.entry === 'mock-ielts'
-  const revision = useAccountDataRevision()
+  const revision = useAccountDataRevision('catalog')
   const history = useMemo(() => getReadingAnalysisHistory(user?.id), [user?.id, revision])
   const mockResults = useMemo(() => getCatalogMockResults(user?.id, track), [user?.id, track, revision])
 
@@ -64,7 +64,7 @@ export default function IELTSSectionTests({ sectionOverride, embedded = false }:
       title: `Listening Full Test ${entry.index}`,
       subtitle: isAvailableIeltsTrackTest('listening', entry.testId) ? 'Complete academic listening simulation' : 'New full test in preparation',
       badge: 'Full test',
-      durationMinutes: entry.testId === 'ielts-listening-19' ? 41 : entry.testId === 'ielts-listening-15' ? 32 : 30,
+      durationMinutes: entry.testId === 'ielts-listening-15' ? 32 : 30,
       detail: '4 parts · 40 questions',
       available: isAvailableIeltsTrackTest('listening', entry.testId),
       ...objectiveCatalogResult(history, entry.testId, 4, undefined, mockResults),

@@ -1,0 +1,104 @@
+{
+  "sectionId": "lt3-jan2026-part2",
+  "title": "Vacation Jobs",
+  "audioUrl": "/audio/ielts-listening/listening-full-test-3.mp3",
+  "audioSha256": "95f1c226a60f064a8982036a90d83be8bd11e0f2aa1718a1759bbc1910944979",
+  "source": {
+    "label": "January 2026 Practice Test 1 · audioscript checked against the original recording",
+    "url": "https://mockonline.uz/listening/8156e3cf-2659-4466-9e9e-2f6103487923"
+  },
+  "status": "verified",
+  "turns": [
+    {
+      "speaker": "Sarah",
+      "text": "Welcome to Student Life. It's spring, and many of you may be thinking about arranging work for the long vacation. So on today's programme, Roger Anwell reports on a survey we conducted into the pleasures and problems of vacation jobs. Roger.",
+      "evidence": []
+    },
+    {
+      "speaker": "Roger Anwell",
+      "text": "Thank you, Sarah. Well, the first thing to say is that by far the majority of students we surveyed did just three types of jobs. All of these obviously had their advantages and disadvantages. Starting with stock taking in supermarkets. The thing that students said they enjoyed most about this job was the travelling.\n\nThey were often required to go to branches to do their stock takes and this was regarded as an interesting plus. The main negative, however, was that they tended to find the job tiring with long hours spent on their feet and climbing high shelves. Now, one thing we did ask the students in our survey was whether they had any recommendations for other people taking on their job, and they said, perhaps not surprisingly, get good shoes. That's the only way you can keep going. Another job which lots of students did was office work, and the positive feature of this actually rather surprised me, until I remembered what a hot summer it was last year.\n\nLots of students named air conditioning as the best thing about office work. The downside, which many talked about was wearing formal clothes. Obviously, this didn't go down too well with students. The advice most people gave was to select a large office. That way you have more variety of social contacts. Otherwise, the work can get very boring. The third job, which had attracted large numbers of students, was as a theme park attendant. And again, I got a surprise here, because the big plus people talked about was good pay. It must have improved since my day, I must say.\n\nAnyway, the downside I did recognise, having to deal with difficult customers, especially in the heat when tempers get frayed. Not easy. And people said that it was a good idea to live nearby, because there's a lot of shiftwork and you don't have to worry about transport at difficult times of the day.\n\nSo those were the findings from the survey on the most common student jobs but not all student jobs have to be mundane and boring. One of the students who responded in our survey spoke at length about his amazing job as a zoo attendant. Peter Marshall had read about work opportunities on the zoo website and just went along with a to talk to someone in personnel. He was offered a job there and then, as easy as that. In previous years he'd done singularly unexciting shop work, so he was very pleased to be doing such original work.\n\nHe ended up working for just under three months, which was actually slightly more than he'd anticipated and meant that he had to miss part of university term time, but he said it was well worth it because he thinks he's found his future career path as a result of this experience. He loved working on the educational side, in particular helping young kids understand about the animals in their natural environment. He said it was the most intriguing thing he had ever done. He tells us, though, that with final exams coming up, he won't be able to do any paid work this coming vacation, so why don't you apply? If you're interested in getting further information about the findings of the survey.",
+      "evidence": [
+        {
+          "start": 302,
+          "end": 316,
+          "quote": "the travelling",
+          "questionIds": [
+            "lt3-jan2026-q11"
+          ]
+        },
+        {
+          "start": 740,
+          "end": 754,
+          "quote": "get good shoes",
+          "questionIds": [
+            "lt3-jan2026-q12"
+          ]
+        },
+        {
+          "start": 1090,
+          "end": 1112,
+          "quote": "wearing formal clothes",
+          "questionIds": [
+            "lt3-jan2026-q13"
+          ]
+        },
+        {
+          "start": 1204,
+          "end": 1225,
+          "quote": "select a large office",
+          "questionIds": [
+            "lt3-jan2026-q14"
+          ]
+        },
+        {
+          "start": 1491,
+          "end": 1499,
+          "quote": "good pay",
+          "questionIds": [
+            "lt3-jan2026-q15"
+          ]
+        },
+        {
+          "start": 1730,
+          "end": 1741,
+          "quote": "live nearby",
+          "questionIds": [
+            "lt3-jan2026-q16"
+          ]
+        },
+        {
+          "start": 2110,
+          "end": 2158,
+          "quote": "read about work opportunities on the zoo website",
+          "questionIds": [
+            "lt3-jan2026-q17"
+          ]
+        },
+        {
+          "start": 2337,
+          "end": 2387,
+          "quote": "he was very pleased to be doing such original work",
+          "questionIds": [
+            "lt3-jan2026-q18"
+          ]
+        },
+        {
+          "start": 2727,
+          "end": 2803,
+          "quote": "helping young kids understand about the animals in their natural environment",
+          "questionIds": [
+            "lt3-jan2026-q19"
+          ]
+        },
+        {
+          "start": 2890,
+          "end": 2975,
+          "quote": "with final exams coming up, he won't be able to do any paid work this coming vacation",
+          "questionIds": [
+            "lt3-jan2026-q20"
+          ]
+        }
+      ]
+    }
+  ]
+}

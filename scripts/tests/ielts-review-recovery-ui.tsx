@@ -59,6 +59,8 @@ export async function run() {
     assert.deepEqual(normalized.errors, [])
     apiClient.post = (async () => ({ id: 'writing-job', status: 'COMPLETED', result: { ...evaluation, grammaticalRange: NaN } })) as typeof apiClient.post
     await assert.rejects(evaluateWriting('task2', 'Prompt', 'Original response', 2), /incomplete/)
+    apiClient.post = (async () => ({ id: 'writing-job', status: 'REVIEW_REQUIRED' })) as typeof apiClient.post
+    await assert.rejects(evaluateWriting('task2', 'Prompt', 'Original response', 2), /feedback could not be verified.*answer is saved/)
 
     const sessionKey = `profai:writing:draft:guest:${writing.id}:session`
     storage.setItem(sessionKey, JSON.stringify({ phase: 'submitted', answers: responses, evaluations: { [writing.tasks[0].id]: evaluation }, timeRemaining: 1200, timerEnabled: true, deadline: Date.now() - 1000 }))
@@ -73,7 +75,7 @@ export async function run() {
     await mount(<IELTSWritingFullTestInterface fullTest={writing} onExit={() => {}} />)
     assert.ok(container.textContent?.includes('Estimated Overall Band 6.5'))
     assert.equal(requests, 1, 'Reload displays the saved report without new grading')
-    await click('Try Again')
+    await click('New Writing')
     assert.equal(storage.getItem(sessionKey), null)
 
     const task = writing.tasks[0]
@@ -82,7 +84,7 @@ export async function run() {
     await mount(<IELTSWritingTestInterface task={task} onExit={() => {}} />)
     assert.ok(container.textContent?.includes('Band 6.5'))
     assert.ok(container.textContent?.includes(responses[task.id]))
-    await click('Try Again')
+    await click('New Writing')
     assert.equal(storage.getItem(singleKey), null)
 
     const history = [{ role: 'examiner', text: 'What do you enjoy?' }, { role: 'candidate', text: 'I enjoy reading books at home.' }] as const

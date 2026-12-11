@@ -1,3 +1,5 @@
+import type { WritingEvaluation } from '@/services/geminiAI'
+import type { WritingTask } from '@/data/writingTestData'
 import { accountStorage, accountStorageFor } from '@/utils/accountStorage'
 import { useAuthStore } from '@/store/authStore'
 import { compactIeltsResult } from './ieltsPaperSnapshots'
@@ -45,18 +47,18 @@ export type FullMockEntry = {
   fullyReady: boolean
 }
 
-// A mock needs four distinct, runnable tests from the four track catalogs.
-export const TOTAL_FULL_MOCKS = Math.min(
-  getIeltsFullTestCatalog('listening').filter((entry) => isAvailableIeltsTrackTest('listening', entry.testId)).length,
-  getIeltsReadingUnifiedCatalog().filter((entry) => isAvailableIeltsTrackTest('reading', entry.testId)).length,
-  getWritingFullTestCatalog().filter((entry) => entry.available).length,
-  getIeltsSpeakingFullMockCatalog().filter((entry) => entry.available).length,
-)
+// Keep unavailable slots visible without shifting any original test numbers.
+const FULL_MOCK_INDICES = getIeltsFullTestCatalog('listening')
+  .filter(entry => getIeltsReadingUnifiedCatalog().some(reading => reading.index === entry.index)
+    && getWritingFullTestCatalog()[entry.index - 1]?.available
+    && getIeltsSpeakingFullMockCatalog()[entry.index - 1]?.available)
+  .map(entry => entry.index)
+export const TOTAL_FULL_MOCKS = FULL_MOCK_INDICES.length
 export const MOCK_SECTION_COUNT = 4
 
 function buildSections(index: number): MockSection[] {
   const readingEntry = getIeltsReadingUnifiedCatalog()[index - 1]
-  const listeningEntry = getIeltsFullTestCatalog('listening')[index - 1]
+  const listeningEntry = getIeltsFullTestCatalog('listening').find(entry => entry.index === index)
   const speakingEntry = getIeltsSpeakingFullMockCatalog()[index - 1]
   const writingEntry = getWritingFullTestCatalog()[index - 1]
 
@@ -126,14 +128,14 @@ export function buildFullMock(index: number): FullMockEntry {
 }
 
 export function getFullMockCatalog(): FullMockEntry[] {
-  return Array.from({ length: TOTAL_FULL_MOCKS }, (_, i) => buildFullMock(i + 1))
+  return FULL_MOCK_INDICES.map(buildFullMock)
 }
 
 export function getFullMockById(id: string): FullMockEntry | null {
   const match = id.match(/^full-mock-(\d{1,2})$/)
   if (!match) return null
   const index = Number(match[1])
-  if (index < 1 || index > TOTAL_FULL_MOCKS) return null
+  if (!FULL_MOCK_INDICES.includes(index)) return null
   return buildFullMock(index)
 }
 
@@ -197,7 +199,7 @@ export type FullMockSectionResult = {
   testId: string
   result?: TestResult
   summary?: string
-  review?: { label: string; response: string; feedback?: string; improvedVersion?: string }[]
+  review?: { label: string; response: string; feedback?: string; improvedVersion?: string; writing?: Pick<WritingEvaluation, 'overallBand' | 'errors'>; writingTask?: WritingTask }[]
 }
 
 const RESULT_STORAGE_KEY = 'smarttest:full-mock-results:v1'

@@ -1,4 +1,14 @@
 /* Arctic presentation: live UI in physical laptop and phone frames. */
+/* Keep the current artwork and device layouts; only the tour's scroll behavior changes. */
+.lx-screen.lx-product-chapter { display: block; padding: 0; overflow: visible; --lx-pin-padding-top: 108px; --lx-pin-padding-bottom: 70px; }
+.lx-product-chapter > .lx-pin { position: relative; display: flex; flex-direction: column; justify-content: center; min-height: 100svh; padding: var(--lx-pin-padding-top) var(--lx-gutter) var(--lx-pin-padding-bottom); }
+.lx-product-chapter.is-scroll-tour { min-height: calc(100svh + var(--lx-stops) * 48svh); }
+.lx-product-chapter.is-scroll-tour > .lx-pin { position: sticky; top: var(--lx-pin-offset, 0px); }
+@media (min-width: 901px) and (max-height: 800px) { .lx-screen.lx-product-chapter { --lx-pin-padding-top: 94px; --lx-pin-padding-bottom: 38px; } }
+@media (max-width: 900px) {
+  .lx-screen.lx-product-chapter { --lx-pin-padding-top: 100px; --lx-pin-padding-bottom: 60px; }
+  .lx-product-chapter > .lx-pin { min-height: auto; }
+}
 .lx-backdrop { background: radial-gradient(ellipse at 8% 10%, #fff 0%, transparent 44%), radial-gradient(ellipse at 92% 65%, #ccdaec 0%, transparent 45%), linear-gradient(155deg, #f6f9fe, #e3eaf3 52%, #f5f8fc); }
 .lx-screen { scroll-margin-top: 0; }
 .lx-cover-next { position: absolute; z-index: 2; left: 50%; bottom: 16px; transform: translateX(-50%); display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 42px; padding: 0 18px; border: 1px solid #c8dcf68c; border-radius: 99px; color: #f0f6ff; background: linear-gradient(130deg, #e6f0ff29, #102238a6); box-shadow: 0 8px 28px #030a174d, inset 0 1px 0 #ffffff38; font-size: 13px; font-weight: 600; white-space: nowrap; -webkit-backdrop-filter: blur(16px) !important; backdrop-filter: blur(16px) !important; transition: background .2s, box-shadow .2s; }

@@ -1,0 +1,271 @@
+{
+  "sectionId": "tg-l35-part3",
+  "title": "Innovative Environmental Solutions",
+  "audioUrl": "/audio/ielts-listening/telegram-16539.mp3",
+  "audioSha256": "afaa3139f7b63ac6e12c04f432be235a41fa80af38fd63719949d226e7b83f7e",
+  "source": {
+    "label": "MockOnline · Test 113 · Audioscript checked against the original recording",
+    "url": "https://mockonline.uz/listening/99df0c20-28f7-4877-80eb-006118b18ef0"
+  },
+  "status": "verified",
+  "turns": [
+    {
+      "speaker": "Tutor",
+      "text": "Okay, everyone, get into pairs and look at the innovative environmental solutions we've been reading about this week. Discuss some of the pros and cons of each one.",
+      "evidence": []
+    },
+    {
+      "speaker": "Dominic",
+      "text": "You want to work together, Ella?",
+      "evidence": []
+    },
+    {
+      "speaker": "Ella",
+      "text": "Sure, Dominic. Which solution do you want to look at first?",
+      "evidence": []
+    },
+    {
+      "speaker": "Dominic",
+      "text": "I think the supermarket garden project's interesting.",
+      "evidence": []
+    },
+    {
+      "speaker": "Ella",
+      "text": "That's where the supermarket grows fruit and vegetables in the store and sells them.",
+      "evidence": []
+    },
+    {
+      "speaker": "Dominic",
+      "text": "Yes. Understandably, only a few shops have decided to adopt this idea. It's hard to set up.",
+      "evidence": []
+    },
+    {
+      "speaker": "Ella",
+      "text": "What's the reaction from customers?",
+      "evidence": []
+    },
+    {
+      "speaker": "Dominic",
+      "text": "Well, of course they love the idea. One thing I didn't expect though.",
+      "evidence": []
+    },
+    {
+      "speaker": "Ella",
+      "text": "What was that?",
+      "evidence": []
+    },
+    {
+      "speaker": "Dominic",
+      "text": "The idea is hugely popular with local chefs and many of them are finding new ways to use the plants in all their different stages of growth.",
+      "evidence": [
+        {
+          "start": 0,
+          "end": 140,
+          "quote": "The idea is hugely popular with local chefs and many of them are finding new ways to use the plants in all their different stages of growth.",
+          "questionIds": [
+            "tg-l35-q21"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Ella",
+      "text": "I see. I found the solar car park idea to be really practical.",
+      "evidence": []
+    },
+    {
+      "speaker": "Dominic",
+      "text": "I know what you mean. Putting solar panels on the roofs of car parks to generate electricity might be a cost-effective way to power a whole shopping centre.",
+      "evidence": []
+    },
+    {
+      "speaker": "Ella",
+      "text": "The difficulty could be finding space to put all the panels. Some smaller shopping centres probably don't have covered car parks.",
+      "evidence": [
+        {
+          "start": 0,
+          "end": 129,
+          "quote": "The difficulty could be finding space to put all the panels. Some smaller shopping centres probably don't have covered car parks.",
+          "questionIds": [
+            "tg-l35-q22"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Dominic",
+      "text": "That's right. It's a shame because the technology seems to be all there and ready to go if the conditions are right.",
+      "evidence": []
+    },
+    {
+      "speaker": "Ella",
+      "text": "What do you think of the wildlife crossing solution? You know, when a bridge or a tunnel is built over or under a major roadway so that animals can cross.",
+      "evidence": []
+    },
+    {
+      "speaker": "Dominic",
+      "text": "That idea has become very popular and has so many benefits. A lot of research has been done, hasn't it?",
+      "evidence": []
+    },
+    {
+      "speaker": "Ella",
+      "text": "Yes. It's not surprising that the data reveals a huge drop in the number of road accidents in areas where there are wildlife crossings.",
+      "evidence": []
+    },
+    {
+      "speaker": "Dominic",
+      "text": "That's one of the predicted outcomes.",
+      "evidence": []
+    },
+    {
+      "speaker": "Ella",
+      "text": "Something I read about in the research, which I'd never considered before, was how the animal populations in these areas are affected. Naturally more of them survive, but because their habitat is not interrupted too much by the roads, the genetic diversity of local species has improved.",
+      "evidence": [
+        {
+          "start": 171,
+          "end": 287,
+          "quote": "because their habitat is not interrupted too much by the roads, the genetic diversity of local species has improved.",
+          "questionIds": [
+            "tg-l35-q23"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Dominic",
+      "text": "That's true. It's worth the huge cost of building them if the result is a win-win for people and animals. I found the 100% renewable energy campaign, like solar and wind energy, to be really impressive.",
+      "evidence": []
+    },
+    {
+      "speaker": "Ella",
+      "text": "Yes, it's not so much the size of the movement, I mean only a few countries are involved, as the amount of support offered once a community joins. Considering the sheer amount of time and planning it takes for a city to convert completely to renewables, the organisers of the movement would need to do that. Did you read about carrot mobbing as an environmental movement?",
+      "evidence": [
+        {
+          "start": 5,
+          "end": 146,
+          "quote": "it's not so much the size of the movement, I mean only a few countries are involved, as the amount of support offered once a community joins.",
+          "questionIds": [
+            "tg-l35-q24"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Dominic",
+      "text": "What's that?",
+      "evidence": []
+    },
+    {
+      "speaker": "Ella",
+      "text": "It's where huge numbers of people learn through the internet about where to shop at stores that use the profits to support environmental projects.",
+      "evidence": []
+    },
+    {
+      "speaker": "Dominic",
+      "text": "So they stop buying products that aren't eco-friendly, like a boycott?",
+      "evidence": []
+    },
+    {
+      "speaker": "Ella",
+      "text": "No, actually, it's the opposite of that. It allows businesses to fund initiatives to help protect the environment by boosting their profiles. It's a pity that most participants don't get to know each other personally. It's all through online notices.",
+      "evidence": [
+        {
+          "start": 41,
+          "end": 141,
+          "quote": "It allows businesses to fund initiatives to help protect the environment by boosting their profiles.",
+          "questionIds": [
+            "tg-l35-q25"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Tutor",
+      "text": "Now everyone, let's look at one particular environmental innovation, aerial reforestation. With your partner, discuss the process involved in this idea.",
+      "evidence": []
+    },
+    {
+      "speaker": "Ella",
+      "text": "So, aerial reforestation is where they drop mixtures from planes to sow vegetables, grains or trees and so on in areas that might be hard to reach.",
+      "evidence": []
+    },
+    {
+      "speaker": "Dominic",
+      "text": "Let's see. What are the steps?",
+      "evidence": []
+    },
+    {
+      "speaker": "Ella",
+      "text": "Well, the first step is choosing the right area. Whatever size land you're working on, ensuring there's enough light is crucial. The next step, whatever you're planting, is to make sure you have the right seeds. To give them a better chance against the competition from other plants, you need to use a lot. So then you make a mixture with decent quality, durable compost for nourishment.",
+      "evidence": [
+        {
+          "start": 49,
+          "end": 128,
+          "quote": "Whatever size land you're working on, ensuring there's enough light is crucial.",
+          "questionIds": [
+            "tg-l35-q26"
+          ]
+        },
+        {
+          "start": 129,
+          "end": 306,
+          "quote": "The next step, whatever you're planting, is to make sure you have the right seeds. To give them a better chance against the competition from other plants, you need to use a lot.",
+          "questionIds": [
+            "tg-l35-q27"
+          ]
+        },
+        {
+          "start": 307,
+          "end": 387,
+          "quote": "So then you make a mixture with decent quality, durable compost for nourishment.",
+          "questionIds": [
+            "tg-l35-q28"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Dominic",
+      "text": "Then do they infuse it with insecticide?",
+      "evidence": []
+    },
+    {
+      "speaker": "Ella",
+      "text": "That's not necessary in this model. The next step is pressing the whole thing into a small chunk of clay to make a ball. This may then be covered in an outer material such as paper.",
+      "evidence": [
+        {
+          "start": 36,
+          "end": 120,
+          "quote": "The next step is pressing the whole thing into a small chunk of clay to make a ball.",
+          "questionIds": [
+            "tg-l35-q29"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Dominic",
+      "text": "Right. That way, when it lands, it will add balanced nutrients to the mixture.",
+      "evidence": [
+        {
+          "start": 7,
+          "end": 78,
+          "quote": "That way, when it lands, it will add balanced nutrients to the mixture.",
+          "questionIds": [
+            "tg-l35-q30"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Ella",
+      "text": "Yes. And it may also protect it from insects and other plants. So a few days before they release it from the plane onto the land below, the final step is dipping it in water, just enough to get the germination process started.",
+      "evidence": []
+    },
+    {
+      "speaker": "Dominic",
+      "text": "Yes. And after that…",
+      "evidence": []
+    }
+  ]
+}

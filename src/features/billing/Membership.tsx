@@ -6,6 +6,7 @@ import { useAuthStore } from '@/store/authStore'
 import PricingCards, { formatBillingMoney } from './PricingCards'
 import PlanDuration from './PlanDuration'
 import PromoCode from './PromoCode'
+import ClickPayment from './ClickPayment'
 import PlanComparison from './PlanComparison'
 import { useWheelDiscount } from './useWheelDiscount'
 import { discountedAmount } from './catalog'
@@ -24,7 +25,7 @@ type Quote = { product: string; currency: 'USD' | 'UZS'; promoCode: string; amou
 export default function Membership() {
   const text = useBillingText()
   const navigate = useNavigate()
-  const [params] = useSearchParams()
+  const [params, setParams] = useSearchParams()
   const user = useAuthStore(s => s.user)
   const { wallet: storedWallet, userId: walletUserId, refresh, error: walletError } = useBillingStore()
   const wallet = user?.id === walletUserId ? storedWallet : null
@@ -39,12 +40,13 @@ export default function Membership() {
   const [quote, setQuote] = useState<Quote | null>(null)
   const [quoteError, setQuoteError] = useState(false)
   const [quoteVersion, setQuoteVersion] = useState(0)
-  const [promoInput, setPromoInput] = useState((params.get('promo') ?? '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 40))
+  const [promoInput, setPromoInput] = useState((params.get('promo') ?? '').toUpperCase().replace(/[^A-Z0-9_]/g, '').slice(0, 40))
   const [appliedPromo, setAppliedPromo] = useState('')
   const [promoError, setPromoError] = useState<'INVALID_PROMO_CODE' | 'PROMO_EXPIRED' | null>(null)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
   const checkoutRef = useRef<HTMLElement>(null)
+  const paymentRequestRef = useRef(false)
   const currency = provider === 'STRIPE' ? 'USD' : 'UZS'
   const products = catalog?.products ?? BILLING_PRODUCTS
   const providers = catalog?.providers ?? []
@@ -56,6 +58,10 @@ export default function Membership() {
   const free = quoteReady && finalUsd === 0 && (currency === 'USD' || quote?.amountUzs === 0)
   const openOrder = wallet?.orders.find(order => ['PENDING', 'SUBMITTED', 'PROCESSING'].includes(order.status))
   const returnedOrder = wallet?.orders.find(order => order.id === params.get('order'))
+  const watchedOrder = openOrder?.method === 'CLICK' ? openOrder : returnedOrder
+  const watchedOrderId = watchedOrder?.id ?? params.get('order')
+  const watchedOrderStatus = watchedOrder?.status
+  const watchClickPayment = watchedOrder?.method === 'CLICK'
 
   async function loadCatalog() {
     setCatalogError('')
@@ -64,11 +70,22 @@ export default function Membership() {
   }
   useEffect(() => { void loadCatalog() }, [])
   useEffect(() => {
-    if (!params.get('order') || !user) return
+    if (!watchedOrderId || !user || (watchedOrderStatus && !['PENDING', 'SUBMITTED', 'PROCESSING'].includes(watchedOrderStatus))) return
     let count = 0
-    const timer = window.setInterval(() => { void refresh(); if (++count >= 12) window.clearInterval(timer) }, 5000)
-    return () => window.clearInterval(timer)
-  }, [params, user?.id, refresh])
+    let pending = false
+    let alive = true
+    const poll = async () => {
+      if (document.hidden || pending || !alive) return
+      pending = true
+      try { await refresh() } finally { pending = false }
+      if (!watchClickPayment && ++count >= 12) window.clearInterval(timer)
+    }
+    const timer = window.setInterval(() => void poll(), 5000)
+    const resume = () => { if (!document.hidden) void poll() }
+    window.addEventListener('focus', resume)
+    document.addEventListener('visibilitychange', resume)
+    return () => { alive = false; window.clearInterval(timer); window.removeEventListener('focus', resume); document.removeEventListener('visibilitychange', resume) }
+  }, [watchedOrderId, watchedOrderStatus, watchClickPayment, user?.id, refresh])
   useEffect(() => {
     setQuote(null); setQuoteError(false); setPromoError(null)
     if (!selected || !user || !needsQuote) return
@@ -106,17 +123,26 @@ export default function Membership() {
     window.setTimeout(() => checkoutRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 20)
   }
   async function pay() {
-    if (!selected || busy || !quoteReady || (!providerReady && !free)) return
+    if (!user || !selected || busy || paymentRequestRef.current || !quoteReady || (!providerReady && !free)) return
+    const initiatingUserId = user.id
+    paymentRequestRef.current = true
     setBusy(true); setError('')
     try {
       const result = await apiClient.post<{ id: string; url?: string; status?: string }>('/billing/checkout', { product: selected.code, currency, provider, quote: needsQuote ? quote?.token : undefined, ...(appliedPromo ? { promoCode: appliedPromo } : {}) })
+      if (useAuthStore.getState().user?.id !== initiatingUserId) return
+      if (provider === 'CLICK' && result.url && result.status !== 'APPROVED') {
+        setSelected(null)
+        setParams(previous => { const next = new URLSearchParams(previous); next.set('order', result.id); return next }, { replace: true })
+        await refresh()
+        return
+      }
       await refresh()
       if (result.status === 'APPROVED') { setSelected(null); removePromo() }
       else if (result.url) window.location.assign(result.url)
     } catch (error) {
       setError(error instanceof Error ? error.message : 'Could not open checkout.')
       if (needsQuote) { setQuote(null); setQuoteVersion(v => v + 1) }
-    } finally { setBusy(false) }
+    } finally { paymentRequestRef.current = false; setBusy(false) }
   }
   async function cancelOrder(id: string) {
     setBusy(true); setError('')
@@ -146,7 +172,7 @@ export default function Membership() {
         <p>{text('One payment for the full period. No automatic charges.', 'Butun muddat uchun bir martalik to‘lov. Avtomatik pul yechilmaydi.', 'Один платёж за весь срок. Без автоматических списаний.')}</p>
         <form className="billing-checkout-promo" onSubmit={applyPromo} aria-busy={!!appliedPromo && !quoteReady && !quoteError && !promoError}>
           <label htmlFor="checkout-promo-code"><TicketPercent size={16} />{text('Promo code', 'Promokod', 'Промокод')}</label>
-          <div className="billing-checkout-promo-input"><input id="checkout-promo-code" value={promoInput} onChange={event => setPromoInput(event.target.value.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 40))} placeholder={text('Enter promo code', 'Promokodni kiriting', 'Введите промокод')} autoComplete="off" autoCapitalize="characters" spellCheck={false} maxLength={40} disabled={busy} aria-describedby={promoError ? 'checkout-promo-error' : undefined} aria-invalid={!!promoError} />
+          <div className="billing-checkout-promo-input"><input id="checkout-promo-code" value={promoInput} onChange={event => setPromoInput(event.target.value.toUpperCase().replace(/[^A-Z0-9_]/g, '').slice(0, 40))} placeholder={text('Enter promo code', 'Promokodni kiriting', 'Введите промокод')} autoComplete="off" autoCapitalize="characters" spellCheck={false} maxLength={40} disabled={busy} aria-describedby={promoError ? 'checkout-promo-error' : undefined} aria-invalid={!!promoError} />
             <button type="submit" className="billing-secondary" disabled={busy || promoInput.length < 3 || (!!appliedPromo && !quoteReady && !quoteError && !promoError)}>{!!appliedPromo && !quoteReady && !quoteError && !promoError ? <Loader2 size={15} className="animate-spin" /> : text('Apply', 'Qo‘llash', 'Применить')}</button>
           </div>
           {appliedPromo && <div className="billing-checkout-promo-applied">{quoteReady && <CheckCircle2 size={15} />}<span>{appliedPromo}{quoteReady ? ` · ${text('Applied', 'Qo‘llandi', 'Применён')}` : ''}</span><button type="button" className="billing-text-button" onClick={removePromo} disabled={busy}>{text('Remove', 'Olib tashlash', 'Удалить')}</button></div>}
@@ -166,7 +192,7 @@ export default function Membership() {
         <button type="button" className="billing-primary billing-checkout-pay" disabled={busy || !!openOrder || (!providerReady && !free) || !quoteReady} onClick={() => void pay()}>{busy ? text('Opening payment…', 'To‘lov ochilmoqda…', 'Открываем оплату…') : free ? text('Activate plan', 'Tarifni faollashtirish', 'Активировать тариф') : text('Continue to payment', 'To‘lovga o‘tish', 'Перейти к оплате')}<ArrowRight size={17} /></button>
       </div></div>
     </section>}
-    {openOrder && <section className="billing-glass billing-open-order" aria-label={text('Current payment', 'Joriy to‘lov', 'Текущая оплата')}><CreditCard size={23} /><div><strong>{text('Your open order', 'Ochiq buyurtmangiz', 'Ваш текущий заказ')}</strong><p>{productLabel(openOrder.plan, text)} · {formatBillingMoney(openOrder.currency === 'UZS' ? openOrder.amountMinor / 100 : openOrder.amountMinor, openOrder.currency)}</p></div>{openOrder.checkoutUrl && <a className="billing-secondary" href={openOrder.checkoutUrl}>{text('Continue payment', 'To‘lovni davom ettirish', 'Продолжить оплату')}<ArrowRight size={16} /></a>}{openOrder.status !== 'PROCESSING' && <button type="button" className="billing-text-button" disabled={busy} onClick={() => void cancelOrder(openOrder.id)}>{text('Cancel order', 'Bekor qilish', 'Отменить')}</button>}<button className="billing-text-button" onClick={() => void refresh()}>{text('Refresh status', 'Holatni yangilash', 'Обновить статус')}</button></section>}
+    {openOrder?.method === 'CLICK' ? <ClickPayment order={openOrder} busy={busy} onRefresh={refresh} onCancel={() => void cancelOrder(openOrder.id)} /> : openOrder && <section className="billing-glass billing-open-order" aria-label={text('Current payment', 'Joriy to‘lov', 'Текущая оплата')}><CreditCard size={23} /><div><strong>{text('Your open order', 'Ochiq buyurtmangiz', 'Ваш текущий заказ')}</strong><p>{productLabel(openOrder.plan, text)} · {formatBillingMoney(openOrder.currency === 'UZS' ? openOrder.amountMinor / 100 : openOrder.amountMinor, openOrder.currency)}</p></div>{openOrder.checkoutUrl && <a className="billing-secondary" href={openOrder.checkoutUrl}>{text('Continue payment', 'To‘lovni davom ettirish', 'Продолжить оплату')}<ArrowRight size={16} /></a>}{openOrder.status !== 'PROCESSING' && <button type="button" className="billing-text-button" disabled={busy} onClick={() => void cancelOrder(openOrder.id)}>{text('Cancel order', 'Bekor qilish', 'Отменить')}</button>}<button className="billing-text-button" onClick={() => void refresh()}>{text('Refresh status', 'Holatni yangilash', 'Обновить статус')}</button></section>}
     {error && <div role="alert" className="billing-error">{error}</div>}
 
     <PlanComparison />

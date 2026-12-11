@@ -4,12 +4,12 @@ import { AiGenerationError, generateAiText } from '../services/aiProvider.servic
 import { asyncHandler } from '../utils/asyncHandler.js'
 import { withStudyAccess } from '../services/billing.service.js'
 import { assessWriting, writingRequestSchema } from '../services/writingAssessment.service.js'
-import { getWritingSubmission, submitWriting } from '../services/writingSubmission.service.js'
+import { getWritingSubmission, submitWriting, writingSubmissionRequestSchema } from '../services/writingSubmission.service.js'
 
 const router = Router()
 
 router.post('/writing/submissions', asyncHandler(async (req, res) => {
-  const payload = writingRequestSchema.parse(req.body)
+  const payload = writingSubmissionRequestSchema.parse(req.body)
   const submission = await withStudyAccess(req.user!.id, 'writing', () => submitWriting(req.user!.id, payload))
   res.set('Cache-Control', 'no-store').status(submission.status === 'COMPLETED' ? 200 : 202).json(submission)
 }))
@@ -60,9 +60,14 @@ router.post(
   '/',
   asyncHandler(async (req, res) => {
     const payload = generateBodySchema.parse(req.body ?? {})
+    // Claude's Writing access must always use the server-owned rubric and
+    // validation. The generic endpoint accepts arbitrary client prompts.
+    if (payload.purpose === 'writing_evaluation') return res.status(400).json({
+      code: 'USE_WRITING_ENDPOINT', message: 'Submit Writing through the dedicated assessment endpoint.',
+    })
     let result
     try {
-      result = await withStudyAccess(req.user!.id, payload.purpose === 'writing_evaluation' ? 'writing' : ['speaking_evaluation', 'speaking_response_analysis'].includes(payload.purpose) ? 'speaking' : 'ai', () => generateAiText({
+      result = await withStudyAccess(req.user!.id, ['speaking_evaluation', 'speaking_response_analysis'].includes(payload.purpose) ? 'speaking' : 'ai', () => generateAiText({
         userId: req.user!.id,
         purpose: payload.purpose,
         systemPrompt: payload.systemPrompt,

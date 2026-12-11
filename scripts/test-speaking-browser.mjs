@@ -56,8 +56,8 @@ async function main() {
     }}} modeLabel="Speaking Full Mock 1" onExit={()=>{}} onSaved={()=>{}} /></div></MemoryRouter>);
   `
   const bundle = await build({ stdin: { contents: source, loader: 'tsx', resolveDir: process.cwd() }, outfile: join(directory, 'fixture.js'), bundle: true, write: false, format: 'iife', tsconfig: 'tsconfig.json', define: { 'import.meta.env': '{}', 'process.env.NODE_ENV': '"production"' }, loader: { '.jpg': 'dataurl', '.png': 'dataurl' } })
-  const styles = await Promise.all(['src/index.css', 'src/styles/ielts-exam-workspace.css'].map((file) => readFile(file, 'utf8')))
-  const css = (await postcss([tailwindcss()]).process(styles[0], { from: 'src/index.css' })).css + '\n' + styles[1] + '\n' + bundle.outputFiles.filter(file => file.path.endsWith('.css')).map(file => file.text).join('\n')
+  const styles = await Promise.all(['src/index.css', 'src/styles/ielts-exam-workspace.css', 'src/styles/midnight-navy.css'].map((file) => readFile(file, 'utf8')))
+  const css = (await postcss([tailwindcss()]).process(styles[0], { from: 'src/index.css' })).css + '\n' + styles.slice(1).join('\n') + '\n' + bundle.outputFiles.filter(file => file.path.endsWith('.css')).map(file => file.text).join('\n')
   const server = createServer((req, res) => {
     if (req.url === '/') {
       res.setHeader('Content-Type', 'text/html; charset=utf-8')
@@ -123,6 +123,9 @@ async function main() {
     await until(`document.querySelector('.speaking-turn--live p')?.textContent.includes('Sentence 34:')`)
     assert.equal(await evaluate(`getComputedStyle(document.querySelector('.speaking-turn--live p')).webkitLineClamp`), 'none', 'Live answers are never shortened with an ellipsis')
     await new Promise((resolve) => setTimeout(resolve, 1200))
+    // Fail the *next* prompt before submitting this answer. A short valid
+    // prompt can otherwise finish before the test toggles provider failure.
+    await evaluate('window.failVoice=true')
     await click('Finish answer')
     await until('window.files.length === 2')
     assert.equal(await evaluate('JSON.stringify(window.files[0]) === JSON.stringify(window.files[1])'), true, 'Automatic transcription retry preserves the native recording')
@@ -135,10 +138,8 @@ async function main() {
 
     // Reproduce unavailable examiner audio and check the recovery controls at
     // desktop, zoom-sized, short-window, tablet and narrow mobile viewports.
-    await evaluate(`window.failVoice=true; window.speechSynthesis.getVoices=()=>[{name:'Google UK English Female',lang:'en-GB'}]; window.speechSynthesis.dispatchEvent(new Event('voiceschanged'))`)
-    await until(`document.body.innerText.includes('Finish answer') || document.body.innerText.includes('Play examiner')`)
-    if (await evaluate(`document.body.innerText.includes('Finish answer')`)) await click('Finish answer')
     await until(`document.body.innerText.includes('Play examiner')`)
+    assert.equal(await evaluate(`document.body.innerText.includes('Use matching device voice')`), false, 'Speaking offers AI audio recovery without a device-voice action')
     const screenshots = resolve('tmp/speaking-browser')
     await mkdir(screenshots, { recursive: true })
     for (const [width, height] of [[1366, 768], [1024, 640], [920, 500], [768, 1024], [390, 844], [320, 568]]) {
@@ -148,13 +149,14 @@ async function main() {
         button.scrollIntoView({block:'center',behavior:'instant'});
         const r=button.getBoundingClientRect(), panel=document.querySelector('.speaking-focus-content'), p=panel.getBoundingClientRect();
         const y=Math.max(0,p.top), bottom=Math.min(innerHeight,p.bottom);
-        return {horizontal:document.documentElement.scrollWidth<=innerWidth+1, reachable:r.top>=y-1 && r.bottom<=bottom+1, height:r.height, top:r.top, bottom:r.bottom, panelTop:y, panelBottom:bottom, chip:document.querySelector('.speaking-phase-chip').textContent};
+        return {horizontal:document.documentElement.scrollWidth<=innerWidth+1, reachable:r.top>=y-1 && r.bottom<=bottom+1, height:r.height, background:getComputedStyle(button).backgroundImage, top:r.top, bottom:r.bottom, panelTop:y, panelBottom:bottom, chip:document.querySelector('.speaking-phase-chip').textContent};
       })()`)
       const screenshot = await send('Page.captureScreenshot', { format: 'png' })
       await writeFile(join(screenshots, `${width}x${height}.png`), Buffer.from(screenshot.data, 'base64'))
       assert.equal(layout.horizontal, true, `${width}×${height}: no horizontal overflow`)
       assert.equal(layout.reachable, true, `${width}×${height}: audio recovery is reachable ${JSON.stringify(layout)}`)
       assert.ok(layout.height >= 44, 'Recovery controls have a usable touch target')
+      assert.match(layout.background, /linear-gradient/, 'Recovery controls retain their visible brand background')
       assert.match(layout.chip, /Audio paused/)
       const transcript = await evaluate(`(() => {
         const panel=document.querySelector('.speaking-conversation'); panel.scrollTop=panel.scrollHeight;

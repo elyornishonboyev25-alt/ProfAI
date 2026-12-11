@@ -3,7 +3,7 @@ import CrownBadge from '@/components/fx/CrownBadge'
 import { useEffect, useLayoutEffect, useRef } from 'react'
 import { NavLink, useLocation } from 'react-router-dom'
 import { Bot, ChevronDown, ChevronLeft, Crown, Settings, Trophy, Users, CircleHelp, Languages } from 'lucide-react'
-import { BrandLockup } from '@/components/brand/BrandLogo'
+import { BrandLockup, BrandMark } from '@/components/brand/BrandLogo'
 import { ProfileAvatar } from '@/components/profile/ProfileAvatar'
 import { WORKSPACE_NAVIGATION } from '@/config/workspaceNavigation'
 import { useAuthStore } from '@/store/authStore'
@@ -67,9 +67,9 @@ export function Sidebar({ concealed = false, collapsed = false, onToggle }: { co
   const toggleLabel = c(collapsed ? 'Expand sidebar' : 'Collapse sidebar')
   return <aside ref={ref} aria-hidden={concealed} className={`profai-sidebar liquid-sidebar ${concealed ? 'liquid-sidebar-concealed' : ''} ${collapsed ? 'liquid-sidebar-collapsed' : ''}`}>
     <div className="liquid-sidebar-heading">
-      <NavLink to="/dashboard" className="liquid-brand-link" aria-label="Ivygoo"><BrandLockup iconSize={44} subtitle={c('Your next chapter')} /></NavLink>
+      <NavLink to="/dashboard" className="liquid-brand-link" aria-label="ivyGoo"><BrandLockup iconSize={44} subtitle={c('Your next chapter')} /></NavLink>
       <button type="button" className="sidebar-rail-toggle" onClick={toggle} aria-label={toggleLabel} aria-expanded={!collapsed} title={toggleLabel}>
-        <span className="sidebar-rail-toggle-chip" aria-hidden="true"><ChevronLeft className="sidebar-rail-toggle-chevron" size={17} strokeWidth={2.4} /></span>
+        <span className={`sidebar-rail-toggle-chip${collapsed ? ' sidebar-rail-toggle-chip--brand' : ''}`} aria-hidden="true">{collapsed ? <BrandMark size={32} /> : <ChevronLeft className="sidebar-rail-toggle-chevron" size={17} strokeWidth={2.4} />}</span>
       </button>
     </div>
     <nav aria-label={c('Dashboard')} className="liquid-nav">

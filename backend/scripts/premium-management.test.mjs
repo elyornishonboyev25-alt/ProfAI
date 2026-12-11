@@ -6,6 +6,9 @@ process.env.ACCESS_TOKEN_SECRET = 'premium-fixture-access-secret-only'
 process.env.REFRESH_TOKEN_SECRET = 'premium-fixture-refresh-secret-only'
 const { ownerPremiumSummary } = await import('../dist/services/premiumHistory.service.js')
 const { prisma } = await import('../dist/lib/prisma.js')
+prisma.botEnrollment.findMany = async () => []
+prisma.botEnrollment.updateMany = async () => ({ count: 0 })
+prisma.botClass.findMany = async () => []
 const { default: router } = await import('../dist/routes/billing.routes.js')
 const { fulfillPayment } = await import('../dist/services/billing.service.js')
 const { grantAccessDays } = await import('../dist/services/referral.service.js')
@@ -62,6 +65,7 @@ const createEvent = async ({ data }) => {
   events.push(event); return event
 }
 const tx = {
+  botEnrollment: { findMany: async () => [] },
   $queryRaw: async () => [],
   user: { findUnique: async ({ where }) => where.id === actor.id ? actor : user({}), findUniqueOrThrow: async () => user({}) },
   premiumEvent: { create: createEvent, findFirst: async ({ where }) => events.find(event => event.plan === where.plan && +event.createdAt === +where.createdAt) ?? null,
@@ -150,7 +154,8 @@ test('admin renewals preserve the remaining time on legacy grants and subscripti
 
 test('owner list returns the resolved entitlement and source history without leaking unrelated account data', async () => {
   reset()
-  const record = user({ billingSubscriptions: [subscription()], launchGift: { rank: 199, claimedAt: past, expiresAt: future } })
+  const liveExpiry = new Date(Date.now() + 86400000)
+  const record = user({ billingSubscriptions: [subscription({ expiresAt: liveExpiry })], launchGift: { rank: 199, claimedAt: past, expiresAt: liveExpiry } })
   prisma.user.count = async () => 1
   prisma.user.findMany = async args => {
     assert.ok(args.select.premiumEvents); assert.ok(args.select.launchGift)

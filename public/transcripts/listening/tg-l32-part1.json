@@ -1,0 +1,372 @@
+{
+  "sectionId": "tg-l32-part1",
+  "title": "Thorndyke’s Builders",
+  "audioUrl": "https://audio.jukehost.co.uk/01a12461-92c0-7182-88ed-6a13fa742e2e",
+  "audioSha256": "5c7551ff44cac683a181d8b28c7b7884a5985975ba58054d01459f9bd195423b",
+  "source": {
+    "label": "Cambridge IELTS 10 · Test 4 · audioscript checked against the original recording",
+    "url": "https://ieltsvault.com/resources/listening/tests/cambridge-ielts-10-listening-test-4"
+  },
+  "status": "verified",
+  "turns": [
+    {
+      "speaker": "Mr Thorndyke",
+      "text": "Thorndyke’s",
+      "evidence": []
+    },
+    {
+      "speaker": "Edith",
+      "text": "Good morning. Is that Mr Thorndyke?",
+      "evidence": []
+    },
+    {
+      "speaker": "Mr Thorndyke",
+      "text": "Speaking. How can I help?",
+      "evidence": []
+    },
+    {
+      "speaker": "Edith",
+      "text": "I’ve got quite a few things which need painting and fixing in the flat and I wonder whether you’d be able to do the work.",
+      "evidence": []
+    },
+    {
+      "speaker": "Mr Thorndyke",
+      "text": "I’m sure I’d be able to help but let me take down a few details.",
+      "evidence": []
+    },
+    {
+      "speaker": "Edith",
+      "text": "Yes, of course.",
+      "evidence": []
+    },
+    {
+      "speaker": "Mr Thorndyke",
+      "text": "Well, firstly, how did you hear about us?",
+      "evidence": []
+    },
+    {
+      "speaker": "Edith",
+      "text": "It was my friend May Hampton … you did some excellent work for her a couple of years ago. Do you remember?",
+      "evidence": []
+    },
+    {
+      "speaker": "Mr Thorndyke",
+      "text": "Oh, yes, that was in West Park Flats, lovely lady.",
+      "evidence": []
+    },
+    {
+      "speaker": "Edith",
+      "text": "Yes, she is.",
+      "evidence": []
+    },
+    {
+      "speaker": "Mr Thorndyke",
+      "text": "And what’s your name, please?",
+      "evidence": []
+    },
+    {
+      "speaker": "Edith",
+      "text": "It’s Edith Pargetter.",
+      "evidence": [
+        {
+          "start": 0,
+          "end": 21,
+          "quote": "It’s Edith Pargetter.",
+          "questionIds": [
+            "tg-l32-q1"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Mr Thorndyke",
+      "text": "Edith … can you spell your surname, please?",
+      "evidence": []
+    },
+    {
+      "speaker": "Edith",
+      "text": "It’s P-A-R-G-E-double T-E-R.",
+      "evidence": [
+        {
+          "start": 0,
+          "end": 28,
+          "quote": "It’s P-A-R-G-E-double T-E-R.",
+          "questionIds": [
+            "tg-l32-q1"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Mr Thorndyke",
+      "text": "Double T, right. And do you live in West Park Flats as well?",
+      "evidence": []
+    },
+    {
+      "speaker": "Edith",
+      "text": "No, actually it’s East Park, Flat 4.",
+      "evidence": [
+        {
+          "start": 0,
+          "end": 36,
+          "quote": "No, actually it’s East Park, Flat 4.",
+          "questionIds": [
+            "tg-l32-q2"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Mr Thorndyke",
+      "text": "Oh, right, that’s over the road, I seem to remember - quite difficult to get to.",
+      "evidence": []
+    },
+    {
+      "speaker": "Edith",
+      "text": "Yes, it’s at the back of the library.",
+      "evidence": [
+        {
+          "start": 0,
+          "end": 37,
+          "quote": "Yes, it’s at the back of the library.",
+          "questionIds": [
+            "tg-l32-q3"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Mr Thorndyke",
+      "text": "Right, I know. And what’s your phone number?",
+      "evidence": []
+    },
+    {
+      "speaker": "Edith",
+      "text": "875934 but I’m out a great deal in the afternoons and evenings.",
+      "evidence": []
+    },
+    {
+      "speaker": "Mr Thorndyke",
+      "text": "So would the best time to ring you be in the morning?",
+      "evidence": [
+        {
+          "start": 0,
+          "end": 53,
+          "quote": "So would the best time to ring you be in the morning?",
+          "questionIds": [
+            "tg-l32-q4"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Edith",
+      "text": "Yes.",
+      "evidence": []
+    },
+    {
+      "speaker": "Mr Thorndyke",
+      "text": "Fine. I’ve made a note of that. Can I just ask, I’ll be in a van and I know parking’s rather difficult round your flats. Where would you recommend?",
+      "evidence": []
+    },
+    {
+      "speaker": "Edith",
+      "text": "Well, I always tell people in larger vehicles to park by the postbox on the other side of the road from the entrance.",
+      "evidence": [
+        {
+          "start": 6,
+          "end": 117,
+          "quote": "I always tell people in larger vehicles to park by the postbox on the other side of the road from the entrance.",
+          "questionIds": [
+            "tg-l32-q5"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Mr Thorndyke",
+      "text": "Good, thanks.",
+      "evidence": []
+    },
+    {
+      "speaker": "Edith",
+      "text": "And will you be able to give me a full itemised quote?",
+      "evidence": []
+    },
+    {
+      "speaker": "Mr Thorndyke",
+      "text": "Oh, yes, I’ll list all the jobs separately with individual prices.",
+      "evidence": [
+        {
+          "start": 9,
+          "end": 66,
+          "quote": "I’ll list all the jobs separately with individual prices.",
+          "questionIds": [
+            "tg-l32-q6"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Edith",
+      "text": "That’d be a great help.",
+      "evidence": []
+    },
+    {
+      "speaker": "Mr Thorndyke",
+      "text": "No problem.",
+      "evidence": []
+    },
+    {
+      "speaker": "Mr Thorndyke",
+      "text": "Now, what would you like me to do?",
+      "evidence": []
+    },
+    {
+      "speaker": "Edith",
+      "text": "Firstly and most urgently is in the kitchen. With all the weather damage, the glass in the door has cracked and I’d need that fixing …",
+      "evidence": [
+        {
+          "start": 74,
+          "end": 132,
+          "quote": "the glass in the door has cracked and I’d need that fixing",
+          "questionIds": [
+            "tg-l32-q7"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Mr Thorndyke",
+      "text": "I presume you mean replacing?",
+      "evidence": []
+    },
+    {
+      "speaker": "Edith",
+      "text": "Oh, yes. And as soon as possible …",
+      "evidence": []
+    },
+    {
+      "speaker": "Mr Thorndyke",
+      "text": "What I’ll do is come round tomorrow morning and do that immediately.",
+      "evidence": []
+    },
+    {
+      "speaker": "Edith",
+      "text": "Thank you so much. The other things aren’t so urgent but …",
+      "evidence": []
+    },
+    {
+      "speaker": "Mr Thorndyke",
+      "text": "Now, I’ll make a note of everything you want doing.",
+      "evidence": []
+    },
+    {
+      "speaker": "Edith",
+      "text": "Well, in the kitchen I’d like some painting doing.",
+      "evidence": []
+    },
+    {
+      "speaker": "Mr Thorndyke",
+      "text": "All the kitchen walls?",
+      "evidence": []
+    },
+    {
+      "speaker": "Edith",
+      "text": "Just the area over the cooker. It’s very greasy …",
+      "evidence": [
+        {
+          "start": 0,
+          "end": 30,
+          "quote": "Just the area over the cooker.",
+          "questionIds": [
+            "tg-l32-q8"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Mr Thorndyke",
+      "text": "Right … it does tend to get that way!",
+      "evidence": []
+    },
+    {
+      "speaker": "Edith",
+      "text": "Yes!",
+      "evidence": []
+    },
+    {
+      "speaker": "Mr Thorndyke",
+      "text": "Well, if you want a proper job done what I’d need to do is strip the old paint and plaster it about a week before I paint it.",
+      "evidence": [
+        {
+          "start": 59,
+          "end": 125,
+          "quote": "strip the old paint and plaster it about a week before I paint it.",
+          "questionIds": [
+            "tg-l32-q9"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Edith",
+      "text": "Of course. Now, May tells me you also do work in the garden.",
+      "evidence": []
+    },
+    {
+      "speaker": "Mr Thorndyke",
+      "text": "That’s right.",
+      "evidence": []
+    },
+    {
+      "speaker": "Edith",
+      "text": "Well, I’d like you to replace a fence.",
+      "evidence": [
+        {
+          "start": 0,
+          "end": 38,
+          "quote": "Well, I’d like you to replace a fence.",
+          "questionIds": [
+            "tg-l32-q10"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Mr Thorndyke",
+      "text": "Just one?",
+      "evidence": []
+    },
+    {
+      "speaker": "Edith",
+      "text": "Yes, at the far end.",
+      "evidence": []
+    },
+    {
+      "speaker": "Mr Thorndyke",
+      "text": "Fine. Shouldn’t be a problem.",
+      "evidence": []
+    },
+    {
+      "speaker": "Edith",
+      "text": "And that’s the lot.",
+      "evidence": []
+    },
+    {
+      "speaker": "Mr Thorndyke",
+      "text": "Fine. Yeah, as I say I can come round tomorrow morning to look over things with you.",
+      "evidence": []
+    },
+    {
+      "speaker": "Edith",
+      "text": "That’s great, thank you.",
+      "evidence": []
+    },
+    {
+      "speaker": "Mr Thorndyke",
+      "text": "So, I’ll look forward to seeing you tomorrow at …",
+      "evidence": []
+    }
+  ]
+}

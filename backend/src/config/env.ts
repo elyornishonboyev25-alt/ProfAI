@@ -47,8 +47,18 @@ const envSchema = z.object({
   GEMINI_MODELS: z.string().default('gemini-2.5-flash,gemini-2.5-flash-lite'),
   GEMINI_ASSESSMENT_MODEL: z.string().trim().min(1).default('gemini-3.1-pro-preview'),
   GEMINI_ASSESSMENT_FALLBACK_MODELS: z.string().default(''),
+  // Optional Speaking-only selection; Writing retains its own assessor.
+  GEMINI_SPEAKING_MODELS: z.string().trim().default(''),
+  GEMINI_SPEAKING_ASSESSMENT_MODEL: z.string().trim().default(''),
+  GEMINI_SPEAKING_ASSESSMENT_FALLBACK_MODELS: z.string().default(''),
   OPENAI_ASSESSMENT_MODEL: z.string().trim().default(''),
   HF_ASSESSMENT_MODEL: z.string().trim().default(''),
+  // Writing-only providers. Explicit selection never changes assessor on failure.
+  WRITING_AI_PROVIDER: z.enum(['auto', 'anthropic', 'vertex']).default('auto'),
+  ANTHROPIC_API_KEY: z.string().trim().default(''),
+  VERTEX_WRITING_PROJECT_ID: z.string().trim().default(''),
+  VERTEX_WRITING_LOCATION: z.enum(['global', 'us', 'eu']).default('global'),
+  VERTEX_WRITING_CREDENTIALS_JSON: z.string().default(''),
   WRITING_WORKER_CONCURRENCY: z.coerce.number().int().min(1).max(16).default(2),
   GEMINI_TTS_MODEL: z.string().default('gemini-3.8-flash-tts'),
   GEMINI_LIVE_MODEL: z.string().trim().min(1).default('gemini-3.8-live'),
@@ -72,8 +82,8 @@ const envSchema = z.object({
   AI_VOICE_MAX_MINUTES: z.coerce.number().int().min(1).max(60).default(20),
   AI_WEB_SEARCH_ENABLED: z.enum(['true', 'false']).default('false').transform((value) => value === 'true'),
   AI_WEB_SEARCH_MODEL: z.string().default('gpt-4.1-mini'),
-  TELEGRAM_BOT_TOKEN: z.string().default(''),
-  TELEGRAM_BOT_USERNAME: z.string().default('IvyGoo_bot'),
+  TELEGRAM_BOT_TOKEN: z.string().trim().default(''),
+  TELEGRAM_BOT_USERNAME: z.string().trim().default('IvyGoo_bot').transform(value => value.replace(/^@/, '')),
   TELEGRAM_WEBHOOK_URL: z.string().default(''),
   TELEGRAM_WEBHOOK_SECRET: z.string().default(''),
   TELEGRAM_SITE_URL: z.string().default(''),
@@ -81,7 +91,7 @@ const envSchema = z.object({
   TELEGRAM_CHANNEL_URL: z.string().default('https://t.me/IvyGoo'),
   TELEGRAM_PROMO_DAYS: z.coerce.number().int().min(1).max(365).default(7),
   // Telegram usernames or numeric ids that may spin the wheel endlessly in a no-save design test mode.
-  WHEEL_TESTERS: z.string().default('nishonboyv7'),
+  WHEEL_TESTERS: z.string().default(''),
 })
 
 export const env = envSchema.parse(process.env)
@@ -97,10 +107,13 @@ const hasGeminiKey = [
 if (
   env.NODE_ENV === 'production' &&
   !hasGeminiKey &&
+  !env.ANTHROPIC_API_KEY &&
+  env.WRITING_AI_PROVIDER !== 'anthropic' &&
+  !env.VERTEX_WRITING_PROJECT_ID &&
   !env.OPENAI_API_KEY.trim() &&
   !env.HF_ACCESS_TOKEN.trim()
 ) {
-  throw new Error('At least one backend AI provider key is required in production.')
+  throw new Error('At least one backend AI provider must be configured in production.')
 }
 
 export const isProduction = env.NODE_ENV === 'production'

@@ -1,4 +1,4 @@
-import { accountStorage } from '@/utils/accountStorage'
+import { accountStorage, accountStorageFor } from '@/utils/accountStorage'
 import type { SATAttempt } from './practiceTest4'
 
 const LEGACY_PRACTICE_4_KEY = 'profai:sat:practice-test-4:attempt:v1'
@@ -25,9 +25,9 @@ function withAttemptId(attempt: SATAttempt): SATAttempt {
   }
 }
 
-function readHistory(): SATAttemptHistoryEntry[] {
+function readHistory(owner?: string): SATAttemptHistoryEntry[] {
   try {
-    const parsed = JSON.parse(accountStorage.getItem(HISTORY_KEY) ?? '[]') as SATAttemptHistoryEntry[]
+    const parsed = JSON.parse(accountStorageFor(owner).getItem(HISTORY_KEY) ?? '[]') as SATAttemptHistoryEntry[]
     if (!Array.isArray(parsed)) return []
     return parsed
       .filter((entry) => entry?.attempt?.testId && Number.isFinite(entry.savedAt))
@@ -44,13 +44,14 @@ function readHistory(): SATAttemptHistoryEntry[] {
   }
 }
 
-function writeHistory(entries: SATAttemptHistoryEntry[]) {
-  accountStorage.setItem(HISTORY_KEY, JSON.stringify(entries))
+function writeHistory(entries: SATAttemptHistoryEntry[], owner?: string) {
+  accountStorageFor(owner).setItem(HISTORY_KEY, JSON.stringify(entries))
 }
 
 export function saveSATAttemptToHistory(
   attempt: SATAttempt,
   saveReason: SATAttemptSaveReason,
+  owner?: string,
 ) {
   const normalizedAttempt = withAttemptId(attempt)
   const savedAt = normalizedAttempt.submittedAt ?? normalizedAttempt.updatedAt ?? Date.now()
@@ -64,11 +65,11 @@ export function saveSATAttemptToHistory(
     savedAt,
     saveReason,
   }
-  const history = readHistory()
+  const history = readHistory(owner)
   const existingIndex = history.findIndex((item) => item.id === entry.id)
   if (existingIndex >= 0) history[existingIndex] = entry
   else history.push(entry)
-  writeHistory(history)
+  writeHistory(history, owner)
 }
 
 export function loadSATAttemptHistory(): SATAttemptHistoryEntry[] {
@@ -97,15 +98,15 @@ export function loadSATAttempt(testId: string): SATAttempt | null {
   }
 }
 
-export function saveSATAttempt(attempt: SATAttempt) {
+export function saveSATAttempt(attempt: SATAttempt, owner?: string) {
   const normalizedAttempt = withAttemptId(attempt)
   const storedAttempt = { ...normalizedAttempt, updatedAt: Date.now() }
-  accountStorage.setItem(
+  accountStorageFor(owner).setItem(
     storageKey(normalizedAttempt.testId),
     JSON.stringify(storedAttempt),
   )
   if (storedAttempt.status === 'submitted') {
-    saveSATAttemptToHistory(storedAttempt, 'submitted')
+    saveSATAttemptToHistory(storedAttempt, 'submitted', owner)
   }
 }
 

@@ -1,0 +1,99 @@
+{
+  "sectionId": "lt11-part4",
+  "title": "Field Trial: Heat Pump Technology",
+  "audioUrl": "/audio/ielts-listening/listening-full-test-11.mp3",
+  "audioSha256": "d14c1bea2d40edff094e7292c2e444ef30b5dd9dd86ea3abfca91272a23f1cd1",
+  "source": {
+    "label": "DOL · audioscript and speaker turns checked against the existing recording",
+    "url": "https://tuhoc.dolenglish.vn/field-trial-heat-pump-technology-de"
+  },
+  "status": "verified",
+  "turns": [
+    {
+      "speaker": "Presenter",
+      "text": "I'm going to talk about a field trial that was carried out on heat pumps, but first some background. The UK has adopted a very ambitious target for reducing carbon emissions. 27% of British carbon dioxide emissions come from the energy used in homes, so around a quarter of all reductions must also come from that sector rather than industry. So it's not surprising that the government, private companies and independent agencies have been looking into green energy alternatives. At present, the most popular green energy, from a range which includes wind, biomass heating and ground heat, is solar. This has been the most readily accepted by the public. However, the field trial I've looked at researched heat pump technology. Heat pump technology is relatively new to the UK market, and because there is such limited experience of this technology, people have been reluctant to invest in it. So a field trial was needed to monitor this in a sample of heat pumps in real situations. The heat pumps in this trial are used for the same reason you'd use a boiler, but rather than burning a fuel to produce heat, they move heat from a low temperature heat source and pump it to a higher temperature where it can be used to provide central heating or domestic hot water. Most heat pumps take heat from either the ground or the air, but water from ponds or rivers may occasionally be used. The general advice in the UK is that the temperature of the hot water stored in a cylinder should be periodically put up to 60 degrees centigrade to kill off bacteria. It is sometimes necessary to use an electric immersion heater to achieve this temperature, as most heat pump installations will be designed to produce domestic hot water at temperatures between 50 and 55 degrees centigrade. For this field trial, 83 UK sites were monitored, and they provided a wide spectrum of performance results, even in installations that seemed similar. Some installations performed as well as heat pumps studied in European field trials, but many failed to meet these levels. This field trial monitored two central heating systems, radiators and the increasingly popular underfloor systems. The observations of the field trial led to some key conclusions. One was that heat pumps are sensitive pieces of equipment. In some of the early installations, there were problems because the engineers hadn't fitted the heat pump correctly. This observation emphasises the need for better training for everyone involved in the installation. Many different systems were monitored in the field trial, and it was found that in most cases designs which were simple were more efficient. So this is something which both pump manufacturers and installers should bear in mind. Many customers mistakenly came to the conclusion that their system wasn't working as well as they'd expected. However, when this was further investigated, it was found that they had not realised how to regulate the controls properly. There had been a failure to explain this in sufficient detail to the householders. And it was often the case that for the installation, all sorts of workmen might be involved. For example, a ground works contractor, a plumber, a heat pump installer and an electrician. It was obvious that a supervisor should be appointed to oversee and be responsible for the whole installation. So what are the implications of this technology?",
+      "evidence": [
+        {
+          "start": 229,
+          "end": 249,
+          "quote": "energy used in homes",
+          "questionIds": [
+            "lt11-q31"
+          ]
+        },
+        {
+          "start": 590,
+          "end": 598,
+          "quote": "is solar",
+          "questionIds": [
+            "lt11-q32"
+          ]
+        },
+        {
+          "start": 811,
+          "end": 848,
+          "quote": "limited experience of this technology",
+          "questionIds": [
+            "lt11-q33"
+          ]
+        },
+        {
+          "start": 1026,
+          "end": 1060,
+          "quote": "the same reason you'd use a boiler",
+          "questionIds": [
+            "lt11-q34"
+          ]
+        },
+        {
+          "start": 1298,
+          "end": 1326,
+          "quote": "either the ground or the air",
+          "questionIds": [
+            "lt11-q35"
+          ]
+        },
+        {
+          "start": 1534,
+          "end": 1551,
+          "quote": "kill off bacteria",
+          "questionIds": [
+            "lt11-q36"
+          ]
+        },
+        {
+          "start": 2107,
+          "end": 2164,
+          "quote": "radiators and the increasingly popular underfloor systems",
+          "questionIds": [
+            "lt11-q37"
+          ]
+        },
+        {
+          "start": 2448,
+          "end": 2463,
+          "quote": "better training",
+          "questionIds": [
+            "lt11-q38"
+          ]
+        },
+        {
+          "start": 2601,
+          "end": 2626,
+          "quote": "designs which were simple",
+          "questionIds": [
+            "lt11-q39"
+          ]
+        },
+        {
+          "start": 3258,
+          "end": 3290,
+          "quote": "a supervisor should be appointed",
+          "questionIds": [
+            "lt11-q40"
+          ]
+        }
+      ]
+    }
+  ]
+}

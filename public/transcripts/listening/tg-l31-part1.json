@@ -1,0 +1,288 @@
+{
+  "sectionId": "tg-l31-part1",
+  "title": "Insurance Claim Form",
+  "audioUrl": "https://audio.jukehost.co.uk/01a11514-0263-72ce-80fc-db8171718519",
+  "audioSha256": "63f2319c2b4fe4eb6501a343c586043556a798cc04eccb0d4b7b9abdc39134d2",
+  "source": {
+    "label": "Cambridge IELTS Trainer 2 · Test 5 · Audioscripts",
+    "url": "https://wmea.co/wp-content/uploads/2020/08/ielts_trainer_2_academic_six_practice_tests.pdf#page=161"
+  },
+  "status": "verified",
+  "turns": [
+    {
+      "speaker": "Insurance agent",
+      "text": "Good morning. Star Insurance. How can I help?",
+      "evidence": []
+    },
+    {
+      "speaker": "Greg Williams",
+      "text": "Oh, good morning. I’m calling to make an insurance claim – it’s for damage to my house.",
+      "evidence": []
+    },
+    {
+      "speaker": "Insurance agent",
+      "text": "All right – I’m just going to get a few details down first. What’s your name, please?",
+      "evidence": []
+    },
+    {
+      "speaker": "Greg Williams",
+      "text": "It’s Greg Williams.",
+      "evidence": []
+    },
+    {
+      "speaker": "Insurance agent",
+      "text": "Ok, thank you. And what’s your policy reference, please?",
+      "evidence": []
+    },
+    {
+      "speaker": "Greg Williams",
+      "text": "Is that the long number with the letters in the middle?",
+      "evidence": []
+    },
+    {
+      "speaker": "Insurance agent",
+      "text": "That’s right.",
+      "evidence": []
+    },
+    {
+      "speaker": "Greg Williams",
+      "text": "It’s 0-5 4-4-3 C-H-I 7-7-1",
+      "evidence": [
+        {
+          "start": 0,
+          "end": 26,
+          "quote": "It’s 0-5 4-4-3 C-H-I 7-7-1",
+          "questionIds": [
+            "tg-l31-q1"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Insurance agent",
+      "text": "OK. Right, yes, I’ve got your details on the computer now. So can I confirm your address? According to our records, you live at 102 Market Street, in Northbridge. Is that right?",
+      "evidence": [
+        {
+          "start": 90,
+          "end": 162,
+          "quote": "According to our records, you live at 102 Market Street, in Northbridge.",
+          "questionIds": [
+            "tg-l31-q2"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Greg Williams",
+      "text": "That’s correct.",
+      "evidence": []
+    },
+    {
+      "speaker": "Insurance agent",
+      "text": "All right, good. And the last thing I need to check – what’s the best phone number to get you on? Is it the number you’re calling on now?",
+      "evidence": []
+    },
+    {
+      "speaker": "Greg Williams",
+      "text": "No, I’m calling from work. Let me give you my mobile phone number. It’s 018 669 925",
+      "evidence": [
+        {
+          "start": 67,
+          "end": 83,
+          "quote": "It’s 018 669 925",
+          "questionIds": [
+            "tg-l31-q3"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Insurance agent",
+      "text": "Thanks. So, can you give me a description of the damage? When did the incident occur?",
+      "evidence": []
+    },
+    {
+      "speaker": "Greg Williams",
+      "text": "Sunday the 17th of June.",
+      "evidence": []
+    },
+    {
+      "speaker": "Insurance agent",
+      "text": "I see. And what was the cause of the incident? How did the damage happen?",
+      "evidence": []
+    },
+    {
+      "speaker": "Greg Williams",
+      "text": "Right, no-one was home at the time, which was fortunate, I suppose. There was a big storm and I guess it blew down one of the trees at the back of our garden, and it’s smashed through the window in our daughter’s bedroom.",
+      "evidence": [
+        {
+          "start": 68,
+          "end": 221,
+          "quote": "There was a big storm and I guess it blew down one of the trees at the back of our garden, and it’s smashed through the window in our daughter’s bedroom.",
+          "questionIds": [
+            "tg-l31-q4"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Insurance agent",
+      "text": "Yes, a good thing you were all out. So have you got the window fixed?",
+      "evidence": []
+    },
+    {
+      "speaker": "Greg Williams",
+      "text": "Not yet.",
+      "evidence": []
+    },
+    {
+      "speaker": "Insurance agent",
+      "text": "All right. And so, apart from the window, what are you claiming for?",
+      "evidence": []
+    },
+    {
+      "speaker": "Greg Williams",
+      "text": "OK, like I said, it was my young daughter’s room. Anyway, right below the window is her desk. That’s all right, but she’d left her glasses on it, and they got really badly scratched. She’ll need a new pair. Luckily she hadn’t left her headphones there, like she normally does.",
+      "evidence": [
+        {
+          "start": 116,
+          "end": 206,
+          "quote": "she’d left her glasses on it, and they got really badly scratched. She’ll need a new pair.",
+          "questionIds": [
+            "tg-l31-q5"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Insurance agent",
+      "text": "Is there anything else?",
+      "evidence": []
+    },
+    {
+      "speaker": "Greg Williams",
+      "text": "Yes, because the window was broken, the rain got in. And what’s really annoying is that – when was it? Just last month - we’d gone shopping and bought a carpet. We’d only had it for a couple of weeks, and it got soaked. We had to remove it.",
+      "evidence": [
+        {
+          "start": 121,
+          "end": 240,
+          "quote": "we’d gone shopping and bought a carpet. We’d only had it for a couple of weeks, and it got soaked. We had to remove it.",
+          "questionIds": [
+            "tg-l31-q6"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Insurance agent",
+      "text": "Oh dear. Are there any other items you’d like to claim for?",
+      "evidence": []
+    },
+    {
+      "speaker": "Greg Williams",
+      "text": "Yes. I suppose we should be grateful that the rain didn’t reach her computer – but when the tree came through the window, it tore a hole through the curtain that was hanging there.",
+      "evidence": [
+        {
+          "start": 83,
+          "end": 180,
+          "quote": "when the tree came through the window, it tore a hole through the curtain that was hanging there.",
+          "questionIds": [
+            "tg-l31-q7"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Insurance agent",
+      "text": "OK, I’m making a note of all this.",
+      "evidence": []
+    },
+    {
+      "speaker": "Greg Williams",
+      "text": "And one more thing I need to claim for.",
+      "evidence": []
+    },
+    {
+      "speaker": "Insurance agent",
+      "text": "Yes, go on.",
+      "evidence": []
+    },
+    {
+      "speaker": "Greg Williams",
+      "text": "We’ve had some repairs done already. For a door we can’t open.",
+      "evidence": []
+    },
+    {
+      "speaker": "Insurance agent",
+      "text": "To the back of the house?",
+      "evidence": []
+    },
+    {
+      "speaker": "Greg Williams",
+      "text": "Er no. It’s for the garage. The tree hit that as well.",
+      "evidence": [
+        {
+          "start": 7,
+          "end": 54,
+          "quote": "It’s for the garage. The tree hit that as well.",
+          "questionIds": [
+            "tg-l31-q8"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Insurance agent",
+      "text": "Ok. So, have you contacted a professional builder yet?",
+      "evidence": []
+    },
+    {
+      "speaker": "Greg Williams",
+      "text": "Yes, it’s the same builder we always use. Do you want his name?",
+      "evidence": []
+    },
+    {
+      "speaker": "Insurance agent",
+      "text": "Yes please.",
+      "evidence": []
+    },
+    {
+      "speaker": "Greg Williams",
+      "text": "OK, it’s Steven Honeywell. H-O-N-E-Y-W-E-L-L.",
+      "evidence": [
+        {
+          "start": 4,
+          "end": 45,
+          "quote": "it’s Steven Honeywell. H-O-N-E-Y-W-E-L-L.",
+          "questionIds": [
+            "tg-l31-q9"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Insurance agent",
+      "text": "All right. Now, apart from damage to the house itself, what else do you think the builder will be looking at? Because we’re going to need photographs.",
+      "evidence": []
+    },
+    {
+      "speaker": "Greg Williams",
+      "text": "Oh yes. Well, he’ll be putting up a fence for us – between our house and the neighbour’s - because the one we’ve got now was smashed by the tree. So I’ll take some pictures before he does the work.",
+      "evidence": [
+        {
+          "start": 14,
+          "end": 48,
+          "quote": "he’ll be putting up a fence for us",
+          "questionIds": [
+            "tg-l31-q10"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Insurance agent",
+      "text": "Please do that, and then you can send them in with your claim.",
+      "evidence": []
+    }
+  ]
+}

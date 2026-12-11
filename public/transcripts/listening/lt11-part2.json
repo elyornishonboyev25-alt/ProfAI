@@ -1,0 +1,120 @@
+{
+  "sectionId": "lt11-part2",
+  "title": "Riding for the Disabled",
+  "audioUrl": "/audio/ielts-listening/listening-full-test-11.mp3",
+  "audioSha256": "d14c1bea2d40edff094e7292c2e444ef30b5dd9dd86ea3abfca91272a23f1cd1",
+  "source": {
+    "label": "DOL · audioscript and speaker turns checked against the existing recording",
+    "url": "https://tuhoc.dolenglish.vn/luyen-thi-ielts/ielts-listening-practice-joan-gilbert-and-riding-for-the-disabled-rt-2026-q2-test-5-section-2-questions-answer-key-de-bai-dap-an-giai-thich-chi-tiet-free-pdf-download"
+  },
+  "status": "verified",
+  "turns": [
+    {
+      "speaker": "Radio host",
+      "text": "This week our slot is A Life in the Day of Joan Gilbert, local organiser for Riding for the Disabled. Joan, would you like to tell us about this?",
+      "evidence": []
+    },
+    {
+      "speaker": "Joan Gilbert",
+      "text": "Well, I always have the very best intentions of starting the day at 5.30 to give the horses a really good muck out, but reality intervenes and I finally wake at about 6.30. That probably still sounds very early to you, but for a farm worker, which is what my son is at the moment, that's cutting things pretty fine.\n\nOnce I've managed to get him safely on his way at about 7am, I can start turning my attention to the other important tasks of the day.\n\nFor about 5 years, we've been taking overseas students from the International Centre at our local college, and I have to give them a proper breakfast. Most of our students used to be from the Middle East, but they're no longer coming, so we tend to have Malaysian girls, and they like to have a cooked breakfast, much more than any Europeans we've had, including me, and I don't have anything these days.\n\nAfter cooking, I finally get round to the poor horses. It's only after this that I can start thinking about what I regard as my most important task, work for Riding for the Disabled.\n\nI've been involved with this organisation, on and off, for over 20 years, but I've only recently taken on the job of chairperson. Most of the work seems more secretarial, but that's how charities get organised.\n\nIn our immediate district, we have had as many as 30 riders, but currently we've only got 22. The number of helpers who have volunteered is actually 40, but we can rely on 25 to come regularly to help in the different groups. We now have four separate groups which cater for disabled children and adults, from 6 to 40 years old.\n\nAs I say, I feel that although I no longer have any proper full-time paid employment, I do have a full and busy life. I'm a housewife, which I don't mind because I don't really object to doing things like washing and cooking. Then there's my own horses, which I adore. Even the revolting stuff like cleaning out the stables.\n\nThe official RDA stuff is a mixed bag, really. I don't have major problems with all the letter writing and correspondence which it entails, but like lots of shy people, I find the fundraising horrendous. Other regular RDA duties, such as ringing round the riders to fix times, etc., is one of the pleasantest aspects of the work. After all, that's why I'm involved with charity work, the contact with people. My working day ends with the least enjoyable job of all, sorting the accounts.\n\nI got involved with RDA because I've always loved horses, and I can see disabled people gaining so much. I know all the medical evidence that shows that it does wonders for muscle building and so on, which is important, but from talking to the riders, they say it is the confidence they gain, and also the opportunity to be part of a new and exciting environment, which gives them the greatest benefit.\n\nIn terms of the RDA organisation itself, I feel it works very well, but we're always striving to make it better. I wish, for example, our helpers and the organisers in the various centres could really rationalise the fundraising efforts, which sometimes are very inefficient, and it also saddens me how unaware some of the stables can be about the difficulties faced by people who are disabled.\n\nAnyway, I feel very privileged to work with our riders and to see such tangible benefits. It sends me to sleep with a feeling that though the day has been hard, it has been worthwhile.",
+      "evidence": [
+        {
+          "start": 143,
+          "end": 172,
+          "quote": "I finally wake at about 6.30.",
+          "questionIds": [
+            "lt11-q11"
+          ]
+        },
+        {
+          "start": 317,
+          "end": 376,
+          "quote": "Once I've managed to get him safely on his way at about 7am",
+          "questionIds": [
+            "lt11-q12"
+          ]
+        },
+        {
+          "start": 1363,
+          "end": 1406,
+          "quote": "helpers who have volunteered is actually 40",
+          "questionIds": [
+            "lt11-q13"
+          ]
+        },
+        {
+          "start": 1412,
+          "end": 1429,
+          "quote": "we can rely on 25",
+          "questionIds": [
+            "lt11-q14"
+          ]
+        },
+        {
+          "start": 1958,
+          "end": 2032,
+          "quote": "I don't have major problems with all the letter writing and correspondence",
+          "questionIds": [
+            "lt11-q15"
+          ]
+        },
+        {
+          "start": 2080,
+          "end": 2113,
+          "quote": "I find the fundraising horrendous",
+          "questionIds": [
+            "lt11-q16"
+          ]
+        },
+        {
+          "start": 2149,
+          "end": 2227,
+          "quote": "ringing round the riders to fix times, etc., is one of the pleasantest aspects",
+          "questionIds": [
+            "lt11-q17"
+          ]
+        },
+        {
+          "start": 2349,
+          "end": 2397,
+          "quote": "least enjoyable job of all, sorting the accounts",
+          "questionIds": [
+            "lt11-q18"
+          ]
+        },
+        {
+          "start": 3005,
+          "end": 3040,
+          "quote": "rationalise the fundraising efforts",
+          "questionIds": [
+            "lt11-q19"
+          ]
+        },
+        {
+          "start": 3103,
+          "end": 3197,
+          "quote": "how unaware some of the stables can be about the difficulties faced by people who are disabled",
+          "questionIds": [
+            "lt11-q19"
+          ]
+        },
+        {
+          "start": 3005,
+          "end": 3040,
+          "quote": "rationalise the fundraising efforts",
+          "questionIds": [
+            "lt11-q20"
+          ]
+        },
+        {
+          "start": 3103,
+          "end": 3197,
+          "quote": "how unaware some of the stables can be about the difficulties faced by people who are disabled",
+          "questionIds": [
+            "lt11-q20"
+          ]
+        }
+      ]
+    }
+  ]
+}

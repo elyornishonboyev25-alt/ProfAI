@@ -1,0 +1,81 @@
+/* Catalogs already have a painted glass canvas. Sampling it again in a
+   document-height panel and every nested control creates large render passes
+   on each scroll. Keep the existing gradients, borders and mountain artwork. */
+html body .app-shell.app-shell :is(.tl-page, .ss-page.ss-library) {
+  --workspace-backdrop-card: none;
+  --workspace-backdrop-hero: none;
+  --workspace-backdrop-nav: none;
+  --workspace-backdrop-compact: none;
+}
+
+html body .app-shell.app-shell .tl-page :is(
+  .tl-nav, .tl-panel, .tl-search, .tl-stats, .tl-segments, .tl-sort,
+  .tl-filter > summary, .tl-section-icon, .tl-card, .tl-bookmark,
+  .tl-launch, .tl-card-secondary, .mock-ielts-glass, .mock-ielts-row,
+  .mock-ielts-glass-open
+),
+html body .app-shell.app-shell .ss-page.ss-library :is(.ss-glass, .ss-icon) {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+/* The mobile sticky-tab rule uses an ID selector; override it explicitly. */
+html body .app-shell.app-shell .tl-page #ielts-skill-tabs {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+/* Keep the painted cards available as they scroll into view. Repeatedly
+   skipping/reactivating these small subtrees caused layout and raster stalls.
+   Batches bound the initial work; paint containment keeps updates local. */
+html body .app-shell.app-shell .tl-page .tl-card,
+html body .app-shell.app-shell .ss-page.ss-library .ss-test-card {
+  content-visibility: visible !important;
+  contain-intrinsic-block-size: none !important;
+  contain: layout paint style;
+}
+
+/* Header decorations must not allocate a document-height paint surface. */
+.tl-page.tl-page .tl-background-waves { max-height: 1200px; }
+.ss-page.ss-library::before { bottom: auto; height: 1200px; max-height: 100%; }
+
+/* Animate only the small lift. Border feedback remains immediate; shadows
+   and filters stay static so hovering never repaints an optical material. */
+html body .app-shell.app-shell .tl-page .tl-card,
+html body .app-shell.app-shell .ss-page.ss-library .ss-test-card {
+  transition: transform 220ms cubic-bezier(.2, .7, .2, 1);
+  transform: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  html body .app-shell.app-shell .tl-page .tl-card:hover,
+  html body .app-shell.app-shell .ss-page.ss-library .ss-test-card:hover { transform: translateY(-4px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  html body .app-shell.app-shell .tl-page .tl-card,
+  html body .app-shell.app-shell .ss-page.ss-library .ss-test-card { transition: none; transform: none !important; }
+}
+
+/* Hover must follow the pointer in the same frame. Animated shadows, filters
+   and outlines repaint whole cards while wheel input moves them underneath. */
+html body .app-shell.app-shell .tl-page .tl-card:hover {
+  box-shadow: var(--tl-shadow);
+}
+html body .app-shell.app-shell .tl-page .tl-card :is(button, a),
+html body .app-shell.app-shell .ss-page.ss-library .ss-test-card :is(button, a) {
+  transition: none;
+  filter: none;
+}
+
+/* A retained route-entry transform otherwise keeps the entire growing
+   catalog in a composited animation surface after the entrance has ended. */
+.arena-route:has(.tl-page, .ss-page.ss-library) { animation: none; transform: none; }
+
+@media print {
+  html body .app-shell.app-shell .tl-page .tl-card,
+  html body .app-shell.app-shell .ss-page.ss-library .ss-test-card,
+  html body .app-shell.app-shell .tl-page .mock-ielts-row {
+    content-visibility: visible !important;
+    contain-intrinsic-block-size: none !important;
+  }
+}

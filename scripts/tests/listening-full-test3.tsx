@@ -14,12 +14,12 @@ import { resolveIeltsTestById } from '../../src/utils/ieltsTestCatalog'
 import { evaluateReadingAnswers } from '../../src/utils/ieltsUtils'
 import type { TestResult } from '../../src/types/ieltsTypes'
 
-// Independent transcription of the user's answer screenshot.
+// Screenshot key with Q4 corrected against the original recording and recorded plurals accepted.
 const key = [
-  'C', 'A', 'B', 'B', 'B', 'C', 'C', 'A', 'COTEHELE', 'SH12 1LQ',
+  'C', 'A', 'B', 'A', 'B', 'C', 'C', 'A', 'COTEHELE', 'SH12 1LQ',
   'travelling', 'get good shoes', 'wearing formal clothes', 'large office', 'good pay', 'live nearby', 'B', 'C', 'B', 'A',
-  'share ideas', 'deeper research', 'Mountain building', '17th May', '29th May', '30-40 minutes', 'questions', 'articles', 'internet', 'photocopy',
-  'a huge increase', 'internal clock', 'light dark', 'unsocial hours', 'stomach', 'depression', 'mental ability', 'performance', 'family life', 'peer group',
+  'share ideas', 'deeper research', 'Mountain building', '17th May', '29th May', '30-40 minutes', 'questions', 'articles', 'internet', 'photocopies',
+  'a huge increase', 'internal clock', 'light dark', 'unsocial hours', 'stomach', 'depression', 'mental abilities', 'performance', 'family life', 'peer group',
 ]
 const answers = Object.fromEntries(key.map((answer, i) => [`lt3-jan2026-q${i + 1}`, answer]))
 const container = document.getElementById('root')!
@@ -46,7 +46,7 @@ export async function run() {
   for (const [number, wrong] of [[1, 'A'], [9, 'COTEHELE Rd'], [10, 'SH12 1LO'], [13, 'wearing'], [24, '16th May'], [26, '30 minutes'], [33, 'light'], [37, 'mental'], [39, 'family']] as const) {
     assert.equal(evaluateReadingAnswers(test.sections, { ...answers, [`lt3-jan2026-q${number}`]: wrong }).summary.correctAnswers, 39)
   }
-  for (const [number, variant] of [[10, 'SH121LQ'], [11, 'traveling'], [22, 'much deeper research'], [27, 'discussion'], [27, 'questions and discussion'], [28, 'articles from journal'], [33, 'light and dark'], [40, 'friends']] as const) {
+  for (const [number, variant] of [[10, 'SH121LQ'], [11, 'traveling'], [22, 'much deeper research'], [27, 'discussion'], [27, 'questions and discussion'], [28, 'articles from journal'], [28, 'journals'], [30, 'photocopy'], [37, 'mental ability'], [33, 'light and dark'], [40, 'friends']] as const) {
     assert.equal(evaluateReadingAnswers(test.sections, { ...answers, [`lt3-jan2026-q${number}`]: variant }).summary.correctAnswers, 40)
   }
   const audio = readFileSync(`public${test.continuousAudioUrl}`)

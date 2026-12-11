@@ -3,6 +3,7 @@
 import { telegramListeningTests, telegramReadingTests } from '@/data/telegramIeltsPapers'
 import { cambridge1ReadingTests } from '@/data/cambridge1ReadingTests'
 import type { IELTSTest } from '@/types/ieltsTypes'
+import { hasIncompleteListeningRecording } from '@/data/listeningContentIntegrity'
 
 export type PassageDifficulty = 'Easy' | 'Medium' | 'Hard'
 
@@ -70,7 +71,6 @@ const LISTENING_FULL_TEST_SOURCE_IDS: Record<number, string> = {
   16: 'ielts-listening-16',
   17: 'ielts-listening-17',
   18: 'ielts-listening-18',
-  19: 'ielts-listening-19',
   20: 'ielts-listening-20',
   21: 'ielts-listening-21',
   22: 'ielts-listening-22',
@@ -183,7 +183,6 @@ const CURRENTLY_AVAILABLE_TRACK_TESTS: Record<IeltsTrackType, Set<string>> = {
     'ielts-listening-16',
     'ielts-listening-17',
     'ielts-listening-18',
-    'ielts-listening-19',
     'ielts-listening-20',
     'ielts-listening-21',
     'ielts-listening-22',
@@ -248,6 +247,7 @@ export function getIeltsFullTestCatalog(track: IeltsTrackType): IeltsFullTestEnt
   if (track === 'reading') return getIeltsReadingUnifiedCatalog()
   const extra = telegramListeningTests
   return Array.from({ length: 30 + extra.length }, (_, index) => createFullTestEntry(track, index + 1))
+    .filter(entry => track !== 'listening' || entry.index !== 19)
 }
 
 /**
@@ -300,6 +300,7 @@ export function getIeltsReadingUnifiedCatalog(): IeltsReadingUnifiedEntry[] {
 
 export function isIeltsTrackCatalogTest(track: IeltsTrackType, testId: string): boolean {
   if (!testId) return false
+  if (track === 'listening' && hasIncompleteListeningRecording(testId)) return true
 
   if (track === 'reading' && getIeltsReadingUnifiedCatalog().some((entry) => entry.testId === testId)) {
     return true
@@ -324,6 +325,9 @@ export function withReadingCatalogTitle(test: IELTSTest): IELTSTest {
 
 export function isAvailableIeltsTrackTest(track: IeltsTrackType, testId: string): boolean {
   if (!testId) return false
+  if (track === 'listening' && hasIncompleteListeningRecording(testId)) return false
+  // Keep the withdrawn paper resolvable for saved attempts, but never launch it.
+  if (track === 'reading' && testId === 'reading-roadmap-full-10') return false
   return CURRENTLY_AVAILABLE_TRACK_TESTS[track].has(testId)
     || (track === 'reading' && cambridge1ReadingTests.some(test => test.id === testId))
     || (track === 'reading' ? telegramReadingTests : telegramListeningTests).some(test => test.id === testId)

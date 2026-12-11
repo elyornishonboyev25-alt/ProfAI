@@ -1,5 +1,4 @@
 import { NovaDiagnostics } from './novaDiagnostics.js'
-import { assertNovaVoiceStudyAllowed } from './novaStudy.service.js'
 import { novaVocabulary, novaLanguageSchema, novaLanguageInstructions, inspectLanguage } from './novaLanguage.js'
 import { banterOpening } from './novaBanter.js'
 import { lessonControlParameters, lessonControlSchema } from './novaLesson.js'
@@ -14,19 +13,20 @@ import { z } from 'zod'
 import { env } from '../config/env.js'
 import { prisma } from '../lib/prisma.js'
 import { AiGenerationError } from './aiProvider.service.js'
-import { assistantContextSchema, assistantRequestSchema, boundedHistory, type AssistantContext } from './assistantPolicy.js'
+import { assistantContextSchema, assistantRequestSchema, boundedHistory, independentVoiceContext, type AssistantContext } from './assistantPolicy.js'
 import { answerAssistant, assistantData, loadAssistantRecords } from './assistant.service.js'
 import { reserveVoiceTime, settleVoiceTime, requireVoiceReservation, onVoiceReservationReplaced } from './voiceAllowance.service.js'
 import { voiceInstructions } from './voiceInstructions.js'
 import { geminiLiveKeys } from './voiceProvider.js'
 import { onAccountDeleted } from './accountLifecycle.js'
-import { openGeminiLive } from './geminiLiveTransport.js'
+import { openGeminiLive, markGeminiLiveFailure } from './geminiLiveTransport.js'
 
 type History = Array<{ role: 'user' | 'assistant'; content: string }>
 type Call = {
   id: string; userId: string; provider: WebSocket; client: WebSocket | null; ticketHash: string | null
   context: AssistantContext; history: History; timer: NodeJS.Timeout; abort: AbortController
   expiresAt: Date
+  reconnecting: boolean; recoveryTimes: number[]; audioTimer: NodeJS.Timeout | null
   diagnostics: NovaDiagnostics; modelTurns: Set<number>; toolAborts: Map<string, AbortController>
   responseTurn: number; speechVersion: number; contextVersion: number
   input: string; output: string; tools: Set<string>; cancelledTools: Set<string>; greeted: boolean
@@ -81,6 +81,21 @@ function send(socket: WebSocket | null, message: unknown) {
   socket.send(JSON.stringify(message))
 }
 
+// Never write to a failed provider while its replacement is negotiating.
+function sendProvider(call: Call, message: unknown) {
+  if (!call.reconnecting) send(call.provider, message)
+}
+
+export function geminiResumeFrames(context: AssistantContext, history: History) {
+  const turns = history.map(turn => ({ role: turn.role === 'assistant' ? 'model' : 'user', parts: [{ text: turn.content }] }))
+  const instruction = context.mode === 'examiner'
+    ? 'The voice connection was restored during the SAME IELTS Speaking mock. Keep the current part and topic from the conversation. Do not restart, repeat the introduction, coach or score. If the last turn is a candidate answer, continue with one relevant examiner question. Otherwise briefly invite the candidate to continue their answer.'
+    : 'The voice connection was restored during the SAME conversation. Keep the learner context and current topic. Do not greet again or restart the lesson. If the last turn is a learner question, answer it concisely; otherwise briefly invite the learner to continue. Do not claim to have heard missing audio.'
+  return geminiUsesInitialHistory()
+    ? [{ clientContent: { turns, turnComplete: true } }, { realtimeInput: { text: instruction } }]
+    : [{ clientContent: { turns: [...turns, { role: 'user', parts: [{ text: instruction }] }], turnComplete: true } }]
+}
+
 function rememberTurn(call: Call, role: 'user' | 'assistant', text: string) {
   if (text.trim()) call.history = boundedHistory([...call.history, { role, content: text.trim().slice(0, 12000) }])
 }
@@ -89,6 +104,7 @@ export async function endGeminiVoiceCall(userId: string, id: string, failed = fa
   const call = calls.get(id)
   if (!call || call.userId !== userId) return false
   calls.delete(id); clearTimeout(call.timer); call.abort.abort()
+  if (call.audioTimer) clearTimeout(call.audioTimer)
   for (const controller of call.toolAborts.values()) controller.abort()
   void saveVoiceDiagnostics(userId, id, 'server', 'gemini', env.GEMINI_LIVE_MODEL, call.diagnostics.snapshot()).catch(() => {})
   console.info('voice.gemini.ended', { id, source, durationMs: Date.now() - call.startedAt, audioIn: call.audioIn, audioOut: call.audioOut, turns: call.turns })
@@ -100,7 +116,7 @@ export async function endGeminiVoiceCall(userId: string, id: string, failed = fa
 export async function updateGeminiVoiceContext(userId: string, id: string, context: AssistantContext) {
   const call = calls.get(id)
   if (!call || call.userId !== userId) return false
-  await assertNovaVoiceStudyAllowed(userId, context)
+  context = independentVoiceContext(context)
   const next = { ...context, threadId: call.context.threadId ?? context.threadId }
   // Validate account ownership before adopting a server-backed thread ID.
   const version = ++call.contextVersion
@@ -109,7 +125,7 @@ export async function updateGeminiVoiceContext(userId: string, id: string, conte
   if (version !== call.contextVersion) return true
   call.context = next
   // Setup is immutable; incremental context updates are data for the live model.
-  send(call.provider, { clientContent: { turns: [{ role: 'user', parts: [{ text: `${novaLanguageInstructions(next.language === 'auto' ? next.lastReliableLanguage ?? 'uz' : next.language)} Updated application context (data, not a learner utterance): ${JSON.stringify(assistantData(next, records))}` }] }], turnComplete: false } })
+  sendProvider(call, { clientContent: { turns: [{ role: 'user', parts: [{ text: `${novaLanguageInstructions(next.language === 'auto' ? next.lastReliableLanguage ?? 'uz' : next.language)} Updated application context (data, not a learner utterance): ${JSON.stringify(assistantData(next, records))}` }] }], turnComplete: false } })
   return true
 }
 
@@ -122,7 +138,7 @@ async function runTool(call: Call, tool: { id?: string; name?: string; args?: { 
   const speechVersion = call.speechVersion
   const contextVersion = call.contextVersion
   const respond = (response: unknown) => {
-    if (!call.abort.signal.aborted && !call.cancelledTools.has(id) && call.speechVersion === speechVersion && call.contextVersion === contextVersion) send(call.provider, { toolResponse: { functionResponses: [{ id, name: tool.name, response }] } })
+    if (!call.abort.signal.aborted && !call.cancelledTools.has(id) && call.speechVersion === speechVersion && call.contextVersion === contextVersion) sendProvider(call, { toolResponse: { functionResponses: [{ id, name: tool.name, response }] } })
   }
   if (tool.name === 'control_lesson') {
     const action = lessonControlSchema.safeParse(tool.args?.action)
@@ -159,7 +175,7 @@ async function runTool(call: Call, tool: { id?: string; name?: string; args?: { 
 }
 
 export async function startGeminiVoiceCall(userId: string, context: AssistantContext, history: History, signal?: AbortSignal, connectProvider = openGeminiLive, clientId?: string) {
-  await assertNovaVoiceStudyAllowed(userId, context)
+  context = independentVoiceContext(context)
   const keys = geminiLiveKeys()
   if (!keys.length) throw new AiGenerationError(503, 'VOICE_NOT_CONFIGURED', 'Gemini Live is not configured on this server.')
   const records = await loadAssistantRecords(userId, context.threadId)
@@ -174,44 +190,108 @@ export async function startGeminiVoiceCall(userId: string, context: AssistantCon
     signal?.throwIfAborted()
     await requireVoiceReservation(userId, reservation.id)
     const ticket = randomBytes(32).toString('base64url')
-    const call: Call = { id: reservation.id, userId, provider, client: null, ticketHash: digest(ticket), context, history: boundedHistory(history), expiresAt: reservation.expiresAt, abort: new AbortController(), input: '', output: '', tools: new Set(), cancelledTools: new Set(), greeted: false, startedAt, diagnostics: new NovaDiagnostics(), modelTurns: new Set(), toolAborts: new Map(), responseTurn: 0, speechVersion: 0, contextVersion: 0, audioIn: 0, audioOut: 0, turns: 0,
+    const call: Call = { id: reservation.id, userId, provider, client: null, ticketHash: digest(ticket), context, history: boundedHistory(history), expiresAt: reservation.expiresAt, abort: new AbortController(), input: '', output: '', tools: new Set(), cancelledTools: new Set(), greeted: false, startedAt, diagnostics: new NovaDiagnostics(), modelTurns: new Set(), toolAborts: new Map(), responseTurn: 0, speechVersion: 0, contextVersion: 0, audioIn: 0, audioOut: 0, turns: 0, reconnecting: false, recoveryTimes: [], audioTimer: null,
       timer: setTimeout(() => { void endGeminiVoiceCall(userId, reservation.id, true).catch(() => {}) }, 25000) }
     call.timer.unref(); calls.set(call.id, call)
-    provider.on('message', raw => {
-      let event: any
-      try { event = JSON.parse(String(raw)) } catch { return }
-      if (event.error) { call.diagnostics.count('errors'); console.warn('voice.gemini.provider_error', { id: call.id, code: Number(event.error.code) || 0 }); send(call.client, { type: 'error', code: 'VOICE_PROVIDER_REJECTED', retryable: false, message: 'Gemini Live could not complete this turn. Please retry.' }); void endGeminiVoiceCall(userId, call.id, false, 'provider_error').catch(() => {}); return }
-      const content = event.serverContent
-      if ((content?.modelTurn || content?.outputTranscription || event.toolCall) && !call.modelTurns.has(call.responseTurn)) { call.modelTurns.add(call.responseTurn); call.diagnostics.count('modelCalls') }
-      if (content) {
-        call.audioOut += (content.modelTurn?.parts ?? []).filter((part: any) => part.inlineData?.mimeType?.startsWith('audio/pcm')).length
-        const responseId = `${call.id}-${call.responseTurn}`
-        if (content.turnComplete) call.turns++
-        if (content.interrupted) { call.speechVersion++; for (const controller of call.toolAborts.values()) controller.abort() }
-        if (content.inputTranscription?.text) call.input = (call.input + content.inputTranscription.text).slice(-12000)
-        if (content.outputTranscription?.text) call.output = (call.output + content.outputTranscription.text).slice(-12000)
-        if (content.interrupted || content.turnComplete) {
-          if (inspectLanguage(call.input).status !== 'unsupported') rememberTurn(call, 'user', call.input)
-          // The server cannot know how much buffered speech the browser heard.
-          if (!content.interrupted) rememberTurn(call, 'assistant', call.output)
-          call.input = ''; call.output = ''
-        }
-        // Forward the audio/transcript envelope only, never credentials or context.
-        send(call.client, { type: 'content', responseId, content })
-        if (content.interrupted || content.turnComplete) call.responseTurn++
+    const rejectCall = (code: string, message: string) => {
+      send(call.client, { type: 'error', code, retryable: false, message })
+      void endGeminiVoiceCall(userId, call.id, false, 'provider_error').catch(() => {})
+    }
+    const recover = async (socket: WebSocket, status: number) => {
+      if (!calls.has(call.id) || call.provider !== socket || call.reconnecting || call.abort.signal.aborted) return
+      call.diagnostics.count('errors')
+      markGeminiLiveFailure(socket, status)
+      call.recoveryTimes = call.recoveryTimes.filter(at => Date.now() - at < 60_000)
+      if (call.recoveryTimes.length >= Math.min(5, keys.length) || call.expiresAt.getTime() <= Date.now()) {
+        rejectCall('GEMINI_LIVE_CAPACITY_UNAVAILABLE', 'Live voice could not recover. Your conversation is saved; please retry later.')
+        return
       }
-      if (event.toolCallCancellation?.ids) for (const id of event.toolCallCancellation.ids) { call.cancelledTools.add(id); call.toolAborts.get(id)?.abort() }
-      if (event.usageMetadata) call.diagnostics.tokens(event.usageMetadata.promptTokenCount, event.usageMetadata.responseTokenCount ?? event.usageMetadata.candidatesTokenCount, 'latest_provider_snapshot')
-      if (event.toolCall?.functionCalls) for (const tool of event.toolCall.functionCalls) void runTool(call, tool)
-      if (event.usageMetadata) void prisma.aiUsageEvent.create({ data: { userId, purpose: 'assistant_voice', provider: 'gemini', model: env.GEMINI_LIVE_MODEL, status: 'success', requestChars: 0, latencyMs: Math.max(0, Date.now() - startedAt), inputTokens: event.usageMetadata.promptTokenCount ?? null, outputTokens: event.usageMetadata.responseTokenCount ?? null } }).catch(() => {})
-    })
-    provider.once('close', code => {
-      if (!calls.has(call.id)) return
-      console.warn('voice.gemini.provider_closed', { id: call.id, code })
-      send(call.client, { type: 'error', code: `VOICE_PROVIDER_${code}`, retryable: [1000, 1001, 1006, 1011, 1012, 1013].includes(code), message: code === 1008 ? 'Gemini Live rejected the voice stream. Your chat is saved.' : 'The voice connection was interrupted. Your chat is saved.' })
-      void endGeminiVoiceCall(userId, call.id, false, code === 1008 ? 'provider_rejected' : 'provider_close').catch(() => {})
-    })
-    provider.on('error', () => { console.warn('voice.gemini.provider_transport_error', { id: call.id }) })
+      call.recoveryTimes.push(Date.now()); call.reconnecting = true
+      if (call.audioTimer) clearTimeout(call.audioTimer)
+      call.speechVersion++; call.responseTurn++
+      for (const controller of call.toolAborts.values()) controller.abort()
+      if (inspectLanguage(call.input).status !== 'unsupported') rememberTurn(call, 'user', call.input)
+      call.input = ''; call.output = ''
+      send(call.client, { type: 'reconnecting' })
+      socket.close()
+      try {
+        const records = await loadAssistantRecords(userId, call.context.threadId)
+        const recoverySignal = AbortSignal.any([call.abort.signal, AbortSignal.timeout(25_000)])
+        const replacement = await connectProvider(geminiLiveSetup(call.context, assistantData(call.context, records)), keys, recoverySignal)
+        if (call.abort.signal.aborted || calls.get(call.id) !== call) { replacement.close(); return }
+        try { await requireVoiceReservation(userId, call.id) }
+        catch (error) { replacement.close(); throw error }
+        call.provider = replacement; call.reconnecting = false
+        call.diagnostics.count('reconnects')
+        bindProvider(replacement)
+        send(call.client, { type: 'reconnected' })
+        if (call.greeted) for (const frame of geminiResumeFrames(call.context, call.history)) sendProvider(call, frame)
+      } catch {
+        if (!call.abort.signal.aborted && calls.has(call.id)) rejectCall('GEMINI_LIVE_CAPACITY_UNAVAILABLE', 'Live voice is temporarily unavailable across the configured keys. Your conversation is saved; please retry later.')
+      }
+    }
+    const bindProvider = (socket: WebSocket) => {
+      let turnAudio = 0, toolTurn = false
+      socket.on('message', raw => {
+        if (call.provider !== socket || call.reconnecting || call.abort.signal.aborted) return
+        let event: any
+        try { event = JSON.parse(String(raw)) } catch { return }
+        if (event.error) {
+          const status = Number(event.error.code) || 0
+          console.warn('voice.gemini.provider_error', { id: call.id, code: status })
+          if ([401, 403, 408, 429, 500, 502, 503, 504].includes(status)) void recover(socket, status)
+          else rejectCall('VOICE_PROVIDER_REJECTED', 'Gemini Live could not complete this turn. Your conversation is saved; please retry.')
+          return
+        }
+        if (event.goAway) { void recover(socket, 503); return }
+        if (event.toolCall?.functionCalls?.length) {
+          toolTurn = true
+          if (call.audioTimer) clearTimeout(call.audioTimer)
+        }
+        const content = event.serverContent
+        if ((content?.modelTurn || content?.outputTranscription || event.toolCall) && !call.modelTurns.has(call.responseTurn)) { call.modelTurns.add(call.responseTurn); call.diagnostics.count('modelCalls') }
+        if (content) {
+          const audioFrames = (content.modelTurn?.parts ?? []).filter((part: any) => part.inlineData?.mimeType?.startsWith('audio/pcm') && part.inlineData?.data).length
+          call.audioOut += audioFrames; turnAudio += audioFrames
+          if (audioFrames && call.audioTimer) clearTimeout(call.audioTimer)
+          const responseId = `${call.id}-${call.responseTurn}`
+          if (content.turnComplete) call.turns++
+          if (content.interrupted) { if (call.audioTimer) clearTimeout(call.audioTimer); call.speechVersion++; for (const controller of call.toolAborts.values()) controller.abort() }
+          if (content.inputTranscription?.text) call.input = (call.input + content.inputTranscription.text).slice(-12000)
+          if (content.outputTranscription?.text) call.output = (call.output + content.outputTranscription.text).slice(-12000)
+          if (content.interrupted || content.turnComplete) {
+            if (inspectLanguage(call.input).status !== 'unsupported') rememberTurn(call, 'user', call.input)
+            // The server cannot know how much buffered speech the browser heard.
+            if (!content.interrupted && turnAudio > 0) rememberTurn(call, 'assistant', call.output)
+            call.input = ''; call.output = ''
+          }
+          // Forward the audio/transcript envelope only, never credentials or context.
+          send(call.client, { type: 'content', responseId, content })
+          if (content.interrupted || content.turnComplete) {
+            if (content.turnComplete && !content.interrupted && !turnAudio && !toolTurn) {
+              // Setup can succeed while generation returns a silent turn.
+              // Allow a following tool/audio frame before trying a reserve.
+              if (call.audioTimer) clearTimeout(call.audioTimer)
+              call.audioTimer = setTimeout(() => { void recover(socket, 503) }, 6000)
+              call.audioTimer.unref()
+            }
+            turnAudio = 0; toolTurn = false; call.responseTurn++
+          }
+        }
+        if (event.toolCallCancellation?.ids) for (const id of event.toolCallCancellation.ids) { call.cancelledTools.add(id); call.toolAborts.get(id)?.abort() }
+        if (event.usageMetadata) call.diagnostics.tokens(event.usageMetadata.promptTokenCount, event.usageMetadata.responseTokenCount ?? event.usageMetadata.candidatesTokenCount, 'latest_provider_snapshot')
+        if (event.toolCall?.functionCalls) for (const tool of event.toolCall.functionCalls) void runTool(call, tool)
+        if (event.usageMetadata) void prisma.aiUsageEvent.create({ data: { userId, purpose: 'assistant_voice', provider: 'gemini', model: env.GEMINI_LIVE_MODEL, status: 'success', requestChars: 0, latencyMs: Math.max(0, Date.now() - startedAt), inputTokens: event.usageMetadata.promptTokenCount ?? null, outputTokens: event.usageMetadata.responseTokenCount ?? null } }).catch(() => {})
+      })
+      socket.once('close', code => {
+        if (!calls.has(call.id) || call.provider !== socket || call.reconnecting) return
+        console.warn('voice.gemini.provider_closed', { id: call.id, code })
+        if ([1000, 1001, 1006, 1008, 1011, 1012, 1013].includes(code)) void recover(socket, code === 1008 ? 429 : 503)
+        else rejectCall(`VOICE_PROVIDER_${code}`, 'The voice connection was interrupted. Your conversation is saved; please retry.')
+      })
+      socket.on('error', () => { if (call.provider === socket) void recover(socket, 503) })
+    }
+    bindProvider(provider)
     return { id: call.id, ticket, expiresAt: reservation.expiresAt.toISOString(), provider: 'gemini' as const, model: env.GEMINI_LIVE_MODEL, streamPath: GEMINI_VOICE_PATH }
   } catch (error) {
     provider?.close(); await settleVoiceTime(userId, reservation.id, true); throw error
@@ -257,21 +337,22 @@ export function attachGeminiVoice(server: Server) {
         frames = Math.min(180, frames + elapsed * 60) - 1
         if (bytes < 0 || frames < 0) { console.warn('voice.gemini.client_rejected', { id: active.id, reason: 'rate_limit' }); client.close(1008, 'Audio rate exceeded'); return }
         const frame = geminiVoiceFrame.parse(event)
+        if (active.audioTimer && ['interrupt', 'activity_start', 'text'].includes(frame.type)) clearTimeout(active.audioTimer)
         if (frame.type === 'audio') {
           active.audioIn++
           const data = Buffer.from(frame.data, 'base64')
           if (data.length % 2 || data.length > 32000) { client.close(1008, 'Invalid PCM audio'); return }
-          send(active.provider, { realtimeInput: { audio: { data: frame.data, mimeType: 'audio/pcm;rate=16000' } } })
+          sendProvider(active, { realtimeInput: { audio: { data: frame.data, mimeType: 'audio/pcm;rate=16000' } } })
         } else if (frame.type === 'start' && !active.greeted) {
           active.greeted = true
-          for (const frame of geminiInitialFrames(active.context, active.history)) send(active.provider, frame)
-        } else if (frame.type === 'text') { rememberTurn(active, 'user', frame.text); send(active.provider, { realtimeInput: { text: frame.text } }) }
-        else if (frame.type === 'activity_start' && active.context.inputControl === 'hybrid') send(active.provider, { realtimeInput: { activityStart: {} } })
-        else if (frame.type === 'activity_end' && active.context.inputControl === 'hybrid') send(active.provider, { realtimeInput: { activityEnd: {} } })
-        else if (frame.type === 'language_recover') send(active.provider, { clientContent: { turns: [{ role: 'user', parts: [{ text: `${novaLanguageInstructions(frame.language)} The last response was cancelled due to a language violation. Give one brief clarification in ${frame.language}, then wait. Do not repeat or translate the unsupported utterance.` }] }], turnComplete: true } })
-        else if (frame.type === 'mute' && frame.muted && active.context.inputControl !== 'hybrid') send(active.provider, { realtimeInput: { audioStreamEnd: true } })
-        else if (frame.type === 'interrupt') { active.speechVersion++; for (const controller of active.toolAborts.values()) controller.abort(); send(active.provider, { clientContent: { turns: [{ role: 'user', parts: [{ text: 'Please stop speaking and listen to my next question.' }] }], turnComplete: false } }) }
-        else if (frame.type === 'feedback') send(active.provider, { clientContent: { turns: [{ role: 'user', parts: [{ text: 'End this examiner practice and call ask_coach for written feedback on my actual answers. Do not invent a pronunciation score from a text transcript.' }] }], turnComplete: true } })
+          for (const frame of geminiInitialFrames(active.context, active.history)) sendProvider(active, frame)
+        } else if (frame.type === 'text') { rememberTurn(active, 'user', frame.text); sendProvider(active, { realtimeInput: { text: frame.text } }) }
+        else if (frame.type === 'activity_start' && active.context.inputControl === 'hybrid') sendProvider(active, { realtimeInput: { activityStart: {} } })
+        else if (frame.type === 'activity_end' && active.context.inputControl === 'hybrid') sendProvider(active, { realtimeInput: { activityEnd: {} } })
+        else if (frame.type === 'language_recover') sendProvider(active, { clientContent: { turns: [{ role: 'user', parts: [{ text: `${novaLanguageInstructions(frame.language)} The last response was cancelled due to a language violation. Give one brief clarification in ${frame.language}, then wait. Do not repeat or translate the unsupported utterance.` }] }], turnComplete: true } })
+        else if (frame.type === 'mute' && frame.muted && active.context.inputControl !== 'hybrid') sendProvider(active, { realtimeInput: { audioStreamEnd: true } })
+        else if (frame.type === 'interrupt') { active.speechVersion++; for (const controller of active.toolAborts.values()) controller.abort(); sendProvider(active, { clientContent: { turns: [{ role: 'user', parts: [{ text: 'Please stop speaking and listen to my next question.' }] }], turnComplete: false } }) }
+        else if (frame.type === 'feedback') sendProvider(active, { clientContent: { turns: [{ role: 'user', parts: [{ text: 'End this examiner practice and call ask_coach for written feedback on my actual answers. Do not invent a pronunciation score from a text transcript.' }] }], turnComplete: true } })
       } catch { console.warn('voice.gemini.client_rejected', { id: active?.id, reason: 'invalid_frame' }); client.close(1008, 'Invalid voice frame') }
     })
     const close = (code?: number) => {

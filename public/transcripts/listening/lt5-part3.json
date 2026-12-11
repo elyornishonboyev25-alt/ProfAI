@@ -1,0 +1,344 @@
+{
+  "sectionId": "lt5-part3",
+  "title": "Presentation about John Chapman",
+  "audioUrl": "/audio/ielts-listening/listening-full-test-5.mp3",
+  "audioSha256": "49cb4c543db9776dcc84d4b80ce83c8de181f231edaa0c4b9a85c323142b6b1d",
+  "source": {
+    "label": "IELTS Trainer · Test 6 · printed audioscript and original recording checked",
+    "url": "https://www.ircambridge.com/books/Cambridge-English-IELTS-Trainer.pdf#page=229"
+  },
+  "status": "verified",
+  "turns": [
+    {
+      "speaker": "Tutor",
+      "text": "Well, Anita and Lee. That was an interesting presentation you made about John Chapman. There are a few points I'd like to run through before you write it up. One thing which you didn't explain was why you decided to do a presentation on this man who spread apple varieties across the US?",
+      "evidence": []
+    },
+    {
+      "speaker": "Anita",
+      "text": "Well, ages ago, we were chatting about stuff we'd read as children, and I told Lee the Johnny Appleseed story - I had these American story books when I was small. Then when we were looking into the area of domesticated species of plants for our presentation, we realised that the introduction of the apple with the settlers in the US would be a good case study ...",
+      "evidence": [
+        {
+          "start": 168,
+          "end": 360,
+          "quote": "when we were looking into the area of domesticated species of plants for our presentation, we realised that the introduction of the apple with the settlers in the US would be a good case study",
+          "questionIds": [
+            "lt5-q21"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Lee",
+      "text": "And I remembered Chapman, so we looked up the real guy behind the legend.",
+      "evidence": []
+    },
+    {
+      "speaker": "Tutor",
+      "text": "Right. I think that would have made a good intro.",
+      "evidence": []
+    },
+    {
+      "speaker": "Anita",
+      "text": "I thought it was too personal.",
+      "evidence": []
+    },
+    {
+      "speaker": "Tutor",
+      "text": "Just a couple of minutes would have drawn your listeners in. Anyway. Now a more serious point. You didn't mention the sources of some of your information.",
+      "evidence": []
+    },
+    {
+      "speaker": "Lee",
+      "text": "We used some books and journal articles and did an internet search and found some good sites.",
+      "evidence": []
+    },
+    {
+      "speaker": "Anita",
+      "text": "We've put them on the back of the handout we gave everyone at the end.",
+      "evidence": [
+        {
+          "start": 0,
+          "end": 70,
+          "quote": "We've put them on the back of the handout we gave everyone at the end.",
+          "questionIds": [
+            "lt5-q22"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Tutor",
+      "text": "Ah, let me see. Oh, here it is. Johnny Appleseed: Man and Myth, 1967. Well, the thing is, you really have to make this explicit when you talk. And anything you show, data you project from your laptop, etc., you must have the source on it.",
+      "evidence": []
+    },
+    {
+      "speaker": "Anita",
+      "text": "Right, OK.",
+      "evidence": []
+    },
+    {
+      "speaker": "Tutor",
+      "text": "At least you have got it all documented. I was a bit concerned about that.",
+      "evidence": []
+    },
+    {
+      "speaker": "Anita",
+      "text": "Sorry.",
+      "evidence": []
+    },
+    {
+      "speaker": "Tutor",
+      "text": "Anyway. Now, the content of your talk. What your listeners wanted to understand was whether there were apples in the US before the Europeans started to live there. You told us the early settlers had brought young apple trees but that few of them had thrived because the climate was harsh, but what about native species? I don't think you were very clear about species already there.",
+      "evidence": [
+        {
+          "start": 320,
+          "end": 382,
+          "quote": "I don't think you were very clear about species already there.",
+          "questionIds": [
+            "lt5-q23"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Lee",
+      "text": "Um, according to what I've read, there were some crab apples, but that was all. Everything that people now think of as traditional American apples, were species that the Europeans either introduced or bred by chance.",
+      "evidence": []
+    },
+    {
+      "speaker": "Anita",
+      "text": "Because they tended to sow seeds rather than use grafting.",
+      "evidence": []
+    },
+    {
+      "speaker": "Tutor",
+      "text": "Yes, quite. But what to me was fascinating - and I saw most members of your audience start to take notes - was when you discussed how the apple genes spread via the Silk Route into Europe from the wild apple woods of Kazakhstan.",
+      "evidence": [
+        {
+          "start": 111,
+          "end": 227,
+          "quote": "when you discussed how the apple genes spread via the Silk Route into Europe from the wild apple woods of Kazakhstan",
+          "questionIds": [
+            "lt5-q24"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Lee",
+      "text": "Yes, well, I'd like to have said more about the development of grafting in ancient China, as a way of producing predictable varieties. It was so early in history!",
+      "evidence": []
+    },
+    {
+      "speaker": "Tutor",
+      "text": "But it's the natural development of the original wild apple into new species that people wanted more about. Which says a lot for your presentation. You enthused your audience! So, now we need to discuss the form your follow-up work will take. Are you going to produce a paper? Or are you thinking of putting it all up on the department website?",
+      "evidence": []
+    },
+    {
+      "speaker": "Anita",
+      "text": "Um, I felt we could do both. And we could do a poster of some of the data. But Lee wasn't sure.",
+      "evidence": []
+    },
+    {
+      "speaker": "Lee",
+      "text": "No, I think it would be enough to use the website. We can offer a link to our email for queries. That would save time and trees!",
+      "evidence": [
+        {
+          "start": 12,
+          "end": 49,
+          "quote": "it would be enough to use the website",
+          "questionIds": [
+            "lt5-q25"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Tutor",
+      "text": "I think Lee's right. A poster would be nice, but it'd take too much time.",
+      "evidence": [
+        {
+          "start": 0,
+          "end": 20,
+          "quote": "I think Lee's right.",
+          "questionIds": [
+            "lt5-q25"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Anita",
+      "text": "OK.",
+      "evidence": []
+    },
+    {
+      "speaker": "Tutor",
+      "text": "Now I just want to give you a few pointers about the techniques of your presentation. Mostly it was good, but there are a few things you need to bear in mind next time you do one. You both managed the hardware, I mean the projector and things, very well indeed, which is always a great help.",
+      "evidence": [
+        {
+          "start": 180,
+          "end": 260,
+          "quote": "You both managed the hardware, I mean the projector and things, very well indeed",
+          "questionIds": [
+            "lt5-q26"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Anita",
+      "text": "Good.",
+      "evidence": []
+    },
+    {
+      "speaker": "Lee",
+      "text": "Thanks.",
+      "evidence": []
+    },
+    {
+      "speaker": "Tutor",
+      "text": "You'd obviously checked it out carefully.",
+      "evidence": []
+    },
+    {
+      "speaker": "Lee",
+      "text": "Yes. But unfortunately we hadn't finished our maps when we did the practice on my computer at home, that's why there were some the wrong way up.",
+      "evidence": []
+    },
+    {
+      "speaker": "Anita",
+      "text": "We didn't realise the software on the laptop was a bit different from the one I have.",
+      "evidence": [
+        {
+          "start": 0,
+          "end": 85,
+          "quote": "We didn't realise the software on the laptop was a bit different from the one I have.",
+          "questionIds": [
+            "lt5-q27"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Tutor",
+      "text": "But you sorted out the problem very quickly and didn't let it fluster you, so it wasn't a big problem. We could all read the map when we needed to.",
+      "evidence": [
+        {
+          "start": 4,
+          "end": 43,
+          "quote": "you sorted out the problem very quickly",
+          "questionIds": [
+            "lt5-q27"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Anita",
+      "text": "So it was OK, but we could have done better, we realise.",
+      "evidence": []
+    },
+    {
+      "speaker": "Tutor",
+      "text": "Mm. There was a bit at the end where I felt something didn't go as you'd planned - am I right?",
+      "evidence": []
+    },
+    {
+      "speaker": "Lee",
+      "text": "We had a few maps which we ended up leaving out, because we needed to get on to our conclusions.",
+      "evidence": []
+    },
+    {
+      "speaker": "Anita",
+      "text": "Yes, it took longer to explain the technical aspects of grafting than we'd expected.",
+      "evidence": []
+    },
+    {
+      "speaker": "Lee",
+      "text": "So sticking to the time limit for each part of our presentation is something we didn't manage at all. Which means we've definitely got to improve before we do another one.",
+      "evidence": [
+        {
+          "start": 3,
+          "end": 100,
+          "quote": "sticking to the time limit for each part of our presentation is something we didn't manage at all",
+          "questionIds": [
+            "lt5-q28"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Anita",
+      "text": "Yes.",
+      "evidence": []
+    },
+    {
+      "speaker": "Tutor",
+      "text": "Apart from that, well, the handout was perfectly adequate for a seminar like this, it gave all the key information, and of course, now I realise the sources are listed at the back. But you need to do those references in the correct format, as footnotes in future.",
+      "evidence": [
+        {
+          "start": 23,
+          "end": 57,
+          "quote": "the handout was perfectly adequate",
+          "questionIds": [
+            "lt5-q29"
+          ]
+        },
+        {
+          "start": 185,
+          "end": 238,
+          "quote": "you need to do those references in the correct format",
+          "questionIds": [
+            "lt5-q29"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Anita",
+      "text": "OK.",
+      "evidence": []
+    },
+    {
+      "speaker": "Lee",
+      "text": "Yes, sorry, we will.",
+      "evidence": []
+    },
+    {
+      "speaker": "Tutor",
+      "text": "And finally, other students will be presenting projects later in the course. I shall be reminding them how well you both spoke and that no one had any problem hearing or understanding either of you. In that respect your talk was a model that the others can follow.",
+      "evidence": [
+        {
+          "start": 136,
+          "end": 197,
+          "quote": "no one had any problem hearing or understanding either of you",
+          "questionIds": [
+            "lt5-q30"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Lee",
+      "text": "Oh, thank you.",
+      "evidence": []
+    },
+    {
+      "speaker": "Anita",
+      "text": "Yes, thanks very much. This feedback has been very helpful.",
+      "evidence": []
+    },
+    {
+      "speaker": "Tutor",
+      "text": "Well done, both of you. See you in a fortnight.",
+      "evidence": []
+    },
+    {
+      "speaker": "Anita and Lee",
+      "text": "Bye. Thanks.",
+      "evidence": []
+    }
+  ]
+}

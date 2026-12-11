@@ -204,7 +204,7 @@ const part4: Section = {
       { kind: 'note', segments: ["Present: No direct link between early influences and child's ", { blank: 36, width: 'lg' }] },
       { kind: 'subhead', text: 'Major Influences' },
       { kind: 'note', segments: ['Past: Influence of Piaget. Young children were believed to be ', { blank: 37, width: 'lg' }] },
-      { kind: 'text', text: 'Present: Influence of Harriet Reingold: Examples show that children are aware of other people.' },
+      { kind: 'text', text: 'Present: Influence of Harriet Rheingold: Examples show that children are aware of other people.' },
       { kind: 'subhead', text: 'Cultural Factors' },
       { kind: 'note', segments: ['Past: Psychologists did not take culture into account. Example: importance of ', { blank: 38, width: 'lg' }, ' for babies.'] },
       { kind: 'note', segments: ['Present: Guatemalan study — babies are kept in the ', { blank: 39, width: 'lg' }, ' for first year. No effect on later development.'] },

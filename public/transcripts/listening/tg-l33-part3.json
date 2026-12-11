@@ -1,0 +1,291 @@
+{
+  "sectionId": "tg-l33-part3",
+  "title": "Scandinavian Studies",
+  "audioUrl": "https://audio.jukehost.co.uk/01a128f2-a1a3-70fc-8fca-4b93eb2c8dda",
+  "audioSha256": "a7ffb25f004ebcd0d8f2d72d4ec79773a98cc0c78e15bd8556ba2c7e380a2ef6",
+  "source": {
+    "label": "Cambridge IELTS 12 · Test 6 · audioscript checked against the original recording",
+    "url": "https://ieltsvault.com/resources/listening/tests/cambridge-ielts-12-listening-test-2"
+  },
+  "status": "verified",
+  "turns": [
+    {
+      "speaker": "Beth",
+      "text": "Oh good morning. You must be James. I’m Beth Cartwright - please call me Beth.",
+      "evidence": []
+    },
+    {
+      "speaker": "James",
+      "text": "Thank you.",
+      "evidence": []
+    },
+    {
+      "speaker": "Beth",
+      "text": "Now as this is your first tutorial since you started on the Scandinavian Studies course, I’d like to find out something about you. Why did you decide to take this course?",
+      "evidence": []
+    },
+    {
+      "speaker": "James",
+      "text": "Well, my mother is Danish, and although we always lived in England, she used to talk about her home a lot, and that made me want to visit Denmark. We hardly ever did, though - my mother usually went on her own. But whenever her relations or friends were in England they always came to see us.",
+      "evidence": [
+        {
+          "start": 215,
+          "end": 291,
+          "quote": "whenever her relations or friends were in England they always came to see us",
+          "questionIds": [
+            "tg-l33-q21"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Beth",
+      "text": "I see. So I assume you already speak Danish, one of the languages you’ll be studying.",
+      "evidence": []
+    },
+    {
+      "speaker": "James",
+      "text": "I can get by when I talk to people, though I’m not terribly accurate.",
+      "evidence": []
+    },
+    {
+      "speaker": "Beth",
+      "text": "Now you probably know that you’ll spend the third year of the course abroad. Have you had any thoughts about that?",
+      "evidence": []
+    },
+    {
+      "speaker": "James",
+      "text": "I’m really looking forward to it. And although Denmark seems the obvious place to go, because of my family connections, I’d love to spend the time in Iceland.",
+      "evidence": []
+    },
+    {
+      "speaker": "Beth",
+      "text": "Oh, I’m sure it can be arranged. Do you have any plans for when you graduate? A lot of students go on to take a master’s degree.",
+      "evidence": []
+    },
+    {
+      "speaker": "James",
+      "text": "I think the four years of the undergraduate course will be enough for me. I’m interested in journalism, and I quite like the idea of moving to Scandinavia and writing for magazines. I’d find that more creative than translating, which I suppose most graduates do.",
+      "evidence": [
+        {
+          "start": 74,
+          "end": 181,
+          "quote": "I’m interested in journalism, and I quite like the idea of moving to Scandinavia and writing for magazines.",
+          "questionIds": [
+            "tg-l33-q22"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Beth",
+      "text": "OK. Now how are you finding the courses you’re taking this term, James?",
+      "evidence": []
+    },
+    {
+      "speaker": "James",
+      "text": "Well, I’m really enjoying the one on Swedish cinema.",
+      "evidence": []
+    },
+    {
+      "speaker": "Beth",
+      "text": "That’ll continue next term, but the one on Scandinavian literature that’s running at the moment will be replaced by more specialised courses. Oh, and by the way, if you’re interested in watching Danish television programmes - there’s going to be a course on that the term after next.",
+      "evidence": [
+        {
+          "start": 32,
+          "end": 140,
+          "quote": "the one on Scandinavian literature that’s running at the moment will be replaced by more specialised courses",
+          "questionIds": [
+            "tg-l33-q23"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "James",
+      "text": "That sounds good.",
+      "evidence": []
+    },
+    {
+      "speaker": "Beth",
+      "text": "Have you started thinking about the literature paper that you have to write in the next few weeks?",
+      "evidence": []
+    },
+    {
+      "speaker": "James",
+      "text": "Yes, my first choice would be to do something on the Icelandic sagas.",
+      "evidence": []
+    },
+    {
+      "speaker": "Beth",
+      "text": "Hmm. The trouble with that is that a lot of people choose that topic, and it can be difficult to get hold of the books you’ll need. Why not leave that for another time?",
+      "evidence": []
+    },
+    {
+      "speaker": "James",
+      "text": "Right.",
+      "evidence": []
+    },
+    {
+      "speaker": "Beth",
+      "text": "You might find modern novels or 19th century playwrights interesting.",
+      "evidence": [
+        {
+          "start": 0,
+          "end": 69,
+          "quote": "You might find modern novels or 19th century playwrights interesting.",
+          "questionIds": [
+            "tg-l33-q24"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "James",
+      "text": "I’ve read or seen several plays in translation, so that would be a good idea.",
+      "evidence": [
+        {
+          "start": 0,
+          "end": 77,
+          "quote": "I’ve read or seen several plays in translation, so that would be a good idea.",
+          "questionIds": [
+            "tg-l33-q24"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Beth",
+      "text": "Fine. I’ll put you down for that topic.",
+      "evidence": []
+    },
+    {
+      "speaker": "James",
+      "text": "Right. So what would you advise me to aim at in the paper?",
+      "evidence": []
+    },
+    {
+      "speaker": "Beth",
+      "text": "First I suggest you avoid taking one writer and going into a great deal of detail. That approach certainly has its place, but I think you first need to get an understanding of the literature in the context of the society in which it was produced - who it was written for, how it was published, and so on. I also think that’s more fruitful than placing it within the history of the genre.",
+      "evidence": [
+        {
+          "start": 152,
+          "end": 245,
+          "quote": "get an understanding of the literature in the context of the society in which it was produced",
+          "questionIds": [
+            "tg-l33-q25"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "James",
+      "text": "OK, that sounds reasonable.",
+      "evidence": []
+    },
+    {
+      "speaker": "James",
+      "text": "Could I ask for some advice about writing the paper I’m working on about the Vikings? I have to do that this week, and I’m a bit stuck.",
+      "evidence": []
+    },
+    {
+      "speaker": "Beth",
+      "text": "Of course. Have you decided yet what to write about?",
+      "evidence": []
+    },
+    {
+      "speaker": "James",
+      "text": "No, I haven’t. There’s so much that seems interesting - Viking settlement in other countries, trade, mythology …",
+      "evidence": []
+    },
+    {
+      "speaker": "Beth",
+      "text": "Well, what I suggest is that you read an assignment a student wrote last year, which is kept in the library. It’s short and well focused, and I’m sure you’ll find it helpful. I’ll give you the details in a moment. Textbooks usually cover so many topics, it can be very difficult to choose just one.",
+      "evidence": [
+        {
+          "start": 33,
+          "end": 107,
+          "quote": "read an assignment a student wrote last year, which is kept in the library",
+          "questionIds": [
+            "tg-l33-q26"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "James",
+      "text": "OK. I’ve got a DVD of the film about the Vikings that came out earlier this year. Should I watch that again?",
+      "evidence": []
+    },
+    {
+      "speaker": "Beth",
+      "text": "If it’s the one I am thinking of, hmm, I’d ignore it - it’s more fantasy than reality. But I’ve got a recording of a documentary that you should watch. It makes some interesting and provocative points, which I think will help you to focus your topic.",
+      "evidence": [
+        {
+          "start": 91,
+          "end": 150,
+          "quote": "I’ve got a recording of a documentary that you should watch",
+          "questionIds": [
+            "tg-l33-q27"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "James",
+      "text": "Right.",
+      "evidence": []
+    },
+    {
+      "speaker": "James",
+      "text": "So then should I work out an outline?",
+      "evidence": []
+    },
+    {
+      "speaker": "Beth",
+      "text": "Yes. Just headings for different sections, at this stage. And then you should start looking for suitable articles and books to draw on, and take notes which you organise according to those headings.",
+      "evidence": [
+        {
+          "start": 5,
+          "end": 57,
+          "quote": "Just headings for different sections, at this stage.",
+          "questionIds": [
+            "tg-l33-q28"
+          ]
+        },
+        {
+          "start": 140,
+          "end": 197,
+          "quote": "take notes which you organise according to those headings",
+          "questionIds": [
+            "tg-l33-q29"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "James",
+      "text": "I see.",
+      "evidence": []
+    },
+    {
+      "speaker": "Beth",
+      "text": "Then put short phrases and sentences as bullet points under each heading. Make sure that this skeleton makes sense and flows properly, before writing up the paper in full.",
+      "evidence": [
+        {
+          "start": 0,
+          "end": 73,
+          "quote": "Then put short phrases and sentences as bullet points under each heading.",
+          "questionIds": [
+            "tg-l33-q30"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "James",
+      "text": "OK. Thanks, that’s very helpful.",
+      "evidence": []
+    }
+  ]
+}

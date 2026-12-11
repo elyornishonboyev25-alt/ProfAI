@@ -5,6 +5,9 @@ process.env.DATABASE_URL ||= 'postgresql://test:test@localhost:5432/test'
 process.env.ACCESS_TOKEN_SECRET ||= 'campaign-test-access-secret-only'
 process.env.REFRESH_TOKEN_SECRET ||= 'campaign-test-refresh-secret-only'
 const { prisma } = await import('../dist/lib/prisma.js')
+prisma.botEnrollment.findMany = async () => []
+prisma.botEnrollment.updateMany = async () => ({ count: 0 })
+prisma.botClass.findMany = async () => []
 const { redeemCode } = await import('../dist/services/promo.service.js')
 const { claimLaunchGift, LAUNCH_GIFT_CAPACITY } = await import('../dist/services/launchGift.service.js')
 const { accountOverview } = await import('../dist/services/billing.service.js')
@@ -20,6 +23,7 @@ const subscription = (audience, expiresAt, startsAt = '2026-10-01T10:00:00Z') =>
   id: audience, userId: 'u', audience, plan: `${audience}_1`, startsAt: new Date(startsAt), expiresAt: new Date(expiresAt),
 })
 const tx = {
+  botEnrollment: { findMany: async () => [] },
   premiumEvent: { create: async ({ data }) => { state.events.push(data); return data } },
   $queryRaw: async () => [],
   user: { findUnique: async () => user, findUniqueOrThrow: async () => user },

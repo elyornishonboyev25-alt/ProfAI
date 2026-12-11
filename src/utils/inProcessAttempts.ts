@@ -103,6 +103,7 @@ export async function discardInProcessAttempt(owner: string, attempt: InProcessA
     const saved = loadSATAttempt(attempt.satId)
     if (saved?.status === 'active') {
       clearSATAttempt(attempt.satId)
+      accountStorageFor(owner).removeItem(`profai:sat:${attempt.satId}:workspace`)
       // Exit snapshots belong to the draft; submitted result history stays intact.
       if (loadSATAttemptHistory().find(entry => entry.id === saved.attemptId)?.attempt.status === 'active') deleteSATAttemptHistoryEntry(saved.attemptId)
       accountStorageFor(owner).removeItem(`profai:sat:${attempt.satId}:attempt:v1:paper`)

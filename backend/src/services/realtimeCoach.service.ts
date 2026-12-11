@@ -1,5 +1,4 @@
 import {banterOpening} from './novaBanter.js'
-import { assertNovaVoiceStudyAllowed } from './novaStudy.service.js'
 import { lessonControlSchema, lessonControlParameters } from './novaLesson.js'
 import { NovaDiagnostics } from './novaDiagnostics.js'
 import { novaVocabulary } from './novaLanguage.js'
@@ -15,7 +14,7 @@ import { env } from '../config/env.js'
 import { voiceInstructions } from './voiceInstructions.js'
 import { prisma } from '../lib/prisma.js'
 import { AiGenerationError } from './aiProvider.service.js'
-import { assistantContextSchema, assistantRequestSchema, boundedHistory, type AssistantContext } from './assistantPolicy.js'
+import { assistantContextSchema, assistantRequestSchema, boundedHistory, independentVoiceContext, type AssistantContext } from './assistantPolicy.js'
 import { answerAssistant, assistantData, loadAssistantRecords } from './assistant.service.js'
 import { reserveVoiceTime, settleVoiceTime, requireVoiceReservation, onVoiceReservationReplaced } from './voiceAllowance.service.js'
 import { BillingError } from './billing.service.js'
@@ -64,7 +63,7 @@ export async function updateVoiceContext(userId: string, id: string, context: As
   if (await updateGeminiVoiceContext(userId, id, context)) return true
   const call = calls.get(id)
   if (!call || call.userId !== userId) return false
-  await assertNovaVoiceStudyAllowed(userId, context)
+  context = independentVoiceContext(context)
   // The call remains attached to its original chat even when the learner navigates.
   const next = { ...context, threadId: call.context.threadId ?? context.threadId }
   const version = ++call.contextVersion
@@ -78,7 +77,7 @@ export async function updateVoiceContext(userId: string, id: string, context: As
 }
 
 export async function startVoiceCall(userId: string, sdp: string, context: AssistantContext, history: VoiceCall['history'], signal?: AbortSignal, clientId?: string) {
-  await assertNovaVoiceStudyAllowed(userId, context)
+  context = independentVoiceContext(context)
   if (!env.OPENAI_API_KEY) throw new AiGenerationError(503, 'VOICE_NOT_CONFIGURED', 'Natural voice is not connected yet. You can use standard voice or type in chat.')
   const started = performance.now()
   // Read only this authenticated learner's records while reserving allowance.
@@ -218,8 +217,8 @@ async function startReservedVoiceCall(userId: string, sdp: string, context: Assi
     void (async () => {
       try {
         const argumentsValue = JSON.parse(event.arguments)
-        // Save complete written detail; the realtime model speaks a short summary.
-        const request = assistantRequestSchema.parse({ ...call.context, turnId: `voice:${id}:${speechVersion}`, message: argumentsValue.request, history: call.history, delivery: 'text' })
+        // The shared voice coach returns full detail for the realtime model.
+        const request = assistantRequestSchema.parse({ ...call.context, turnId: `voice:${id}:${speechVersion}`, message: argumentsValue.request, history: call.history, delivery: 'voice' })
         const result = await answerAssistant(userId, request, AbortSignal.any([abort.signal, controller.signal]), undefined, call.diagnostics, call.history.filter(turn => turn.role === 'user').at(-1)?.content ?? '')
         if (abort.signal.aborted || toolSpeechVersion !== speechVersion || toolContextVersion !== call.contextVersion) return
         send({ type: 'conversation.item.create', item: { type: 'function_call_output', call_id: event.call_id, output: JSON.stringify({ profai_coach_result: true, ...result }) } })

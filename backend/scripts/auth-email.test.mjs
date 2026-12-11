@@ -35,6 +35,8 @@ const matches = (row, where) => Object.entries(where).every(([key, value]) => {
   return row[key] === value
 })
 globalThis.prisma = {
+  botClass: { findMany: async () => [] },
+  botEnrollment: { findMany: async () => [], updateMany: async () => ({ count: 0 }) },
   telegramLink: { findUnique: async ({ where }) => where.chatId === '12345' && telegramLinkedUserId ? { userId: telegramLinkedUserId } : null },
   authVerificationCode: {
     findFirst: async ({ where }) => codes.filter((row) => matches(row, where)).at(-1) ?? null,

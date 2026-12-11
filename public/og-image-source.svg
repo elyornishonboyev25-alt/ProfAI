@@ -11,7 +11,7 @@
 <ellipse cx="1060" cy="150" rx="420" ry="350" fill="url(#glow)"/>
 <rect x="26" y="26" width="1148" height="578" rx="36" fill="url(#glass)" stroke="#fff" stroke-width="2"/>
 <path d="M70 29H1110" stroke="#fff" stroke-width="3"/>
-<image href="brand/ivygoo-horizontal.svg" x="70" y="50" width="235" height="87"/>
+<image href="brand/ivygoo-horizontal.png" x="70" y="50" width="235" height="87"/>
 <g font-family="Segoe UI,Arial,sans-serif">
   <text x="78" y="231" font-size="76" font-weight="800" letter-spacing="-3" fill="#252b37">Your next</text>
   <text x="78" y="317" font-size="76" font-weight="800" letter-spacing="-3" fill="#252b37">chapter starts here.</text>

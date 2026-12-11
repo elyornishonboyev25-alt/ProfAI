@@ -1,0 +1,315 @@
+{
+  "sectionId": "ielts-listening-test1-part1",
+  "title": "Cycling Holiday in Austria",
+  "audioUrl": "/audio/ielts-listening/test1-part1.mp3",
+  "audioSha256": "c8557705b1dc44ab238fe4807faf28af5fc0d7c50f6243e41eeda0afad3bc21f",
+  "source": {
+    "label": "IELTS Trainer · Test 1 · audioscript checked against the original recording",
+    "url": "https://ieltsvault.com/resources/listening/tests/ielts-trainer-1-listening-test-1"
+  },
+  "status": "verified",
+  "turns": [
+    {
+      "speaker": "Sean",
+      "text": "'Holidays for You'. Sean speaking. Can I help you?",
+      "evidence": []
+    },
+    {
+      "speaker": "Woman",
+      "text": "Oh hi. I've been looking at your website. Um, I'm interested in a cycling holiday in Austria in April.",
+      "evidence": []
+    },
+    {
+      "speaker": "Sean",
+      "text": "Ah! We have two trips in April - one lasts fourteen days and the other ten days.",
+      "evidence": []
+    },
+    {
+      "speaker": "Woman",
+      "text": "Mm ... I think the 10-day trip is better. So let's see. I've got a calendar here. What are the dates?",
+      "evidence": []
+    },
+    {
+      "speaker": "Sean",
+      "text": "Well, that trip is in the middle of the month. It starts on the 17th of April and it finishes on the 27th.",
+      "evidence": [
+        {
+          "start": 47,
+          "end": 77,
+          "quote": "It starts on the 17th of April",
+          "questionIds": [
+            "ls1-q1"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Woman",
+      "text": "That suits me. I can't leave work before the 10th of April.",
+      "evidence": []
+    },
+    {
+      "speaker": "Sean",
+      "text": "Let me see if there are any spaces. Is it just for yourself?",
+      "evidence": []
+    },
+    {
+      "speaker": "Woman",
+      "text": "Myself and my sister - so two of us.",
+      "evidence": []
+    },
+    {
+      "speaker": "Sean",
+      "text": "Um, yes. We have spaces.",
+      "evidence": []
+    },
+    {
+      "speaker": "Woman",
+      "text": "Is it a big group?",
+      "evidence": []
+    },
+    {
+      "speaker": "Sean",
+      "text": "At the moment there are 12 people booked on this trip and with you two that will be 14. The maximum number is 16 so it's almost fully booked. We can't go over that because it's hard to keep a larger group together.",
+      "evidence": [
+        {
+          "start": 88,
+          "end": 112,
+          "quote": "The maximum number is 16",
+          "questionIds": [
+            "ls1-q2"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Woman",
+      "text": "I need to check that I'm fit enough for this but the distances look OK. The website says we'll ride approximately 45km a day. Is that right?",
+      "evidence": [
+        {
+          "start": 89,
+          "end": 124,
+          "quote": "we'll ride approximately 45km a day",
+          "questionIds": [
+            "ls1-q3"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Sean",
+      "text": "That's correct and I've got the exact distances here. It really depends on which part of the trip. Some days are only 35km and some are more. But you'll never have to cycle more than 50km in one day.",
+      "evidence": []
+    },
+    {
+      "speaker": "Woman",
+      "text": "Oh, OK. I can manage that. And we stay in hotels?",
+      "evidence": []
+    },
+    {
+      "speaker": "Sean",
+      "text": "Yes. They all have restaurants and the rooms have en-suite facilities.",
+      "evidence": []
+    },
+    {
+      "speaker": "Woman",
+      "text": "And do they have pools? It's how I relax after a long day.",
+      "evidence": []
+    },
+    {
+      "speaker": "Sean",
+      "text": "There is a swimming pool in a few of the hotels but none of them has a gym.",
+      "evidence": [
+        {
+          "start": 0,
+          "end": 47,
+          "quote": "There is a swimming pool in a few of the hotels",
+          "questionIds": [
+            "ls1-q4"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Woman",
+      "text": "I don't think we'll need a gym after all that cycling! I'd better find out how much the holiday costs before I get too excited.",
+      "evidence": []
+    },
+    {
+      "speaker": "Sean",
+      "text": "Including flights it's £1,177 for one person.",
+      "evidence": []
+    },
+    {
+      "speaker": "Woman",
+      "text": "Oh, we'll book our own flights on the Internet.",
+      "evidence": []
+    },
+    {
+      "speaker": "Sean",
+      "text": "Ah, that's just £1,013 then. And we can book insurance for you if you want.",
+      "evidence": [
+        {
+          "start": 4,
+          "end": 27,
+          "quote": "that's just £1,013 then",
+          "questionIds": [
+            "ls1-q5"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Woman",
+      "text": "Mm ... and which meals are included in that price?",
+      "evidence": []
+    },
+    {
+      "speaker": "Sean",
+      "text": "Well, er, breakfast of course. And the hotels will provide you with a packed lunch each day. We do stop during the afternoon in a village somewhere for a rest, so any snacks you buy then are extra. Then dinner will be in the hotel every evening and that's included in the price of the holiday.",
+      "evidence": [
+        {
+          "start": 163,
+          "end": 196,
+          "quote": "any snacks you buy then are extra",
+          "questionIds": [
+            "ls1-q6"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Woman",
+      "text": "And you provide the bicycles of course. What else?",
+      "evidence": []
+    },
+    {
+      "speaker": "Sean",
+      "text": "A lock and a bell come with the bike as well as lights, although you shouldn't need to cycle in the dark. There's a small bag, or pannier, on the front of the bike, where you can put the things you want to take with you during the day like water or fruit. But we won't allow you to cycle unless you bring a helmet. We don't provide these locally because, like walking boots on a walking holiday, it's really important it fits properly.",
+      "evidence": [
+        {
+          "start": 260,
+          "end": 313,
+          "quote": "we won't allow you to cycle unless you bring a helmet",
+          "questionIds": [
+            "ls1-q7"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Woman",
+      "text": "OK.",
+      "evidence": []
+    },
+    {
+      "speaker": "Sean",
+      "text": "If there's any special gear you need for your holiday, we recommend a particular website and you can get a discount by quoting your booking reference.",
+      "evidence": []
+    },
+    {
+      "speaker": "Woman",
+      "text": "Great. What is it?",
+      "evidence": []
+    },
+    {
+      "speaker": "Sean",
+      "text": "It's www.ballantyne.com. That's all one word, and I'll spell it for you: www dot B-A double L-A-N-T-Y-N-E dot com.",
+      "evidence": [
+        {
+          "start": 5,
+          "end": 23,
+          "quote": "www.ballantyne.com",
+          "questionIds": [
+            "ls1-q8"
+          ]
+        },
+        {
+          "start": 81,
+          "end": 105,
+          "quote": "B-A double L-A-N-T-Y-N-E",
+          "questionIds": [
+            "ls1-q8"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Woman",
+      "text": "Good. I've got that down. I've been looking at your website while we've been talking. I see we cycle along the river Danube?",
+      "evidence": []
+    },
+    {
+      "speaker": "Sean",
+      "text": "Yes, it's one of Europe's most well-known areas for cycling.",
+      "evidence": []
+    },
+    {
+      "speaker": "Woman",
+      "text": "It looks fascinating - lots of beautiful countryside and things to see.",
+      "evidence": []
+    },
+    {
+      "speaker": "Sean",
+      "text": "I should warn you that we do reserve the right to make some alterations to the route if the weather is bad. Some of the tracks sometimes get very muddy.",
+      "evidence": [
+        {
+          "start": 50,
+          "end": 106,
+          "quote": "make some alterations to the route if the weather is bad",
+          "questionIds": [
+            "ls1-q9"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Woman",
+      "text": "OK. Well, hopefully it won't rain too much! I know we stop in towns and villages but do we get a chance to look around? Because I'm really interested in history.",
+      "evidence": []
+    },
+    {
+      "speaker": "Sean",
+      "text": "Oh yes, you get opportunities to explore. Is there something in particular you want to see?",
+      "evidence": []
+    },
+    {
+      "speaker": "Woman",
+      "text": "There's a theatre in a town called Grein. A friend of mine went there last year and said it was amazing.",
+      "evidence": [
+        {
+          "start": 0,
+          "end": 41,
+          "quote": "There's a theatre in a town called Grein.",
+          "questionIds": [
+            "ls1-q10"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Sean",
+      "text": "Let's see. Um, ah yes, there's a guide who'll take you round the building. We don't have any other tours arranged but you can visit several castles and museums on the holiday.",
+      "evidence": [
+        {
+          "start": 23,
+          "end": 73,
+          "quote": "there's a guide who'll take you round the building",
+          "questionIds": [
+            "ls1-q10"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Woman",
+      "text": "Well, thank you for all that information. I'd like to book that then.",
+      "evidence": []
+    },
+    {
+      "speaker": "Sean",
+      "text": "Right. Well, I'll just ...",
+      "evidence": []
+    }
+  ]
+}

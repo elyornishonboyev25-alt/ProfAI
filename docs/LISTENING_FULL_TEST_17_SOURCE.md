@@ -1,5 +1,19 @@
 # Listening Full Test 17
 
+## 2026-12-05 audio review correction
+
+The recording cuts directly from the Q9 response to Section 2; it does not
+contain the Q10 answer. Two independent browser transcription models confirm
+this transition. The earlier comparison below established the external key,
+not spoken evidence in this particular recording. New attempts are now held;
+saved Analyze remains available. The user has asked to stop searching for the
+missing full recording and continue the other tests.
+
+Q14 B/Q15 B grammar and the Part 4 width (`2,000 km wide`, not `2000 km²`)
+have been corrected. The current shared completion rule is a 120-second review
+countdown after the final audio track; the 20-second notes below are historical.
+See [the current content review](LISTENING_CONTENT_REVIEW_2026-12-05.md).
+
 ## Duplicate check
 
 Before adding the test, checked the local IELTS source/catalog, freshly fetched

@@ -15,6 +15,8 @@ export interface WritingError {
   corrected: string
   explanation: string
   category: 'grammar' | 'vocabulary' | 'spelling' | 'punctuation' | 'coherence' | 'task'
+  sourceEvidence?: string
+  impact?: 'language' | 'detail' | 'key'
 }
 
 export interface WritingEvaluation {
@@ -24,6 +26,7 @@ export interface WritingEvaluation {
   lexicalResource: number
   grammaticalRange: number
   criterionFeedback?: { taskAchievement: string; coherenceCohesion: string; lexicalResource: string; grammaticalRange: string }
+  criterionEvidence?: Record<'taskAchievement' | 'coherenceCohesion' | 'lexicalResource' | 'grammaticalRange', { quotes: string[]; nextStep: string }>
   summary: string
   strengths: string[]
   improvements: string[]
@@ -31,7 +34,7 @@ export interface WritingEvaluation {
   correctedVersion: string
   improvedVersion?: string
   correctedAssessment?: { overallBand: number; taskAchievement: number; coherenceCohesion: number; lexicalResource: number; grammaticalRange: number; criterionFeedback: NonNullable<WritingEvaluation['criterionFeedback']>; summary: string }
-  assessment?: { provider: string; model: string; correctedModel?: string; assessedAt: string; rubricVersion: string }
+  assessment?: { provider: string; model: string; correctedModel?: string; assessedAt: string; rubricVersion: string; analysisVersion?: string }
   xpAwarded: number
 }
 

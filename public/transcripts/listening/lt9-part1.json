@@ -1,0 +1,263 @@
+{
+  "sectionId": "lt9-part1",
+  "title": "Amateur Dramatic Society",
+  "audioUrl": "/audio/ielts-listening/listening-full-test-9.mp3",
+  "audioSha256": "97333770538c8400285fca53593a5aab5e916bbd025f713e00843ff30482c3fc",
+  "source": {
+    "label": "MockOnline · Test 114 · matching part checked against the original recording",
+    "url": "https://mockonline.uz/listening/3a361128-77ac-46ac-8006-99688f237e7e"
+  },
+  "status": "verified",
+  "turns": [
+    {
+      "speaker": "Jane",
+      "text": "Hello, how can I help you?",
+      "evidence": []
+    },
+    {
+      "speaker": "Man",
+      "text": "Hi, I've just moved to the area and saw an advertisement for your drama society, so I'm calling to find out some more details.",
+      "evidence": []
+    },
+    {
+      "speaker": "Jane",
+      "text": "Sure. I'm the society secretary. My name's Jane Caulfield.",
+      "evidence": []
+    },
+    {
+      "speaker": "Man",
+      "text": "Thanks. Can you tell me exactly where the society is based?",
+      "evidence": []
+    },
+    {
+      "speaker": "Jane",
+      "text": "Well, the address for the society is my address, which is 117 Green Road, like the colour, and that's in Prestwyn. But that's just the mailing address. It's not where we actually rehearse. We do that at the clubhouse in Wynne. It's behind the playing fields. It used to be a cricket club, you see.",
+      "evidence": [
+        {
+          "start": 200,
+          "end": 225,
+          "quote": "at the clubhouse in Wynne",
+          "questionIds": [
+            "lt9-q1"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Man",
+      "text": "Oh, right.",
+      "evidence": []
+    },
+    {
+      "speaker": "Jane",
+      "text": "So is this a new interest or do you have some acting experience? It doesn't matter if you haven't, you know. Experience isn't a requirement.",
+      "evidence": []
+    },
+    {
+      "speaker": "Man",
+      "text": "Well, that's good because I haven't got any, but I am musical and I've got some experience of song festivals.",
+      "evidence": []
+    },
+    {
+      "speaker": "Jane",
+      "text": "Oh, that's great. We're always looking for actors and singers, of course, especially male ones. Oh, by the way, do you have a car?",
+      "evidence": [
+        {
+          "start": 74,
+          "end": 94,
+          "quote": "especially male ones",
+          "questionIds": [
+            "lt9-q2"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Man",
+      "text": "Yes. Why?",
+      "evidence": []
+    },
+    {
+      "speaker": "Jane",
+      "text": "It's a big help if you're able to drive. Not all our members have access to transport, so it's very helpful.",
+      "evidence": [
+        {
+          "start": 0,
+          "end": 40,
+          "quote": "It's a big help if you're able to drive.",
+          "questionIds": [
+            "lt9-q3"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Man",
+      "text": "I see. Well, I'm sure I can help out there. So when do you actually meet?",
+      "evidence": []
+    },
+    {
+      "speaker": "Jane",
+      "text": "On Tuesday from 6 till 8pm.",
+      "evidence": [
+        {
+          "start": 0,
+          "end": 27,
+          "quote": "On Tuesday from 6 till 8pm.",
+          "questionIds": [
+            "lt9-q4"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Man",
+      "text": "Sorry, you said Tuesday, not Thursday?",
+      "evidence": []
+    },
+    {
+      "speaker": "Jane",
+      "text": "Yes.",
+      "evidence": []
+    },
+    {
+      "speaker": "Man",
+      "text": "Good. Thursdays are a problem for me. I do some private tutoring and can't move that. And that's all year, no breaks?",
+      "evidence": []
+    },
+    {
+      "speaker": "Jane",
+      "text": "Good point. We do close for a couple of weeks, you know, in August, so we don't get together then.",
+      "evidence": [
+        {
+          "start": 57,
+          "end": 66,
+          "quote": "in August",
+          "questionIds": [
+            "lt9-q5"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Man",
+      "text": "And is there a joining fee?",
+      "evidence": []
+    },
+    {
+      "speaker": "Jane",
+      "text": "To be a member costs just £40.",
+      "evidence": []
+    },
+    {
+      "speaker": "Man",
+      "text": "A year?",
+      "evidence": []
+    },
+    {
+      "speaker": "Jane",
+      "text": "Yes, and that covers our annual dinner.",
+      "evidence": [
+        {
+          "start": 21,
+          "end": 38,
+          "quote": "our annual dinner",
+          "questionIds": [
+            "lt9-q6"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Man",
+      "text": "Right.",
+      "evidence": []
+    },
+    {
+      "speaker": "Jane",
+      "text": "But there's a rate for concessions, which are for people over 60 and the unemployed.",
+      "evidence": []
+    },
+    {
+      "speaker": "Man",
+      "text": "I've just retired, so that's good news. What's the discount?",
+      "evidence": []
+    },
+    {
+      "speaker": "Jane",
+      "text": "It was 10%, but now it's more. You pay just £25, which is a reduction of £15.",
+      "evidence": [
+        {
+          "start": 31,
+          "end": 47,
+          "quote": "You pay just £25",
+          "questionIds": [
+            "lt9-q7"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Man",
+      "text": "Every little helps after all, especially with a teenage son. Actually, I wanted to ask if there's an age limit. Could Jack come along too? He's 15.",
+      "evidence": []
+    },
+    {
+      "speaker": "Jane",
+      "text": "Actually, we have a special youth group, and that's open to anyone up to and including 16 years old. So he could join that.",
+      "evidence": [
+        {
+          "start": 67,
+          "end": 99,
+          "quote": "up to and including 16 years old",
+          "questionIds": [
+            "lt9-q8"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Man",
+      "text": "Great. Keep him out of trouble. And what about the shows you put on? You said you were very busy. Do you have plays, etc., every year? Or how does it work?",
+      "evidence": []
+    },
+    {
+      "speaker": "Jane",
+      "text": "Well, we put on at least two productions a year. Occasionally we might do Shakespeare, but normally we choose works by modern playwrights.",
+      "evidence": [
+        {
+          "start": 119,
+          "end": 137,
+          "quote": "modern playwrights",
+          "questionIds": [
+            "lt9-q9"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Man",
+      "text": "Sounds quite varied. And challenging. And you rehearse for the two productions when you meet up?",
+      "evidence": []
+    },
+    {
+      "speaker": "Jane",
+      "text": "Certainly. But that's not all we do. We also write our own family show each winter for the December holidays, which is always a lot of fun and is actually very popular in the local community. We donate the money we make to the children's hospital here.",
+      "evidence": [
+        {
+          "start": 227,
+          "end": 246,
+          "quote": "children's hospital",
+          "questionIds": [
+            "lt9-q10"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Man",
+      "text": "Well, oh, that sounds very nice. I've been involved in charity …",
+      "evidence": []
+    }
+  ]
+}

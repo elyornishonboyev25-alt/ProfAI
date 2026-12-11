@@ -16,7 +16,7 @@ type Text = ReturnType<typeof useBillingText>
 export function planHighlights(tier: PlanTier, text: Text) {
   if (tier === 'FREE') return [
     text('First 5 tests in each IELTS skill', 'Har bir IELTS skillida dastlabki 5 ta test', 'Первые 5 тестов каждого навыка IELTS'),
-    text('First 5 IELTS + 5 SAT full mocks', 'Dastlabki 5 ta IELTS + 5 ta SAT full mock', 'Первые 5 полных IELTS + 5 SAT'),
+    text('First 5 IELTS + 25 SAT full mocks', 'Dastlabki 5 ta IELTS + 25 ta SAT full mock', 'Первые 5 полных IELTS + 25 SAT'),
     text('Vocabulary for your free tests', 'Bepul testlaringizning lug‘atlari', 'Словари бесплатных тестов'),
     text('AI tutor with a monthly balance', 'Oylik balansli AI ustoz', 'AI-наставник с месячным балансом'),
   ]

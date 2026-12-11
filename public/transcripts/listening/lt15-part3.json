@@ -1,0 +1,298 @@
+{
+  "sectionId": "lt15-part3",
+  "title": "Farmers’ Attitudes to New Developments in Agriculture",
+  "audioUrl": "/audio/ielts-listening/listening-full-test-15.mp3",
+  "audioSha256": "193246b9925c7970a539efb5e1a851bbdf06b432ac161854957e6406734d5b12",
+  "source": {
+    "label": "IELTS recording 54768 · matching audioscript checked against the original recording",
+    "url": "https://mockonline.uz/listening/824cd089-02b2-4969-a749-564974ec2ca2"
+  },
+  "status": "verified",
+  "turns": [
+    {
+      "speaker": "Joel",
+      "text": "Dr Owen?",
+      "evidence": []
+    },
+    {
+      "speaker": "Dr Owen",
+      "text": "Come in Joel. Right, so how's your research going? You're looking at how farmers feel about new technology in agriculture, aren't you?",
+      "evidence": []
+    },
+    {
+      "speaker": "Joel",
+      "text": "Well actually it's more general than that. I'm looking at their attitudes to a variety of new developments in agriculture.",
+      "evidence": []
+    },
+    {
+      "speaker": "Dr Owen",
+      "text": "Okay, have you got a title for the project yet?",
+      "evidence": []
+    },
+    {
+      "speaker": "Joel",
+      "text": "I was thinking of something simple like farmers attitudes towards the adoption of new farming practices.",
+      "evidence": []
+    },
+    {
+      "speaker": "Dr Owen",
+      "text": "Hmm that's possibly a bit too general, I think the title needs to be a bit more specific. What kind of farming will you be looking at?",
+      "evidence": []
+    },
+    {
+      "speaker": "Joel",
+      "text": "Well, that'll vary actually. But I want to speak to each of the ten farmers in my sample. So I've chosen farms which are all in the same region.",
+      "evidence": []
+    },
+    {
+      "speaker": "Dr Owen",
+      "text": "Okay. Well, I'd specify where they are then.",
+      "evidence": [
+        {
+          "start": 12,
+          "end": 44,
+          "quote": "I'd specify where they are then.",
+          "questionIds": [
+            "lt15-q21"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Joel",
+      "text": "Right. I'll amend the title to do that.",
+      "evidence": []
+    },
+    {
+      "speaker": "Dr Owen",
+      "text": "Okay, is there any particular reason why you've decided to do face-to-face interviews? It'll be quite time-consuming, won't it?",
+      "evidence": []
+    },
+    {
+      "speaker": "Joel",
+      "text": "Yes, and I did consider doing telephone interviews, for that reason. Especially as it's unnecessary for me to actually see the places where they work. It's just that, in my experience, a lot of farmers don't like talking on the phone. So they'll be more likely to talk freely if I see them in person.",
+      "evidence": [
+        {
+          "start": 249,
+          "end": 299,
+          "quote": "more likely to talk freely if I see them in person",
+          "questionIds": [
+            "lt15-q22"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Dr Owen",
+      "text": "Yes, you're probably right. Good.",
+      "evidence": []
+    },
+    {
+      "speaker": "Joel",
+      "text": "Well then, the first thing I want to investigate is how the farmers actually find out about new developments in agriculture that they might want to adopt. What sources they use.",
+      "evidence": []
+    },
+    {
+      "speaker": "Dr Owen",
+      "text": "Right, so how are you going to do this?",
+      "evidence": []
+    },
+    {
+      "speaker": "Joel",
+      "text": "Well, I could make a checklist of sources of information for them to look at in advance, so they could tick off the ones they actually use. Things like farming magazines, farm product advertisements, television and the internet and so on.",
+      "evidence": []
+    },
+    {
+      "speaker": "Dr Owen",
+      "text": "It might be more useful to ask them rather than show them a list. A spontaneous response to one or two open questions might give you a more accurate picture.",
+      "evidence": [
+        {
+          "start": 66,
+          "end": 117,
+          "quote": "A spontaneous response to one or two open questions",
+          "questionIds": [
+            "lt15-q23"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Joel",
+      "text": "All right, I'll do that then.",
+      "evidence": []
+    },
+    {
+      "speaker": "Dr Owen",
+      "text": "Now talk me through some of the other issues you want to cover.",
+      "evidence": []
+    },
+    {
+      "speaker": "Joel",
+      "text": "Well, there's the way the government communicates with farmers.",
+      "evidence": []
+    },
+    {
+      "speaker": "Dr Owen",
+      "text": "Right. Well, one thing is farmers complain that the government sends out the same information to all of them, whether they're poultry farmers or dairy farmers or arable farmers.",
+      "evidence": []
+    },
+    {
+      "speaker": "Joel",
+      "text": "So they get all this information, but half of it doesn't actually apply to them.",
+      "evidence": [
+        {
+          "start": 38,
+          "end": 79,
+          "quote": "half of it doesn't actually apply to them",
+          "questionIds": [
+            "lt15-q24"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Dr Owen",
+      "text": "Exactly. So you could look at that.",
+      "evidence": []
+    },
+    {
+      "speaker": "Joel",
+      "text": "Right. Then I wanted to look at attitudes of British farmers to the cost of making any changes on their farms. According to articles I've read, farmers in Britain aren't in principle against investing money in new machinery and new practices. But they're actually just too busy to work out what the financial implications are.",
+      "evidence": [
+        {
+          "start": 269,
+          "end": 325,
+          "quote": "too busy to work out what the financial implications are",
+          "questionIds": [
+            "lt15-q25"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Dr Owen",
+      "text": "Yes, and a lot of them don't seem to consider getting financial advice from their accountants about it either.",
+      "evidence": []
+    },
+    {
+      "speaker": "Joel",
+      "text": "Right.",
+      "evidence": []
+    },
+    {
+      "speaker": "Dr Owen",
+      "text": "There's also been some research in Australia on sheep rearing practices. I can give you the reference, if you like. Basically it appears that the majority of Australian sheep farmers are willing to risk adopting new practices on the basis of just a few pieces of research. They don't usually wait until the evidence in favour of the changes is overwhelming. They're quite happy to act before then so they can get ahead of the game.",
+      "evidence": [
+        {
+          "start": 187,
+          "end": 271,
+          "quote": "willing to risk adopting new practices on the basis of just a few pieces of research",
+          "questionIds": [
+            "lt15-q26"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Joel",
+      "text": "OK. I'll take a look at that. Thanks.",
+      "evidence": []
+    },
+    {
+      "speaker": "Joel",
+      "text": "We said we'd also look at some of the reading material I've been reviewing.",
+      "evidence": []
+    },
+    {
+      "speaker": "Dr Owen",
+      "text": "Yes, I had another look at Contemporary Farming Manual, which is clearly bang up to date. Right. It covers a lot of things a farmer might want to know, but it's so dull.",
+      "evidence": [
+        {
+          "start": 156,
+          "end": 168,
+          "quote": "it's so dull",
+          "questionIds": [
+            "lt15-q27"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Joel",
+      "text": "Absolutely. I found it really hard going. And I can't imagine any farmer wading through it. There aren't even any decent pictures.",
+      "evidence": []
+    },
+    {
+      "speaker": "Dr Owen",
+      "text": "Did you have time to look at Running a Small Farm?",
+      "evidence": []
+    },
+    {
+      "speaker": "Joel",
+      "text": "Yes, although I only read bits of it because, despite being entertaining, it wasn't very academic.",
+      "evidence": []
+    },
+    {
+      "speaker": "Dr Owen",
+      "text": "I know. And a lot of the information is either misleading or simply wrong. I'm surprised it got published at all.",
+      "evidence": [
+        {
+          "start": 12,
+          "end": 73,
+          "quote": "a lot of the information is either misleading or simply wrong",
+          "questionIds": [
+            "lt15-q28"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Joel",
+      "text": "I don't imagine the farming press will rate it very highly. You recommend Agriculture and Economics. I expected that it would be really difficult. The title's a bit off-putting. But I thought it was brilliant. So I've bought it.",
+      "evidence": []
+    },
+    {
+      "speaker": "Dr Owen",
+      "text": "Yes, some people think it relies too heavily on farming practices in specific parts of the world, but the theories that underpin these are universal, and that's why it's a required textbook for anyone studying agriculture.",
+      "evidence": [
+        {
+          "start": 165,
+          "end": 221,
+          "quote": "it's a required textbook for anyone studying agriculture",
+          "questionIds": [
+            "lt15-q29"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Joel",
+      "text": "Right.",
+      "evidence": []
+    },
+    {
+      "speaker": "Dr Owen",
+      "text": "What else did you come across?",
+      "evidence": []
+    },
+    {
+      "speaker": "Joel",
+      "text": "I borrowed How to Survive in Farming from the library. I thought it would be interesting background and I liked the informal style, but it turned out to have been written years ago.",
+      "evidence": []
+    },
+    {
+      "speaker": "Dr Owen",
+      "text": "Yes, and like everything else farming fashions have changed, so it's badly in need of a new edition. Can I ask you a question about...",
+      "evidence": [
+        {
+          "start": 64,
+          "end": 99,
+          "quote": "it's badly in need of a new edition",
+          "questionIds": [
+            "lt15-q30"
+          ]
+        }
+      ]
+    }
+  ]
+}

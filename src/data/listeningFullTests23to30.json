@@ -994,229 +994,247 @@
     "totalQuestions": 40,
     "sections": [
       {
-        "id": "lt24-part1",
-        "title": "New Guinea",
+        "id": "lt24-public-room-part1",
+        "title": "Hiring a Public Room",
         "partLabel": "Part 1",
         "partInstruction": "Listen and answer questions 1–10.",
-        "audioUrl": "/audio/ielts-listening/test24-part1.mp3",
+        "audioUrl": "/audio/ielts-listening/test24-part1-public-room.mp3",
         "groups": [
           {
-            "range": "Questions 1–4",
-            "instruction": "Questions 1–4 Complete the sentences below. Write NO MORE THAN TWO WORDS for each answer.",
+            "range": "Questions 1–10",
+            "instruction": "Complete these booking notes. Use one word and/or a number in each space.",
             "blocks": [
               {
                 "kind": "title",
-                "text": "New Guinea"
+                "text": "Hiring a Public Room"
+              },
+              {
+                "kind": "example",
+                "segments": [
+                  "Large venue capacity: 200 guests."
+                ]
+              },
+              {
+                "kind": "subhead",
+                "text": "Venue and charges"
               },
               {
                 "kind": "note",
                 "segments": [
-                  "The eastern side of the island, Papua New Guinea, became an",
+                  "Venue for 100 guests: the ",
                   {
                     "blank": 1
                   },
-                  "in 1975."
+                  " Room"
                 ]
               },
               {
                 "kind": "note",
                 "segments": [
-                  "Only 18% of the inhabitants of Papua New Guinea reside in",
+                  "Saturday evening hire fee for the main venue: £",
                   {
                     "blank": 2
                   },
-                  "."
+                  ""
                 ]
               },
               {
                 "kind": "note",
                 "segments": [
-                  "Papua New Guinea tribes should be seen as separate",
+                  "The £250 security deposit must be paid in ",
                   {
                     "blank": 3
                   },
-                  "."
+                  ""
                 ]
               },
               {
                 "kind": "note",
                 "segments": [
-                  "There are a small number of tribes who have had",
+                  "Tables, chairs and ",
                   {
                     "blank": 4
                   },
-                  "with neighbouring groups and the world beyond."
+                  " are covered by the hire fee."
                 ]
-              }
-            ]
-          },
-          {
-            "range": "Questions 5–10",
-            "instruction": "Questions 5–10 Complete the notes below. Write NO MORE THAN TWO WORDS AND/OR A NUMBER for each answer.",
-            "blocks": [
+              },
+              {
+                "kind": "text",
+                "text": "Kitchen use costs an additional £25."
+              },
+              {
+                "kind": "subhead",
+                "text": "Preparing for the booking"
+              },
               {
                 "kind": "note",
                 "segments": [
-                  "decorate their faces with",
+                  "Entertainment requires a ",
                   {
                     "blank": 5
                   },
-                  ""
+                  " licence."
                 ]
               },
               {
                 "kind": "note",
                 "segments": [
-                  "cover their bodies in mud to resemble",
+                  "Agree on ",
                   {
                     "blank": 6
                   },
-                  "in order to frighten other tribes"
+                  " arrangements with Mr Evans beforehand."
                 ]
+              },
+              {
+                "kind": "subhead",
+                "text": "Event rules"
+              },
+              {
+                "kind": "text",
+                "text": "Smoking is prohibited. Leave the volume controls alone; ask the caretaker about microphones."
               },
               {
                 "kind": "note",
                 "segments": [
-                  "put on",
+                  "Musicians enter through the rear ",
                   {
                     "blank": 7
                   },
-                  "to make themselves look fiercer"
+                  " door."
                 ]
+              },
+              {
+                "kind": "subhead",
+                "text": "Leaving the venue"
               },
               {
                 "kind": "note",
                 "segments": [
-                  "now perform dances for the benefit of",
+                  "Ask for the ",
                   {
                     "blank": 8
                   },
-                  ""
+                  " to access the cleaning supplies."
                 ]
               },
               {
                 "kind": "note",
                 "segments": [
-                  "begun by the",
+                  "Wash the ",
                   {
                     "blank": 9
                   },
-                  "in 1961 to bring together tribes in peace"
+                  " before leaving."
                 ]
               },
               {
                 "kind": "note",
                 "segments": [
-                  "some loss of authenticity, such as the",
+                  "Remove all ",
                   {
                     "blank": 10
                   },
-                  "of natural dyes on their wonderful costumes with artificial ones"
+                  " after the event."
                 ]
+              },
+              {
+                "kind": "text",
+                "text": "Bag the rubbish and stack the furniture."
               }
             ]
           }
         ],
         "questions": [
           {
-            "id": "lt24-q1",
+            "id": "lt24-public-room-q1",
             "number": 1,
-            "text": "The eastern side of the island, Papua New Guinea, became an ___ in 1975.",
+            "text": "Venue for 100 guests: the ___ Room",
             "type": "note-completion",
-            "correctAnswer": "independent country",
+            "correctAnswer": "Charlton",
             "strictAnswerMatch": true,
-            "location": "Part 1 · Question 1",
-            "explanation": "The recording gives independent country as the answer."
+            "location": "Part 1 · Question 1"
           },
           {
-            "id": "lt24-q2",
+            "id": "lt24-public-room-q2",
             "number": 2,
-            "text": "Only 18% of the inhabitants of Papua New Guinea reside in ___ .",
+            "text": "Saturday evening hire fee for the main venue: £___",
             "type": "note-completion",
-            "correctAnswer": "urban areas",
+            "correctAnswer": "115",
             "strictAnswerMatch": true,
-            "location": "Part 1 · Question 2",
-            "explanation": "The recording gives urban areas as the answer."
+            "location": "Part 1 · Question 2"
           },
           {
-            "id": "lt24-q3",
+            "id": "lt24-public-room-q3",
             "number": 3,
-            "text": "Papua New Guinea tribes should be seen as separate ___ .",
+            "text": "The £250 security deposit must be paid in ___",
             "type": "note-completion",
-            "correctAnswer": "social groups",
+            "correctAnswer": "cash",
             "strictAnswerMatch": true,
-            "location": "Part 1 · Question 3",
-            "explanation": "The recording gives social groups as the answer."
+            "location": "Part 1 · Question 3"
           },
           {
-            "id": "lt24-q4",
+            "id": "lt24-public-room-q4",
             "number": 4,
-            "text": "There are a small number of tribes who have had ___ with neighbouring groups and the world beyond.",
+            "text": "Tables, chairs and ___ are covered by the hire fee.",
             "type": "note-completion",
-            "correctAnswer": "no contact",
+            "correctAnswer": "parking",
             "strictAnswerMatch": true,
-            "location": "Part 1 · Question 4",
-            "explanation": "The recording gives no contact as the answer."
+            "location": "Part 1 · Question 4"
           },
           {
-            "id": "lt24-q5",
+            "id": "lt24-public-room-q5",
             "number": 5,
-            "text": "decorate their faces with ___ ",
+            "text": "Entertainment requires a ___ licence.",
             "type": "note-completion",
-            "correctAnswer": "yellow paint",
+            "correctAnswer": "music",
             "strictAnswerMatch": true,
-            "location": "Part 1 · Question 5",
-            "explanation": "The recording gives yellow paint as the answer."
+            "location": "Part 1 · Question 5"
           },
           {
-            "id": "lt24-q6",
+            "id": "lt24-public-room-q6",
             "number": 6,
-            "text": "cover their bodies in mud to resemble ___ in order to frighten other tribes",
+            "text": "Agree on ___ arrangements with Mr Evans beforehand.",
             "type": "note-completion",
-            "correctAnswer": "river spirits",
+            "correctAnswer": "entry",
             "strictAnswerMatch": true,
-            "location": "Part 1 · Question 6",
-            "explanation": "The recording gives river spirits as the answer."
+            "location": "Part 1 · Question 6"
           },
           {
-            "id": "lt24-q7",
+            "id": "lt24-public-room-q7",
             "number": 7,
-            "text": "put on ___ to make themselves look fiercer",
+            "text": "Musicians enter through the rear ___ door.",
             "type": "note-completion",
-            "correctAnswer": "terrifying masks",
+            "correctAnswer": "stage",
             "strictAnswerMatch": true,
-            "location": "Part 1 · Question 7",
-            "explanation": "The recording gives terrifying masks as the answer."
+            "location": "Part 1 · Question 7"
           },
           {
-            "id": "lt24-q8",
+            "id": "lt24-public-room-q8",
             "number": 8,
-            "text": "now perform dances for the benefit of ___ ",
+            "text": "Ask for the ___ to access the cleaning supplies.",
             "type": "note-completion",
-            "correctAnswer": "tourists",
+            "correctAnswer": "code",
             "strictAnswerMatch": true,
-            "location": "Part 1 · Question 8",
-            "explanation": "The recording gives tourists as the answer."
+            "location": "Part 1 · Question 8"
           },
           {
-            "id": "lt24-q9",
+            "id": "lt24-public-room-q9",
             "number": 9,
-            "text": "begun by the ___ in 1961 to bring together tribes in peace",
+            "text": "Wash the ___ before leaving.",
             "type": "note-completion",
-            "correctAnswer": "government",
+            "correctAnswer": "floor / floors",
             "strictAnswerMatch": true,
-            "location": "Part 1 · Question 9",
-            "explanation": "The recording gives government as the answer."
+            "location": "Part 1 · Question 9"
           },
           {
-            "id": "lt24-q10",
+            "id": "lt24-public-room-q10",
             "number": 10,
-            "text": "some loss of authenticity, such as the ___ of natural dyes on their wonderful costumes with artificial ones",
+            "text": "Remove all ___ after the event.",
             "type": "note-completion",
-            "correctAnswer": "replacement",
+            "correctAnswer": "decoration / decorations",
             "strictAnswerMatch": true,
-            "location": "Part 1 · Question 10",
-            "explanation": "The recording gives replacement as the answer."
+            "location": "Part 1 · Question 10"
           }
         ]
       },

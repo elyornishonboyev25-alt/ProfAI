@@ -1,0 +1,303 @@
+{
+  "sectionId": "lt11-part3",
+  "title": "Children’s Outdoor Play",
+  "audioUrl": "/audio/ielts-listening/listening-full-test-11.mp3",
+  "audioSha256": "d14c1bea2d40edff094e7292c2e444ef30b5dd9dd86ea3abfca91272a23f1cd1",
+  "source": {
+    "label": "DOL · audioscript and speaker turns checked against the existing recording",
+    "url": "https://tuhoc.dolenglish.vn/children-playing-outdoors-de"
+  },
+  "status": "verified",
+  "turns": [
+    {
+      "speaker": "Dr Chang",
+      "text": "Right, Ravi, tell me how the research for your assignment about children's outdoor play is going.",
+      "evidence": []
+    },
+    {
+      "speaker": "Ravi",
+      "text": "Yes, well, I've been reading about why children spend less time playing outside now than 20 or 30 years ago.",
+      "evidence": []
+    },
+    {
+      "speaker": "Dr Chang",
+      "text": "So is it just because of the amount of online time that children have now, which obviously happens indoors?",
+      "evidence": []
+    },
+    {
+      "speaker": "Ravi",
+      "text": "Well, if that was the case, there'd be a correlation between high Internet use and low levels of outdoor play. And it's nothing to do with whether there are adequate facilities outside, playgrounds, for example, as any open space will do. There's perhaps no single more important factor than parental worries about the dangers of vehicles on the streets.",
+      "evidence": [
+        {
+          "start": 292,
+          "end": 353,
+          "quote": "parental worries about the dangers of vehicles on the streets",
+          "questionIds": [
+            "lt11-q21"
+          ]
+        },
+        {
+          "start": 292,
+          "end": 353,
+          "quote": "parental worries about the dangers of vehicles on the streets",
+          "questionIds": [
+            "lt11-q22"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Dr Chang",
+      "text": "But it could also be that children today prefer playing indoors to outdoors?",
+      "evidence": []
+    },
+    {
+      "speaker": "Ravi",
+      "text": "Well, a study in Tokyo suggests it's the other way round, that children are spending more time in structured activities and out-of-school clubs than before. And this has a knock-on effect on...",
+      "evidence": [
+        {
+          "start": 63,
+          "end": 155,
+          "quote": "children are spending more time in structured activities and out-of-school clubs than before",
+          "questionIds": [
+            "lt11-q21"
+          ]
+        },
+        {
+          "start": 63,
+          "end": 155,
+          "quote": "children are spending more time in structured activities and out-of-school clubs than before",
+          "questionIds": [
+            "lt11-q22"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Dr Chang",
+      "text": "What's left for outdoor play.",
+      "evidence": []
+    },
+    {
+      "speaker": "Ravi",
+      "text": "Right.",
+      "evidence": []
+    },
+    {
+      "speaker": "Dr Chang",
+      "text": "Your premise is that outdoor play is good. What exactly do you want to focus on in your assignment?",
+      "evidence": []
+    },
+    {
+      "speaker": "Ravi",
+      "text": "Well, not so much on things that apply to exercise in general, like children's muscles getting stronger because they run around. And not on what seems, for instance, self-evident, that outdoor play helps children to concentrate on things other than lessons.",
+      "evidence": []
+    },
+    {
+      "speaker": "Dr Chang",
+      "text": "Sure.",
+      "evidence": []
+    },
+    {
+      "speaker": "Ravi",
+      "text": "I'd like to investigate some of the more unexpected benefits, like to children's digestion. This is because fresh air tends to stimulate hunger, perhaps leaving to one side the question of whether climbing trees helps educate children about the natural world.",
+      "evidence": [
+        {
+          "start": 52,
+          "end": 90,
+          "quote": "benefits, like to children's digestion",
+          "questionIds": [
+            "lt11-q23"
+          ]
+        },
+        {
+          "start": 52,
+          "end": 90,
+          "quote": "benefits, like to children's digestion",
+          "questionIds": [
+            "lt11-q24"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Dr Chang",
+      "text": "No, not really relevant. What sort of decisions do outdoor games and activities force children to make?",
+      "evidence": []
+    },
+    {
+      "speaker": "Ravi",
+      "text": "Well, for example, how they decide how dangerous something might be. And I'd like to outline the main findings on that.",
+      "evidence": [
+        {
+          "start": 19,
+          "end": 67,
+          "quote": "how they decide how dangerous something might be",
+          "questionIds": [
+            "lt11-q23"
+          ]
+        },
+        {
+          "start": 19,
+          "end": 67,
+          "quote": "how they decide how dangerous something might be",
+          "questionIds": [
+            "lt11-q24"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Dr Chang",
+      "text": "Okay. And as you're arguing that there's been a shift in play patterns over the last generation or so, how are you going to substantiate this?",
+      "evidence": []
+    },
+    {
+      "speaker": "Ravi",
+      "text": "Yes. Surveys have compared parents' recollections of their childhood play 30 years ago with what their children do now. And the nature of what children do when they are playing outdoors has changed.",
+      "evidence": []
+    },
+    {
+      "speaker": "Dr Chang",
+      "text": "How exactly?",
+      "evidence": []
+    },
+    {
+      "speaker": "Ravi",
+      "text": "Well, surprisingly, it's not so much how often children play outside or preferences for large or small groups, but the fact that the play sessions don't go on for as long. And games involving one child running after another who tries to get away, these are still as popular as ever. But one thing that has declined is improvised games. And I'd like to examine why this might be.",
+      "evidence": [
+        {
+          "start": 129,
+          "end": 170,
+          "quote": "the play sessions don't go on for as long",
+          "questionIds": [
+            "lt11-q25"
+          ]
+        },
+        {
+          "start": 287,
+          "end": 334,
+          "quote": "one thing that has declined is improvised games",
+          "questionIds": [
+            "lt11-q25"
+          ]
+        },
+        {
+          "start": 129,
+          "end": 170,
+          "quote": "the play sessions don't go on for as long",
+          "questionIds": [
+            "lt11-q26"
+          ]
+        },
+        {
+          "start": 287,
+          "end": 334,
+          "quote": "one thing that has declined is improvised games",
+          "questionIds": [
+            "lt11-q26"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Dr Chang",
+      "text": "Interesting. And what about safety?",
+      "evidence": []
+    },
+    {
+      "speaker": "Ravi",
+      "text": "Well, from my reading, serious accidents are still rare. More kids hurt themselves falling out of bed than out of trees. I think the decline of outdoor play is a problem, which should worry parents. I mean, perhaps the children themselves don't miss it. They may be happy to spend lots of time indoors. But the links between inactivity and physical problems when they're adults are so well established that I think kids should be encouraged to spend more time outdoors with their brothers and sisters and friends.",
+      "evidence": [
+        {
+          "start": 307,
+          "end": 377,
+          "quote": "the links between inactivity and physical problems when they're adults",
+          "questionIds": [
+            "lt11-q27"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Dr Chang",
+      "text": "What about schools?",
+      "evidence": []
+    },
+    {
+      "speaker": "Ravi",
+      "text": "Well, what I think they should do differently regarding outdoor play, and it wouldn't actually require a great deal of expenditure, is base their policy on different outcomes, like developing children's confidence, not just thinking about exam results. Although I don't know how it would go down with the parents.",
+      "evidence": [
+        {
+          "start": 135,
+          "end": 174,
+          "quote": "base their policy on different outcomes",
+          "questionIds": [
+            "lt11-q28"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Dr Chang",
+      "text": "And do children get more contact with nature in rural areas?",
+      "evidence": []
+    },
+    {
+      "speaker": "Ravi",
+      "text": "There's research on this by Smith and Barker. Intuitively, you'd expect children in rural areas to spend more time out in the open. But in fact, they are generally told to keep off agricultural land. Plus, there are difficulties with supervision outside towns and cities.",
+      "evidence": [
+        {
+          "start": 145,
+          "end": 198,
+          "quote": "they are generally told to keep off agricultural land",
+          "questionIds": [
+            "lt11-q29"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Dr Chang",
+      "text": "Right. And Smith and Barker's paper was published in...",
+      "evidence": []
+    },
+    {
+      "speaker": "Ravi",
+      "text": "2001.",
+      "evidence": []
+    },
+    {
+      "speaker": "Dr Chang",
+      "text": "Not the most up-to-date, but still valid to use. But you'll need to stipulate very precisely that their focus was, if I remember correctly, just on rural areas. So you'd need to consider how far their restricted findings might be applicable to urban areas as well.",
+      "evidence": [
+        {
+          "start": 140,
+          "end": 159,
+          "quote": "just on rural areas",
+          "questionIds": [
+            "lt11-q30"
+          ]
+        },
+        {
+          "start": 201,
+          "end": 220,
+          "quote": "restricted findings",
+          "questionIds": [
+            "lt11-q30"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Ravi",
+      "text": "Okay.",
+      "evidence": []
+    },
+    {
+      "speaker": "Dr Chang",
+      "text": "Right. So now I'd suggest you produce an overview of what you're going to cover...",
+      "evidence": []
+    }
+  ]
+}

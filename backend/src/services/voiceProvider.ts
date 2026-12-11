@@ -1,8 +1,8 @@
 import { env } from '../config/env.js'
+import { configuredGeminiKeys } from './geminiKeyPool.js'
 
 export function geminiLiveKeys() {
-  return [...new Set([env.GEMINI_API_KEY, env.GEMINI_API_KEY_2, env.GEMINI_API_KEY_3, env.GEMINI_API_KEY_4, env.GEMINI_API_KEY_5]
-    .flatMap(value => value.split(',')).map(value => value.trim()).filter(Boolean))]
+  return configuredGeminiKeys()
 }
 
 export function naturalVoiceProvider(): 'gemini' | 'openai' | null {

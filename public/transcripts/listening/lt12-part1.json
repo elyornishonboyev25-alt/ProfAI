@@ -1,0 +1,278 @@
+{
+  "sectionId": "lt12-part1",
+  "title": "Film Club",
+  "audioUrl": "/audio/ielts-listening/listening-full-test-12.mp3",
+  "audioSha256": "2e1a1b08a2e2b0b2ea34641f28af201096b8e4e92fb51aa3b4971b3f7b64d55b",
+  "source": {
+    "label": "IELTS Vol 3 · Test 10 · four matching parts checked against the existing recording",
+    "url": "https://engnovate.com/ielts-listening-tests/ielts-vol-3-academic-listening-test-10/"
+  },
+  "status": "verified",
+  "turns": [
+    {
+      "speaker": "Club staff",
+      "text": "Hi, can I help you?",
+      "evidence": []
+    },
+    {
+      "speaker": "Teenager",
+      "text": "Yeah, I saw on the internet that you have a film club here at the cinema. But there wasn't a lot about it. Can you tell me a bit more?",
+      "evidence": []
+    },
+    {
+      "speaker": "Club staff",
+      "text": "Yes, we're still setting up the webpage. Sorry about that. We only started the club a few months ago. It's been very popular right from the beginning. We have regular film showings and there are lots of other benefits.",
+      "evidence": []
+    },
+    {
+      "speaker": "Teenager",
+      "text": "How often does the club meet?",
+      "evidence": []
+    },
+    {
+      "speaker": "Club staff",
+      "text": "Every two weeks, on Thursday nights.",
+      "evidence": []
+    },
+    {
+      "speaker": "Teenager",
+      "text": "Okay. And I'm 16. So could I join?",
+      "evidence": []
+    },
+    {
+      "speaker": "Club staff",
+      "text": "Sure, people of any age can join.",
+      "evidence": [
+        {
+          "start": 6,
+          "end": 32,
+          "quote": "people of any age can join",
+          "questionIds": [
+            "lt12-q1"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Teenager",
+      "text": "Right. So how much does it cost to join?",
+      "evidence": []
+    },
+    {
+      "speaker": "Club staff",
+      "text": "Well, it depends. The basic charge is 24 pounds a season. But for people eligible for concessions, it's 21 pounds 50.",
+      "evidence": [
+        {
+          "start": 99,
+          "end": 116,
+          "quote": "it's 21 pounds 50",
+          "questionIds": [
+            "lt12-q2"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Teenager",
+      "text": "I'm a student.",
+      "evidence": []
+    },
+    {
+      "speaker": "Club staff",
+      "text": "You'd get the concession rate then.",
+      "evidence": []
+    },
+    {
+      "speaker": "Teenager",
+      "text": "That's good.",
+      "evidence": []
+    },
+    {
+      "speaker": "Club staff",
+      "text": "That entitles you to free entry to the club films, and also to two pounds off tickets for all other films on at the cinema. So you'd pay four pounds 50 instead of six pounds 50.",
+      "evidence": [
+        {
+          "start": 63,
+          "end": 85,
+          "quote": "two pounds off tickets",
+          "questionIds": [
+            "lt12-q3"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Teenager",
+      "text": "Great.",
+      "evidence": []
+    },
+    {
+      "speaker": "Club staff",
+      "text": "Okay. Now I don't know if this applies to you, but club members are also eligible for three hours' complimentary parking when there's a film on.",
+      "evidence": [
+        {
+          "start": 86,
+          "end": 120,
+          "quote": "three hours' complimentary parking",
+          "questionIds": [
+            "lt12-q4"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Teenager",
+      "text": "I don't drive, but my girlfriend does, so it might be useful, yes.",
+      "evidence": []
+    },
+    {
+      "speaker": "Club staff",
+      "text": "Okay.",
+      "evidence": []
+    },
+    {
+      "speaker": "Teenager",
+      "text": "Well, I'd definitely like to join.",
+      "evidence": []
+    },
+    {
+      "speaker": "Club staff",
+      "text": "Can you give me any information about the next few films you're showing?",
+      "evidence": []
+    },
+    {
+      "speaker": "Teenager",
+      "text": "I'm afraid we've run out of leaflets for this season. So I'll tell you about the next few films, and hopefully we'll have all the details on the internet soon. So the next meeting is this Thursday, October the 14th, and that's a film called Pablo.",
+      "evidence": []
+    },
+    {
+      "speaker": "Club staff",
+      "text": "Ah, I read the reviews of that. It's set in Argentina, isn't it? About a child who's run away from home?",
+      "evidence": [
+        {
+          "start": 32,
+          "end": 53,
+          "quote": "It's set in Argentina",
+          "questionIds": [
+            "lt12-q5"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Teenager",
+      "text": "That's right. It just came out recently. And the kid somehow gets on TV and he wins a dance competition or something.",
+      "evidence": []
+    },
+    {
+      "speaker": "Club staff",
+      "text": "A singing competition?",
+      "evidence": [
+        {
+          "start": 0,
+          "end": 22,
+          "quote": "A singing competition?",
+          "questionIds": [
+            "lt12-q6"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Teenager",
+      "text": "Yeah. I haven't seen it either, but it tells you on the posters.",
+      "evidence": []
+    },
+    {
+      "speaker": "Club staff",
+      "text": "Yes, it sounds really good. Well, I definitely want to see that. What's on after that?",
+      "evidence": []
+    },
+    {
+      "speaker": "Teenager",
+      "text": "On October the 28th, there's an American film called The Soldier. That's an old silent movie. But in this showing we have someone who will accompany it on the piano, just like they used to in the old cinemas, though it was sometimes an organ accompaniment in those days.",
+      "evidence": [
+        {
+          "start": 139,
+          "end": 164,
+          "quote": "accompany it on the piano",
+          "questionIds": [
+            "lt12-q7"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Club staff",
+      "text": "Must be a pretty old film then. When did they release the first talkies? 1926 or 27?",
+      "evidence": []
+    },
+    {
+      "speaker": "Teenager",
+      "text": "Yes. This was made in 1922, so well before. Though I think they had short feature films with sound by 1923, actually.",
+      "evidence": [
+        {
+          "start": 14,
+          "end": 26,
+          "quote": "made in 1922",
+          "questionIds": [
+            "lt12-q8"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Club staff",
+      "text": "So what sort of film is it?",
+      "evidence": []
+    },
+    {
+      "speaker": "Teenager",
+      "text": "Well, it's billed as a comedy, though you'd think it was a war film from the title. I don't know much about the plot, we don't have much information. You could always look it up on the internet.",
+      "evidence": [
+        {
+          "start": 6,
+          "end": 29,
+          "quote": "it's billed as a comedy",
+          "questionIds": [
+            "lt12-q9"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Club staff",
+      "text": "Yeah, I'll do that.",
+      "evidence": []
+    },
+    {
+      "speaker": "Teenager",
+      "text": "Then the next film after that, so that'll be, let's see, the 11th of November, is a film about animals. And it's just called Tiger. And that's a cartoon film, which makes it sound as if it's for children, but actually it's aimed at adults. And it's really quite frightening in places. I saw it when it first came out.",
+      "evidence": []
+    },
+    {
+      "speaker": "Club staff",
+      "text": "What's it about?",
+      "evidence": []
+    },
+    {
+      "speaker": "Teenager",
+      "text": "It's got no humans in it at all. It's just about the effect of environmental changes millions of years ago on the animals who lived then. It's a really strange film. There's a talk afterwards given by the director. So that should be very popular. You'll need to book early for that, I should think.",
+      "evidence": [
+        {
+          "start": 166,
+          "end": 214,
+          "quote": "There's a talk afterwards given by the director.",
+          "questionIds": [
+            "lt12-q10"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Club staff",
+      "text": "Right. Well, thanks for all that. Now, if you can give me the application form...",
+      "evidence": []
+    }
+  ]
+}

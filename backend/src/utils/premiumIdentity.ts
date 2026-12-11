@@ -9,11 +9,14 @@ export const premiumIdentitySelect = {
   email: true,
   premiumGrant: { select: { plan: true, source: true, startsAt: true, expiresAt: true } },
   billingSubscriptions: { select: { audience: true, startsAt: true, expiresAt: true } },
+  botEnrollments: { where: { status: 'ACTIVE' }, select: { plan: true, startsAt: true, paidUntil: true } },
 } satisfies Prisma.UserSelect
 
 type PremiumIdentity = Prisma.UserGetPayload<{ select: typeof premiumIdentitySelect & { nickname: true } }>
 
 export function hasPremiumIdentity(user: PremiumIdentity, now = new Date()) {
-  const access = resolveAccountAccess(user.premiumGrant, isPremiumUser(user), user.billingSubscriptions, now)
+  const botSubscriptions = (user.botEnrollments ?? []).filter(seat => seat.startsAt && seat.paidUntil)
+    .map(seat => ({ audience: seat.plan, startsAt: seat.startsAt!, expiresAt: seat.paidUntil! }))
+  const access = resolveAccountAccess(user.premiumGrant, isPremiumUser(user), [...user.billingSubscriptions, ...botSubscriptions], now)
   return access.active
 }

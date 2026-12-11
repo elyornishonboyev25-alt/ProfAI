@@ -1,0 +1,1060 @@
+{
+  "hard-math-126": {
+    "answer": "5/2",
+    "score": 9,
+    "explanation": "Use the vertex form h(t) = A(t − 7)² + 1296. Since the object reaches the ground at t = 16, 81A + 1296 = 0, so A = −16. Set the height to 972: −16(t − 7)² + 1296 = 972, giving (t − 7)² = 324/16 = 20.25. Thus t = 7 ± 4.5, or 2.5 and 11.5 seconds. The first time is 2.5 seconds."
+  },
+  "hard-math-127": {
+    "answer": "7",
+    "score": 9,
+    "explanation": "The radical in the original equation has index 2n. Since that index is even, x is nonnegative. Raise both sides to the power 2n to obtain x^(2n) = 2xⁿ + 35. Let u = xⁿ ≥ 0. Then u² − 2u − 35 = (u − 7)(u + 5) = 0. The negative solution u = −5 is impossible, so xⁿ = 7."
+  },
+  "hard-math-128": {
+    "answer": "-49/10",
+    "score": 8,
+    "explanation": "First compute c = f(−4) = 3 + |−2(−4) − (−4)²| = 3 + |8 − 16| = 11. Substitute this into g: g(11) = |−11/(11 − 1)| − 11 + 5 = 11/10 − 6 = −49/10 = −4.9. The absolute-value bars make the fraction positive before the remaining terms are combined."
+  },
+  "hard-math-129": {
+    "answer": "D",
+    "score": 8,
+    "explanation": "Because f(24) is negative, a is nonzero. The zero f(−24) = 0 therefore requires the radicand −24 + b to be zero, giving b = 24. Now f(24) = a√48 < 0, so a < 0. Consequently a < b, since b is positive. The exact negative value of a is not fixed, so neither listed value of f(0) is forced. Choice D is the required relationship."
+  },
+  "hard-math-130": {
+    "answer": "A",
+    "score": 8,
+    "explanation": "Apply the quadratic formula: x = [20 ± √(400 + 136)]/4 = [20 ± 2√134]/4 = 5 ± (1/2)√134. The solution using the minus sign has h = 5 and k = 134. Therefore h + k = 139, choice A. Factoring 4 out of the discriminant is necessary to put the radical coefficient in the stated form."
+  },
+  "hard-math-131": {
+    "answer": "D",
+    "score": 8,
+    "explanation": "The vertex gives y = a(x − 9)² − 14. To cross the x-axis twice when the vertex is below it, the parabola must open upward, so a > 0. The expression a + b + c equals the value at x = 1, which is a(1 − 9)² − 14 = 64a − 14 > −14. Only −12 among the choices is greater than −14, so choice D could be the value."
+  },
+  "hard-math-132": {
+    "answer": "A",
+    "score": 8,
+    "explanation": "Expand (hx − k)(x + j) = hx² + (hj − k)x − kj. Comparing the x coefficient with −13 gives hj − k = −13, so hj = k − 13. The leading coefficient is h = b, and h is nonzero because the original expression is quadratic. Therefore (k − 13)/h = j, which is an integer by the stated conditions. This is choice A."
+  },
+  "hard-math-133": {
+    "answer": "13",
+    "score": 7,
+    "explanation": "Put the right side over the common denominator: [p(x − 3) + w(x − 19)]/[(x − 19)(x − 3)]. Its numerator is (p + w)x − 3p − 19w. Because the identity holds for every allowed x, this numerator equals 13x − 135. Comparing coefficients of x directly gives p + w = 13; solving for p and w separately is unnecessary."
+  },
+  "hard-math-134": {
+    "answer": "25/31",
+    "score": 10,
+    "explanation": "Combine the left-side fractions. Their numerator is 3x(2x + 3b) − 7(ax − 5) = 6x² + (9b − 7a)x + 35. Comparing it with 6x² + 5x + a + b gives 9b − 7a = 5 and a + b = 35. Substitute b = 35 − a: 315 − 16a = 5, so a = 155/8 and b = 125/8. Therefore b/a = (125/8)/(155/8) = 25/31."
+  },
+  "hard-math-135": {
+    "answer": "A",
+    "score": 8,
+    "explanation": "In form I as printed, f(x) = 0.0625·0.5·2^(x+2), which increases on the stated interval. Its minimum occurs at x = 2 and is 0.0625·0.5·16 = 0.5, a constant explicitly displayed in that form. Form II decreases because its base is 0.2; its minimum occurs at x = 8 and is 1500(0.2)⁵ = 0.48. That value is not one of its displayed constants or coefficients. Thus only form I qualifies, choice A."
+  },
+  "hard-math-136": {
+    "answer": "50",
+    "score": 9,
+    "explanation": "Set t = x² and expand a(t + b)(ct + 32). Coefficient comparison gives ac = 40, ab = 10, and 32a + abc = 240. Substitute c = 40/a and ab = 10 into the last equation: 32a + 400/a = 240. This becomes 2a² − 15a + 25 = (2a − 5)(a − 5) = 0. Since a is an integer, a = 5; then b = 2 and c = 8. Hence a(b + c) = 5(10) = 50."
+  },
+  "hard-math-137": {
+    "answer": "26",
+    "score": 9,
+    "explanation": "Exactly one real solution requires zero discriminant: 25s² − 64r² = 0. Since rs = 160 is positive, r and s have the same sign, so s = (8/5)r. Substitute into rs = 160 to get (8/5)r² = 160, hence r² = 100. The possible pairs are (10, 16) and (−10, −16). In either case |r + s| = 26."
+  },
+  "hard-math-138": {
+    "answer": "2",
+    "acceptedAnswers": [
+      "2",
+      "-10/3"
+    ],
+    "score": 9,
+    "explanation": "Rearrange the equation as −3x² + (112 + p)x + 5 − w = 0. Its roots w/2 and −w/2 have product −w²/4. The coefficient formula gives product (5 − w)/(−3) = (w − 5)/3. Equating these yields −3w² = 4w − 20, or 3w² + 4w − 20 = (3w + 10)(w − 2) = 0. Thus w can be 2 or −10/3; either is a valid response. The zero root sum also gives p = −112."
+  },
+  "hard-math-139": {
+    "answer": "A",
+    "score": 8,
+    "explanation": "Write the parabola in vertex form: y = a(x + 2)² − 1. Its two x-intercepts require a > 0. Expanding gives b = 4a and c = 4a − 1, so 2a + b + 3c = 18a − 3 > −3. Of the choices, only −2 is greater than −3. It is attainable with a = 1/18, so choice A is correct."
+  },
+  "hard-math-140": {
+    "answer": "D",
+    "score": 8,
+    "explanation": "Vertex form is y = a(x − 3)² + 11, so b = −6a and c = 9a + 11. The condition c < 0 requires a < −11/9. Multiplying by −6 reverses the inequality, giving b > 22/3, approximately 7.333. Among 5, 6, 7, and 8, only 8 satisfies this strict lower bound, so choice D could be b."
+  },
+  "hard-math-141": {
+    "answer": "C",
+    "score": 8,
+    "explanation": "Use exponent rules to write (0.92)^(3x) = [(0.92)³]ˣ. The one-unit multiplier is therefore 0.92³ = 0.778688. Equating this with 1 − p/100 gives p = 100(1 − 0.778688) = 22.1312. The closest listed value is 22, choice C. Tripling an 8% decrease would ignore compounding."
+  },
+  "hard-math-142": {
+    "answer": "5/4",
+    "score": 10,
+    "explanation": "The original function is f(x) = −aˣ + b. Translating left by 6 and down by 2 gives g(x) = f(x + 6) − 2 = −a^(x+6) + b − 2. At x = −6, g(−6) = b − 3 = 61/64, so b = 253/64. The x-intercept −3 gives 0 = −a³ + b − 2, hence a³ = 125/64. Taking the real cube root gives a = 5/4."
+  },
+  "hard-math-143": {
+    "answer": "-7/18",
+    "score": 8,
+    "explanation": "The two given zeros give g(x) = a(x + 4)(x − 8) = a(x² − 4x − 32). Thus b = −4a and c = −32a. The condition b + c = 14 becomes −36a = 14, so a = −14/36 = −7/18. Both zeros are retained by this factorization."
+  },
+  "hard-math-144": {
+    "answer": "C",
+    "score": 9,
+    "explanation": "Equal values at −4 and 8 locate the symmetry axis at x = 2. Since the leading coefficient is −3, the axis formula x = −b/(2·−3) gives b = 12. The root sum is −b/(−3) = 4, so statement I is true and statement II is false. The vertex value is k = f(2) = −12 + 24 + c = c + 12, so c < k and statement III is true. Hence I and III only, choice C."
+  },
+  "hard-math-145": {
+    "answer": "C",
+    "score": 8,
+    "explanation": "A horizontal line meets this downward-opening parabola exactly once only when it passes through the vertex. Complete the square: −x² + 9x − 100 = −(x − 9/2)² − 319/4. The vertex's y-coordinate is therefore −319/4, so c = −319/4, choice C."
+  },
+  "hard-math-146": {
+    "answer": "25",
+    "score": 8,
+    "explanation": "For the monic cubic x³ − 6x² + 11x − 6, Vieta's formulas give a + b + c = 6 and ab + bc + ac = 11. Therefore (a + b + c)² − (ab + bc + ac) = 6² − 11 = 25. The actual roots 1, 2, and 3 provide a direct check, but finding them is unnecessary."
+  },
+  "hard-math-147": {
+    "answer": "74.8",
+    "score": 9,
+    "explanation": "In the displayed quadratic −2x² + 8x − b/a = 0, the root product is (−b/a)/(−2) = b/(2a). Set this equal to 5/7 to get b/a = 10/7, or a = 0.7b. Since b is 64% less than c, b = 0.36c. Hence a = 0.7(0.36c) = 0.252c, which is 25.2% of c. It is therefore 100 − 25.2 = 74.8% less than c, so p = 74.8."
+  },
+  "hard-math-51": {
+    "answer": "D",
+    "score": 8,
+    "explanation": "Equal outputs at −5 and 1 place the axis of symmetry halfway between them, at x = −2. For f(x) = ax² + 2x + c, the axis is x = −2/(2a) = −1/a, so a = 1/2. The vertex value is then k = f(−2) = c − 2. The condition k < 0 implies only c < 2, which permits positive, zero, or negative c. Thus statement I need not hold, and statement II is false because a = 1/2 < 1. Neither statement must be true, choice D."
+  },
+  "hard-math-52": {
+    "answer": "C",
+    "score": 7,
+    "explanation": "Complete the square: f(x) = 5(x² + 12x) + 181 = 5(x + 6)² + 1. Its minimum is therefore 1. Replacing x by x + 8 translates the graph horizontally without changing that minimum: g(x) = 5(x + 14)² + 1. Thus g also has minimum 1, choice C."
+  },
+  "hard-math-53": {
+    "answer": "C",
+    "score": 7,
+    "explanation": "Complete the square: x² + (25/2)x = (x + 25/4)² − (25/4)². The square is nonnegative and equals zero at x = −25/4. Therefore the minimum value is −(25/4)², choice C. The positive versions are the magnitude of the square rather than the minimum, and 25/2 is the coefficient rather than half the coefficient."
+  },
+  "hard-math-54": {
+    "answer": "C",
+    "score": 8,
+    "explanation": "Write s(t) = −2t² + 53t + 1 = −2(t − 53/4)² + 1 + 2(53/4)². Since the squared term has a negative coefficient, its greatest contribution is zero, attained at t = 53/4. The maximum is therefore 1 + 2(53/4)², choice C. The added 1 shifts the original quadratic's maximum upward by exactly 1."
+  },
+  "hard-math-56": {
+    "answer": "A",
+    "score": 8,
+    "explanation": "At the end of the first four months, the balance is 700(1.006) = 704.20 dollars. After that date, each two-month period multiplies the previous balance by 1.001. There are (x − 4)/2 such periods by month x, so B(x) = 704.20(1.001)^((x−4)/2), choice A. It gives 704.20 at month 4 and one additional 0.1% increase at month 6, matching both checkpoints."
+  },
+  "hard-math-61": {
+    "answer": "D",
+    "score": 8,
+    "explanation": "First factor out x − 9: y²(x − 9) − 36(x − 9)³ = (x − 9)[y² − 36(x − 9)²]. The bracket is a difference of squares, so it factors as [y − 6(x − 9)][y + 6(x − 9)]. The second factor simplifies to y + 6x − 54, which is choice D. The other listed expressions are not among these factors."
+  },
+  "hard-math-67": {
+    "answer": "4563",
+    "score": 8,
+    "explanation": "The pyramid's perpendicular height is 9 cm. Its square base has edge (13/3)(9) = 39 cm, so the base area is 39² = 1521 cm². A pyramid's volume is one-third its base area times its perpendicular height. Hence V = (1/3)(1521)(9) = 4563 cm³. The sloping edges shown in the original figure are not needed for this calculation."
+  },
+  "hard-math-76": {
+    "answer": "D",
+    "score": 8,
+    "explanation": "The base area is πr² = 225π, so r = 15 cm. The cone volume equation 2700π = (1/3)(225π)h gives h = 36 cm. The radius, perpendicular height, and slant height form a right triangle, so the slant height is √(15² + 36²) = √1521 = 39 cm, choice D."
+  },
+  "hard-math-77": {
+    "answer": "2210",
+    "score": 8,
+    "explanation": "Since P is the midpoint of NQ and PQ = 52, NP = 52 and NQ = 104 feet. The rectangle has height NS = 18, so its area is 104(18) = 1872 square feet. The semicircle has diameter NP = 52 and radius 26, giving area (1/2)π(26²) = 338π. The two regions meet only along their boundary in the original figure, so the total is 338π + 1872. Thus a + b = 2210."
+  },
+  "hard-math-78": {
+    "answer": "A",
+    "score": 9,
+    "explanation": "Subtract the lateral area from the total to obtain base area 36864 − 20480 = 16384, so the square's side is 128 inches. The lateral area equals (1/2)(4·128)l = 256l, giving slant height l = 20480/256 = 80. The perpendicular height, half the base edge, and slant height form a right triangle. Therefore h = √(80² − 64²) = √2304 = 48 inches, choice A."
+  },
+  "hard-math-79": {
+    "answer": "D",
+    "score": 8,
+    "explanation": "A rectangle's diagonal is a diameter of its circumscribed circle. The circumference 114π therefore gives diagonal 114. Since that is twice the shorter side, the shorter side is 57. The longer side is √(114² − 57²) = 57√3 by the Pythagorean theorem. The area is 57(57√3) = 3249√3, choice D."
+  },
+  "hard-math-80": {
+    "answer": "214/3",
+    "score": 8,
+    "explanation": "The equilateral triangle's side is 642/3 = 214 cm. Its altitude is 214√3/2 = 107√3. The circumcenter of an equilateral triangle lies two-thirds of the way from a vertex down the altitude, so its circumradius is (2/3)(107√3) = (214/3)√3 cm. Comparing with w√3 gives w = 214/3."
+  },
+  "hard-math-81": {
+    "answer": "C",
+    "score": 7,
+    "explanation": "Complete both squares: (x − 3)² + (y − 2)² = 51 + 9 + 4 = 64. Thus the circle's radius is 8. A square circumscribed about the circle has side length equal to its diameter, 16. Its perimeter is 4(16) = 64, choice C."
+  },
+  "hard-math-82": {
+    "answer": "1.485",
+    "score": 8,
+    "explanation": "Use the complementary-angle identities cos(90° − a) = sin a and sin(90° − b) = cos b. With y = 0, sin(a + y) = sin a. The expression is therefore 2 sin a cos b + sin a cos b = 3 sin a cos b. Substitute the given values: 3(0.50)(0.99) = 1.485."
+  },
+  "hard-math-83": {
+    "answer": "113/2",
+    "score": 10,
+    "explanation": "The right-angle mark at B in the original figure makes AC a diameter, so AC = 115. In right triangle ABC, BD is the altitude to the hypotenuse; therefore AD·CD = BD² = 226. Also AD + CD = 115. The two segment lengths are the roots of t² − 115t + 226 = 0, namely 2 and 113. Since AB < BC, the corresponding projection AD is shorter than CD, so AD = 2 and CD = 113. Thus r = CD/AD = 113/2."
+  },
+  "hard-math-84": {
+    "answer": "9216",
+    "score": 7,
+    "explanation": "All six edges are 96 cm long, so each of the pyramid's four faces is an equilateral triangle of side 96. Each face has area (√3/4)(96²) = 2304√3 cm². Multiplying by four faces gives total surface area 9216√3 cm², so k = 9216. The surface area includes the base as well as the three other faces."
+  },
+  "hard-math-85": {
+    "answer": "320",
+    "score": 9,
+    "explanation": "The right-angle mark at C gives BC² = AB² − AC² = 89 − 64 = 25, so BC = 5. The larger base AE is AC + CE = 8 + 24 = 32. Triangles ABC and ADE are similar because both are right triangles and share angle A. Their linear scale factor is AE/AC = 4, so DE = 4(5) = 20. The area of ADE is (1/2)(32)(20) = 320 square units."
+  },
+  "hard-math-86": {
+    "answer": "736",
+    "score": 9,
+    "explanation": "Both L and N are equidistant from K and M, so diagonal LN is the perpendicular bisector of KM. Its intersection G has GK = GM = 1. Right triangle LGK gives LG = √(3² − 1²) = √8. Right triangle NGK gives GN = √(27² − 1²) = √728. The original kite places L and N on opposite sides of KM, so LN = √8 + √728. Thus p + w = 8 + 728 = 736."
+  },
+  "hard-math-87": {
+    "answer": "D",
+    "score": 8,
+    "explanation": "The outer radius is 48/2 = 24 inches, and the inner radius is 24 − 3/8 = 23.625 inches. The steel occupies the difference between two cylinders of the same height. Its volume is π(24² − 23.625²)(138) = 2464.59375π, approximately 7742.75 cubic inches. The closest listed value is 7743, choice D. The wall thickness must be subtracted from the radius, not the outside diameter."
+  },
+  "hard-math-88": {
+    "answer": "3004",
+    "score": 10,
+    "explanation": "The larger radius is (20/11)(4.95) = 9 cm, so the inscribed cube has side 18 cm. Check the frustum height using its slant height: h = √(18.45² − (9 − 4.95)²) = 18 cm, consistent with the cube. The frustum volume is (πh/3)(R² + Rr + r²) = 6π(81 + 44.55 + 24.5025) = 900.315π cm³. The cube volume is 18³ = 5832 cm³. Their difference is approximately 3003.58 cm³, which rounds to 3004."
+  },
+  "hard-math-89": {
+    "answer": "150",
+    "score": 9,
+    "explanation": "The circle has radius 5. Since it is tangent to both axes and its center coordinates are positive, the center is (5, 5). The radius from that center to (8, 9) has slope 4/3, so the tangent has slope −3/4. Its equation is 3(x − 8) + 4(y − 9) = 0, or 3x + 4y = 60. The intercepts are (20, 0) and (0, 15). Triangle AOB therefore has area (1/2)(20)(15) = 150."
+  },
+  "hard-math-90": {
+    "answer": "0.682",
+    "score": 10,
+    "explanation": "The original diagram places the center Q on AC, so AC is a diameter and angle ABC is right. In right triangle ABD, BD = √(58² − 40²) = 42. The projection theorem gives AB² = AD·AC, so AC = 58²/40 = 84.1 and the radius is 42.05. The unshaded triangle has area (1/2)(84.1)(42) = 1766.1. Divide by the circle area π(42.05²) to get the unshaded proportion, then subtract from 1. The shaded probability is approximately 0.682069, which rounds to 0.682."
+  },
+  "hard-math-91": {
+    "answer": "A",
+    "score": 7,
+    "explanation": "At the graph's x-intercept, the number of K-type stars is zero and there are about 160 M-type stars. Thus their common estimated mass is approximately 132778/160 = 829.8625 quettagrams per M-type star. Of the listed choices, 828 is closest, so choice A is correct. The y-intercept would instead estimate the mass of a K-type star."
+  },
+  "hard-math-92": {
+    "answer": "A",
+    "score": 8,
+    "explanation": "Adding 1 to every value of data set A would produce 9, 12, 13, 16, 22, 28 without changing its standard deviation. Thus h = 28 makes the two standard deviations equal, so statement II is invalid. Raising the largest value to 29 increases the spread, making statement III invalid. Lowering that largest value from 28 to 23 brings it toward the other values and decreases the standard deviation. Therefore only h = 23 works, choice A."
+  },
+  "hard-math-93": {
+    "answer": "31.8",
+    "score": 8,
+    "explanation": "If the total composition mass is T, then 0.659T = 133, so T = 133/0.659, approximately 201.821 kg. The nonmuscle portion is T − 133, approximately 68.821 kg. Bone makes up 46.2% of that remainder, giving (133/0.659 − 133)(0.462), approximately 31.795 kg. Rounded to the nearest tenth, the bone mass is 31.8 kg."
+  },
+  "hard-math-94": {
+    "answer": "B",
+    "score": 8,
+    "explanation": "Convert meters to miles by dividing by 1609. To convert the denominator from seconds squared to minutes squared, multiply by 60² = 3600, not merely by 60. The acceleration is 10.7(3600)/1609, approximately 23.9403 miles per minute squared. It rounds to 23.9, choice B."
+  },
+  "hard-math-95": {
+    "answer": "A",
+    "score": 8,
+    "explanation": "A speed equal to 6600% of c is a = 66c. Also c = 0.004% of b = 0.00004b, so b = c/0.00004 = 25000c. Adding gives a + b = 66c + 25000c = 25066c, choice A. The conversion of 0.004% to decimal form requires dividing by 100."
+  },
+  "hard-math-96": {
+    "answer": "B",
+    "score": 7,
+    "explanation": "The condition 'at least 10 years of age' restricts the sample space to the last two age columns. Their combined total is 35 + 35 = 70 participants. Of these, group A contributes 19 + 11 = 30. The conditional probability is therefore 30/70 = 3/7, choice B. Using all 105 participants would ignore the stated condition."
+  },
+  "hard-math-97": {
+    "answer": "103",
+    "score": 8,
+    "explanation": "The total of all 175 boiling points is 175(167) = 29225. The semivolatile compounds account for 50(327) = 16350 of that total. The remaining 125 compounds therefore have total 29225 − 16350 = 12875. Their mean is 12875/125 = 103°C. This uses the group sizes as weights rather than averaging the two group means equally."
+  },
+  "hard-math-98": {
+    "answer": "700",
+    "score": 9,
+    "explanation": "Translate the percentages as A = 4.83B and A = 0.00069C. Equating them gives C/B = 4.83/0.00069 = 7000. Thus C is 700000% of B, so p = 700000. The question asks for p/1000, which is 700. Reporting 7000 would confuse a multiplicative ratio with the requested scaled percentage."
+  },
+  "hard-math-99": {
+    "answer": "D",
+    "score": 8,
+    "explanation": "A side length 55% shorter is 45% of the original side length. The same actual distance is compressed into 0.45 as many inches, so the distance represented by each inch increases by the factor 1/0.45. The new scale is 17/0.45, approximately 37.78 miles per inch, choice D. Multiplying by 0.45 would describe the opposite change in map scale."
+  },
+  "hard-math-100": {
+    "answer": "217",
+    "score": 8,
+    "explanation": "Of the 2000 first-webinar attendees, 35% did not attend the second webinar, giving 2000(0.35) = 700 people. Of that specific group, 31% attended the third webinar. The requested count is therefore 700(0.31) = 217. The 44% figure applies to people who attended both the first and second webinars and is irrelevant to this subgroup."
+  },
+  "hard-math-101": {
+    "answer": "D",
+    "score": 9,
+    "explanation": "The original best-fit line rises by about 0.8 as x increases from 100 to 130, so its slope is about 0.027, close to 35/1301. This rules out the much smaller slopes 1/131. Adding 649 to every x-value translates the line rightward, preserving the slope and lowering the y-intercept by about 649(0.027), or 17.5. The original intercept is about 11.5, so the new intercept is about −6. Thus choice D matches both the unchanged slope and the translated intercept."
+  },
+  "hard-math-102": {
+    "answer": "A",
+    "score": 8,
+    "explanation": "The relationships are a = 23.52(b + c) and b = 0.84c. Hence c = b/0.84, so a/b = 23.52(1 + 1/0.84) = 51.52. A ratio of 51.52 means a is 5152% of b, choice A. The numerical ratio and the requested percentage differ by a factor of 100."
+  },
+  "hard-math-103": {
+    "answer": "700",
+    "score": 8,
+    "explanation": "Let each initial population be N. A 1900% increase makes the prey population N + 19N = 20N. A 150% increase makes the predator population N + 1.5N = 2.5N. The excess prey population relative to the final predator population is (20N − 2.5N)/(2.5N) = 7. Converting that excess ratio to a percentage gives p = 700."
+  },
+  "hard-math-104": {
+    "answer": "C",
+    "score": 9,
+    "explanation": "Both data sets contain 12 + 21 + 30 = 63 observations. For A, the weighted sum is 12c + 21(2c) + 30(3c) = 144c, so r = 144c/63. For B, it is 30c + 21(2c) + 12(3c) = 108c, so q = 108c/63. The ratio r/q is 144/108 = 4/3, choice C. The negative nonzero value of c cancels and does not make the ratio negative."
+  },
+  "hard-math-105": {
+    "answer": "A",
+    "score": 9,
+    "explanation": "The enlarged map's linear dimensions are multiplied by 1.70. Thus 1 inch on the larger map corresponds to 1/1.70 inch on the original, or an actual distance of 150/1.70 feet. One square inch therefore represents (150/1.70)², approximately 7785.467 square feet. Rounding to the nearest tenth gives 7785.5, choice A. The linear scale factor must be squared when converting area."
+  },
+  "hard-math-1": {
+    "answer": "D",
+    "score": 7,
+    "explanation": "Rearrange x/9 − (3r/7)y = 34 to (3r/7)y = x/9 − 34. The coefficient of x in y is (1/9)(7/(3r)) = 7/(27r). A system of two linear equations has no solution when its lines are distinct and parallel, so the other line must have this same slope. Choice D has that slope; the intercept must differ from the given line's intercept."
+  },
+  "hard-math-2": {
+    "answer": "15/2",
+    "score": 7,
+    "explanation": "The first equation simplifies to 45x + 33y = −159. Divide all its terms by 3 to obtain 15x + 11y = −53. For infinitely many solutions, the second equation must describe the identical line. Comparing 2wx + 11y = −53 gives 2w = 15, so w = 15/2 = 7.5."
+  },
+  "hard-math-3": {
+    "answer": "D",
+    "score": 6,
+    "explanation": "In the region x < 0 and y > 0, both 5x and −7y are negative. Their sum is therefore negative and cannot exceed 35. Each other region has a solution: (8, 0) lies on the x-axis, (10, 1) lies in the first quadrant, and (−1, −10) lies in the third quadrant. Thus only choice D contains no solutions."
+  },
+  "hard-math-4": {
+    "answer": "C",
+    "score": 6,
+    "explanation": "Expand and collect terms: 4a − ax = 28 − 7x, so (7 − a)x = 28 − 4a. There is exactly one solution when 7 − a is nonzero. If a = 7, both sides reduce to 0 = 0, which has infinitely many solutions. The other listed values keep a nonzero coefficient of x. Therefore a cannot equal 7, choice C."
+  },
+  "hard-math-5": {
+    "answer": "48",
+    "score": 8,
+    "explanation": "Write line s as y = x/4 − 6, so its slope is 1/4. A perpendicular line has slope −4. Using the points (k, 0) and (60, −k), the slope of line t is −k/(60 − k). Set this equal to −4: −k = −240 + 4k, hence 5k = 240 and k = 48. The two points are distinct at this value, and their slope is −48/12 = −4."
+  },
+  "hard-math-6": {
+    "answer": "A",
+    "score": 7,
+    "explanation": "The y-intercept gives the point (0, −16). Together with (−12, 44), this gives slope (−16 − 44)/(0 + 12) = −5, so y = −5x − 16. At y = 14, solve 14 = −5a − 16 to get a = −6. At x = 2, b = −10 − 16 = −26. Thus a + b = −32, choice A."
+  },
+  "hard-math-7": {
+    "answer": "C",
+    "score": 7,
+    "explanation": "After two weeks, the model gives 1800 + 2(120) = 2040 bees. For w > 2, another w − 2 weeks contribute 180(w − 2), giving 2040 + 180(w − 2) = 1680 + 180w bees. The number still needed is the goal minus this population: 3300 − (1680 + 180w) = 1620 − 180w. This is choice C."
+  },
+  "hard-math-8": {
+    "answer": "D",
+    "score": 6,
+    "explanation": "In a total-resistance equation, each coefficient is the resistance of one resistor of that type. Therefore a = 1/7 and b = 1/9. Their positive difference is 1/7 − 1/9 = (9 − 7)/63 = 2/63 ohms, choice D. The right side is the total resistance, not the difference between the two individual resistances."
+  },
+  "hard-math-9": {
+    "answer": "A",
+    "score": 7,
+    "explanation": "Line k has slope m, so the perpendicular line l has slope −1/m. Use its known point (2, 8): y − 8 = (−1/m)(x − 2). At x = 3, the horizontal change is 1 and the vertical change is −1/m. Hence (3, 8 − 1/m) is on l, choice A. Using ±m would fail to take the reciprocal."
+  },
+  "hard-math-10": {
+    "answer": "A",
+    "score": 7,
+    "explanation": "From the displayed intercepts (−8, 0) and (0, −3), line h has slope −3/8 and y-intercept −3. Write sx + 72y = t as y = −(s/72)x + t/72. A system with no solution requires the same slope but a different intercept. Matching slopes gives s = 27; matching the intercept would give t/72 = −3, or t = −216. That value would make the lines identical, so it is the value that is not possible, choice A."
+  },
+  "hard-math-11": {
+    "answer": "403",
+    "score": 8,
+    "explanation": "The displayed left side is (12x + 28)/4 − s/13 = 3x + 7 − s/13. The right side is rx − 8r. For infinitely many solutions, the coefficients of x must match, giving r = 3. The constants must then satisfy 7 − s/13 = −24, so s/13 = 31 and s = 403. Verification: both sides become 3x − 24 for every x, and s is positive."
+  },
+  "hard-math-12": {
+    "answer": "B",
+    "score": 7,
+    "explanation": "Expand the left side to 7ax − 14a + 5a = 7ax − 9a. The right side is 7ax − 14a − 35. The x-terms already match. For the equations to agree for every x, their constants must also agree: −9a = −14a − 35. Thus 5a = −35 and a = −7. Only this value makes the equation an identity, choice B."
+  },
+  "hard-math-13": {
+    "answer": "67",
+    "score": 8,
+    "explanation": "Let u = x − 18 and v = y + 25. Multiply both equations by 6 to obtain u + 2v = −30 and 2u − v = 30. From the second, v = 2u − 30. Substitution gives u + 4u − 60 = −30, so u = 6 and v = −18. Therefore x = 24 and y = −43. The requested difference is 24 − (−43) = 67."
+  },
+  "hard-math-14": {
+    "answer": "191",
+    "score": 7,
+    "explanation": "Add the two equations to cancel the terms involving y − 11. This gives x/6 + x/9 = 50, or 5x/18 = 50. Thus x = 180. Substitute in the first equation: 30 + 4(y − 11) = 30, so y = 11. Therefore x + y = 180 + 11 = 191."
+  },
+  "hard-math-15": {
+    "answer": "D",
+    "score": 8,
+    "explanation": "Because g(x) = f(x)/(x + 5), the row g(−8) = 0 gives f(−8) = 0. The row g(10) = 6 gives f(10) = 6(15) = 90. Since f is linear, its slope is (90 − 0)/(10 + 8) = 5. Hence f(x) = 5(x + 8) = 5x + 40, whose y-intercept is (0, 40), choice D. The remaining row checks: f(−20)/(−15) = −60/(−15) = 4."
+  },
+  "hard-math-16": {
+    "answer": "B",
+    "score": 7,
+    "explanation": "Using the first two rows, the slope is (15 − 23)/(−s + 3s) = −8/(2s) = −4/s. Write y = −4x/s + b. The point (−s, 15) gives 15 = 4 + b, so b = 11. Multiplying by s gives sy = −4x + 11s, or 4x + sy = 11s, choice B. At x = 2s, this equation gives y = 3, agreeing with the third row."
+  },
+  "hard-math-17": {
+    "answer": "D",
+    "score": 7,
+    "explanation": "For p, use the slope between (3, 26) and (c, −6): 8 = (−6 − 26)/(c − 3) = −32/(c − 3). Thus c − 3 = −4 and c = −1. The two known points on t are then (−1, −7) and (4, 38). Its slope is (38 + 7)/(4 + 1) = 45/5 = 9, choice D."
+  },
+  "hard-math-18": {
+    "answer": "-7",
+    "score": 8,
+    "explanation": "The four consecutive odd integers are x, x + 2, x + 4, and x + 6. Translate the stated bound as 28(x + 4) ≤ x + (x + 6) − 50. Expanding gives 28x + 112 ≤ 2x − 44, hence 26x ≤ −156 and x ≤ −6. Since x must be odd, the largest possible value is −7. The next odd integer, −5, violates the inequality."
+  },
+  "hard-math-19": {
+    "answer": "B",
+    "score": 8,
+    "explanation": "The original slopes are −13/17 and −a/b. Perpendicularity gives 13a/(17b) = −1, so a/b = −17/13. In choice B the slopes are −52/34 = −26/17 and −2a/(4b) = −a/(2b) = 17/26. Their product is −1, so they are perpendicular. The other choices give slope products 1, −25, and 1, respectively; none is perpendicular."
+  },
+  "hard-math-20": {
+    "answer": "-7",
+    "score": 7,
+    "explanation": "The inequality becomes ax ≤ 42. To obtain a solution interval extending to the right, a must be negative, so division reverses the inequality: x ≥ 42/a. The stated boundary is exactly −6; therefore 42/a = −6. Solving gives a = −7. Substitution checks: −7x − 27 ≤ 15 is equivalent to −7x ≤ 42 and then x ≥ −6."
+  },
+  "hard-math-21": {
+    "answer": "A",
+    "score": 8,
+    "explanation": "Let n be the number of products sold. Each additional product corresponds to a $2.50 price decrease from $150, so the unit price is 150 − 2.5n. The revenue condition is n(150 − 2.5n) = 2187.5. Divide by 2.5 and rearrange: n² − 60n + 875 = 0 = (n − 25)(n − 35). Thus 25 or 35 products could generate that revenue. Only 25 is listed, choice A. Its price is $87.50, and 25 × $87.50 = $2187.50."
+  },
+  "hard-math-22": {
+    "answer": "A",
+    "score": 7,
+    "explanation": "The principal portion of the first payment is $220.93. A 0.5% increase per payment multiplies this portion by 1.005, so the principal portion of payment x is 220.93(1.005)^(x−1). The exponent is x − 1 because the first payment has undergone zero increases. Subtract that portion from the fixed $298 payment to obtain the interest portion: 298 − 220.93(1.005)^(x−1), choice A."
+  },
+  "hard-math-23": {
+    "answer": "A",
+    "score": 7,
+    "explanation": "Increasing x by 1 in f multiplies the value by 1.84, so p = 84. To obtain the same multiplier over an increase of 4 in x, the exponent must increase by 1 over that interval. Therefore g(x) = k(1.84)^(x/4), equivalently k((1.84)^x)^(1/4), works. Indeed g(x + 4)/g(x) = (1.84)^1 = 1.84. This is the expression shown in choice A; shifting an exponent by a constant does not change its growth interval."
+  },
+  "hard-math-24": {
+    "answer": "D",
+    "score": 8,
+    "explanation": "By the factor theorem, x + 2b is a factor exactly when substituting x = −2b makes the expression zero. For 3x² + Cx + 18b, this gives 12b² − 2Cb + 18b = 2b(6b − C + 9). Since b is positive, b = (C − 9)/6. The four listed x-coefficients give b = 0, 5/2, 7/2, and 5, respectively. Only the last is a positive integer, so choice D is correct."
+  },
+  "hard-math-25": {
+    "answer": "32/5",
+    "score": 8,
+    "explanation": "The nonzero factor 5/8 does not affect the solutions. The roots are −8/5, √(5k + 8), and −√(5k + 8). Their product is (−8/5)(−(5k + 8)) = (8/5)(5k + 8). Set this equal to 64: 5k + 8 = 40, so 5k = 32 and k = 32/5 = 6.4. This is positive and gives real roots, as required."
+  },
+  "hard-math-26": {
+    "answer": "12",
+    "score": 7,
+    "explanation": "Expand (x + 4)(3x² − rx + 48) to obtain 3x³ + (12 − r)x² + (48 − 4r)x + 192. The stated result, 3x³ + 192, has zero x² and x coefficients. Thus 12 − r = 0, giving r = 12. The other coefficient also vanishes: 48 − 4(12) = 0. Both conditions therefore hold."
+  },
+  "hard-math-27": {
+    "answer": "2381",
+    "score": 10,
+    "explanation": "Put t = z⁷. A factor qt + r gives the negative rational root −r/q. Let s = r/q > 0 in lowest terms. The rational root theorem applied to 34t² + bt + 70 gives 1/34 ≤ s ≤ 70. Substitution gives b = 34s + 70/s. On this interval, (70 − s)(34s − 1) ≥ 0, which rearranges to b ≤ 2381. This bound is attained: (34t + 1)(t + 70) = 34t² + 2381t + 70. Therefore the greatest possible positive integer b is 2381."
+  },
+  "hard-math-28": {
+    "answer": "290",
+    "score": 7,
+    "explanation": "The vertex gives f(x) = A(x + 5)² − 8. Substitute (−6, −10): −10 = A − 8, so A = −2. The original y-intercept is a = f(0) = −2(25) − 8 = −58. Multiplying the function by 6 gives b = 6a = −348. The positive difference is |−58 − (−348)| = 290."
+  },
+  "hard-math-29": {
+    "answer": "13/16",
+    "score": 8,
+    "explanation": "Rewrite the radical equation with rational exponents: n^(7/4) = k^(2/3). Raise both sides to the power 3/2 to get k = n^(21/8). The condition n^(2a+1) = k therefore requires 2a + 1 = 21/8 because n > 1. Hence 2a = 13/8 and a = 13/16. The restrictions on n and k justify comparing exponents."
+  },
+  "hard-math-30": {
+    "answer": "C",
+    "score": 8,
+    "explanation": "Factor the second denominator as x²y − 10xy = xy(x − 10). Rewrite the first fraction over this denominator by multiplying its numerator y + 13 by xy. Then add the numerators: xy(y + 13) + y(x − 10) = xy² + 13xy + xy − 10y = xy² + 14xy − 10y. The denominator remains x²y − 10xy, giving choice C. The equality holds on the original expression's domain, where x, y, and x − 10 are nonzero."
+  },
+  "hard-math-31": {
+    "answer": "A",
+    "score": 8,
+    "explanation": "If the expression equals (a/4)x² + (b/4)x + c/4, then substituting x = 1 gives (a + b + c)/4. Evaluate the original expression at x = 1: −16(3 − 4)² + 4(3 − 2)² = −16 + 4 = −12. Therefore a + b + c = 4(−12) = −48, choice A. This avoids a full polynomial expansion."
+  },
+  "hard-math-32": {
+    "answer": "111",
+    "score": 10,
+    "explanation": "Since a square root is nonnegative, set t = 28 − x with t ≥ 0. Squaring gives k − x = t²; substituting x = 28 − t yields k = t² − t + 28 = (t − 1/2)² + 111/4. The least possible k is 111/4, attained only at t = 1/2, so that value gives exactly one real solution. Consequently the minimum of 4k is 111. Values below it give no solution; larger admissible values cannot lower the minimum."
+  },
+  "hard-math-33": {
+    "answer": "-10",
+    "acceptedAnswers": [
+      "-10",
+      "-15"
+    ],
+    "score": 8,
+    "explanation": "The two zeros give f(x) = a(x − 11)(x + 5) = a(x² − 6x − 55). Thus b = −6a and a + b = −5a. The integer restriction 1 < a < 4 permits a = 2 or a = 3. These give a + b = −10 or −15, respectively. Either value is a valid student-produced response."
+  },
+  "hard-math-34": {
+    "answer": "-38",
+    "score": 9,
+    "explanation": "The equation is 1/(cx) = x/152 + 1/c, so c and x must be nonzero. Multiply by 152cx to obtain 152 = cx² + 152x. Exactly one real solution requires the discriminant of cx² + 152x − 152 = 0 to be zero: 152² + 608c = 0. Solving gives c = −38. The resulting double root is x = 2, which is nonzero, so it is valid in the original equation."
+  },
+  "hard-math-35": {
+    "answer": "4/225",
+    "score": 8,
+    "explanation": "The fifth root contributes exponent 1/5. The square of the sixth root contributes 2/6 = 1/3. Therefore the combined exponent of 119n is 1/5 + 1/3 = 8/15. Since 119n > 1, equality with (119n)^(30x) requires 30x = 8/15, giving x = 8/450 = 4/225. An equivalent fraction is accepted."
+  },
+  "hard-math-36": {
+    "answer": "D",
+    "score": 7,
+    "explanation": "An increase of 6 in x increases the exponent x/3 by 2. The multiplicative change is therefore 1.30² = 1.69. A factor of 1.69 means a 69% increase, so p = 69, choice D. Adding two 30% increases would give 60%, which overlooks that the second increase also applies to the first increase."
+  },
+  "hard-math-37": {
+    "answer": "1200",
+    "score": 7,
+    "explanation": "Use the vertex form h(t) = A(t − 10)² + 1600. The launch condition h(0) = 0 gives 100A + 1600 = 0, so A = −16. At t = 15, h(15) = −16(5²) + 1600 = −400 + 1600 = 1200 feet. The parabola is symmetric about t = 10, so the same height occurs at t = 5."
+  },
+  "hard-math-38": {
+    "answer": "C",
+    "score": 7,
+    "explanation": "To display f(1) directly as the coefficient of an exponential function, write the exponent as x − 1. At x = 1, that exponent is zero and the exponential factor equals 1. Choice C is f(x) = 98(1.4)^(x−1), so it shows k = f(1) = 98 as its coefficient. The other forms display values at other inputs rather than at 1."
+  },
+  "hard-math-39": {
+    "answer": "B",
+    "score": 7,
+    "explanation": "The base a/6 is greater than 1, so the exponential (a/6)^(x+c) is strictly increasing and takes every positive value exactly once. Setting y = 0 gives (a/6)^(x+c) = b/9. Since b is positive, the right side is positive and there is exactly one real solution. Thus the graph crosses the x-axis once, choice B. The horizontal shift c does not change the number of crossings."
+  },
+  "hard-math-40": {
+    "answer": "B",
+    "score": 9,
+    "explanation": "Multiply 1/(5xy) + xyz = 1/(4yz) by 20xyz, which is positive and nonzero. This gives 4z + 20x²y²z² = 5x. Rearranging and dividing yields y² = (5x − 4z)/(20x²z²). Because y is positive, take the positive square root. The resulting expression is choice B. Any values satisfying the original equation necessarily make the numerator positive."
+  },
+  "hard-math-41": {
+    "answer": "D",
+    "score": 8,
+    "explanation": "A graph's y-intercept is its value at x = 0. Form I gives g(0) = a(1 + k), so the intercept is a combination of two displayed constants rather than a single coefficient or constant. Form II gives h(0) = a + m, again a sum rather than either displayed constant alone. Since 0 < a < b makes a positive, the extra terms do not disappear. Neither form directly displays the y-intercept, so choice D is correct."
+  },
+  "hard-math-42": {
+    "answer": "C",
+    "score": 8,
+    "explanation": "Divide the equation by 20: 1/p = 1/q − 1/r − 1/s. Rearranging gives 1/q = 1/p + 1/r + 1/s = (rs + ps + pr)/(prs). Since all variables are positive, the numerator and denominator are nonzero and can be inverted. Therefore q = prs/(pr + ps + rs), choice C."
+  },
+  "hard-math-43": {
+    "answer": "-3",
+    "score": 7,
+    "explanation": "A rational function equals zero when its numerator is zero and its denominator is nonzero. Here 2x − 4 = 0 gives x = 2; the denominator at 2 is (13)(−4), which is nonzero. Thus g(a + 5) = 0 requires a + 5 = 2, so a = −3. The excluded inputs −11 and 6 are not zeros of the function."
+  },
+  "hard-math-44": {
+    "answer": "B",
+    "score": 7,
+    "explanation": "For x ≥ 0, 1.24ˣ increases without bound, so f has no maximum on the given domain. By contrast, 0.72ˣ decreases as x increases and equals 1 at x = 0. Thus g has maximum g(0) = 8, which is displayed as its coefficient. Only form II displays the maximum of its function, so choice B is correct."
+  },
+  "hard-math-45": {
+    "answer": "923",
+    "score": 9,
+    "explanation": "The function depends on x only through (x + 6)², so inputs equally far from −6 have equal outputs. The inputs −12 and 0 both give (x + 6)² = 36, hence p(−12) = p(0) = 899. The inputs −5 and −7 both give (x + 6)² = 1, hence p(−5) = p(−7) = 24. The required sum is 899 + 24 = 923."
+  },
+  "hard-math-46": {
+    "answer": "1/33",
+    "score": 7,
+    "explanation": "For a quadratic Ax² + Bx + C = 0, the product of the two solutions, counted with multiplicity, is C/A. Here that product is rs/33. Setting rs/33 = krs and dividing by the positive quantity rs gives k = 1/33. The middle coefficient does not affect the product-of-roots formula."
+  },
+  "hard-math-47": {
+    "answer": "9/50",
+    "score": 8,
+    "explanation": "Rearrange f(n − 1) = f(n) + (82/100)f(n − 1) to obtain f(n) = (18/100)f(n − 1). For f(x) = abˣ, the ratio f(n)/f(n − 1) is b. Thus b = 18/100 = 9/50 = 0.18. Positivity of a and b ensures the denominator f(n − 1) is nonzero."
+  },
+  "hard-math-48": {
+    "answer": "B",
+    "score": 9,
+    "explanation": "For a < x < b, the factors x − a and x − b have opposite signs. Since f(x) is positive there, x − c must be negative throughout that interval, so c > b. The roots are ordered a < b < c. The product is negative for r < a, negative for b < r < c, and positive for r > c. Because s = f(r) = 8 is positive, only statement III could be true, choice B."
+  },
+  "hard-math-49": {
+    "answer": "630",
+    "score": 9,
+    "explanation": "Both inputs are the same distance from 9: |639 − 9| = 630 and |−621 − 9| = 630. Since q depends only on that absolute distance, h = k. The exponents h − k and k − h therefore both equal zero. The requested expression becomes 9(−639)⁰ + 621(9)⁰ = 9 + 621 = 630. The restrictions on a and b do not affect this symmetry."
+  },
+  "hard-math-50": {
+    "answer": "377/2",
+    "score": 9,
+    "explanation": "Factor by grouping: x(9x − 2a) + b(9x − 2a) − (x + b) = (x + b)(9x − 2a − 1). One root is −b, which is negative because b > 0. The given positive root 42 must therefore satisfy 9(42) − 2a − 1 = 0. Hence 2a = 377 and a = 377/2 = 188.5."
+  },
+  "hard-math-66": {
+    "answer": "100",
+    "score": 8,
+    "explanation": "The square base has side length √36864 = 192 inches and perimeter 4(192) = 768 inches. Subtract its area from the total surface area to get lateral area 75264 − 36864 = 38400 square inches. The lateral area of a right square pyramid is one-half its base perimeter times its slant height l. Thus 38400 = (1/2)(768)l = 384l, giving l = 100 inches."
+  },
+  "hard-math-68": {
+    "answer": "158",
+    "score": 9,
+    "explanation": "U, V, and R are collinear, so angle UVS = 180° − angle RVS = 146°. In triangle USV, angle VST is the angle at S because T lies on US; it is 23°. Thus angle SUV = 180° − 146° − 23° = 11°. The same 11° angle is at U in triangle UTR. Since RT = TU, triangle UTR is isosceles and its base angle at R is also 11°. Therefore x = angle UTR = 180° − 11° − 11° = 158°."
+  },
+  "hard-math-69": {
+    "answer": "D",
+    "score": 8,
+    "explanation": "Let the length of arc AB be L; the length of arc DA is then 2L. Since BD is a diameter, arcs BA and AD make a semicircle, so 3L = 84π/2 = 42π and L = 14π. Since AC is also a diameter, arcs AB and BC make another semicircle. Therefore arc BC has length 42π − 14π = 28π, choice D."
+  },
+  "hard-math-70": {
+    "answer": "A",
+    "score": 8,
+    "explanation": "Let one angle be θ = 9x − 110, where 0° < θ < 180°. The four angles have measures θ, θ, 180° − θ, and 180° − θ. A pair can therefore sum to 2θ = 18x − 220, to 2(180 − θ) = −18x + 580, or to 180°. Choice A is −2θ = −18x + 220, which is negative and cannot be the sum of two positive angle measures."
+  },
+  "hard-math-71": {
+    "answer": "A",
+    "score": 7,
+    "explanation": "If the square's side is s, its diagonal is s√2 = 176, so s = 88√2. An inscribed circle has diameter s and radius 44√2. Its area is π(44√2)² = 2(44²)π = 3872π square units, choice A. Using the square's full side or diagonal as the radius would overestimate the area."
+  },
+  "hard-math-72": {
+    "answer": "C",
+    "score": 8,
+    "explanation": "The first coordinate on a unit circle is the cosine of the angle measured from (1, 0). Remove complete rotations: 272π/3 − 45(2π) = 2π/3. Therefore a = cos(2π/3) = −1/2, choice C. The terminal point is in quadrant II, so its x-coordinate must be negative."
+  },
+  "hard-math-73": {
+    "answer": "990",
+    "score": 9,
+    "explanation": "Cylinder A has radius 3, so 72π = π(3²)h gives h = 8. Its surface area is 2π(3²) + 2π(3)(8) = 66π, hence k = 66. The volume ratio B:A is 4608/72 = 64, so the linear scale factor is the cube root of 64, or 4. Surface area scales by 4² = 16, giving n = 16(66) = 1056. Thus n − k = 1056 − 66 = 990."
+  },
+  "hard-math-74": {
+    "answer": "C",
+    "score": 8,
+    "explanation": "If each leg is L, an isosceles right triangle has hypotenuse L√2 and perimeter L(2 + √2). The given perimeter can be written 13√2(2 + √2) = 26√2 + 26. Thus L = 13√2, and the hypotenuse is (13√2)(√2) = 26 inches, choice C. Substitution recovers the stated perimeter."
+  },
+  "hard-math-75": {
+    "answer": "93/95",
+    "score": 7,
+    "explanation": "The sum of the interior angles of a 95-sided polygon is (95 − 2)180° = 93(180°). Since every angle is 180p degrees, their total is 95(180p). Equating the sums and dividing by 95(180) gives p = 93/95. The equal-angle condition is sufficient; equal side lengths are not needed."
+  },
+  "hard-math-55": {
+    "answer": "17/2",
+    "score": 9,
+    "explanation": "Expand (3x² + u)(2x² + v): its middle coefficient is 3v + 2u, and its constant is uv. Thus uv = 7 and 3v + 2u = 17. Substitute u = 7/v to get 3v² − 17v + 14 = 0 = (3v − 14)(v − 1). The positive integer pair is (u, v) = (7, 1), so a = 7. The positive noninteger pair is (u, v) = (3/2, 14/3), so c = 3/2. Therefore a + c = 7 + 3/2 = 17/2."
+  },
+  "hard-math-57": {
+    "answer": "A",
+    "score": 8,
+    "explanation": "The function is exponential: f(x) = aˣ − b. Set z = aᶜ, which is positive. The two points give z − b = 7 and z² − b = 117. Subtraction gives z² − z = 110, so (z − 11)(z + 10) = 0. Since z > 0, z = 11 and b = 11 − 7 = 4. Check: 11² − 4 = 117. Therefore choice A is correct."
+  },
+  "hard-math-58": {
+    "answer": "179",
+    "score": 8,
+    "explanation": "From h(0) = −√358, the radicand has constant term c = 358. A zero of h is a zero of x² + bx + 358. One zero is 2 because h(2) = 0. By the product-of-roots relationship, the other zero is 358/2 = 179. Both zeros make the radicand zero and are in the domain of h. The greatest possible value of m is 179."
+  },
+  "hard-math-59": {
+    "answer": "11",
+    "score": 9,
+    "explanation": "The graph is undefined at x = 4, so the denominator 2x + c is zero there: 8 + c = 0 and c = −8. Since f(5) = f(6) = 0 and the denominator is nonzero at 5 and 6, the numerator is (x − 5)(x − 6) = x² − 11x + 30. Thus a = −11 and b = 30. The required sum is a + b + c = −11 + 30 − 8 = 11."
+  },
+  "hard-math-60": {
+    "answer": "27",
+    "score": 9,
+    "explanation": "Write the equation as r² + (q − 8)r + 97 = 0. A quadratic has no real solutions exactly when its discriminant is negative, so (q − 8)² − 4(97) < 0. Therefore |q − 8| < √388, approximately 19.698. This gives −11.698 < q < 27.698. Because q is an integer, its largest possible value is 27. At q = 27 the discriminant is 361 − 388 = −27; at q = 28 it is 400 − 388 = 12."
+  },
+  "hard-math-62": {
+    "answer": "-162",
+    "score": 9,
+    "explanation": "The condition f(0) = 27 gives √c = 27, so c = 729. The point (9, 0) gives 9³ + 81a + 9b + 729 = 0. Since 9³ = 729, this simplifies to 81a + 9b = −1458. Divide by 9 to obtain the requested expression directly: 9a + b = −162. There is no need to determine a and b separately."
+  },
+  "hard-math-63": {
+    "answer": "94",
+    "score": 10,
+    "explanation": "Complete the square in the first equation: (x + 5)² = 6, so r = −5 − √6 and s = −5 + √6. The second gives (x + 5)² = 24, so t = −5 − 2√6 and u = −5 + 2√6. The new roots are r + u = −10 + √6 and s + t = −10 − √6. Their sum is −20, as required by the coefficient of x. Their product is c = (−10)² − (√6)² = 100 − 6 = 94."
+  },
+  "hard-math-64": {
+    "answer": "D",
+    "score": 8,
+    "explanation": "The product of the two roots is 1, so if one root is a, the other is 1/a. Their sum is therefore a + 1/a = 5u − 5 by Vieta's formulas. The additional condition says the same sum equals 3u. Hence 5u − 5 = 3u, giving u = 5/2 = 2.5, choice D. Substitution yields x² − 7.5x + 1 = 0, whose roots do have sum 7.5 = 3u."
+  },
+  "hard-math-65": {
+    "answer": "-5",
+    "score": 10,
+    "explanation": "Two distinct real roots require a strictly positive discriminant: (−80s)² − 4(8r)(8r) > 0. Simplifying gives 25s² > r², or |r/s| < 5. Because r > 0 and s < 0, the ratio r/s is negative, so the exact interval is −5 < r/s < 0. Consequently r/s > −5 is sufficient, whereas any smaller lower bound would admit ratios with absolute value at least 5. The least valid value of k is −5."
+  },
+  "hard-math-148": {
+    "answer": "-60",
+    "score": 10,
+    "explanation": "By the remainder theorem, f(2) = −14. Evaluate: 3(2³) + r(2²) − 12(2) + 6 = 4r + 6 = −14, so r = −5. Now g(r) = g(−5) = −3(25) + 18(−5) + c = c − 165. Since this equals −110, c = 55. Therefore r − c = −5 − 55 = −60."
+  },
+  "hard-math-151": {
+    "answer": "480",
+    "score": 8,
+    "explanation": "The four distinct zeros and leading coefficient 1 determine h(x) = (x + 6)(x + 2)(x − 4)(x − 5). Its constant term is h(0) = 6·2·(−4)·(−5) = 240, so q = 240. The product of the four zeros is r = (−6)(−2)(4)(5) = 240. Thus q + r = 480. The constant term equals the product of the roots because the polynomial is monic and has even degree."
+  },
+  "hard-math-152": {
+    "answer": "D",
+    "score": 9,
+    "explanation": "Use the vertex to write y = a(x − 5)² − 9. A parabola with its vertex below the x-axis can have no x-intercepts only if it opens downward, so a < 0. Expanding gives b = −10a and c = 25a − 9. Hence a − b − c = a + 10a − 25a + 9 = 9 − 14a > 9. Among the choices, only 23 is greater than 9. It is attainable with a = −1, so choice D is correct."
+  },
+  "hard-math-106": {
+    "answer": "D",
+    "score": 5,
+    "explanation": "The slope of line h is (160 − 130)/(23 − 18) = 6. Substituting (18, 130) gives h(x) = 6x + 22. Moving the line down 5 units gives k(x) = 6x + 17. At its x-intercept, 6x + 17 = 0, so x = −17/6. The intercept is (−17/6, 0), choice D."
+  },
+  "hard-math-107": {
+    "answer": "B",
+    "score": 4,
+    "explanation": "The remaining five resistors have total resistance 130 − 90 = 40 ohms. Each resistance is positive, so one of them must be greater than zero and strictly less than 40: the other four still need a positive total. Conversely every value in that open interval permits four positive remaining resistances. Thus 0 < z < 40, choice B."
+  },
+  "hard-math-108": {
+    "answer": "C",
+    "score": 5,
+    "explanation": "Ken earns 10·8 = $80 in the first ten hours. If he works h additional hours, his savings are 0.9(80 + 10h). Require 0.9(80 + 10h) ≥ 270. Dividing by 0.9 gives 80 + 10h ≥ 300, hence h ≥ 22. The least additional time is 22 hours, choice C."
+  },
+  "hard-math-109": {
+    "answer": "-12",
+    "score": 5,
+    "explanation": "Subtract the second equation from the first to eliminate ky: (m − 3)x = −90. The intersection has x = 6, so 6(m − 3) = −90. Thus m − 3 = −15 and m = −12. This argument does not require finding k or y."
+  },
+  "hard-math-110": {
+    "answer": "84",
+    "score": 7,
+    "explanation": "Multiply the first equation by 2 and the second by 3, then add: 67x = 277. Thus p = 277. Eliminate x instead to obtain 469y = 1351, so y = 193/67 and w = 193. Therefore p − w = 277 − 193 = 84."
+  },
+  "hard-math-111": {
+    "answer": "14",
+    "score": 6,
+    "explanation": "Subtract the first equation from the second: 4x = 500, hence x = 125. Substitute x = 125 and y = 18 into −x − wy = −377: −125 − 18w = −377. Therefore 18w = 252 and w = 14."
+  },
+  "hard-math-112": {
+    "answer": "-77/3",
+    "score": 6,
+    "explanation": "Using the slope and x-intercept gives h(x) = (5/3)(x − 13), whose y-intercept is −65/3. Translating down 4 changes that intercept to −65/3 − 4 = −77/3. The slope is unchanged by a vertical translation."
+  },
+  "hard-math-113": {
+    "answer": "A",
+    "score": 4,
+    "explanation": "Substitute c + 5 into g: g(c + 5) = 12(c + 5) − b = c. Rearranging gives b = 12c + 60 − c = 11c + 60. This is choice A."
+  },
+  "hard-math-114": {
+    "answer": "7/3",
+    "score": 5,
+    "explanation": "The line is y = (−3p/7)x + p. At the x-intercept, 0 = (−3p/7)x + p. Because p is positive it can be divided out, leaving 0 = −3x/7 + 1. Hence x = 7/3."
+  },
+  "hard-math-115": {
+    "answer": "950",
+    "score": 6,
+    "explanation": "Multiply the first equation by 5: s + 5t = 2150. Doubling this gives 2s + 10t = 4300. Add it to 3s − 10t = 1450 to get 5s = 5750, so s = 1150. Then t = (2150 − 1150)/5 = 200. Thus s − t = 950."
+  },
+  "hard-math-116": {
+    "answer": "2/5",
+    "score": 6,
+    "explanation": "Equal absolute values mean 7x − 4 = 3x or 7x − 4 = −3x. The first equation gives x = 1, and the second gives x = 2/5. Both satisfy the original equation. The smaller is 2/5."
+  },
+  "hard-math-117": {
+    "answer": "D",
+    "score": 7,
+    "explanation": "Let S and H be the total building costs of square and hexagonal tables. Then S + H = 42120 and 2S + 2.5H = 101250. Subtract twice the first equation from the second: 0.5H = 17010, giving H = 34020 and S = 8100. Hexagonal revenue is 85050 and square revenue is 16200. Their difference is 68850 dollars, choice D."
+  },
+  "hard-math-118": {
+    "answer": "C",
+    "score": 6,
+    "explanation": "The slope of k is [(m + 3) − m]/(9 − 4) = 3/5. Its perpendicular line l has slope −5/3 and passes through (9, m + 3). For (21, m − 17), the changes are 12 horizontally and −20 vertically, giving slope −20/12 = −5/3. Thus choice C lies on l independently of m."
+  },
+  "hard-math-119": {
+    "answer": "B",
+    "score": 8,
+    "explanation": "The x-intercept at x = −4 means 4k + 6d = 0, so k = −3d/2. Equate the slopes from (−4, 0) to the other two rows: −(d + 3)/3 = 8/(5 − 3d). This yields 3d² + 4d − 39 = (d − 3)(3d + 13) = 0. Because d is negative, d = −13/3 and k = 13/2. Therefore dk = −169/6, choice B."
+  },
+  "hard-math-120": {
+    "answer": "360",
+    "score": 7,
+    "explanation": "From the labeled points, line g has slope (1 − 14)/(0 − (−12)) = −13/12 and y-intercept 1. Infinitely many solutions require line k to be the same line. Its equation is therefore 13x + 12y = 12. Multiplying by 15 matches 195x, so p = 180 and w = 180. Hence p + w = 360."
+  },
+  "hard-math-121": {
+    "answer": "7007",
+    "score": 7,
+    "explanation": "Set A = j − k and B = m + l. Subtract A − 16B = 689 from A + 12B = 1235 to obtain 28B = 546, so B = 19.5. Then A = 1235 − 12(19.5) = 1001. The requested value is 7A = 7007."
+  },
+  "hard-math-122": {
+    "answer": "62",
+    "score": 8,
+    "explanation": "For any fixed number y of sawtimber slats, the cheapest qualifying purchase uses exactly 345 total slats. The cost is 7.25(345 − y) + 24.75y = 2501.25 + 17.5y. Requiring this to be at most 3600 gives y ≤ 1098.75/17.5 = 62.7857…. Since slats are whole items, the maximum is 62. The cost for 63 would exceed the budget."
+  },
+  "hard-math-123": {
+    "answer": "C",
+    "score": 7,
+    "explanation": "The vertical difference of the points is (−3/k + 9/15) − (−7/k + 9/15) = 4/k, and their horizontal difference is 2/k. Since k ≠ 0, the slope is 2. Subtracting 2(7/k) from the first y-coordinate gives the intercept −17/k + 9/15 = −17/k + 3/5, choice C."
+  },
+  "hard-math-124": {
+    "answer": "D",
+    "score": 6,
+    "explanation": "Line k has slope (−4 − 1)/(2 − (−2)) = −5/4. Its perpendicular line j has slope 4/5. Write j as y = (4/5)x + b and substitute (7, 15): b = 15 − 28/5 = 47/5. This is choice D."
+  },
+  "hard-math-125": {
+    "answer": "A",
+    "score": 5,
+    "explanation": "The displayed line has intercept 6 and slope (0 − 6)/(3 − 0) = −2. Thus f(x) + 17 = −2x + 6, giving f(x) = −2x − 11. Both the slope and intercept are negative, so it has the form −d − cx with c = 2 and d = 11 positive. Choose A."
+  },
+  "hard-math-149": {
+    "answer": "B",
+    "score": 6,
+    "explanation": "Convert the interval to minutes: 180 seconds is 3 minutes. The growth factor over 3 minutes is Q^(3/6) = Q^(1/2). A p percent increase has factor 1 + p/100. Thus 1 + p/100 = Q^(1/2), so p = 100(Q^(1/2) − 1), choice B. The initial population cancels when taking the ratio."
+  },
+  "hard-math-150": {
+    "answer": "D",
+    "score": 7,
+    "explanation": "Combine like radicals to get f(x) = (a + 12)√(x − b). Since f(5) is positive, a + 12 is positive and is not zero. Hence f(4) = 0 requires b = 4. Positivity then requires a > −12, so a + b > −8. Of the choices, only −4 is greater than −8, making D possible; for example a = −8 and b = 4."
+  },
+  "hard-math-153": {
+    "answer": "C",
+    "score": 8,
+    "explanation": "Let u = a^k > 0 and v = b/c. Dividing the two given function values by c gives u + v = 21/2 and u² + v = 61/2. Subtract: u² − u = 20, so (u − 5)(u + 4) = 0. Positivity forces u = 5. Therefore b/c = 21/2 − 5 = 11/2 = 5.5, choice C."
+  },
+  "hard-math-154": {
+    "answer": "40",
+    "score": 6,
+    "explanation": "The first intercept gives f(16) = 0, so 4a + b = 0. The shifted graph has an intercept at x = 9, which means f(9) − 10 = 0, so 3a + b = 10. Subtract the equations to get a = −10, then b = 40."
+  },
+  "hard-math-155": {
+    "answer": "B",
+    "score": 9,
+    "explanation": "The equal outputs locate both symmetry axes at x = 12. For f, −36/(2a) = 12 gives a = −3/2. For g, 57/(2j) = 12 gives j = 19/8. Thus f(x) = −(3/2)(x − 12)² + 3m and g(x) = (19/8)(x − 12)² + m. Equating them gives (31/8)(x − 12)² = 2m. Since m > 0, the right side is positive and there are exactly two real solutions, choice B."
+  },
+  "hard-math-156": {
+    "answer": "D",
+    "score": 8,
+    "explanation": "Write the quadratic as y = A(x − j)(x − k) and let d = k − j > 0. The vertex occurs at (j + k)/2, where the product of the factors is −d²/4. Its height is positive and equals the distance d between the intercepts, so A(−d²/4) = d. Thus A = −4/d = 4/(j − k), which is choice D."
+  },
+  "hard-math-157": {
+    "answer": "32/3",
+    "score": 7,
+    "explanation": "Successive unit increases in x multiply the function by a⁴. Therefore f(x) = a·(a⁴)^(x − 1) = a^(4x − 3). Since a > 1, equality f(k) = a^(29 + k) forces 4k − 3 = 29 + k. Hence 3k = 32 and k = 32/3."
+  },
+  "hard-math-158": {
+    "answer": "D",
+    "score": 7,
+    "explanation": "At x = −5, the circle equation gives y² = 36 − 25 = 11. Since y < 0, y = −√11. The second equation in the original is y = mx + b/4. Substitute the intersection: −√11 = −5m + b/4. Multiplying by 4 yields b = 20m − 4√11, choice D."
+  },
+  "hard-math-159": {
+    "answer": "D",
+    "score": 10,
+    "explanation": "The leading coefficient is 3/8, so the intercepts give f(x) = (3/8)(x − 4)(x − 12)(x + 2). At x = 1 this equals (3/8)(−3)(−11)(3) = 297/8. The displayed form at x = 1 is −3/64 + (a + b + c)/4 + 99/2. Equating these gives (a + b + c)/4 = −789/64. Hence 16(a + b + c) = −789, choice D."
+  },
+  "hard-math-160": {
+    "answer": "C",
+    "score": 7,
+    "explanation": "The constant q equals the product of the roots. Multiply: (a + 1/b)(b + 1/a) = ab + 1 + 1 + 1/(ab). Using ab = 3 gives q = 3 + 2 + 1/3 = 16/3. Thus choice C is correct."
+  },
+  "hard-math-161": {
+    "answer": "4",
+    "score": 8,
+    "explanation": "The linear factor gives root −p/3. The second factor gives roots 3 and −3, whose sum is zero. The last factor has root sum 16/2 = 8. Therefore the total root sum is 8 − p/3 = 20/3, yielding p = 4. At this value the five roots are −4/3, −3, 3, 2, and 6, all distinct, confirming the sum calculation applies to the solutions."
+  },
+  "hard-math-162": {
+    "answer": "-32/5",
+    "score": 7,
+    "explanation": "Move everything to one side and factor: (x − k)[(x − k) − (k − 5a)] = 0. The solutions are x = k and x = 2k − 5a. They are distinct because k > 5a. Their sum is 3k − 5a. Setting it equal to 3k + 32 gives −5a = 32, so a = −32/5."
+  },
+  "hard-math-163": {
+    "answer": "A",
+    "score": 8,
+    "explanation": "The points imply 9r² + kr = 44 and 36r² + 2kr = 160. Subtract twice the first equation from the second: 18r² = 72, so r = ±2. In the first equation this gives kr = 8, hence k = 4 or −4. Only 4 is listed, so choice A could be k."
+  },
+  "hard-math-164": {
+    "answer": "140",
+    "score": 7,
+    "explanation": "The original function is exponential: f(x) = −a^x + b. At x = 0, f(0) − 12 = −1 + b − 12 = b − 13. Set this equal to −75/7, giving b = 16/7. Since ab = 320, a = 320/(16/7) = 140. Accounting for a⁰ = 1 is essential."
+  },
+  "hard-math-165": {
+    "answer": "-2112",
+    "score": 7,
+    "explanation": "The table gives values of f(x) + 4, so f(21) = −12, f(23) = 4, and f(25) = −12. Equal endpoint values locate the vertex at (23, 4). Write f(x) = A(x − 23)² + 4. Using x = 21 gives 4A + 4 = −12, hence A = −4. Thus the y-intercept is f(0) = −4(23²) + 4 = −2112."
+  },
+  "hard-math-166": {
+    "answer": "C",
+    "score": 8,
+    "explanation": "Substitute R = 18 into CV²/P = √(PR), then multiply by P: CV² = P√(18P). Square both positive sides to obtain C²V⁴ = 18P³. Therefore P = ∛(C²V⁴/18), choice C. Positivity makes the operations reversible."
+  },
+  "hard-math-167": {
+    "answer": "C",
+    "score": 6,
+    "explanation": "Take the ratio of the two sequence terms: f(14)/f(10) = 20.44^((14 − 10)/4) = 20.44. This is 2044% of the earlier value, or 1944% more. Equivalently p = 100(20.44 − 1) = 1944, choice C."
+  },
+  "hard-math-168": {
+    "answer": "B",
+    "score": 7,
+    "explanation": "Factor π² − x² as (π − x)(π + x). Putting both terms over that denominator gives [24π² − 24π(π − x)]/(π² − x²) = 24πx/(π² − x²). The stated exclusions ensure neither denominator vanishes. This is choice B."
+  },
+  "hard-math-169": {
+    "answer": "A",
+    "score": 9,
+    "explanation": "On [−2, 2], f(x) is nonnegative and is zero at both endpoints. Its derivative is (x − 2)(3x + 2), so the interior maximum occurs at x = −2/3. There f(x) = (4/3)(64/9) = 256/27, approximately 9.48. Continuity gives every value from 0 to that maximum. Thus 0, 4, and 8 are possible, whereas 12 is not, making A correct."
+  },
+  "hard-math-170": {
+    "answer": "D",
+    "score": 8,
+    "explanation": "The equal heights at 1.5 and 2.5 seconds put the vertex at t = 2. Let the initial height be H > 0. The maximum is 5H, so h(t) = A(t − 2)² + 5H. Since h(0) = H, 4A + 5H = H and A = −H. Hence h(3) = 4H and h(4) = H, giving ratio 4, choice D."
+  },
+  "hard-math-171": {
+    "answer": "40/3",
+    "score": 7,
+    "explanation": "The area formula gives ST = 2(630)/63 = 20. Parallelism makes triangles SLK and SRT similar, with scale factor LK/RT = 21/63 = 1/3. Therefore SK = ST/3 = 20/3, and KT = ST − SK = 20 − 20/3 = 40/3."
+  },
+  "hard-math-172": {
+    "answer": "12",
+    "score": 6,
+    "explanation": "The base area gives πr² = 16π, so r = 4. The lateral area gives πrL = 51π, hence L = 51/4. The radius, height, and slant height form a right triangle. Thus h = √[(51/4)² − 4²] = √2345/4, approximately 12.11 meters. Rounded to the nearest meter this is 12."
+  },
+  "hard-math-173": {
+    "answer": "A",
+    "score": 8,
+    "explanation": "The base area is 18·9 = 162. Each face with base 18 has slant height √[12² + (9/2)²] = 3√73/2; together these faces have area 18(3√73/2) = 27√73. Each face with base 9 has slant height √(12² + 9²) = 15; together these have area 9·15 = 135. Total surface area is 162 + 135 + 27√73 = 297 + 27√73, choice A."
+  },
+  "hard-math-174": {
+    "answer": "80",
+    "score": 6,
+    "explanation": "Because TU is parallel to WV and ST lies on the same line as WT, the corresponding angle at W is r = 74°. Along transversal UV, the interior angle p and the angle at V are supplementary, so p = 180 − 26 = 154°. Therefore p − r = 154 − 74 = 80."
+  },
+  "hard-math-175": {
+    "answer": "40/9",
+    "score": 8,
+    "explanation": "The marked right angles show AB perpendicular to AC and AD perpendicular to BC. Consequently angle CAD equals angle ABD: both complement angle DAB. Thus z = w. Since cos w = 9/41 and w is acute, sin w = √(1 − 81/1681) = 40/41. Hence tan z = tan w = (40/41)/(9/41) = 40/9. The length AD is unnecessary."
+  },
+  "hard-math-176": {
+    "answer": "B",
+    "score": 8,
+    "explanation": "Let the square base side be s. Each separate prism has area H = 2s² + 4(25)s = 2s² + 100s. Joining the bases hides two square faces, giving combined area 2H − 2s². Set this equal to 21H/11: 2s² = H/11, so H = 22s². Then 2s² + 100s = 22s². Since s > 0, s = 5 inches, choice B."
+  },
+  "hard-math-177": {
+    "answer": "500",
+    "score": 6,
+    "explanation": "Use the vertical segment from (10, 8) to (10, 3) as the triangle base; its length is 5. The perpendicular distance from (0, 15) to the line x = 10 is 10. The triangular base area is (1/2)(5)(10) = 25 square units. Multiply by the prism height 20 to get volume 500 cubic units."
+  },
+  "hard-math-178": {
+    "answer": "56",
+    "score": 7,
+    "explanation": "Divide by 4: x² + y² + (b/4)x + (b/4)y = 8. Completing both squares gives (x + b/8)² + (y + b/8)² = 8 + b²/32. The radius squared is 106, so b²/32 = 98 and b² = 3136. Since b is positive, b = 56."
+  },
+  "hard-math-179": {
+    "answer": "52",
+    "score": 7,
+    "explanation": "Since AC = BC, the base angles at A and B in triangle ABC are both 71°. Thus angle BCA = 180 − 142 = 38°. Angles BCA and BDA subtend the same chord BA, so angle BDA = 38°. Because BD is a diameter, angle BAD = 90°. Triangle ABD therefore gives angle DBA = 180 − 90 − 38 = 52°."
+  },
+  "hard-math-180": {
+    "answer": "2",
+    "score": 6,
+    "explanation": "The outside rectangle has dimensions 50 + 2x and 45 + 2x. Its area equation is (50 + 2x)(45 + 2x) = 2646. Expanding and simplifying gives 2x² + 95x − 198 = (x − 2)(2x + 99) = 0. A distance cannot be negative, so x = 2 feet."
+  },
+  "hard-math-181": {
+    "answer": "C",
+    "score": 8,
+    "explanation": "The right triangle RST has opposite-to-adjacent ratio TS/RT = 216/713 for angle R. The matching hypotenuse is √(216² + 713²) = 745. Because XY is parallel to TS, angle X equals angle S and complements R. Therefore sin X = cos R = 713/745, choice C."
+  },
+  "hard-math-182": {
+    "answer": "C",
+    "score": 6,
+    "explanation": "Point A starts at angle π/2 from the positive x-axis. Add the counterclockwise rotation: π/2 + 7π/6 = 5π/3. Its unit-circle coordinates are (cos(5π/3), sin(5π/3)) = (1/2, −√3/2), choice C."
+  },
+  "hard-math-183": {
+    "answer": "C",
+    "score": 5,
+    "explanation": "Cylinder volume is πr²h. If radius is multiplied by u and height by v, volume is multiplied by u²v. Choice C gives u = 7 and v = 8, so the factor is 7²·8 = 49·8 = 392. The other choices give different factors."
+  },
+  "hard-math-184": {
+    "answer": "2353",
+    "score": 8,
+    "explanation": "Tangents from the same external point are equal, so MH = NH. The other two sides of GMHN are radii of length 247. Thus each tangent has length (5174 − 2·247)/2 = 2340. A radius is perpendicular to its tangent, so GH = √(247² + 2340²) = √5536609 = 2353 millimeters."
+  },
+  "hard-math-185": {
+    "answer": "D",
+    "score": 7,
+    "explanation": "The triangle angle sum gives 90b + 90a = 180, so a + b = 2. This does not force J to equal 90°. For example a = 1 gives K + L = 90° and cos L = sin K. With a = 1/2, both angles are smaller and cos L > sin K; with a = 3/2, cos L < sin K. All three examples have positive angles totaling 180°, so no single comparison must hold. Choose D."
+  },
+  "hard-math-186": {
+    "answer": "C",
+    "score": 7,
+    "explanation": "The radius BA is √[1² + (√112)²] = √113. Since BA = BC, a right angle cannot be at A or C: that would make one of the equal radii a hypotenuse longer than the other. Thus the right angle is at the center B. By Pythagoras AC² = BA² + BC² = 226, giving AC = √226, choice C."
+  },
+  "hard-math-187": {
+    "answer": "40556",
+    "score": 6,
+    "explanation": "The sphere radius is half its 31-centimeter diameter, or 15.5 centimeters. Its mass is density times volume: 2.6·(4/3)·3.14159·15.5³ ≈ 40556.08 grams. Rounding to the nearest whole gram gives 40556."
+  },
+  "hard-math-188": {
+    "answer": "3",
+    "score": 7,
+    "explanation": "Divide the equation by 8 to get x² + 14px + y² − 8py = −56p². Complete the squares: (x + 7p)² + (y − 4p)² = (49 + 16 − 56)p² = 9p². Since p > 0, the radius is 3p. Hence n = 3."
+  },
+  "hard-math-189": {
+    "answer": "A",
+    "score": 9,
+    "explanation": "The segment from the center A to the external point D bisects the 120° angle between equal tangents. In right triangle ACD, angle D is 60° and CD = 12, so radius AC = 12tan60° = 12√3. The two right triangles forming ABDC have total area 12·12√3 = 144√3. Their central angle is 60°, so the circular sector inside the quadrilateral has area (60/360)π(12√3)² = 72π. Subtract to obtain 144√3 − 72π, choice A."
+  },
+  "hard-math-190": {
+    "answer": "63/10",
+    "score": 9,
+    "explanation": "At their intersection, direction vectors for the lines are (2 − c, 4 − 3c) and (7 − c, 14 − 3c). Perpendicularity makes their dot product zero: (2 − c)(7 − c) + (4 − 3c)(14 − 3c) = 0. This simplifies to 10c² − 63c + 70 = 0. The sum of its two roots is 63/10 = 6.3. Neither root makes either direction vector zero."
+  },
+  "hard-math-191": {
+    "answer": "24429",
+    "score": 7,
+    "explanation": "Convert the sphere radius to centimeters: 0.9 meter = 90 centimeters. The available volume is (4/3)π·90³ = 972000π cubic centimeters. Each cube requires 5³ = 125 cubic centimeters, so the volume permits 972000π/125 = 7776π ≈ 24429.024 cubes. Only complete cubes count, giving a maximum of 24429."
+  },
+  "hard-math-192": {
+    "answer": "B",
+    "score": 6,
+    "explanation": "The common radius is 4 centimeters. The hemisphere is 4 centimeters tall, leaving cone height 10 − 4 = 6. The hemisphere volume is (2/3)π·4³ = 128π/3. The cone volume is (1/3)π·4²·6 = 32π. Their sum is 224π/3, choice B."
+  },
+  "hard-math-193": {
+    "answer": "C",
+    "score": 8,
+    "explanation": "Each radius equals the center distance PN = 6. Joining the centers to either intersection produces equilateral triangles. The overlap is made of two 120° sectors, with two triangles removed. One sector has area (120/360)π·6² = 12π, and its triangle has area (1/2)·6²·sin120° = 9√3. Doubling their difference gives 24π − 18√3, choice C."
+  },
+  "hard-math-194": {
+    "answer": "C",
+    "score": 7,
+    "explanation": "Let r be the radius. The chord length is (3/4)(2r) = 3r/2, so its half-length is 3r/4. The perpendicular from the center bisects the chord and has length 2√7. Pythagoras gives r² = (3r/4)² + (2√7)², hence 7r²/16 = 28 and r² = 64. The radius is 8, choice C."
+  },
+  "hard-math-195": {
+    "answer": "6510",
+    "score": 8,
+    "explanation": "The radii show that the similarity factor from A to B is 4. Heights must have the same factor, so 3H + 24 = 4H and H = 24. Using πR²H = 1176π gives R² = 49 and R = 7. Cylinder A has total area 2πR² + 2πRH = 98π + 336π = 434π. Area scales by 16, so n − k = 16·434 − 434 = 6510."
+  },
+  "hard-math-196": {
+    "answer": "14100",
+    "score": 6,
+    "explanation": "Let U, G, and P denote the undergraduate, graduate, and postdoctoral counts. From G = 0.35U = 4865, U = 13900. Since 6950% is the multiplier 69.5, U = 69.5P gives P = 200. Thus U + P = 14100."
+  },
+  "hard-math-197": {
+    "answer": "D",
+    "score": 5,
+    "explanation": "Random assignment to the supplement and placebo groups is what supports the causal comparison. It tends to distribute other influences between the groups, so a statistically significant difference can be attributed to treatment. Random selection supports generalization to the sampled community; a large sample and repeated measurements alone do not establish causation. Choose D."
+  },
+  "hard-math-198": {
+    "answer": "C",
+    "score": 5,
+    "explanation": "Let E be the 2004 earnings. Earnings in 2005 are 1.12E, and earnings in 2006 are 1.06·1.12E = 1.1872E. The requested comparison runs from 2006 back to 2004, so y = E/(1.1872E) = 1/1.1872 ≈ 0.8423. Choose C."
+  },
+  "hard-math-199": {
+    "answer": "D",
+    "score": 5,
+    "explanation": "Let each starting mass be M. A 2600% increase gives final mass A = 27M, and a 380% increase gives B = 4.8M. Their ratio is 27/4.8 = 5.625, approximately 5.63. Thus choice D gives the requested multiplicative comparison."
+  },
+  "hard-math-200": {
+    "answer": "D",
+    "score": 6,
+    "explanation": "Write x = 1.4y and j = 1.4x = 1.96y. Substitute into j + k = x + y to get 1.96y + k = 2.4y, so k = 0.44y. Therefore k is 1 − 0.44 = 0.56, or 56%, less than y. Choose D."
+  },
+  "hard-math-201": {
+    "answer": "17.9",
+    "score": 6,
+    "explanation": "Farmland occupies fraction 0.52 and pasture occupies 0.48 of the total. The fraction covered by buildings is 0.52·0.215 + 0.48·0.14 = 0.1118 + 0.0672 = 0.179. Expressed as a percentage, this is 17.9, so p = 17.9."
+  },
+  "hard-math-202": {
+    "answer": "B",
+    "score": 6,
+    "explanation": "The rate is 1650 (meters/hour)/second. Convert meters to feet and the hour in the speed unit to seconds: 1650·3.28/3600 ≈ 1.5033 feet per second squared. Only one hour-to-second conversion is needed because the outer time unit is already seconds. The closest choice is 1.50, B."
+  },
+  "hard-math-203": {
+    "answer": "C",
+    "score": 7,
+    "explanation": "The age model is age = growth factor·diameter in inches. Over ten years a white birch diameter increases by 10/5 = 2 inches, while a pin oak increases by 10/3 inches. They start at the same diameter, so their future diameter difference is 10/3 − 2 = 4/3 ≈ 1.3 inches, choice C."
+  },
+  "hard-math-204": {
+    "answer": "C",
+    "score": 6,
+    "explanation": "There are seven sorted values, so the median is the fourth value b = 29. Mean 36 gives total 7·36 = 252. The five middle values total 26 + 29 + 29 + 33 + 49 = 166, leaving a + c = 86. Range 72 gives c − a = 72. Adding gives 2c = 158, so c = 79, choice C."
+  },
+  "hard-math-205": {
+    "answer": "A",
+    "score": 8,
+    "explanation": "The original sum is 37·244 = 9028. Removing 230 and 278 leaves sum 8520 over 35 values, giving mean 243.4286, below 244. For the population standard deviation, the original squared deviations total 37·9² = 2997. Removing the endpoints subtracts 14² + 34² = 1352, leaving 1645 about the old mean; recentering makes that total smaller still. The new variance is therefore below 1645/35 = 47, which is below 81. Both the mean and standard deviation decrease, choice A; the sample-standard-deviation convention gives the same conclusion."
+  },
+  "hard-math-206": {
+    "answer": "16",
+    "score": 5,
+    "explanation": "Conditioning on not black leaves 8 + 26 = 34 marbles. If r are red, r/34 = 5/17, giving r = 10. Red and blue together total 26, so there are 26 − 10 = 16 blue marbles."
+  },
+  "hard-math-207": {
+    "answer": "24",
+    "score": 7,
+    "explanation": "There are 168 + 344 = 512 horses in total. A 1:15 male-to-female ratio gives 512/16 = 32 males and 480 females. Divide the females in ratio 7:17: ranch A has 480·7/24 = 140 and ranch B has 340. Therefore A has 168 − 140 = 28 males and B has 344 − 340 = 4 males. The difference is 24."
+  },
+  "hard-math-208": {
+    "answer": "71.43",
+    "score": 7,
+    "explanation": "February 4 and February 8 correspond to x = 3 and x = 7, where the plotted counts are 4 and 11. Thus a = (11 − 4)/(7 − 3) = 7/4. February 7 and February 11 correspond to x = 6 and x = 10, giving b = (14 − 2)/(10 − 6) = 3. The percentage increase is 100(b − a)/a = 100(3 − 7/4)/(7/4) = 500/7 ≈ 71.43."
+  },
+  "hard-math-209": {
+    "answer": "63/67",
+    "score": 6,
+    "explanation": "Exclude all motor neurons before computing the conditional probability. There are 11 + 9 + 4 = 24 sensory neurons and 12 + 31 = 43 interneurons, giving denominator 67. Of these, 11 + 9 + 12 + 31 = 63 have diameter at most 30. The probability is therefore 63/67."
+  },
+  "hard-math-210": {
+    "answer": "166",
+    "score": 9,
+    "explanation": "The original sum is 23·83 = 1909. The remaining twenty values sum to 20·87 = 1740, so the three removed values total 169. If they are a ≤ b ≤ c, positivity gives a ≥ 1 and b ≥ 1, and hence c ≤ 167. Therefore c − a ≤ 166. The bound is achievable: choose removed values 1, 1, 167 and twenty remaining values all equal to 87. All order conditions and both means then hold. Thus the greatest range is 166."
+  }
+}

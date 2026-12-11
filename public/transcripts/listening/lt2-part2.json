@@ -1,0 +1,115 @@
+{
+  "sectionId": "lt2-part2",
+  "title": "Cocoa Beans and Coffee Roasting",
+  "audioUrl": "/audio/ielts-listening/test2-part2-cocoa-beans.mp3",
+  "audioSha256": "4b954de91ccfceb5aae0a14fa8bc66be633f34a527df2b2961153354509db566",
+  "source": {
+    "label": "IELTS Recent Actual Tests 4 · Test 4 · audioscript checked against the original recording",
+    "url": "https://engnovate.com/ielts-listening-tests/ielts-recent-actual-test-4-academic-listening-test-4/"
+  },
+  "status": "verified",
+  "turns": [
+    {
+      "speaker": "Host",
+      "text": "Hello and welcome to today's talk. Here with me is the famous botanist, Professor Alison Downing. So, Alison, tell us something about cocoa beans.",
+      "evidence": []
+    },
+    {
+      "speaker": "Alison",
+      "text": "Cocoa beans, also called cacao beans, are the primary constituent in making chocolate. Grown in tropical areas in South and Central America, West Africa and Asia, the cocoa tree is often raised on small, family-owned farms. When the harvested pods are opened to expose the beans, the pulp and cocoa seeds are removed and the rind is discarded. The pulp and seeds are then piled in heaps, placed in bins, or laid out on grates for several days. During this time, the seeds and pulp undergo a process called 'sweating', where the thick pulp liquefies as it ferments. The fermented pulp trickles away, leaving cocoa seeds behind to be collected. This is when the beans are harvested and then the bags holding them are ready to be transported.\n\nBut the most important step in processing the cocoa bean is cleaning it. Once the beans are unloaded from the railroad cars, the packages are opened and then weighed by machines. Then the pods are split, and the seeds or beans are covered with a sweet white pulp or mucilage. On arrival at the factory, the cocoa beans are sorted and put in a hopper to be cleaned more rigorously. The wet beans are then transported to a facility so they can be fermented and dried. They are fermented for 4 to 7 days and must be mixed every 2 days. They are dried for 5 to 14 days, depending on the climate conditions. The fermented beans are dried by spreading them out over a large surface and constantly raking them.\n\nThen the beans are ready to be roasted. Now, roasting takes place at a high temperature and then the beans are boiled in a heated chamber. During the roasting process the beans will be expanded and cracked. But prior to this, the beans are trodden and shuffled about using bare human feet. During this process, red clay mixed with water is sprinkled over the beans to obtain a finer colour, polish, and protection against molds during shipment to factories in the United States, the Netherlands, the United Kingdom, and other countries. Now, back to what I was saying. After the beans are cracked, they need to be cooled. Then the roasted beans are sealed in pockets.",
+      "evidence": [
+        {
+          "start": 656,
+          "end": 738,
+          "quote": "the beans are harvested and then the bags holding them are ready to be transported",
+          "questionIds": [
+            "lt2-q11"
+          ]
+        },
+        {
+          "start": 866,
+          "end": 918,
+          "quote": "the packages are opened and then weighed by machines",
+          "questionIds": [
+            "lt2-q12"
+          ]
+        },
+        {
+          "start": 1075,
+          "end": 1120,
+          "quote": "put in a hopper to be cleaned more rigorously",
+          "questionIds": [
+            "lt2-q13"
+          ]
+        },
+        {
+          "start": 1613,
+          "end": 1651,
+          "quote": "the beans will be expanded and cracked",
+          "questionIds": [
+            "lt2-q14"
+          ]
+        },
+        {
+          "start": 2015,
+          "end": 2067,
+          "quote": "After the beans are cracked, they need to be cooled.",
+          "questionIds": [
+            "lt2-q15"
+          ]
+        },
+        {
+          "start": 2073,
+          "end": 2112,
+          "quote": "the roasted beans are sealed in pockets",
+          "questionIds": [
+            "lt2-q16"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Host",
+      "text": "Well, that is not a simple process, is it? But someone told me that different roasting levels of coffee can lead to different kinds of flavours.",
+      "evidence": []
+    },
+    {
+      "speaker": "Alison",
+      "text": "Yes. Roasting coffee transforms the chemical and physical properties of green coffee beans into roasted coffee products. The roasting process is what produces the characteristic flavour of coffee by causing the green coffee beans to change in taste. Unroasted beans contain similar if not higher levels of acids, protein, sugars, and caffeine as those that have been roasted, but lack the taste of roasted coffee beans due to the Maillard and other chemical reactions that occur during roasting. The vast majority of coffee is roasted commercially on a large scale, but small-scale commercial roasting has grown significantly with the trend toward 'single-origin' coffees served at specialty shops. Some coffee drinkers even roast coffee at home as a hobby in order to both experiment with the flavour profile of the beans and ensure the freshest possible roast. So here, I am going to introduce some of these roasted coffee beans and their special flavours.\n\nNow, the First Crack is lighter-bodied, and has a higher acidity level with no obvious roast flavour, and is popular for its special mild taste. This level of roast is ideal for tasting the full original character of the coffee. The Green Beans are raw, unroasted coffee beans. They are strictly hard beans with a smoky flavour and are slightly acidic. We've also got French Roast. And the flavour that comes across in French roast coffee usually has more to do with the roasting process than the actual quality of the beans. By the time the beans are dark enough to qualify as French, most of their original flavour has dissipated. In its place come the flavours of caramelising sugar, bittersweet coffee, and often, a bit of chocolate. And finally, Espresso Smoky. That is coffee brewed by forcing a small amount of nearly boiling water under pressure through finely ground coffee beans. Espresso is generally thicker than coffee brewed through other methods, has a higher concentration of suspended and dissolved solids, and has crema on top. As a result of the pressurised brewing process, the flavours and chemicals in a typical cup of espresso are very concentrated. Espresso is also the base for other drinks such as a café latte, cappuccino, café macchiato, café mocha, flat white, or café Americano...",
+      "evidence": [
+        {
+          "start": 1069,
+          "end": 1103,
+          "quote": "popular for its special mild taste",
+          "questionIds": [
+            "lt2-q17"
+          ]
+        },
+        {
+          "start": 1238,
+          "end": 1287,
+          "quote": "They are strictly hard beans with a smoky flavour",
+          "questionIds": [
+            "lt2-q18"
+          ]
+        },
+        {
+          "start": 1611,
+          "end": 1696,
+          "quote": "the flavours of caramelising sugar, bittersweet coffee, and often, a bit of chocolate",
+          "questionIds": [
+            "lt2-q19"
+          ]
+        },
+        {
+          "start": 2054,
+          "end": 2131,
+          "quote": "the flavours and chemicals in a typical cup of espresso are very concentrated",
+          "questionIds": [
+            "lt2-q20"
+          ]
+        }
+      ]
+    }
+  ]
+}

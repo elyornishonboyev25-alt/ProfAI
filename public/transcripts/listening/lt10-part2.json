@@ -1,0 +1,115 @@
+{
+  "sectionId": "lt10-part2",
+  "title": "Re-creating Life in an Iron Age Village",
+  "audioUrl": "/audio/ielts-listening/listening-full-test-10-ordered.mp3",
+  "audioSha256": "99847468fb11993e8bf68d7895a570c97a10ee3dd56877eb26138238dd60eada",
+  "source": {
+    "label": "Original speech checked; encoded audio frames restored to Part 1–4 order",
+    "url": "https://engnovate.com/ielts-listening-tests/ielts-vol-9-academic-listening-test-2/"
+  },
+  "status": "verified",
+  "turns": [
+    {
+      "speaker": "Interviewer",
+      "text": "Jim Stevens has been taking part in an experiment to find out what everyday life was like in Britain over 2,500 years ago in the period of history we call the Iron Age. He is one of a group of volunteers who have been living for the last six months in the sort of village that people inhabited in those days and following the sort of daily routine that ordinary people followed then. So Jim, tell us what you do on a typical day.",
+      "evidence": []
+    },
+    {
+      "speaker": "Jim Stevens",
+      "text": "A typical day in the Iron Age village begins with rising at first light. I occasionally did that when I was at home because I loved having time to myself before the family got up.\n\nBut here I do it every day because it's so light. Others also get up early because they find the straw beds rather cold. We start work immediately, usually tending to our fires which have died down in the night.\n\nI feed the cattle before starting to get breakfast ready, usually porridge that's been soaked the night before. It sounds horrid, doesn't it? But it's not so bad. As it takes such a long time to cook anything, we end up eating only twice a day.\n\nWe have a late breakfast after a morning's work and then in the evening we gather together as a community. Although the evening meal provides a chance for us to chat about the day, it can be quite chilly so we go to bed pretty early. I think we're always hungry because we use much more energy than usual.\n\nIt's all the physical exertion. A lot of time is spent just trying to get enough to eat, looking for berries and fruit and things like that. There are lots of other jobs to be done, like cooking, finding wood and keeping the fires going.\n\nThe biggest priority for the blacksmiths working the forge is to tend the fire and to get it nice and hot so they can carry out their tasks. They've got various things to make, tools, cooking implements and so on. So life here is about looking after the animals and looking after ourselves.\n\nEverybody's always doing something round the fire as well. It's not as if we're just sitting there chatting. Just living, surviving takes up most of our time.\n\nAnd actually it's quite difficult to fit in other things around it. For example, you might be breaking hazelnuts, spinning some wool or just doing things like straining milk. Here you're finding out how to do different things every day, which keeps you on your toes and keeps you interested.",
+      "evidence": [
+        {
+          "start": 185,
+          "end": 229,
+          "quote": "here I do it every day because it's so light",
+          "questionIds": [
+            "lt10-q11"
+          ]
+        },
+        {
+          "start": 557,
+          "end": 638,
+          "quote": "As it takes such a long time to cook anything, we end up eating only twice a day.",
+          "questionIds": [
+            "lt10-q12"
+          ]
+        },
+        {
+          "start": 756,
+          "end": 819,
+          "quote": "the evening meal provides a chance for us to chat about the day",
+          "questionIds": [
+            "lt10-q13"
+          ]
+        },
+        {
+          "start": 1251,
+          "end": 1291,
+          "quote": "tend the fire and to get it nice and hot",
+          "questionIds": [
+            "lt10-q14"
+          ]
+        },
+        {
+          "start": 1825,
+          "end": 1928,
+          "quote": "finding out how to do different things every day, which keeps you on your toes and keeps you interested",
+          "questionIds": [
+            "lt10-q15"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Interviewer",
+      "text": "And I understand that you even built your own houses to live in. Round houses built in just the same way that archaeologists think that Iron Age people constructed them. So tell us exactly how you build an Iron Age round house.",
+      "evidence": []
+    },
+    {
+      "speaker": "Jim Stevens",
+      "text": "It's a bit like putting up a tent at first, but without the benefit of ready-made metal poles.\n\nYou mark the centre of your house with a wooden peg. What you do then is loop a length of rope around it and mark out the circle to give you the outer boundary of your building. Once you've got this, you then have to dig out the ground ready for the wall.\n\nAnd in Iron Age times, people didn't have shovels or diggers like we do today, but used tools which they fashioned from animal bone. It must have been quite hard work. Next, you have to start on the wall.\n\nAlthough there were several native trees around, like the ash and the elm, the ancients preferred oak for the wall posts, which they knocked into the circle they had dug. Don't forget to leave room for the entrance, otherwise you won't be able to get into the house. Now you can begin to see the wall of the house developing.\n\nTo create the framework for the final wall, the stakes were not nailed or glued onto each other as they might be today. Instead, ones with holes cut into each end are slotted over the upright posts, making what to us looks like a fence. This procedure creates a very firm structure.\n\nTo support the large roof, first you need to put up a good-sized centre post, which is secured with ropes and pegs. But it's not only this which is relied upon to hold up the roof, so the next thing you have to do is build around the post a timber scaffold tower, similar to the metal ones used in Britain today. This temporary structure of wooden poles enables you to put up the main supporting beams, which are then tied together with rope and fixed to the wall plate at the bottom of the fence.\n\nThe top part of this tent-like construction is strengthened with two ring beams. Now the framework for the roof has to be completed. Rather like weaving a basket using rods from the willow tree, hazel wood rods are linked to the beams in parallel hoops.\n\nNow you can see the house in skeletal form. The tricky bit is thatching the roof because it requires great skill. I find this very difficult.\n\nFirst you take reed bundles and cut them so that each is of equal length. Then you must fix them firmly so they won't blow away in heavy winds. The final part of the process is the daubing, which in effect is like modern day plastering.\n\nWhereas today we use plaster and paint or wallpaper, the Iron Age people had a mixture of clay, cow dung and straw, which they daubed all over the inside and outside to give the house a smooth finish.",
+      "evidence": [
+        {
+          "start": 100,
+          "end": 147,
+          "quote": "mark the centre of your house with a wooden peg",
+          "questionIds": [
+            "lt10-q16"
+          ]
+        },
+        {
+          "start": 441,
+          "end": 484,
+          "quote": "tools which they fashioned from animal bone",
+          "questionIds": [
+            "lt10-q17"
+          ]
+        },
+        {
+          "start": 1409,
+          "end": 1432,
+          "quote": "a timber scaffold tower",
+          "questionIds": [
+            "lt10-q18"
+          ]
+        },
+        {
+          "start": 1864,
+          "end": 1903,
+          "quote": "hazel wood rods are linked to the beams",
+          "questionIds": [
+            "lt10-q19"
+          ]
+        },
+        {
+          "start": 2099,
+          "end": 2139,
+          "quote": "cut them so that each is of equal length",
+          "questionIds": [
+            "lt10-q20"
+          ]
+        }
+      ]
+    }
+  ]
+}

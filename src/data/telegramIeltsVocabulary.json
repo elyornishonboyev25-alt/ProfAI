@@ -2442,7 +2442,7 @@
               {
                 "term": "manufacturing",
                 "example": "certain uses of silk. Before this period, China and Japan were the two main producers, together manufacturing more than 50 per cent of world production each year. After the late 1970s, however, China dramatically increased its silk",
-                "sourceExcerpt": "certain uses of silk. Before this period, China and Japan were the two main producers, together manufacturing more than 50 per cent of world production each year. After the late 1970s, however, China dramatically increased its silk",
+                "sourceExcerpt": "Before this period, China and Japan were the two main producers, together manufacturing more than 50 per cent of world production each year.",
                 "sourceSectionId": "tg-r35-passage1",
                 "sourceTitle": "The Development of the Silk Industry",
                 "sourceKind": "text"
@@ -2450,7 +2450,7 @@
               {
                 "term": "approximately",
                 "example": "Eventually, silk production became widespread throughout Europe.World silk production has approximately doubled during the last 30 years in spite of man-made fibres replacing certain uses of silk. Before this period, China and",
-                "sourceExcerpt": "Eventually, silk production became widespread throughout Europe.World silk production has approximately doubled during the last 30 years in spite of man-made fibres replacing certain uses of silk. Before this period, China and",
+                "sourceExcerpt": "World silk production has approximately doubled during the last 30 years in spite of man-made fibres replacing certain uses of silk.",
                 "sourceSectionId": "tg-r35-passage1",
                 "sourceTitle": "The Development of the Silk Industry",
                 "sourceKind": "text"
@@ -2458,7 +2458,7 @@
               {
                 "term": "dramatically",
                 "example": "more than 50 per cent of world production each year. After the late 1970s, however, China dramatically increased its silk production, and once again became the world’s leading producer.",
-                "sourceExcerpt": "more than 50 per cent of world production each year. After the late 1970s, however, China dramatically increased its silk production, and once again became the world’s leading producer.",
+                "sourceExcerpt": "After the late 1970s, however, China dramatically increased its silk production, and once again became the world’s leading producer.",
                 "sourceSectionId": "tg-r35-passage1",
                 "sourceTitle": "The Development of the Silk Industry",
                 "sourceKind": "text"
@@ -2466,7 +2466,7 @@
               {
                 "term": "cultivation",
                 "example": "of Chinese immigrants arrived there. Shortly after 300 AD, it travelled westward, and the cultivation of the silkworm was established in India.Around 550 AD silk production reached the Middle East. Records indicate that two",
-                "sourceExcerpt": "of Chinese immigrants arrived there. Shortly after 300 AD, it travelled westward, and the cultivation of the silkworm was established in India.Around 550 AD silk production reached the Middle East. Records indicate that two",
+                "sourceExcerpt": "Shortly after 300 AD, it travelled westward, and the cultivation of the silkworm was established in India.",
                 "sourceSectionId": "tg-r35-passage1",
                 "sourceTitle": "The Development of the Silk Industry",
                 "sourceKind": "text"
@@ -2474,15 +2474,15 @@
               {
                 "term": "supervision",
                 "example": "they had obtained secretly, and hidden in their hollow bamboo walking sticks. Under their supervision the eggs hatched into worms, and the worms spun silk threads. Byzantium was in the silk business at last. The Byzantine",
-                "sourceExcerpt": "they had obtained secretly, and hidden in their hollow bamboo walking sticks. Under their supervision the eggs hatched into worms, and the worms spun silk threads. Byzantium was in the silk business at last. The Byzantine",
+                "sourceExcerpt": "Under their supervision the eggs hatched into worms, and the worms spun silk threads.",
                 "sourceSectionId": "tg-r35-passage1",
                 "sourceTitle": "The Development of the Silk Industry",
                 "sourceKind": "text"
               },
               {
-                "term": "development",
-                "example": "The Development of the Silk IndustrySilk, a natural fibre produced by a particular worm called a silkworm, has been used in clothing for",
-                "sourceExcerpt": "The Development of the Silk IndustrySilk, a natural fibre produced by a particular worm called a silkworm, has been used in clothing for",
+                "term": "workshops",
+                "example": "The Byzantine church and state created imperial workshops, monopolising production and keeping the secret to themselves.",
+                "sourceExcerpt": "The Byzantine church and state created imperial workshops, monopolising production and keeping the secret to themselves.",
                 "sourceSectionId": "tg-r35-passage1",
                 "sourceTitle": "The Development of the Silk Industry",
                 "sourceKind": "text"
@@ -2490,7 +2490,7 @@
               {
                 "term": "manuscripts",
                 "example": "possibly alarmed by the threat of invasion by Tibetan people, had sealed more than ten thousand manuscripts and silk paintings, silk banners and textiles in caves near Dunhuang, a trading station on the Silk Road in north-west China.Some",
-                "sourceExcerpt": "possibly alarmed by the threat of invasion by Tibetan people, had sealed more than ten thousand manuscripts and silk paintings, silk banners and textiles in caves near Dunhuang, a trading station on the Silk Road in north-west China.Some",
+                "sourceExcerpt": "It is believed that around 1015 AD Buddhist monks, possibly alarmed by the threat of invasion by Tibetan people, had sealed more than ten thousand manuscripts and silk paintings, silk banners and textiles in caves near Dunhuang, a trading station on the Silk Road in north-west China.",
                 "sourceSectionId": "tg-r35-passage1",
                 "sourceTitle": "The Development of the Silk Industry",
                 "sourceKind": "text"
@@ -2498,7 +2498,7 @@
               {
                 "term": "outstanding",
                 "example": "taxes in grain and silk, and silk was used to pay civil servants and to reward subjects for outstanding services. Values were calculated in lengths of silk as they had previously been calculated in weight of gold. Before long,",
-                "sourceExcerpt": "taxes in grain and silk, and silk was used to pay civil servants and to reward subjects for outstanding services. Values were calculated in lengths of silk as they had previously been calculated in weight of gold. Before long,",
+                "sourceExcerpt": "Farmers paid their taxes in grain and silk, and silk was used to pay civil servants and to reward subjects for outstanding services.",
                 "sourceSectionId": "tg-r35-passage1",
                 "sourceTitle": "The Development of the Silk Industry",
                 "sourceKind": "text"
@@ -2506,7 +2506,7 @@
               {
                 "term": "distinction",
                 "example": "use of silk, which was once confined to the nobility, has now spread to all classes without distinction – even to the lowest. The desire for silk continued to increase over the centuries. Despite this demand, the price of silk",
-                "sourceExcerpt": "use of silk, which was once confined to the nobility, has now spread to all classes without distinction – even to the lowest. The desire for silk continued to increase over the centuries. Despite this demand, the price of silk",
+                "sourceExcerpt": "By 380 AD, the Roman historian Marcellinus Ammianus reported that the use of silk, which was once confined to the nobility, has now spread to all classes without distinction - even to the lowest.",
                 "sourceSectionId": "tg-r35-passage1",
                 "sourceTitle": "The Development of the Silk Industry",
                 "sourceKind": "text"
@@ -2514,7 +2514,7 @@
               {
                 "term": "instruments",
                 "example": "of the principal elements of the Chinese economy. It was used in the production of musical instruments, as string for fishing, and even as the world’s first luxury paper. Eventually even the common people were able to wear",
-                "sourceExcerpt": "of the principal elements of the Chinese economy. It was used in the production of musical instruments, as string for fishing, and even as the world’s first luxury paper. Eventually even the common people were able to wear",
+                "sourceExcerpt": "It was used in the production of musical instruments, as string for fishing, and even as the world’s first luxury paper.",
                 "sourceSectionId": "tg-r35-passage1",
                 "sourceTitle": "The Development of the Silk Industry",
                 "sourceKind": "text"
@@ -2522,7 +2522,7 @@
               {
                 "term": "established",
                 "example": "there. Shortly after 300 AD, it travelled westward, and the cultivation of the silkworm was established in India.Around 550 AD silk production reached the Middle East. Records indicate that two monks from Constantinople (modern-day",
-                "sourceExcerpt": "there. Shortly after 300 AD, it travelled westward, and the cultivation of the silkworm was established in India.Around 550 AD silk production reached the Middle East. Records indicate that two monks from Constantinople (modern-day",
+                "sourceExcerpt": "Shortly after 300 AD, it travelled westward, and the cultivation of the silkworm was established in India.",
                 "sourceSectionId": "tg-r35-passage1",
                 "sourceTitle": "The Development of the Silk Industry",
                 "sourceKind": "text"
@@ -2530,7 +2530,7 @@
               {
                 "term": "exclusively",
                 "example": "Questions 1–13When silk was first discovered in China over 4,500 years ago, it was reserved exclusively for the use of the emperor, his close relations and the very highest of his dignitaries. Within the palace, the emperor",
-                "sourceExcerpt": "Questions 1–13When silk was first discovered in China over 4,500 years ago, it was reserved exclusively for the use of the emperor, his close relations and the very highest of his dignitaries. Within the palace, the emperor",
+                "sourceExcerpt": "When silk was first discovered in China over 4,500 years ago, it was reserved exclusively for the use of the emperor, his close relations and the very highest of his dignitaries.",
                 "sourceSectionId": "tg-r35-passage1",
                 "sourceTitle": "The Development of the Silk Industry",
                 "sourceKind": "text"
@@ -2538,7 +2538,7 @@
               {
                 "term": "decoration",
                 "example": "classes of Chinese society began wearing tunics of silk. As well as being used for clothing and decoration, silk was quite quickly put to industrial use, and rapidly became one of the principal elements of the Chinese economy.",
-                "sourceExcerpt": "classes of Chinese society began wearing tunics of silk. As well as being used for clothing and decoration, silk was quite quickly put to industrial use, and rapidly became one of the principal elements of the Chinese economy.",
+                "sourceExcerpt": "As well as being used for clothing and decoration, silk was quite quickly put to industrial use, and rapidly became one of the principal elements of the Chinese economy.",
                 "sourceSectionId": "tg-r35-passage1",
                 "sourceTitle": "The Development of the Silk Industry",
                 "sourceKind": "text"
@@ -2546,7 +2546,7 @@
               {
                 "term": "techniques",
                 "example": "Persians, too, had mastered the art of silk weaving, developing their own rich patterns and techniques. But it wasn’t until the 13th century that Italy began silk production, with the introduction of 2,000 skilled silk weavers",
-                "sourceExcerpt": "Persians, too, had mastered the art of silk weaving, developing their own rich patterns and techniques. But it wasn’t until the 13th century that Italy began silk production, with the introduction of 2,000 skilled silk weavers",
+                "sourceExcerpt": "By the sixth century the Persians, too, had mastered the art of silk weaving, developing their own rich patterns and techniques.",
                 "sourceSectionId": "tg-r35-passage1",
                 "sourceTitle": "The Development of the Silk Industry",
                 "sourceKind": "text"
@@ -2554,7 +2554,7 @@
               {
                 "term": "production",
                 "example": "and rapidly became one of the principal elements of the Chinese economy. It was used in the production of musical instruments, as string for fishing, and even as the world’s first luxury paper. Eventually even the common people",
-                "sourceExcerpt": "and rapidly became one of the principal elements of the Chinese economy. It was used in the production of musical instruments, as string for fishing, and even as the world’s first luxury paper. Eventually even the common people",
+                "sourceExcerpt": "It was used in the production of musical instruments, as string for fishing, and even as the world’s first luxury paper.",
                 "sourceSectionId": "tg-r35-passage1",
                 "sourceTitle": "The Development of the Silk Industry",
                 "sourceKind": "text"
@@ -2569,7 +2569,7 @@
               {
                 "term": "interpretation",
                 "example": "circumstances of Lyuba’s death were clear: she had asphyxiated. Suzuki, however, proposed a different interpretation, seeing more evidence for drowning than asphyxiation.FStudies are ongoing, but Lyuba has begun to shed the secrets of her",
-                "sourceExcerpt": "circumstances of Lyuba’s death were clear: she had asphyxiated. Suzuki, however, proposed a different interpretation, seeing more evidence for drowning than asphyxiation.FStudies are ongoing, but Lyuba has begun to shed the secrets of her",
+                "sourceExcerpt": "Suzuki, however, proposed a different interpretation, seeing more evidence for drowning than asphyxiation.",
                 "sourceSectionId": "tg-r35-passage2",
                 "sourceTitle": "The Discovery of a Baby Mammoth",
                 "sourceKind": "text"
@@ -2577,7 +2577,7 @@
               {
                 "term": "dramatically",
                 "example": "believe that the primary cause of the great die-off was the sharp rise in temperature, which dramatically altered the vegetation. ‘We have strong evidence that the temperature rise played a significant part in their extinction,’",
-                "sourceExcerpt": "believe that the primary cause of the great die-off was the sharp rise in temperature, which dramatically altered the vegetation. ‘We have strong evidence that the temperature rise played a significant part in their extinction,’",
+                "sourceExcerpt": "Mammoths became extinct between 14,000 and 10,000 years ago and since the extinctions coincided with the end of the most recent Ice age, many researchers believe that the primary cause of the great die-off was the sharp rise in temperature, which dramatically altered the vegetation.",
                 "sourceSectionId": "tg-r35-passage2",
                 "sourceTitle": "The Discovery of a Baby Mammoth",
                 "sourceKind": "text"
@@ -2585,7 +2585,7 @@
               {
                 "term": "temperature",
                 "example": "many researchers believe that the primary cause of the great die-off was the sharp rise in temperature, which dramatically altered the vegetation. ‘We have strong evidence that the temperature rise played a significant part",
-                "sourceExcerpt": "many researchers believe that the primary cause of the great die-off was the sharp rise in temperature, which dramatically altered the vegetation. ‘We have strong evidence that the temperature rise played a significant part",
+                "sourceExcerpt": "Mammoths became extinct between 14,000 and 10,000 years ago and since the extinctions coincided with the end of the most recent Ice age, many researchers believe that the primary cause of the great die-off was the sharp rise in temperature, which dramatically altered the vegetation.",
                 "sourceSectionId": "tg-r35-passage2",
                 "sourceTitle": "The Discovery of a Baby Mammoth",
                 "sourceKind": "text"
@@ -2593,7 +2593,7 @@
               {
                 "term": "development",
                 "example": "clues to the fate of her kind. Her good general health was shown in the record of her dental development, a confirmation for Fisher that dental research is useful for evaluating health and thus key to investigating the causes",
-                "sourceExcerpt": "clues to the fate of her kind. Her good general health was shown in the record of her dental development, a confirmation for Fisher that dental research is useful for evaluating health and thus key to investigating the causes",
+                "sourceExcerpt": "Her good general health was shown in the record of her dental development, a confirmation for Fisher that dental research is useful for evaluating health and thus key to investigating the causes of mammoth extinction.",
                 "sourceSectionId": "tg-r35-passage2",
                 "sourceTitle": "The Discovery of a Baby Mammoth",
                 "sourceKind": "text"
@@ -2601,7 +2601,7 @@
               {
                 "term": "asphyxiated",
                 "example": "surrounding soft tissue. To Fisher, the circumstances of Lyuba’s death were clear: she had asphyxiated. Suzuki, however, proposed a different interpretation, seeing more evidence for drowning than asphyxiation.FStudies are",
-                "sourceExcerpt": "surrounding soft tissue. To Fisher, the circumstances of Lyuba’s death were clear: she had asphyxiated. Suzuki, however, proposed a different interpretation, seeing more evidence for drowning than asphyxiation.FStudies are",
+                "sourceExcerpt": "To Fisher, the circumstances of Lyuba’s death were clear: she had asphyxiated.",
                 "sourceSectionId": "tg-r35-passage2",
                 "sourceTitle": "The Discovery of a Baby Mammoth",
                 "sourceKind": "text"
@@ -2609,7 +2609,7 @@
               {
                 "term": "extinctions",
                 "example": "the baby mammoth.BMammoths became extinct between 14,000 and 10,000 years ago and since the extinctions coincided with the end of the most recent Ice age, many researchers believe that the primary cause of the great die-off",
-                "sourceExcerpt": "the baby mammoth.BMammoths became extinct between 14,000 and 10,000 years ago and since the extinctions coincided with the end of the most recent Ice age, many researchers believe that the primary cause of the great die-off",
+                "sourceExcerpt": "Mammoths became extinct between 14,000 and 10,000 years ago and since the extinctions coincided with the end of the most recent Ice age, many researchers believe that the primary cause of the great die-off was the sharp rise in temperature, which dramatically altered the vegetation.",
                 "sourceSectionId": "tg-r35-passage2",
                 "sourceTitle": "The Discovery of a Baby Mammoth",
                 "sourceKind": "text"
@@ -2617,7 +2617,7 @@
               {
                 "term": "evaluating",
                 "example": "record of her dental development, a confirmation for Fisher that dental research is useful for evaluating health and thus key to investigating the causes of mammoth extinction. Analysis of her well-preserved DNA has revealed that",
-                "sourceExcerpt": "record of her dental development, a confirmation for Fisher that dental research is useful for evaluating health and thus key to investigating the causes of mammoth extinction. Analysis of her well-preserved DNA has revealed that",
+                "sourceExcerpt": "Her good general health was shown in the record of her dental development, a confirmation for Fisher that dental research is useful for evaluating health and thus key to investigating the causes of mammoth extinction.",
                 "sourceSectionId": "tg-r35-passage2",
                 "sourceTitle": "The Discovery of a Baby Mammoth",
                 "sourceKind": "text"
@@ -2625,7 +2625,7 @@
               {
                 "term": "vegetation",
                 "example": "cause of the great die-off was the sharp rise in temperature, which dramatically altered the vegetation. ‘We have strong evidence that the temperature rise played a significant part in their extinction,’ says Adrian Lister,",
-                "sourceExcerpt": "cause of the great die-off was the sharp rise in temperature, which dramatically altered the vegetation. ‘We have strong evidence that the temperature rise played a significant part in their extinction,’ says Adrian Lister,",
+                "sourceExcerpt": "Mammoths became extinct between 14,000 and 10,000 years ago and since the extinctions coincided with the end of the most recent Ice age, many researchers believe that the primary cause of the great die-off was the sharp rise in temperature, which dramatically altered the vegetation.",
                 "sourceSectionId": "tg-r35-passage2",
                 "sourceTitle": "The Discovery of a Baby Mammoth",
                 "sourceKind": "text"
@@ -2633,7 +2633,7 @@
               {
                 "term": "population",
                 "example": "extinction. Analysis of her well-preserved DNA has revealed that she belonged to a distinct population of Mammuthus primigenius and that, soon after her time, another population migrating to Siberia from North America would",
-                "sourceExcerpt": "extinction. Analysis of her well-preserved DNA has revealed that she belonged to a distinct population of Mammuthus primigenius and that, soon after her time, another population migrating to Siberia from North America would",
+                "sourceExcerpt": "Analysis of her well-preserved DNA has revealed that she belonged to a distinct population of Mammuthus primigenius and that, soon after her time, another population migrating to Siberia from North America would take their place.",
                 "sourceSectionId": "tg-r35-passage2",
                 "sourceTitle": "The Discovery of a Baby Mammoth",
                 "sourceKind": "text"
@@ -2641,7 +2641,7 @@
               {
                 "term": "colleagues",
                 "example": "months later, in a laboratory in St Petersburg, Fisher, Buigues, Suzuki, Tikhonov and other colleagues began a three-day series of tests on Lyuba. During these, Fisher noted a dense mix of clay and sand in her trunk, mouth",
-                "sourceExcerpt": "months later, in a laboratory in St Petersburg, Fisher, Buigues, Suzuki, Tikhonov and other colleagues began a three-day series of tests on Lyuba. During these, Fisher noted a dense mix of clay and sand in her trunk, mouth",
+                "sourceExcerpt": "Six months later, in a laboratory in St Petersburg, Fisher, Buigues, Suzuki, Tikhonov and other colleagues began a three-day series of tests on Lyuba.",
                 "sourceSectionId": "tg-r35-passage2",
                 "sourceTitle": "The Discovery of a Baby Mammoth",
                 "sourceKind": "text"
@@ -2649,7 +2649,7 @@
               {
                 "term": "conclusion",
                 "example": "but his analysis of tusks from Wrangel Island, off the coast of Siberia, suggested the same conclusion.EIn December 2007, Buigues arranged for the specimen to be transported to Japan to undergo a CT scan by Naoki Suzuki of",
-                "sourceExcerpt": "but his analysis of tusks from Wrangel Island, off the coast of Siberia, suggested the same conclusion.EIn December 2007, Buigues arranged for the specimen to be transported to Japan to undergo a CT scan by Naoki Suzuki of",
+                "sourceExcerpt": "He has done limited work in Siberia, but his analysis of tusks from Wrangel Island, off the coast of Siberia, suggests the same conclusion.",
                 "sourceSectionId": "tg-r35-passage2",
                 "sourceTitle": "The Discovery of a Baby Mammoth",
                 "sourceKind": "text"
@@ -2657,7 +2657,7 @@
               {
                 "term": "relatively",
                 "example": "Buigues had examined other specimens together, including infants, but these had been in a relatively poor state. Lyuba was another story entirely. Other than the missing hair and toenails, the only flaw in her pristine appearance",
-                "sourceExcerpt": "Buigues had examined other specimens together, including infants, but these had been in a relatively poor state. Lyuba was another story entirely. Other than the missing hair and toenails, the only flaw in her pristine appearance",
+                "sourceExcerpt": "Fisher and Buigues had examined other specimens together, including infants, but these had been in a relatively poor state.",
                 "sourceSectionId": "tg-r35-passage2",
                 "sourceTitle": "The Discovery of a Baby Mammoth",
                 "sourceKind": "text"
@@ -2665,7 +2665,7 @@
               {
                 "term": "extinction",
                 "example": "vegetation. ‘We have strong evidence that the temperature rise played a significant part in their extinction,’ says Adrian Lister, a palaeontologist and mammoth expert at London’s Natural History Museum. ‘In Eurasia, the timing of",
-                "sourceExcerpt": "vegetation. ‘We have strong evidence that the temperature rise played a significant part in their extinction,’ says Adrian Lister, a palaeontologist and mammoth expert at London’s Natural History Museum. ‘In Eurasia, the timing of",
+                "sourceExcerpt": "‘We have strong evidence that the temperature rise played a significant part in their extinction,’ says Adrian Lister, a palaeontologist and mammoth expert at London’s Natural History Museum.",
                 "sourceSectionId": "tg-r35-passage2",
                 "sourceTitle": "The Discovery of a Baby Mammoth",
                 "sourceKind": "text"
@@ -2673,7 +2673,7 @@
               {
                 "term": "preserved",
                 "example": "found each summer, and this persuaded him the corpse was a baby mammoth. It was eerily well preserved. Apart from its missing hair and toenails, it was perfectly intact. Khudi realised the find might be significant and he",
-                "sourceExcerpt": "found each summer, and this persuaded him the corpse was a baby mammoth. It was eerily well preserved. Apart from its missing hair and toenails, it was perfectly intact. Khudi realised the find might be significant and he",
+                "sourceExcerpt": "It was eerily well preserved.",
                 "sourceSectionId": "tg-r35-passage2",
                 "sourceTitle": "The Discovery of a Baby Mammoth",
                 "sourceKind": "text"
@@ -2681,7 +2681,7 @@
               {
                 "term": "persuaded",
                 "example": "many mammoth tusks, the thick corkscrew shafts that his people found each summer, and this persuaded him the corpse was a baby mammoth. It was eerily well preserved. Apart from its missing hair and toenails, it was perfectly",
-                "sourceExcerpt": "many mammoth tusks, the thick corkscrew shafts that his people found each summer, and this persuaded him the corpse was a baby mammoth. It was eerily well preserved. Apart from its missing hair and toenails, it was perfectly",
+                "sourceExcerpt": "Although he’d never seen such an animal before, Khudi had seen many mammoth tusks, the thick corkscrew shafts that his people found each summer, and this persuaded him the corpse was a baby mammoth.",
                 "sourceSectionId": "tg-r35-passage2",
                 "sourceTitle": "The Discovery of a Baby Mammoth",
                 "sourceKind": "text"
@@ -2696,7 +2696,7 @@
               {
                 "term": "identification",
                 "example": "existence before a person has achieved exceptional levels of performance. The emphasis on early identification means that to investigate it, we study the development of skills in children.It is evident that some children acquire skills",
-                "sourceExcerpt": "existence before a person has achieved exceptional levels of performance. The emphasis on early identification means that to investigate it, we study the development of skills in children.It is evident that some children acquire skills",
+                "sourceExcerpt": "The emphasis on early identification means that to investigate it, we study the development of skills in children.",
                 "sourceSectionId": "tg-r35-passage3",
                 "sourceTitle": "What Makes a Musical Expert?",
                 "sourceKind": "text"
@@ -2704,7 +2704,7 @@
               {
                 "term": "representation",
                 "example": "increased practice leads to a greater number of neural traces, which create stronger memory representation.The classic rebuttal to this theory goes something like this: ‘What about Mozart? I hear that he composed his first symphony",
-                "sourceExcerpt": "increased practice leads to a greater number of neural traces, which create stronger memory representation.The classic rebuttal to this theory goes something like this: ‘What about Mozart? I hear that he composed his first symphony",
+                "sourceExcerpt": "Although people differ in how long it takes them to consolidate information neurally, it remains true that increased practice leads to a greater number of neural traces, which create stronger memory representation.",
                 "sourceSectionId": "tg-r35-passage3",
                 "sourceTitle": "What Makes a Musical Expert?",
                 "sourceKind": "text"
@@ -2712,7 +2712,7 @@
               {
                 "term": "environmental",
                 "example": "genetic factors at work, but these are closely linked with other factors – with a presumably environmental component – such as motivation and family dynamics. Similar factors can influence musical development and can mask the contribution",
-                "sourceExcerpt": "genetic factors at work, but these are closely linked with other factors – with a presumably environmental component – such as motivation and family dynamics. Similar factors can influence musical development and can mask the contribution",
+                "sourceExcerpt": "There may be genetic factors at work, but these are closely linked with other factors - with a presumably environmental component - such as motivation and family dynamics.",
                 "sourceSectionId": "tg-r35-passage3",
                 "sourceTitle": "What Makes a Musical Expert?",
                 "sourceKind": "text"
@@ -2720,7 +2720,7 @@
               {
                 "term": "consolidation",
                 "example": "consistent with what we know about how the brain learns. Learning requires the assimilation and consolidation of information in neural tissue. The more experiences we have with something, the stronger the memory/learning trace for",
-                "sourceExcerpt": "consistent with what we know about how the brain learns. Learning requires the assimilation and consolidation of information in neural tissue. The more experiences we have with something, the stronger the memory/learning trace for",
+                "sourceExcerpt": "Learning requires the assimilation and consolidation of information in neural tissue.",
                 "sourceSectionId": "tg-r35-passage3",
                 "sourceTitle": "What Makes a Musical Expert?",
                 "sourceKind": "text"
@@ -2728,7 +2728,7 @@
               {
                 "term": "contribution",
                 "example": "motivation and family dynamics. Similar factors can influence musical development and can mask the contribution of genetics to musical ability.Brain studies, so far, haven’t been of much use in sorting out the issues. Gottfried Schlaug",
-                "sourceExcerpt": "motivation and family dynamics. Similar factors can influence musical development and can mask the contribution of genetics to musical ability.Brain studies, so far, haven’t been of much use in sorting out the issues. Gottfried Schlaug",
+                "sourceExcerpt": "Similar factors can influence musical development and can mask the contribution of genetics to musical ability.",
                 "sourceSectionId": "tg-r35-passage3",
                 "sourceTitle": "What Makes a Musical Expert?",
                 "sourceKind": "text"
@@ -2736,7 +2736,7 @@
               {
                 "term": "perceptions",
                 "example": "others. In another study, students were secretly divided into two groups based on teachers’ perceptions of their talent. Several years later, it was found that the students who achieved the highest performance ratings had practiced",
-                "sourceExcerpt": "others. In another study, students were secretly divided into two groups based on teachers’ perceptions of their talent. Several years later, it was found that the students who achieved the highest performance ratings had practiced",
+                "sourceExcerpt": "In another study, students were secretly divided into two groups based on teachers’ perceptions of their talent.",
                 "sourceSectionId": "tg-r35-passage3",
                 "sourceTitle": "What Makes a Musical Expert?",
                 "sourceKind": "text"
@@ -2744,7 +2744,7 @@
               {
                 "term": "performance",
                 "example": "people who can recognize its existence before a person has achieved exceptional levels of performance. The emphasis on early identification means that to investigate it, we study the development of skills in children.It is",
-                "sourceExcerpt": "people who can recognize its existence before a person has achieved exceptional levels of performance. The emphasis on early identification means that to investigate it, we study the development of skills in children.It is",
+                "sourceExcerpt": "Talent can be defined as something that originates in genetic structures and that is identifiable by trained people who can recognize its existence before a person has achieved exceptional levels of performance.",
                 "sourceSectionId": "tg-r35-passage3",
                 "sourceTitle": "What Makes a Musical Expert?",
                 "sourceKind": "text"
@@ -2752,7 +2752,7 @@
               {
                 "term": "development",
                 "example": "performance. The emphasis on early identification means that to investigate it, we study the development of skills in children.It is evident that some children acquire skills more rapidly than others: the age of onset for walking",
-                "sourceExcerpt": "performance. The emphasis on early identification means that to investigate it, we study the development of skills in children.It is evident that some children acquire skills more rapidly than others: the age of onset for walking",
+                "sourceExcerpt": "The emphasis on early identification means that to investigate it, we study the development of skills in children.",
                 "sourceSectionId": "tg-r35-passage3",
                 "sourceTitle": "What Makes a Musical Expert?",
                 "sourceKind": "text"
@@ -2760,7 +2760,7 @@
               {
                 "term": "achievement",
                 "example": "structures – that are totally different from those of the rest of us? Are high levels of musical achievement simply the result of training and practice, or are they based on innate brain structure – what we refer to as ‘talent’?",
-                "sourceExcerpt": "structures – that are totally different from those of the rest of us? Are high levels of musical achievement simply the result of training and practice, or are they based on innate brain structure – what we refer to as ‘talent’?",
+                "sourceExcerpt": "Are high levels of musical achievement simply the result of training and practice, or are they based on innate brain structure - what we refer to as ‘talent’?",
                 "sourceSectionId": "tg-r35-passage3",
                 "sourceTitle": "What Makes a Musical Expert?",
                 "sourceKind": "text"
@@ -2768,7 +2768,7 @@
               {
                 "term": "exceptional",
                 "example": "identifiable by trained people who can recognize its existence before a person has achieved exceptional levels of performance. The emphasis on early identification means that to investigate it, we study the development of skills",
-                "sourceExcerpt": "identifiable by trained people who can recognize its existence before a person has achieved exceptional levels of performance. The emphasis on early identification means that to investigate it, we study the development of skills",
+                "sourceExcerpt": "Talent can be defined as something that originates in genetic structures and that is identifiable by trained people who can recognize its existence before a person has achieved exceptional levels of performance.",
                 "sourceSectionId": "tg-r35-passage3",
                 "sourceTitle": "What Makes a Musical Expert?",
                 "sourceKind": "text"
@@ -2776,7 +2776,7 @@
               {
                 "term": "motivation",
                 "example": "are closely linked with other factors – with a presumably environmental component – such as motivation and family dynamics. Similar factors can influence musical development and can mask the contribution of genetics to musical",
-                "sourceExcerpt": "are closely linked with other factors – with a presumably environmental component – such as motivation and family dynamics. Similar factors can influence musical development and can mask the contribution of genetics to musical",
+                "sourceExcerpt": "There may be genetic factors at work, but these are closely linked with other factors - with a presumably environmental component - such as motivation and family dynamics.",
                 "sourceSectionId": "tg-r35-passage3",
                 "sourceTitle": "What Makes a Musical Expert?",
                 "sourceKind": "text"
@@ -2784,7 +2784,7 @@
               {
                 "term": "experience",
                 "example": "more experiences we have with something, the stronger the memory/learning trace for that experience becomes. Although people differ in how long it takes them to consolidate information neutrally, it remains true that increased",
-                "sourceExcerpt": "more experiences we have with something, the stronger the memory/learning trace for that experience becomes. Although people differ in how long it takes them to consolidate information neutrally, it remains true that increased",
+                "sourceExcerpt": "The more experiences we have with something, the stronger the memory/learning trace for that experience becomes.",
                 "sourceSectionId": "tg-r35-passage3",
                 "sourceTitle": "What Makes a Musical Expert?",
                 "sourceKind": "text"
@@ -2792,7 +2792,7 @@
               {
                 "term": "associated",
                 "example": "studies is that ten thousand hours of practice is required to achieve the level of mastery associated with being a world-class expert in anything. In study after study, of composers, ice skaters, concert pianists, chess players",
-                "sourceExcerpt": "studies is that ten thousand hours of practice is required to achieve the level of mastery associated with being a world-class expert in anything. In study after study, of composers, ice skaters, concert pianists, chess players",
+                "sourceExcerpt": "The emerging picture from such studies is that ten thousand hours of practice is required to achieve the level of mastery associated with being a world-class expert - in anything.",
                 "sourceSectionId": "tg-r35-passage3",
                 "sourceTitle": "What Makes a Musical Expert?",
                 "sourceKind": "text"
@@ -2800,7 +2800,7 @@
               {
                 "term": "psychology",
                 "example": "State University, approaches the topic of musical expertise as a general problem in cognitive psychology. He takes as a starting point the assumption that there are certain issues involved in becoming an expert at anything; that",
-                "sourceExcerpt": "State University, approaches the topic of musical expertise as a general problem in cognitive psychology. He takes as a starting point the assumption that there are certain issues involved in becoming an expert at anything; that",
+                "sourceExcerpt": "Anders Ericsson, at Florida State University, approaches the topic of musical expertise as a general problem in cognitive psychology.",
                 "sourceSectionId": "tg-r35-passage3",
                 "sourceTitle": "What Makes a Musical Expert?",
                 "sourceKind": "text"
@@ -2808,7 +2808,7 @@
               {
                 "term": "consistent",
                 "example": "assimilate all that it needs to know to achieve true mastery.The ten-thousand-hour theory is consistent with what we know about how the brain learns. Learning requires the assimilation and consolidation of information in neural",
-                "sourceExcerpt": "assimilate all that it needs to know to achieve true mastery.The ten-thousand-hour theory is consistent with what we know about how the brain learns. Learning requires the assimilation and consolidation of information in neural",
+                "sourceExcerpt": "The ten-thousand-hour theory is consistent with what we know about how the brain learns.",
                 "sourceSectionId": "tg-r35-passage3",
                 "sourceTitle": "What Makes a Musical Expert?",
                 "sourceKind": "text"

@@ -2,8 +2,12 @@ import { env } from '../config/env.js'
 import { prisma } from '../lib/prisma.js'
 import { readEventStream } from '../utils/eventStream.js'
 import { setTimeout as delay } from 'node:timers/promises'
+import { configuredGeminiKeys, geminiKeyPool, readGeminiFailure } from './geminiKeyPool.js'
+import { requestVertexWriting } from './vertexWritingProvider.js'
+import { requestAnthropicWriting } from './anthropicWritingProvider.js'
+import { ClaudeWritingError } from './claudeWritingProtocol.js'
 
-export type AiProviderName = 'gemini' | 'openai' | 'hf'
+export type AiProviderName = 'gemini' | 'openai' | 'hf' | 'vertex' | 'anthropic'
 
 export type AiGenerationPurpose =
   | 'assistant_chat'
@@ -29,6 +33,8 @@ export type AiGenerationResult = {
 type ProviderResult = Omit<AiGenerationResult, 'provider' | 'fallbackUsed'>
 
 export type GenerateAiTextInput = {
+  /** Internal Speaking coaching hint; scored assessments retain high reasoning. */
+  speakingTask?: 'assessment' | 'rewrite'
   userId: string
   onModelRequest?: () => void
   purpose: AiGenerationPurpose
@@ -77,16 +83,16 @@ function splitConfiguredValues(values: string[]) {
 }
 
 function getGeminiKeys() {
-  return splitConfiguredValues([
-    env.GEMINI_API_KEY,
-    env.GEMINI_API_KEY_2,
-    env.GEMINI_API_KEY_3,
-    env.GEMINI_API_KEY_4,
-    env.GEMINI_API_KEY_5,
-  ])
+  return configuredGeminiKeys()
 }
 
 function getGeminiModels(purpose: AiGenerationPurpose) {
+  if (purpose === 'speaking_evaluation' && env.GEMINI_SPEAKING_ASSESSMENT_MODEL) {
+    return splitConfiguredValues([env.GEMINI_SPEAKING_ASSESSMENT_MODEL, env.GEMINI_SPEAKING_ASSESSMENT_FALLBACK_MODELS])
+  }
+  if (['speaking_examiner', 'speaking_response_analysis'].includes(purpose) && env.GEMINI_SPEAKING_MODELS) {
+    return splitConfiguredValues([env.GEMINI_SPEAKING_MODELS])
+  }
   if (isAssessmentPurpose(purpose)) return splitConfiguredValues([env.GEMINI_ASSESSMENT_MODEL, env.GEMINI_ASSESSMENT_FALLBACK_MODELS])
   return splitConfiguredValues([env.GEMINI_MODELS])
 }
@@ -94,14 +100,7 @@ function getGeminiModels(purpose: AiGenerationPurpose) {
 // Keep only allowlisted diagnostics. Provider bodies may contain request data;
 // never return them to clients or write them to logs.
 export async function geminiFailure(response: Response) {
-  const payload = await response.json().catch(() => null)
-  const details = Array.isArray(payload?.error?.details) ? payload.error.details : []
-  const retry = details.find((entry: { retryDelay?: unknown }) => typeof entry.retryDelay === 'string')?.retryDelay
-  const seconds = typeof retry === 'string' && /^\d+(?:\.\d+)?s$/.test(retry) ? parseFloat(retry) : 0
-  const header = response.headers.get('retry-after')
-  const headerMs = header ? (/^\d+(?:\.\d+)?$/.test(header) ? Number(header) * 1000 : Math.max(0, Date.parse(header) - Date.now())) : 0
-  const retryAfterMs = Math.min(3_600_000, Math.max(seconds * 1000, Number.isFinite(headerMs) ? headerMs : 0))
-  const zeroQuota = response.status === 429 && typeof payload?.error?.message === 'string' && /limit:\s*0(?:\D|$)/i.test(payload.error.message)
+  const { retryAfterMs, zeroQuota } = await readGeminiFailure(response)
   return new ProviderRequestError(zeroQuota ? 'GEMINI_QUOTA_UNAVAILABLE' : `GEMINI_${response.status}`,
     zeroQuota ? 'The configured Gemini project has no assessment quota.' : 'Gemini rejected the request.', retryAfterMs)
 }
@@ -110,9 +109,15 @@ export function isAssessmentPurpose(purpose: AiGenerationPurpose) {
   return purpose === 'writing_evaluation' || purpose === 'speaking_evaluation'
 }
 
-export function assessmentThinkingConfig(model: string, purpose: AiGenerationPurpose) {
+export function selectedWritingProvider(): 'anthropic' | 'vertex' | undefined {
+  if (env.WRITING_AI_PROVIDER !== 'auto') return env.WRITING_AI_PROVIDER
+  if (env.ANTHROPIC_API_KEY) return 'anthropic'
+  if (env.VERTEX_WRITING_PROJECT_ID) return 'vertex'
+}
+
+export function assessmentThinkingConfig(model: string, purpose: AiGenerationPurpose, speakingTask?: GenerateAiTextInput['speakingTask']) {
   if (!isAssessmentPurpose(purpose)) return {}
-  if (/^gemini-[34](?:\.|-)/.test(model)) return { thinkingConfig: { thinkingLevel: 'high' } }
+  if (/^gemini-[34](?:\.|-)/.test(model)) return { thinkingConfig: { thinkingLevel: purpose === 'speaking_evaluation' && speakingTask === 'rewrite' ? 'low' : 'high' } }
   if (/^gemini-2\.5-pro(?:-|$)/.test(model)) return { thinkingConfig: { thinkingBudget: 8192 } }
   return {}
 }
@@ -156,7 +161,13 @@ async function requestGemini(input: GenerateAiTextInput): Promise<ProviderResult
   let lastError = new ProviderRequestError('GEMINI_UNAVAILABLE', 'Gemini is unavailable.')
 
   for (const model of models) {
-    for (const key of keys) {
+    const readyKeys = geminiKeyPool.available(model, keys)
+    if (!readyKeys.length && keys.length) {
+      const next = keys.map(key => geminiKeyPool.failure(model, key)).filter(value => value !== undefined).sort((a, b) => a.retryAfterMs - b.retryAfterMs)[0]
+      if (next) lastError = new ProviderRequestError(next.zeroQuota ? 'GEMINI_QUOTA_UNAVAILABLE' : `GEMINI_${next.status}`, 'Gemini capacity is cooling down.', next.retryAfterMs)
+    }
+    for (const [keyIndex, key] of readyKeys.entries()) {
+      if (geminiKeyPool.retryAfter(model, key)) continue
       const imageParts = (input.images ?? []).map((image) => {
         const parsed = parseDataUrl(image)
         return { inlineData: parsed }
@@ -182,8 +193,11 @@ async function requestGemini(input: GenerateAiTextInput): Promise<ProviderResult
             generationConfig: {
               temperature: 0.45,
               maxOutputTokens: input.maxOutputTokens,
-              // Scoring receives deliberate reasoning; chat keeps its latency profile.
-              ...assessmentThinkingConfig(model, input.purpose),
+              // Scoring receives deliberate reasoning; conversational Speaking
+              // tasks need prompt responses and do not change chat's settings.
+              ...(['speaking_examiner', 'speaking_response_analysis'].includes(input.purpose) && /^gemini-[34](?:\.|-)/.test(model)
+                ? { thinkingConfig: { thinkingLevel: 'low' } }
+                : assessmentThinkingConfig(model, input.purpose, input.speakingTask)),
               ...(input.jsonMode === false ? {} : { responseMimeType: 'application/json' }),
               ...(responseSchema ? { responseSchema } : {}),
             },
@@ -198,13 +212,23 @@ async function requestGemini(input: GenerateAiTextInput): Promise<ProviderResult
           response = await request(schema)
         }
         if (!response.ok) {
+          const status = response.status
           lastError = await geminiFailure(response)
+          geminiKeyPool.failed(key, model, { status, retryAfterMs: lastError.retryAfterMs, zeroQuota: lastError.code === 'GEMINI_QUOTA_UNAVAILABLE' })
+          // A reserve key can answer immediately. Do not spend the user's
+          // deadline waiting for an exhausted primary credential to recover.
+          if (keyIndex < readyKeys.length - 1) continue
           // Configuration and zero quota require an operator action. Retry only
           // short transient overloads, honoring the provider's waiting period.
-          if (!['GEMINI_429', 'GEMINI_503', 'GEMINI_502', 'GEMINI_500'].includes(lastError.code) || lastError.retryAfterMs > 3000) continue
+          if (!['GEMINI_503', 'GEMINI_502', 'GEMINI_500'].includes(lastError.code) || lastError.retryAfterMs > 3000) continue
           await delay(Math.max(1000, lastError.retryAfterMs) + Math.random() * 250, undefined, { signal: input.signal })
           response = await request(schema)
-          if (!response.ok) { lastError = await geminiFailure(response); continue }
+          if (!response.ok) {
+            const retryStatus = response.status
+            lastError = await geminiFailure(response)
+            geminiKeyPool.failed(key, model, { status: retryStatus, retryAfterMs: lastError.retryAfterMs, zeroQuota: lastError.code === 'GEMINI_QUOTA_UNAVAILABLE' })
+            continue
+          }
         }
       } catch (error) {
         if (input.signal?.aborted) throw error
@@ -378,6 +402,9 @@ async function recordUsage(data: {
   })
 }
 
+export function generateAiText(input: GenerateAiTextInput & { purpose: 'writing_evaluation' }): Promise<AiGenerationResult>
+export function generateAiText(input: GenerateAiTextInput & { purpose: Exclude<AiGenerationPurpose, 'writing_evaluation'> }): Promise<Omit<AiGenerationResult, 'provider'> & { provider: Exclude<AiProviderName, 'vertex' | 'anthropic'> }>
+export function generateAiText(input: GenerateAiTextInput): Promise<AiGenerationResult>
 export async function generateAiText(input: GenerateAiTextInput): Promise<AiGenerationResult> {
   input = { ...input, signal: AbortSignal.any([AbortSignal.timeout(Math.max(isAssessmentPurpose(input.purpose) ? 110_000 : 60_000, env.AI_PROVIDER_TIMEOUT_MS)), ...(input.signal ? [input.signal] : [])]) }
   const startedAt = Date.now()
@@ -388,8 +415,12 @@ export async function generateAiText(input: GenerateAiTextInput): Promise<AiGene
     hf: env.HF_ACCESS_TOKEN.trim().length > 0,
     hasImages: Boolean(input.images?.length),
   })
+  // Selecting Sonnet for Writing must not silently grade with a different model.
+  // Chat, Speaking, audio and every other purpose retain their existing routing.
+  const writingProvider = selectedWritingProvider()
+  if (input.purpose === 'writing_evaluation' && writingProvider) order = [writingProvider]
   if (input.audio?.length) order = order.filter((provider) => provider === 'gemini')
-  if (isAssessmentPurpose(input.purpose)) order = order.filter((provider) => provider === 'gemini'
+  if (isAssessmentPurpose(input.purpose)) order = order.filter((provider) => provider === 'gemini' || provider === 'vertex' || provider === 'anthropic'
     || (provider === 'openai' && Boolean(env.OPENAI_ASSESSMENT_MODEL)) || (provider === 'hf' && Boolean(env.HF_ASSESSMENT_MODEL)))
   if (input.purpose === 'assistant_chat' && env.AI_CHAT_PROVIDER !== 'auto') {
     const preferred = env.AI_CHAT_PROVIDER
@@ -420,11 +451,15 @@ export async function generateAiText(input: GenerateAiTextInput): Promise<AiGene
     attemptedProvider = provider; attemptedIndex = index
     input.signal?.throwIfAborted()
     try {
-      const response = provider === 'gemini'
-        ? await requestGemini(providerInput)
-        : provider === 'openai'
-          ? await requestOpenAi(providerInput)
-          : await requestHuggingFace(providerInput)
+      const response = provider === 'anthropic'
+        ? await requestAnthropicWriting(providerInput, fetchWithTimeout)
+        : provider === 'vertex'
+          ? await requestVertexWriting(providerInput, fetchWithTimeout)
+          : provider === 'gemini'
+            ? await requestGemini(providerInput)
+            : provider === 'openai'
+              ? await requestOpenAi(providerInput)
+              : await requestHuggingFace(providerInput)
       const result: AiGenerationResult = {
         ...response,
         provider,
@@ -448,7 +483,9 @@ export async function generateAiText(input: GenerateAiTextInput): Promise<AiGene
       if (input.signal?.aborted) throw error
       lastError = error instanceof ProviderRequestError
         ? error
-        : new ProviderRequestError('AI_PROVIDER_FAILED', 'AI provider request failed.')
+        : error instanceof ClaudeWritingError
+          ? new ProviderRequestError(error.code, error.message, error.retryAfterMs)
+          : new ProviderRequestError('AI_PROVIDER_FAILED', 'AI provider request failed.')
       if (isAssessmentPurpose(input.purpose)) {
         console.warn('Assessment provider failed', { purpose: input.purpose, provider, code: lastError.code, retryAfterMs: lastError.retryAfterMs })
       }

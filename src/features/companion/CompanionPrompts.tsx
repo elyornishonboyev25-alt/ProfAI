@@ -161,7 +161,7 @@ export default function CompanionPrompts({ enabled }: { enabled: boolean }) {
           {telegram ? <>
             <div className="companion-preview-heading"><Send size={16} /><span>Telegram</span></div>
             <div className="companion-chat">
-              <div className="companion-chat-head"><img src="/ivygoo-icon-192.png?v=20261128-arctic" alt="" /><div><strong>IvyGoo</strong><small>{text.sample}</small></div><span className="companion-online" /></div>
+              <div className="companion-chat-head"><img src="/ivygoo-icon-192.png?v=20261129-approved" alt="" /><div><strong>IvyGoo</strong><small>{text.sample}</small></div><span className="companion-online" /></div>
               <div className="companion-bubble"><span className="companion-bubble-label"><BookOpen size={14} />{text.daily}</span><strong><UiText text={"consistent"} /></strong><p>{text.meaning}</p><span className="companion-bubble-rule" /><p>{text.reminder}</p></div>
               <div className="companion-chat-launch">{text.openApp}<ArrowRight size={15} /></div>
             </div>
@@ -169,7 +169,7 @@ export default function CompanionPrompts({ enabled }: { enabled: boolean }) {
             <div className="companion-preview-heading"><MonitorSmartphone size={17} /><span>{text.home}</span></div>
             <div className="companion-home-screen">
               <div className="companion-home-caption">{text.shortcut}</div>
-              <div className="companion-app-icon"><img src="/ivygoo-icon-192.png?v=20261128-arctic" alt="" /><span className="companion-icon-check"><Check size={12} strokeWidth={3} /></span></div>
+              <div className="companion-app-icon"><img src="/ivygoo-icon-192.png?v=20261129-approved" alt="" /><span className="companion-icon-check"><Check size={12} strokeWidth={3} /></span></div>
               <strong className="companion-app-name">IvyGoo</strong>
               <div className="companion-session"><span>{text.workspace}</span><div><b>IELTS</b><b>SAT</b><ArrowRight size={16} /></div></div>
             </div>

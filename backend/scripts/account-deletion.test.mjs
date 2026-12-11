@@ -44,6 +44,7 @@ function remove(modelName, row) {
   rows[modelName] = rows[modelName].filter(candidate => candidate !== row)
 }
 const prisma = Object.fromEntries(models.map(model => [names.get(model.name), {
+  findUniqueOrThrow: async ({ where }) => { const row = rows[model.name].find(row => matches(row, where)); assert.ok(row, model.name); return row },
   findUnique: async ({ where }) => rows[model.name].find(row => matches(row, where)) ?? null,
   findMany: async ({ where }) => rows[model.name].filter(row => matches(row, where)),
   findFirst: async ({ where }) => rows[model.name].filter(row => matches(row, where)).at(-1) ?? null,
@@ -134,6 +135,7 @@ function seed() {
   rows.FreeTrial.push({ email, expiresAt: new Date() })
   rows.AuthVerificationCode.push({ id: 'other-code', email: other.email })
   rows.FreeTrial.push({ email: other.email })
+  rows.BotTeacher.push({ telegramId: 'teacher-deleted', email }, { telegramId: 'teacher-other', email: other.email })
   rows.AssessmentResult.push({ id: 'other-result', userId: other.id, score: 8 })
   rows.LearningCenterInvitation.push({ id: 'invitation-to-deleted-user', invitedById: other.id, email: email.toUpperCase() })
   rows.PaymentRequest.push({ id: 'other-payment', userId: other.id, reviewedBy: owner.id })
@@ -166,6 +168,7 @@ try {
   for (const name of ['AttemptAnswer', 'AiConversationMessage', 'VocabularyNotebookItem', 'GuestDiagnostic']) assert.equal(rows[name].length, 0, name)
   assert.equal(rows.AuthVerificationCode.some(row => row.email.toLowerCase() === email), false)
   assert.equal(rows.FreeTrial.some(row => row.email === email), false)
+  assert.deepEqual(rows.BotTeacher.map(row => row.email), [other.email], 'Deleted accounts must verify Gmail again before creating another class')
   assert.equal(rows.AssessmentResult[0].id, 'other-result')
   assert.equal(rows.PaymentRequest[0].reviewedBy, null)
   assert.equal(rows.PremiumGrant[0].grantedBy, null)
@@ -177,7 +180,7 @@ try {
   assert.equal((await call('/account', 'DELETE', { email, confirmation: 'DELETE' })).status, 401)
   assert.equal((await call('/verification/request', 'POST', { email, purpose: 'REGISTER' }, null)).status, 202)
   const registered = await call('/email/register', 'POST', { email, verificationCode: sentCode }, null)
-  assert.equal(registered.status, 201)
+  assert.equal(registered.status, 201, JSON.stringify(registered.body))
   assert.notEqual(registered.body.user.id, owner.id)
   assert.equal(registered.body.user.xp, 0)
   assert.equal(registered.body.user.level, 1)

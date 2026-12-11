@@ -1,0 +1,282 @@
+{
+  "sectionId": "lt5-part1",
+  "title": "Hostels",
+  "audioUrl": "/audio/ielts-listening/listening-full-test-5.mp3",
+  "audioSha256": "49cb4c543db9776dcc84d4b80ce83c8de181f231edaa0c4b9a85c323142b6b1d",
+  "source": {
+    "label": "IELTS Trainer · Test 6 · printed audioscript and original recording checked",
+    "url": "https://www.ircambridge.com/books/Cambridge-English-IELTS-Trainer.pdf#page=229"
+  },
+  "status": "verified",
+  "turns": [
+    {
+      "speaker": "Man",
+      "text": "Good morning. Can I help you?",
+      "evidence": []
+    },
+    {
+      "speaker": "Woman",
+      "text": "I hope so! I have a friend in Spain and her two daughters are coming to the city to study for a month. So I thought the Tourist Information Centre was the best place to ask about hostels. Can you recommend any?",
+      "evidence": []
+    },
+    {
+      "speaker": "Man",
+      "text": "Of course. Ah, I usually suggest one of the Hostelling International places. HI West End is a big hostel in a residential area, but it's only ten minutes from downtown if you take a bus. It's really popular.",
+      "evidence": []
+    },
+    {
+      "speaker": "Woman",
+      "text": "OK. Sounds good! I need to know how much it costs. The girls want a double room to themselves. They don't want to share with other people.",
+      "evidence": []
+    },
+    {
+      "speaker": "Man",
+      "text": "That makes it more expensive. The price is under $30 for a bed in a dormitory but they'll be paying $50 a night. But if they become members of Hostelling International, the price comes down to $41 a night. Membership costs $35.",
+      "evidence": [
+        {
+          "start": 169,
+          "end": 204,
+          "quote": "the price comes down to $41 a night",
+          "questionIds": [
+            "lt5-q1"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Woman",
+      "text": "Right.",
+      "evidence": []
+    },
+    {
+      "speaker": "Man",
+      "text": "And membership offers them benefits too on all kinds of activities.",
+      "evidence": []
+    },
+    {
+      "speaker": "Woman",
+      "text": "Ah, what kind of things?",
+      "evidence": []
+    },
+    {
+      "speaker": "Man",
+      "text": "Oh, er, skydiving and white-water rafting. Things like that.",
+      "evidence": []
+    },
+    {
+      "speaker": "Woman",
+      "text": "Mm, I don't think they're interested in that kind of thing. If they become members, will they get cheaper entrance tickets to museums?",
+      "evidence": [
+        {
+          "start": 98,
+          "end": 134,
+          "quote": "cheaper entrance tickets to museums?",
+          "questionIds": [
+            "lt5-q2"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Man",
+      "text": "Oh, yes and also discounts on bicycle and car hire.",
+      "evidence": [
+        {
+          "start": 0,
+          "end": 26,
+          "quote": "Oh, yes and also discounts",
+          "questionIds": [
+            "lt5-q2"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Woman",
+      "text": "OK. It's probably worth it. Is the hostel very noisy? They're coming here to do some studying.",
+      "evidence": []
+    },
+    {
+      "speaker": "Man",
+      "text": "Ah, I think it is quite noisy as it's a really big hostel. And if they want to use the Internet this hostel still makes a charge unfortunately. It's $1 for 15 minutes and $3 for an hour.",
+      "evidence": [
+        {
+          "start": 171,
+          "end": 185,
+          "quote": "$3 for an hour",
+          "questionIds": [
+            "lt5-q3"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Woman",
+      "text": "Mm ... it might not be ideal for them. What else can you recommend? Is there anything in a quiet area?",
+      "evidence": []
+    },
+    {
+      "speaker": "Man",
+      "text": "There's Elliscoat Hostel.",
+      "evidence": [
+        {
+          "start": 8,
+          "end": 24,
+          "quote": "Elliscoat Hostel",
+          "questionIds": [
+            "lt5-q4"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Woman",
+      "text": "Mm, how do you spell that?",
+      "evidence": []
+    },
+    {
+      "speaker": "Man",
+      "text": "E-L-L-I-S-C-O-A-T.",
+      "evidence": []
+    },
+    {
+      "speaker": "Woman",
+      "text": "I've never heard that name before. And where is that?",
+      "evidence": []
+    },
+    {
+      "speaker": "Man",
+      "text": "It's on the beach looking over the bay. Here, look on the map. It's quiet but not far from Dragon Island - there's plenty going on there in the evening.",
+      "evidence": []
+    },
+    {
+      "speaker": "Woman",
+      "text": "Oh, that's a nice area. And if they want to go to Dragon Island it only takes a couple of minutes to walk down to the ferry. So how much is a room there?",
+      "evidence": [
+        {
+          "start": 101,
+          "end": 123,
+          "quote": "walk down to the ferry",
+          "questionIds": [
+            "lt5-q5"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Man",
+      "text": "It's in such a nice spot that the rooms are a bit more expensive. They're $62.",
+      "evidence": []
+    },
+    {
+      "speaker": "Woman",
+      "text": "Does that include any meals?",
+      "evidence": []
+    },
+    {
+      "speaker": "Man",
+      "text": "Unfortunately not. It is possible to buy meals in the hostel at a reasonable price but because it isn't very busy in the winter, they only cook in summer.",
+      "evidence": [
+        {
+          "start": 129,
+          "end": 153,
+          "quote": "they only cook in summer",
+          "questionIds": [
+            "lt5-q6"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Woman",
+      "text": "Oh, I think I know the place you mean. It's an old building, isn't it?",
+      "evidence": []
+    },
+    {
+      "speaker": "Man",
+      "text": "Yes, it's well known as it's one of the oldest in the city. There's been a hotel there since 1887 when it was first built. It was turned into a hostel in 1985 and they've invested a lot of money restoring it inside.",
+      "evidence": [
+        {
+          "start": 87,
+          "end": 121,
+          "quote": "since 1887 when it was first built",
+          "questionIds": [
+            "lt5-q7"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Woman",
+      "text": "Mm, they'd like that but I'm just looking on the map at where their college is - it's right in the centre. It is a bit far for them from there.",
+      "evidence": []
+    },
+    {
+      "speaker": "Man",
+      "text": "The hostel actually has scooters for hire at a very good price. So they could do that. Er, it would be quicker than cycling or walking to the centre.",
+      "evidence": [
+        {
+          "start": 24,
+          "end": 41,
+          "quote": "scooters for hire",
+          "questionIds": [
+            "lt5-q8"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Woman",
+      "text": "Mm, it is a bit expensive ... But it sounds like the best one so far unless there's something a bit cheaper?",
+      "evidence": []
+    },
+    {
+      "speaker": "Man",
+      "text": "OK. Er, well, what about the Backpackers Hostel? That's not so expensive. It's in a side street in the entertainment district. They wouldn't need to go far to find everything they want - they could walk everywhere. And it's very reasonable. Only $45 and another $5 if they want to have breakfast.",
+      "evidence": [
+        {
+          "start": 96,
+          "end": 125,
+          "quote": "in the entertainment district",
+          "questionIds": [
+            "lt5-q9"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Woman",
+      "text": "Mm, but what about other meals?",
+      "evidence": []
+    },
+    {
+      "speaker": "Man",
+      "text": "There's no cafe but on each floor in this hostel there's a kitchen for residents to cook in. I'm not sure how well equipped they are but it should be fine for basic meals.",
+      "evidence": [
+        {
+          "start": 20,
+          "end": 66,
+          "quote": "on each floor in this hostel there's a kitchen",
+          "questionIds": [
+            "lt5-q10"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Woman",
+      "text": "Well, that's really very helpful. I'll pass all this information on now.",
+      "evidence": []
+    },
+    {
+      "speaker": "Man",
+      "text": "Do ask your friends to ring me if they need to know anything else.",
+      "evidence": []
+    },
+    {
+      "speaker": "Woman",
+      "text": "I will. Thank you.",
+      "evidence": []
+    }
+  ]
+}

@@ -43,6 +43,7 @@ export class GeminiRealtimeCoach {
   private session: Session | null = null
   private releaseLease: (() => void) | null = null
   private closed = false
+  private recovering = false
   private muted = false
   private frame = 0
   private deadline = 0
@@ -136,7 +137,7 @@ export class GeminiRealtimeCoach {
       this.silent = this.audio.createGain(); this.silent.gain.value = 0
       this.input.connect(this.capture); this.capture.connect(this.silent); this.silent.connect(this.audio.destination)
       this.capture.port.onmessage = event => {
-        if (this.closed || this.muted) return
+        if (this.closed || this.muted || this.recovering) return
         // Discard stale capture after a busy tab resumes; replaying a backlog
         // floods the socket and makes live conversation lag behind the speaker.
         const frame = event.data
@@ -241,13 +242,13 @@ export class GeminiRealtimeCoach {
   private finishOutput(interrupted: boolean, responseId = this.responseId) {
     const output = this.outputs.get(responseId)
     if (!output) return
-    const text = interrupted && this.audio
+    const text = !output.started ? '' : interrupted && this.audio
       ? output.parts.filter(part => part.at <= this.audio!.currentTime + .08).map(part => part.text).join('')
       : output.text
     const performance = this.expressions.get(responseId)
     const timeline = this.expressions.timeline(responseId)
     if (text.trim()) this.options.message('assistant', text.trim(), responseId, interrupted, performance, timeline)
-    else if (interrupted && output.text) this.options.message('assistant', '', responseId, true)
+    else if (output.text) this.options.message('assistant', '', responseId, true)
     this.outputs.delete(responseId); this.cancelledOutputs.add(responseId)
     if (this.cancelledOutputs.size > 256) this.cancelledOutputs.delete(this.cancelledOutputs.values().next().value!)
     this.expressions.finish(responseId)
@@ -257,6 +258,21 @@ export class GeminiRealtimeCoach {
 
   private handle(message: any) {
     if (this.closed) return
+    if (message.type === 'reconnecting') {
+      this.recovering = true; this.diagnostics.count('reconnects')
+      this.turnGate.cancel(); window.clearTimeout(this.replyTimer)
+      this.clearPlayback(); for (const id of this.outputs.keys()) this.finishOutput(true, id)
+      this.expressions.finish(this.responseId); this.commitInput()
+      this.options.state('thinking'); this.options.caption('Reconnecting your conversation…')
+      return
+    }
+    if (message.type === 'reconnected') {
+      this.recovering = false; this.interrupted = false
+      this.send({ type: 'mute', muted: this.muted })
+      this.options.state('thinking'); this.options.caption('Connection restored. Please continue.')
+      this.waitForReply()
+      return
+    }
     if (message.type === 'error') { this.fail(new VoiceStreamError(typeof message.message === 'string' ? message.message : 'Gemini Live could not connect.', typeof message.code === 'string' ? message.code : 'VOICE_PROVIDER_ERROR', message.retryable === true)); return }
     if (message.type === 'lesson_control' && !this.cancelledOutputs.has(message.responseId) && ['continue', 'restart', 'pause'].includes(message.action)) { this.options.lessonControl?.(message.action); return }
     if (message.type === 'coach' && message.result?.reply) { this.options.coachResult(message.result, message.id); return }

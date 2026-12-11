@@ -10,12 +10,12 @@ export default defineConfig({
     VitePWA({
       registerType: 'prompt',
       injectRegister: 'script-defer',
-      includeAssets: ['logo.svg', 'favicon.ico', 'favicon.png', 'favicon-*.png', 'apple-touch-icon.png', 'brand/*.svg', 'brand/ivygoo-logo*.png', 'icon-*.png', 'ivygoo-icon-*.png'],
+      includeAssets: ['favicon.ico', 'favicon.png', 'favicon-*.png', 'apple-touch-icon.png', 'brand/brand-loading.css', 'brand/ivygoo-logo.png', 'brand/ivygoo-symbol.png', 'brand/ivygoo-wordmark.png', 'icon-*.png', 'ivygoo-icon-*.png'],
       workbox: {
         // HTML must always come from the server. Precaching index.html can leave
         // an older deployment pointing at JavaScript chunks that no longer
         // exist, which strands the browser on the static boot screen.
-        globPatterns: ['logo.svg', 'assets/index-*.css'],
+        globPatterns: ['assets/index-*.css'],
         // Versioned brand URLs must also resolve from the current offline cache.
         ignoreURLParametersMatching: [/^utm_/, /^fbclid$/, /^v$/],
         navigateFallback: null,
@@ -38,9 +38,9 @@ export default defineConfig({
         background_color: '#e4ebf8',
         display: 'standalone',
         icons: [
-          { src: '/icon-192x192.png?v=20261128-arctic', sizes: '192x192', type: 'image/png', purpose: 'any' },
-          { src: '/icon-512x512.png?v=20261128-arctic', sizes: '512x512', type: 'image/png', purpose: 'any' },
-          { src: '/icon-maskable-512x512.png?v=20261128-arctic', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
+          { src: '/icon-192x192.png?v=20261129-approved', sizes: '192x192', type: 'image/png', purpose: 'any' },
+          { src: '/icon-512x512.png?v=20261129-approved', sizes: '512x512', type: 'image/png', purpose: 'any' },
+          { src: '/icon-maskable-512x512.png?v=20261129-approved', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
         ]
       }
     })

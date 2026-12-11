@@ -1,0 +1,107 @@
+{
+  "sectionId": "lt16-part2",
+  "title": "Reynolds Electrical",
+  "audioUrl": "/audio/ielts-listening/listening-full-test-16.mp3",
+  "audioSha256": "90d52e39e76842302de3b02da5ca3a6510b7d0e0b538ce92162ec9479699e5d0",
+  "source": {
+    "label": "IELTS Vol 8 · Test 7 · all four matching parts and speaker turns checked against the existing recording",
+    "url": "https://engnovate.com/ielts-listening-tests/ielts-vol-8-academic-listening-test-7/"
+  },
+  "status": "verified",
+  "turns": [
+    {
+      "speaker": "Cathy Meredith",
+      "text": "Hello, and welcome to Reynolds Electrical. I'm Cathy Meredith, and I'm in charge of your training programme during the month you're going to spend with us. Let me start by telling you a little about the company.\n\nThe name Reynolds comes from Tony Reynolds. He was a local man, born in 1905. When he was only 19, he started a small company that manufactured cars.\n\nThis was a failure, though, and he gave up in 1927. He then trained as an electrician, and in the following year, rented a small workshop and set up a new company, Reynolds Electrical. So, the company dates back to 1928, and I'm pleased to say we've been successful more or less ever since, and we moved to our present site in 1955.\n\nThere was a cinema here, which had to be demolished, and new buildings were put up. Of course, in those days, it was quite common to have factories close to town centres. The company has been more and more successful in the last few years.\n\nThe main reason is a change in the pattern of sales. Another reason for our success is that despite strong competition from cheaper competitors, our customers are happy to pay a higher price for the quality of Reynolds goods. Because of this success, we're feeling confident about the future, and we've got some exciting plans.\n\nWe're now constructing a second factory, so that we can increase production. We're also replacing our existing production machinery, and making improvements to all the offices. One more point I'd like to make is that ever since Tony Reynolds started the business, we've always tried to be the best in our field.\n\nSo earlier this year, we were delighted when we received an award for making a big reduction in waste. Our policy is to recycle as much as we can. \n\nRight, now I'll give you an idea of what you'll be doing in the next few days. You'll spend most of this week with different members of our staff, working alongside them so that you can learn what their job involves.\n\nAnd we'll get together at 3 o'clock every afternoon to focus on a different part of our work. Every Monday we have a meeting of people from different parts of the company, and I'd like you to take part in this afternoon's meeting. Today we're going to discuss ways of getting higher levels of safety, and we'll be interested in any suggestions you might make, so think about it while you're going round the factory today.\n\nTomorrow afternoon, Tuesday, I'll introduce you to the IT department, and they'll update you about the changes to our website. This is important because a growing number of people want to buy online. Then on Wednesday, we'll talk about our contact with those very important people, customers.\n\nWithout them, of course, we'd soon go out of business. And that discussion will cover all sorts of things, from advertising to research into what sort of people buy our products. The next afternoon, Thursday, we'll focus on recruitment, and how we try to make sure we have the best staff to meet our needs.\n\nWe seem to be doing well because mostly they stay with us for several years. And finally, for this week at least, on Friday, something that I think you'll find more interesting than it sounds. And that's how we ensure we have sufficient money coming in to pay our bills and other expenses, such as wages.\n\nRight, now, are there any questions before I go on?",
+      "evidence": [
+        {
+          "start": 344,
+          "end": 361,
+          "quote": "manufactured cars",
+          "questionIds": [
+            "lt16-q11"
+          ]
+        },
+        {
+          "start": 553,
+          "end": 583,
+          "quote": "the company dates back to 1928",
+          "questionIds": [
+            "lt16-q12"
+          ]
+        },
+        {
+          "start": 698,
+          "end": 721,
+          "quote": "There was a cinema here",
+          "questionIds": [
+            "lt16-q13"
+          ]
+        },
+        {
+          "start": 1278,
+          "end": 1307,
+          "quote": "constructing a second factory",
+          "questionIds": [
+            "lt16-q14"
+          ]
+        },
+        {
+          "start": 1134,
+          "end": 1163,
+          "quote": "the quality of Reynolds goods",
+          "questionIds": [
+            "lt16-q15"
+          ]
+        },
+        {
+          "start": 1658,
+          "end": 1682,
+          "quote": "a big reduction in waste",
+          "questionIds": [
+            "lt16-q16"
+          ]
+        },
+        {
+          "start": 2042,
+          "end": 2072,
+          "quote": "Every Monday we have a meeting",
+          "questionIds": [
+            "lt16-q17"
+          ]
+        },
+        {
+          "start": 2224,
+          "end": 2247,
+          "quote": "higher levels of safety",
+          "questionIds": [
+            "lt16-q17"
+          ]
+        },
+        {
+          "start": 2474,
+          "end": 2496,
+          "quote": "changes to our website",
+          "questionIds": [
+            "lt16-q18"
+          ]
+        },
+        {
+          "start": 2624,
+          "end": 2662,
+          "quote": "those very important people, customers",
+          "questionIds": [
+            "lt16-q19"
+          ]
+        },
+        {
+          "start": 3199,
+          "end": 3225,
+          "quote": "sufficient money coming in",
+          "questionIds": [
+            "lt16-q20"
+          ]
+        }
+      ]
+    }
+  ]
+}

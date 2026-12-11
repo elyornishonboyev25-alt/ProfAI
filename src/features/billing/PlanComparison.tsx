@@ -9,7 +9,7 @@ export default function PlanComparison() {
   const all = text('All tests', 'Barcha testlar', 'Все тесты')
   const rows: Row[] = [
     { label: text('IELTS skills', 'IELTS skilllari', 'Навыки IELTS'), values: [text('First 5 per skill', 'Har birida ilk 5 ta', 'Первые 5 каждого'), all, all] },
-    { label: text('IELTS & SAT mocks', 'IELTS va SAT mocklar', 'Пробные IELTS и SAT'), values: [text('First 5 each', 'Har birida ilk 5 ta', 'Первые 5 каждого'), all, all] },
+    { label: text('IELTS & SAT mocks', 'IELTS va SAT mocklar', 'Пробные IELTS и SAT'), values: [text('IELTS: 5 · SAT: 25', 'IELTS: 5 ta · SAT: 25 ta', 'IELTS: 5 · SAT: 25'), all, all] },
     { label: text('Test vocabulary', 'Test lug‘atlari', 'Словари тестов'), values: [text('Free tests', 'Bepul testlar', 'Бесплатные тесты'), all, all] },
     { label: text('AI chat capacity', 'AI suhbat imkoniyati', 'Объём AI-чата'), values: [text('Standard', 'Asosiy', 'Базовый'), text('6× more', '6× ko‘proq', 'В 6× больше'), text('30× more', '30× ko‘proq', 'В 30× больше')] },
     { label: text('Live AI tutor', 'Live AI ustoz', 'Голосовой AI'), values: [null, text('1 hour / day', '1 soat / kun', '1 час / день'), text('4 hours / day', '4 soat / kun', '4 часа / день')] },

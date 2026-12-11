@@ -41,14 +41,44 @@ const CATALOG: IELTSTest[] = [
 export function resolveIeltsTestById(testId: string, result?: Pick<TestResult, 'answers' | 'detailedBreakdown'>): IELTSTest | null {
   if (!testId) return null
   const normalized = testId.trim()
+  // Withdrawn paper must not reopen through saved snapshots or legacy aliases.
+  if (/^(?:ielts-listening-19|listening-full-19|listening-day-19)$/.test(normalized)) return null
   if (normalized === 'ielts-listening-3' && result && (
     Object.keys(result.answers ?? {}).some(id => /^lt3-q\d+$/.test(id))
     || result.detailedBreakdown?.activeSectionIds?.some(id => /^lt3-part[1-4]$/.test(id))
     || result.detailedBreakdown?.readingAnalysis?.sectionSummaries.some(section => /^lt3-part[1-4]$/.test(section.sectionId))
   )) return archivedListeningFullTest3
-  const known = CATALOG.find((test) => test.id === normalized)
-  const repairVerifiedReadingCorrections = (paper: IELTSTest): IELTSTest => {
+  const known = CATALOG.find((test) => test.id === normalized) ?? resolveGeneratedTestById(normalized)
+  const repairVerifiedCorrections = (paper: IELTSTest): IELTSTest => {
+    if (paper.module === 'Listening' && known) {
+      const sections = paper.sections.map(section => {
+        const current = known.sections.find(item => item.id === section.id)
+        if (!current) return section
+        if ((section.id === 'tg-l31-part1' && section.sourceQuestionsHtml?.includes('102 Street, Northbridge'))
+          || section.id === 'lt17-part2' || section.id === 'lt17-part4'
+          || section.id === 'lt2-part2' || section.id === 'lt2-part3' || section.id === 'lt6-part4'
+          || section.id === 'lt9-part1' || section.id === 'lt9-part3'
+          || /^lt10-part[1-4]$/.test(section.id)
+          || /^lt3-jan2026-part[134]$/.test(section.id)) return current
+        return section
+      })
+      const repairedAudio = sections.some(section => /^lt10-part[1-4]$/.test(section.id))
+        ? { continuousAudioUrl: known.continuousAudioUrl }
+        : {}
+      return sections.some((section, index) => section !== paper.sections[index]) ? { ...paper, ...repairedAudio, sections } : paper
+    }
     if (paper.module !== 'Reading' || !known) return paper
+    // Source repairs include restored prose, diagrams, question formats and
+    // passage order. IDs are unchanged, so submitted answers remain untouched.
+    // Refresh complete known papers in catalog order; preserve partial reviews.
+    if (paper.sections.every(section => known.sections.some(current => current.id === section.id))) {
+      const complete = paper.sections.length === known.sections.length
+      return {
+        ...paper,
+        sections: complete ? known.sections : paper.sections.map(section => known.sections.find(current => current.id === section.id)!),
+        totalQuestions: complete ? known.totalQuestions : paper.totalQuestions,
+      }
+    }
     let repaired = false
     const sections = paper.sections.map(section => {
       const current = known.sections.find(item => item.id === section.id)
@@ -74,9 +104,9 @@ export function resolveIeltsTestById(testId: string, result?: Pick<TestResult, '
     return repaired ? { ...paper, sections } : paper
   }
   const snapshot = result?.detailedBreakdown?.paperSnapshot
-  if (snapshot?.id === normalized && Array.isArray(snapshot.sections) && snapshot.sections.length) return withReadingCatalogTitle(repairVerifiedReadingCorrections(snapshot))
+  if (snapshot?.id === normalized && Array.isArray(snapshot.sections) && snapshot.sections.length) return withReadingCatalogTitle(repairVerifiedCorrections(snapshot))
   const stored = readIeltsPaperSnapshot(result?.detailedBreakdown?.paperSnapshotKey, normalized)
-  if (stored) return withReadingCatalogTitle(repairVerifiedReadingCorrections(stored))
+  if (stored) return withReadingCatalogTitle(repairVerifiedCorrections(stored))
   if (known) return withReadingCatalogTitle(known)
   const generated = resolveGeneratedTestById(normalized)
   return generated ? withReadingCatalogTitle(generated) : null

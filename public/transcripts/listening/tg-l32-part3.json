@@ -1,0 +1,294 @@
+{
+  "sectionId": "tg-l32-part3",
+  "title": "Work Placement",
+  "audioUrl": "https://audio.jukehost.co.uk/01a12461-92c0-7182-88ed-6a13fa742e2e",
+  "audioSha256": "5c7551ff44cac683a181d8b28c7b7884a5985975ba58054d01459f9bd195423b",
+  "source": {
+    "label": "Cambridge IELTS 10 · Test 4 · audioscript checked against the original recording",
+    "url": "https://ieltsvault.com/resources/listening/tests/cambridge-ielts-10-listening-test-4"
+  },
+  "status": "verified",
+  "turns": [
+    {
+      "speaker": "Tim",
+      "text": "Hi, Laura - could you spare a few minutes to talk about the work placement you did last summer? I’m thinking of doing one myself …",
+      "evidence": []
+    },
+    {
+      "speaker": "Laura",
+      "text": "Hi, Tim. Sure.",
+      "evidence": []
+    },
+    {
+      "speaker": "Tim",
+      "text": "Didn’t you do yours at an environmental services company?",
+      "evidence": []
+    },
+    {
+      "speaker": "Laura",
+      "text": "That’s right … It’s only a very small company and they needed someone to produce a company brochure, and I wanted to get some business experience because I’m interested in a career in occupational psychology in a business environment. It was good because I had overall responsibility for the project.",
+      "evidence": []
+    },
+    {
+      "speaker": "Tim",
+      "text": "What kind of skills do you think you developed on the placement? I mean, apart from the ones you already had … Did you have to do all the artwork for the brochure, the layout and everything?",
+      "evidence": []
+    },
+    {
+      "speaker": "Laura",
+      "text": "We hired the services of a professional photographer for that. I did have to use my IT skills to a certain extent because I cut and pasted text from marketing leaflets, but that didn’t involve anything I hadn’t done before.",
+      "evidence": []
+    },
+    {
+      "speaker": "Tim",
+      "text": "Do you think you got any better at managing your time and prioritizing things? You always used to say you had trouble with that …",
+      "evidence": [
+        {
+          "start": 0,
+          "end": 78,
+          "quote": "Do you think you got any better at managing your time and prioritizing things?",
+          "questionIds": [
+            "tg-l32-q21"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Laura",
+      "text": "Oh, definitely. There was so much pressure to meet the project deadline. And I also got better at explaining things and asserting my opinions, because I had to have weekly consultations with the marketing manager and give him a progress report.",
+      "evidence": [
+        {
+          "start": 0,
+          "end": 141,
+          "quote": "Oh, definitely. There was so much pressure to meet the project deadline. And I also got better at explaining things and asserting my opinions",
+          "questionIds": [
+            "tg-l32-q21"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Tim",
+      "text": "It sounds as if you got a lot out of it then.",
+      "evidence": []
+    },
+    {
+      "speaker": "Laura",
+      "text": "Absolutely. It was really worthwhile … But you know, the company benefited too …",
+      "evidence": []
+    },
+    {
+      "speaker": "Tim",
+      "text": "Yes, they must have done. After all, if they’d used a professional advertising agency to produce their brochure instead of doing it in-house, presumably they’d have paid a lot more?",
+      "evidence": []
+    },
+    {
+      "speaker": "Laura",
+      "text": "Oh, yes. I worked it out - it would have been 250 per cent more. And I thought the end result was good, even though we did everything on site. The company has quite a powerful computer and I managed to borrow some scanning software from the university. The new brochure looks really professional; it enhances the image of the company straight away.",
+      "evidence": [
+        {
+          "start": 27,
+          "end": 64,
+          "quote": "it would have been 250 per cent more.",
+          "questionIds": [
+            "tg-l32-q23"
+          ]
+        },
+        {
+          "start": 253,
+          "end": 348,
+          "quote": "The new brochure looks really professional; it enhances the image of the company straight away.",
+          "questionIds": [
+            "tg-l32-q23"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Tim",
+      "text": "So in the long run it should help them to attract clients, and improve their sales figures?",
+      "evidence": []
+    },
+    {
+      "speaker": "Laura",
+      "text": "That’s the idea. Yeah.",
+      "evidence": []
+    },
+    {
+      "speaker": "Tim",
+      "text": "Well, all in all it sounds very positive - I think I will go ahead and apply for a placement myself. How do I go about it?",
+      "evidence": []
+    },
+    {
+      "speaker": "Laura",
+      "text": "It’s easy enough to do, because there’s a government agency called STEP - S-T-E-P - that organises placements for students. You should start by getting their booklet with all the details - I expect you can download one from their website.",
+      "evidence": []
+    },
+    {
+      "speaker": "Tim",
+      "text": "Actually, they’ve got copies in the psychology department - I’ve seen them there. I’ll just go to the office and pick one up.",
+      "evidence": [
+        {
+          "start": 10,
+          "end": 125,
+          "quote": "they’ve got copies in the psychology department - I’ve seen them there. I’ll just go to the office and pick one up.",
+          "questionIds": [
+            "tg-l32-q25"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Laura",
+      "text": "Right. And then if I were you, after I’d looked at it I’d go over all the options with someone …",
+      "evidence": []
+    },
+    {
+      "speaker": "Tim",
+      "text": "I suppose I should ask my tutor’s advice. He knows more about me than anyone.",
+      "evidence": []
+    },
+    {
+      "speaker": "Laura",
+      "text": "One of the career officers would be better, they’ve got more knowledge about the jobs market than your personal tutor would have.",
+      "evidence": [
+        {
+          "start": 0,
+          "end": 129,
+          "quote": "One of the career officers would be better, they’ve got more knowledge about the jobs market than your personal tutor would have.",
+          "questionIds": [
+            "tg-l32-q26"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Tim",
+      "text": "OK …",
+      "evidence": []
+    },
+    {
+      "speaker": "Laura",
+      "text": "And then when you know what you want you can register with STEP - you’ll find their address in the booklet. And once you’ve registered they assign you to a mentor who looks after your application.",
+      "evidence": []
+    },
+    {
+      "speaker": "Tim",
+      "text": "And then I suppose you just sit back and wait till you hear something?",
+      "evidence": []
+    },
+    {
+      "speaker": "Laura",
+      "text": "They told me at the careers office that it’s best to be proactive, and get updates yourself by checking the website for new placement alerts. Your mentor is supposed to keep you informed, but you can’t rely on that.",
+      "evidence": [
+        {
+          "start": 40,
+          "end": 141,
+          "quote": "it’s best to be proactive, and get updates yourself by checking the website for new placement alerts.",
+          "questionIds": [
+            "tg-l32-q27"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Tim",
+      "text": "I don’t suppose it’s a good idea to get in touch with companies directly, is it?",
+      "evidence": []
+    },
+    {
+      "speaker": "Laura",
+      "text": "Not really … But it is the company who notifies you if they want you to go for an interview. You get a letter of invitation or an email from personnel departments.",
+      "evidence": [
+        {
+          "start": 17,
+          "end": 163,
+          "quote": "it is the company who notifies you if they want you to go for an interview. You get a letter of invitation or an email from personnel departments.",
+          "questionIds": [
+            "tg-l32-q28"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Tim",
+      "text": "And do I reply directly to them?",
+      "evidence": [
+        {
+          "start": 0,
+          "end": 32,
+          "quote": "And do I reply directly to them?",
+          "questionIds": [
+            "tg-l32-q28"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Laura",
+      "text": "Yes, you do. STEP only gets involved again once you’ve been made a job offer.",
+      "evidence": [
+        {
+          "start": 0,
+          "end": 12,
+          "quote": "Yes, you do.",
+          "questionIds": [
+            "tg-l32-q28"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Tim",
+      "text": "Right … So, once you’ve had an interview you should let your mentor know what the outcome is? I mean whether you’re offered a job, and whether you’ve decided to accept it?",
+      "evidence": [
+        {
+          "start": 12,
+          "end": 93,
+          "quote": "once you’ve had an interview you should let your mentor know what the outcome is?",
+          "questionIds": [
+            "tg-l32-q29"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Laura",
+      "text": "That’s right. They’ll inform the careers office once a placement has been agreed, so you don’t have to do that.",
+      "evidence": [
+        {
+          "start": 0,
+          "end": 13,
+          "quote": "That’s right.",
+          "questionIds": [
+            "tg-l32-q29"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Tim",
+      "text": "Is that all then?",
+      "evidence": []
+    },
+    {
+      "speaker": "Laura",
+      "text": "More or less. Only once you’ve accepted an offer you’ll probably have to supply a reference, because the placement will be conditional on that. And that’s something you should ask your own tutor to provide. He knows about your academic ability and also about your qualities, like reliability.",
+      "evidence": [
+        {
+          "start": 49,
+          "end": 206,
+          "quote": "you’ll probably have to supply a reference, because the placement will be conditional on that. And that’s something you should ask your own tutor to provide.",
+          "questionIds": [
+            "tg-l32-q30"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Tim",
+      "text": "Well, thanks very much for the information - I’m starting to look forward to …",
+      "evidence": []
+    }
+  ]
+}

@@ -5,3 +5,5 @@
 .sat-choice-content .sat-source-content table { margin: 0; font-size: 1em; }
 .sat-choice-content .sat-source-content img { margin-left: 0; }
 .sat-choice-content .sat-source-table { max-width: 100%; }
+
+.sat-choice-content .sat-source-content table { margin: .15em 0; min-width: 12rem; font-size: 1em; }

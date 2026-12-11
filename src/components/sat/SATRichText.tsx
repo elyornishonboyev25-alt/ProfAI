@@ -1,5 +1,7 @@
 import ExamInstruction from '@/components/common/ExamInstruction'
-import { Fragment, type ReactNode } from 'react'
+import { Fragment, useRef, type ReactNode } from 'react'
+import { useSATMathLayout } from './useSATMathLayout'
+import './SATSourceContent.css'
 
 type Props = {
   text: string
@@ -10,7 +12,7 @@ type Props = {
 const MATH_FONT = '"STIX Two Math", "Cambria Math", "Times New Roman", serif'
 
 const mathSymbols: Record<string, string> = {
-  times: '×', cdot: '·', div: '÷', le: '≤', leq: '≤', ge: '≥', geq: '≥', neq: '≠',
+  times: '×', cdot: '·', div: '÷', le: '≤', leq: '≤', ge: '≥', geq: '≥', ne: '\u2260', neq: '≠',
   pm: '±', approx: '≈', parallel: '∥', Rightarrow: '⇒', rightarrow: '→', implies: '⇒',
   pi: 'π', ell: 'ℓ', circ: '°', triangle: '△', angle: '∠', infty: '∞', percent: '%', '%': '%',
 }
@@ -219,7 +221,7 @@ function MathFormula({ value, display = false }: { value: string; display?: bool
   return (
     <math
       display={display ? 'block' : 'inline'}
-      className={display ? 'mx-auto min-w-max text-[1.12em]' : 'mx-[0.08em] inline-block text-[1.04em]'}
+      className={display ? 'sat-math-formula mx-auto text-[1.12em]' : 'sat-math-formula mx-[0.08em] text-[1.04em]'}
       style={{ fontFamily: MATH_FONT }}
     >
       {renderMathExpression(value)}
@@ -296,17 +298,19 @@ function normalizeRichText(text: string) {
 }
 
 export default function SATRichText({ text, className = '', inlineMath = false }: Props) {
+  const ref = useRef<HTMLDivElement>(null)
+  useSATMathLayout(ref, text)
   const blocks = normalizeRichText(text).split(/\n\s*\n/).filter((block) => block.trim())
 
   return (
-    <div className={className}>
+    <div ref={ref} className={className}>
       {blocks.map((rawBlock, index) => {
         const block = rawBlock.trim()
         const spacing = index ? 'mt-4' : ''
         const displayMath = block.match(/^\$\$([\s\S]+)\$\$$/) ?? block.match(/^\$([^$\n]+)\$$/)
         if (displayMath && looksLikeMath(displayMath[1])) {
-          if (inlineMath) return <div key={index} className={`${spacing} overflow-x-auto text-left`}><MathFormula value={displayMath[1]} /></div>
-          return <div key={index} className={`${spacing} overflow-x-auto py-1.5 text-center`}><MathFormula value={displayMath[1]} display /></div>
+          if (inlineMath) return <div key={index} className={`${spacing} text-left`}><MathFormula value={displayMath[1]} /></div>
+          return <div key={index} className={`${spacing} py-1.5 text-center`}><MathFormula value={displayMath[1]} display /></div>
         }
 
         const heading = block.match(/^#{1,6}\s+(.+)$/s)
@@ -314,9 +318,19 @@ export default function SATRichText({ text, className = '', inlineMath = false }
         if (/^(?:-{3,}|\*{3,})$/.test(block)) return <hr key={index} className={`${spacing} border-slate-200`} />
 
         const lines = block.split('\n').map((line) => line.trim()).filter(Boolean)
-        const unordered = lines.every((line) => /^(?:[-*•])\s+/.test(line))
-        if (unordered) {
-          return <ul key={index} className={`${spacing} list-disc space-y-2.5 pl-6`}>{lines.map((line, lineIndex) => <li key={lineIndex}>{inlineNodes(line.replace(/^(?:[-*•])\s+/, ''))}</li>)}</ul>
+        // Source notes often include their introduction in the same paragraph.
+        // Keep wrapped note lines together and render actual list semantics.
+        const noteStart = lines.findIndex(line => /^(?:[-*•])\s+/.test(line))
+        if (noteStart >= 0) {
+          const notes: string[] = []
+          for (const line of lines.slice(noteStart)) {
+            if (/^(?:[-*•])\s+/.test(line)) notes.push(line.replace(/^(?:[-*•])\s+/, ''))
+            else notes[notes.length - 1] += ` ${line}`
+          }
+          return <div key={index} className={spacing}>
+            {noteStart > 0 && <p className="mb-3">{inlineNodes(lines.slice(0, noteStart).join(' '))}</p>}
+            <ul className="list-disc space-y-2.5 pl-6">{notes.map((note, i) => <li key={i}>{inlineNodes(note)}</li>)}</ul>
+          </div>
         }
         const ordered = lines.every((line) => /^\d+[.)]\s+/.test(line))
         if (ordered) {

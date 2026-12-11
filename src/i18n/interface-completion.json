@@ -2834,6 +2834,10 @@
     "uz": "Tanlang:",
     "ru": "Выберите"
   },
+  "Back to Test Library": {
+    "uz": "Testlar kutubxonasiga qaytish",
+    "ru": "Назад в библиотеку тестов"
+  },
   "Test Library": {
     "uz": "Testlar kutubxonasi",
     "ru": "Библиотека тестов"
@@ -10429,5 +10433,37 @@
   "In Progress": {
     "uz": "Jarayonda",
     "ru": "\u0412 \u043f\u0440\u043e\u0446\u0435\u0441\u0441\u0435"
+  },
+  "Listening transcript": {
+    "uz": "Listening transkripti",
+    "ru": "Транскрипт аудиозаписи"
+  },
+  "Highlighted passages explain the correct answers.": {
+    "uz": "Belgilangan parchalar to‘g‘ri javoblarni asoslaydi.",
+    "ru": "Выделенные фрагменты обосновывают правильные ответы."
+  },
+  "Loading transcript…": {
+    "uz": "Transkript yuklanmoqda…",
+    "ru": "Загрузка транскрипта…"
+  },
+  "A verified transcript is not available for this recording yet.": {
+    "uz": "Bu audio uchun tekshirilgan transkript hali mavjud emas.",
+    "ru": "Для этой записи проверенный транскрипт пока недоступен."
+  },
+  "Answer evidence": {
+    "uz": "Javob dalillari",
+    "ru": "Подтверждение ответа"
+  },
+  "Questions {{value1}}": {
+    "uz": "Savollar {{value1}}",
+    "ru": "Вопросы {{value1}}"
+},
+  "Test temporarily unavailable": {
+    "uz": "Test vaqtincha mavjud emas",
+    "ru": "Тест временно недоступен"
+  },
+  "This recording is incomplete. The test will reopen after the full audio is restored.": {
+    "uz": "Audio yozuv to‘liq emas. To‘liq audio tiklangach, test yana ochiladi.",
+    "ru": "Аудиозапись неполная. Тест откроется после восстановления полной записи."
   }
 }

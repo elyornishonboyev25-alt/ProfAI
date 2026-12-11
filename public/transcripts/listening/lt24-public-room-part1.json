@@ -1,0 +1,330 @@
+{
+  "sectionId": "lt24-public-room-part1",
+  "title": "Hiring a Public Room",
+  "audioSha256": "b5c22feee5364b92282876d5593eb4880d1a594d9b810e86b4a6eee55156d90b",
+  "audioUrl": "/audio/ielts-listening/test24-part1-public-room.mp3",
+  "source": {
+    "label": "Cambridge IELTS 11 · Test 1 · Part 1 audioscript",
+    "url": "https://www.izone.edu.vn/luyen-thi-ielts/hiring-a-public-room-listening/"
+  },
+  "status": "verified",
+  "turns": [
+    {
+      "speaker": "Hall official",
+      "text": "Hello?",
+      "evidence": []
+    },
+    {
+      "speaker": "Woman",
+      "text": "Oh, hello. I wanted to enquire about hiring a room in the Village Hall, for the evening of September the first.",
+      "evidence": []
+    },
+    {
+      "speaker": "Hall official",
+      "text": "Let me just see ... Yes, we have both rooms available that evening. There's our Main Hall – that's got seating for 200 people. Or there's the Charlton Room ...",
+      "evidence": []
+    },
+    {
+      "speaker": "Woman",
+      "text": "Sorry?",
+      "evidence": []
+    },
+    {
+      "speaker": "Hall official",
+      "text": "The Charlton Room – C-H-A-R-L-T-O-N. That's got seating for up to one hundred.",
+      "evidence": [
+        {
+          "start": 0,
+          "end": 78,
+          "quote": "The Charlton Room – C-H-A-R-L-T-O-N. That's got seating for up to one hundred.",
+          "questionIds": [
+            "lt24-public-room-q1"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Woman",
+      "text": "Well, we're organising a dinner to raise money for a charity, and we're hoping for at least 150 people, so I think we'll go for the Main Hall. How much would that cost?",
+      "evidence": []
+    },
+    {
+      "speaker": "Hall official",
+      "text": "Let's see. You wanted it for the evening of September 1st?",
+      "evidence": []
+    },
+    {
+      "speaker": "Woman",
+      "text": "Yes, that's a Saturday.",
+      "evidence": []
+    },
+    {
+      "speaker": "Hall official",
+      "text": "So from six pm to midnight that'd be £115 – that's the weekend price, it's £75 on weekdays.",
+      "evidence": [
+        {
+          "start": 0,
+          "end": 91,
+          "quote": "So from six pm to midnight that'd be £115 – that's the weekend price, it's £75 on weekdays.",
+          "questionIds": [
+            "lt24-public-room-q2"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Woman",
+      "text": "That's all right.",
+      "evidence": []
+    },
+    {
+      "speaker": "Hall official",
+      "text": "And I have to tell you there's also a deposit of £250, which is returnable of course as long as there's no damage. But we do insist that this is paid in cash, we don't take cards for that. You can pay the actual rent of the room however you like though – cash, credit card, cheque ...",
+      "evidence": [
+        {
+          "start": 23,
+          "end": 157,
+          "quote": "there's also a deposit of £250, which is returnable of course as long as there's no damage. But we do insist that this is paid in cash",
+          "questionIds": [
+            "lt24-public-room-q3"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Woman",
+      "text": "Oh, well I suppose that's OK. So does the charge include use of tables and chairs and so on?",
+      "evidence": []
+    },
+    {
+      "speaker": "Hall official",
+      "text": "Oh, yes.",
+      "evidence": []
+    },
+    {
+      "speaker": "Woman",
+      "text": "And what about parking?",
+      "evidence": [
+        {
+          "start": 0,
+          "end": 23,
+          "quote": "And what about parking?",
+          "questionIds": [
+            "lt24-public-room-q4"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Hall official",
+      "text": "Yeah, that's all included. The only thing that isn't included is ... you said you were organising a dinner?",
+      "evidence": [
+        {
+          "start": 0,
+          "end": 26,
+          "quote": "Yeah, that's all included.",
+          "questionIds": [
+            "lt24-public-room-q4"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Woman",
+      "text": "Yeah.",
+      "evidence": []
+    },
+    {
+      "speaker": "Hall official",
+      "text": "Well, you'll have to pay extra for the kitchen if you want to use that. It's £25. It's got very good facilities – good quality cookers and fridges and so on.",
+      "evidence": []
+    },
+    {
+      "speaker": "Woman",
+      "text": "OK, well I suppose that's all right. We can cover the cost in our entry charges.",
+      "evidence": []
+    },
+    {
+      "speaker": "Hall official",
+      "text": "Right. So I'll make a note of that. Now there are just one or two things you need to think about before the event. For example, you'll have to see about getting a licence if you're planning to have any music during the meal.",
+      "evidence": [
+        {
+          "start": 128,
+          "end": 224,
+          "quote": "you'll have to see about getting a licence if you're planning to have any music during the meal.",
+          "questionIds": [
+            "lt24-public-room-q5"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Woman",
+      "text": "Oh, really?",
+      "evidence": []
+    },
+    {
+      "speaker": "Hall official",
+      "text": "It's quite straightforward, I'll give you the details later on. And about a week or ten days before your event you'll need to contact the caretaker, that's Mr Evans, to make the arrangements for entry – he'll sort that out with you.",
+      "evidence": [
+        {
+          "start": 111,
+          "end": 200,
+          "quote": "you'll need to contact the caretaker, that's Mr Evans, to make the arrangements for entry",
+          "questionIds": [
+            "lt24-public-room-q6"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Woman",
+      "text": "And do I give him the payment as well?",
+      "evidence": []
+    },
+    {
+      "speaker": "Hall official",
+      "text": "No, you do that directly with me.",
+      "evidence": []
+    },
+    {
+      "speaker": "Woman",
+      "text": "Right. Now is there anything I need to know about what happens during the event?",
+      "evidence": []
+    },
+    {
+      "speaker": "Hall official",
+      "text": "Well, as you'll be aware, of course the building is no smoking throughout.",
+      "evidence": []
+    },
+    {
+      "speaker": "Woman",
+      "text": "Of course.",
+      "evidence": []
+    },
+    {
+      "speaker": "Hall official",
+      "text": "Now, are you having a band?",
+      "evidence": []
+    },
+    {
+      "speaker": "Woman",
+      "text": "Yes.",
+      "evidence": []
+    },
+    {
+      "speaker": "Hall official",
+      "text": "Well, they'll have a lot of equipment, so rather than using the front door they should park their van round the back and use the stage door there. You can open that from inside but don't forget to lock it at the end.",
+      "evidence": [
+        {
+          "start": 42,
+          "end": 146,
+          "quote": "rather than using the front door they should park their van round the back and use the stage door there.",
+          "questionIds": [
+            "lt24-public-room-q7"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Woman",
+      "text": "OK.",
+      "evidence": []
+    },
+    {
+      "speaker": "Hall official",
+      "text": "And talking of bands, I'm sure I don't need to tell you this, but you must make sure that no one fiddles about with the black box by the fire door – that's a system that cuts in when the volume reaches a certain level. It's a legal requirement.",
+      "evidence": []
+    },
+    {
+      "speaker": "Woman",
+      "text": "Sure. Anyway, we want people to be able to talk to one another so we don't want anything too loud. Oh, that reminds me, we'll be having speeches – are there any microphones available?",
+      "evidence": []
+    },
+    {
+      "speaker": "Hall official",
+      "text": "Yeah. Just let the caretaker know, he'll get those for you. Right, now when the event is over we do ask that the premises are left in good condition. So there's a locked cupboard and you'll be informed of the code you need to open that. It's got all the cleaning equipment, brushes and detergent and so on.",
+      "evidence": [
+        {
+          "start": 153,
+          "end": 236,
+          "quote": "there's a locked cupboard and you'll be informed of the code you need to open that.",
+          "questionIds": [
+            "lt24-public-room-q8"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Woman",
+      "text": "Right. So what do we need to do after everyone's gone? Sweep the floors I suppose?",
+      "evidence": [
+        {
+          "start": 55,
+          "end": 82,
+          "quote": "Sweep the floors I suppose?",
+          "questionIds": [
+            "lt24-public-room-q9"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Hall official",
+      "text": "Well, actually they have to be washed, not just swept. Then you'll be provided with black plastic bags, so all the rubbish must be collected up and left outside the door.",
+      "evidence": [
+        {
+          "start": 0,
+          "end": 54,
+          "quote": "Well, actually they have to be washed, not just swept.",
+          "questionIds": [
+            "lt24-public-room-q9"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Woman",
+      "text": "Of course. We'll make sure everything's left tidy. Oh, and I forgot to ask, I presume we can have decorations in the room?",
+      "evidence": [
+        {
+          "start": 76,
+          "end": 122,
+          "quote": "I presume we can have decorations in the room?",
+          "questionIds": [
+            "lt24-public-room-q10"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Hall official",
+      "text": "Yes, but you must take them down afterwards.",
+      "evidence": [
+        {
+          "start": 0,
+          "end": 44,
+          "quote": "Yes, but you must take them down afterwards.",
+          "questionIds": [
+            "lt24-public-room-q10"
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "Woman",
+      "text": "Sure.",
+      "evidence": []
+    },
+    {
+      "speaker": "Hall official",
+      "text": "And the chairs and tables should be stacked up neatly at the back of the room.",
+      "evidence": []
+    },
+    {
+      "speaker": "Woman",
+      "text": "I'll make sure I've got a few people to help me.",
+      "evidence": []
+    }
+  ]
+}

@@ -20,6 +20,7 @@ function reset() { state = { subscriptions: [], order: null, role: 'USER', email
 reset()
 const usageKey = where => `${where.userId_feature_period.feature}:${where.userId_feature_period.period}`
 const tx = {
+  botEnrollment: { findMany: async () => [] },
   premiumEvent: { create: async ({ data }) => data },
   $queryRaw: async () => [],
   user: { findUnique: async () => ({ fullName: 'Test admin', email: 'test-admin@example.test' }), findUniqueOrThrow: async () => ({ id: 'u', role: state.role, email: state.email, nickname: state.nickname }) },
@@ -50,7 +51,7 @@ const tx = {
     findUnique: async ({ where }) => state.order && (where.id === state.order.id || where.providerId === state.order.providerId) ? { ...state.order } : null,
     findUniqueOrThrow: async args => { const order = await tx.paymentRequest.findUnique(args); assert.ok(order); return order },
     update: async ({ data }) => { Object.assign(state.order, data); return { ...state.order } },
-    updateMany: async ({ where, data }) => { if (!where.status.in.includes(state.order.status)) return { count: 0 }; Object.assign(state.order, data); return { count: 1 } },
+    updateMany: async ({ where, data }) => { if (!(where.status.in ?? [where.status]).includes(state.order.status)) return { count: 0 }; Object.assign(state.order, data); return { count: 1 } },
   },
 }
 let queue = Promise.resolve()
@@ -58,7 +59,7 @@ prisma.$transaction = work => {
   const result = queue.then(async () => { const before = structuredClone(state); try { return await work(tx) } catch (error) { state = before; throw error } })
   queue = result.catch(() => {}); return result
 }
-for (const model of ['user', 'premiumGrant', 'billingSubscription', 'featureUsage', 'resourceUnlock']) Object.assign(prisma[model], tx[model])
+for (const model of ['botEnrollment', 'user', 'premiumGrant', 'billingSubscription', 'featureUsage', 'resourceUnlock']) Object.assign(prisma[model], tx[model])
 const active = audience => ({ audience, startsAt: new Date(Date.now() - 60000), expiresAt: new Date(Date.now() + 60000) })
 
 test('Pro and Max have fixed period prices and savings based on their current monthly prices', () => {
@@ -86,7 +87,7 @@ test('every account starts on the permanent Free plan; retired trials no longer 
   assert.equal(describeAccess(trial).tier, 'FREE')
   assert.equal(describeAccess(trial).active, false)
 })
-test('Free access follows the first five catalog entries, regardless of previous unlocks', async () => {
+test('Free access allows IELTS first five, SAT Full Mock 1–25 and all three December predictions without attempt quotas', async () => {
   reset()
   for (let i = 1; i <= 5; i++) {
     for (const [skill, id] of [['reading', `reading-roadmap-full-${i}`], ['listening', `ielts-listening-${i}`], ['writing', `writing-full-${i}`], ['speaking', `speaking-full-${i}`], ['sat', String(i)]]) {
@@ -98,9 +99,16 @@ test('Free access follows the first five catalog entries, regardless of previous
     await unlockResource('u', 'mock', `mock:ielts:full-mock-${i}`)
     await unlockResource('u', 'mock', `mock:sat:${i}`)
   }
+  for (const i of [...Array.from({ length: 20 }, (_, index) => index + 6), 41, 42, 43]) {
+    for (const [feature, resource] of [['mock', `mock:sat:${i}`], ['test', `test:sat:${i}`], ['test', `test:sat:${i}:math`], ['test', `test:sat:${i}:reading-writing`]]) {
+      assert.equal((await accessStatus('u', feature, resource)).unlocked, true)
+      await unlockResource('u', feature, resource)
+      await unlockResource('u', feature, resource)
+    }
+  }
   state.unlocks.push('test:listening:ielts-listening-6')
-  for (const resource of ['test:reading:reading-roadmap-full-6', 'test:listening:ielts-listening-6', 'test:writing:writing-full-6', 'test:speaking:speaking-full-6', 'test:sat:6:math']) await assert.rejects(unlockResource('u', 'test', resource), e => e.code === 'PREMIUM_REQUIRED')
-  for (const resource of ['mock:ielts:full-mock-6', 'mock:sat:6']) await assert.rejects(unlockResource('u', 'mock', resource), e => e.code === 'PREMIUM_REQUIRED')
+  for (const resource of ['test:reading:reading-roadmap-full-6', 'test:listening:ielts-listening-6', 'test:writing:writing-full-6', 'test:speaking:speaking-full-6', 'test:sat:26:math', 'test:sat:26:reading-writing', 'test:sat:44', 'test:sat:0', 'test:sat:01', 'test:sat:25a', 'test:sat:041']) await assert.rejects(unlockResource('u', 'test', resource), e => e.code === 'PREMIUM_REQUIRED')
+  for (const resource of ['mock:ielts:full-mock-6', 'mock:sat:26', 'mock:sat:44', 'mock:sat:0', 'mock:sat:01', 'mock:sat:25a', 'mock:sat:041']) await assert.rejects(unlockResource('u', 'mock', resource), e => e.code === 'PREMIUM_REQUIRED')
   assert.deepEqual(state.usage, {}, 'catalog practice does not spend a monthly attempt quota')
   await unlockResource('u', 'podcast', 'podcast:abcdefghijk')
   await unlockResource('u', 'shadowing', 'shadowing:abcdefghijk')
@@ -138,7 +146,7 @@ test('Pro opens unlimited tests and classes; Max also creates classes; the best 
   reset(); state.subscriptions = [active('PRO')]
   assert.equal((await accountOverview('u')).access.tier, 'PRO')
   assert.equal((await accessStatus('u', 'test', 'test:sat:1')).unlocked, true)
-  await unlockResource('u', 'mock', 'mock:sat:6')
+  await unlockResource('u', 'mock', 'mock:sat:26')
   await unlockResource('u', 'mock', 'mock:ielts:full-mock-30')
   await requireClassPlan('u')
   await assert.rejects(requireTeacherPlan('u'), e => e.code === 'TEACHER_PLAN_REQUIRED')
@@ -176,6 +184,7 @@ test('wheel blocks hold exactly one 50% prize per ten spins and the jackpot last
   assert.equal(spinWindowMs(50), 10 * 60_000)
 })
 test('only listed testers get the no-save wheel test mode', () => {
+  env.WHEEL_TESTERS = 'nishonboyv7'
   assert.equal(isWheelTester({ id: 1, username: 'NishonboyV7' }), true)
   assert.equal(isWheelTester({ id: 2, username: 'someone_else' }), false)
   assert.equal(isWheelTester({ id: 3 }), false)
@@ -276,7 +285,7 @@ test('Click rejects forged and unprepared callbacks and fulfills a signed order 
   reset(); env.AUTOMATED_BILLING_ENABLED = true; env.CLICK_MERCHANT_ID = 'test'; env.CLICK_SERVICE_ID = 'test-service'; env.CLICK_SECRET_KEY = 'test-secret'
   const product = billingProduct('MAX_1')
   state.order = { id: 'click-order', userId: 'u', ...product, plan: product.code, currency: 'UZS', method: 'CLICK', amountMinor: 6999900,
-    status: 'PENDING', wheelSpinId: null, providerId: null, preparedAt: null, providerSequence: 42 }
+    status: 'PENDING', wheelSpinId: null, providerId: null, preparedAt: null, providerSequence: 42, createdAt: new Date() }
   const app = express(); app.use(express.json()); app.use(paymentCallbacks)
   const server = app.listen(0, '127.0.0.1'); await new Promise(resolve => server.once('listening', resolve))
   const send = async (action, changes = {}, forged = false) => {
@@ -290,9 +299,17 @@ test('Click rejects forged and unprepared callbacks and fulfills a signed order 
     assert.equal((await send('1')).error, -6)
     assert.equal((await send('0', { amount: '1.00' })).error, -2)
     assert.equal((await send('0')).merchant_prepare_id, 42)
+    state.order.createdAt = new Date(Date.now() - 10 * 60000)
     assert.equal((await send('1')).error, 0)
     assert.equal((await send('1')).error, -4)
     assert.equal(state.subscriptions[0]?.audience, product.audience)
+    reset()
+    state.order = { id: 'click-order', userId: 'u', ...product, plan: product.code, currency: 'UZS', method: 'CLICK', amountMinor: 6999900,
+      status: 'PENDING', wheelSpinId: null, providerId: null, preparedAt: null, providerSequence: 42, createdAt: new Date(Date.now() - 5 * 60000) }
+    assert.equal((await send('0')).error, -9, 'a signed Prepare cannot revive an unpaid order after five minutes')
+    assert.equal(state.order.status, 'CANCELED')
+    assert.equal((await send('1')).error, -9)
+    assert.equal(state.subscriptions.length, 0)
   } finally { await new Promise(resolve => server.close(resolve)) }
 })
 

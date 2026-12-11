@@ -1,4 +1,5 @@
 import type { IELTSTest, Question, Section } from '../types/ieltsTypes'
+import { renumberReadingSections } from '@/utils/renumberReadingSections'
 
 // IELTS Reading Full Test 4 — passage text supplied verbatim by the user.
 // (Only stray webpage labels "Science"/"Physics"/"Animal predator info" were dropped.)
@@ -391,10 +392,10 @@ const passage3: Section = {
 
 export const fullReadingTest4: IELTSTest = {
   id: 'ielts-reading-full-vol4',
-  title: 'IELTS Reading Full Test 4 - William Gilbert, Pacific Navigation, The Dingo Debate',
+  title: 'IELTS Reading Full Test 4 - William Gilbert, The Dingo Debate, Pacific Navigation',
   type: 'Academic',
   module: 'Reading',
   duration: 60,
   totalQuestions: 40,
-  sections: [passage1, passage2, passage3],
+  sections: renumberReadingSections([passage1, passage3, passage2]),
 }

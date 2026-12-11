@@ -1,3 +1,5 @@
+import { useCheckpointState } from '@/hooks/useCheckpointState'
+import { useSessionCheckpoint } from '@/hooks/useSessionCheckpoint'
 import { useCopy } from '@/i18n/interface'
 import UiText from '@/components/common/UiText'
 import { useActiveTest } from '@/hooks/useActiveTest'
@@ -271,8 +273,8 @@ export default function ExaminerSession({
 
   const completedEvaluation = saved?.phase === 'result' && saved.evaluation?.source === 'ai' ? saved.evaluation : null
   const [audioKey, setAudioKey] = useState(() => saved?.audioKey ?? `${sessionKey}:${Date.now()}`)
-  const [phase, setPhase] = useState<Phase>(completedEvaluation ? 'result' : 'idle')
-  const [started, setStarted] = useState(Boolean(completedEvaluation))
+  const [phase, setPhase, phaseCheckpoint] = useCheckpointState<Phase>(completedEvaluation ? 'result' : 'idle')
+  const [started, setStarted, startedCheckpoint] = useCheckpointState(Boolean(completedEvaluation))
   const [starting, setStarting] = useState(false)
   useIeltsAttemptResume(started && phase !== 'result', sessionKey, modeLabel)
   const [chat, setChat] = useState<ChatTurn[]>(saved?.chat ?? [])
@@ -289,14 +291,14 @@ export default function ExaminerSession({
   const [voiceError, setVoiceError] = useState<string | null>(null)
   const [pendingAudioUrl, setPendingAudioUrl] = useState<string | null>(null)
   const [micStream, setMicStream] = useState<MediaStream | null>(null)
-  const [evaluation, setEvaluation] = useState<SpeakingEvaluation | null>(completedEvaluation)
+  const [evaluation, setEvaluation, evaluationCheckpoint] = useCheckpointState<SpeakingEvaluation | null>(completedEvaluation)
   const [evalError, setEvalError] = useState<string | null>(null)
   const [answerError, setAnswerError] = useState<string | null>(null)
   const [languageNotice, setLanguageNotice] = useState(false)
   const [stopping, setStopping] = useState(false)
   const [examinerLabel, setExaminerLabel] = useState('Examiner')
   const [logOffset, setLogOffset] = useState(0)
-  const [prepNotes, setPrepNotes] = useState('')
+  const [prepNotes, setPrepNotes, prepCheckpoint] = useCheckpointState('')
   const examiner = useRef(saved?.examiner ?? chooseExaminer(modeLabel)).current
 
   const stagesRef = useRef<Stage[]>(saved?.stages ?? [])
@@ -325,8 +327,7 @@ export default function ExaminerSession({
   const voiceContextRef = useRef<AudioContext | null>(null)
   const voiceSourceRef = useRef<MediaStreamAudioSourceNode | null>(null)
   const stopForSilenceRef = useRef<() => void>(() => {})
-  const promptReplayRef = useRef<((device?: boolean) => void) | null>(null)
-  const deviceVoiceUntilRef = useRef(0)
+  const promptReplayRef = useRef<(() => void) | null>(null)
   const stopPendingRef = useRef(false)
   const microphoneInterruptedRef = useRef(false)
   const beginPendingRef = useRef(false)
@@ -347,18 +348,11 @@ export default function ExaminerSession({
     onCompleted?.(completedEvaluation, [...historyRef.current], sessionKey)
   }, [completedEvaluation, sessionScope, sessionKey, onCompleted])
 
-  useLayoutEffect(() => {
-    if (!started) return
-    const save = () => {
-      const data = { phase, evaluation, chat, prompt: currentPrompt, activePart, cueCard, prepNotes, stages: stagesRef.current, stageIndex: stageIdxRef.current, moveIndex: moveIdxRef.current, answers: answersRef.current, history: historyRef.current, prepDeadline: prepDeadlineRef.current, prepFinished: prepFinishedRef.current, speakDeadline: longTurnDeadlineRef.current, pendingDuration: pendingAnswerRef.current?.duration ?? (recording ? Math.max(0.1, (Date.now() - recordStartRef.current) / 1000) : 0), audioCount: audioAnswersRef.current.length, audioKey, examiner }
-      try { accountStorageFor(owner).setItem(sessionKey, JSON.stringify(data)) } catch { /* Session remains active in memory. */ }
-    }
-    save()
-    const timer = window.setInterval(save, 1000)
-    window.addEventListener('pagehide', save)
-    window.addEventListener('beforeunload', save)
-    return () => { window.clearInterval(timer); window.removeEventListener('pagehide', save); window.removeEventListener('beforeunload', save) }
-  }, [started, phase, evaluation, chat, currentPrompt, activePart, cueCard, prepNotes, recording, owner, sessionKey, examiner, audioKey])
+  useSessionCheckpoint(useCallback(() => {
+    if (!startedCheckpoint.current) return
+    const data = { phase: phaseCheckpoint.current, evaluation: evaluationCheckpoint.current, chat, prompt: currentPrompt, activePart, cueCard, prepNotes: prepCheckpoint.current, stages: stagesRef.current, stageIndex: stageIdxRef.current, moveIndex: moveIdxRef.current, answers: answersRef.current, history: historyRef.current, prepDeadline: prepDeadlineRef.current, prepFinished: prepFinishedRef.current, speakDeadline: longTurnDeadlineRef.current, pendingDuration: pendingAnswerRef.current?.duration ?? (recording ? Math.max(0.1, (Date.now() - recordStartRef.current) / 1000) : 0), audioCount: audioAnswersRef.current.length, audioKey, examiner }
+    try { accountStorageFor(owner).setItem(sessionKey, JSON.stringify(data)) } catch { /* Session remains active in memory. */ }
+  }, [started, phase, evaluation, chat, currentPrompt, activePart, cueCard, prepNotes, recording, owner, sessionKey, examiner, audioKey]))
 
   // Cleanup speech on unmount.
   useEffect(() => {
@@ -417,23 +411,17 @@ export default function ExaminerSession({
         shown = true
         pushTurn('examiner', text)
       }
-      const play = (device = deviceVoiceUntilRef.current > Date.now()) => {
-        // A transient provider outage should not select device speech for the
-        // whole mock. Keep it briefly, then try natural audio on a later turn.
-        if (!device) deviceVoiceUntilRef.current = 0
-        else if (deviceVoiceUntilRef.current <= Date.now()) deviceVoiceUntilRef.current = Date.now() + 60_000
+      const play = () => {
         setVoiceError(null)
         playback.ask(text, examiner.voice, examiner.gender, {
           loading: setVoiceLoading,
           started: (source) => {
-            if (source === 'neural') deviceVoiceUntilRef.current = 0
-            else deviceVoiceUntilRef.current ||= Date.now() + 60_000
             setVoiceError(null); setVoiceSource(source); reveal()
           },
           ended: () => { promptReplayRef.current = null; next() },
           failed: setVoiceError,
           audioReady: blob => { void saveTestAudio(owner, `${audioKey}:examiner:${examinerIndex}`, blob) },
-        }, device)
+        }, false, { deviceFallback: false })
       }
       promptReplayRef.current = play
       play()
@@ -584,7 +572,6 @@ export default function ExaminerSession({
     setStarting(true)
     setAnswerError(null)
     savedEvaluationRef.current = false
-    deviceVoiceUntilRef.current = 0
     setVoiceSource('connecting')
     // Unlock on launch; blocked autoplay retains the Play examiner recovery.
     playbackRef.current ??= new ExaminerPlayback()
@@ -1156,7 +1143,7 @@ export default function ExaminerSession({
         <div className="speaking-focus-content">
           <div className={`speaking-examiner-stage ${phase === 'examiner_speaking' ? 'is-speaking' : ''} ${recording ? 'is-listening' : ''}`}>
             <div className="speaking-examiner-avatar" aria-hidden><span>{examiner.name[0]}</span><i /></div>
-            <div className="speaking-examiner-identity"><span><UiText text={"YOUR EXAMINER"} /></span><strong>{examiner.name}</strong><small>{examiner.gender === 'male' ? <UiText text={"Male"} /> : <UiText text={"Female"} />} · {voiceSource === 'neural' ? <UiText text={"Natural AI voice"} /> : voiceSource === 'device' ? <UiText text={"English device voice"} /> : <UiText text={"English voice"} />}</small></div>
+            <div className="speaking-examiner-identity"><span><UiText text={"YOUR EXAMINER"} /></span><strong>{examiner.name}</strong><small>{examiner.gender === 'male' ? <UiText text={"Male"} /> : <UiText text={"Female"} />} · {voiceSource === 'neural' ? <UiText text={"Natural AI voice"} /> : <UiText text={"English voice"} />}</small></div>
             <div className="speaking-examiner-state"><span className="speaking-examiner-state-icon">{voiceLoading ? <Loader2 className="h-4 w-4 animate-spin" /> : recording || answerError ? <Mic className="h-4 w-4" /> : phase === 'examiner_speaking' ? <Volume2 className="h-4 w-4" /> : <AudioLines className="h-4 w-4" />}</span><span>{voiceLoading ? <UiText text={"Preparing the question"} /> : voiceError ? <UiText text={"Tap to resume examiner audio"} /> : stopping ? <UiText text={"Processing answer"} /> : answerError ? pendingAudioUrl ? <UiText text={"Recording saved · retry processing"} /> : <UiText text={"Microphone needs attention"} /> : recording ? <UiText text={"Listening to you"} /> : phase === 'examiner_speaking' ? <UiText text={"Asking a question"} /> : phase === 'preparing' ? <UiText text={"Preparation time"} /> : phase === 'thinking' ? <UiText text={"Preparing the next question"} /> : <UiText text={"In the exam room"} />}</span></div>
           </div>
           {cueCard && (phase === 'preparing' || isExaminerBusy || canRecord) ? (
@@ -1182,7 +1169,7 @@ export default function ExaminerSession({
             <div className="speaking-response-title"><span className="speaking-response-icon"><AudioLines className="h-[18px] w-[18px]" /></span><div><h3><UiText text={"Your response"} /></h3><p><UiText text={"Voice answer"} /></p></div></div>
             {isExaminerBusy ? (
               <div className="speaking-wait-state"><div className="speaking-wait-orb"><AudioLines className="h-7 w-7" /></div><strong>{voiceError ? <UiText text={"Examiner audio paused"} /> : phase === 'thinking' ? <UiText text={"Preparing the next question…"} /> : <UiText text={"Examiner is speaking…"} />}</strong><p><UiText text={"Take a moment to listen before you answer."} /></p>
-                {voiceError ? <><p role="alert" className="speaking-inline-error">{voiceError}</p><button className="speaking-record-button" onClick={() => { setVoiceError(null); if (playbackRef.current?.canResume) playbackRef.current.resume(); else promptReplayRef.current?.(false) }}><Volume2 className="h-4 w-4" /> <UiText text={"Play examiner"} /></button><button className="speaking-text-switch" onClick={() => promptReplayRef.current?.(true)}><UiText text={"Use matching device voice"} /></button></> : null}
+                {voiceError ? <><p role="alert" className="speaking-inline-error">{voiceError}</p><button className="speaking-record-button" onClick={() => { setVoiceError(null); if (playbackRef.current?.canResume) playbackRef.current.resume(); else promptReplayRef.current?.() }}><Volume2 className="h-4 w-4" /> <UiText text={"Play examiner"} /></button></> : null}
               </div>
             ) : canRecord ? (
               <div className="speaking-input-state">

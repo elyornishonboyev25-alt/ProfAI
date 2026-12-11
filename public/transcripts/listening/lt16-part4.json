@@ -1,0 +1,99 @@
+{
+  "sectionId": "lt16-part4",
+  "title": "Hospital Gardens",
+  "audioUrl": "/audio/ielts-listening/listening-full-test-16.mp3",
+  "audioSha256": "90d52e39e76842302de3b02da5ca3a6510b7d0e0b538ce92162ec9479699e5d0",
+  "source": {
+    "label": "IELTS Vol 8 · Test 7 · all four matching parts and speaker turns checked against the existing recording",
+    "url": "https://engnovate.com/ielts-listening-tests/ielts-vol-8-academic-listening-test-7/"
+  },
+  "status": "verified",
+  "turns": [
+    {
+      "speaker": "Lecturer",
+      "text": "Welcome to today's lecture about hospital gardens and their medical benefits. Recently, a group of architects were interviewed about health care facilities.\n\n82% of them agreed that the planning of outdoor space should be one of the most important considerations in the design of hospitals. Of course, the idea that a garden can be good for our health is not exactly new. But a 1984 study by an environmental psychologist, Roger Schwartz, was the first to use the standards of modern medical research to demonstrate that gardens can sometimes speed recovery from surgery and also help the healing of infection.\n\nIn his study, Schwartz reviewed the medical records of people recovering from surgery at a suburban hospital. All other things being equal, patients with bedside windows looking out on leafy trees healed, on average, a day faster than those looking at a wall and they needed significantly less pain medication and had fewer complications after their surgery. In fact, at the time, studies carried out in Europe showed that the conditions in hospital can have serious physical consequences.\n\nThese studies showed that hospitals contributed to people's levels of stress. Fortunately, as the evidence implicating hospitals increased, the amount of data suggesting that gardens can encourage healing grew too. According to various studies of healthy people, just three to five minutes spent looking at views of trees, flowers or water can begin to reduce anger and pain and to increase relaxation.\n\nThis is shown in physiological changes in electrical activity, most obviously in the heart. Now, it's important for me to state clearly that gardens can't cure you, but there's good evidence they can reduce your levels of pain and by doing that, boost your immune system in ways that help you heal. Importantly, as research into this field has grown, it has shown that not all gardens are equally effective in the healing process.\n\nIn 1995, Marcus Cooper and landscape architect Mark Bennett analysed the physical layout of several hospital gardens and carried out observations of their daily use. They then conducted interviews with the people who used the gardens and they discovered that the users mostly visited gardens looking to relax and recover from mental and physical tiredness. They also found that what people liked most were gardens that had a fountain.\n\nThese results are consistent with Schwartz's findings of the healing power of a window view and also correspond with the theories of evolutionary biologists that people prefer views that are similar to the fields where humans evolved. What you can do in the gardens is as important as what you see. The results of behavioural map studies in which researchers observe visitors' actions while in a garden suggested gardens need several different things to be effective.\n\nThey need to provide areas for private conversations, flat shady paths that people would like to walk along and that won't trip wheelchairs. That's important in hospitals. Another thing that researchers found was that people also wanted somewhere to rest so lightweight furniture that can be placed in the shade or sun with a minimum amount of effort was important.\n\nAnd lastly, they also wanted naturalistic landscaping that would also bring birds into the area. Of course hospitals have patients from a wide range of age groups and it's been found that while different generations seem to value the same things in gardens some differences in preferences have turned up too. Middle-aged adults look for peace and quiet while older adults are more likely to seek stimulation.\n\nAt one residence for seniors the researchers noticed that every afternoon the elderly residents would sit at the front of the building so they felt that they were active members of society by talking to people passing by. To help ensure that outdoor areas promote as much healing as possible gardens should be planned taking science and aesthetic design into account. The implications of this...",
+      "evidence": [
+        {
+          "start": 585,
+          "end": 609,
+          "quote": "the healing of infection",
+          "questionIds": [
+            "lt16-q31"
+          ]
+        },
+        {
+          "start": 847,
+          "end": 870,
+          "quote": "those looking at a wall",
+          "questionIds": [
+            "lt16-q32"
+          ]
+        },
+        {
+          "start": 1154,
+          "end": 1179,
+          "quote": "people's levels of stress",
+          "questionIds": [
+            "lt16-q33"
+          ]
+        },
+        {
+          "start": 1570,
+          "end": 1597,
+          "quote": "most obviously in the heart",
+          "questionIds": [
+            "lt16-q34"
+          ]
+        },
+        {
+          "start": 1753,
+          "end": 1777,
+          "quote": "boost your immune system",
+          "questionIds": [
+            "lt16-q35"
+          ]
+        },
+        {
+          "start": 2115,
+          "end": 2135,
+          "quote": "conducted interviews",
+          "questionIds": [
+            "lt16-q36"
+          ]
+        },
+        {
+          "start": 2345,
+          "end": 2372,
+          "quote": "gardens that had a fountain",
+          "questionIds": [
+            "lt16-q37"
+          ]
+        },
+        {
+          "start": 3102,
+          "end": 3123,
+          "quote": "lightweight furniture",
+          "questionIds": [
+            "lt16-q38"
+          ]
+        },
+        {
+          "start": 3281,
+          "end": 3306,
+          "quote": "bring birds into the area",
+          "questionIds": [
+            "lt16-q39"
+          ]
+        },
+        {
+          "start": 3784,
+          "end": 3809,
+          "quote": "active members of society",
+          "questionIds": [
+            "lt16-q40"
+          ]
+        }
+      ]
+    }
+  ]
+}

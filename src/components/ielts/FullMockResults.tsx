@@ -1,3 +1,4 @@
+import WritingMockResponse from '@/components/writing/WritingMockResponse'
 import { useCopy } from '@/i18n/interface'
 import UiText from '@/components/common/UiText'
 import { useCallback, useEffect, useRef, useState } from 'react'
@@ -91,7 +92,7 @@ export default function FullMockResults({ mock, results, onBack, onReview, onReg
       {selected && section && saved && <section ref={detailRef} tabIndex={-1} aria-labelledby="full-mock-section-title" id="full-mock-result-detail" className="full-mock-result-detail" key={selected}>
         <header><div><p className="full-mock-results-eyebrow"><UiText text={"SECTION RESULT"} /></p><h2 id="full-mock-section-title">{section.title} <span>{pending ? <UiText text={"Assessment pending"} /> : saved.band.toFixed(1)}</span></h2></div>{objective && saved.result && <button type="button" className="mock-run-review" onClick={() => onReview(section)}><UiText text={"Review answers"} /> <ArrowUpRight size={16} /></button>}<button type="button" className="full-mock-result-close" onClick={closeSection} aria-label={uiCopy("Close section review")}><X size={18} /></button></header>
         {saved.result && <div className="full-mock-result-stats"><div><strong>{saved.result.correctAnswers}<small> / {saved.result.totalQuestions}</small></strong><span><UiText text={"Correct answers"} /></span></div><div><strong>{Math.round(saved.result.correctAnswers / Math.max(1, saved.result.totalQuestions) * 100)}<small>%</small></strong><span><UiText text={"Accuracy"} /></span></div><div><strong>{Math.round(saved.result.timeSpent / 60)}<small> <UiText text={"min"} /></small></strong><span><UiText text={"Time used"} /></span></div></div>}
-        {saved.summary && <p className="mock-run-summary">{saved.summary}</p>}
+        {selected !== 'writing' && saved.summary && <p className="mock-run-summary">{saved.summary}</p>}
         <div className="mock-run-section-review">
           {selected === 'speaking' && saved.speaking ? <SpeakingResult evaluation={saved.speaking.evaluation} transcript={saved.speaking.transcript} modeLabel={section.title} reviewMode embedded hideVocabularyReview autoImprove={!readOnly} onRetry={() => {}} onExit={onBack} onImprovedAnswers={improvedAnswers => {
             if (readOnly) return
@@ -104,7 +105,7 @@ export default function FullMockResults({ mock, results, onBack, onReview, onReg
               const index = answerIndex++
               return { ...item, improvedVersion: improvedAnswers.find(answer => answer.answerIndex === index && answer.original === item.response)?.improved }
             }) })
-          }} /> : !!saved.review?.length && <details open><summary><UiText text={"Your responses and feedback"} /></summary><div className="mock-run-responses">{saved.review.map((item, index) => <div key={index}><h4><UiText text={item.label} /></h4><p>{item.response || <UiText text={"No response recorded."} />}</p>{item.feedback && <p className="mock-run-feedback">{item.feedback}</p>}{(selected === 'writing' || (selected === 'speaking' && item.label === 'Your answer')) && item.response.trim() && <ImprovedResponse text={item.improvedVersion} speakingAnswer={selected === 'speaking' ? item.response : undefined} onImproved={improvedVersion => {
+          }} /> : selected === 'writing' ? saved.review?.map((item, index) => <WritingMockResponse key={index} item={item} testId={saved.testId} completedAt={saved.completedAt} />) : !!saved.review?.length && <details open><summary><UiText text={"Your responses and feedback"} /></summary><div className="mock-run-responses">{saved.review.map((item, index) => <div key={index}><h4><UiText text={item.label} /></h4><p>{item.response || <UiText text={"No response recorded."} />}</p>{item.feedback && <p className="mock-run-feedback">{item.feedback}</p>}{(selected === 'speaking' && item.label === 'Your answer') && item.response.trim() && <ImprovedResponse text={item.improvedVersion} speakingAnswer={selected === 'speaking' ? item.response : undefined} onImproved={improvedVersion => {
             if (readOnly) return
             const current = getFullMockResults(mock.id)[selected]
             if (!current || current.completedAt !== saved.completedAt) return

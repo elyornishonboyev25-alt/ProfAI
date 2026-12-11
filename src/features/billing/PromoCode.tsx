@@ -106,7 +106,7 @@ export default function PromoCode({ wheel, onRedeemed }: { wheel: WheelDiscountS
         <h3>{text('Spin for up to 50% off', '50% gacha chegirma yuting', 'Выиграйте скидку до 50%')}</h3>
         <p>{wheel.spun && !discount
           ? wheel.used ? text('You have already used your wheel discount.', 'Baraban chegirmangizdan foydalangansiz.', 'Вы уже использовали скидку с колеса.') : text(`Your ${wheel.lastPercent ?? ''}% discount has expired. Everyone can spin once.`, `${wheel.lastPercent ?? ''}% chegirmangiz muddati tugagan. Har kim bir marta aylantiradi.`, `Ваша скидка ${wheel.lastPercent ?? ''}% истекла. Крутить можно один раз.`)
-          : text('Join our Telegram channel and spin the wheel once. 5% to 50% off any plan.', 'Telegram kanalimizga obuna bo‘ling va barabanni bir marta aylantiring. Har qanday tarifga 5% dan 50% gacha.', 'Подпишитесь на наш Telegram-канал и крутите колесо один раз. От 5% до 50% на любой тариф.')}</p>
+          : text('Open our Telegram bot and spin once for 5% to 50% off. Teachers can apply one spin to their whole class invoice.', 'Telegram botimizda bir marta aylantirib, 5% dan 50% gacha chegirma oling. Ustoz bitta spinner natijasini butun class hisobiga qo‘llaydi.', 'Откройте Telegram-бот и крутите один раз: скидка от 5% до 50%. Преподаватель применяет один результат ко всему счёту класса.')}</p>
         <ol className="promo-mini-steps">
           <li>{text('Open the bot', 'Botni oching', 'Откройте бота')}</li>
           <li>{text('Join @IvyGoo', '@IvyGoo’ga obuna bo‘ling', 'Подпишитесь на @IvyGoo')}</li>

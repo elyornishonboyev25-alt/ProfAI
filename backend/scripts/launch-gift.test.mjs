@@ -5,6 +5,9 @@ process.env.DATABASE_URL = 'postgresql://fixture:fixture@127.0.0.1:1/launch_gift
 process.env.ACCESS_TOKEN_SECRET = 'launch-gift-test-access-secret-only'
 process.env.REFRESH_TOKEN_SECRET = 'launch-gift-test-refresh-secret-only'
 const { prisma } = await import('../dist/lib/prisma.js')
+prisma.botEnrollment.findMany = async () => []
+prisma.botEnrollment.updateMany = async () => ({ count: 0 })
+prisma.botClass.findMany = async () => []
 const { launchGiftStats, launchGiftFor, claimLaunchGift } = await import('../dist/services/launchGift.service.js')
 const { accountOverview } = await import('../dist/services/billing.service.js')
 
@@ -19,6 +22,7 @@ function reset(t, count = 75) {
   }))
 }
 const tx = {
+  botEnrollment: { findMany: async () => [] },
   $queryRaw: async () => [],
   user: {
     findUnique: async () => ({ referralCode: 'FRIENDCODE' }),

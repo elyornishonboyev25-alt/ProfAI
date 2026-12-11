@@ -1,3 +1,4 @@
+import WritingMockResponse from '@/components/writing/WritingMockResponse'
 import FullMockResults from '@/components/ielts/FullMockResults'
 import FullMockDialog from '@/components/ielts/FullMockDialog'
 import UiText from '@/components/common/UiText'
@@ -377,15 +378,15 @@ function MockIELTSRunContent() {
                 </div>
                 {feedbackOpen && saved && (
                   <div className="mrp-feedback mock-run-section-review">
-                    {saved.summary && <p className="mock-run-summary">{saved.summary}</p>}
+                    {section.key !== 'writing' && saved.summary && <p className="mock-run-summary">{saved.summary}</p>}
                     <div className="mock-run-responses">
                       {saved.review!.map((item, responseIndex) => (
-                        <div key={responseIndex}>
+                        <div key={responseIndex}>{section.key === 'writing' ? <WritingMockResponse item={item} testId={saved.testId} completedAt={saved.completedAt} /> : <>
                           <h4><UiText text={item.label} /></h4>
                           <p>{item.response || text('No response recorded.', 'Javob yozilmagan.', 'Ответ не записан.')}</p>
                           {item.feedback && <p className="mock-run-feedback">{item.feedback}</p>}
-                          {(section.key === 'writing' || (section.key === 'speaking' && item.label === 'Your answer')) && item.response.trim() ? <ImprovedResponse text={item.improvedVersion} /> : null}
-                        </div>
+                          {(section.key === 'speaking' && item.label === 'Your answer') && item.response.trim() ? <ImprovedResponse text={item.improvedVersion} /> : null}
+                        </>}</div>
                       ))}
                     </div>
                   </div>

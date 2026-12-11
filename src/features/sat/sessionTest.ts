@@ -1,5 +1,6 @@
 import { readActiveTestPaper } from '@/utils/activeTestPaper'
 import { loadSATAttempt } from './attemptStorage'
+import { refreshDecemberSATPresentation } from './december2026'
 import { getSATReviewTests, getSATSectionTest, type SATTestDefinition } from './catalog'
 
 function sameSection(test: SATTestDefinition, section?: string | null) {
@@ -18,7 +19,9 @@ export function getSATSessionTest(mockId: string | number, section?: string | nu
   }).sort((a, b) => b.at - a.at)[0]?.test : undefined
   const selected = explicit ?? active ?? current
   const paper = readActiveTestPaper<SATTestDefinition>(`profai:sat:${selected.id}:attempt:v1`)
-  return paper?.id === selected.id ? paper : selected
+  // Keep saved questions and timing while using the collection's current display name.
+  return paper?.id === selected.id ? selected.collection
+    ? refreshDecemberSATPresentation({ ...paper, title: selected.title }) : paper : selected
 }
 
 export function satRunSearch(test: SATTestDefinition, section?: string | null, diagnostic = false) {

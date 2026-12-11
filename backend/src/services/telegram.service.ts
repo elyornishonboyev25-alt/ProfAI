@@ -1,17 +1,16 @@
 import crypto from 'node:crypto'
 import { env } from '../config/env.js'
 import { prisma } from '../lib/prisma.js'
-import { getLearningStreakSnapshot } from './activityStreak.service.js'
 import { ensureReferralCode, normalizeReferralCode, qualifyInvitee, referralSummary, settleReferrals, FRIEND_DAYS, INVITEE_BONUS_DAYS, REFERRAL_TIERS, type TierPayout } from './referral.service.js'
-import { call, chatLang, ensureSubscribed, escapeHtml, isChannelMember, miniAppUrl, send, setChatLang, siteUrl, telegramEnabled, wheelUrl, type Keyboard, type TgUser } from './telegramApi.js'
-import { handleGroupCallback, handleGroupText, joinGroups, showGroup } from './telegramGroups.js'
+import { call, chatLang, isChannelMember, miniAppUrl, send, setChatLang, siteUrl, telegramEnabled, wheelUrl, type Keyboard, type TgUser } from './telegramApi.js'
+import { botErrorMessage, handleClassCallback, handleClassText, showBotClass, showBotHome, showInvoice, showOrder, startClassJoin } from './botClassroomBot.js'
+import { retryBotOrderNotifications } from './botOrders.service.js'
+import { botLabels, botText } from './botClassroomText.js'
 import { LANGS, tr, type Lang } from './telegramI18n.js'
 import { isSpinUsable, spinFor } from './wheel.service.js'
-import { wordOfDay } from './telegramWords.js'
 
 export { telegramEnabled } from './telegramApi.js'
 
-const TIME_ZONE = 'Asia/Tashkent'
 const LINK_CODE_TTL_MS = 15 * 60_000
 
 type TgMessage = { chat: { id: number; type: string }; from?: TgUser; text?: string }
@@ -29,8 +28,6 @@ async function deliver(userId: string, chatId: string, text: string, keyboard?: 
   }
 }
 
-const tashkentDay = (date: Date) => new Intl.DateTimeFormat('en-CA', { timeZone: TIME_ZONE }).format(date)
-const tashkentHour = (date: Date) => Number(new Intl.DateTimeFormat('en-GB', { timeZone: TIME_ZONE, hour: '2-digit', hourCycle: 'h23' }).format(date))
 const timeLeft = (date: Date, lang: Lang) => {
   const minutes = Math.max(0, Math.ceil((date.getTime() - Date.now()) / 60_000))
   return minutes >= 120 ? tr(lang).hours(Math.round(minutes / 60)) : tr(lang).minutes(minutes)
@@ -87,7 +84,7 @@ async function linkAccount(message: TgMessage, rawCode: string, lang: Lang, anno
   }
   await prisma.$transaction([
     prisma.telegramLink.deleteMany({ where: { OR: [{ userId: record.userId }, { chatId }] } }),
-    prisma.telegramLink.create({ data: { userId: record.userId, chatId, username: message.from?.username ?? null } }),
+    prisma.telegramLink.create({ data: { userId: record.userId, chatId, username: message.from?.username ?? null, dailyWord: false, streakAlert: false } }),
     prisma.telegramLinkCode.delete({ where: { code } }),
   ])
   // A spin made in the bot before linking now belongs to this account.
@@ -98,10 +95,9 @@ async function linkAccount(message: TgMessage, rawCode: string, lang: Lang, anno
   return record.userId
 }
 
-/** Channel members get the discount wheel and group buying; everyone else is asked to subscribe first. */
+/** Signed Telegram identities can use the wheel without a channel subscription. */
 async function sendDiscountMenu(chatId: string, user: TgUser, lang: Lang) {
   const t = tr(lang)
-  if (!(await ensureSubscribed(chatId, user.id, 'sub:check', t.reasonDiscount, lang))) return
   const link = await prisma.telegramLink.findUnique({ where: { chatId }, select: { userId: true } })
   if (link) await qualifyReferral(link.userId, user.id, true).catch(() => undefined)
   const spin = await spinFor(String(user.id))
@@ -116,22 +112,9 @@ async function sendDiscountMenu(chatId: string, user: TgUser, lang: Lang) {
   } else {
     status = spin.usedAt ? t.usedDiscount(spin.percent) : t.expiredDiscount(spin.percent)
   }
-  keyboard.push([{ text: t.btnGroup, callback_data: 'grp:start' }])
+  keyboard.push([{ text: botLabels(lang).classes, callback_data: 'c:list' }])
   if (!link) keyboard.push([{ text: t.btnLinkAccount, url: `${siteUrl()}/premium` }])
   await send(chatId, `${t.subscriberHeader}\n\n${status}${link ? '' : `\n\n${t.linkHint}`}`, keyboard)
-}
-
-function wordMessage(lang: Lang) {
-  const t = tr(lang)
-  const item = wordOfDay()
-  const meaning = lang === 'uz' ? item.uz : lang === 'ru' ? item.ru : item.en
-  return `${t.wordHeader}\n\n<b>${escapeHtml(item.word)}</b> <i>(${item.type})</i>\n${escapeHtml(meaning)}\n\n<i>${escapeHtml(item.example)}</i>`
-}
-
-async function streakText(userId: string) {
-  const snapshot = await getLearningStreakSnapshot(prisma, userId, TIME_ZONE)
-  const today = snapshot.lastLearningAt ? tashkentDay(snapshot.lastLearningAt) === tashkentDay(new Date()) : false
-  return { snapshot, today }
 }
 
 const languageKeyboard = (): Keyboard => [LANGS.map(code => ({ text: tr(code).languageName, callback_data: `lang:${code}` }))]
@@ -142,58 +125,42 @@ async function handleCommand(message: TgMessage) {
   const lang = await chatLang(chatId, user)
   const t = tr(lang)
   const text = (message.text ?? '').trim()
-  if (user && !text.startsWith('/') && await handleGroupText(chatId, user, text, lang)) return
+  if (user && await handleClassText(chatId, user, text, lang)) return
   const [rawCommand, ...rest] = text.split(/\s+/)
   const command = rawCommand.toLowerCase().replace(/@.*$/, '')
   const argument = rest.join(' ')
   const link = await prisma.telegramLink.findUnique({ where: { chatId }, select: { userId: true } })
 
   if (command === '/start') {
+    if (argument === 'personal' && user) return handleClassText(chatId, user, '/premium', lang)
     if (argument.startsWith('link_')) { await linkAccount(message, argument.slice(5), lang); return }
     if (argument.startsWith('promo_')) {
       const userId = await linkAccount(message, argument.slice(6), lang, false)
       if (userId && user) await sendDiscountMenu(chatId, user, lang)
       return
     }
-    if (user && await joinGroups(chatId, user, lang, argument.startsWith('grp_'))) return
+    if (argument.startsWith('cls_')) return startClassJoin(chatId, argument.slice(4), lang)
+    if (argument.startsWith('clsview_')) return showBotClass(chatId, argument.slice(8), lang)
+    if (argument.startsWith('bill_')) return showInvoice(chatId, argument.slice(5), lang)
+    if (argument.startsWith('order_')) return showOrder(chatId, argument.slice(6), lang)
     if ((argument === 'promo' || argument === 'spin') && user) return sendDiscountMenu(chatId, user, lang)
-    const referral = argument.startsWith('ref_') ? normalizeReferralCode(argument.slice(4)) : ''
-    const url = referral ? inviteLink(referral) : `${siteUrl()}/register`
-    const intro = referral ? t.introReferral(INVITEE_BONUS_DAYS) : t.introDefault
-    return send(chatId, `${intro}\n\n${t.startBody}`,
-      [[{ text: t.btnGetDiscount, callback_data: 'sub:check' }], [referral ? { text: t.btnRegister, url } : { text: t.btnOpenSite, web_app: { url: miniAppUrl() } }]])
+    if (argument.startsWith('ref_')) {
+      const code = normalizeReferralCode(argument.slice(4))
+      if (code) await send(chatId, t.introReferral(INVITEE_BONUS_DAYS), [[{ text: t.btnRegister, url: inviteLink(code) }]])
+    }
+    return showBotHome(chatId, lang)
   }
   if (command === '/app') return send(chatId, t.btnOpenSite, [[{ text: t.btnOpenSite, web_app: { url: miniAppUrl() } }]])
-  if (command === '/help') return send(chatId, t.help)
+  if (command === '/help') return showBotHome(chatId, lang)
   if (command === '/language' || command === '/lang') return send(chatId, t.chooseLanguage, languageKeyboard())
   if ((command === '/spin' || command === '/promo') && user) return sendDiscountMenu(chatId, user, lang)
-  if (command === '/group' && user) {
-    if (!(await ensureSubscribed(chatId, user.id, 'grp:start', t.reasonGroup, lang))) return
-    return showGroup(chatId, user, lang)
-  }
-  if (command === '/word') return send(chatId, wordMessage(lang), [[{ text: t.btnVocabulary, web_app: { url: miniAppUrl('/vocabulary') } }]])
-  if (command === '/free') {
-    return send(chatId, t.freePlan, [
-      [{ text: 'IELTS', web_app: { url: miniAppUrl('/ielts') } }, { text: 'SAT', web_app: { url: miniAppUrl('/sat') } }],
-      [{ text: t.btnVocabularyShort, web_app: { url: miniAppUrl('/vocabulary') } }, { text: t.btnArticles, web_app: { url: miniAppUrl('/articles') } }],
-      [{ text: t.btnPlans, url: `${siteUrl()}/premium` }],
-    ])
-  }
-
   if (!link) {
     if (['/streak', '/invite', '/rewards', '/mute', '/unmute', '/unlink'].includes(command)) {
       return send(chatId, t.needLink, [[{ text: t.btnOpenAccount, url: `${siteUrl()}/account` }]])
     }
-    return send(chatId, t.commandsList)
+    return showBotHome(chatId, lang)
   }
 
-  if (command === '/streak') {
-    const { snapshot, today } = await streakText(link.userId)
-    const body = snapshot.currentStreak > 0
-      ? `${t.streakLine(snapshot.currentStreak, snapshot.longestStreak)}\n${today ? t.practicedToday : t.notPracticedToday}`
-      : t.noStreak
-    return send(chatId, body, [[{ text: t.btnPractice, web_app: { url: miniAppUrl() } }]])
-  }
   if (command === '/invite' || command === '/rewards') {
     await announcePayouts(await settleReferrals(link.userId).catch(() => []))
     const summary = await referralSummary(link.userId)
@@ -203,7 +170,7 @@ async function handleCommand(message: TgMessage) {
       [[{ text: t.btnShareFriend, url: `https://t.me/share/url?url=${encodeURIComponent(inviteLink(code))}&text=${encodeURIComponent(t.shareInviteText)}` }]])
   }
   if (command === '/mute' || command === '/unmute') {
-    const on = command === '/unmute'
+    const on = false
     await prisma.telegramLink.update({ where: { userId: link.userId }, data: { dailyWord: on, streakAlert: on } })
     return send(chatId, on ? t.unmuted : t.muted)
   }
@@ -211,23 +178,23 @@ async function handleCommand(message: TgMessage) {
     await prisma.telegramLink.delete({ where: { userId: link.userId } })
     return send(chatId, t.unlinked)
   }
-  return send(chatId, t.commandsList)
+  return showBotHome(chatId, lang)
 }
 
 async function handleCallback(query: TgCallback) {
   await call('answerCallbackQuery', { callback_query_id: query.id }).catch(() => undefined)
   const chatId = query.message?.chat.id
   const data = query.data ?? ''
-  if (!chatId) return
+  if (!chatId || String(chatId) !== String(query.from.id)) return
   if (data.startsWith('lang:')) {
     const chosen = data.slice(5) as Lang
     if (!LANGS.includes(chosen)) return
     await setChatLang(chatId, chosen)
-    return send(chatId, `${tr(chosen).languageSet}\n\n${tr(chosen).help}`)
+    return showBotHome(String(chatId), chosen)
   }
   const lang = await chatLang(chatId, query.from)
   if (data === 'sub:check' || data === 'promo_check') return sendDiscountMenu(String(chatId), query.from, lang)
-  if (data.startsWith('grp:')) return handleGroupCallback(String(chatId), query.from, data, lang)
+  if (data.startsWith('grp:') || data.startsWith('c:')) return handleClassCallback(String(chatId), query.from, data, lang)
 }
 
 export async function handleUpdate(update: TgUpdate) {
@@ -238,15 +205,19 @@ export async function handleUpdate(update: TgUpdate) {
     await handleCommand(message)
   } catch (error) {
     console.error('Telegram update failed:', error instanceof Error ? error.message : error)
+    const chatId = update.message?.chat.id ?? update.callback_query?.message?.chat.id
+    if (chatId && String(chatId) === String(update.message?.from?.id ?? update.callback_query?.from.id)) {
+      await botErrorMessage(String(chatId), error, await chatLang(chatId)).catch(() => undefined)
+    }
   }
 }
 
 /** Sends the wheel result to the winner's chat. */
-export async function announceSpin(telegramId: string, percent: number, expiresAt: Date) {
+export async function announceSpin(telegramId: string, percent: number, expiresAt: Date, classId?: string) {
   const lang = await chatLang(telegramId)
   const t = tr(lang)
-  await send(telegramId, `${percent === 50 ? t.jackpot : t.won(percent)}\n\n${t.wonWindow(timeLeft(expiresAt, lang))}`,
-    [[{ text: t.btnUseDiscount, url: `${siteUrl()}/premium` }], [{ text: t.btnGroupShort, callback_data: 'grp:start' }]]).catch(() => undefined)
+  await send(telegramId, `${percent === 50 ? t.jackpot : t.won(percent)}\n\n${t.wonWindow(timeLeft(expiresAt, lang))}\n\n${classId ? botText(lang, '👩‍🏫 Chegirma ustoz va barcha o‘quvchilarga qo‘llanadi. Hisobni ochib narxlarni tekshiring.', '👩‍🏫 Скидка действует для преподавателя и всех учеников. Откройте счёт и проверьте цены.', '👩‍🏫 The discount applies to the teacher and every student. Open the invoice to review the prices.') : botText(lang, '💎 Shaxsiy xaridni saytda qiling. Hisob → Telegram orqali shu Telegram hisobingizni ulang; amaldagi chegirma Premium narxiga avtomatik qo‘llanadi.', '💎 Оплатите личную покупку на сайте. Подключите этот Telegram через Аккаунт → Telegram; действующая скидка применится к цене Premium.', '💎 Complete your personal purchase on the website. Connect this Telegram through Account → Telegram; your valid discount applies to the Premium price.')}`,
+    classId ? [[{ text: botText(lang, '🧾 Chegirmali hisobni ko‘rish', '🧾 Счёт со скидкой', '🧾 View discounted invoice'), callback_data: `c:invoice:${classId}` }]] : [[{ text: botText(lang, '💎 Saytda chegirma bilan olish', '💎 Купить со скидкой на сайте', '💎 Buy with discount on the website'), url: `${siteUrl()}/premium` }]]).catch(() => undefined)
 }
 
 /** Language the Mini App should use for this Telegram user, if the bot already knows it. */
@@ -257,72 +228,57 @@ export async function knownChatLang(telegramId: string): Promise<Lang | null> {
 
 const sleep = (ms: number) => new Promise(resolve => setTimeout(resolve, ms))
 
-async function runDailyJobs() {
-  const now = new Date()
-  const hour = tashkentHour(now)
-  const today = tashkentDay(now)
-  const startOfToday = new Date(`${today}T00:00:00+05:00`)
-
-  if (hour >= 9 && hour < 20) {
-    const due = await prisma.telegramLink.findMany({ where: { dailyWord: true, OR: [{ lastWordAt: null }, { lastWordAt: { lt: startOfToday } }] }, take: 200 })
-    for (const link of due) {
-      const claimed = await prisma.telegramLink.updateMany({ where: { userId: link.userId, OR: [{ lastWordAt: null }, { lastWordAt: { lt: startOfToday } }] }, data: { lastWordAt: now } })
-      if (!claimed.count) continue
-      const lang = await chatLang(link.chatId)
-      await deliver(link.userId, link.chatId, wordMessage(lang), [[{ text: tr(lang).btnVocabulary, web_app: { url: miniAppUrl('/vocabulary') } }]])
-      await sleep(60)
-    }
-  }
-  if (hour >= 20) {
-    const due = await prisma.telegramLink.findMany({ where: { streakAlert: true, OR: [{ lastAlertAt: null }, { lastAlertAt: { lt: startOfToday } }] }, take: 200 })
-    for (const link of due) {
-      const claimed = await prisma.telegramLink.updateMany({ where: { userId: link.userId, OR: [{ lastAlertAt: null }, { lastAlertAt: { lt: startOfToday } }] }, data: { lastAlertAt: now } })
-      if (!claimed.count) continue
-      const { snapshot, today: practisedToday } = await streakText(link.userId)
-      if (snapshot.currentStreak > 0 && !practisedToday) {
-        const t = tr(await chatLang(link.chatId))
-        await deliver(link.userId, link.chatId, t.streakAlert(snapshot.currentStreak), [[{ text: t.btnPracticeNow, web_app: { url: miniAppUrl() } }]])
-        await sleep(60)
-      }
-    }
-  }
-}
-
 /** Command menu and bot profile texts in every language; English is Telegram's fallback for other languages. */
 async function publishBotProfile() {
   for (const lang of LANGS) {
     const t = tr(lang)
     const scope = lang === 'en' ? {} : { language_code: lang }
-    const commands: Array<{ command: string; description: string }> = (['spin', 'group', 'invite', 'rewards', 'word', 'streak', 'language', 'help'] as const)
-      .map(command => ({ command, description: t.commands[command] }))
-    commands.unshift({ command: 'app', description: t.btnOpenSite })
+    const labels = botLabels(lang)
+    const commands = [{ command: 'class', description: labels.create }, { command: 'classes', description: labels.classes }, { command: 'spin', description: labels.spin }, { command: 'premium', description: labels.premium }, { command: 'language', description: t.commands.language }, { command: 'help', description: t.commands.help }]
     await call('setMyCommands', { commands, ...scope }).catch(() => undefined)
-    await call('setMyDescription', { description: t.description, ...scope }).catch(() => undefined)
-    await call('setMyShortDescription', { short_description: t.shortDescription, ...scope }).catch(() => undefined)
+    await call('setMyDescription', { description: botText(lang, '🏫 Avval Gmail’ingizni tasdiqlang, keyin sinf yarating va o‘quvchilarni qo‘shing. 🎡 Xohlasangiz, hamma uchun bitta chegirma oling. 🧾 Narxlarni so‘mda tekshirib, bitta to‘lov qiling. 💎 Shaxsiy Premium ham mavjud.', '🏫 Подтвердите Gmail, создайте класс и добавьте учеников. 🎡 По желанию получите одну скидку для всех. 🧾 Проверьте цены в сумах и оплатите одним платежом. 💎 Доступен личный Premium.', '🏫 Verify Gmail, create a class and add students. 🎡 Optionally get one discount for everyone. 🧾 Review prices in UZS and pay together. 💎 Personal Premium is also available.'), ...scope }).catch(() => undefined)
+    await call('setMyShortDescription', { short_description: botText(lang, '🏫 Sinflar · 🎡 Umumiy chegirma · 💎 Premium', '🏫 Классы · 🎡 Общая скидка · 💎 Premium', '🏫 Classes · 🎡 Shared discount · 💎 Premium'), ...scope }).catch(() => undefined)
   }
   // Open the full mobile workspace. The discount wheel remains available via /spin.
-  await call('setChatMenuButton', { menu_button: { type: 'web_app', text: 'IvyGoo', web_app: { url: miniAppUrl() } } }).catch(() => undefined)
+  await call('setChatMenuButton', { menu_button: { type: 'commands' } }).catch(() => undefined)
 }
 
 let started = false
+export const botRuntime = { ready: false, mode: 'disabled', error: null as string | null }
+let retryScheduled = false
 
 export async function startTelegramBot() {
   if (started || !telegramEnabled()) return
   started = true
-  await publishBotProfile()
-
-  if (env.TELEGRAM_WEBHOOK_URL.trim()) {
-    await call('setWebhook', { url: env.TELEGRAM_WEBHOOK_URL.trim(), allowed_updates: ['message', 'callback_query'], ...(env.TELEGRAM_WEBHOOK_SECRET ? { secret_token: env.TELEGRAM_WEBHOOK_SECRET } : {}) })
-    console.log('Telegram bot: webhook mode')
-  } else {
-    await call('deleteWebhook', {}).catch(() => undefined)
-    void poll()
-    console.log('Telegram bot: long polling mode')
+  try {
+    const identity = await call<{ username: string }>('getMe', {})
+    if (!identity || identity.username.toLowerCase() !== env.TELEGRAM_BOT_USERNAME.toLowerCase()) throw new Error('BOT_USERNAME_MISMATCH')
+    if (env.TELEGRAM_WEBHOOK_URL.trim()) {
+      if (!env.TELEGRAM_WEBHOOK_SECRET.trim()) throw new Error('WEBHOOK_SECRET_REQUIRED')
+      await call('setWebhook', { url: env.TELEGRAM_WEBHOOK_URL.trim(), allowed_updates: ['message', 'callback_query'], secret_token: env.TELEGRAM_WEBHOOK_SECRET })
+      botRuntime.mode = 'webhook'
+    } else {
+      await call('deleteWebhook', {})
+      void poll()
+      botRuntime.mode = 'polling'
+    }
+    botRuntime.ready = true
+    botRuntime.error = null
+    console.log('Telegram bot: @' + identity.username + ', ' + botRuntime.mode + ' mode')
+    await publishBotProfile()
+    const tick = () => { void retryBotOrderNotifications().catch(() => undefined) }
+    setTimeout(tick, 15000).unref()
+    setInterval(tick, 5 * 60000).unref()
+  } catch (error) {
+    started = false
+    botRuntime.ready = false
+    botRuntime.error = error instanceof Error ? error.message : 'START_FAILED'
+    if (!retryScheduled) {
+      retryScheduled = true
+      setTimeout(() => { retryScheduled = false; void startTelegramBot().catch(() => undefined) }, 30000).unref()
+    }
+    throw error
   }
-
-  const tick = () => { void runDailyJobs().catch(error => console.error('Telegram jobs failed:', error instanceof Error ? error.message : error)) }
-  setTimeout(tick, 15_000).unref()
-  setInterval(tick, 5 * 60_000).unref()
 }
 
 async function poll() {

@@ -216,7 +216,12 @@ export const evaluateReadingAnswers = (
             ? question.correctAnswer.join(' / ')
             : question.correctAnswer
           const checked = checkAnswer(
-            userAnswer as string | number | string[] | undefined,
+            // These two museum questions used YES/NO controls before their
+            // original TRUE/FALSE format was restored. Preserve earned marks
+            // in saved attempts without changing the submitted answer text.
+            question.type === 'true-false-not-given' && ['day3-q39', 'day3-q40'].includes(question.id) && typeof userAnswer === 'string'
+              ? ({ YES: 'TRUE', NO: 'FALSE' }[userAnswer.trim().toUpperCase()] ?? userAnswer)
+              : userAnswer as string | number | string[] | undefined,
             answerKey,
             question.options,
             question.strictAnswerMatch ?? isTextCompletion,

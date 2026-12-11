@@ -47,6 +47,12 @@ export const assistantRequestSchema = assistantContextSchema.extend({
 export type AssistantRequest = z.infer<typeof assistantRequestSchema>
 export type AssistantContext = z.infer<typeof assistantContextSchema>
 
+/** Keep Live conversation independent of the browser's active test. */
+export function independentVoiceContext<T extends AssistantContext>(context: T) {
+  const { studyReference: _reference, studyProgress: _progress, writingDraft: _draft, ...conversation } = context
+  return conversation
+}
+
 const routes = [
   '/dashboard', '/ielts', '/ielts/reading/tests', '/ielts/listening/tests', '/ielts/writing/tests', '/ielts/speaking/tests',
   '/sat', '/sat/calculator', '/vocabulary', '/articles', '/speaking-lab', '/shadowing-lab', '/writing-lab', '/podcast',

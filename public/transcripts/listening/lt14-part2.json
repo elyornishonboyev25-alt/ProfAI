@@ -1,0 +1,139 @@
+{
+  "sectionId": "lt14-part2",
+  "title": "Hospitality Scholarships in Scotland",
+  "audioUrl": "/audio/ielts-listening/listening-full-test-14.mp3",
+  "audioSha256": "1477a38c2688f98884f47d04f756f16708eddcfcaf822fae9ffbb1852e94c572",
+  "source": {
+    "label": "IELTS Vol 4 · Test 9 · main speech and individual speaker turns checked against the original recording",
+    "url": "https://engnovate.com/ielts-listening-tests/ielts-vol-4-academic-listening-test-9/"
+  },
+  "status": "verified",
+  "turns": [
+    {
+      "speaker": "Marie Cooper",
+      "text": "Hi, my name's Marie Cooper, and I'm here to tell you about the scholarships offered by the hospitality industry in Scotland. The scholarship scheme supports people currently working in hotels, resorts and tourist attractions. Each year, 100 people are selected to go and work in some of the leading hospitality organisations in the world.\n\nThis time last year, I was wondering whether to apply for a scholarship and not sure if I had enough experience to be successful. I needn't have worried. The scholarship is open to people of all ages, working full time in the industry. The only stipulation is that you need to have worked for three years in hospitality, not necessarily for the same organisation. Of course, they're looking for ambitious people who want to get on, but who haven't had the chance to work in management or studied at college. So there are no minimum qualifications required, and you're just as likely to be offered a scholarship if you work for a large fancy hotel in Edinburgh, or a small family hotel in the Highlands.\n\nAs we all know, Scotland is famous for its fishing, golf, coastline and unspoilt countryside, which is why it's always been a popular destination for tourists from all over the world. Something like 10% of people in Scotland depend on the Scottish hospitality industry for their income. So it's vital that it continues to attract large numbers of visitors each year. The scholarships are a way of maintaining Scotland's reputation as a quality destination, so that visitors to Scotland continue to have a very positive experience.\n\nI currently work at the Rock Hotel in Perth as a trainee manager, but I joined as a receptionist five years ago. At the time I was looking for work that fitted in with a young family, and I was lucky to get the perfect job for me, where I could take time off during the school holidays. I realised soon after I started that I loved working with people and enjoyed working in a hotel environment.\n\nLast year, I was lucky enough to be a scholarship winner. The application process was actually quite simple. I was worried I'd have to give a presentation in front of loads of people, but you just have to produce a report on your current place of employment, saying how you think you could make a difference there. My manager at the Rock Hotel was very supportive and gave me time off to do the writing and the research.\n\nThen all the winners were invited to an award ceremony. They were mostly working in different sorts of hotels, although a few were working at tourist attractions and one was involved in the Edinburgh Festival. I'd expected I'd be one of the youngest, but at least half the people were younger than me. All the people I met couldn't believe their luck that they'd been successful, as it's not unusual to fail the first time.\n\nI was sent to the Florida Beach Hotel. Here, the emphasis is on customer service, making sure that staff are trained to give customers a really personal service, checking that guests are enjoying their stay. So they're encouraged to chat with them, even if their job is just clearing tables. Quite a different atmosphere to some hotels I know, where the emphasis is on efficiency, which can make the guests feel in the way.\n\nOne of the things we were encouraged to do while we were on our placements was to find out what people thought about visiting Scotland. That was quite interesting. Although everyone I spoke to knew a bit about Scotland, the majority had never considered a holiday there. And of the people who were thinking of visiting Scotland, they were really only interested in visiting Edinburgh and St Andrews.\n\nAnyway, on my return to the Rock Hotel, my manager asked me to introduce some improvements, and the first thing I did was to redraft our customer survey form to get guests' detailed opinions. This used to be given to customers at the end of their stay, when they're in a rush to leave. So I decided it would be better to email them to customers at home, so they have more time to complete them. It's another way of staying in contact with them too.",
+      "evidence": [
+        {
+          "start": 622,
+          "end": 659,
+          "quote": "worked for three years in hospitality",
+          "questionIds": [
+            "lt14-q11"
+          ]
+        },
+        {
+          "start": 851,
+          "end": 895,
+          "quote": "there are no minimum qualifications required",
+          "questionIds": [
+            "lt14-q11"
+          ]
+        },
+        {
+          "start": 622,
+          "end": 659,
+          "quote": "worked for three years in hospitality",
+          "questionIds": [
+            "lt14-q12"
+          ]
+        },
+        {
+          "start": 851,
+          "end": 895,
+          "quote": "there are no minimum qualifications required",
+          "questionIds": [
+            "lt14-q12"
+          ]
+        },
+        {
+          "start": 1243,
+          "end": 1329,
+          "quote": "10% of people in Scotland depend on the Scottish hospitality industry for their income",
+          "questionIds": [
+            "lt14-q13"
+          ]
+        },
+        {
+          "start": 1453,
+          "end": 1499,
+          "quote": "Scotland's reputation as a quality destination",
+          "questionIds": [
+            "lt14-q13"
+          ]
+        },
+        {
+          "start": 1243,
+          "end": 1329,
+          "quote": "10% of people in Scotland depend on the Scottish hospitality industry for their income",
+          "questionIds": [
+            "lt14-q14"
+          ]
+        },
+        {
+          "start": 1453,
+          "end": 1499,
+          "quote": "Scotland's reputation as a quality destination",
+          "questionIds": [
+            "lt14-q14"
+          ]
+        },
+        {
+          "start": 1719,
+          "end": 1758,
+          "quote": "work that fitted in with a young family",
+          "questionIds": [
+            "lt14-q15"
+          ]
+        },
+        {
+          "start": 2178,
+          "end": 2230,
+          "quote": "produce a report on your current place of employment",
+          "questionIds": [
+            "lt14-q16"
+          ]
+        },
+        {
+          "start": 2650,
+          "end": 2695,
+          "quote": "at least half the people were younger than me",
+          "questionIds": [
+            "lt14-q17"
+          ]
+        },
+        {
+          "start": 3031,
+          "end": 3110,
+          "quote": "they're encouraged to chat with them, even if their job is just clearing tables",
+          "questionIds": [
+            "lt14-q18"
+          ]
+        },
+        {
+          "start": 3591,
+          "end": 3643,
+          "quote": "only interested in visiting Edinburgh and St Andrews",
+          "questionIds": [
+            "lt14-q19"
+          ]
+        },
+        {
+          "start": 3771,
+          "end": 3836,
+          "quote": "redraft our customer survey form to get guests' detailed opinions",
+          "questionIds": [
+            "lt14-q20"
+          ]
+        },
+        {
+          "start": 4003,
+          "end": 4039,
+          "quote": "they have more time to complete them",
+          "questionIds": [
+            "lt14-q20"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -8,6 +8,7 @@ import {
   resolveSATModules,
 } from './practiceTest4'
 import { ADAPTIVE_SAT_TESTS } from './adaptiveCatalog'
+import { DECEMBER_SAT_TESTS, refreshDecemberSATPresentation } from './december2026'
 import { SAT_PAPER_17, SAT_PAPER_17_MODULES } from './paper17'
 import {
   SAT_DECEMBER_2025_INTL,
@@ -37,6 +38,7 @@ export type SATTestDefinition = {
   modules: SATModule[]
   badge: string
   difficulty: 'Easy' | 'Medium' | 'Hard'
+  collection?: 'december-prediction' | 'dsatuz-challenge'
   missingModuleIds?: readonly SATModuleId[]
 }
 
@@ -105,10 +107,11 @@ export const LEGACY_SAT_TEST_CATALOG: Record<number, SATTestDefinition> = {
   ...SAT_QUESTION_BANK_TESTS,
 }
 
-export const SAT_TEST_CATALOG = ADAPTIVE_SAT_TESTS
+export const SAT_TEST_CATALOG: Record<number, SATTestDefinition> = { ...ADAPTIVE_SAT_TESTS, ...DECEMBER_SAT_TESTS }
 
 export function resolveSATTest(test: SATTestDefinition, attempt: SATAttempt): SATTestDefinition {
-  return { ...test, modules: resolveSATModules(test.modules, attempt.answers, attempt.adaptiveRoutes) }
+  const current = refreshDecemberSATPresentation(test)
+  return { ...current, modules: resolveSATModules(current.modules, attempt.answers, attempt.adaptiveRoutes) }
 }
 
 /** All source questions, including undelivered branches, for the question bank. */

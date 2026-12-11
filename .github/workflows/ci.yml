@@ -63,6 +63,7 @@ jobs:
         run: |
           node scripts/test-listening-parts-ui.mjs scripts/tests/writing-submission-ui.tsx
           node scripts/test-listening-parts-ui.mjs scripts/tests/ielts-review-recovery-ui.tsx
+          node scripts/test-listening-parts-ui.mjs scripts/tests/writing-compact-ui.tsx
           node scripts/test-listening-parts-ui.mjs scripts/tests/ielts-review-improvements-ui.tsx
           node scripts/test-listening-parts-ui.mjs scripts/tests/coach-studio.tsx
           node scripts/test-listening-parts-ui.mjs scripts/tests/full-mock-flow-ui.tsx
@@ -107,7 +108,7 @@ jobs:
         working-directory: backend
 
       - name: Check durable Writing assessment jobs
-        run: node --test scripts/writing-assessment.test.mjs scripts/writing-submission.test.mjs
+        run: node --test scripts/writing-assessment.test.mjs scripts/writing-submission.test.mjs scripts/anthropic-writing.test.mjs scripts/vertex-writing.test.mjs scripts/ielts-assessment.test.mjs
         working-directory: backend
 
       - name: Check API deployment file copies and isolated runtime

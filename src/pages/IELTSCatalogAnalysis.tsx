@@ -1,4 +1,3 @@
-import { useState } from 'react'
 import { Navigate, useLocation, useNavigate, useParams } from 'react-router-dom'
 import { ArrowLeft, BarChart3 } from 'lucide-react'
 import WritingResultModal from '@/components/WritingResultModal'
@@ -21,7 +20,6 @@ export default function IELTSCatalogAnalysis() {
   const owner = useAuthStore(state => state.user?.id)
   const sessions = useSpeakingStore(state => state.sessions)
   useAccountDataRevision()
-  const [writingAttempt, setWritingAttempt] = useState<string | null>(null)
   const state = location.state as { returnTo?: string; testTitle?: string } | null
   const returnTo = state?.returnTo?.startsWith('/ielts/') ? state.returnTo : `/ielts/tests#${section}`
   const back = () => navigate(returnTo)
@@ -41,8 +39,7 @@ export default function IELTSCatalogAnalysis() {
   const writing = section === 'writing' ? getWritingAnalysisHistory(owner)
     .filter(entry => entry.testId === testId || entry.fullTest?.id === testId || taskIds.includes(entry.testId))
     .sort((a, b) => Date.parse(b.savedAt) - Date.parse(a.savedAt)) : []
-  const latestTasks = writing.filter((entry, index) => writing.findIndex(item => item.testId === entry.testId) === index)
-  const selectedWriting = latestTasks.find(entry => entry.attemptKey === writingAttempt) ?? latestTasks[0]
+  const selectedWriting = writing[0]
   const speaking = section === 'speaking' ? sessions.filter(entry => entry.userId === (owner ?? null)
     && (entry.testId === testId || (state?.testTitle && entry.modeLabel === state.testTitle)) && entry.evaluation)
     .sort((a, b) => Date.parse(b.date) - Date.parse(a.date))[0] : undefined
@@ -57,15 +54,10 @@ export default function IELTSCatalogAnalysis() {
   if (speaking?.evaluation) return <SpeakingResult testId={testId} evaluation={speaking.evaluation}
     transcript={speaking.transcript} modeLabel={speaking.modeLabel} reviewMode onRetry={back} onExit={back} />
 
+  if (selectedWriting) return <WritingResultModal entry={selectedWriting} onClose={back} />
   return <main className="mx-auto max-w-5xl px-5 py-8">
     <button type="button" className="mb-6 flex items-center gap-2" onClick={back}><ArrowLeft size={18} /><UiText text="Back to Test Library" /></button>
     <h1 className="mb-5 flex items-center gap-3 text-2xl font-bold"><BarChart3 /><UiText text="Analyze" /></h1>
-    {selectedWriting ? <>
-      <div className="flex flex-wrap gap-3">{latestTasks.map(entry => <button key={entry.attemptKey} type="button"
-        className="rounded-2xl border border-slate-200 bg-white/80 px-5 py-4 text-left" onClick={() => setWritingAttempt(entry.attemptKey)}>
-        <strong className="block">{entry.testTitle}</strong><UiText text="Band" /> {entry.overallBand.toFixed(1)}
-      </button>)}</div>
-      <WritingResultModal entry={selectedWriting} onClose={back} />
-    </> : <p><UiText text="No completed attempt yet." /></p>}
+    <p><UiText text="No completed attempt yet." /></p>
   </main>
 }

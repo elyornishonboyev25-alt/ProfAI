@@ -29,7 +29,7 @@ const assessment = {
 }
 const input = { userId: 'student-a', purpose: 'writing_evaluation', systemPrompt: 'Use public IELTS descriptors.', userMessage: essay, maxOutputTokens: 16384 }
 function message(text = JSON.stringify(assessment), extra = {}) {
-  return { model: 'claude-sonnet-5-5', stop_reason: 'end_turn', content: [{ type: 'thinking', thinking: 'Never display private reasoning.' }, { type: 'text', text }], usage: { input_tokens: 6000, output_tokens: 4000 }, ...extra }
+  return { model: 'claude-haiku-5-5', stop_reason: 'end_turn', content: [{ type: 'thinking', thinking: 'Never display private reasoning.' }, { type: 'text', text }], usage: { input_tokens: 6000, output_tokens: 4000 }, ...extra }
 }
 
 function setup(t) {
@@ -62,19 +62,19 @@ function setup(t) {
 }
 
 for (const taskType of ['task1', 'task2']) {
-  test(`${taskType}: one Sonnet response supplies band reasons and grounded inline corrections`, async t => {
+  test(`${taskType}: one Haiku response supplies band reasons and grounded inline corrections`, async t => {
     const usage = setup(t)
     let requests = 0
     t.mock.method(globalThis, 'fetch', async (url, options) => {
       requests++
-      assert.equal(String(url), 'https://aiplatform.googleapis.com/v1/projects/profai-writing-test/locations/global/publishers/anthropic/models/claude-sonnet-5-5:rawPredict')
+      assert.equal(String(url), 'https://aiplatform.googleapis.com/v1/projects/profai-writing-test/locations/global/publishers/anthropic/models/claude-haiku-5-5:rawPredict')
       assert.equal(options.headers.Authorization, 'Bearer fixture-server-token')
       const body = JSON.parse(options.body)
       assert.equal(body.anthropic_version, 'vertex-2023-10-16')
       assert.equal(body.stream, false)
       assert.equal(body.temperature, undefined)
       assert.deepEqual(body.thinking, { type: 'adaptive' })
-      assert.equal(body.output_config.effort, 'high')
+      assert.equal(body.output_config.effort, 'medium')
       assert.equal(body.output_config.format.type, 'json_schema')
       const schema = body.output_config.format.schema
       assert.equal(schema.type, 'object')
@@ -100,7 +100,7 @@ for (const taskType of ['task1', 'task2']) {
     assert.deepEqual(result.errors, assessment.errors)
     assert.equal(result.correctedAssessment, undefined)
     assert.equal(result.assessment.provider, 'vertex')
-    assert.equal(result.assessment.model, 'claude-sonnet-5-5')
+    assert.equal(result.assessment.model, 'claude-haiku-5-5')
     assert.equal(result.assessment.analysisVersion, 'compact-source-checked-v3')
     assert.equal(usage.length, 1)
     assert.equal(usage[0].inputTokens, 6000)
@@ -111,7 +111,7 @@ for (const taskType of ['task1', 'task2']) {
   })
 }
 
-test('chat and Speaking keep their existing Gemini routing when Writing uses Sonnet', async t => {
+test('chat and Speaking keep their existing Gemini routing when Writing uses Haiku', async t => {
   setup(t)
   let requests = 0
   t.mock.method(globalThis, 'fetch', async url => {
@@ -184,7 +184,7 @@ test('cancellation prevents paid inference and regional endpoints stay on Google
   let requests = 0
   t.mock.method(globalThis, 'fetch', async (url) => {
     requests++
-    assert.equal(String(url), 'https://aiplatform.eu.rep.googleapis.com/v1/projects/profai-writing-test/locations/eu/publishers/anthropic/models/claude-sonnet-5-5:rawPredict')
+    assert.equal(String(url), 'https://aiplatform.eu.rep.googleapis.com/v1/projects/profai-writing-test/locations/eu/publishers/anthropic/models/claude-haiku-5-5:rawPredict')
     return Response.json(message())
   })
   const controller = new AbortController()
@@ -192,7 +192,7 @@ test('cancellation prevents paid inference and regional endpoints stay on Google
   await assert.rejects(generateAiText({ ...input, signal: controller.signal }), { name: 'AbortError' })
   assert.equal(requests, 0)
   env.VERTEX_WRITING_LOCATION = 'eu'
-  assert.equal((await generateAiText(input)).model, 'claude-sonnet-5-5')
+  assert.equal((await generateAiText(input)).model, 'claude-haiku-5-5')
   assert.equal(requests, 1)
 })
 

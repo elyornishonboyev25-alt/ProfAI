@@ -1,6 +1,6 @@
 # Direct Claude API for IELTS Writing
 
-Writing can call Anthropic directly using `claude-sonnet-5-5`. No Google Cloud
+Writing can call Anthropic directly using `claude-haiku-5-5`. No Google Cloud
 project, Google billing account or AWS account is needed for this path.
 
 ## Activate the backend
@@ -25,9 +25,14 @@ jobs waiting for configuration; it does not grade them with a fallback.
 
 ## Behavior
 
+New Writing assessments use Claude Haiku 5.5 with medium effort to reduce cost.
+Existing Sonnet reports and completed checkpoints keep their original model metadata
+and are not automatically regraded. The job fingerprint includes the selected model,
+so a newly submitted Haiku assessment cannot reuse a Sonnet job.
+
 The server sends one successful generation request per essay to
 `https://api.anthropic.com/v1/messages`, with API version `2026-10-21`, adaptive
-thinking, high effort and structured JSON output. The compact response includes only original criterion bands, short exact-quote evidence and errors.
+thinking, medium effort and structured JSON output. The compact response includes only original criterion bands, short exact-quote evidence and errors.
 The model no longer generates full corrected essays, stronger versions, long score explanations,
 strengths or improvement lists. Maximum output is 8192 tokens (including provider reasoning),
 down from 16384. This is a ceiling, not a fixed charge; actual usage determines cost.
@@ -94,6 +99,6 @@ References:
 
 - [Messages API](https://platform.claude.com/docs/en/api/messages)
 - [API versioning](https://platform.claude.com/docs/en/api/versioning)
-- [Sonnet 5.5 migration](https://platform.claude.com/docs/en/models/sonnet-5-5/migration-guide)
+- [Haiku 5.5 migration](https://platform.claude.com/docs/en/models/haiku-5-5/migration-guide)
 - [Structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs)
 - [API billing](https://support.claude.com/en/articles/8977456-how-do-i-pay-for-my-claude-api-usage)

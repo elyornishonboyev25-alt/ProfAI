@@ -1,9 +1,9 @@
-# Sonnet 5.5 for IELTS Writing
+# Haiku 5.5 for IELTS Writing
 
-Writing can use `claude-sonnet-5-5` through Google Cloud Vertex AI. A successful
+Writing can use `claude-haiku-5-5` through Google Cloud Vertex AI. A successful
 assessment makes one model request per essay: the original criterion bands,
-evidence explaining each band, corrections, and a coaching rewrite all arrive
-together. There is no corrected-text grading pass or second potential band.
+short source-grounded evidence and minimal corrections arrive together.
+Full rewritten essays are not generated. There is no corrected-text grading pass or second potential band.
 Task 1 and Task 2 are separate essays; a full mock assesses each once.
 
 For direct Anthropic access without Google Cloud billing, use
@@ -24,7 +24,7 @@ exact duplicate submissions within that configuration reuse the same job.
 1. Create or select a project and link an active, paid Cloud Billing account.
    Partner-model usage is billed separately from the standard welcome credit.
 2. Enable `aiplatform.googleapis.com`.
-3. In Model Garden, open **Claude Sonnet 5.5**, accept its terms and enable it
+3. In Model Garden, open **Claude Haiku 5.5**, accept its terms and enable it
    for this project. Model access is project-specific.
 4. Give the backend's service account the **Vertex AI User / Agent Platform User**
    role (`roles/aiplatform.user`) in the project. Model enablement may require
@@ -57,12 +57,12 @@ does not enable Google Cloud billing or models.
 
 ## Scope and failures
 
-Only `writing_evaluation` selects Sonnet. Chat, Speaking, audio and other AI
+Only `writing_evaluation` selects Haiku. Chat, Speaking, audio and other AI
 features retain their existing providers. In auto mode, leaving both the project
 ID and Anthropic key empty retains the existing Writing configuration. Once
-Sonnet is selected, failures do not silently fall back to another assessor.
+Haiku is selected, failures do not silently fall back to another assessor.
 
-Structured JSON output and adaptive thinking at `high` effort are used.
+Structured JSON output and adaptive thinking at `medium` effort are used.
 Truncation, refusal and invalid reports cannot become a valid band. The durable
 queue preserves answers and reschedules failed jobs; an unsuccessful attempt
 may therefore be retried. Authentication, billing and permission problems wait
@@ -84,6 +84,6 @@ node scripts/test-writing-sonnet-browser.mjs
 References:
 
 - [Claude on Vertex AI](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/partner-models/claude/use-claude)
-- [Sonnet 5.5](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/partner-models/claude/sonnet-5-5)
+- [Haiku 5.5](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/partner-models/claude/haiku-5-5)
 - [Structured outputs](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/partner-models/claude/structured-outputs)
-- [Sonnet 5.5 migration](https://platform.claude.com/docs/en/models/sonnet-5-5/migration-guide)
+- [Haiku 5.5 migration](https://platform.claude.com/docs/en/models/haiku-5-5/migration-guide)

@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict'
+import { createHash } from 'node:crypto'
 import test from 'node:test'
 
 process.env.NODE_ENV = 'test'
@@ -43,7 +44,7 @@ test('generic generation cannot bypass the Writing rubric with a client prompt',
   assert.equal((await response.json()).code, 'USE_WRITING_ENDPOINT')
 })
 function message(overrides = {}) {
-  return { model: 'claude-sonnet-5-5', stop_reason: 'end_turn', content: [{ type: 'thinking', thinking: 'Private reasoning must never reach students.' }, { type: 'text', text: JSON.stringify(report) }], usage: { input_tokens: 6000, output_tokens: 4000, cache_read_input_tokens: 100 }, ...overrides }
+  return { model: 'claude-haiku-5-5', stop_reason: 'end_turn', content: [{ type: 'thinking', thinking: 'Private reasoning must never reach students.' }, { type: 'text', text: JSON.stringify(report) }], usage: { input_tokens: 6000, output_tokens: 4000, cache_read_input_tokens: 100 }, ...overrides }
 }
 function setup(t) {
   const saved = { ...env }
@@ -93,12 +94,12 @@ for (const taskType of ['task1', 'task2']) {
       assert.equal(options.headers['anthropic-version'], '2026-10-21')
       assert.equal(options.redirect, 'error')
       const body = JSON.parse(options.body)
-      assert.equal(body.model, 'claude-sonnet-5-5')
+      assert.equal(body.model, 'claude-haiku-5-5')
       assert.equal(body.anthropic_version, undefined)
       assert.equal(body.temperature, undefined)
       assert.equal(body.stream, false)
       assert.deepEqual(body.thinking, { type: 'adaptive' })
-      assert.equal(body.output_config.effort, 'high')
+      assert.equal(body.output_config.effort, 'medium')
       const schema = body.output_config.format.schema
       assert.equal(schema.type, 'object')
       assert.equal(schema.properties.criterionFeedback, undefined)
@@ -120,7 +121,7 @@ for (const taskType of ['task1', 'task2']) {
     assert.equal(result.correctedVersion, essay.replace('These student learns', 'These students learn'))
     assert.equal(result.correctedAssessment, undefined)
     assert.equal(result.assessment.provider, 'anthropic')
-    assert.equal(result.assessment.model, 'claude-sonnet-5-5')
+    assert.equal(result.assessment.model, 'claude-haiku-5-5')
     assert.equal(result.assessment.analysisVersion, 'compact-source-checked-v3')
     assert.deepEqual(result.criterionEvidence, report.criterionEvidence)
     assert.equal(usage[0].inputTokens, 6100)
@@ -238,6 +239,11 @@ test('cancellation prevents paid requests and images are preserved as image bloc
 test('deduplication separates providers but survives key rotation', t => {
   setup(t)
   const direct = writingFingerprint(writingInput)
+  const previousSonnet = createHash('sha256').update(JSON.stringify([
+    'ielts-public-2023-writing-v5-compact-source', 'anthropic:claude-sonnet-5-5',
+    writingInput.taskType, writingInput.prompt, writingInput.response, writingInput.visualContext ?? '',
+  ])).digest('hex')
+  assert.notEqual(direct, previousSonnet, 'A new Haiku submission cannot reuse an older Sonnet job')
   env.ANTHROPIC_API_KEY = 'rotated-fixture-key'
   assert.equal(writingFingerprint(writingInput), direct)
   env.WRITING_AI_PROVIDER = 'vertex'

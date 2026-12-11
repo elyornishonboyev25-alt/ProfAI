@@ -1,7 +1,7 @@
 import { env } from '../config/env.js'
 import type { GenerateAiTextInput } from './aiProvider.service.js'
 
-export const CLAUDE_WRITING_MODEL = 'claude-sonnet-5-5'
+export const CLAUDE_WRITING_MODEL = 'claude-haiku-5-5'
 
 export class ClaudeWritingError extends Error {
   constructor(public code: string, public retryAfterMs = 0) {
@@ -55,10 +55,10 @@ export async function requestClaudeWriting(input: GenerateAiTextInput, request: 
       stream: false,
       system: input.systemPrompt,
       messages: [{ role: 'user', content: [{ type: 'text', text: input.userMessage }, ...images] }],
-      // Sonnet 5.5 rejects temperature and manual thinking budgets.
+      // Haiku 5.5 uses adaptive thinking without sampling parameters or manual budgets.
       thinking: { type: 'adaptive' },
       output_config: {
-        effort: 'high',
+        effort: 'medium',
         ...(input.jsonMode !== false && input.geminiResponseSchema ? {
           format: { type: 'json_schema', schema: toClaudeSchema(input.geminiResponseSchema) },
         } : {}),

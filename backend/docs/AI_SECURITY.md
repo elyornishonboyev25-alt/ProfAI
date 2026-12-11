@@ -7,7 +7,7 @@ OpenAI, Anthropic or Hugging Face credentials.
 ## Provider order
 
 For direct Claude access, set `WRITING_AI_PROVIDER=anthropic` and the backend
-secret `ANTHROPIC_API_KEY`. Writing alone uses Claude Sonnet 5.5, with bands,
+secret `ANTHROPIC_API_KEY`. Writing alone uses Claude Haiku 5.5, with bands,
 reasons and corrections in a single assessment. Missing credentials, exhausted
 credits and provider failures never silently select a different assessor. See
 [Anthropic Writing setup](ANTHROPIC_WRITING.md).

@@ -4,6 +4,7 @@ import { Prisma, type WritingSubmission } from '@prisma/client'
 import { prisma } from '../lib/prisma.js'
 import { env } from '../config/env.js'
 import { AiGenerationError, selectedWritingProvider } from './aiProvider.service.js'
+import { CLAUDE_WRITING_MODEL } from './claudeWritingProtocol.js'
 import { assessWriting, writingRequestSchema, type WritingCheckpoint } from './writingAssessment.service.js'
 
 const RUBRIC_VERSION = 'ielts-public-2023-writing-v5-compact-source'
@@ -12,7 +13,7 @@ export const writingSubmissionRequestSchema = writingRequestSchema.extend({ retr
 
 export function writingFingerprint(input: Input) {
   const provider = selectedWritingProvider()
-  const assessor = provider ? `${provider}:claude-sonnet-5-5` : 'configured-assessor'
+  const assessor = provider ? `${provider}:${CLAUDE_WRITING_MODEL}` : 'configured-assessor'
   return createHash('sha256').update(JSON.stringify([RUBRIC_VERSION, assessor, input.taskType, input.prompt, input.response, input.visualContext ?? ''])).digest('hex')
 }
 

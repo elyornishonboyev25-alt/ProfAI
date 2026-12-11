@@ -41,6 +41,7 @@ import { getSATReviewTests } from '@/features/sat/catalog'
 import { loadSATAttempt } from '@/features/sat/attemptStorage'
 import '@/styles/my-results.css'
 import ResultFilters, { RESULT_FILTERS, matchesResultFilter, type ResultFilterKey } from '@/components/results/ResultFilters'
+import WritingResultRow from '@/components/results/WritingResultRow'
 
 const SKILL_ICONS: Record<ResultSkill, typeof BookOpen> = {
   reading: BookOpen,
@@ -95,6 +96,7 @@ export default function Profile() {
   const [speakingView, setSpeakingView] = useState<SpeakingView | null>(null)
   const returnedMock = (location.state as { fullMockReview?: { mockId: string; completedAt: string } } | null)?.fullMockReview
   const [openMock, setOpenMock] = useState<string | null>(null)
+  const [openWriting, setOpenWriting] = useState<string | null>(null)
   const [archivedReport, setArchivedReport] = useState<MockResultDetail | null>(null)
   const [historyVersion, setHistoryVersion] = useState(0)
 
@@ -312,6 +314,9 @@ export default function Profile() {
                       {group.items.map((record) => {
                         const Icon = SKILL_ICONS[record.skill]
                         const duration = formatDuration(record.durationSec)
+                        if (record.writing) return <WritingResultRow key={record.id} record={record} open={openWriting === record.id}
+                          onToggle={() => setOpenWriting(openWriting === record.id ? null : record.id)} onAnalyze={setWritingEntry}
+                          dateLabel={`${formatDate(record.completedAt)} · ${formatTime(record.completedAt)}`} />
                         const mock = record.mock
                         if (mock) {
                           const open = openMock === record.id

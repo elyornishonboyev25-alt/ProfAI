@@ -302,6 +302,7 @@ export default function IELTSWritingFullTestInterface({
       })
 
       const timeSpent = timerEnabled ? effectiveDuration * 60 - timeRemaining : 0
+      const fullAttemptId = crypto.randomUUID()
       const savedEntries = tasks.map((task, index) =>
         saveWritingAnalysis(
           user?.id,
@@ -313,7 +314,7 @@ export default function IELTSWritingFullTestInterface({
           timerEnabled,
           answers[task.id] ?? '',
           results[index],
-          { id: fullTest.id, overallBand },
+          { id: fullTest.id, overallBand, attemptId: fullAttemptId },
           task,
         ),
       )
@@ -369,7 +370,9 @@ export default function IELTSWritingFullTestInterface({
         tasks.map((task, index) => ({
           label: `Task ${index + 1}`,
           response: answers[task.id] ?? '',
-          writing: { overallBand: results[index].overallBand, errors: results[index].errors },
+          writing: { overallBand: results[index].overallBand, errors: results[index].errors,
+            taskAchievement: results[index].taskAchievement, coherenceCohesion: results[index].coherenceCohesion,
+            lexicalResource: results[index].lexicalResource, grammaticalRange: results[index].grammaticalRange },
           writingTask: task,
         })),
       )

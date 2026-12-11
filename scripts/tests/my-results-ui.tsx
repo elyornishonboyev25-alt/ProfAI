@@ -124,12 +124,14 @@ export async function run() {
       </MemoryRouter>,
     ))
     const writingRow = rows().find((row) => row.textContent?.includes('Writing'))!
-    assert.ok(writingRow.textContent?.includes('6.5') && writingRow.textContent?.includes('268'), 'Writing band and word count are shown')
+    assert.ok(writingRow.textContent?.includes('6.5'), 'Writing band is shown in the result list')
+    assert.equal(writingRow.querySelector('.mr-stats')?.textContent, '', 'Detailed Writing metrics stay in Analyze')
     await act(async () => writingRow.querySelector<HTMLButtonElement>('.mr-analyze')!.click())
     const writingReview = container.querySelector('.writing-review-page')!
     assert.ok(writingReview, 'Writing Analyze opens the saved review page')
     assert.equal(writingReview.querySelector('.wr-annotated')?.textContent, 'Essay', 'The saved original response is preserved')
     assert.equal(writingReview.querySelector('.writing-review-heading strong')?.textContent, '6.5', 'The saved band is preserved')
+    assert.equal(writingReview.querySelector('.wr-word-count strong')?.textContent, '268', 'Analyze shows the original word count')
     assert.equal(writingReview.querySelector('[role="dialog"]'), null, 'Writing review uses the workspace without a modal')
     await act(async () => writingReview.querySelector<HTMLButtonElement>('.wr-breadcrumbs button')!.click())
     assert.ok(container.querySelector('.my-results'), 'Back returns to the result list')

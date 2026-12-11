@@ -15,7 +15,7 @@ export type WritingReviewReport = {
   taskType: 'task1' | 'task2'
   task?: WritingTask | null
   original: string
-  evaluation: Pick<WritingEvaluation, 'overallBand' | 'errors'>
+  evaluation: Pick<WritingEvaluation, 'overallBand' | 'errors'> & Partial<Pick<WritingEvaluation, 'taskAchievement' | 'coherenceCohesion' | 'lexicalResource' | 'grammaticalRange'>>
   wordCount: number
   assessedAt?: string
 }
@@ -55,7 +55,7 @@ export default function WritingReviewPage({ title, reports, initialTaskId, secti
         </div>
       </header>
       {sectionBand !== undefined && <div className="wr-section-band"><span>{t('Estimated Overall Band', 'Umumiy taxminiy band', 'Общий ориентировочный балл')} <strong>{sectionBand.toFixed(1)}</strong></span><small>{t('Task 2 weighted twice', 'Task 2 ikki baravar og‘irlikka ega', 'Task 2 имеет двойной вес')}</small></div>}
-      <WritingReviewWorkbench key={active.id} evaluation={active.evaluation} original={active.original} taskSelector={reports.length > 1 ? <div className="wr-task-switcher" role="group" aria-label={t('Writing tasks', 'Writing topshiriqlari', 'Задания Writing')}>{reports.map(report => <button key={report.id} type="button" aria-pressed={active.id === report.id} onClick={() => setSelected(report.id)}>{report.taskType === 'task1' ? 'Task 1' : 'Task 2'}</button>)}</div> : <span className="wr-task-label">{active.taskType === 'task1' ? 'Task 1' : 'Task 2'}</span>} />
+      <WritingReviewWorkbench key={active.id} evaluation={active.evaluation} original={active.original} wordCount={active.wordCount} taskType={active.taskType} taskSelector={reports.length > 1 ? <div className="wr-task-switcher" role="group" aria-label={t('Writing tasks', 'Writing topshiriqlari', 'Задания Writing')}>{reports.map(report => <button key={report.id} type="button" aria-pressed={active.id === report.id} onClick={() => setSelected(report.id)}>{report.taskType === 'task1' ? 'Task 1' : 'Task 2'}</button>)}</div> : <span className="wr-task-label">{active.taskType === 'task1' ? 'Task 1' : 'Task 2'}</span>} />
       <WritingSourceVisual task={active.task} allVisuals />
     </div>
   </section>

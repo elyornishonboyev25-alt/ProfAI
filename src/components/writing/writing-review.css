@@ -62,6 +62,18 @@
 .wr-score-copy p { color:#586d89; font-size:12px; margin:8px 0 16px; line-height:1.5; }
 .wr-score-copy .wr-complete { font-size:10px; padding:6px 8px; }
 .wr-corrections { min-width:0; padding:21px 16px 15px; }
+.wr-metrics { padding:20px; min-width:0; }
+.wr-metrics>header { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:20px; }
+.wr-review .wr-metrics h2 { font-size:15px; }
+.wr-word-count { display:inline-flex; gap:5px; align-items:center; font-size:10px; color:#586d89; border:1px solid #c4d4e67a; border-radius:9px; padding:5px 8px; background:#ffffff6b; }
+.wr-word-count strong { color:#254c80; font-size:12px; font-variant-numeric:tabular-nums; }
+.wr-metrics dl { margin:0; display:grid; gap:16px; }
+.wr-metrics dt { display:flex; align-items:center; gap:9px; color:#344968; font-size:11px; line-height:1.5; }
+.wr-metrics abbr { display:inline-block; flex:none; width:28px; font-size:10px; font-weight:750; color:#254c80; text-decoration:none; }
+.wr-metrics dd { display:flex; align-items:center; gap:12px; margin:6px 0 0 37px; }
+.wr-metrics dd>strong { min-width:27px; text-align:right; font-size:14px; color:#152236; font-weight:750; line-height:1; font-variant-numeric:tabular-nums; }
+.wr-criterion-track { display:block; flex:1; height:5px; border-radius:99px; overflow:hidden; background:#cbdcf375; }
+.wr-criterion-track>span { display:block; height:100%; border-radius:inherit; background:linear-gradient(90deg,#527eb5,#1e3555); }
 .wr-corrections>header { display:flex; align-items:center; gap:10px; margin:0 5px 17px; }
 .wr-count { display:grid; place-items:center; min-width:24px; height:22px; padding:0 6px; border-radius:9px; color:#27436b; background:#dbe9fc; font-size:12px; font-weight:700; }
 .wr-correction-list { list-style:none; margin:0; padding:0; display:grid; gap:8px; }
@@ -113,7 +125,8 @@
   .wr-insights { display:contents; }
   .wr-score { order:0; padding:18px 22px; gap:22px; }
   .wr-paper { order:1; }
-  .wr-corrections { order:2; }
+  .wr-metrics { order:2; }
+  .wr-corrections { order:3; }
   .wr-score-ring { width:108px; }
   .wr-paper-heading { padding:15px 18px; }
   .wr-review .assessment-panel.wr-essay-body { padding:20px 18px 25px; }

@@ -51,7 +51,9 @@ for (const [offset, source] of evidence.entries()) {
     const test = papers[kind][offset]
     assert.equal(c.resolveIeltsTestById(test.id)?.id, test.id)
     assert.equal(c.isAvailableIeltsTrackTest(kind, test.id), true)
-    assert.equal((kind === 'reading' ? c.getIeltsReadingUnifiedCatalog() : c.getIeltsFullTestCatalog('listening')).find(entry => entry.index === index)?.testId, test.id)
+    const catalog = kind === 'reading' ? c.getIeltsReadingUnifiedCatalog() : c.getIeltsFullTestCatalog('listening')
+    const readingOffset = kind === 'reading' ? catalog.filter(entry => entry.source === 'cambridge').length : 0
+    assert.equal(catalog.find(entry => entry.index === index + readingOffset)?.testId, test.id)
     assert.equal(test.sections.length, kind === 'reading' ? 3 : 4)
     const numbered = test.sections.flatMap(s => s.questions.flatMap(q => Array.from({ length: slots(q) }, (_, i) => q.number + i)))
     assert.deepEqual(numbered, Array.from({ length: 40 }, (_, i) => i + 1))

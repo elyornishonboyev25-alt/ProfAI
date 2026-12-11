@@ -32,7 +32,9 @@ async function main() {
   const { getIeltsSpeakingFullMockCatalog } = await load('src/utils/ieltsSpeakingCatalog.ts')
   const canonical = {
     listening: tracks.getIeltsFullTestCatalog('listening').map((entry) => ({ id: entry.testId, test: resolveIeltsTestById(entry.testId) })),
-    reading: tracks.getIeltsReadingUnifiedCatalog().map((entry) => ({ id: entry.testId, test: resolveIeltsTestById(entry.testId) })),
+    // The five new Cambridge papers have no published curated vocabulary packs yet.
+    // Continue checking every existing pack and its current visible catalog number.
+    reading: tracks.getIeltsReadingUnifiedCatalog().filter(entry => entry.source !== 'cambridge').map((entry) => ({ id: entry.testId, index: entry.index, test: resolveIeltsTestById(entry.testId) })),
     writing: getWritingFullTestCatalog().map((test) => ({ id: test.id, test })),
     speaking: getIeltsSpeakingFullMockCatalog().map((test) => ({ id: test.id, test })),
   }
@@ -47,7 +49,7 @@ async function main() {
       const source = canonical[book.skill][index]
       assert.ok(source.test, `${test.title}: source test must exist`)
       assert.equal(test.sourceTestId, source.id, `${test.title}: use visible catalog numbering`)
-      const sourceNumber = book.skill === 'listening' ? Number(source.id.split('-').at(-1)) : index + 1
+      const sourceNumber = book.skill === 'listening' ? Number(source.id.split('-').at(-1)) : book.skill === 'reading' ? source.index : index + 1
       assert.equal(test.title, `${book.skill[0].toUpperCase() + book.skill.slice(1)} Full Test ${sourceNumber}`)
       assert.equal(test.available, true)
       assert.equal(test.sections.length, book.skill === 'listening' ? 1 : book.skill === 'writing' ? 2 : 3)

@@ -8,7 +8,8 @@ import { getFullMockById } from '../../src/utils/ieltsMockCatalog'
 import { sourceBlocks, resolveAnswerEvidence } from '../../src/utils/answerEvidence'
 
 export function run() {
-  const catalog = getIeltsReadingUnifiedCatalog()
+  // This fixture records the original 105 passages; Cambridge has its own source suite.
+  const catalog = getIeltsReadingUnifiedCatalog().filter(entry => entry.source !== 'cambridge')
   assert.equal(catalog.length, 35, 'retiring a slot never renumbers later tests')
   assert.equal(catalog.filter(card => isAvailableIeltsTrackTest('reading', card.testId)).length, 34)
   const tests = catalog.map(card => resolveIeltsTestById(card.testId)!)

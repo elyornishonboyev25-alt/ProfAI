@@ -3,6 +3,7 @@ import telegramVocabulary from './telegramIeltsVocabulary.json'
 import type { IeltsBook, VocabularyEntry } from './vocabularyCollections'
 import { getWritingFullTestById } from './writingTestData'
 import { WRITING_SUPPLIED_VOCABULARY, SUPPLIED_VOCABULARY_DEFINITIONS } from './writingSuppliedVocabulary'
+import { getIeltsReadingUnifiedCatalog } from '@/utils/ieltsTrackCatalog'
 
 export type IeltsVocabularySkill = 'listening' | 'reading' | 'writing' | 'speaking'
 
@@ -43,6 +44,12 @@ export const ieltsFullTestVocabulary: IeltsBook[] = books.map((book) => ({
     })),
   })),
 }))
+
+// Keep curated pack and word IDs stable when the visible Reading catalog is renumbered.
+const readingTitles = new Map(getIeltsReadingUnifiedCatalog().map(entry => [entry.testId, entry.title]))
+for (const test of ieltsFullTestVocabulary.find(book => book.skill === 'reading')?.tests ?? []) {
+  test.title = readingTitles.get(test.sourceTestId ?? '') ?? test.title
+}
 
 // Replace vocabulary alongside the active question so the old practice topic
 // cannot surface through the test's vocabulary drawer or vocabulary collection.

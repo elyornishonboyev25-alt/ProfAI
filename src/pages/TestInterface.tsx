@@ -34,6 +34,7 @@ import { IELTSTest, TestResult } from '../types/ieltsTypes'
 import {
   isAvailableIeltsTrackTest,
   isIeltsTrackCatalogTest,
+  withReadingCatalogTitle,
 } from '@/utils/ieltsTrackCatalog'
 import { resolveGeneratedTrackTest } from '@/utils/generatedIeltsTests'
 import { resolveIeltsTestById } from '@/utils/ieltsTestCatalog'
@@ -152,7 +153,7 @@ function TestInterfaceContent() {
       const randomSession = id === 'random' ? accountStorageFor(owner).getItem('ielts_test_route_reading_random') : null
       const saved = readActiveTestPaper<IELTSTest>(randomSession ?? key, owner)
       if (saved && (saved.id === id || id === 'random')) {
-        setTestData(saved)
+        setTestData(withReadingCatalogTitle(saved))
         setLoading(false)
         return
       }
@@ -170,7 +171,7 @@ function TestInterfaceContent() {
     }
 
     if (sourceTest?.id === id) {
-      setTestData(type === 'listening' || (type === 'reading' && isReviewLaunch) ? resolveIeltsTestById(id, reviewPayload?.result) ?? sourceTest : sourceTest)
+      setTestData(withReadingCatalogTitle(type === 'listening' || (type === 'reading' && isReviewLaunch) ? resolveIeltsTestById(id, reviewPayload?.result) ?? sourceTest : sourceTest))
       setLoading(false)
       return
     }
@@ -217,7 +218,7 @@ function TestInterfaceContent() {
     if (id === 'random' && foundTest) {
       try { accountStorageFor().setItem('ielts_test_route_reading_random', `ielts_test_session_${foundTest.id}`) } catch { /* Keep the current paper usable. */ }
     }
-    setTestData(foundTest ?? null)
+    setTestData(foundTest ? withReadingCatalogTitle(foundTest) : null)
     setLoading(false)
   }, [id, sourceTest, reviewPayload, trackTestComingSoon, type, isReviewLaunch, mockContext?.id, owner])
 

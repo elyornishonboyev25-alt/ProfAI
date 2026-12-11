@@ -37,7 +37,7 @@ import type {
   TestResult,
 } from '@/types/ieltsTypes'
 import {
-  calculateBandScore,
+  calculateIeltsPaperBandScore,
   evaluateReadingAnswers,
   formatQuestionTypeLabel,
 } from '@/utils/ieltsUtils'
@@ -148,7 +148,7 @@ function ResultsContent() {
   }, [activeSections, result, test])
 
   const answeredCount = analysis.summary.totalQuestions - analysis.summary.skippedAnswers
-  const bandScore = calculateBandScore(analysis.summary.correctAnswers, answeredCount)
+  const bandScore = test ? calculateIeltsPaperBandScore(test, analysis.summary.correctAnswers, answeredCount) : 0
   const readingScoreChanged = !isListeningTest && result?.correctAnswers !== analysis.summary.correctAnswers
   const effectiveBandScore = Number((answeredCount > 0 && !isListeningTest && !readingScoreChanged && result?.score && result.score > 0 ? result.score : bandScore).toFixed(1))
   const reviewedResult = useMemo(() => result ? {

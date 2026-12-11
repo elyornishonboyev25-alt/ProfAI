@@ -1,5 +1,6 @@
 ﻿import type {
   Question,
+  IELTSTest,
   ReadingAnalysisReport,
   ReadingLocationInsight,
   ReadingQuestionResult,
@@ -60,6 +61,19 @@ export const calculateBandScore = (correctCount: number, answeredCount?: number)
   if (correctCount >= 5) return 3.0
   if (correctCount >= 3) return 2.5
   return 2.0
+}
+
+/** Practice estimate for the early Cambridge papers, whose totals are 38–41.
+ * Preserve raw marks; convert their proportion to today's 40-mark scale.
+ * General Training uses the separate published Reading conversion.
+ */
+export function calculateIeltsPaperBandScore(test: Pick<IELTSTest, 'id' | 'module' | 'type' | 'totalQuestions'>, correctCount: number, answeredCount?: number): number {
+  if (!test.id.startsWith('cambridge-1-reading-')) return calculateBandScore(correctCount, answeredCount)
+  if (answeredCount === 0) return 0
+  const raw = Math.round(Math.min(1, Math.max(0, correctCount / test.totalQuestions)) * 40)
+  if (test.type !== 'General Training') return calculateBandScore(raw, answeredCount)
+  const bands = [[40, 9], [39, 8.5], [37, 8], [36, 7.5], [34, 7], [32, 6.5], [30, 6], [27, 5.5], [23, 5], [19, 4.5], [15, 4], [12, 3.5], [9, 3], [6, 2.5]]
+  return bands.find(([minimum]) => raw >= minimum)?.[1] ?? 2
 }
 
 export const formatQuestionTypeLabel = (type: Question['type']): string => {

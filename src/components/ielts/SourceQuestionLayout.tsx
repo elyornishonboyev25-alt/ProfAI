@@ -7,6 +7,7 @@ import DOMPurify from 'dompurify'
 import type { Question } from '@/types/ieltsTypes'
 import { formatCorrectAnswer } from '@/utils/readingReview'
 import SourceListeningMap, { sourceListeningMapFor, type SourceMap } from './SourceListeningMap'
+import SourceReadingDiagram, { sourceReadingDiagramNumbers } from './SourceReadingDiagram'
 import '@/styles/ielts-source-paper.css'
 
 type Props = {
@@ -40,6 +41,11 @@ function prepareSourcePaper(html: string, questions: Question[]) {
     if (number && /^\s*\d+(?:\s*[-\u2013]\s*\d+)?[.)]?\s*$/.test(number.textContent ?? '')) number.classList.add('exam-question-number')
   }
   const maps: { key: string; map: SourceMap; alt: string }[] = []
+  const readingDiagrams: string[] = []
+  for (const placeholder of fragment.querySelectorAll<HTMLElement>('[data-source-reading-diagram]')) {
+    const key = placeholder.dataset.sourceReadingDiagram!
+    if (sourceReadingDiagramNumbers(key)) readingDiagrams.push(key)
+  }
   for (const image of fragment.querySelectorAll<HTMLImageElement>('img')) {
     const map = sourceListeningMapFor(image.getAttribute('src') ?? '')
     if (!map || maps.some(item => item.map.id === map.id)) continue
@@ -74,6 +80,7 @@ function prepareSourcePaper(html: string, questions: Question[]) {
     const id = control.dataset.sourceQuestion!
     if (seen.has(id)) continue
     seen.add(id)
+    control.id = `question-card-${id}`
     const row = control.closest<HTMLElement>('.mc-question,.tfng-row,.help-select-row,.source-line,tr,li,p')
     row?.setAttribute('data-source-row', id)
     const flag = document.createElement('span')
@@ -90,7 +97,7 @@ function prepareSourcePaper(html: string, questions: Question[]) {
     table.replaceWith(scroll)
     scroll.append(table)
   }
-  return { html: template.innerHTML, maps }
+  return { html: template.innerHTML, maps, readingDiagrams }
 }
 
 /** Keeps source tables, wording and original images while using ProfAI's answer state. */
@@ -101,12 +108,13 @@ export default function SourceQuestionLayout({ html, questions, answers, onAnswe
   const safeHtml = layout.html
   const sourceMarkup = useMemo(() => ({ __html: safeHtml }), [safeHtml])
   const byId = useMemo(() => new Map(questions.map(q => [q.id, q])), [questions])
-  const [targets, setTargets] = useState<{ flags: HTMLElement[]; maps: HTMLElement[] }>({ flags: [], maps: [] })
+  const [targets, setTargets] = useState<{ flags: HTMLElement[]; maps: HTMLElement[]; readingDiagrams: HTMLElement[] }>({ flags: [], maps: [], readingDiagrams: [] })
 
   useLayoutEffect(() => {
     setTargets({
       flags: [...root.current!.querySelectorAll<HTMLElement>('[data-source-flag]')],
       maps: [...root.current!.querySelectorAll<HTMLElement>('[data-source-map-host]')],
+      readingDiagrams: [...root.current!.querySelectorAll<HTMLElement>('[data-source-reading-diagram]')],
     })
   }, [safeHtml])
 
@@ -199,6 +207,12 @@ export default function SourceQuestionLayout({ html, questions, answers, onAnswe
       const descriptor = layout.maps.find(item => item.key === target.dataset.sourceMapHost)
       return descriptor ? createPortal(<SourceListeningMap map={descriptor.map} alt={descriptor.alt} questions={questions} answers={answers} onAnswer={onAnswer}
         onQuestionFocus={onQuestionFocus} renderFlag={flag} review={review} showCorrectAnswers={showCorrectAnswers} reviewQuestions={reviewQuestions} />, target, descriptor.key) : null
+    })}
+    {targets.readingDiagrams.map(target => {
+      const diagram = target.dataset.sourceReadingDiagram!
+      return layout.readingDiagrams.includes(diagram) ? createPortal(<SourceReadingDiagram diagram={diagram} questions={questions} answers={answers}
+        onAnswer={onAnswer} onQuestionFocus={onQuestionFocus} renderFlag={flag} review={review}
+        showCorrectAnswers={showCorrectAnswers} reviewQuestions={reviewQuestions} />, target, diagram) : null
     })}
   </>
 }

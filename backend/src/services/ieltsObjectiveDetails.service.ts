@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import { ieltsBandForCorrect } from './ieltsStanding.service.js'
+import { ieltsPaperBand, ieltsPaperTotal } from './ieltsPaperScoring.service.js'
 
 const partSchema = z.object({
   partNumber: z.number().int().min(1).max(4),
@@ -30,8 +30,8 @@ export const ieltsObjectiveDetailsSchema = z.object({
   }
   if (details.partial && details.bandScore !== undefined) context.addIssue({ code: 'custom', message: 'Part practice has no IELTS band.' })
   if (!details.partial) {
-    const band = details.skipped === details.total ? 0 : details.correct === 0 ? 2 : ieltsBandForCorrect(details.correct)
-    if (details.total !== 40 || details.bandScore !== band) context.addIssue({ code: 'custom', message: 'A full paper needs 40 questions and a band consistent with its answer counts.' })
+    const band = ieltsPaperBand(details.testId, details.correct, details.total - details.skipped)
+    if (details.total !== ieltsPaperTotal(details.testId) || details.bandScore !== band) context.addIssue({ code: 'custom', message: 'A full paper needs its catalog question total and a band consistent with its answer counts.' })
   }
 })
 

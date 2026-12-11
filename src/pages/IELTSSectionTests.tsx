@@ -47,10 +47,10 @@ export default function IELTSSectionTests({ sectionOverride, embedded = false }:
         id: entry.testId,
         number: entry.index,
         title: entry.title,
-        subtitle: entry.source === 'roadmap' ? 'Original passages combined' : 'Independent academic test',
+        subtitle: entry.source === 'cambridge' ? `Cambridge IELTS 1 · ${entry.testType === 'General Training' ? 'General Training' : `Academic Test ${entry.index}`}` : entry.source === 'roadmap' ? 'Original passages combined' : 'Independent academic test',
         badge: 'Full test',
         durationMinutes: 60,
-        detail: '3 passages · 40 questions',
+        detail: `${entry.testType === 'General Training' ? '3 parts' : '3 passages'} · ${entry.totalQuestions ?? 40} questions`,
         available: isAvailableIeltsTrackTest('reading', entry.testId),
         ...objectiveCatalogResult(history, entry.testId, 3, undefined, mockResults),
       }))

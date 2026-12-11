@@ -2,6 +2,8 @@
 
 import { telegramListeningTests, telegramReadingTests } from '@/data/telegramIeltsPapers'
 import { hasIncompleteListeningRecording } from '@/data/listeningContentIntegrity'
+import { cambridge1ReadingTests } from '@/data/cambridge1ReadingTests'
+import type { IELTSTest } from '@/types/ieltsTypes'
 
 export type PassageDifficulty = 'Easy' | 'Medium' | 'Hard'
 
@@ -24,7 +26,9 @@ export type IeltsFullTestEntry = {
 }
 
 export type IeltsReadingUnifiedEntry = IeltsFullTestEntry & {
-  source: 'roadmap' | 'library'
+  source: 'roadmap' | 'library' | 'cambridge'
+  totalQuestions?: number
+  testType?: 'Academic' | 'General Training'
 }
 
 const READING_FULL_TEST_SOURCE_IDS: Record<number, string> = {
@@ -240,7 +244,8 @@ export function getIeltsPassageCatalog(track: IeltsTrackType): IeltsPassageEntry
 }
 
 export function getIeltsFullTestCatalog(track: IeltsTrackType): IeltsFullTestEntry[] {
-  const extra = track === 'reading' ? telegramReadingTests : telegramListeningTests
+  if (track === 'reading') return getIeltsReadingUnifiedCatalog()
+  const extra = telegramListeningTests
   return Array.from({ length: 30 + extra.length }, (_, index) => createFullTestEntry(track, index + 1))
     .filter(entry => track !== 'listening' || entry.index !== 19)
 }
@@ -281,7 +286,16 @@ export function getIeltsReadingUnifiedCatalog(): IeltsReadingUnifiedEntry[] {
     id: `reading-unified-${offset + 31}`, index: offset + 31, title: `Reading Full Test ${offset + 31}`,
     premiumOnly: false, testId: test.id, source: 'library',
   }))
-  return [...roadmapTests, ...libraryTests, ...newTests, ...telegramTests]
+  const cambridgeTests: IeltsReadingUnifiedEntry[] = cambridge1ReadingTests.map((test, offset) => ({
+    id: test.id, index: offset + 1, title: `Reading Full Test ${offset + 1}`,
+    premiumOnly: false, testId: test.id, source: 'cambridge', totalQuestions: test.totalQuestions, testType: test.type,
+  }))
+  const previousTests = [...roadmapTests, ...libraryTests, ...newTests, ...telegramTests].map(entry => ({
+    ...entry, index: entry.index + cambridgeTests.length,
+    title: `Reading Full Test ${entry.index + cambridgeTests.length}`,
+    totalQuestions: 40, testType: 'Academic' as const,
+  }))
+  return [...cambridgeTests, ...previousTests]
 }
 
 export function isIeltsTrackCatalogTest(track: IeltsTrackType, testId: string): boolean {
@@ -298,12 +312,24 @@ export function isIeltsTrackCatalogTest(track: IeltsTrackType, testId: string): 
   return getIeltsFullTestCatalog(track).some((entry) => entry.testId === testId)
 }
 
+/** Renumber presentation only. Stable paper/question IDs keep saved attempts intact. */
+export function withReadingCatalogTitle(test: IELTSTest): IELTSTest {
+  if (test.module !== 'Reading') return test
+  const entry = getIeltsReadingUnifiedCatalog().find(item => item.testId === test.id)
+  if (!entry || test.id.startsWith('cambridge-1-reading-')) return test
+  const prefix = `IELTS Reading Full Test ${entry.index}`
+  const topics = test.title.replace(/^(?:IELTS\s+)?Reading\s+(?:Full\s+)?Test\s+\d+\s*(?:[-–—]\s*)?/i, '').trim()
+  const title = topics ? `${prefix} - ${topics}` : prefix
+  return test.title === title ? test : { ...test, title }
+}
+
 export function isAvailableIeltsTrackTest(track: IeltsTrackType, testId: string): boolean {
   if (!testId) return false
   if (track === 'listening' && hasIncompleteListeningRecording(testId)) return false
   // Keep the withdrawn paper resolvable for saved attempts, but never launch it.
   if (track === 'reading' && testId === 'reading-roadmap-full-10') return false
   return CURRENTLY_AVAILABLE_TRACK_TESTS[track].has(testId)
+    || (track === 'reading' && cambridge1ReadingTests.some(test => test.id === testId))
     || (track === 'reading' ? telegramReadingTests : telegramListeningTests).some(test => test.id === testId)
 }
 

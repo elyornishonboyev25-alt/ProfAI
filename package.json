@@ -35,6 +35,7 @@
     "test:full-mock-intro-browser": "node scripts/test-full-mock-intro-browser.mjs",
     "test:community-browser": "node scripts/test-community-browser.mjs",
     "validate:reading": "node scripts/validate-reading-bank.mjs",
+    "test:cambridge1-reading": "node scripts/validate-reading-bank.mjs && node scripts/test-listening-parts-ui.mjs scripts/tests/cambridge1-reading-ui.tsx && node scripts/test-cambridge1-reading-browser.mjs",
     "validate:listening": "node scripts/validate-listening-bank.mjs",
     "test:listening-browser": "node scripts/test-listening-bank-browser.mjs",
     "test:reading-ui": "node scripts/test-reading-ui.mjs",

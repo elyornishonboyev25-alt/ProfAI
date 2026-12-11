@@ -22,6 +22,8 @@ export interface Question {
     location?: string // For Reading/Listening (paragraph or timestamp)
     /** Exact source quotations, never answer-key text or a generated explanation. */
     answerEvidence?: { quote: string; paragraphLabel?: string; answerIndex?: number }[]
+    /** Classification questions may use a letter to mean the source never mentions it. */
+    evidenceAbsence?: 'not-mentioned'
     userAnswer?: string | string[]
     groupTitle?: string // e.g., "Questions 1-4"
     instruction?: string // e.g., "Which paragraph contains..."

@@ -74,6 +74,7 @@ function locationBlocks(blocks: EvidenceBlock[], location?: string): EvidenceBlo
 export function resolveAnswerEvidence(section: Section, question: Question): AnswerEvidence {
   const blocks = sourceBlocks(section)
   const base = { blocks }
+  if (question.evidenceAbsence === 'not-mentioned') return { ...base, ranges: [], state: 'not-mentioned' }
   const conflict = readingEvidenceKeyConflicts[question.id]
   if (conflict && question.correctAnswer === conflict.storedAnswer) return { ...base, ranges: [], state: 'key-conflict' }
   if (String(question.correctAnswer).toUpperCase() === 'NOT GIVEN') {

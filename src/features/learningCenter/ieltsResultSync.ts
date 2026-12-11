@@ -13,7 +13,7 @@ export function waitForIeltsClassSync(testId: string, date: string) {
 export function syncIeltsClassResult(type: 'reading' | 'listening', test: IELTSTest, result: TestResult, assignmentId?: string, savedParts?: IeltsClassPart[]) {
   if (result.leaderboardEligible === false) return Promise.resolve()
   const details = ieltsResultDetails(test, result, savedParts)
-  const partial = Boolean(result.isPartial) || result.totalQuestions !== 40
+  const partial = Boolean(result.isPartial) || result.totalQuestions !== test.totalQuestions
   const userId = useAuthStore.getState().user?.id
   const acknowledgeResult = () => { if (useAuthStore.getState().user?.id === userId) { try { accountStorageFor(userId ?? 'guest').setItem(`smarttest-${type}-sync:${userId ?? 'guest'}:${result.testId}-${result.date}`, 'ok') } catch { /* The idempotent server save can be retried without storage. */ } } }
   const acknowledgeDetails = () => { if (details && useAuthStore.getState().user?.id === userId) { try { accountStorageFor(userId ?? 'guest').setItem(ieltsDetailsSyncKey(type, result), JSON.stringify(details)) } catch { /* Retry safely when storage is unavailable. */ } } }

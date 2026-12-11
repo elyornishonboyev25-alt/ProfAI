@@ -1,6 +1,6 @@
 import type { IELTSTest, TestResult } from '@/types/ieltsTypes'
 import type { ReadingAnalysisHistoryEntry } from '@/utils/readingAnalysisStorage'
-import { calculateBandScore } from '@/utils/ieltsUtils'
+import { calculateIeltsPaperBandScore } from '@/utils/ieltsUtils'
 
 export type IeltsClassPart = Pick<ReadingAnalysisHistoryEntry['sectionSummaries'][number], 'partNumber' | 'sectionTitle' | 'totalQuestions' | 'correctAnswers' | 'incorrectAnswers' | 'skippedAnswers'>
 
@@ -16,11 +16,11 @@ export function ieltsResultDetails(test: IELTSTest, result: TestResult, savedPar
     || new Set(sectionSummaries.map(part => part.partNumber)).size !== sectionSummaries.length) return undefined
   const sum = (key: 'totalQuestions' | 'correctAnswers' | 'incorrectAnswers' | 'skippedAnswers') => sectionSummaries.reduce((total, part) => total + part[key], 0)
   if (sum('totalQuestions') !== result.totalQuestions || sum('correctAnswers') !== result.correctAnswers) return undefined
-  const partial = Boolean(result.isPartial) || result.totalQuestions !== 40
+  const partial = Boolean(result.isPartial) || result.totalQuestions !== test.totalQuestions
   const skipped = sum('skippedAnswers')
   return { version: 1 as const, testId: test.id, partial, total: result.totalQuestions, correct: result.correctAnswers,
     incorrect: sum('incorrectAnswers'), skipped,
-    ...(!partial ? { bandScore: calculateBandScore(result.correctAnswers, result.totalQuestions - skipped) } : {}), sectionSummaries }
+    ...(!partial ? { bandScore: calculateIeltsPaperBandScore(test, result.correctAnswers, result.totalQuestions - skipped) } : {}), sectionSummaries }
 }
 
 export function ieltsDetailsSyncKey(type: 'reading' | 'listening', result: TestResult) {

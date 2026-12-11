@@ -28,7 +28,7 @@ export async function getIeltsStanding(testId: string, viewerId: string) {
     prisma.testAttempt.findMany({
       where: { test: { category: 'IELTS', slug: { in: [`ielts-reading-sync-${normalized}`, `ielts-listening-sync-${normalized}`] } } },
       orderBy: { completedAt: 'asc' }, take: 20_000,
-      select: { userId: true, correctAnswers: true, totalQuestions: true, timeSpentSec: true, completedAt: true },
+      select: { userId: true, correctAnswers: true, totalQuestions: true, timeSpentSec: true, completedAt: true, breakdown: true },
     }),
     prisma.assessmentResult.findMany({
       where: { examType: 'IELTS', maxScore: 9, OR: [
@@ -41,7 +41,12 @@ export async function getIeltsStanding(testId: string, viewerId: string) {
     }),
   ])
   const ranked = rankFirstIeltsAttempts([
-    ...legacy.map(result => ({ userId: result.userId, total: ieltsBandForCorrect(result.correctAnswers), correct: result.correctAnswers, durationSec: result.timeSpentSec, completedAt: result.completedAt })),
+    ...legacy.map(result => {
+      const details = result.breakdown as { bandScore?: number } | null
+      const total = testId.startsWith('cambridge-1-reading-') && typeof details?.bandScore === 'number'
+        ? details.bandScore : ieltsBandForCorrect(result.correctAnswers)
+      return { userId: result.userId, total, correct: result.correctAnswers, durationSec: result.timeSpentSec, completedAt: result.completedAt }
+    }),
     ...assessments.filter(result => assessmentBelongsToTest(result, testId) && (result.breakdown as { partial?: boolean; leaderboardEligible?: boolean } | null)?.partial !== true && (result.breakdown as { leaderboardEligible?: boolean } | null)?.leaderboardEligible !== false)
       .map(result => ({ userId: result.userId, total: result.score, correct: Number((result.breakdown as { correct?: number } | null)?.correct) || 0, durationSec: result.durationSec, completedAt: result.completedAt })),
   ])

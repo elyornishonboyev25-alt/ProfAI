@@ -84,7 +84,7 @@ function buildSections(index: number): MockSection[] {
       order: 2,
       title: 'Reading',
       durationMinutes: 60,
-      meta: '3 passages · 40 questions',
+      meta: `${readingEntry?.testType === 'General Training' ? '3 parts' : '3 passages'} · ${readingEntry?.totalQuestions ?? 40} questions`,
       available: readingAvailable,
       launchPath: readingAvailable && readingEntry ? `/test/reading/${readingEntry.testId}` : null,
     },

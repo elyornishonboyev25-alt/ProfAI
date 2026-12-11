@@ -12,6 +12,8 @@ import { fullReadingTest8 } from '../data/fullReadingTest8'
 import { fullReadingTest9 } from '../data/fullReadingTest9'
 import { fullReadingTest10 } from '../data/fullReadingTest10'
 import { readingFullTests23to30 } from '../data/readingFullTests23to30'
+import { cambridge1ReadingTests } from '../data/cambridge1ReadingTests'
+import { withReadingCatalogTitle } from './ieltsTrackCatalog'
 import { telegramReadingTests } from '../data/telegramIeltsPapers'
 import { mockReadingTests } from '../data/ieltsReadingPassages'
 import { mockListeningTests } from '../data/listeningPassages'
@@ -19,6 +21,7 @@ import { resolveGeneratedTestById } from './generatedIeltsTests'
 import { readingEvidenceKeyConflicts } from '../data/readingAnswerEvidence'
 
 const CATALOG: IELTSTest[] = [
+  ...cambridge1ReadingTests,
   fullReadingTest,
   fullReadingTest2,
   fullReadingTest3,
@@ -71,11 +74,12 @@ export function resolveIeltsTestById(testId: string, result?: Pick<TestResult, '
     return repaired ? { ...paper, sections } : paper
   }
   const snapshot = result?.detailedBreakdown?.paperSnapshot
-  if (snapshot?.id === normalized && Array.isArray(snapshot.sections) && snapshot.sections.length) return repairVerifiedReadingCorrections(snapshot)
+  if (snapshot?.id === normalized && Array.isArray(snapshot.sections) && snapshot.sections.length) return withReadingCatalogTitle(repairVerifiedReadingCorrections(snapshot))
   const stored = readIeltsPaperSnapshot(result?.detailedBreakdown?.paperSnapshotKey, normalized)
-  if (stored) return repairVerifiedReadingCorrections(stored)
-  if (known) return known
-  return resolveGeneratedTestById(normalized)
+  if (stored) return withReadingCatalogTitle(repairVerifiedReadingCorrections(stored))
+  if (known) return withReadingCatalogTitle(known)
+  const generated = resolveGeneratedTestById(normalized)
+  return generated ? withReadingCatalogTitle(generated) : null
 }
 
 export function listKnownIeltsTests(): IELTSTest[] {

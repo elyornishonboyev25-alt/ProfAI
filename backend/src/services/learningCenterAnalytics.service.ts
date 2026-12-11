@@ -1,6 +1,7 @@
 import type { TestCategory } from '@prisma/client'
 import { objectiveParts } from './ieltsObjectiveDetails.service.js'
 import { ieltsBandForCorrect } from './ieltsStanding.service.js'
+import { ieltsPaperBand, ieltsPaperTotal } from './ieltsPaperScoring.service.js'
 
 export type LearningResultPoint = {
   id: string
@@ -133,11 +134,14 @@ export function normalizeTestAttempt(attempt: {
   test: { title: string; category: TestCategory; subjects: string[]; description?: string | null }
 }): LearningResultPoint {
   const details = attempt.breakdown && typeof attempt.breakdown === 'object' ? attempt.breakdown as Record<string, unknown> : {}
+  const paperId = typeof details.testId === 'string' ? details.testId : attempt.test.description?.match(/^Synced IELTS (?:Reading|Listening) attempt \((.+)\)$/)?.[1] ?? ''
   const skill = inferAttemptSkill(attempt.test.category, attempt.test.subjects, attempt.test.title)
   const score = attempt.test.category === 'SAT'
     ? skill === 'SAT_OVERALL' ? percentToSatScore(attempt.percentage) : Math.round((200 + Math.max(0, Math.min(100, attempt.percentage)) * 6) / 10) * 10
-    : ieltsBandForCorrect(attempt.correctAnswers ?? Math.round(attempt.percentage * 40 / 100))
-  const partial = attempt.test.category === 'IELTS' && (!['IELTS_READING', 'IELTS_LISTENING'].includes(skill) || attempt.totalQuestions !== undefined && attempt.totalQuestions !== 40 || details.partial === true)
+    : paperId.startsWith('cambridge-1-reading-')
+      ? ieltsPaperBand(paperId, attempt.correctAnswers ?? Math.round(attempt.percentage * ieltsPaperTotal(paperId) / 100), typeof details.skipped === 'number' ? ieltsPaperTotal(paperId) - details.skipped : ieltsPaperTotal(paperId))
+      : ieltsBandForCorrect(attempt.correctAnswers ?? Math.round(attempt.percentage * 40 / 100))
+  const partial = attempt.test.category === 'IELTS' && (!['IELTS_READING', 'IELTS_LISTENING'].includes(skill) || attempt.totalQuestions !== undefined && attempt.totalQuestions !== ieltsPaperTotal(paperId) || details.partial === true)
   return {
     id: attempt.id,
     examType: attempt.test.category,

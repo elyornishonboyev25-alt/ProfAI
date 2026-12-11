@@ -63,7 +63,7 @@ import { formatCorrectAnswer, formatUserAnswer } from '../utils/readingReview'
 
 // Utils
 import {
-  calculateBandScore,
+  calculateIeltsPaperBandScore,
   evaluateReadingAnswers,
   formatQuestionNumberRange,
 } from '../utils/ieltsUtils'
@@ -1662,7 +1662,7 @@ export default function IELTSReadingInterface({
     const correctCount = analysis.summary.correctAnswers
     const totalQuestions = analysis.summary.totalQuestions
     const isPartial = !isCompleteIeltsObjectiveSection(isListening ? 'IELTS_LISTENING' : 'IELTS_READING', test.sections.length, activeSections.length)
-    const score = isPartial ? 0 : calculateBandScore(correctCount, totalQuestions - analysis.summary.skippedAnswers)
+    const score = isPartial ? 0 : calculateIeltsPaperBandScore(test, correctCount, totalQuestions - analysis.summary.skippedAnswers)
     const timeSpent = getCurrentTimeSpent()
 
     const result: TestResult = {

@@ -65,27 +65,31 @@ try {
   }
   await send('Runtime.enable')
   await send('Page.navigate', { url: `http://127.0.0.1:${server.address().port}` })
-  await until('document.querySelectorAll(".owner-navigation button").length===5')
+  await until('document.querySelectorAll(".owner-navigation button").length===6')
   await mkdir(screenshots, { recursive: true })
   for (const [width, height] of [[1440, 1000], [390, 844]]) {
     await send('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile: width < 640 })
-    for (const [section, name] of [[1, 'users'], [2, 'payments']]) {
+    for (const [section, name] of [[1, 'users'], [2, 'payments'], [5, 'promocodes']]) {
       await evaluate(`document.querySelectorAll('.owner-navigation button')[${section}].click()`)
-      await until(name === 'users' ? '!!document.querySelector(".owner-users-list")' : '!!document.querySelector(".owner-promotions-list")')
+      await until(name === 'users' ? '!!document.querySelector(".owner-users-list")' : name === 'promocodes' ? '!!document.querySelector(".owner-promo-list")' : '!!document.querySelector(".owner-promotions-list")')
       assert.equal(await evaluate('document.documentElement.scrollWidth <= window.innerWidth'), true, `${name} overflows at ${width}px`)
       assert.equal(await evaluate(`[...document.querySelectorAll('.owner-update-badge')].every(node=>{const r=node.getBoundingClientRect();return r.width>=22&&r.left>=0&&r.right<=innerWidth&&r.top>=0})`), true, 'badges remain visible')
       if (name === 'users') {
         await evaluate('document.querySelectorAll("button.owner-metric")[1].click()')
         await until('document.querySelector(".owner-users-list")?.innerText.includes("Today Learner")')
-      } else {
+      } else if (name === 'payments') {
         assert.equal(await evaluate('document.querySelector(".owner-promotions-list").innerText.includes("IVYEXAMPLE")'), true)
         assert.equal(await evaluate('document.querySelector(".owner-promotions-list").innerText.includes("USD 3.00")'), true)
+      }
+      if (name === 'promocodes') {
+        assert.equal(await evaluate('document.querySelectorAll(".owner-promo-fields select").length'), 2)
+        assert.equal(await evaluate('document.querySelector(".owner-promo-list").innerText.includes("STUDY_MONTH")'), true)
       }
       const screenshot = await send('Page.captureScreenshot', { format: 'png', captureBeyondViewport: false })
       await writeFile(join(screenshots, `${name}-${width}.png`), Buffer.from(screenshot.data, 'base64'))
     }
     await evaluate('window.setLanguage("uz")')
-    await until('document.querySelector(".owner-promotions-list")?.innerText.includes("Promokod: IVYEXAMPLE")')
+    await until('document.querySelector("#owner-promo-title")?.textContent==="Promokod"')
     assert.equal(await evaluate('document.documentElement.scrollWidth <= window.innerWidth'), true, `Uzbek layout overflows at ${width}px`)
     await evaluate('window.setLanguage("en")')
   }

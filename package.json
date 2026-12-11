@@ -65,6 +65,7 @@
     "test:result-resilience": "node scripts/test-account-data.mjs && node scripts/test-account-storage-failures.mjs && node scripts/test-account-deletion.mjs && node scripts/test-listening-parts-ui.mjs scripts/tests/account-data-sync-ui.tsx && node scripts/test-listening-parts-ui.mjs scripts/tests/listening-results-recovery-ui.tsx && node backend/scripts/account-data.test.mjs",
     "test:account-usage": "node scripts/test-auth-session.mjs && node scripts/test-listening-parts-ui.mjs scripts/tests/account-usage-ui.tsx",
     "test:owner-access": "node scripts/test-owner-access.mjs",
+    "test:owner-promocodes": "npm --prefix backend run build && node --test backend/scripts/owner-promo.test.mjs backend/scripts/checkout-promo.test.mjs backend/scripts/campaign-promo.test.mjs && node scripts/test-listening-parts-ui.mjs scripts/tests/owner-promo-ui.tsx && node scripts/test-listening-parts-ui.mjs scripts/tests/owner-dashboard-ui.tsx && node scripts/test-owner-dashboard-browser.mjs",
     "test:educational-media": "node scripts/test-educational-media.mjs",
     "test:vocabulary-ui": "npm run sync:sat-vocabulary && node scripts/test-vocabulary-ui.mjs",
     "test:ielts-vocabulary-ui": "node scripts/test-listening-parts-ui.mjs scripts/tests/ielts-test-vocabulary-ui.tsx",

@@ -12,11 +12,13 @@ import './promo.css'
 type PromoStatus = { telegramEnabled: boolean; botUsername: string; channelUrl: string }
 type Outcome = { tone: 'success' | 'error'; message: string }
 type RedeemResponse =
+  | { kind: 'DISCOUNT'; code: string; percent: number }
+  | { kind: 'OWNER_PREMIUM'; duration: string; startsAt: string; expiresAt: string | null; deferred: boolean }
   | { kind: 'PROMO' | 'REFERRAL'; days: number }
   | { kind: 'CAMPAIGN'; months: number; startsAt: string; expiresAt: string; deferred: boolean; afterLaunchGift: boolean }
 
 /** Ways to pay less: the Telegram wheel, group buying and a friend's invitation code. */
-export default function PromoCode({ wheel, onRedeemed }: { wheel: WheelDiscountState & { refresh: () => Promise<void> }; onRedeemed: () => void }) {
+export default function PromoCode({ wheel, onRedeemed, onDiscount }: { wheel: WheelDiscountState & { refresh: () => Promise<void> }; onRedeemed: () => void; onDiscount?: (code: string) => void }) {
   const text = useBillingText()
   const navigate = useNavigate()
   const [params] = useSearchParams()
@@ -54,6 +56,24 @@ export default function PromoCode({ wheel, onRedeemed }: { wheel: WheelDiscountS
     setBusy('apply'); setOutcome(null)
     try {
       const result = await apiClient.post<RedeemResponse>('/promo/redeem', { code })
+      if (result.kind === 'DISCOUNT') {
+        onDiscount?.(result.code)
+        setOutcome({ tone: 'success', message: text(`Code applied — ${result.percent}% off. Choose a plan to use your discount.`, `Kod qo‘llandi — ${result.percent}% chegirma. Foydalanish uchun tarif tanlang.`, `Код применён — скидка ${result.percent}%. Выберите тариф для оплаты.`) })
+        setCode('')
+        return
+      }
+      if (result.kind === 'OWNER_PREMIUM') {
+        const reward = result.duration === 'UNLIMITED'
+          ? text('Unlimited Premium', 'Muddatsiz Premium', 'Бессрочный Premium')
+          : result.duration === 'WEEK' ? text('1 week of Premium', '1 haftalik Premium', '1 неделя Premium')
+          : result.duration === 'QUARTER' ? text('3 months of Premium', '3 oylik Premium', '3 месяца Premium')
+          : text('1 month of Premium', '1 oylik Premium', '1 месяц Premium')
+        setOutcome({ tone: 'success', message: result.deferred
+          ? text(`${reward} saved. It begins after your current access ends.`, `${reward} saqlandi. Joriy obunangiz tugagach boshlanadi.`, `${reward} сохранён. Начнётся после текущей подписки.`)
+          : text(`${reward} activated.`, `${reward} faollashtirildi.`, `${reward} активирован.`) })
+        setCode(''); onRedeemed()
+        return
+      }
       const message = result.kind === 'CAMPAIGN'
         ? result.afterLaunchGift
           ? text(`You are currently using PRO. This code will activate ${result.months} additional months of PRO after your free 1-month PRO ends. Your code is saved; you do not need to enter it again.`,

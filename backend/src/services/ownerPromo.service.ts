@@ -1,0 +1,83 @@
+import { z } from 'zod'
+import { prisma } from '../lib/prisma.js'
+import { BillingError, lockBilling } from './billing.service.js'
+import { CAMPAIGN_PROMOS } from './campaignPromo.service.js'
+import { isConfiguredCheckoutCode } from './checkoutPromo.service.js'
+import { extendBillingExpiry } from '../utils/billingCatalog.js'
+import { recordPremiumEvent } from './premiumHistory.service.js'
+import { claimLaunchGift } from './launchGift.service.js'
+
+export const ownerPromoKey = (code: string) => code.trim().toUpperCase().replace(/[^A-Z0-9]/g, '')
+const codeSchema = z.string().trim().min(3).max(24).regex(/^[A-Za-z0-9_]+$/).transform(code => code.toUpperCase())
+  .refine(code => ownerPromoKey(code).length >= 3)
+export const ownerPromoSchema = z.discriminatedUnion('kind', [
+  z.object({ code: codeSchema, kind: z.literal('DISCOUNT'), percent: z.union([z.literal(10), z.literal(20), z.literal(30)]) }).strict(),
+  z.object({ code: codeSchema, kind: z.literal('PREMIUM'), duration: z.enum(['WEEK', 'MONTH', 'QUARTER', 'UNLIMITED']) }).strict(),
+])
+
+export async function createOwnerPromo(actorId: string, input: unknown) {
+  const value = ownerPromoSchema.parse(input)
+  const key = ownerPromoKey(value.code)
+  return prisma.$transaction(async tx => {
+    // Serialize registry changes, including simultaneous creates by two owners.
+    await tx.$queryRaw`SELECT 1::int FROM pg_advisory_xact_lock(hashtextextended('owner-promo-registry', 0))`
+    const [existing, personal, referral] = await Promise.all([
+      tx.ownerPromoCode.findUnique({ where: { key } }),
+      tx.promoCode.findUnique({ where: { code: key } }),
+      tx.user.findUnique({ where: { referralCode: key }, select: { id: true } }),
+    ])
+    if (existing || personal || referral || isConfiguredCheckoutCode(key) || CAMPAIGN_PROMOS.some(promo => ownerPromoKey(promo.code) === key)) {
+      throw new BillingError('PROMO_EXISTS', 'This code already exists. Choose another code.', 409)
+    }
+    return tx.ownerPromoCode.create({ data: { ...value, key, createdBy: actorId } })
+  })
+}
+
+export type OwnerPromoResult =
+  | { ok: true; kind: 'DISCOUNT'; code: string; percent: number }
+  | { ok: true; kind: 'OWNER_PREMIUM'; duration: string; startsAt: string; expiresAt: string | null; deferred: boolean }
+  | { ok: false; code: 'INVALID_CODE' | 'ALREADY_USED' }
+
+export async function redeemOwnerPromo(userId: string, key: string): Promise<OwnerPromoResult | null> {
+  const promo = await prisma.ownerPromoCode.findUnique({ where: { key } })
+  if (!promo) return null
+  if (!promo.active) return { ok: false, code: 'INVALID_CODE' }
+  if (promo.kind === 'DISCOUNT') return { ok: true, kind: 'DISCOUNT', code: promo.code, percent: promo.percent! }
+  await claimLaunchGift(userId)
+  return prisma.$transaction(async tx => {
+    await lockBilling(tx, userId)
+    // A concurrent deactivation must complete before (or after) this redemption.
+    await tx.$queryRaw`SELECT "key" FROM "OwnerPromoCode" WHERE "key" = ${key} FOR UPDATE`
+    if (!(await tx.ownerPromoCode.findUnique({ where: { key } }))?.active) return { ok: false, code: 'INVALID_CODE' }
+    if (await tx.ownerPromoRedemption.findUnique({ where: { userId_promoKey: { userId, promoKey: key } } })) return { ok: false, code: 'ALREADY_USED' }
+    const now = new Date()
+    const [subscriptions, grant] = await Promise.all([
+      tx.billingSubscription.findMany({ where: { userId, expiresAt: { gt: now } } }),
+      tx.premiumGrant.findUnique({ where: { userId } }),
+    ])
+    const unlimited = promo.duration === 'UNLIMITED'
+    const startsAt = unlimited ? now : new Date(Math.max(now.getTime(),
+      grant && !grant.plan.startsWith('TRIAL_') ? grant.expiresAt?.getTime() ?? 0 : 0,
+      ...subscriptions.map(item => item.expiresAt.getTime())))
+    const months = promo.duration === 'QUARTER' ? 3 : 1
+    const expiresAt = unlimited ? null : promo.duration === 'WEEK' ? new Date(startsAt.getTime() + 7 * 86400000) : extendBillingExpiry(months, startsAt, now)
+    const plan = unlimited ? 'UNLIMITED' : promo.duration === 'WEEK' ? 'PRO_WEEK' : `PRO_${months}`
+    if (unlimited) {
+      // Existing unlimited owner access retains its original source and grant.
+      if (!grant || grant.expiresAt !== null || grant.plan.startsWith('TRIAL_')) {
+        const data = { plan, source: 'PROMO', startsAt, expiresAt: null, grantedBy: null }
+        await tx.premiumGrant.upsert({ where: { userId }, create: { userId, ...data }, update: data })
+      }
+    } else {
+      const current = subscriptions.find(item => item.audience === 'PRO')
+      await tx.billingSubscription.upsert({ where: { userId_audience: { userId, audience: 'PRO' } },
+        create: { userId, audience: 'PRO', plan, startsAt, expiresAt: expiresAt! },
+        update: current ? { expiresAt: expiresAt! } : { plan, startsAt, expiresAt: expiresAt! } })
+    }
+    await tx.ownerPromoRedemption.create({ data: { userId, promoKey: key, startsAt, expiresAt } })
+    await recordPremiumEvent(tx, { userId, originKey: `owner-promo:${userId}:${key}`, source: 'PROMO', promoCode: promo.code,
+      plan, startsAt, expiresAt, ...(promo.duration === 'WEEK' ? { days: 7 } : unlimited ? {} : { months }), createdAt: now })
+    return { ok: true, kind: 'OWNER_PREMIUM', duration: promo.duration!, startsAt: startsAt.toISOString(),
+      expiresAt: expiresAt?.toISOString() ?? null, deferred: startsAt > now }
+  })
+}

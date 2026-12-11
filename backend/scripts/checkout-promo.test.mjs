@@ -20,6 +20,8 @@ const { checkoutAmounts, checkoutPromotion, parseCheckoutPromotions } = await im
 const { billingProduct } = await import('../dist/utils/billingCatalog.js')
 const { default: router } = await import('../dist/routes/billing.routes.js')
 let spin = null, orders = [], subscriptions = []
+let ownerPromo = null
+prisma.ownerPromoCode.findUnique = async ({ where }) => ownerPromo?.key === where.key ? ownerPromo : null
 const matchesOrder = (order, where) => Object.entries(where).every(([key, value]) => {
   if (value && typeof value === 'object' && 'in' in value) return value.in.includes(order[key])
   if (value && typeof value === 'object' && 'lte' in value) return order[key] <= value.lte
@@ -28,6 +30,7 @@ const matchesOrder = (order, where) => Object.entries(where).every(([key, value]
 prisma.telegramLink.findUnique = async () => null
 prisma.wheelSpin.findFirst = async () => spin
 const tx = {
+  ownerPromoCode: { findUnique: (...args) => prisma.ownerPromoCode.findUnique(...args) },
   botOrder: { count: async () => 0 },
   premiumEvent: { create: async ({ data }) => data },
   $queryRaw: async () => [],
@@ -142,4 +145,22 @@ test('USD percentage promos do not need a rate; a zero invoice activates once wi
     assert.equal(await fulfillPayment(tx, orders[0], 'PROMO'), false)
     assert.equal(subscriptions[0].expiresAt.getTime(), expiry)
   } finally { env.AUTOMATED_BILLING_ENABLED = billingEnabled }
+})
+
+test('new owner discounts reach signed checkout immediately and deactivated codes reject old quotes', async t => {
+  const date = new Date().toISOString().slice(0, 10).split('-').reverse().join('.')
+  t.mock.method(globalThis, 'fetch', async () => ({ ok: true, json: async () => [{ Ccy: 'USD', Nominal: '1', Rate: '13100', Date: date }] }))
+  orders = []; spin = null
+  ownerPromo = { key: 'NEW20', code: 'NEW_20', active: true, kind: 'DISCOUNT', percent: 20 }
+  try {
+    const value = await quote('NEW_20')
+    assert.equal(value.amountUsd, 4399)
+    ownerPromo.active = false
+    await assert.rejects(checkout(value), error => error.code === 'INVALID_PROMO_CODE')
+    assert.equal(orders.length, 0)
+    ownerPromo.active = true
+    assert.equal((await checkout(value)).status, 201)
+    assert.equal(orders[0].reference, 'promo:NEW_20')
+    assert.equal(orders[0].amountMinor, value.amountUzs * 100)
+  } finally { ownerPromo = null }
 })

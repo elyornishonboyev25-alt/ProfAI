@@ -10,6 +10,7 @@ import ReviewModeration from '@/components/landing/ReviewModeration'
 import OwnerReportInbox from '@/components/support/OwnerReportInbox'
 import OwnerAccountActivity from '@/components/owner/OwnerAccountActivity'
 import OwnerPromotions from '@/components/owner/OwnerPromotions'
+import OwnerPromoCodes from '@/components/owner/OwnerPromoCodes'
 import OwnerPaymentDetails, { paymentAmount, type OwnerPayment } from '@/components/owner/OwnerPaymentDetails'
 import { useOwnerUpdates, type OwnerSection } from '@/components/owner/useOwnerUpdates'
 import { activityText } from '@/i18n/ownerActivity'
@@ -168,9 +169,10 @@ export default function OwnerDashboard() {
     </div>
 
     <nav className="owner-navigation" aria-label={t('Owner dashboard')}>
-      {([{ id: 'activity', label: 'Activity' }, { id: 'users', label: 'Users' }, { id: 'payments', label: 'Payments' }, { id: 'reports', label: 'Reports' }, { id: 'reviews', label: 'Reviews' }] as const).map(item => <button type="button" key={item.id} aria-pressed={section === item.id} className={section === item.id ? 'is-active' : ''} onClick={() => { markSeen(item.id); setSection(item.id); setReload(value => value + 1) }}>{activityText(item.label, language)}{Boolean(counts?.[item.id]) && <span className="owner-update-badge" aria-label={t(item.id === 'reports' ? '{count} reports awaiting reply' : '{count} new updates', { count: counts![item.id] })}>{counts![item.id] > 99 ? '99+' : counts![item.id]}</span>}</button>)}
+      {([{ id: 'activity', label: 'Activity' }, { id: 'users', label: 'Users' }, { id: 'payments', label: 'Payments' }, { id: 'reports', label: 'Reports' }, { id: 'reviews', label: 'Reviews' }, { id: 'promocodes', label: 'Promocode' }] as const).map(item => <button type="button" key={item.id} aria-pressed={section === item.id} className={section === item.id ? 'is-active' : ''} onClick={() => { markSeen(item.id); setSection(item.id); setReload(value => value + 1) }}>{item.id === 'promocodes' ? t('Promocode') : activityText(item.label, language)}{Boolean(counts?.[item.id]) && <span className="owner-update-badge" aria-label={t(item.id === 'reports' ? '{count} reports awaiting reply' : '{count} new updates', { count: counts![item.id] })}>{counts![item.id] > 99 ? '99+' : counts![item.id]}</span>}</button>)}
     </nav>
     {section === 'activity' && <OwnerAccountActivity language={language} reload={reload} />}
+    {section === 'promocodes' && <OwnerPromoCodes language={language} reload={reload} />}
     {error && <div role="alert" className="mb-5 rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-medium text-red-700">{error}</div>}
     {loading && !overview && <p role="status" className="rounded-2xl bg-white p-6 text-slate-600">{t('Loading data…')}</p>}
     {overview && <>

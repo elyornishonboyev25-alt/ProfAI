@@ -9,6 +9,7 @@ prisma.botEnrollment.findMany = async () => []
 prisma.botEnrollment.updateMany = async () => ({ count: 0 })
 prisma.botClass.findMany = async () => []
 const { redeemCode } = await import('../dist/services/promo.service.js')
+prisma.ownerPromoCode.findUnique = async () => null
 const { claimLaunchGift, LAUNCH_GIFT_CAPACITY } = await import('../dist/services/launchGift.service.js')
 const { accountOverview } = await import('../dist/services/billing.service.js')
 

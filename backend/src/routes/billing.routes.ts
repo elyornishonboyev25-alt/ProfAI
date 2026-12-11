@@ -16,7 +16,8 @@ import { paymentProviders, checkoutUrl, expireStripeCheckout } from '../services
 import { approvedMedia } from '../services/educationalMedia.service.js'
 import { voiceUsageSnapshot } from '../services/voiceAllowance.service.js'
 import { createPaymentQuote, dollarRate, readPaymentQuote, verifyPaymentQuote } from '../services/billingQuote.service.js'
-import { checkoutAmounts, checkoutPromotion } from '../services/checkoutPromo.service.js'
+import { checkoutAmounts, resolveCheckoutPromotion } from '../services/checkoutPromo.service.js'
+import { createOwnerPromo, ownerPromoKey } from '../services/ownerPromo.service.js'
 import { cancelExpiredUserClickPayments } from '../services/paymentExpiry.service.js'
 
 const router = Router()
@@ -42,7 +43,7 @@ router.get('/quote', requireAuth, asyncHandler(async (req, res) => {
   const product = billingProduct(payload.product)
   if (!product) throw new BillingError('INVALID_PLAN', 'Choose a valid plan.', 400)
   const { discount } = await activeDiscount(req.user!.id)
-  const promo = checkoutPromotion(payload.promoCode, product)
+  const promo = await resolveCheckoutPromotion(payload.promoCode, product)
   const rate = payload.currency === 'UZS' || promo?.amountUzs !== undefined ? await dollarRate() : { rate: 0, date: '' }
   const amounts = checkoutAmounts(product, discount?.percent ?? 0, promo, rate.rate)
   return res.json({ ...createPaymentQuote({ ...product, amountUsd: amounts.amountUsd }, rate, Date.now(), {
@@ -83,7 +84,7 @@ router.post('/checkout', requireAuth, asyncHandler(async (req, res) => {
   if (!listed) throw new BillingError('INVALID_PLAN', 'Choose a valid plan.', 400)
   // The wheel discount must still be valid when the order is created.
   const { discount } = await activeDiscount(req.user!.id)
-  const promo = checkoutPromotion(payload.promoCode, listed)
+  const promo = await resolveCheckoutPromotion(payload.promoCode, listed)
   const signed = payload.currency === 'UZS' || promo ? readPaymentQuote(payload.quote) : null
   if (payload.currency === 'UZS' && (!signed || signed.rate <= 0)) throw new BillingError('QUOTE_EXPIRED', 'Please refresh the payment amount before continuing.', 409)
   const amounts = checkoutAmounts(listed, discount?.percent ?? 0, promo, signed?.rate ?? 0)
@@ -96,6 +97,12 @@ router.post('/checkout', requireAuth, asyncHandler(async (req, res) => {
   if (!free && !provider?.enabled) throw new BillingError('PAYMENTS_UNAVAILABLE', 'This payment method is not available yet.', 503)
   const amountUzs = payload.currency === 'UZS' ? amounts.amountUzs : 0
   const order = await prisma.$transaction(async tx => {
+    if (promo?.ownerPromoKey) {
+      await tx.$queryRaw`SELECT "key" FROM "OwnerPromoCode" WHERE "key" = ${promo.ownerPromoKey} FOR SHARE`
+      if (!(await tx.ownerPromoCode.findUnique({ where: { key: promo.ownerPromoKey } }))?.active) {
+        throw new BillingError('INVALID_PROMO_CODE', 'This promo code is no longer active.', 400)
+      }
+    }
     if (discount) {
       await lockBot(tx)
       const reserved = await tx.botOrder.count({ where: { wheelSpinId: discount.id, OR: [{ status: 'PROCESSING' }, { status: 'PENDING', expiresAt: { gt: new Date() } }] } })
@@ -159,6 +166,25 @@ router.delete('/requests/:id', requireAuth, asyncHandler(async (req, res) => {
   })
   if (request.count !== 1) return res.status(409).json({ message: 'This request cannot be canceled.' })
   return res.json({ status: 'CANCELED' })
+}))
+
+router.get('/owner/promo-codes', requireAuth, requireOwner, asyncHandler(async (req, res) => {
+  const page = pageSchema.parse(req.query.page)
+  const [items, total] = await Promise.all([
+    prisma.ownerPromoCode.findMany({ orderBy: [{ createdAt: 'desc' }, { key: 'asc' }], skip: (page - 1) * PAGE_SIZE, take: PAGE_SIZE,
+      include: { _count: { select: { redemptions: true } } } }),
+    prisma.ownerPromoCode.count(),
+  ])
+  return res.json({ items, total, page, pageSize: PAGE_SIZE })
+}))
+router.post('/owner/promo-codes', requireAuth, requireOwner, asyncHandler(async (req, res) => {
+  return res.status(201).json(await createOwnerPromo(req.user!.id, req.body))
+}))
+router.patch('/owner/promo-codes/:code', requireAuth, requireOwner, asyncHandler(async (req, res) => {
+  const { active } = z.object({ active: z.boolean() }).strict().parse(req.body)
+  const updated = await prisma.ownerPromoCode.updateMany({ where: { key: ownerPromoKey(req.params.code) }, data: { active } })
+  if (!updated.count) throw new BillingError('PROMO_NOT_FOUND', 'Promo code not found.', 404)
+  return res.json({ active })
 }))
 
 router.get('/owner/users', requireAuth, requireOwner, asyncHandler(async (req, res) => {

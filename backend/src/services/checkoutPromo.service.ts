@@ -2,6 +2,7 @@ import { z } from 'zod'
 import { env } from '../config/env.js'
 import { discountedAmount, type BillingProduct } from '../utils/billingCatalog.js'
 import { BillingError } from './billing.service.js'
+import { prisma } from '../lib/prisma.js'
 
 const promotionSchema = z.object({
   percent: z.number().int().min(1).max(100).optional(),
@@ -25,6 +26,22 @@ export function parseCheckoutPromotions(value: string) {
 }
 
 const promotions = parseCheckoutPromotions(env.BILLING_PROMO_CODES)
+
+export function isConfiguredCheckoutCode(key: string) {
+  return Object.keys(promotions).some(code => code.replace(/_/g, '') === key)
+}
+
+/** Read owner codes on every quote and checkout; changes need no process restart. */
+export async function resolveCheckoutPromotion(rawCode: string | undefined, product: BillingProduct): Promise<(CheckoutPromotion & { code: string; ownerPromoKey?: string }) | null> {
+  const code = normalizeCheckoutCode(rawCode ?? '')
+  if (!code || promotions[code]) return checkoutPromotion(rawCode, product)
+  const promo = await prisma.ownerPromoCode.findUnique({ where: { key: code.replace(/_/g, '') } })
+  if (!promo?.active || promo.kind !== 'DISCOUNT' || !promo.percent) {
+    throw new BillingError('INVALID_PROMO_CODE', 'This promo code is not valid for the selected plan.', 400)
+  }
+  // Return the entered spelling so signed quotes match the checkout input.
+  return { code, percent: promo.percent, ownerPromoKey: promo.key }
+}
 
 export function checkoutPromotion(rawCode: string | undefined, product: BillingProduct, now = Date.now()) {
   const code = normalizeCheckoutCode(rawCode ?? '')

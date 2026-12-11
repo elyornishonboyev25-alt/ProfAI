@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { apiClient } from '@/lib/apiClient'
 
-export type OwnerSection = 'activity' | 'users' | 'payments' | 'reports' | 'reviews'
+export type OwnerSection = 'activity' | 'users' | 'payments' | 'reports' | 'reviews' | 'promocodes'
 type Cursors = Partial<Record<OwnerSection, string>>
 type Updates = { checkedAt: string; counts: Record<OwnerSection, number> }
 const sections: OwnerSection[] = ['activity', 'users', 'payments', 'reports', 'reviews']
@@ -44,7 +44,7 @@ export function useOwnerUpdates(ownerId: string | undefined, enabled: boolean, r
     return () => { active = false; window.clearInterval(timer); document.removeEventListener('visibilitychange', onVisibility) }
   }, [enabled, key, reload])
   const markSeen = useCallback((section: OwnerSection) => {
-    if (!updates || section === 'reports') return
+    if (!updates || section === 'reports' || section === 'promocodes') return
     revision.current++
     cursors.current = { ...cursors.current, [section]: updates.checkedAt }
     try { localStorage.setItem(key, JSON.stringify(cursors.current)) } catch { /* Counts still work when storage is unavailable. */ }

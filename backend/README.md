@@ -2,6 +2,14 @@
 
 Production-grade Express + TypeScript backend for ProfAI.
 
+## Owner promo codes
+
+The owner dashboard's Promocode tab creates shared codes with either a 10%, 20% or 30% checkout discount, or free Premium for one week, one calendar month, three calendar months or an unlimited period. The existing owner access middleware protects list, create and activation endpoints under `/billing/owner/promo-codes`. Codes are stored in PostgreSQL and become usable immediately after activation; no environment change or restart is needed. Apply migration `20261211150000_owner_promo_codes` before running this version (production startup already runs `prisma migrate deploy`).
+
+Users can enter these codes in the existing Premium promo field; discount codes also work in the checkout field. Premium codes are recorded once per account and append finite access after existing subscriptions. Unlimited uses the same entitlement as owner-granted unlimited Premium. Deactivation blocks future use without removing access already granted. Existing Telegram, referral, campaign and environment-configured checkout codes retain their behavior, and conflicting code names cannot be created.
+
+Validation from the repository root: `npm run test:owner-promocodes`. This includes PostgreSQL migration constraints, concurrent redemption and rollback, owner authorization, checkout totals, UI flows and desktop/mobile browser checks.
+
 ## Telegram Classes & Premium
 
 `@IvyGoo_bot` first verifies a teacher's Gmail, then asks for a class name and creates its invitation link. Subsequent classes reuse the verified teacher identity. Students join through `?start=cls_<inviteCode>`, confirm their Gmail with an emailed code, and wait for teacher approval. A teacher can add students later or explicitly replace an active seat with an approved unpaid student. Replacement transfers only the remaining class entitlement and keeps both roster records.

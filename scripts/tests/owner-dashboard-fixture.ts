@@ -3,6 +3,12 @@ import { useAuthStore } from '@/store/authStore'
 
 export function installOwnerDashboardFixture() {
   const previousGet = apiClient.get
+  const previousPost = apiClient.post, previousPatch = apiClient.patch
+  const promoCodes = [
+    { key: 'WELCOME20', code: 'WELCOME20', kind: 'DISCOUNT', percent: 20, duration: null, active: true, createdAt: '2026-12-11T10:00:00Z', _count: { redemptions: 0 } },
+    { key: 'STUDYMONTH', code: 'STUDY_MONTH', kind: 'PREMIUM', percent: null, duration: 'MONTH', active: true, createdAt: '2026-12-10T10:00:00Z', _count: { redemptions: 12 } },
+    { key: 'FOREVER', code: 'FOREVER', kind: 'PREMIUM', percent: null, duration: 'UNLIMITED', active: false, createdAt: '2026-12-09T10:00:00Z', _count: { redemptions: 2 } },
+  ]
   const previousSession = useAuthStore.getState()
   const fixture = {
     requests: [] as string[], holdPeriod: '', finishOverview: null as null | (() => void), failOverview: false,
@@ -26,6 +32,7 @@ export function installOwnerDashboardFixture() {
       return result as T
     }
     if (url.pathname === '/billing/owner/users') return page([]) as T
+    if (url.pathname === '/billing/owner/promo-codes') return page([...promoCodes]) as T
     if (url.pathname === '/billing/owner/requests') return page(params.get('status') === 'APPROVED' ? [{ ...order, id: 'paid-uzs', currency: 'UZS', amountMinor: 3900000, amountUzs: 39000, status: 'APPROVED' }] : [order]) as T
     if (url.pathname === '/billing/owner/promotions') return page([
       { ...user('Wheel Winner'), promoCode: null, referralReceived: null, wheelSpin: { id: 'spin-fifty', percent: 50, expiresAt: '2099-10-31T04:10:00.000Z', usedAt: null }, paymentRequests: [order] },
@@ -35,5 +42,18 @@ export function installOwnerDashboardFixture() {
     if (url.pathname === '/auth/owner/activity') return { ...page([]), updatedAt: fixture.checkedAt, trackingSince: null, metrics: { onlineUsers: 0, totalDevices: 0, multipleDeviceAccounts: 0, logins: 0 } } as T
     throw new Error(`Unexpected fixture URL: ${path}`)
   }
-  return { fixture, restore: () => { apiClient.get = previousGet; useAuthStore.setState({ user: previousSession.user, accessToken: previousSession.accessToken, refreshToken: previousSession.refreshToken }) } }
+  apiClient.post = async <T,>(path: string, body?: unknown) => {
+    if (path !== '/billing/owner/promo-codes') throw new Error(`Unexpected POST: ${path}`)
+    const input = body as { code: string; kind: string; percent?: number; duration?: string }
+    const item = { ...input, key: input.code.replace(/_/g, ''), percent: input.percent ?? null, duration: input.duration ?? null, active: true, createdAt: '2026-12-11T10:00:00Z', _count: { redemptions: 0 } }
+    promoCodes.unshift(item)
+    return item as T
+  }
+  apiClient.patch = async <T,>(path: string, body?: unknown) => {
+    const item = promoCodes.find(item => path === `/billing/owner/promo-codes/${item.code}`)
+    if (!item) throw new Error(`Unexpected PATCH: ${path}`)
+    item.active = (body as { active: boolean }).active
+    return { active: item.active } as T
+  }
+  return { fixture, restore: () => { apiClient.get = previousGet; apiClient.post = previousPost; apiClient.patch = previousPatch; useAuthStore.setState({ user: previousSession.user, accessToken: previousSession.accessToken, refreshToken: previousSession.refreshToken }) } }
 }

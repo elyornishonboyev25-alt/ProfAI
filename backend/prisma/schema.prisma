@@ -187,6 +187,7 @@ model User {
   referralRewards                     ReferralReward[]
   promoCode                           PromoCode?
   campaignRedemptions                 CampaignRedemption[]
+  ownerPromoRedemptions                OwnerPromoRedemption[]
   wheelSpin                           WheelSpin?
   botEnrollments                      BotEnrollment[]
   featureUsage                        FeatureUsage[]
@@ -1414,6 +1415,32 @@ model CampaignRedemption {
   user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@id([userId, code])
+}
+
+// Owner-created codes are available immediately to all signed-in accounts.
+model OwnerPromoCode {
+  key         String   @id
+  code        String   @unique
+  kind        String
+  percent     Int?
+  duration    String?
+  active      Boolean  @default(true)
+  createdBy   String
+  createdAt   DateTime @default(now())
+  redemptions OwnerPromoRedemption[]
+}
+
+model OwnerPromoRedemption {
+  userId    String
+  promoKey  String
+  startsAt  DateTime
+  expiresAt DateTime?
+  createdAt DateTime @default(now())
+  user      User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  promo     OwnerPromoCode @relation(fields: [promoKey], references: [key])
+
+  @@id([userId, promoKey])
+  @@index([promoKey])
 }
 
 model FeatureUsage {

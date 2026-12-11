@@ -97,6 +97,17 @@ test('provider setup rotates keys, requires acknowledgement and can be cancelled
 })
 
 test('the authenticated ticket owns PCM streaming, transcripts, expiry and settlement', async t => {
+  let testStateReads = 0
+  const originalAccountRows = prisma.accountLearningData.findMany
+  t.after(() => { prisma.accountLearningData.findMany = originalAccountRows })
+  prisma.accountLearningData.findMany = async () => {
+    testStateReads++
+    return [
+      { key: 'ielts_test_session_active', value: JSON.stringify({ isTestActive: true, testMode: 'simulation' }) },
+      { key: 'profai:sat:active', value: JSON.stringify({ status: 'active', mode: 'exam' }) },
+    ]
+  }
+  const inheritedTest = { studyReference: { skill: 'writing', testId: 'unfinished-writing', mode: 'exam' }, writingDraft: 'Unsubmitted test draft.' }
   const provider = new WebSocketServer({ port: 0 })
   await once(provider, 'listening')
   const frames = [], providerSockets = []
@@ -118,13 +129,13 @@ test('the authenticated ticket owns PCM streaming, transcripts, expiry and settl
     for (const client of [...clients, ...provider.clients, ...speaking.clients]) client.terminate()
     gateway.close(); speaking.close(); provider.close(); http.close()
   })
-  const call = await startGeminiVoiceCall('learner', assistantContextSchema.parse({ threadId: 'owned' }), [{ role: 'user', content: 'My name is Elyor.' }], undefined, connect)
+  const call = await startGeminiVoiceCall('learner', assistantContextSchema.parse({ threadId: 'owned', ...inheritedTest }), [{ role: 'user', content: 'My name is Elyor.' }], undefined, connect)
   assert.equal(call.ticket.length, 43)
   assert.ok(!JSON.stringify(call).includes('fixture-server-secret'))
   assert.equal(call.model, 'gemini-3.8-live')
   assert.equal(await endGeminiVoiceCall('another-user', call.id), false)
   await assert.rejects(startGeminiVoiceCall('learner', assistantContextSchema.parse({ threadId: 'foreign' }), [], undefined, connect), /Chat not found/)
-  assert.equal(await updateGeminiVoiceContext('learner', call.id, assistantContextSchema.parse({ threadId: 'foreign' })), true, 'An established call stays attached to its original owned conversation')
+  assert.equal(await updateGeminiVoiceContext('learner', call.id, assistantContextSchema.parse({ threadId: 'foreign', ...inheritedTest })), true, 'Active tests cannot block context updates or replace the owned conversation')
   assert.equal(await updateGeminiVoiceContext('another-user', call.id, assistantContextSchema.parse({})), false)
   const client = new WebSocket(`ws://127.0.0.1:${http.address().port}/ws/ai-coach`); clients.push(client)
   const events = []
@@ -170,6 +181,7 @@ test('the authenticated ticket owns PCM streaming, transcripts, expiry and settl
   fixtureWindowMs = null
   await assert.rejects(startGeminiVoiceCall('learner', assistantContextSchema.parse({}), [], undefined, async () => { throw new Error('Fixture rejected setup') }), /Fixture rejected/)
   assert.ok([...reservations.values()].every(row => row.endedAt), 'A provider failure releases the reservation')
+  assert.equal(testStateReads, 0, 'Live connection and context updates never depend on saved test state')
 })
 
 test('readiness requires two generated audio turns with PCM input and reports a post-setup provider rejection', async t => {

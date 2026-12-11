@@ -1,5 +1,4 @@
 import { NovaDiagnostics } from './novaDiagnostics.js'
-import { assertNovaVoiceStudyAllowed } from './novaStudy.service.js'
 import { novaVocabulary, novaLanguageSchema, novaLanguageInstructions, inspectLanguage } from './novaLanguage.js'
 import { banterOpening } from './novaBanter.js'
 import { lessonControlParameters, lessonControlSchema } from './novaLesson.js'
@@ -14,7 +13,7 @@ import { z } from 'zod'
 import { env } from '../config/env.js'
 import { prisma } from '../lib/prisma.js'
 import { AiGenerationError } from './aiProvider.service.js'
-import { assistantContextSchema, assistantRequestSchema, boundedHistory, type AssistantContext } from './assistantPolicy.js'
+import { assistantContextSchema, assistantRequestSchema, boundedHistory, independentVoiceContext, type AssistantContext } from './assistantPolicy.js'
 import { answerAssistant, assistantData, loadAssistantRecords } from './assistant.service.js'
 import { reserveVoiceTime, settleVoiceTime, requireVoiceReservation, onVoiceReservationReplaced } from './voiceAllowance.service.js'
 import { voiceInstructions } from './voiceInstructions.js'
@@ -117,7 +116,7 @@ export async function endGeminiVoiceCall(userId: string, id: string, failed = fa
 export async function updateGeminiVoiceContext(userId: string, id: string, context: AssistantContext) {
   const call = calls.get(id)
   if (!call || call.userId !== userId) return false
-  await assertNovaVoiceStudyAllowed(userId, context)
+  context = independentVoiceContext(context)
   const next = { ...context, threadId: call.context.threadId ?? context.threadId }
   // Validate account ownership before adopting a server-backed thread ID.
   const version = ++call.contextVersion
@@ -176,7 +175,7 @@ async function runTool(call: Call, tool: { id?: string; name?: string; args?: { 
 }
 
 export async function startGeminiVoiceCall(userId: string, context: AssistantContext, history: History, signal?: AbortSignal, connectProvider = openGeminiLive, clientId?: string) {
-  await assertNovaVoiceStudyAllowed(userId, context)
+  context = independentVoiceContext(context)
   const keys = geminiLiveKeys()
   if (!keys.length) throw new AiGenerationError(503, 'VOICE_NOT_CONFIGURED', 'Gemini Live is not configured on this server.')
   const records = await loadAssistantRecords(userId, context.threadId)

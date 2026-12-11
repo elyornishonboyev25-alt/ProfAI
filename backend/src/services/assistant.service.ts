@@ -5,7 +5,7 @@ import type { NovaDiagnostics } from './novaDiagnostics.js'
 import { examPerformance } from './novaPersona.js'
 import { prisma } from '../lib/prisma.js'
 import { AiGenerationError, generateAiText } from './aiProvider.service.js'
-import { boundedHistory, buildCoachPrompt, parseAssistantReply, partialAssistantReply, type AssistantContext, type AssistantRequest } from './assistantPolicy.js'
+import { boundedHistory, buildCoachPrompt, independentVoiceContext, parseAssistantReply, partialAssistantReply, type AssistantContext, type AssistantRequest } from './assistantPolicy.js'
 import { researchForAssistant } from './assistantResearch.service.js'
 import { arithmeticFacts } from './novaArithmetic.js'
 import { resolveNovaLanguage, languageViolation, languageClarification, novaLanguageInstructions } from './novaLanguage.js'
@@ -36,8 +36,9 @@ export function assistantData(context: AssistantContext, records: Pick<Awaited<R
 }
 
 export async function answerAssistant(userId: string, request: AssistantRequest, signal?: AbortSignal, onReply?: (reply: string) => void, diagnostics?: NovaDiagnostics, learnerUtterance = request.message) {
+  if (request.delivery === 'voice') request = independentVoiceContext(request)
   const records = await loadAssistantRecords(userId, request.threadId)
-  const examActive = hasActiveExam(await novaAccountRows(userId)) || request.studyReference?.mode === 'exam'
+  const examActive = request.delivery !== 'voice' && (hasActiveExam(await novaAccountRows(userId)) || request.studyReference?.mode === 'exam')
   if (examActive && request.mode !== 'examiner') {
     const reply = request.language === 'en' ? 'Finish your active timed attempt first. We can review the source evidence afterwards.' : 'Avval faol timed testni yakunlang. Keyin savollarni dalillari bilan birga tahlil qilamiz.'
     const safe = parseAssistantReply(JSON.stringify({ reply }))

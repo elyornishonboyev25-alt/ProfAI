@@ -88,6 +88,11 @@ export async function run() {
     assert.equal(first.track.readyState, 'ended', 'A superseded permission grant is released')
     assert.equal(second.track.readyState, 'live')
     assert.equal(active.starts, 1)
+    await act(async () => useAiAssistantStore.getState().setExamModeActive(true))
+    assert.equal(useAiAssistantStore.getState().talkOpen, true, 'A timed test cannot close an independent Live conversation')
+    assert.equal(second.track.readyState, 'live', 'A test state change cannot revoke the Live microphone')
+    assert.equal(active.active, true)
+    await act(async () => useAiAssistantStore.getState().setExamModeActive(false))
     const lateEnd = active.onend, lateResult = active.onresult
     await act(async () => useAiAssistantStore.getState().closeTalk())
     assert.equal(second.track.readyState, 'ended', 'Store-driven close releases the meter synchronously')
@@ -96,6 +101,9 @@ export async function run() {
     assert.equal(active.starts, 1, 'Late onend cannot restart a closed recognizer')
     assert.equal(sent, 0)
 
+    await act(async () => { useAiAssistantStore.getState().setExamModeActive(true); useAiAssistantStore.getState().openTalk() })
+    assert.equal(useAiAssistantStore.getState().talkOpen, true, 'Live can open while an unrelated timed test remains active')
+    await act(async () => useAiAssistantStore.getState().setExamModeActive(false))
     await act(async () => useAiAssistantStore.getState().openTalk())
     const errored = await start()
     await finishStart(errored)

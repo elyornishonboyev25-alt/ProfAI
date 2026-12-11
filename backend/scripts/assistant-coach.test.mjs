@@ -21,7 +21,7 @@ const { fixtureAccessToken: signAccessToken, installSessionFixtures } = await im
 const { parseAssistantReply, partialAssistantReply, boundedHistory, buildCoachPrompt, assistantContextSchema } = await import('../dist/services/assistantPolicy.js')
 const { validateAudioAssessment } = await import('../dist/services/speakingAssessment.service.js')
 const { voiceInstructions } = await import('../dist/services/realtimeCoach.service.js')
-const { loadAssistantRecords } = await import('../dist/services/assistant.service.js')
+const { loadAssistantRecords, answerAssistant } = await import('../dist/services/assistant.service.js')
 const { generateAiText } = await import('../dist/services/aiProvider.service.js')
 const { readEventStream } = await import('../dist/utils/eventStream.js')
 
@@ -282,7 +282,43 @@ test('learner, memories and chat ownership are read concurrently', async (t) => 
   assert.equal((await reading).learner.fullName, 'Learner')
 })
 
+test('shared voice coaching works without reading attempts and ignores inherited test bindings', async t => {
+  const savedEnv = { ...env }
+  t.after(() => Object.assign(env, savedEnv))
+  Object.assign(env, { OPENAI_API_KEY: 'voice-coaching-fixture', AI_CHAT_PROVIDER: 'openai', AI_CHAT_MODEL: 'voice-coach-fixture' })
+  const originals = { user: prisma.user.findUnique, memories: prisma.aiMemory.findMany, usage: prisma.aiUsageEvent.create, rows: prisma.accountLearningData.findMany }
+  t.after(() => { prisma.user.findUnique = originals.user; prisma.aiMemory.findMany = originals.memories; prisma.aiUsageEvent.create = originals.usage; prisma.accountLearningData.findMany = originals.rows })
+  prisma.user.findUnique = async () => ({ fullName: 'Learner', profile: null, aiPreference: null })
+  prisma.aiMemory.findMany = async () => []
+  prisma.aiUsageEvent.create = async () => ({})
+  let attemptReads = 0
+  prisma.accountLearningData.findMany = async () => { attemptReads++; throw new Error('Attempt synchronization unavailable') }
+  t.mock.method(globalThis, 'fetch', async (_url, options) => {
+    const body = JSON.parse(options.body)
+    const data = JSON.parse(body.messages[1].content)
+    assert.equal(data.study, null)
+    assert.equal(data.studyPosition, undefined)
+    assert.equal(data.writingDraft, null)
+    return Response.json({ choices: [{ message: { content: JSON.stringify({ reply: 'The present simple describes habits and facts.', language: 'en', actions: [], memoryUpdates: [] }) } }] })
+  })
+  for (const inherited of [{}, { studyReference: { skill: 'writing', testId: 'active-writing', mode: 'exam' }, writingDraft: 'Unsubmitted essay.' }]) {
+    const { assistantRequestSchema } = await import('../dist/services/assistantPolicy.js')
+    const result = await answerAssistant('voice-learner', assistantRequestSchema.parse({ ...inherited, message: 'Explain the present simple.', language: 'en', delivery: 'voice' }))
+    assert.equal(result.reply, 'The present simple describes habits and facts.')
+    assert.equal(result.meta.model, 'voice-coach-fixture')
+  }
+  assert.equal(attemptReads, 0)
+})
+
 test('voice uses protected SDP negotiation, executes shared coaching and hangs up only its owner’s call', { timeout: 20000 }, async (t) => {
+  let testStateReads = 0
+  const originalAccountRows = prisma.accountLearningData.findMany
+  t.after(() => { prisma.accountLearningData.findMany = originalAccountRows })
+  prisma.accountLearningData.findMany = async () => {
+    testStateReads++
+    return [{ key: 'ielts_test_session_active', value: JSON.stringify({ isTestActive: true, testMode: 'simulation' }) }]
+  }
+  const inheritedTest = { studyReference: { skill: 'writing', testId: 'unfinished-writing', mode: 'exam' }, writingDraft: 'Unsubmitted test draft.' }
   const fake = express()
   let sessionConfig
   const nativeFetch = globalThis.fetch
@@ -328,14 +364,14 @@ test('voice uses protected SDP negotiation, executes shared coaching and hangs u
       sessionConfig = JSON.parse(options.body.get('session'))
       return new Response('v=0\r\ns=mock\r\n', { headers: { Location: `${fakeBase}/v1/realtime/calls/call_test` } })
     }
-    if (String(url) === `${fakeBase}/v1/chat/completions`) return new Response(JSON.stringify({ choices: [{ message: { content: JSON.stringify({ reply: 'The rule is clear.', actions: [], memoryUpdates: [] }) } }] }))
+    if (String(url) === `${fakeBase}/v1/chat/completions`) return new Response(JSON.stringify({ choices: [{ message: { content: JSON.stringify({ reply: 'Present Simple odat va takroriy harakatlarni ifodalaydi.', language: 'uz', actions: [], memoryUpdates: [] }) } }] }))
     return nativeFetch(url, options)
   }
   const server = app.listen(0)
   const base = `http://127.0.0.1:${server.address().port}`
   const post = (path, body, user = 'voice-user') => nativeFetch(`${base}/api/v1/ai/voice${path}`, { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${signAccessToken({ sub: user, role: 'USER' })}` }, body: JSON.stringify(body) })
   t.after(() => { releaseReservation(); releaseMemory(); globalThis.fetch = nativeFetch; env.OPENAI_API_KEY = ''; env.OPENAI_API_BASE = 'https://api.openai.com/v1'; prisma.user.findUnique = originals.user; prisma.aiMemory.findMany = originals.memory; prisma.aiUsageEvent.create = originals.usage; prisma.$transaction = originals.transaction; prisma.aiConversationThread.findFirst = originals.thread; ws.clients.forEach((client) => client.terminate()); ws.close(); fakeServer.closeAllConnections(); fakeServer.close(); server.closeAllConnections(); server.close() })
-  const response = await post('/connect', { sdp: 'v=0\r\ns=local-offer\r\n', context: { language: 'uz' } })
+  const response = await post('/connect', { sdp: 'v=0\r\ns=local-offer\r\n', context: { language: 'uz', ...inheritedTest } })
   assert.equal(response.status, 201, response.ok ? undefined : await response.text())
   const call = await response.json()
   assert.match(response.headers.get('server-timing'), /voice_preparation;dur=\d+.*voice_provider;dur=\d+.*voice_control;dur=\d+/)
@@ -354,7 +390,7 @@ test('voice uses protected SDP negotiation, executes shared coaching and hangs u
   assert.equal((await post('/context', { id: call.id, context: { pathname: '/vocabulary', language: 'uz' } })).status, 204)
   assert.equal(memoryReads, afterChange, 'Unchanged context skips database and provider work')
   assert.equal((await post('/context', { id: call.id, context: { pathname: '/vocabulary', language: 'uz', threadId: 'foreign-thread' } })).status, 404)
-  assert.equal((await post('/context', { id: call.id, context: { pathname: '/vocabulary', language: 'uz', threadId: 'own-thread' } })).status, 204)
+  assert.equal((await post('/context', { id: call.id, context: { pathname: '/vocabulary', language: 'uz', threadId: 'own-thread', ...inheritedTest } })).status, 204)
   pauseMemory = new Promise(resolve => { releaseMemory = resolve })
   const beforeSlow = memoryReads
   const slowUpdate = post('/context', { id: call.id, context: { pathname: '/reading', language: 'uz' } })
@@ -373,6 +409,7 @@ test('voice uses protected SDP negotiation, executes shared coaching and hangs u
   for (let i = 0; i < 50 && !received.some((event) => event.item?.type === 'function_call_output'); i++) await new Promise((resolve) => setTimeout(resolve, 10))
   const result = received.find((event) => event.item?.type === 'function_call_output')
   assert.equal(JSON.parse(result.item.output).profai_coach_result, true)
+  assert.equal(JSON.parse(result.item.output).reply, 'Present Simple odat va takroriy harakatlarni ifodalaydi.', 'Active tests cannot replace an ordinary voice explanation with an exam refusal')
   assert.equal(received.filter((event) => event.type === 'response.create').length, 0, 'Tool output must wait for the active response to finish')
   socket.send(JSON.stringify({ type: 'response.done', response: { id: 'tool_response', status: 'completed' } }))
   for (let i = 0; i < 50 && !received.some((event) => event.type === 'response.create'); i++) await new Promise((resolve) => setTimeout(resolve, 10))
@@ -403,4 +440,5 @@ test('voice uses protected SDP negotiation, executes shared coaching and hangs u
   const failedReservation = [...voiceReservations.values()].find(row => !previousReservations.has(row.id))
   assert.ok(failedReservation.endedAt, 'A failed parallel ownership check releases its reservation')
   assert.equal(failedReservation.providerCallId, undefined, 'No provider call starts before ownership and allowance pass')
+  assert.equal(testStateReads, 0, 'Voice and shared follow-up coaching are independent of active tests')
 })

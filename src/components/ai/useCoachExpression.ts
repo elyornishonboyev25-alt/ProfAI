@@ -6,7 +6,7 @@ export type CoachExpression = NovaExpression
 /** Response delivery metadata, never an emotion diagnosis or a keyword classifier. */
 export function useCoachPerformance(): NovaPerformance {
   const owner = useAuthStore(state => state.user?.id ? `user:${state.user.id}` : 'guest')
-  const exam = useAiAssistantStore(state => state.isExamModeActive)
+  const exam = useAiAssistantStore(state => state.isExamModeActive && !state.talkOpen)
   const threadId = useAiAssistantStore(state => state.activeThreadIds[owner])
   const messages = useAiAssistantStore(state => state.threadsByOwner[owner]?.find(thread => thread.id === threadId)?.messages)
   const voice = useAiAssistantStore(state => state.voicePresentation)

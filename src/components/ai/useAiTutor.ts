@@ -719,7 +719,7 @@ export function useAiTutor(surface: 'workspace' | 'floating' | 'talk' = 'workspa
     const unsubscribe = useAiAssistantStore.subscribe((state, previous) => {
       if ((surface === 'talk' && previous.talkOpen && !state.talkOpen) ||
           (surface === 'floating' && previous.isOpen && !state.isOpen) ||
-          (!previous.isExamModeActive && state.isExamModeActive)) {
+          (surface !== 'talk' && !previous.isExamModeActive && state.isExamModeActive)) {
         cancelOwnedVoice()
         recognition.reset()
         setVoiceError(null)

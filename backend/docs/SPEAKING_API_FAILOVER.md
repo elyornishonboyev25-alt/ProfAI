@@ -26,6 +26,13 @@ Recovery stops after a bounded number of attempts and each negotiation has a
 25-second total deadline. The client pauses capture and cancels incomplete
 playback while reconnecting; audio spoken during this short pause is not
 replayed or fabricated. Permanent invalid requests stay visible.
+General Live conversation starts and updates independently of saved IELTS/SAT
+attempts. It does not inherit a page's test reference, question position or
+unsubmitted Writing draft. Shared voice coaching also skips the account-wide
+exam gate; source-specific study tools retain their own access checks.
+The browser keeps the Live overlay and its microphone independent of the timed
+test flag, including opening Live while a test is active. Closing Live, signing
+out and normal microphone cleanup retain their existing behavior.
 Cooldown state is shared within one backend process and resets on restart; it
 is not shared across replicas. The server replaces the provider WebSocket while
 retaining the browser connection. Speaking mock prompts use separate requests

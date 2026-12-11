@@ -1,7 +1,7 @@
 import { readFile } from 'node:fs/promises'
 import { prisma } from '../lib/prisma.js'
 import { AiGenerationError } from './aiProvider.service.js'
-import { studyReferenceSchema, type StudyReference, type StudyAttempt, type StudyTest } from './novaStudy.js'
+import { studyReferenceSchema, type StudyAttempt, type StudyTest } from './novaStudy.js'
 
 let catalogPromise: Promise<StudyTest[]> | undefined
 export function novaCatalog(): Promise<StudyTest[]> {
@@ -105,8 +105,4 @@ export async function getStudyContext(userId: string, input: unknown, pathname =
 export function publicStudyContext(context: Awaited<ReturnType<typeof getStudyContext>>) {
   const { evidence: _evidence, ...rest } = context
   return rest
-}
-export async function assertNovaVoiceStudyAllowed(userId: string, context: { mode: string; studyReference?: StudyReference }) {
-  if (context.mode === 'examiner') return
-  if (context.studyReference?.mode === 'exam' || hasActiveExam(await novaAccountRows(userId))) throw new AiGenerationError(409, 'ACTIVE_EXAM', 'Live coaching is unavailable during an active timed attempt.')
 }

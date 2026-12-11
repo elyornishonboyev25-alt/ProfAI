@@ -437,9 +437,10 @@ function App() {
       {isAuthPage && <div className="liquid-auth-language glass-control"><LanguageSelector /></div>}
       <DeferredRegisterModal />
       <DeferredAchievementCelebration />
+      {!isAuthPage && !isGuestExperience && !isLearningCenterMode ? <DeferredTalkOverlay /> : null}
       {!isTestMode ? (
         <>
-          {!isExamModeActive && !isAuthPage && !isGuestExperience && !isLearningCenterMode ? <><DeferredTalkOverlay /><Suspense fallback={null}><NovaStudyDock /></Suspense></> : null}
+          {!isExamModeActive && !isAuthPage && !isGuestExperience && !isLearningCenterMode ? <Suspense fallback={null}><NovaStudyDock /></Suspense> : null}
           {!isLearningCenterMode ? <WordLookupLayer /> : null}
         </>
       ) : null}

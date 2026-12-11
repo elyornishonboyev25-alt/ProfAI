@@ -196,8 +196,7 @@ export const useAiAssistantStore = create<AiAssistantState>()(
       open: () => set((state) => (state.isExamModeActive ? state : { isOpen: true })),
       close: () => set({ isOpen: false }),
       toggle: () => set((state) => (state.isExamModeActive ? state : { isOpen: !state.isOpen })),
-      openTalk: () => set((state) => {
-        if (state.isExamModeActive) return state
+      openTalk: () => set(() => {
         unlockCoachAudio()
         return { talkOpen: true, isOpen: false }
       }),
@@ -207,16 +206,13 @@ export const useAiAssistantStore = create<AiAssistantState>()(
       setVoiceLang: (voiceLang) => set({ voiceLang }),
       setActiveWorkspace: (activeWorkspace) => set({ activeWorkspace }),
       setExamModeActive: (isExamModeActive) => {
-        if (isExamModeActive) cancelCoachAudio()
-        set(
+        if (isExamModeActive && !get().talkOpen) cancelCoachAudio()
+        set((state) =>
           isExamModeActive
             ? {
                 isExamModeActive: true,
                 isOpen: false,
-                talkOpen: false,
-                voicePresentation: null,
-                voiceState: 'idle',
-                voiceLevel: 0,
+                ...(!state.talkOpen ? { voicePresentation: null, voiceState: 'idle' as const, voiceLevel: 0 } : {}),
               }
             : { isExamModeActive: false },
         )

@@ -38,6 +38,8 @@
 .owner-promo-benefit svg { flex-shrink: 0; }
 .owner-promo-actions { display: flex; gap: 7px; }
 .owner-promo-actions button { display: inline-flex; align-items: center; justify-content: center; min-height: 38px; }
+.owner-dashboard .owner-promo-actions .owner-promo-delete { width: 38px; padding: 8px; color: #b34848; }
+.owner-dashboard .owner-promo-actions .owner-promo-delete:hover:not(:disabled) { color: #a12626; border-color: #e5b7b7; background: #fff1f2; }
 .owner-promo-empty { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 36px 20px; border: 1px dashed #cbd5e1; border-radius: 16px; font-size: 13px; color: #64748b; text-align: center; }
 .owner-promo-empty strong { color: #334155; }
 .owner-promo-pagination { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 20px; font-size: 12px; }

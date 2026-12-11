@@ -9,7 +9,7 @@ process.env.ACCESS_TOKEN_SECRET = 'owner-promo-test-access-secret-only'
 process.env.REFRESH_TOKEN_SECRET = 'owner-promo-test-refresh-secret-only'
 process.env.BILLING_PROMO_CODES = '{"SAVE20":{"percent":20}}'
 const { prisma } = await import('../dist/lib/prisma.js')
-const { createOwnerPromo, redeemOwnerPromo, ownerPromoKey } = await import('../dist/services/ownerPromo.service.js')
+const { createOwnerPromo, deleteOwnerPromo, redeemOwnerPromo, ownerPromoKey } = await import('../dist/services/ownerPromo.service.js')
 const { redeemCode } = await import('../dist/services/promo.service.js')
 const { resolveCheckoutPromotion, checkoutAmounts } = await import('../dist/services/checkoutPromo.service.js')
 const { billingProduct } = await import('../dist/utils/billingCatalog.js')
@@ -28,6 +28,12 @@ const tx = {
     findUnique: async ({ where }) => state.codes.find(row => row.key === where.key) ?? null,
     create: async ({ data }) => { const row = { active: true, percent: null, duration: null, createdAt: new Date(), ...data }; state.codes.push(row); return row },
     updateMany: async ({ where, data }) => { const row = state.codes.find(row => row.key === where.key); if (!row) return { count: 0 }; Object.assign(row, data); return { count: 1 } },
+    deleteMany: async ({ where }) => {
+      if (state.failDelete) throw new Error('Delete failed')
+      const count = state.codes.filter(row => row.key === where.key).length
+      state.codes = state.codes.filter(row => row.key !== where.key)
+      return { count }
+    },
     count: async () => state.codes.length,
     findMany: async ({ skip, take }) => state.codes.slice(skip, skip + take).map(row => ({ ...row, _count: { redemptions: state.redemptions.filter(r => r.promoKey === row.key).length } })),
   },
@@ -37,6 +43,11 @@ const tx = {
   ownerPromoRedemption: {
     findUnique: async ({ where: { userId_promoKey: key } }) => state.redemptions.find(row => row.userId === key.userId && row.promoKey === key.promoKey) ?? null,
     create: async ({ data }) => { if (state.failSave) throw new Error('Save failed'); state.redemptions.push(data); return data },
+    deleteMany: async ({ where }) => {
+      const count = state.redemptions.filter(row => row.promoKey === where.promoKey).length
+      state.redemptions = state.redemptions.filter(row => row.promoKey !== where.promoKey)
+      return { count }
+    },
   },
   billingSubscription: {
     findMany: async ({ where }) => state.subscriptions.filter(row => row.userId === where.userId && row.expiresAt > where.expiresAt.gt),
@@ -51,7 +62,10 @@ const tx = {
     upsert: async ({ where, create, update }) => { const row = state.grants.find(row => row.userId === where.userId); if (row) return Object.assign(row, update); state.grants.push(create); return create },
   },
   launchGift: { findUnique: async () => null, count: async () => 300, aggregate: async () => ({ _max: { rank: 300 } }) },
-  premiumEvent: { create: async ({ data }) => { state.events.push(data); return data } },
+  premiumEvent: {
+    create: async ({ data }) => { state.events.push(data); return data },
+    findUnique: async ({ where }) => state.events.find(row => row.originKey === where.originKey) ?? null,
+  },
 }
 for (const [name, methods] of Object.entries(tx)) if (name !== '$queryRaw') Object.assign(prisma[name], methods)
 prisma.$queryRaw = tx.$queryRaw
@@ -138,11 +152,49 @@ test('invalid, conflicting and normalized duplicate codes fail; failed grants ro
   assert.equal((await redeemCode('u', 'TESTCODE')).ok, true)
 })
 
+test('deletion removes active and inactive codes, preserves rewards, and permits safe name reuse', async t => {
+  reset(t)
+  await createOwnerPromo('owner', { code: 'REMOVE_20', kind: 'DISCOUNT', percent: 20 })
+  state.codes[0].active = false
+  await deleteOwnerPromo('remove_20')
+  assert.equal(state.codes.length, 0)
+  await assert.rejects(resolveCheckoutPromotion('REMOVE_20', billingProduct('PRO_1')), error => error.code === 'INVALID_PROMO_CODE')
+
+  for (const duration of ['WEEK', 'UNLIMITED']) {
+    const code = `DELETE_${duration}`
+    await create(code, duration)
+    assert.equal((await redeemCode('u', code)).ok, true)
+    const subscriptions = structuredClone(state.subscriptions), grants = structuredClone(state.grants), events = structuredClone(state.events)
+    await deleteOwnerPromo(code)
+    assert.ok(!state.codes.some(row => row.key === ownerPromoKey(code)))
+    assert.ok(!state.redemptions.some(row => row.promoKey === ownerPromoKey(code)))
+    assert.deepEqual(state.subscriptions, subscriptions); assert.deepEqual(state.grants, grants); assert.deepEqual(state.events, events)
+    assert.deepEqual(await redeemCode('new-user', code), { ok: false, code: 'INVALID_CODE' })
+    await create(code, duration)
+    assert.deepEqual(await redeemCode('u', code), { ok: false, code: 'ALREADY_USED' })
+    assert.equal((await redeemCode('new-user', code)).ok, true)
+  }
+  await assert.rejects(deleteOwnerPromo('MISSING'), error => error.code === 'PROMO_NOT_FOUND' && error.statusCode === 404)
+})
+
+test('failed deletion rolls back dependent rows and deletion racing redemption never grants a missing code', async t => {
+  reset(t)
+  await create('DELETE_ME', 'MONTH'); await redeemCode('u', 'DELETE_ME')
+  const before = structuredClone(state)
+  state.failDelete = true
+  await assert.rejects(deleteOwnerPromo('DELETE_ME'), /Delete failed/)
+  assert.deepEqual(state.codes, before.codes); assert.deepEqual(state.redemptions, before.redemptions)
+  state.failDelete = false
+  const [, redeemed] = await Promise.all([deleteOwnerPromo('DELETE_ME'), redeemCode('other', 'DELETE_ME')])
+  assert.deepEqual(redeemed, { ok: false, code: 'INVALID_CODE' })
+  assert.equal(state.codes.length, 0); assert.equal(state.events.length, 1)
+})
+
 test('management endpoints enforce authentication and existing owner access', async t => {
   reset(t)
   const restore = installSessionFixtures(prisma)
   const app = express(); app.use(express.json()); app.use('/billing', router)
-  app.use((error, _req, res, _next) => res.status(error.status ?? 400).json({ code: error.code, message: error.message }))
+  app.use((error, _req, res, _next) => res.status(error.statusCode ?? 400).json({ code: error.code, message: error.message }))
   const server = app.listen(0, '127.0.0.1')
   await new Promise(resolve => server.once('listening', resolve))
   const base = `http://127.0.0.1:${server.address().port}/billing/owner/promo-codes`
@@ -150,7 +202,7 @@ test('management endpoints enforce authentication and existing owner access', as
     headers: { 'Content-Type': 'application/json', ...(actor ? { Authorization: `Bearer ${fixtureAccessToken({ sub: actor, role: 'USER' })}` } : {}) },
     ...(body ? { body: JSON.stringify(body) } : {}) })
   try {
-    for (const [method, suffix, body] of [['GET', '', null], ['POST', '', { code: 'HELLO', kind: 'DISCOUNT', percent: 20 }], ['PATCH', '/HELLO', { active: false }]]) {
+    for (const [method, suffix, body] of [['GET', '', null], ['POST', '', { code: 'HELLO', kind: 'DISCOUNT', percent: 20 }], ['PATCH', '/HELLO', { active: false }], ['DELETE', '/HELLO', null]]) {
       assert.equal((await request(null, method, suffix, body)).status, 401)
       assert.equal((await request('learner', method, suffix, body)).status, 403)
     }
@@ -161,6 +213,9 @@ test('management endpoints enforce authentication and existing owner access', as
     await assert.rejects(resolveCheckoutPromotion('HELLO', billingProduct('PRO_1')))
     assert.equal((await request('owner', 'PATCH', '/HELLO', { active: true })).status, 200)
     assert.equal((await resolveCheckoutPromotion('HELLO', billingProduct('PRO_1'))).percent, 20)
+    assert.equal((await request('owner', 'DELETE', '/HELLO')).status, 200)
+    assert.equal((await (await request('owner')).json()).total, 0)
+    assert.equal((await request('owner', 'DELETE', '/HELLO')).status, 404)
   } finally { restore(); await new Promise(resolve => server.close(resolve)) }
 })
 

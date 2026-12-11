@@ -33,6 +33,19 @@ export async function createOwnerPromo(actorId: string, input: unknown) {
   })
 }
 
+/** Permanently remove the code; already-granted access and its history remain. */
+export async function deleteOwnerPromo(rawCode: string) {
+  const key = ownerPromoKey(rawCode)
+  await prisma.$transaction(async tx => {
+    await tx.$queryRaw`SELECT 1::int FROM pg_advisory_xact_lock(hashtextextended('owner-promo-registry', 0))`
+    // Serialize against redemption and checkout before removing dependent rows.
+    await tx.$queryRaw`SELECT "key" FROM "OwnerPromoCode" WHERE "key" = ${key} FOR UPDATE`
+    await tx.ownerPromoRedemption.deleteMany({ where: { promoKey: key } })
+    const deleted = await tx.ownerPromoCode.deleteMany({ where: { key } })
+    if (!deleted.count) throw new BillingError('PROMO_NOT_FOUND', 'Promo code not found.', 404)
+  })
+}
+
 export type OwnerPromoResult =
   | { ok: true; kind: 'DISCOUNT'; code: string; percent: number }
   | { ok: true; kind: 'OWNER_PREMIUM'; duration: string; startsAt: string; expiresAt: string | null; deferred: boolean }
@@ -50,6 +63,9 @@ export async function redeemOwnerPromo(userId: string, key: string): Promise<Own
     await tx.$queryRaw`SELECT "key" FROM "OwnerPromoCode" WHERE "key" = ${key} FOR UPDATE`
     if (!(await tx.ownerPromoCode.findUnique({ where: { key } }))?.active) return { ok: false, code: 'INVALID_CODE' }
     if (await tx.ownerPromoRedemption.findUnique({ where: { userId_promoKey: { userId, promoKey: key } } })) return { ok: false, code: 'ALREADY_USED' }
+    // A deleted and recreated name cannot award the same account a second time.
+    const originKey = `owner-promo:${userId}:${key}`
+    if (await tx.premiumEvent.findUnique({ where: { originKey } })) return { ok: false, code: 'ALREADY_USED' }
     const now = new Date()
     const [subscriptions, grant] = await Promise.all([
       tx.billingSubscription.findMany({ where: { userId, expiresAt: { gt: now } } }),
@@ -75,7 +91,7 @@ export async function redeemOwnerPromo(userId: string, key: string): Promise<Own
         update: current ? { expiresAt: expiresAt! } : { plan, startsAt, expiresAt: expiresAt! } })
     }
     await tx.ownerPromoRedemption.create({ data: { userId, promoKey: key, startsAt, expiresAt } })
-    await recordPremiumEvent(tx, { userId, originKey: `owner-promo:${userId}:${key}`, source: 'PROMO', promoCode: promo.code,
+    await recordPremiumEvent(tx, { userId, originKey, source: 'PROMO', promoCode: promo.code,
       plan, startsAt, expiresAt, ...(promo.duration === 'WEEK' ? { days: 7 } : unlimited ? {} : { months }), createdAt: now })
     return { ok: true, kind: 'OWNER_PREMIUM', duration: promo.duration!, startsAt: startsAt.toISOString(),
       expiresAt: expiresAt?.toISOString() ?? null, deferred: startsAt > now }

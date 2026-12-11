@@ -17,7 +17,7 @@ import { approvedMedia } from '../services/educationalMedia.service.js'
 import { voiceUsageSnapshot } from '../services/voiceAllowance.service.js'
 import { createPaymentQuote, dollarRate, readPaymentQuote, verifyPaymentQuote } from '../services/billingQuote.service.js'
 import { checkoutAmounts, resolveCheckoutPromotion } from '../services/checkoutPromo.service.js'
-import { createOwnerPromo, ownerPromoKey } from '../services/ownerPromo.service.js'
+import { createOwnerPromo, deleteOwnerPromo, ownerPromoKey } from '../services/ownerPromo.service.js'
 import { cancelExpiredUserClickPayments } from '../services/paymentExpiry.service.js'
 
 const router = Router()
@@ -185,6 +185,10 @@ router.patch('/owner/promo-codes/:code', requireAuth, requireOwner, asyncHandler
   const updated = await prisma.ownerPromoCode.updateMany({ where: { key: ownerPromoKey(req.params.code) }, data: { active } })
   if (!updated.count) throw new BillingError('PROMO_NOT_FOUND', 'Promo code not found.', 404)
   return res.json({ active })
+}))
+router.delete('/owner/promo-codes/:code', requireAuth, requireOwner, asyncHandler(async (req, res) => {
+  await deleteOwnerPromo(req.params.code)
+  return res.json({ deleted: true })
 }))
 
 router.get('/owner/users', requireAuth, requireOwner, asyncHandler(async (req, res) => {

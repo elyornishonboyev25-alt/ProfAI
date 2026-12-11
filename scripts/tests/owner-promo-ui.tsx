@@ -59,6 +59,28 @@ export async function run() {
     assert.match(row().textContent ?? '', /Inactive/)
     await act(async () => toggle().click()); await settle()
     assert.match(row().textContent ?? '', /Active/)
+    const deleteButton = () => row().querySelector<HTMLButtonElement>('.owner-promo-delete')!
+    assert.equal(deleteButton().getAttribute('aria-label'), 'Delete GIFT_UNLIMITED')
+    assert.ok(deleteButton().querySelector('svg'), 'Delete is a compact icon button')
+    const realDelete = apiClient.delete
+    let finishDelete: (() => void) | undefined, deletes = 0
+    apiClient.delete = async <T,>(path: string) => {
+      deletes++
+      await new Promise<void>(resolve => { finishDelete = resolve })
+      return realDelete<T>(path)
+    }
+    await act(async () => { deleteButton().click(); deleteButton().click() })
+    assert.equal(deletes, 1); assert.equal(deleteButton().disabled, true)
+    assert.ok(row().textContent?.includes('GIFT_UNLIMITED'), 'The row stays until deletion succeeds')
+    await act(async () => finishDelete!()); await settle()
+    assert.match(element.querySelector('.owner-promo-message')?.textContent ?? '', /GIFT_UNLIMITED has been deleted/)
+    assert.ok(!element.querySelector('.owner-promo-list')?.textContent?.includes('GIFT_UNLIMITED'))
+    apiClient.delete = async () => { throw new Error('Delete failed') }
+    await act(async () => deleteButton().click()); await settle()
+    assert.match(element.querySelector('.owner-promo-message[role="alert"]')?.textContent ?? '', /Could not delete/)
+    assert.ok(row().textContent?.includes('GIFT_QUARTER'), 'Failed deletion preserves the row')
+    assert.equal(deleteButton().disabled, false)
+    apiClient.delete = realDelete
     await input('input[name="code"]', 'DUPLICATE')
     apiClient.post = async () => { throw new ApiError('Exists', 409, 'PROMO_EXISTS') }
     await submit('.owner-promo-form')
@@ -86,6 +108,6 @@ export async function run() {
       assert.match(element.querySelector('[role="status"]')?.textContent ?? '', /Premium activated/)
     }
     assert.equal(refreshes, 4)
-    console.log('PASS owner promo UI: navigation, exclusive rewards, activation, all durations, toggles, duplicate errors, translations, and user redemption')
+    console.log('PASS owner promo UI: activation, durations, toggles, icon deletion, duplicate clicks, failed deletion recovery, translations, and user redemption')
   } finally { await act(async () => root.unmount()); restore() }
 }

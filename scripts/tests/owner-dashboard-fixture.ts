@@ -4,6 +4,7 @@ import { useAuthStore } from '@/store/authStore'
 export function installOwnerDashboardFixture() {
   const previousGet = apiClient.get
   const previousPost = apiClient.post, previousPatch = apiClient.patch
+  const previousDelete = apiClient.delete
   const promoCodes = [
     { key: 'WELCOME20', code: 'WELCOME20', kind: 'DISCOUNT', percent: 20, duration: null, active: true, createdAt: '2026-12-11T10:00:00Z', _count: { redemptions: 0 } },
     { key: 'STUDYMONTH', code: 'STUDY_MONTH', kind: 'PREMIUM', percent: null, duration: 'MONTH', active: true, createdAt: '2026-12-10T10:00:00Z', _count: { redemptions: 12 } },
@@ -55,5 +56,11 @@ export function installOwnerDashboardFixture() {
     item.active = (body as { active: boolean }).active
     return { active: item.active } as T
   }
-  return { fixture, restore: () => { apiClient.get = previousGet; apiClient.post = previousPost; apiClient.patch = previousPatch; useAuthStore.setState({ user: previousSession.user, accessToken: previousSession.accessToken, refreshToken: previousSession.refreshToken }) } }
+  apiClient.delete = async <T,>(path: string) => {
+    const index = promoCodes.findIndex(item => path === `/billing/owner/promo-codes/${item.code}`)
+    if (index === -1) throw new Error(`Unexpected DELETE: ${path}`)
+    promoCodes.splice(index, 1)
+    return { deleted: true } as T
+  }
+  return { fixture, restore: () => { apiClient.get = previousGet; apiClient.post = previousPost; apiClient.patch = previousPatch; apiClient.delete = previousDelete; useAuthStore.setState({ user: previousSession.user, accessToken: previousSession.accessToken, refreshToken: previousSession.refreshToken }) } }
 }

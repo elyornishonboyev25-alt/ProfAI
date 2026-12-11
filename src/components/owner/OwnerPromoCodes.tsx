@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
-import { Check, Copy, Crown, Loader2, Plus, TicketPercent } from 'lucide-react'
+import { Check, Copy, Crown, Loader2, Plus, TicketPercent, Trash2 } from 'lucide-react'
 import { ApiError, apiClient } from '@/lib/apiClient'
 import { ownerText, type OwnerLanguage } from '@/i18n/owner'
 
@@ -62,6 +62,17 @@ export default function OwnerPromoCodes({ language, reload }: { language: OwnerL
     try { await navigator.clipboard.writeText(code); setCopied(code) }
     catch { setError(t('Could not copy the code.')) }
   }
+  async function deleteCode(promo: Promo) {
+    if (submitting.current) return
+    submitting.current = true; setBusy(`delete:${promo.key}`); setError(''); setNotice('')
+    try {
+      await apiClient.delete(`/billing/owner/promo-codes/${encodeURIComponent(promo.code)}`)
+      setNotice(t('{code} has been deleted.', { code: promo.code }))
+      if (copied === promo.code) setCopied('')
+      setRevision(value => value + 1)
+    } catch { setError(t('Could not delete the promo code. Try again.')) }
+    finally { submitting.current = false; setBusy(null) }
+  }
   const dates = new Intl.DateTimeFormat(language === 'uz' ? 'uz-UZ' : language === 'ru' ? 'ru-RU' : 'en-US', { dateStyle: 'medium', timeZone: 'Asia/Tashkent' })
   const maxPage = Math.max(1, Math.ceil((data?.total ?? 0) / (data?.pageSize ?? 20)))
   return <section className="owner-promo-codes" aria-labelledby="owner-promo-title">
@@ -87,7 +98,7 @@ export default function OwnerPromoCodes({ language, reload }: { language: OwnerL
       <div className="owner-promo-name"><code>{promo.code}</code><small>{dates.format(new Date(promo.createdAt))}</small></div>
       <span className={`owner-promo-benefit ${promo.kind === 'PREMIUM' ? 'is-premium' : ''}`}>{promo.kind === 'DISCOUNT' ? <TicketPercent size={15} /> : <Crown size={15} />}{benefit(promo)}</span>
       <div className="owner-promo-state"><span className={`owner-presence ${promo.active ? 'is-online' : ''}`}>{t(promo.active ? 'Active' : 'Inactive')}</span>{promo.kind === 'PREMIUM' && <small>{t('{count} redemptions', { count: promo._count.redemptions })}</small>}</div>
-      <div className="owner-promo-actions"><button type="button" className="owner-secondary" aria-label={t('Copy {code}', { code: promo.code })} onClick={() => void copyCode(promo.code)}>{copied === promo.code ? <Check size={16} /> : <Copy size={16} />}</button><button type="button" className="owner-secondary" disabled={busy !== null} onClick={() => void toggle(promo)}>{busy === promo.key ? <Loader2 size={15} className="animate-spin" /> : t(promo.active ? 'Deactivate' : 'Activate')}</button></div>
+      <div className="owner-promo-actions"><button type="button" className="owner-secondary" aria-label={t('Copy {code}', { code: promo.code })} onClick={() => void copyCode(promo.code)}>{copied === promo.code ? <Check size={16} /> : <Copy size={16} />}</button><button type="button" className="owner-secondary" disabled={busy !== null} onClick={() => void toggle(promo)}>{busy === promo.key ? <Loader2 size={15} className="animate-spin" /> : t(promo.active ? 'Deactivate' : 'Activate')}</button><button type="button" className="owner-secondary owner-promo-delete" aria-label={t('Delete {code}', { code: promo.code })} title={t('Delete promo code')} disabled={busy !== null} onClick={() => void deleteCode(promo)}>{busy === `delete:${promo.key}` ? <Loader2 size={16} className="animate-spin" /> : <Trash2 size={16} />}</button></div>
     </article>)}</div>}
     {maxPage > 1 && <div className="owner-promo-pagination"><button type="button" className="owner-secondary" disabled={!data || page <= 1} onClick={() => setPage(value => value - 1)}>{t('Previous')}</button><span>{page} / {maxPage}</span><button type="button" className="owner-secondary" disabled={!data || page >= maxPage} onClick={() => setPage(value => value + 1)}>{t('Next')}</button></div>}
   </section>

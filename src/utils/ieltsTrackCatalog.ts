@@ -4,7 +4,8 @@ import { telegramListeningTests, telegramReadingTests } from '@/data/telegramIel
 import { cambridge1ReadingTests } from '@/data/cambridge1ReadingTests'
 import type { IELTSTest } from '@/types/ieltsTypes'
 import { hasIncompleteListeningRecording } from '@/data/listeningContentIntegrity'
-import { findCambridgeIeltsTest } from '@/data/cambridgeIeltsTests'
+import { cambridgeIeltsPairs, cambridgeReplacedTestIds, findCambridgeIeltsSource, findCambridgeIeltsTest } from '@/data/cambridgeIeltsTests'
+import { createCambridgeCatalogEntries } from './cambridgeIelts'
 
 export type PassageDifficulty = 'Easy' | 'Medium' | 'Hard'
 
@@ -314,20 +315,29 @@ export function isIeltsTrackCatalogTest(track: IeltsTrackType, testId: string): 
   return getIeltsFullTestCatalog(track).some((entry) => entry.testId === testId)
 }
 
+export function getIeltsVisibleFullTestCatalog(track: IeltsTrackType) {
+  const legacy = track === 'reading' ? getIeltsReadingUnifiedCatalog() : getIeltsFullTestCatalog(track)
+  return createCambridgeCatalogEntries(track, legacy, cambridgeIeltsPairs, cambridgeReplacedTestIds[track])
+}
+
 /** Renumber presentation only. Stable paper/question IDs keep saved attempts intact. */
 export function withReadingCatalogTitle(test: IELTSTest): IELTSTest {
-  if (test.module !== 'Reading') return test
-  const entry = getIeltsReadingUnifiedCatalog().find(item => item.testId === test.id)
-  if (!entry || test.id.startsWith('cambridge-1-reading-')) return test
-  const prefix = `IELTS Reading Full Test ${entry.index}`
-  const topics = test.title.replace(/^(?:IELTS\s+)?Reading\s+(?:Full\s+)?Test\s+\d+\s*(?:[-–—]\s*)?/i, '').trim()
+  if (test.module !== 'Reading' && test.module !== 'Listening') return test
+  const track = test.module.toLowerCase() as IeltsTrackType
+  if (findCambridgeIeltsSource(test.id)) return test
+  const entry = getIeltsVisibleFullTestCatalog(track).find(item => item.testId === test.id)
+  if (!entry) return test
+  const number = entry.index
+  const prefix = `IELTS ${test.module} Full Test ${number}`
+  const topics = test.title.replace(/^(?:IELTS\s+)?(?:Reading|Listening)\s+(?:Full\s+)?Test\s+\d+\s*(?:[-–—·]\s*)?/i, '').trim()
   const title = topics ? `${prefix} - ${topics}` : prefix
   return test.title === title ? test : { ...test, title }
 }
 
 export function isAvailableIeltsTrackTest(track: IeltsTrackType, testId: string): boolean {
   if (!testId) return false
-  if (findCambridgeIeltsTest(testId)?.module.toLowerCase() === track) return true
+  const cambridge = findCambridgeIeltsSource(testId)
+  if (cambridge?.paper.module.toLowerCase() === track) return cambridge.status !== 'needs-audio'
   if (track === 'listening' && hasIncompleteListeningRecording(testId)) return false
   // Keep the withdrawn paper resolvable for saved attempts, but never launch it.
   if (track === 'reading' && testId === 'reading-roadmap-full-10') return false

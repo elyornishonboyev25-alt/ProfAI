@@ -8,6 +8,7 @@ import type { Question } from '@/types/ieltsTypes'
 import { formatCorrectAnswer } from '@/utils/readingReview'
 import SourceListeningMap, { sourceListeningMapFor, type SourceMap } from './SourceListeningMap'
 import SourceReadingDiagram, { sourceReadingDiagramNumbers } from './SourceReadingDiagram'
+import CambridgeSourcePanel from './CambridgeSourcePanel'
 import '@/styles/ielts-source-paper.css'
 
 type Props = {
@@ -78,11 +79,11 @@ function prepareSourcePaper(html: string, questions: Question[]) {
     control.setAttribute('autocomplete', 'off')
     control.setAttribute('spellcheck', 'false')
     const id = control.dataset.sourceQuestion!
+    const row = control.closest<HTMLElement>('.mc-question,.tfng-row,.help-select-row,.source-line,tr,li,p')
+    row?.setAttribute('data-source-row', id)
     if (seen.has(id)) continue
     seen.add(id)
     control.id = `question-card-${id}`
-    const row = control.closest<HTMLElement>('.mc-question,.tfng-row,.help-select-row,.source-line,tr,li,p')
-    row?.setAttribute('data-source-row', id)
     const flag = document.createElement('span')
     flag.dataset.sourceFlag = id
     flag.className = 'source-flag-mount'
@@ -108,13 +109,14 @@ export default function SourceQuestionLayout({ html, questions, answers, onAnswe
   const safeHtml = layout.html
   const sourceMarkup = useMemo(() => ({ __html: safeHtml }), [safeHtml])
   const byId = useMemo(() => new Map(questions.map(q => [q.id, q])), [questions])
-  const [targets, setTargets] = useState<{ flags: HTMLElement[]; maps: HTMLElement[]; readingDiagrams: HTMLElement[] }>({ flags: [], maps: [], readingDiagrams: [] })
+  const [targets, setTargets] = useState<{ flags: HTMLElement[]; maps: HTMLElement[]; readingDiagrams: HTMLElement[]; cambridgePanels: HTMLElement[] }>({ flags: [], maps: [], readingDiagrams: [], cambridgePanels: [] })
 
   useLayoutEffect(() => {
     setTargets({
       flags: [...root.current!.querySelectorAll<HTMLElement>('[data-source-flag]')],
       maps: [...root.current!.querySelectorAll<HTMLElement>('[data-source-map-host]')],
       readingDiagrams: [...root.current!.querySelectorAll<HTMLElement>('[data-source-reading-diagram]')],
+      cambridgePanels: [...root.current!.querySelectorAll<HTMLElement>('[data-cambridge-panel]')],
     })
   }, [safeHtml])
 
@@ -127,7 +129,7 @@ export default function SourceQuestionLayout({ html, questions, answers, onAnswe
       if (!question) continue
       const answer = answers[id]
       control.disabled = review
-      control.setAttribute('aria-label', `Question ${question.number}: ${question.text}`)
+      control.setAttribute('aria-label', `Question ${question.number + Number(control.dataset.sourceAnswerIndex ?? 0)}: ${question.text}`)
       if (control instanceof HTMLInputElement && (control.type === 'radio' || control.type === 'checkbox')) {
         control.checked = Array.isArray(answer) ? answer.includes(control.value) : answer === control.value
         const correct = Array.isArray(question.correctAnswer) ? question.correctAnswer : question.correctAnswer.split(' / ')
@@ -138,7 +140,9 @@ export default function SourceQuestionLayout({ html, questions, answers, onAnswe
           else delete label.dataset.sourceOptionState
         }
       } else {
-        let value = typeof answer === 'string' || typeof answer === 'number' ? String(answer) : ''
+        const slot = control.dataset.sourceAnswerIndex
+        let value = slot !== undefined && Array.isArray(answer) ? String(answer[Number(slot)] ?? '')
+          : typeof answer === 'string' || typeof answer === 'number' ? String(answer) : ''
         if (control instanceof window.HTMLSelectElement) value = [...control.options].find(option => option.value.toLowerCase() === value.toLowerCase())?.value ?? value
         if (control.value !== value) control.value = value
       }
@@ -167,6 +171,15 @@ export default function SourceQuestionLayout({ html, questions, answers, onAnswe
       if (!(control instanceof HTMLInputElement || control instanceof window.HTMLSelectElement)) return
       const id = control.dataset.sourceQuestion
       if (!id || !byId.has(id)) return
+      const slot = control.dataset.sourceAnswerIndex
+      if (slot !== undefined) {
+        const values: string[] = []
+        for (const field of element.querySelectorAll<HTMLInputElement | HTMLSelectElement>('[data-source-answer-index]')) {
+          if (field.dataset.sourceQuestion === id) values[Number(field.dataset.sourceAnswerIndex)] = field.value
+        }
+        onAnswer(id, values)
+        return
+      }
       if (control instanceof HTMLInputElement && control.type === 'checkbox') {
         const checked = [...element.querySelectorAll<HTMLInputElement>('input[type="checkbox"][data-source-question]')].filter(input => input.dataset.sourceQuestion === id && input.checked)
         const correct = byId.get(id)!.correctAnswer
@@ -214,5 +227,7 @@ export default function SourceQuestionLayout({ html, questions, answers, onAnswe
         onAnswer={onAnswer} onQuestionFocus={onQuestionFocus} renderFlag={flag} review={review}
         showCorrectAnswers={showCorrectAnswers} reviewQuestions={reviewQuestions} />, target, diagram) : null
     })}
+    {targets.cambridgePanels.map(target => createPortal(<CambridgeSourcePanel panel={target.dataset.cambridgePanel!}
+      label={target.dataset.panelLabel ?? 'Cambridge IELTS questions'} />, target, target.dataset.cambridgePanel))}
   </>
 }

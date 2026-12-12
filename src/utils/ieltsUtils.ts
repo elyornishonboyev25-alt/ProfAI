@@ -8,6 +8,7 @@
   ReadingTypeInsight,
   Section,
 } from '../types/ieltsTypes'
+import { getQuestionSlotCount } from './ieltsQuestionSlots'
 
 type RawAnswer = string | number | string[] | null | undefined
 
@@ -101,26 +102,24 @@ export const checkAnswer = (
   penalizeWrongSelections = true,
 ): boolean | number => {
   if (Array.isArray(correctAnswer)) {
-    const userSelections = Array.isArray(userAnswer) ? userAnswer : []
-    const normalizedCorrect = new Set(
-      correctAnswer
-        .map((entry) => normalizeSelectionValue(String(entry)))
-        .filter((entry) => entry.length > 0),
-    )
-    const normalizedUser = new Set(
-      userSelections
-        .map((entry) => normalizeSelectionValue(String(entry)))
-        .filter((entry) => entry.length > 0),
-    )
-
-    let correctCount = 0
-    normalizedUser.forEach((value) => {
-      if (normalizedCorrect.has(value)) {
-        correctCount += 1
-      }
+    const selections = [...new Set((Array.isArray(userAnswer) ? userAnswer : [])
+      .map(value => normalizeSelectionValue(String(value))).filter(Boolean))]
+    const expected = correctAnswer.map(value => new Set(splitAnswerCandidates(String(value)).map(normalizeSelectionValue)))
+    // Match each submitted value to at most one printed answer slot. An accepted
+    // spelling must not earn a second mark by matching another alternative.
+    const assigned = new Map<number, number>()
+    const match = (user: number, seen: Set<number>): boolean => expected.some((choices, slot) => {
+      if (seen.has(slot) || !choices.has(selections[user])) return false
+      seen.add(slot)
+      const previous = assigned.get(slot)
+      if (previous !== undefined && !match(previous, seen)) return false
+      assigned.set(slot, user)
+      return true
     })
-    const wrongCount = Math.max(0, normalizedUser.size - correctCount)
-    return clamp(correctCount - (penalizeWrongSelections ? wrongCount : 0), 0, normalizedCorrect.size)
+    let correctCount = 0
+    for (let index = 0; index < selections.length; index++) if (match(index, new Set())) correctCount++
+    const wrongCount = Math.max(0, selections.length - correctCount)
+    return clamp(correctCount - (penalizeWrongSelections ? wrongCount : 0), 0, expected.length)
   }
 
   if (isSkipped(userAnswer)) return false
@@ -212,7 +211,7 @@ export const evaluateReadingAnswers = (
           // Listening completion arrays are alternative spellings for ONE blank,
           // unlike multi-selection questions. Compare the entire answer: accepting
           // only its first word incorrectly marks "swimming" as "swimming pool".
-          const answerKey = !isReading && isTextCompletion && Array.isArray(question.correctAnswer)
+          const answerKey = !isReading && isTextCompletion && Array.isArray(question.correctAnswer) && question.scoring !== 'unordered-slots'
             ? question.correctAnswer.join(' / ')
             : question.correctAnswer
           const checked = checkAnswer(
@@ -225,7 +224,7 @@ export const evaluateReadingAnswers = (
             answerKey,
             question.options,
             question.strictAnswerMatch ?? isTextCompletion,
-            !isReading,
+            question.scoring === 'unordered-slots' ? false : !isReading,
           )
           score =
             typeof checked === 'number' ? clamp(checked, 0, maxScore) : checked ? maxScore : 0
@@ -424,6 +423,8 @@ function evaluateOrderedSlotScore(userAnswer: RawAnswer, correctAnswer: string[]
 
 function normalizeText(input: string): string {
   const cleaned = input
+    .normalize('NFKD')
+    .replace(/[\u0300-\u036f]/g, '')
     .toLowerCase()
     .replace(/&/g, ' and ')
     .replace(/['’‘"`]/g, '')
@@ -529,11 +530,7 @@ function areEquivalentAnswers(userInput: string, expectedInput: string): boolean
 
 function getQuestionNumbers(question: Question): number[] {
   const baseNumber = question.number
-  const slotCount =
-    (question.type === 'five-true-statements' || question.type === 'drag-drop-summary') &&
-    Array.isArray(question.correctAnswer)
-      ? Math.max(1, question.correctAnswer.length)
-      : 1
+  const slotCount = getQuestionSlotCount(question)
 
   return Array.from({ length: slotCount }, (_, index) => baseNumber + index)
 }

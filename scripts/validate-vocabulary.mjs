@@ -30,10 +30,19 @@ async function main() {
   const { getIeltsVocabularySourceLines } = await load('src/utils/ieltsVocabularySource.ts')
   const { getWritingFullTestCatalog } = await load('src/data/writingTestData.ts')
   const { getIeltsSpeakingFullMockCatalog } = await load('src/utils/ieltsSpeakingCatalog.ts')
+  const { cambridgeIeltsPairs } = await load('src/data/cambridgeIeltsTests.ts')
+  const visibleTitles = {}
+  for (const skill of ['reading', 'listening']) {
+    const titles = new Map(tracks.getIeltsVisibleFullTestCatalog(skill).map(entry => [entry.testId, entry.title]))
+    for (const pair of cambridgeIeltsPairs) {
+      const source = pair[skill]
+      if (source.replaces) titles.set(source.replaces, titles.get(source.paper.id))
+    }
+    visibleTitles[skill] = titles
+  }
   const canonical = {
     listening: tracks.getIeltsFullTestCatalog('listening').map((entry) => ({ id: entry.testId, test: resolveIeltsTestById(entry.testId) })),
-    // The five new Cambridge papers have no published curated vocabulary packs yet.
-    // Continue checking every existing pack and its current visible catalog number.
+    // Keep curated pack IDs stable; new papers receive words only from a verified identical source.
     reading: tracks.getIeltsReadingUnifiedCatalog().filter(entry => entry.source !== 'cambridge').map((entry) => ({ id: entry.testId, index: entry.index, test: resolveIeltsTestById(entry.testId) })),
     writing: getWritingFullTestCatalog().map((test) => ({ id: test.id, test })),
     speaking: getIeltsSpeakingFullMockCatalog().map((test) => ({ id: test.id, test })),
@@ -49,8 +58,9 @@ async function main() {
       const source = canonical[book.skill][index]
       assert.ok(source.test, `${test.title}: source test must exist`)
       assert.equal(test.sourceTestId, source.id, `${test.title}: use visible catalog numbering`)
-      const sourceNumber = book.skill === 'listening' ? Number(source.id.split('-').at(-1)) : book.skill === 'reading' ? source.index : index + 1
-      assert.equal(test.title, `${book.skill[0].toUpperCase() + book.skill.slice(1)} Full Test ${sourceNumber}`)
+      const expectedTitle = visibleTitles[book.skill]?.get(source.id)
+        ?? `${book.skill[0].toUpperCase() + book.skill.slice(1)} Full Test ${index + 1}`
+      assert.equal(test.title, expectedTitle)
       assert.equal(test.available, true)
       assert.equal(test.sections.length, book.skill === 'listening' ? 1 : book.skill === 'writing' ? 2 : 3)
       const sourceParts = book.skill === 'writing' ? source.test.tasks : book.skill === 'speaking' ? Object.values(source.test.parts) : source.test.sections

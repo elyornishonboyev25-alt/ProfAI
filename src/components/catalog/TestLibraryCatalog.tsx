@@ -88,7 +88,7 @@ function PremiumCatalog({ search, resetSearch, ...props }: Props & { search: str
   const resumeFor = (row: CompactIeltsTestRow) => savedAttempts.find(attempt =>
     !attempt.mockId && attempt.pathname.endsWith(`/${row.id}`) && attempt.detail.toLowerCase() === section)
   const matchesStatus = (row: CompactIeltsTestRow, filter: Status) => {
-    if (filter === 'cambridge') return Boolean(row.cambridge && row.available)
+    if (filter === 'cambridge') return Boolean(row.cambridge)
     if (filter === 'completed') return Boolean(row.completed || row.practiceResults?.length)
     if (filter === 'active') return Boolean(resumeFor(row))
     if (filter === 'free') return row.available && isFreeStudyResource(`test:${section}:${row.id}`)

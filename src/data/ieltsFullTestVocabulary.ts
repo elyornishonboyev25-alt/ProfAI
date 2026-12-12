@@ -3,7 +3,8 @@ import telegramVocabulary from './telegramIeltsVocabulary.json'
 import type { IeltsBook, VocabularyEntry } from './vocabularyCollections'
 import { getWritingFullTestById } from './writingTestData'
 import { WRITING_SUPPLIED_VOCABULARY, SUPPLIED_VOCABULARY_DEFINITIONS } from './writingSuppliedVocabulary'
-import { getIeltsReadingUnifiedCatalog } from '@/utils/ieltsTrackCatalog'
+import { getIeltsVisibleFullTestCatalog } from '@/utils/ieltsTrackCatalog'
+import { cambridgeIeltsPairs } from './cambridgeIeltsTests'
 
 export type IeltsVocabularySkill = 'listening' | 'reading' | 'writing' | 'speaking'
 
@@ -45,10 +46,16 @@ export const ieltsFullTestVocabulary: IeltsBook[] = books.map((book) => ({
   })),
 }))
 
-// Keep curated pack and word IDs stable when the visible Reading catalog is renumbered.
-const readingTitles = new Map(getIeltsReadingUnifiedCatalog().map(entry => [entry.testId, entry.title]))
-for (const test of ieltsFullTestVocabulary.find(book => book.skill === 'reading')?.tests ?? []) {
-  test.title = readingTitles.get(test.sourceTestId ?? '') ?? test.title
+// Preserve curated pack/word IDs while following the visible paper numbering.
+for (const skill of ['reading', 'listening'] as const) {
+  const titles = new Map(getIeltsVisibleFullTestCatalog(skill).map(entry => [entry.testId, entry.title]))
+  for (const pair of cambridgeIeltsPairs) {
+    const source = pair[skill]
+    if (source.replaces) titles.set(source.replaces, titles.get(source.paper.id)!)
+  }
+  for (const test of ieltsFullTestVocabulary.find(book => book.skill === skill)?.tests ?? []) {
+    test.title = titles.get(test.sourceTestId ?? '') ?? test.title
+  }
 }
 
 // Replace vocabulary alongside the active question so the old practice topic

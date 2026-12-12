@@ -1,13 +1,15 @@
 import assert from 'node:assert/strict'
-import { existsSync } from 'node:fs'
+import { existsSync, readFileSync, readdirSync } from 'node:fs'
+import { createHash } from 'node:crypto'
 import { build } from 'esbuild'
 
 const bundle = await build({
   stdin: {
     contents: `export * from './src/utils/cambridgeIelts';
-      export { cambridgeIeltsPairs } from './src/data/cambridgeIeltsTests';
+      export { cambridgeIeltsPairs, cambridgeReplacedTestIds, findCambridgeIeltsSource } from './src/data/cambridgeIeltsTests';
       export { getIeltsReadingUnifiedCatalog, getIeltsFullTestCatalog, isAvailableIeltsTrackTest } from './src/utils/ieltsTrackCatalog';
-      export { resolveIeltsTestById } from './src/utils/ieltsTestCatalog';`,
+      export { resolveIeltsTestById } from './src/utils/ieltsTestCatalog';
+      export { evaluateReadingAnswers, checkAnswer } from './src/utils/ieltsUtils';`,
     resolveDir: process.cwd(),
   },
   bundle: true, write: false, platform: 'node', format: 'cjs',
@@ -17,6 +19,71 @@ const module = { exports: {} }
 new Function('module', 'exports', bundle.outputFiles[0].text)(module, module.exports)
 const catalog = module.exports
 catalog.validateCambridgePairs(catalog.cambridgeIeltsPairs)
+const printedKeys = JSON.parse(readFileSync('src/data/cambridgeIeltsAnswerKeys.json', 'utf8'))
+const panelKeys = new Set()
+const romans = ['i', 'ii', 'iii', 'iv', 'v', 'vi', 'vii', 'viii', 'ix', 'x']
+function sourceVariants(value) {
+  const alternatives = text => {
+    const parts = []; let depth = 0, start = 0
+    for (let i = 0; i < text.length; i++) {
+      if (text[i] === '(') depth++
+      else if (text[i] === ')') depth--
+      else if ('/|;'.includes(text[i]) && depth === 0) { parts.push(text.slice(start, i)); start = i + 1 }
+    }
+    return [...parts, text.slice(start)]
+  }
+  const expand = text => alternatives(text).flatMap(part => {
+    const match = /\(([^()]*)\)/.exec(part)
+    return match ? ['', ...alternatives(match[1])].flatMap(replacement => expand(part.slice(0, match.index) + replacement + part.slice(match.index + match[0].length))) : [part]
+  })
+  return [...new Set(expand(value).map(text => text.replace(/\s+/g, ' ').trim()).filter(Boolean))]
+}
+for (const pair of catalog.cambridgeIeltsPairs) for (const skill of ['reading', 'listening']) {
+  const source = pair[skill], paper = source.paper
+  const printed = printedKeys[`${source.book}-${source.test}-${skill}`]
+  assert.equal(printed.answers.length, 40, `${paper.id}: missing printed answer key`)
+  const answers = {}
+  for (const section of paper.sections) {
+    const prose = [section.content ?? '', ...(section.paragraphs ?? []).map(item => item.content)].join(' ')
+    assert.ok(!/1718867188|LouisQuang|LoulsQuang|irLanguage|AFARINESH|zandienglish|@realexamielts/i.test(prose), `${section.id}: source advertising remains in prose`)
+    assert.ok(!/untorgeable|searrien|moressive|wisits|errdangered|conte tale like prac/i.test(prose), `${section.id}: reviewed OCR corruption returned`)
+    for (const match of (section.sourceQuestionsHtml ?? '').matchAll(/data-cambridge-panel="([^"]+)"/g)) panelKeys.add(match[1])
+    if (section.showParagraphLabels && section.paragraphs) {
+      const labels = section.paragraphs.map(item => item.label).filter(Boolean)
+      assert.deepEqual(labels, Array.from({ length: labels.length }, (_, i) => String.fromCharCode(65 + i)), `${section.id}: source paragraph letters are incomplete`)
+      assert.ok(section.paragraphs.filter(item => item.label).every(item => item.content.length >= 80), `${section.id}: a source paragraph was reduced to a detached fragment`)
+    }
+    for (const question of section.questions) {
+      const multiple = (question.scoring === 'unordered-slots' || ['five-true-statements', 'drag-drop-summary'].includes(question.type)) && Array.isArray(question.correctAnswer)
+      const count = multiple ? question.correctAnswer.length : 1
+      const values = Array.from({ length: count }, (_, offset) => {
+        const candidates = sourceVariants(printed.answers[question.number + offset - 1]).map(answer => {
+          if (question.type === 'matching-headings' && romans.includes(answer) && /^[A-J]$/.test(String(question.correctAnswer))) return String.fromCharCode(65 + romans.indexOf(answer))
+          if (question.type === 'drag-drop-summary' && /^[A-K]$/.test(answer)) return (printed.optionLists?.[question.number] ?? question.options)[answer.charCodeAt(0) - 65]
+          return answer
+        }).filter(Boolean)
+        const expected = multiple ? question.correctAnswer[offset] : Array.isArray(question.correctAnswer) ? question.correctAnswer.join(' / ') : question.correctAnswer
+        const valid = candidates.filter(candidate => catalog.checkAnswer(candidate, expected, question.options, true) === true)
+        assert.ok(valid.length, `${paper.id} Q${question.number + offset}: widget key disagrees with printed source (${printed.answers[question.number + offset - 1]} / ${expected})`)
+        return valid.sort((a, b) => a.split(/\s+/).length - b.split(/\s+/).length || a.length - b.length)[0]
+      })
+      answers[question.id] = multiple ? values : values[0]
+    }
+  }
+  const graded = catalog.evaluateReadingAnswers(paper.sections, answers)
+  assert.equal(graded.summary.correctAnswers, 40, `${paper.id}: printed keys must grade 40/40; failed: ${graded.questionResults.filter(q => q.score !== q.maxScore).map(q => q.displayNumber).join(', ')}`)
+}
+for (const key of panelKeys) {
+  const file = `public/assets/cambridge-ielts/panels/${key}.json`
+  const bytes = readFileSync(file)
+  assert.ok(key.endsWith(createHash('sha256').update(bytes).digest('hex').slice(0, 12)), `${key}: source geometry changed under a saved-attempt key`)
+  const panel = JSON.parse(bytes)
+  assert.ok(panel.pages.length && panel.pages.every(page => page.width > 0 && page.height > 0 && /^[M0-9, z-]+$/.test(page.path)), `${key}: invalid SVG geometry`)
+  assert.ok(!/WRITING\s+TASK\s*[12]\b|SPEAKING\s+PART\s*[123]\b|Listening and Reading Answer Keys|Sample answers for Writing/i.test(panel.transcript), `${key}: unrelated book content leaked into a test`)
+  assert.ok(!/1718867188|LouisQuang|LoulsQuang|irLanguage|AFARINESH|zandienglish|@realexamielts/i.test(panel.transcript), `${key}: source advertising remains`)
+}
+assert.equal(readdirSync('public/assets/cambridge-ielts/panels').filter(name => name.endsWith('.json')).length, panelKeys.size, 'Unused source panels must not ship')
+console.log(`Printed keys: ${catalog.cambridgeIeltsPairs.length * 2} papers grade 40/40; ${panelKeys.size} immutable native SVG question panels.`)
 
 for (const track of ['reading', 'listening']) {
   const legacy = track === 'reading' ? catalog.getIeltsReadingUnifiedCatalog() : catalog.getIeltsFullTestCatalog(track)
@@ -34,20 +101,33 @@ for (const track of ['reading', 'listening']) {
     assert.ok(existsSync(`public/assets/test-library/${track}/${entry.coverNumber}.webp`), `${entry.testId}: missing cover`)
     if (!entry.cambridge) continue
     const paper = catalog.resolveIeltsTestById(entry.testId)
-    assert.ok(paper && catalog.isAvailableIeltsTrackTest(track, entry.testId), `${entry.testId}: runner cannot open paper`)
+    assert.ok(paper, `${entry.testId}: resolver cannot find paper`)
+    const pending = catalog.findCambridgeIeltsSource(entry.testId).status === 'needs-audio'
+    assert.equal(catalog.isAvailableIeltsTrackTest(track, entry.testId), !pending, `${entry.testId}: availability disagrees with source media`)
     assert.equal(entry.index, catalog.getCambridgeTestNumber(entry.cambridge))
     for (const question of paper.sections.flatMap(section => section.questions)) {
       assert.ok(!legacyQuestionIds.has(question.id), `${entry.testId}: existing answer ID reused`)
     }
     const audio = paper.continuousAudioUrl ? [paper.continuousAudioUrl] : paper.sections.map(section => section.audioUrl)
-    if (track === 'listening') for (const path of audio) {
+    if (track === 'listening' && !pending) for (const path of audio) {
       assert.ok(path?.startsWith('/') && existsSync(`public${path}`), `${entry.testId}: missing local audio ${path}`)
     }
   }
   // A replacement affects discovery only; submitted answers and archived reviews keep their IDs.
   for (const id of replacedIds) assert.ok(catalog.resolveIeltsTestById(id), `Lost archived paper ${id}`)
-  console.log(`${track}: ${catalog.cambridgeIeltsPairs.length}/${catalog.CAMBRIDGE_TEST_COUNT} Cambridge tests ready; ${legacy.length} existing entries; ${replacedIds.length} complete duplicates replaced.`)
+  assert.deepEqual([...replacedIds].sort(), [...catalog.cambridgeReplacedTestIds[track]].sort(), 'Replacement manifest must match whole-paper comparison')
+  assert.deepEqual(catalog.cambridgeIeltsPairs.map(pair => pair[track].replaces).filter(Boolean).sort(), [...replacedIds].sort(), 'Source aliases must refer only to verified whole-paper replacements')
+  const ready = catalog.cambridgeIeltsPairs.filter(pair => pair[track].status !== 'needs-audio').length
+  console.log(`${track}: ${ready}/${catalog.CAMBRIDGE_TEST_COUNT} Cambridge tests ready; ${legacy.length} existing entries; ${replacedIds.length} complete duplicates replaced.`)
   console.log(`  Existing complete-paper duplicate matches: ${existingWholeDuplicates.length}`)
   for (const id of replacedIds) console.log(`  Complete duplicate: ${id}`)
+}
+const sources = JSON.parse(readFileSync('src/data/cambridgeIeltsSources.json', 'utf8'))
+for (const media of sources.media) {
+  assert.equal(createHash('sha256').update(readFileSync(`public${media.path}`)).digest('hex'), media.sha256, `${media.paperId}: recording changed`)
+  if (media.existingSourceTestId === 'ielts-listening-33') {
+    assert.equal(media.sha256, JSON.parse(readFileSync('public/transcripts/listening/tg-l33-part1.json', 'utf8')).audioSha256, 'Existing verified recording must retain its original audio')
+  }
+  assert.ok(media.durationSeconds > 25 * 60 && media.durationSeconds < 50 * 60)
 }
 if (!catalog.cambridgeIeltsPairs.length) console.log('Cambridge content is pending supplied PDFs, answer keys and matching audio. No existing tests have been removed.')

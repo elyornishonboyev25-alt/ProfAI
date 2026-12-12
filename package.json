@@ -38,7 +38,7 @@
     "test:cambridge1-reading": "node scripts/validate-reading-bank.mjs && node scripts/test-listening-parts-ui.mjs scripts/tests/cambridge1-reading-ui.tsx && node scripts/test-cambridge1-reading-browser.mjs",
     "validate:listening": "node scripts/validate-listening-bank.mjs",
     "validate:cambridge": "node scripts/validate-cambridge-catalog.mjs",
-    "test:cambridge": "node scripts/test-listening-parts-ui.mjs scripts/tests/cambridge-catalog-ui.tsx && npm run validate:cambridge",
+    "test:cambridge": "node scripts/test-listening-parts-ui.mjs scripts/tests/cambridge-catalog-ui.tsx && node scripts/test-listening-parts-ui.mjs scripts/tests/cambridge-source-ui.tsx && npm run validate:cambridge",
     "test:listening-browser": "node scripts/test-listening-bank-browser.mjs",
     "test:reading-ui": "node scripts/test-reading-ui.mjs",
     "test:reading-evidence": "node scripts/test-listening-parts-ui.mjs scripts/tests/reading-evidence-ui.tsx",

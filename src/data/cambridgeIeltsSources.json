@@ -1,0 +1,103 @@
+{
+  "firstBook": 11,
+  "lastBook": 21,
+  "testsPerBook": 4,
+  "sources": [
+    {
+      "book": 11,
+      "filename": "Cambridge IELTS 11 AC.pdf",
+      "sha256": "2249e9db6a14822f5508ea2b2014712a9b716ce69a6672430ce5f690ab141f3f",
+      "pages": 146
+    },
+    {
+      "book": 12,
+      "filename": "Cambridge IELTS 12 Ac.pdf",
+      "sha256": "726d55c9d72e747f851342adf3e8d8ed6db5d780464a4e065de0a65799c8177f",
+      "pages": 140
+    },
+    {
+      "book": 13,
+      "filename": "Cambridge IELTS 13.pdf",
+      "sha256": "bc118c37555e72fa966437dcf8b166a24722205765be33a93328f71f47d637e2",
+      "pages": 140
+    },
+    {
+      "book": 14,
+      "filename": "Cambridge IELTS 14.pdf",
+      "sha256": "af18169e87db1ba4e69324b1d0c63ffb0e00d24d35d2a463889274444546609c",
+      "pages": 140
+    },
+    {
+      "book": 15,
+      "filename": "Cambridge IELTS 15 Ac.pdf",
+      "sha256": "42f38ec34da65c0a3b0071c55678af016a136d6e3df98e309c7e90f938cdf6a5",
+      "pages": 142
+    },
+    {
+      "book": 16,
+      "filename": "Cambridge IELTS 16 Academic.pdf",
+      "sha256": "878f37f9cc1605dcacfbe45ea7e56ed6afa07d63a0691c40cb2dfd663521a45b",
+      "pages": 143
+    },
+    {
+      "book": 17,
+      "filename": "@IELTS_Cambridge1-Cambridge-IELTS-17.pdf",
+      "sha256": "c60c069479b5a8820cf23dc4da1e9f78b3ec8e64222bbef635db790aad0bbde4",
+      "pages": 135
+    },
+    {
+      "book": 18,
+      "filename": "@IELTS_CAMBRIDGE1-IELTS-18-Academic.pdf",
+      "sha256": "acbc6d67f11fc72d59a887b2112c43856e7d5f8534086c69247ed4e4008d4dfe",
+      "pages": 148
+    },
+    {
+      "book": 19,
+      "filename": "Cambridge 19 Academic.pdf",
+      "sha256": "5b460d32f81cba72576e097dba82d8817717f8ae6a261b428916b49dcbdb86c2",
+      "pages": 138
+    },
+    {
+      "book": 20,
+      "filename": "CAMBRIDGE IELTS 20 (@REALEXAMIELTS).pdf",
+      "sha256": "4b26037fa85cac2a520d70ca624c02fd587b1b70aed71fdbf36bb11ffdf5d3bf",
+      "pages": 130
+    },
+    {
+      "book": 21,
+      "filename": "IELTS 21.pdf",
+      "sha256": "72086a3101919125c0d66c480b34bb55b5447339501bbd2241b5888a2b36af2e",
+      "pages": 146
+    }
+  ],
+  "replacedTestIds": {
+    "reading": [
+      "reading-roadmap-full-5",
+      "reading-roadmap-full-7",
+      "ielts-reading-full-vol7",
+      "ielts-reading-full-vol10",
+      "reading-roadmap-full-3",
+      "ielts-reading-full-vol2",
+      "ielts-reading-full-vol3"
+    ],
+    "listening": [
+      "ielts-listening-33"
+    ]
+  },
+  "panels": 455,
+  "readyReading": 44,
+  "readyListening": 1,
+  "audioResearch": {
+    "officialHelp": "https://cambridgeonehelp.cambridge.org/hc/en-gb/articles/31224501171986-Where-do-I-find-my-student-resources",
+    "retiredResources": "https://www.cambridge.org/az/cambridgelms/student-parent"
+  },
+  "media": [
+    {
+      "paperId": "cambridge-12-test-2-listening",
+      "path": "/audio/cambridge-ielts/12-test-2.mp3",
+      "sha256": "a7ffb25f004ebcd0d8f2d72d4ec79773a98cc0c78e15bd8556ba2c7e380a2ef6",
+      "durationSeconds": 2028.054059,
+      "existingSourceTestId": "ielts-listening-33"
+    }
+  ]
+}

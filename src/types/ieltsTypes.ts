@@ -18,6 +18,8 @@ export interface Question {
     options?: string[]
     correctAnswer: string | string[] // string[] for multi-slot questions
     strictAnswerMatch?: boolean // Match complete normalized answers, not shared first words.
+    /** Numbered source slots accept distinct answers in either order, one mark per match. */
+    scoring?: 'unordered-slots'
     explanation?: string
     location?: string // For Reading/Listening (paragraph or timestamp)
     /** Exact source quotations, never answer-key text or a generated explanation. */

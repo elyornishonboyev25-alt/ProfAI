@@ -1,13 +1,17 @@
 import type { CambridgeIeltsPair } from '@/utils/cambridgeIelts'
+import papers from './cambridgeIeltsPapers.json'
+import sources from './cambridgeIeltsSources.json'
 
-// Only complete, source-checked Reading + Listening pairs belong here.
-// No book content has been supplied for this collection yet.
-export const cambridgeIeltsPairs: readonly CambridgeIeltsPair[] = []
+export const cambridgeIeltsPairs = papers as readonly CambridgeIeltsPair[]
+export const cambridgeReplacedTestIds = sources.replacedTestIds
 
-export function findCambridgeIeltsTest(id: string) {
-  for (const pair of cambridgeIeltsPairs) {
-    if (pair.reading.paper.id === id) return pair.reading.paper
-    if (pair.listening.paper.id === id) return pair.listening.paper
+export function findCambridgeIeltsSource(id: string) {
+  for (const pair of cambridgeIeltsPairs) for (const skill of ['reading', 'listening'] as const) {
+    if (pair[skill].paper.id === id) return pair[skill]
   }
   return null
+}
+
+export function findCambridgeIeltsTest(id: string) {
+  return findCambridgeIeltsSource(id)?.paper ?? null
 }

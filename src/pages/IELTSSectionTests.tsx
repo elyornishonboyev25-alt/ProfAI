@@ -12,15 +12,12 @@ import { getReadingAnalysisHistory } from '@/utils/readingAnalysisStorage'
 import { getCatalogMockResults, objectiveCatalogResult } from '@/utils/ieltsCatalogResults'
 import { useAccountDataRevision } from '@/hooks/useAccountDataRevision'
 import {
-  getIeltsFullTestCatalog,
-  getIeltsReadingUnifiedCatalog,
+  getIeltsVisibleFullTestCatalog,
   isAvailableIeltsTrackTest,
   type IeltsTrackType,
 } from '@/utils/ieltsTrackCatalog'
 import { useAuthStore, type AuthState } from '@/store/authStore'
-import { cambridgeIeltsPairs } from '@/data/cambridgeIeltsTests'
-import { buildCambridgeTrackCatalog } from '@/utils/cambridgeIelts'
-import { resolveIeltsTestById } from '@/utils/ieltsTestCatalog'
+import { findCambridgeIeltsSource } from '@/data/cambridgeIeltsTests'
 
 const CARD_EASE = [0.22, 1, 0.36, 1] as const
 
@@ -45,8 +42,7 @@ export default function IELTSSectionTests({ sectionOverride, embedded = false }:
   const mockResults = useMemo(() => getCatalogMockResults(user?.id, track), [user?.id, track, revision])
 
   const rows = useMemo<CompactIeltsTestRow[]>(() => {
-    const legacy = track === 'reading' ? getIeltsReadingUnifiedCatalog() : getIeltsFullTestCatalog('listening')
-    const { entries } = buildCambridgeTrackCatalog(track, legacy, cambridgeIeltsPairs, resolveIeltsTestById)
+    const entries = getIeltsVisibleFullTestCatalog(track)
     if (track === 'reading') {
       const liveRows = entries.map((entry) => ({
         id: entry.testId,
@@ -55,7 +51,7 @@ export default function IELTSSectionTests({ sectionOverride, embedded = false }:
         cambridge: entry.cambridge,
         coverNumber: entry.coverNumber,
         subtitle: entry.cambridge ? `Cambridge IELTS ${entry.cambridge.book} · Test ${entry.cambridge.test}`
-          : entry.source === 'cambridge' ? `Cambridge IELTS 1 · ${entry.testType === 'General Training' ? 'General Training' : `Academic Test ${entry.testId.split('-').at(-1)}`}`
+          : entry.source === 'cambridge' ? `Cambridge IELTS 1 · ${entry.testType === 'General Training' ? 'General Training' : `Academic Test ${entry.testId.split('-').slice(-1)[0]}`}`
             : entry.source === 'roadmap' ? 'Original passages combined' : 'Independent academic test',
         badge: 'Full test',
         durationMinutes: 60,
@@ -74,6 +70,7 @@ export default function IELTSSectionTests({ sectionOverride, embedded = false }:
       cambridge: entry.cambridge,
       coverNumber: entry.coverNumber,
       subtitle: entry.cambridge ? `Cambridge IELTS ${entry.cambridge.book} · Test ${entry.cambridge.test}`
+        + (findCambridgeIeltsSource(entry.testId)?.status === 'needs-audio' ? ` · ${uiCopy('Audio pending')}` : '')
         : isAvailableIeltsTrackTest('listening', entry.testId) ? 'Complete academic listening simulation' : 'New full test in preparation',
       badge: 'Full test',
       durationMinutes: entry.testId === 'ielts-listening-15' ? 32 : 30,
@@ -81,7 +78,7 @@ export default function IELTSSectionTests({ sectionOverride, embedded = false }:
       available: isAvailableIeltsTrackTest('listening', entry.testId),
       ...objectiveCatalogResult(history, entry.testId, 4, undefined, mockResults),
     }))
-  }, [history, mockResults, track])
+  }, [history, mockResults, track, uiCopy])
 
   const visibleRows = useMemo(() => {
     const partNumber = activeFilter === 'full' ? null : Number(activeFilter.slice(5))
@@ -89,7 +86,8 @@ export default function IELTSSectionTests({ sectionOverride, embedded = false }:
       ? rows.map((row) => ({
           ...row,
           title: `${track === 'listening' ? 'Listening' : 'Reading'} Part ${partNumber} · Test ${row.number}`,
-          subtitle: row.available ? `Practice Part ${partNumber} from this test` : row.subtitle,
+          subtitle: row.available ? row.cambridge ? `Cambridge IELTS ${row.cambridge.book} · Test ${row.cambridge.test} · Part ${partNumber}`
+            : `Practice Part ${partNumber} from this test` : row.subtitle,
           badge: `Part ${partNumber}`,
           band: undefined,
           progressLabel: undefined,

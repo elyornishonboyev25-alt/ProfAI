@@ -64,6 +64,12 @@ export async function run() {
   const noAudio = clone(first)
   noAudio.listening.paper.sections.forEach(section => { delete section.audioUrl })
   assert.throws(() => validateCambridgePairs([noAudio]), /audio/)
+  noAudio.listening.status = 'needs-audio'
+  validateCambridgePairs([noAudio])
+  const availableOldListening = paper('Listening', 'old-ready-listening')
+  const pendingCatalog = buildCambridgeTrackCatalog('listening', [{ id: availableOldListening.id, testId: availableOldListening.id, index: 1, title: 'Old ready test', premiumOnly: false }], [noAudio], () => availableOldListening)
+  assert.deepEqual(pendingCatalog.replacedIds, [], 'pending audio must not remove an available old recording')
+  assert.deepEqual(pendingCatalog.entries.map(entry => entry.index), [1, 45])
   const noPassage = clone(first)
   delete noPassage.reading.paper.sections[0].content
   assert.throws(() => validateCambridgePairs([noPassage]), /passage/)
@@ -77,8 +83,8 @@ export async function run() {
     assert.ok(areWholeIeltsTestsEqual(source, duplicate), 'stable IDs do not determine equality')
     const htmlSource = clone(source), htmlDuplicate = clone(duplicate)
     const sourceQuestion = htmlSource.sections[0].questions[0], duplicateQuestion = htmlDuplicate.sections[0].questions[0]
-    htmlSource.sections[0].sourceQuestionsHtml = `<input data-source-question="${sourceQuestion.id}" id="question-card-${sourceQuestion.id}">`
-    htmlDuplicate.sections[0].sourceQuestionsHtml = `<input data-source-question="${duplicateQuestion.id}" id="question-card-${duplicateQuestion.id}">`
+    htmlSource.sections[0].sourceQuestionsHtml = `<input name="${sourceQuestion.id}" data-source-question="${sourceQuestion.id}" id="question-card-${sourceQuestion.id}">`
+    htmlDuplicate.sections[0].sourceQuestionsHtml = `<input name="${duplicateQuestion.id}" data-source-question="${duplicateQuestion.id}" id="question-card-${duplicateQuestion.id}">`
     assert.ok(areWholeIeltsTestsEqual(htmlSource, htmlDuplicate), 'source form bindings follow question numbers, not database IDs')
     const partial = clone(duplicate)
     partial.id = `old-${track}-partial`
@@ -140,6 +146,14 @@ export async function run() {
     assert.equal(document.querySelectorAll('.tl-cambridge-book').length, 11)
     assert.match(document.querySelector('.tl-empty')!.textContent!, /Cambridge tests are being prepared/)
     assert.equal(document.querySelectorAll('.tl-launch').length, 0)
+    await render('listening', [rows[0], { ...rows[1], id: 'fixture-pending-audio', available: false, subtitle: 'Cambridge IELTS 17 · Test 1 · Audio pending' }])
+    await click('.tl-cambridge-heading button')
+    assert.equal(document.querySelectorAll('.tl-card').length, 2, 'Imported question papers remain visible while audio is pending')
+    assert.equal(document.querySelectorAll('.tl-launch:disabled').length, 1, 'Pending audio cannot launch')
+    await click('.tl-cambridge-book:nth-child(7)')
+    assert.equal(document.querySelectorAll('.tl-card').length, 1)
+    assert.match(document.querySelector('.tl-card')!.textContent!, /Audio pending/)
+    assert.equal(document.querySelectorAll('.tl-cambridge-book:nth-child(7) .is-ready').length, 0)
     await render('writing')
     assert.equal(document.querySelector('[data-status="cambridge"]'), null)
     console.log('PASS: Cambridge 11–21, tests 1–44 pairing, complete-paper deduplication, legacy IDs/covers, 11 book groups, book filtering and truthful empty state')

@@ -9,7 +9,7 @@ export const CAMBRIDGE_TESTS_PER_BOOK = 4
 export const CAMBRIDGE_TEST_COUNT = CAMBRIDGE_BOOK_COUNT * CAMBRIDGE_TESTS_PER_BOOK
 
 export type CambridgeCoordinate = { book: number; test: number }
-export type CambridgePaper = CambridgeCoordinate & { source: string; paper: IELTSTest }
+export type CambridgePaper = CambridgeCoordinate & { source: string; paper: IELTSTest; status?: 'needs-audio'; replaces?: string }
 export type CambridgeIeltsPair = { reading: CambridgePaper; listening: CambridgePaper }
 export type CambridgeCatalogEntry = IeltsFullTestEntry & {
   cambridge?: CambridgeCoordinate
@@ -68,7 +68,8 @@ export function validateCambridgePairs(pairs: readonly CambridgeIeltsPair[]): vo
       if (track === 'reading' && !paper.sections.every(section => section.content?.trim() || section.paragraphs?.some(paragraph => paragraph.content.trim()) || section.sourcePassageHtml?.trim())) {
         throw new Error(`Cambridge Test ${number}: missing Reading passage`)
       }
-      if (track === 'listening' && !paper.continuousAudioUrl?.trim() && !paper.sections.every(section => section.audioUrl?.trim())) {
+      if (track === 'reading' && pair[track].status) throw new Error(`Cambridge Test ${number}: invalid Reading availability`)
+      if (track === 'listening' && pair[track].status !== 'needs-audio' && !paper.continuousAudioUrl?.trim() && !paper.sections.every(section => section.audioUrl?.trim())) {
         throw new Error(`Cambridge Test ${number}: missing Listening audio`)
       }
       if (published.some(previous => areWholeIeltsTestsEqual(previous, paper))) throw new Error(`Cambridge Test ${number}: duplicate complete ${track} paper`)
@@ -86,7 +87,7 @@ export function validateCambridgePairs(pairs: readonly CambridgeIeltsPair[]): vo
 const normalize = (value: string | undefined) => (value ?? '').normalize('NFKC').replace(/\s+/g, ' ').trim()
 
 function normalizeQuestionHtml(html: string | undefined, section: Section): string {
-  return normalize(html?.replace(/(\s(?:id|for|data-source-question|data-source-feedback)=)(["'])(.*?)\2/g,
+  return normalize(html?.replace(/(\s(?:id|for|name|data-source-question|data-source-feedback)=)(["'])(.*?)\2/g,
     (attribute, prefix: string, quote: string, value: string) => {
       const question = section.questions.find(item => value === item.id || value === `question-card-${item.id}` || value.startsWith(`${item.id}-control-`))
       return question ? `${prefix}${quote}${value.replace(question.id, `question-${question.number}`)}${quote}` : attribute
@@ -106,6 +107,7 @@ function sectionContent(section: Section) {
       options: question.options?.map(normalize) ?? [],
       correctAnswer: Array.isArray(question.correctAnswer) ? question.correctAnswer.map(normalize) : normalize(question.correctAnswer),
       strictAnswerMatch: Boolean(question.strictAnswerMatch),
+      scoring: question.scoring,
       instruction: normalize(question.instruction), groupTitle: normalize(question.groupTitle),
     })),
   }
@@ -131,7 +133,7 @@ export function buildCambridgeTrackCatalog(
 ): { entries: CambridgeCatalogEntry[]; replacedIds: string[] } {
   validateCambridgePairs(pairs)
   const ordered = [...pairs].sort((a, b) => getCambridgeTestNumber(a.reading) - getCambridgeTestNumber(b.reading))
-  const papers = ordered.map(pair => pair[track].paper)
+  const papers = ordered.filter(pair => pair[track].status !== 'needs-audio').map(pair => pair[track].paper)
   const replacedIds: string[] = []
   const remaining = papers.length ? legacy.filter(entry => {
     const paper = resolve(entry.testId)
@@ -139,7 +141,22 @@ export function buildCambridgeTrackCatalog(
     replacedIds.push(entry.testId)
     return false
   }) : [...legacy]
+  return { entries: createCambridgeCatalogEntries(track, legacy, pairs, replacedIds, remaining), replacedIds }
+}
+
+/** Build-time validation verifies these replacements against the live source
+ * objects. Runtime discovery only maps the immutable, verified catalogue.
+ */
+export function createCambridgeCatalogEntries(
+  track: IeltsTrackType,
+  legacy: readonly IeltsFullTestEntry[],
+  pairs: readonly CambridgeIeltsPair[],
+  replacedIds: readonly string[],
+  remaining = legacy.filter(entry => !replacedIds.includes(entry.testId)),
+): CambridgeCatalogEntry[] {
+  const ordered = [...pairs].sort((a, b) => getCambridgeTestNumber(a.reading) - getCambridgeTestNumber(b.reading))
   const label = track === 'reading' ? 'Reading' : 'Listening'
+  const earlyCambridgeCovers = track === 'reading' ? legacy.filter(entry => entry.testId.startsWith('cambridge-1-reading-')).length : 0
   const entries: CambridgeCatalogEntry[] = ordered.map(pair => {
     const source = pair[track]
     const index = getCambridgeTestNumber(source)
@@ -152,7 +169,7 @@ export function buildCambridgeTrackCatalog(
     ...entry,
     index: pairs.length ? CAMBRIDGE_TEST_COUNT + offset + 1 : entry.index,
     title: pairs.length ? `${label} Full Test ${CAMBRIDGE_TEST_COUNT + offset + 1}` : entry.title,
-    coverNumber: entry.index,
+    coverNumber: entry.index - (entry.testId.startsWith('cambridge-1-reading-') ? 0 : earlyCambridgeCovers),
   })))
-  return { entries, replacedIds }
+  return entries
 }

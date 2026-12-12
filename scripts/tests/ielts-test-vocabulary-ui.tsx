@@ -2,6 +2,7 @@ import React, { act, StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { MemoryRouter, Route, Routes, useLocation } from 'react-router-dom'
 import assert from 'node:assert/strict'
+import i18n from '../../src/i18n'
 import TestVocabulary from '../../src/components/vocab/TestVocabulary'
 import IELTSReadingInterface from '../../src/components/IELTSReadingInterface'
 import IELTSWritingFullTestInterface from '../../src/components/IELTSWritingFullTestInterface'
@@ -10,7 +11,8 @@ import IeltsVocabularyStudio from '../../src/components/vocab/IeltsVocabularyStu
 import VocabularyActivity from '../../src/pages/VocabularyActivity'
 import MockIELTSRun from '../../src/pages/MockIELTSRun'
 import { getIeltsTestVocabulary, getIeltsVocabularyReturnTo, getIeltsVocabularyTestPath, speakingVocabularyTestId, withVocabularyReturnTo } from '../../src/utils/ieltsTestVocabulary'
-import { getIeltsFullTestCatalog, getIeltsReadingUnifiedCatalog } from '../../src/utils/ieltsTrackCatalog'
+import { getIeltsFullTestCatalog, getIeltsReadingUnifiedCatalog, getIeltsVisibleFullTestCatalog } from '../../src/utils/ieltsTrackCatalog'
+import { cambridgeIeltsPairs } from '../../src/data/cambridgeIeltsTests'
 import { getIeltsSpeakingFullMockCatalog } from '../../src/utils/ieltsSpeakingCatalog'
 import { getWritingFullTestCatalog } from '../../src/data/writingTestData'
 import { resolveIeltsTestById } from '../../src/utils/ieltsTestCatalog'
@@ -39,9 +41,10 @@ function ReturnedTest() {
 }
 
 export async function run() {
+  await i18n.changeLanguage('en')
   const catalogs = {
     listening: getIeltsFullTestCatalog('listening').map((entry) => entry.testId),
-    reading: getIeltsReadingUnifiedCatalog().map((entry) => entry.testId),
+    reading: getIeltsReadingUnifiedCatalog().filter((entry) => entry.source !== 'cambridge').map((entry) => entry.testId),
     writing: getWritingFullTestCatalog().map((entry) => entry.id),
     speaking: getIeltsSpeakingFullMockCatalog().map((entry) => entry.id),
   }
@@ -61,7 +64,24 @@ export async function run() {
   assert.equal(speakingVocabularyTestId('Speaking Full Mock 23'), 'speaking-full-23')
   assert.equal(speakingVocabularyTestId('Speaking Full Test 23'), '')
   assert.equal(speakingVocabularyTestId('Speaking Full Mock 35'), 'speaking-full-35')
-  console.log('PASS: all 139 live full tests resolve their exact vocabulary')
+  for (const skill of ['reading', 'listening'] as const) {
+    const visible = getIeltsVisibleFullTestCatalog(skill)
+    for (const entry of visible) {
+      const vocabulary = getIeltsTestVocabulary(entry.testId)
+      if (vocabulary) assert.equal(vocabulary.test.title, entry.title, 'Vocabulary follows the visible paper title')
+    }
+    for (const pair of cambridgeIeltsPairs) {
+      const source = pair[skill]
+      const vocabulary = getIeltsTestVocabulary(source.paper.id)
+      if (source.replaces) {
+        assert.deepEqual(vocabulary, getIeltsTestVocabulary(source.replaces), 'An identical replacement retains its curated words and stable pack IDs')
+        assert.ok(vocabulary)
+      } else {
+        assert.equal(vocabulary, null, 'A new paper cannot borrow vocabulary from an unrelated test')
+      }
+    }
+  }
+  console.log('PASS: all 139 curated sets retain their source identities; Cambridge replacements reuse only matching sets')
 
   for (const unsafe of ['https://example.com', '//example.com', '/vocabulary/ielts', '/test/listening/missing-test', '/test/listening/ielts-listening-1\\evil']) {
     assert.equal(getIeltsVocabularyReturnTo(unsafe), null)

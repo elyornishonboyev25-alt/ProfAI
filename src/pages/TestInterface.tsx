@@ -1,5 +1,6 @@
 import { useCopy } from '@/i18n/interface'
 import { hasIncompleteListeningRecording } from '@/data/listeningContentIntegrity'
+import { findCambridgeIeltsSource } from '@/data/cambridgeIeltsTests'
 import AttemptEntryBoundary from '@/components/tests/AttemptEntryBoundary'
 import { testReturnPath } from '@/utils/testNavigation'
 import { accountStorageFor } from '@/utils/accountStorage'
@@ -147,6 +148,11 @@ function TestInterfaceContent() {
       setTestData(null)
       return
     }
+    if (trackTestComingSoon) {
+      setTestData(null)
+      setLoading(false)
+      return
+    }
 
     if (!isReviewLaunch) {
       const key = `ielts_test_session_${id}${mockContext?.id ? `:mock:${mockContext.id}` : ''}`
@@ -176,11 +182,6 @@ function TestInterfaceContent() {
       return
     }
 
-    if (trackTestComingSoon) {
-      setTestData(null)
-      setLoading(false)
-      return
-    }
 
     if (type === 'reading') {
       if (id === 'ielts-reading-full-vol1') {
@@ -309,9 +310,11 @@ function TestInterfaceContent() {
           <span className="mx-auto inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-amber-100 text-amber-700">
             <Clock3 className="h-7 w-7" />
           </span>
-          <h1 className="mt-4 text-3xl font-black text-slate-900">{label} <UiText text={type === 'listening' && hasIncompleteListeningRecording(id ?? '') ? 'Test temporarily unavailable' : 'Test Coming Soon'} /></h1>
+          <h1 className="mt-4 text-3xl font-black text-slate-900">{label} <UiText text={findCambridgeIeltsSource(id ?? '')?.status === 'needs-audio' ? 'Audio pending' : type === 'listening' && hasIncompleteListeningRecording(id ?? '') ? 'Test temporarily unavailable' : 'Test Coming Soon'} /></h1>
           <p className="mt-2 text-sm text-slate-600">
-            {type === 'listening' && hasIncompleteListeningRecording(id ?? '')
+            {findCambridgeIeltsSource(id ?? '')?.status === 'needs-audio'
+              ? <UiText text="The matching recording is not available yet. Choose another test." />
+              : type === 'listening' && hasIncompleteListeningRecording(id ?? '')
               ? <UiText text="This recording is incomplete. The test will reopen after the full audio is restored." />
               : <UiText text="This test is currently in preview mode. Choose an available test from the catalog." />}
           </p>

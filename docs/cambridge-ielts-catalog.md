@@ -1,38 +1,66 @@
-# Cambridge IELTS collection
+# Cambridge IELTS 11–21
 
-Status on 12 December 2026: the collection UI and validation are implemented for **Cambridge 11–21**; **0 of 44 Reading papers and 0 of 44 Listening papers have been imported**. The user will supply the PDFs, answer keys and matching recordings. Cambridge 1–10 are excluded from this collection. No book content was downloaded or invented for this change, and no existing paper was removed.
+The 11 user-supplied Academic PDFs provide **44 Reading papers and 44 Listening question papers**, with four tests per book. All 44 Reading papers are available. **One Listening paper has its matching recording; 43 remain unavailable until matching audio is supplied.** Writing, Speaking, answer-key pages and advertisements are excluded from the displayed questions.
 
-The official [Cambridge IELTS practice-test catalogue](https://www.cambridge.es/en/catalogue/exams/practice-material/practice-tests/ielts) identifies these as authentic practice collections containing four tests per book. An external reproduction is not treated as a verified import source.
+The book's ordinal test number determines both skills' catalogue position:
 
-## Existing repository inventory
+| Book / test | Reading and Listening number |
+| --- | --- |
+| Cambridge 11 / 1 | 1 |
+| Cambridge 12 / 2 | 6 |
+| Cambridge 17 / 1 | 25 |
+| Cambridge 21 / 4 | 44 |
 
-The Reading library has 35 numbered entries: 34 available papers and withdrawn Test 10. The Listening library has 34 entries: 33 available papers and temporarily unavailable Test 17; withdrawn Test 19 is absent. Some existing papers combine parts from different sources. Their existing sequence and IDs are retained while Cambridge content is pending.
+Cambridge 12 prints its four tests as 5–8. These are represented as ordinal tests 1–4, preserving the Reading/Listening pairing. Books 1–10 are excluded from this collection. Existing Cambridge 1 papers remain in the legacy tail; excluding old books from the new collection does not authorize deleting unrelated existing tests.
 
-`npm run validate:cambridge` reads the current repository catalogue and actual source objects. It reports complete existing duplicates and any old papers replaced by imported Cambridge content. Titles, a shared recording URL, or a single matching part never authorize removal.
+## Source records
 
-## Import contract
+- `src/data/cambridgeIeltsPapers.json`: complete papers, unique question IDs and explicit `needs-audio` states.
+- `src/data/cambridgeIeltsSources.json`: supplied filenames, PDF SHA-256 values, source/media records and verified replacements.
+- `src/data/cambridgeIeltsAnswerKeys.json`: independently transcribed printed keys, unordered answer ranges and original option lists where existing widgets use words instead of source letters.
+- `public/assets/cambridge-ielts/panels`: 455 immutable native SVG question panels. Only the needed panels load; their source hashes are part of the saved paper's markup.
 
-Add complete Academic Reading/Listening pairs to `src/data/cambridgeIeltsTests.ts`, using the `CambridgeIeltsPair` type. Each skill includes its source book number, test number, source reference and the complete existing `IELTSTest` structure. Source-check both skills against the same book and test before publishing.
+Reading prose remains selectable. Original question copy, tables, maps and diagrams use traced inline SVG paths with the shared exam controls, flags and review feedback. No displayed drawing depends on a raster image or an external image decoder. The same source keys work in saved-attempt review.
 
-- Stable paper IDs: `cambridge-{book}-test-{test}-reading` and `cambridge-{book}-test-{test}-listening`. Question and section IDs must remain unique and stable.
-- Numbering: `(book - 11) * 4 + test`; Cambridge 11/Test 1 is 1, Cambridge 17/Test 1 is 25, Cambridge 21/Test 4 is 44 in both skills.
-- Publish both skills together. Reading needs all three passages and 40 numbered answer slots. Listening needs all four parts, ten slots per part, all keys, and a complete recording or four matching local audio tracks.
-- Transcribe the supplied tests into the existing exam components. Exclude advertising from the test display. Preserve original wording, question instructions, answer variants, diagrams, and source references. Reproduce maps/small diagrams as inline SVG/code, including saved-attempt review.
-- Keep Listening's existing final-track completion and persistent two-minute review countdown. Cambridge imports use the same runner; importing a collection does not change timing.
-- Run `npm run test:cambridge`, `npm run validate:reading`, `npm run validate:listening`, the affected paper/layout tests, translation checks and the production build. Check local media files and source keys before adding a pair.
+Passage text was checked for OCR artifacts and broken paragraph joins. Corrections include the two-column Cork passage, the opening sentence on Cambridge 13's Artificial Artists continuation, and the Saving the Soil and Book Review continuations in Cambridge 13 Test 4. Their original words and paragraph boundaries were restored from the supplied pages. Blank space below question drawings is trimmed without changing their geometry.
 
-## Catalogue and duplicates
+Parenthesized answer alternatives preserve their surrounding words: `(its/huarango/the) branches` accepts `branches`, `its branches`, `huarango branches` and `the branches`, never bare `its`. Accepted Reading variants respect the printed word limit. Numbered answers accepted in either order earn one mark per distinct match, including partial credit.
 
-The Cambridge tab appears alongside All Practices, New, Free, In Progress and Completed for Reading/Listening. It shows the 11 books from Cambridge 11 through 21, with four source test positions per book and an actual availability count. Empty positions have no launch button or invented paper. Imported papers use the existing test cards, launch controls, access checks, results and analysis routes. Book labels remain visible next to global test numbers.
+## Listening audio
 
-Once the first verified pair is supplied, imported Cambridge tests occupy their fixed positions 1–44; existing remaining tests follow from 45 in their prior relative order. Unprovided Cambridge positions are omitted from launchable rows. With no imported pairs, the old numbering remains unchanged. Excluding books 1–10 does not remove the first ten existing site tests.
+Cambridge 12 ordinal Test 2 (printed Test 6, catalogue Test 6) reuses the existing `ielts-listening-33` recording. Its local copy is `/audio/cambridge-ielts/12-test-2.mp3`, lasts 2028.054 seconds and matches the existing verified transcript's SHA-256:
 
-Duplicate comparison checks the whole paper in order: three Reading passages or four Listening parts, every prompt, option, key and rich/source layout. IDs and explanatory review notes do not establish source identity. Whitespace normalization is allowed; uncertain or differing layouts/keys stay for review. This is deliberately conservative and may miss visually equivalent transcriptions with different markup.
+`a7ffb25f004ebcd0d8f2d72d4ec79773a98cc0c78e15bd8556ba2c7e380a2ef6`
 
-A fully matched old paper disappears only from the new collection's discovery list. Its source object, stable ID, saved attempts and review resolver remain available. A single matching part leaves the entire old paper in place. New Cambridge pairs are also checked against one another to prevent publishing the same whole paper twice.
+The other 43 PDFs do not supply recordings. They are visibly marked **Audio pending** and cannot launch through catalogue cards, direct routes, source-test route state or a saved active session. A pending replacement never removes an available old recording.
+
+[Cambridge's resource instructions](https://cambridgeonehelp.cambridge.org/hc/en-gb/articles/31224501171986-Where-do-I-find-my-student-resources) describe accessing downloads through the book's resources or an activated Cambridge One code. [Cambridge's retired-course guidance](https://www.cambridge.org/az/cambridgelms/student-parent) explains the resources for IELTS 10–15. No missing recording is represented by a fabricated URL, unrelated track or synthetic narration.
+
+The existing Listening runner handles the verified recording. Its two-minute review period starts only when the final recording ends; its saved deadline, automatic submission and review-playback safeguards remain in force. Reading timing is unchanged.
+
+## Catalogue and duplicate handling
+
+Both skills reserve positions 1–44 for Cambridge. Remaining old papers follow from 45 in their previous relative order. Stable old paper/question IDs, result records, source objects and archived review routes remain intact. Renumbering does not change existing full-mock source IDs. Existing cover assets are retained.
+
+Seven old Reading entries and one Listening entry are removed from discovery after complete-paper comparison:
+
+| Existing paper ID | Cambridge source |
+| --- | --- |
+| `reading-roadmap-full-5` | 11 / 2 Reading |
+| `reading-roadmap-full-7` | 11 / 3 Reading |
+| `ielts-reading-full-vol7` | 13 / 3 Reading |
+| `ielts-reading-full-vol10` | 16 / 1 Reading |
+| `reading-roadmap-full-3` | 17 / 1 Reading |
+| `ielts-reading-full-vol2` | 20 / 1 Reading |
+| `ielts-reading-full-vol3` | 20 / 2 Reading |
+| `ielts-listening-33` | 12 / 2 Listening |
+
+Comparison checks every part's prose, prompts, choices, keys and source layout. Database IDs, radio-group names and explanatory review notes do not establish source identity. A shared passage or audio part never removes a whole old test.
+
+Adapted papers stay: the previous Cambridge 15/Test 1 version changes question 31's options; the previous Cambridge 20/Test 3 version changes questions 38–40; the previous Cambridge 17/Test 2 version has a conflicting summary key. The new Cambridge 17/Test 2 key uses the printed answer **mistakes** for question 38. Mixed papers, including old Listening 24, remain.
 
 ## Verification
 
-Cambridge unit/UI checks, the existing premium-library and catalogue-results suites, Reading/Listening bank validators, translation checks, TypeScript and the Vite production bundle passed. The existing Listening completion suite also passed, including the final-track-only 120-second countdown and reload/review safeguards. All repository content validators completed successfully before the final TypeScript/bundle checks.
+`npm run validate:cambridge` checks all 88 papers against the printed keys, including original Roman/letter-to-word widget mappings: **40/40 for every paper**. It also checks pairing, all 40 numbered slots, IDs, readiness, local audio, native SVG geometry/content hashes, absence of unrelated modules, original paragraph labels, cover assets, replacement identities and archived resolvability.
 
-Chrome checks used original synthetic fixtures to exercise 11 book groups, 44 source positions, Cambridge 17/Test 1 → catalogue Test 25, four tests per selected book, progressive loading and the pending-content view at 1440px, 390px and 320px. Both skills had no horizontal page overflow or browser exceptions. These fixtures are not published test content.
+`npm run test:cambridge` adds catalogue, book-filter, source-panel, multi-slot input, unordered partial-credit and saved-review checks. The standard Reading/Listening bank validators and Listening completion regression suite cover the existing exam system.

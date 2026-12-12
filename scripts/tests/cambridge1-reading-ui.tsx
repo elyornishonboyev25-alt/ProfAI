@@ -6,7 +6,7 @@ import '@/i18n'
 import ReadingInterface from '@/components/IELTSReadingInterface'
 import { cambridge1ReadingTests } from '@/data/cambridge1ReadingTests'
 import { resolveIeltsTestById } from '@/utils/ieltsTestCatalog'
-import { getIeltsFullTestCatalog, getIeltsReadingUnifiedCatalog, isAvailableIeltsTrackTest } from '@/utils/ieltsTrackCatalog'
+import { getIeltsFullTestCatalog, getIeltsReadingUnifiedCatalog, getIeltsVisibleFullTestCatalog, isAvailableIeltsTrackTest } from '@/utils/ieltsTrackCatalog'
 import { calculateIeltsPaperBandScore, evaluateReadingAnswers } from '@/utils/ieltsUtils'
 import { resolveAnswerEvidence, sourceBlocks, findSourceRanges } from '@/utils/answerEvidence'
 import { ieltsResultDetails } from '@/features/learningCenter/ieltsResultDetails'
@@ -24,8 +24,10 @@ export async function run() {
   assert.equal(catalog.find(entry => entry.testId === 'ielts-reading-full-vol1')!.index, 18)
   assert.deepEqual(getIeltsFullTestCatalog('reading').map(entry => entry.testId), catalog.map(entry => entry.testId))
   assert.equal(new Set(catalog.map(entry => entry.testId)).size, catalog.length)
-  assert.equal(resolveIeltsTestById('reading-roadmap-full-1')!.title, 'IELTS Reading Full Test 6')
-  assert.ok(resolveIeltsTestById('ielts-reading-full-vol1')!.title.startsWith('IELTS Reading Full Test 18 -'))
+  const visible = getIeltsVisibleFullTestCatalog('reading')
+  for (const testId of ['reading-roadmap-full-1', 'ielts-reading-full-vol1']) {
+    assert.ok(resolveIeltsTestById(testId)!.title.startsWith(`IELTS Reading Full Test ${visible.find(entry => entry.testId === testId)!.index}`))
+  }
   assert.deepEqual(cambridge1ReadingTests.map(test => test.totalQuestions), [40, 41, 38, 39, 41])
   let evidenceCount = 0
   for (const test of cambridge1ReadingTests) {

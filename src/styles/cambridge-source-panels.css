@@ -1,0 +1,12 @@
+.ielts-source-paper .cambridge-source-scroll { max-width: 100%; overflow-x: auto; overscroll-behavior-x: contain; border: 1px solid var(--source-border); border-radius: 14px; background: #fff; color: #0f172a; }
+.ielts-source-paper .cambridge-source-drawing { width: 100%; min-width: 580px; padding: 12px; }
+.ielts-source-paper .cambridge-source-drawing svg { display: block; width: 100%; height: auto; }
+.ielts-source-paper .cambridge-source-drawing svg + svg { margin-top: 12px; }
+.ielts-source-paper .cambridge-answer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 8px; margin: 12px 0 24px; }
+.ielts-source-paper .cambridge-answer-grid .help-select-row { margin: 0; align-items: center; }
+.ielts-source-paper .cambridge-answer-grid [data-source-feedback] { flex-basis: 100%; }
+.ielts-source-paper .cambridge-answer-grid .source-answer-control { flex: 1; min-width: 0; width: 100%; }
+.ielts-source-paper .cambridge-answer-grid .qnum { flex: 0 0 auto; }
+.ielts-source-paper .cambridge-source-status { display: flex; min-height: 100px; align-items: center; justify-content: center; gap: 12px; border: 1px solid var(--source-border); border-radius: 14px; padding: 16px; color: #475569; }
+.ielts-source-paper .cambridge-source-status button { border: 1px solid var(--source-border); border-radius: 8px; padding: 6px 12px; color: #0f172a; }
+@media (max-width: 640px) { .ielts-source-paper .cambridge-source-drawing { min-width: 540px; padding: 8px; } }

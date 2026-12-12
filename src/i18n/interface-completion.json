@@ -10485,5 +10485,21 @@
   "This recording is incomplete. The test will reopen after the full audio is restored.": {
     "uz": "Audio yozuv to‘liq emas. To‘liq audio tiklangach, test yana ochiladi.",
     "ru": "Аудиозапись неполная. Тест откроется после восстановления полной записи."
+  },
+  "Audio pending": {
+    "uz": "Audio kutilmoqda",
+    "ru": "Аудио пока недоступно"
+  },
+  "The matching recording is not available yet. Choose another test.": {
+    "uz": "Ushbu testning audiosi hali mavjud emas. Boshqa testni tanlang.",
+    "ru": "Аудиозапись этого теста пока недоступна. Выберите другой тест."
+  },
+  "Questions could not be loaded.": {
+    "uz": "Savollar yuklanmadi.",
+    "ru": "Не удалось загрузить вопросы."
+  },
+  "Loading questions…": {
+    "uz": "Savollar yuklanmoqda…",
+    "ru": "Загрузка вопросов…"
   }
 }

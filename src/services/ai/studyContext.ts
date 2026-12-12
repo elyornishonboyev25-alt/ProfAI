@@ -8,7 +8,7 @@ import { accountStorage } from '@/utils/accountStorage'
 // snapshot always matches what the user sees in the UI — no backend round-trip needed.
 
 import {
-  getIeltsFullTestCatalog,
+  getIeltsVisibleFullTestCatalog,
   getIeltsPassageCatalog,
   isAvailableIeltsTrackTest,
   type IeltsTrackType,
@@ -78,7 +78,7 @@ function liveCatalogEntries(track: IeltsTrackType): Array<Omit<StudyTestEntry, '
       durationMinutes: entry.passageNumber === null ? 60 : 20,
     }))
 
-  const fullTests = getIeltsFullTestCatalog(track)
+  const fullTests = getIeltsVisibleFullTestCatalog(track)
     .filter((entry) => isAvailableIeltsTrackTest(track, entry.testId))
     .map((entry) => ({
       id: entry.id,

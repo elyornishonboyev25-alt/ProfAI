@@ -1,10 +1,12 @@
 import { ieltsFullTestVocabulary, type IeltsVocabularySkill } from '@/data/ieltsFullTestVocabulary'
+import { findCambridgeIeltsSource } from '@/data/cambridgeIeltsTests'
 
 /** Resolve by source identity: visible test numbers can differ from legacy IDs. */
 export function getIeltsTestVocabulary(testId: string, skill?: IeltsVocabularySkill) {
+  const sourceId = findCambridgeIeltsSource(testId)?.replaces ?? testId
   for (const book of ieltsFullTestVocabulary) {
     if (skill && book.skill !== skill) continue
-    const test = book.tests.find((item) => item.sourceTestId === testId || item.id === testId)
+    const test = book.tests.find((item) => item.sourceTestId === sourceId || item.id === testId)
     if (!test || !test.available) continue
     const number = test.id.slice(`${book.skill}_full_test_`.length)
     const entries = test.sections.flatMap((section) => section.entries)

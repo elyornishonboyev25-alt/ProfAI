@@ -1,0 +1,28 @@
+.ielts-source-paper .cambridge-native-reading { font: inherit; color: #1e293b; }
+.ielts-source-paper .cambridge-native-group { margin-bottom: 24px; border: 1px solid var(--source-border); border-radius: 16px; background: #fff; padding: 12px; }
+.reading-shell .ielts-source-paper .cambridge-native-group .q-instructions { margin: 0 0 12px; padding: 0; border: 0; border-radius: 0; background: none; color: #334155; font: inherit; line-height: 1.7; }
+.ielts-source-paper .cambridge-native-group .q-instructions > b:first-child { margin-bottom: 4px; font-size: 20px; font-weight: 800; }
+.ielts-source-paper .cambridge-native-group .mc-question { margin: 8px 0 0; padding: 12px; border-radius: 12px; font-weight: 400; }
+.ielts-source-paper .cambridge-native-group .mc-opts { margin: 12px 0 0; }
+.ielts-source-paper .cambridge-native-group .cambridge-statement-options { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.ielts-source-paper .cambridge-native-group .mc-opts label { min-width: 0; border-radius: 10px; font-weight: 400; }
+.ielts-source-paper .cambridge-native-group .mc-opts input { width: 20px; height: 20px; margin-top: 2px; }
+.ielts-source-paper .cambridge-native-group .source-line { line-height: 1.9; }
+.ielts-source-paper .cambridge-native-group .cambridge-context-title { margin: 16px 0 10px; font-size: 18px; font-weight: 700; color: #0f172a; }
+.ielts-source-paper .cambridge-native-group .cambridge-context-subhead { margin: 12px 0 6px; font-weight: 700; }
+.ielts-source-paper .cambridge-native-group .cambridge-answer-slot { display: inline-block; max-width: 100%; margin: 3px 2px; vertical-align: middle; }
+.ielts-source-paper .cambridge-native-group .cambridge-answer-slot input { width: 144px; }
+.ielts-source-paper .cambridge-native-group .cambridge-answer-slot select { width: 160px; }
+.ielts-source-paper .cambridge-native-group .cambridge-answer-slot [data-source-feedback] { max-width: 240px; white-space: normal; }
+.ielts-source-paper .cambridge-native-group .cambridge-option-bank { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); gap: 8px 16px; margin: 12px 0; border: 1px solid var(--source-border); border-radius: 12px; padding: 12px; }
+.ielts-source-paper .cambridge-native-group .cambridge-option-bank p { margin: 0; }
+.ielts-source-paper .cambridge-native-group .cambridge-completion-row { margin-top: 8px; border: 1px solid var(--source-border); border-radius: 12px; padding: 12px; }
+.ielts-source-paper .cambridge-native-group .cambridge-completion-row .source-line { padding: 0; }
+.ielts-source-paper .cambridge-native-group .cambridge-flow-step { border: 1px solid var(--source-border); border-radius: 12px; padding: 14px; text-align: center; line-height: 1.8; }
+.ielts-source-paper .cambridge-native-group .cambridge-flow-arrow { display: block; margin: 8px auto; }
+.ielts-source-paper .cambridge-reading-figure { margin: 16px 0; }
+.ielts-source-paper .cambridge-reading-figure > svg { display: block; width: 100%; height: auto; max-height: none; }
+@media (max-width: 500px) {
+  .ielts-source-paper .cambridge-native-group .cambridge-statement-options { grid-template-columns: 1fr; }
+  .ielts-source-paper .cambridge-native-group { padding: 10px; }
+}

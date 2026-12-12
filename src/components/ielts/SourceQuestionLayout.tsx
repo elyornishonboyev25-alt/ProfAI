@@ -129,7 +129,9 @@ export default function SourceQuestionLayout({ html, questions, answers, onAnswe
       if (!question) continue
       const answer = answers[id]
       control.disabled = review
-      control.setAttribute('aria-label', `Question ${question.number + Number(control.dataset.sourceAnswerIndex ?? 0)}: ${question.text}`)
+      const answerIndex = Number(control.dataset.sourceAnswerIndex ?? 0)
+      const number = question.answerParts ? question.number : question.number + answerIndex
+      control.setAttribute('aria-label', `Question ${number}${question.answerParts ? ` (${answerIndex + 1}/${question.answerParts})` : ''}: ${question.text}`)
       if (control instanceof HTMLInputElement && (control.type === 'radio' || control.type === 'checkbox')) {
         control.checked = Array.isArray(answer) ? answer.includes(control.value) : answer === control.value
         const correct = Array.isArray(question.correctAnswer) ? question.correctAnswer : question.correctAnswer.split(' / ')
@@ -141,7 +143,9 @@ export default function SourceQuestionLayout({ html, questions, answers, onAnswe
         }
       } else {
         const slot = control.dataset.sourceAnswerIndex
+        const legacyParts = question.answerParts && typeof answer === 'string' ? answer.trim().split(/\s+(?:and\s+)?/i) : null
         let value = slot !== undefined && Array.isArray(answer) ? String(answer[Number(slot)] ?? '')
+          : slot !== undefined && legacyParts ? legacyParts[Number(slot)] ?? ''
           : typeof answer === 'string' || typeof answer === 'number' ? String(answer) : ''
         if (control instanceof window.HTMLSelectElement) value = [...control.options].find(option => option.value.toLowerCase() === value.toLowerCase())?.value ?? value
         if (control.value !== value) control.value = value

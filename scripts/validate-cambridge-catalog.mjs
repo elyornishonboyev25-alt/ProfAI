@@ -20,6 +20,8 @@ new Function('module', 'exports', bundle.outputFiles[0].text)(module, module.exp
 const catalog = module.exports
 catalog.validateCambridgePairs(catalog.cambridgeIeltsPairs)
 const printedKeys = JSON.parse(readFileSync('src/data/cambridgeIeltsAnswerKeys.json', 'utf8'))
+const readingPresentation = JSON.parse(readFileSync('src/data/cambridgeReadingPresentation.json', 'utf8')).sections
+assert.equal(Object.keys(readingPresentation).length, 132, 'Every Cambridge Reading passage needs native question copy')
 const panelKeys = new Set()
 const romans = ['i', 'ii', 'iii', 'iv', 'v', 'vi', 'vii', 'viii', 'ix', 'x']
 function sourceVariants(value) {
@@ -44,6 +46,16 @@ for (const pair of catalog.cambridgeIeltsPairs) for (const skill of ['reading', 
   assert.equal(printed.answers.length, 40, `${paper.id}: missing printed answer key`)
   const answers = {}
   for (const section of paper.sections) {
+    if (skill === 'reading') {
+      const presentation = readingPresentation[section.id]
+      assert.ok(presentation?.title?.trim(), `${section.id}: passage title missing`)
+      assert.match(presentation.html, /class="cambridge-native-reading"/)
+      assert.doesNotMatch(presentation.html, /data-cambridge-panel|<\s*(?:img|image|canvas)\b/i, `${section.id}: question text must use native controls and typography`)
+      const boundIds = new Set([...presentation.html.matchAll(/data-source-question="([^"]+)"/g)].map(match => match[1]))
+      assert.deepEqual([...boundIds].sort(), section.questions.map(q => q.id).sort(), `${section.id}: native question bindings are incomplete`)
+      assert.deepEqual(Object.keys(presentation.questions).sort(), [...boundIds].sort(), `${section.id}: display metadata disagrees with controls`)
+      for (const question of section.questions) assert.doesNotMatch(question.text, /^Questions.*answer\s*\d+$/, `${question.id}: placeholder copy remains`)
+    }
     const prose = [section.content ?? '', ...(section.paragraphs ?? []).map(item => item.content)].join(' ')
     assert.ok(!/1718867188|LouisQuang|LoulsQuang|irLanguage|AFARINESH|zandienglish|@realexamielts/i.test(prose), `${section.id}: source advertising remains in prose`)
     assert.ok(!/untorgeable|searrien|moressive|wisits|errdangered|conte tale like prac/i.test(prose), `${section.id}: reviewed OCR corruption returned`)
@@ -84,6 +96,7 @@ for (const key of panelKeys) {
 }
 assert.equal(readdirSync('public/assets/cambridge-ielts/panels').filter(name => name.endsWith('.json')).length, panelKeys.size, 'Unused source panels must not ship')
 console.log(`Printed keys: ${catalog.cambridgeIeltsPairs.length * 2} papers grade 40/40; ${panelKeys.size} immutable native SVG question panels.`)
+console.log('Reading presentation: 132 native HTML passages with complete question bindings; original diagrams remain inline SVG.')
 
 for (const track of ['reading', 'listening']) {
   const legacy = track === 'reading' ? catalog.getIeltsReadingUnifiedCatalog() : catalog.getIeltsFullTestCatalog(track)

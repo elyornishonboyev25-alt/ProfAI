@@ -20,6 +20,8 @@ export interface Question {
     strictAnswerMatch?: boolean // Match complete normalized answers, not shared first words.
     /** Numbered source slots accept distinct answers in either order, one mark per match. */
     scoring?: 'unordered-slots'
+    /** Several printed blanks form one numbered answer and earn one mark. */
+    answerParts?: number
     explanation?: string
     location?: string // For Reading/Listening (paragraph or timestamp)
     /** Exact source quotations, never answer-key text or a generated explanation. */

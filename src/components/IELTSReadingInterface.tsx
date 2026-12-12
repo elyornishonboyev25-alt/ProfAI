@@ -1,4 +1,6 @@
 import { useCheckpointState } from '@/hooks/useCheckpointState'
+import { presentCambridgeReadingSection } from '@/data/cambridgeReadingPresentation'
+import '@/styles/cambridge-reading-presentation.css'
 import { useCopy } from '@/i18n/interface'
 import { getQuestionSlotCount } from '@/utils/ieltsQuestionSlots'
 import { createPortal } from 'react-dom'
@@ -613,7 +615,8 @@ export default function IELTSReadingInterface({
     setLastActiveQuestionIndex(0)
   }, [activeSections.length, currentSectionIndex])
 
-  const currentSection = activeSections[currentSectionIndex] || activeSections[0]
+  const originalSection = activeSections[currentSectionIndex] || activeSections[0]
+  const currentSection = useMemo(() => presentCambridgeReadingSection(originalSection), [originalSection])
   const isDayOneCurieSection = currentSection?.id === 'day1-curie-p1'
   useReadingAnnotations(testShellRef, `${sessionKey}:annotations:${currentSection.id}`, badgeUserId ?? 'guest', isTestActive && !isReviewMode)
 

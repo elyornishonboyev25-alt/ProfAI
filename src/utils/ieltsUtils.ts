@@ -214,13 +214,16 @@ export const evaluateReadingAnswers = (
           const answerKey = !isReading && isTextCompletion && Array.isArray(question.correctAnswer) && question.scoring !== 'unordered-slots'
             ? question.correctAnswer.join(' / ')
             : question.correctAnswer
+          const answerToCheck = question.answerParts && Array.isArray(userAnswer)
+            ? userAnswer.map(value => String(value).trim()).join(' ')
+            : userAnswer
           const checked = checkAnswer(
             // These two museum questions used YES/NO controls before their
             // original TRUE/FALSE format was restored. Preserve earned marks
             // in saved attempts without changing the submitted answer text.
             question.type === 'true-false-not-given' && ['day3-q39', 'day3-q40'].includes(question.id) && typeof userAnswer === 'string'
               ? ({ YES: 'TRUE', NO: 'FALSE' }[userAnswer.trim().toUpperCase()] ?? userAnswer)
-              : userAnswer as string | number | string[] | undefined,
+              : answerToCheck as string | number | string[] | undefined,
             answerKey,
             question.options,
             question.strictAnswerMatch ?? isTextCompletion,
@@ -229,7 +232,7 @@ export const evaluateReadingAnswers = (
           score =
             typeof checked === 'number' ? clamp(checked, 0, maxScore) : checked ? maxScore : 0
           const wordLimit = isReading && isTextCompletion ? parseWordLimit(instruction) : null
-          if (wordLimit && typeof userAnswer === 'string' && countWords(userAnswer) > wordLimit) score = 0
+          if (wordLimit && typeof answerToCheck === 'string' && countWords(answerToCheck) > wordLimit) score = 0
         }
       }
 

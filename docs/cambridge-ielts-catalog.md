@@ -18,9 +18,12 @@ Cambridge 12 prints its four tests as 5–8. These are represented as ordinal te
 - `src/data/cambridgeIeltsPapers.json`: complete papers, unique question IDs and explicit `needs-audio` states.
 - `src/data/cambridgeIeltsSources.json`: supplied filenames, PDF SHA-256 values, source/media records and verified replacements.
 - `src/data/cambridgeIeltsAnswerKeys.json`: independently transcribed printed keys, unordered answer ranges and original option lists where existing widgets use words instead of source letters.
-- `public/assets/cambridge-ielts/panels`: 455 immutable native SVG question panels. Only the needed panels load; their source hashes are part of the saved paper's markup.
+- `src/data/cambridgeReadingPresentation.json`: native question text and controls for all 132 Reading passages, keyed by stable section/question IDs.
+- `public/assets/cambridge-ielts/panels`: 455 immutable source panels retained for Listening and archived source markup. Their source hashes remain stable.
 
-Reading prose remains selectable. Original question copy, tables, maps and diagrams use traced inline SVG paths with the shared exam controls, flags and review feedback. No displayed drawing depends on a raster image or an external image decoder. The same source keys work in saved-attempt review.
+All 44 Reading papers use the shared exam typography and question cards: selectable question text, radio choices, matching menus, inline completion fields, semantic tables and option banks. Full question-page drawings and detached answer grids are replaced by native HTML. Passage titles appear in the passage heading. The Falkirk Wheel, Mary Rose and Roman qanat figures remain inline SVG; the biogas flowchart uses native boxes and SVG arrows. No displayed drawing depends on a raster image or external image decoder.
+
+`presentCambridgeReadingSection` applies the same presentation to saved snapshots through their stable IDs. Canonical placeholder questions were replaced with the source wording, while verified whole-paper replacement identities stay intact. Cambridge 11 Test 1 Reading question 28 uses the printed answer **B**, correcting an OCR misread of **8**. Cambridge 15 Test 4 question 7 has two visible fields, joined for grading as **one** numbered answer; both orders of leaves/bark are accepted and older single-field answers still work.
 
 Passage text was checked for OCR artifacts and broken paragraph joins. Corrections include the two-column Cork passage, the opening sentence on Cambridge 13's Artificial Artists continuation, and the Saving the Soil and Book Review continuations in Cambridge 13 Test 4. Their original words and paragraph boundaries were restored from the supplied pages. Blank space below question drawings is trimmed without changing their geometry.
 
@@ -63,4 +66,4 @@ Adapted papers stay: the previous Cambridge 15/Test 1 version changes question 3
 
 `npm run validate:cambridge` checks all 88 papers against the printed keys, including original Roman/letter-to-word widget mappings: **40/40 for every paper**. It also checks pairing, all 40 numbered slots, IDs, readiness, local audio, native SVG geometry/content hashes, absence of unrelated modules, original paragraph labels, cover assets, replacement identities and archived resolvability.
 
-`npm run test:cambridge` adds catalogue, book-filter, source-panel, multi-slot input, unordered partial-credit and saved-review checks. The standard Reading/Listening bank validators and Listening completion regression suite cover the existing exam system.
+`npm run test:cambridge` adds catalogue, book-filter, archived source-panel, all 132 native Reading layouts, selectable correct choices, multi-slot input, unordered partial-credit, one-mark multipart answers and saved-review checks. The standard Reading/Listening bank validators and Listening completion regression suite cover the existing exam system.

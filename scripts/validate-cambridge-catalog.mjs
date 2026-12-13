@@ -136,11 +136,36 @@ for (const track of ['reading', 'listening']) {
   for (const id of replacedIds) console.log(`  Complete duplicate: ${id}`)
 }
 const sources = JSON.parse(readFileSync('src/data/cambridgeIeltsSources.json', 'utf8'))
+const mediaByPaper = new Map()
+const mediaPaths = new Set()
 for (const media of sources.media) {
+  assert.ok(!mediaPaths.has(media.path), `${media.path}: duplicate hosted recording`)
+  mediaPaths.add(media.path)
   assert.equal(createHash('sha256').update(readFileSync(`public${media.path}`)).digest('hex'), media.sha256, `${media.paperId}: recording changed`)
+  const source = catalog.findCambridgeIeltsSource(media.paperId)
+  assert.ok(source && source.status !== 'needs-audio', `${media.paperId}: recording has no available source paper`)
+  if (media.part) {
+    assert.equal(source.paper.sections[media.part - 1]?.audioUrl, media.path, `${media.paperId}: incorrect part audio`)
+    assert.ok(media.durationSeconds > 60 && media.durationSeconds < 20 * 60, `${media.path}: invalid part duration`)
+    const archive = sources.audioArchives?.find(archive => archive.book === media.sourceArchive)
+    assert.ok(archive && /^[a-f0-9]{64}$/.test(archive.sha256), `${media.path}: missing supplied archive provenance`)
+    assert.ok(media.sourceFiles?.length && media.sourceFiles.every(file => /^[a-f0-9]{64}$/.test(file.sha256) && file.durationSeconds > 0), `${media.path}: incomplete original track provenance`)
+    assert.ok(media.contentVerification?.topic && media.contentVerification.sourceSegmentsChecked === media.sourceFiles.length, `${media.path}: source content comparison missing`)
+    assert.ok(Math.abs(media.sourceFiles.reduce((sum, file) => sum + file.durationSeconds, 0) - media.durationSeconds) < 0.15, `${media.path}: split-track duration mismatch`)
+  } else assert.equal(source.paper.continuousAudioUrl, media.path)
+  const records = mediaByPaper.get(media.paperId) ?? []
+  records.push(media)
+  mediaByPaper.set(media.paperId, records)
   if (media.existingSourceTestId === 'ielts-listening-33') {
     assert.equal(media.sha256, JSON.parse(readFileSync('public/transcripts/listening/tg-l33-part1.json', 'utf8')).audioSha256, 'Existing verified recording must retain its original audio')
   }
-  assert.ok(media.durationSeconds > 25 * 60 && media.durationSeconds < 50 * 60)
 }
+for (const { listening } of catalog.cambridgeIeltsPairs) {
+  const records = mediaByPaper.get(listening.paper.id) ?? []
+  if (listening.status === 'needs-audio') { assert.equal(records.length, 0); continue }
+  assert.equal(records.length, listening.paper.continuousAudioUrl ? 1 : 4, `${listening.paper.id}: incomplete audio playlist`)
+  const duration = records.reduce((sum, record) => sum + record.durationSeconds, 0)
+  assert.ok(duration > 25 * 60 && duration < 50 * 60, `${listening.paper.id}: incomplete total audio duration`)
+}
+assert.equal(sources.readyListening, mediaByPaper.size, 'Listening readiness must match complete verified recordings')
 if (!catalog.cambridgeIeltsPairs.length) console.log('Cambridge content is pending supplied PDFs, answer keys and matching audio. No existing tests have been removed.')

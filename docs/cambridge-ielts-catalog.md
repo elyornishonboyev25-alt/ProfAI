@@ -1,6 +1,6 @@
 # Cambridge IELTS 11–21
 
-The 11 user-supplied Academic PDFs provide **44 Reading papers and 44 Listening question papers**, with four tests per book. All 44 Reading papers are available. **One Listening paper has its matching recording; 43 remain unavailable until matching audio is supplied.** Writing, Speaking, answer-key pages and advertisements are excluded from the displayed questions.
+The 11 user-supplied Academic PDFs provide **44 Reading papers and 44 Listening question papers**, with four tests per book. All 44 Reading papers are available. **Nine Listening papers have matching recordings; 35 remain unavailable until matching audio is supplied.** Writing, Speaking, answer-key pages and advertisements are excluded from the displayed questions.
 
 The book's ordinal test number determines both skills' catalogue position:
 
@@ -9,6 +9,8 @@ The book's ordinal test number determines both skills' catalogue position:
 | Cambridge 11 / 1 | 1 |
 | Cambridge 12 / 2 | 6 |
 | Cambridge 17 / 1 | 25 |
+| Cambridge 19 / 1–4 | 33–36 |
+| Cambridge 21 / 1–4 | 41–44 |
 | Cambridge 21 / 4 | 44 |
 
 Cambridge 12 prints its four tests as 5–8. These are represented as ordinal tests 1–4, preserving the Reading/Listening pairing. Books 1–10 are excluded from this collection. Existing Cambridge 1 papers remain in the legacy tail; excluding old books from the new collection does not authorize deleting unrelated existing tests.
@@ -35,7 +37,11 @@ Cambridge 12 ordinal Test 2 (printed Test 6, catalogue Test 6) reuses the existi
 
 `a7ffb25f004ebcd0d8f2d72d4ec79773a98cc0c78e15bd8556ba2c7e380a2ef6`
 
-The other 43 PDFs do not supply recordings. They are visibly marked **Audio pending** and cannot launch through catalogue cards, direct routes, source-test route state or a saved active session. A pending replacement never removes an available old recording.
+The user-supplied `Cambridge 19 Audio CD.rar` and `IELTS 21 AUDIO.zip` add all eight papers from those books. The archives contain 16 and 25 MP3 files respectively. Cambridge 21's split parts are joined in numeric segment order without re-encoding; single-file parts retain their original bytes. All eight tests expose four complete part recordings so practice can play an individual part and simulation advances through all four.
+
+`cambridgeIeltsSources.json` records each supplied archive's SHA-256 and every original track's name, SHA-256 and duration. Each of the 32 hosted parts has its own hash and duration; joined durations match their source segments. File decoding and spoken content are checked against the supplied question papers before release. Test/question IDs, Reading pairings and catalogue positions remain the same.
+
+The other 35 Listening papers are visibly marked **Audio pending** and cannot launch through catalogue cards, direct routes, source-test route state or a saved active session. A pending replacement never removes an available old recording.
 
 [Cambridge's resource instructions](https://cambridgeonehelp.cambridge.org/hc/en-gb/articles/31224501171986-Where-do-I-find-my-student-resources) describe accessing downloads through the book's resources or an activated Cambridge One code. [Cambridge's retired-course guidance](https://www.cambridge.org/az/cambridgelms/student-parent) explains the resources for IELTS 10–15. No missing recording is represented by a fabricated URL, unrelated track or synthetic narration.
 
@@ -66,4 +72,4 @@ Adapted papers stay: the previous Cambridge 15/Test 1 version changes question 3
 
 `npm run validate:cambridge` checks all 88 papers against the printed keys, including original Roman/letter-to-word widget mappings: **40/40 for every paper**. It also checks pairing, all 40 numbered slots, IDs, readiness, local audio, native SVG geometry/content hashes, absence of unrelated modules, original paragraph labels, cover assets, replacement identities and archived resolvability.
 
-`npm run test:cambridge` adds catalogue, book-filter, archived source-panel, all 132 native Reading layouts, selectable correct choices, multi-slot input, unordered partial-credit, one-mark multipart answers and saved-review checks. The standard Reading/Listening bank validators and Listening completion regression suite cover the existing exam system.
+`npm run test:cambridge` adds catalogue, book-filter, archived source-panel, all 132 native Reading layouts, selectable correct choices, multi-slot input, unordered partial-credit, one-mark multipart answers and saved-review checks. It also launches all eight Cambridge 19/21 Listening papers with their real four-part playlists, checking progression and final-track-only answer review. The standard Reading/Listening bank validators and Listening completion regression suite cover the existing exam system.

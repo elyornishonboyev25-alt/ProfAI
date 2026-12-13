@@ -39,7 +39,7 @@ Cambridge 12 ordinal Test 2 (printed Test 6, catalogue Test 6) reuses the existi
 
 The user-supplied `Cambridge 19 Audio CD.rar` and `IELTS 21 AUDIO.zip` add all eight papers from those books. The archives contain 16 and 25 MP3 files respectively. Cambridge 21's split parts are joined in numeric segment order without re-encoding; single-file parts retain their original bytes. All eight tests expose four complete part recordings so practice can play an individual part and simulation advances through all four.
 
-`cambridgeIeltsSources.json` records each supplied archive's SHA-256 and every original track's name, SHA-256 and duration. Each of the 32 hosted parts has its own hash and duration; joined durations match their source segments. File decoding and spoken content are checked against the supplied question papers before release. Test/question IDs, Reading pairings and catalogue positions remain the same.
+`cambridgeIeltsSources.json` records each supplied archive's SHA-256 and every original track's name, SHA-256 and duration. Each of the 32 hosted parts has its own hash and duration; joined durations match their source segments. Playback URLs include the recording's hash as a version query so an earlier CDN response cannot hide newly published audio. File decoding and spoken content are checked against the supplied question papers before release. Test/question IDs, Reading pairings and catalogue positions remain the same.
 
 The other 35 Listening papers are visibly marked **Audio pending** and cannot launch through catalogue cards, direct routes, source-test route state or a saved active session. A pending replacement never removes an available old recording.
 

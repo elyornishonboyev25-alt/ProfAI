@@ -36,9 +36,11 @@ export async function run() {
         await act(async () => play.click())
         for (let part = 1; part <= 4; part++) {
           const audio = container.querySelector('audio')!
-          const expected = `/audio/cambridge-ielts/${book}-test-${ordinal}-part-${part}.mp3`
+          const expected = test.sections[part - 1].audioUrl!
+          const url = new URL(expected, 'https://ivygoo.com')
+          assert.equal(url.pathname, `/audio/cambridge-ielts/${book}-test-${ordinal}-part-${part}.mp3`)
+          assert.match(url.searchParams.get('v') ?? '', /^[a-f0-9]{12}$/)
           assert.equal(audio.getAttribute('src'), expected)
-          assert.equal(test.sections[part - 1].audioUrl, expected)
           assert.equal(container.querySelector('.listening-review-countdown'), null)
           await act(async () => audio.dispatchEvent(new window.Event('ended')))
           if (part < 4) assert.equal(container.querySelector('.listening-review-countdown'), null, `${id}: an earlier part must not start the countdown`)

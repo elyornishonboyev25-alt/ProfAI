@@ -123,7 +123,7 @@ for (const track of ['reading', 'listening']) {
     }
     const audio = paper.continuousAudioUrl ? [paper.continuousAudioUrl] : paper.sections.map(section => section.audioUrl)
     if (track === 'listening' && !pending) for (const path of audio) {
-      assert.ok(path?.startsWith('/') && existsSync(`public${path}`), `${entry.testId}: missing local audio ${path}`)
+      assert.ok(path?.startsWith('/') && existsSync(`public${new URL(path, 'https://ivygoo.com').pathname}`), `${entry.testId}: missing local audio ${path}`)
     }
   }
   // A replacement affects discovery only; submitted answers and archived reviews keep their IDs.
@@ -145,7 +145,10 @@ for (const media of sources.media) {
   const source = catalog.findCambridgeIeltsSource(media.paperId)
   assert.ok(source && source.status !== 'needs-audio', `${media.paperId}: recording has no available source paper`)
   if (media.part) {
-    assert.equal(source.paper.sections[media.part - 1]?.audioUrl, media.path, `${media.paperId}: incorrect part audio`)
+    assert.equal(source.paper.sections[media.part - 1]?.audioUrl, media.playbackUrl, `${media.paperId}: incorrect part audio`)
+    const playback = new URL(media.playbackUrl, 'https://ivygoo.com')
+    assert.equal(playback.pathname, media.path)
+    assert.equal(playback.searchParams.get('v'), media.sha256.slice(0, 12), `${media.path}: playback must use the recording version`)
     assert.ok(media.durationSeconds > 60 && media.durationSeconds < 20 * 60, `${media.path}: invalid part duration`)
     const archive = sources.audioArchives?.find(archive => archive.book === media.sourceArchive)
     assert.ok(archive && /^[a-f0-9]{64}$/.test(archive.sha256), `${media.path}: missing supplied archive provenance`)

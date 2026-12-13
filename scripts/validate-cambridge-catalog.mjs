@@ -150,11 +150,34 @@ for (const media of sources.media) {
     assert.equal(playback.pathname, media.path)
     assert.equal(playback.searchParams.get('v'), media.sha256.slice(0, 12), `${media.path}: playback must use the recording version`)
     assert.ok(media.durationSeconds > 60 && media.durationSeconds < 20 * 60, `${media.path}: invalid part duration`)
-    const archive = sources.audioArchives?.find(archive => archive.book === media.sourceArchive)
-    assert.ok(archive && /^[a-f0-9]{64}$/.test(archive.sha256), `${media.path}: missing supplied archive provenance`)
+    if (media.sourceKind === 'supplied-files') {
+      assert.equal(media.sourceBook, source.book, `${media.path}: supplied file belongs to another book`)
+      assert.equal(media.sourceArchive, undefined, `${media.path}: loose files must not claim archive provenance`)
+      assert.equal(media.sourceFiles?.length, 1, `${media.path}: expected one supplied recording`)
+    } else {
+      const archive = sources.audioArchives?.find(archive => archive.book === media.sourceArchive)
+      assert.ok(archive && archive.book === source.book && /^[a-f0-9]{64}$/.test(archive.sha256), `${media.path}: missing supplied archive provenance`)
+    }
     assert.ok(media.sourceFiles?.length && media.sourceFiles.every(file => /^[a-f0-9]{64}$/.test(file.sha256) && file.durationSeconds > 0), `${media.path}: incomplete original track provenance`)
     assert.ok(media.contentVerification?.topic && media.contentVerification.sourceSegmentsChecked === media.sourceFiles.length, `${media.path}: source content comparison missing`)
-    assert.ok(Math.abs(media.sourceFiles.reduce((sum, file) => sum + file.durationSeconds, 0) - media.durationSeconds) < 0.15, `${media.path}: split-track duration mismatch`)
+    const originalDuration = media.sourceFiles.reduce((sum, file) => sum + file.durationSeconds, 0)
+    let expectedDuration = originalDuration
+    if (media.sourceRange) {
+      const { startSeconds, endSeconds, reason } = media.sourceRange
+      assert.ok(Number.isFinite(startSeconds) && Number.isFinite(endSeconds) && startSeconds >= 0 && endSeconds > startSeconds && endSeconds <= originalDuration && reason?.trim(), `${media.path}: invalid reviewed source range`)
+      expectedDuration = endSeconds - startSeconds
+    }
+    assert.ok(Math.abs(expectedDuration - media.durationSeconds) < 0.15, `${media.path}: source duration mismatch`)
+    if (source.book === 20) {
+      const numbers = Array.from({ length: 10 }, (_, i) => (media.part - 1) * 10 + i + 1)
+      assert.deepEqual(media.contentVerification.verifiedQuestionNumbers, numbers, `${media.path}: Cambridge 20 requires comparison of every question`)
+      assert.deepEqual(media.contentVerification.questionChecks?.map(check => check.number), numbers)
+      const printed = printedKeys[`20-${source.test}-listening`].answers
+      for (const check of media.contentVerification.questionChecks) {
+        assert.equal(check.printedAnswer, printed[check.number - 1], `${media.path}: verification refers to another answer key`)
+        assert.ok(check.evidence?.trim(), `${media.path} Q${check.number}: missing spoken-content evidence`)
+      }
+    }
   } else assert.equal(source.paper.continuousAudioUrl, media.path)
   const records = mediaByPaper.get(media.paperId) ?? []
   records.push(media)

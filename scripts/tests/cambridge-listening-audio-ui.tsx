@@ -16,7 +16,7 @@ export async function run() {
   const catalog = getIeltsVisibleFullTestCatalog('listening')
   const delay = (ms: number) => act(async () => { await new Promise(resolve => setTimeout(resolve, ms)) })
   try {
-    for (const book of [16, 17, 18, 19, 21]) for (let ordinal = 1; ordinal <= 4; ordinal++) {
+    for (const book of [11, 13, 14, 15, 16, 17, 18, 19, 20, 21]) for (let ordinal = 1; ordinal <= 4; ordinal++) {
       localStorage.clear()
       const id = `cambridge-${book}-test-${ordinal}-listening`
       const source = findCambridgeIeltsSource(id)!
@@ -38,7 +38,8 @@ export async function run() {
           const audio = container.querySelector('audio')!
           const expected = test.sections[part - 1].audioUrl!
           const url = new URL(expected, 'https://ivygoo.com')
-          assert.equal(url.pathname, `/audio/cambridge-ielts/${book}-test-${ordinal}-part-${part}.mp3`)
+          const extension = [14, 20].includes(book) ? 'm4a' : 'mp3'
+          assert.equal(url.pathname, `/audio/cambridge-ielts/${book}-test-${ordinal}-part-${part}.${extension}`)
           assert.match(url.searchParams.get('v') ?? '', /^[a-f0-9]{12}$/)
           assert.equal(audio.getAttribute('src'), expected)
           assert.equal(container.querySelector('.listening-review-countdown'), null)
@@ -51,8 +52,10 @@ export async function run() {
         await act(async () => root.unmount())
       }
     }
-    assert.equal(isAvailableIeltsTrackTest('listening', 'cambridge-20-test-1-listening'), false, 'Unprovided recordings remain unavailable')
-    console.log('PASS: Cambridge 16–19/21 twenty real papers, original catalog order, 80 part recordings, automatic playlist progression and final-track-only 2-minute review')
+    for (const ordinal of [1, 3, 4]) assert.equal(isAvailableIeltsTrackTest('listening', `cambridge-12-test-${ordinal}-listening`), false, 'Unprovided recordings remain unavailable')
+    const corrected = findCambridgeIeltsTest('cambridge-14-test-2-listening')!.sections[3]
+    assert.ok(corrected.duration! > 510 && corrected.duration! < 516, 'The weather lecture must end before the appended next test')
+    console.log('PASS: Cambridge 11/13–21 forty real papers, original catalog order, 160 MP3/M4A recordings, automatic playlist progression and final-track-only 2-minute review')
   } finally {
     globalThis.fetch = fetchBefore
   }

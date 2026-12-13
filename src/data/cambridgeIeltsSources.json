@@ -86,7 +86,7 @@
   },
   "panels": 455,
   "readyReading": 44,
-  "readyListening": 21,
+  "readyListening": 41,
   "audioResearch": {
     "officialHelp": "https://cambridgeonehelp.cambridge.org/hc/en-gb/articles/31224501171986-Where-do-I-find-my-student-resources",
     "retiredResources": "https://www.cambridge.org/az/cambridgelms/student-parent"
@@ -1823,6 +1823,2779 @@
         "topic": "Victor Hugo",
         "sourceSegmentsChecked": 1
       }
+    },
+    {
+      "paperId": "cambridge-11-test-1-listening",
+      "part": 1,
+      "path": "/audio/cambridge-ielts/11-test-1-part-1.mp3",
+      "sha256": "41c718d7e4e0859f8d3b4450202b23fb75a955f6eeec3440068228795114659c",
+      "durationSeconds": 577.880813,
+      "sourceFiles": [
+        {
+          "name": "IELTS11_Test1_Section1.mp3",
+          "sha256": "41c718d7e4e0859f8d3b4450202b23fb75a955f6eeec3440068228795114659c",
+          "durationSeconds": 577.880813
+        }
+      ],
+      "playbackUrl": "/audio/cambridge-ielts/11-test-1-part-1.mp3?v=41c718d7e4e0",
+      "sourceBook": 11,
+      "sourceKind": "supplied-files",
+      "contentVerification": {
+        "method": "Opening and closing source audio samples compared with the supplied Academic question paper",
+        "topic": "Hiring a Public Room",
+        "sourceSegmentsChecked": 1
+      }
+    },
+    {
+      "paperId": "cambridge-11-test-1-listening",
+      "part": 2,
+      "path": "/audio/cambridge-ielts/11-test-1-part-2.mp3",
+      "sha256": "5dd839e1cb611a0aa70773b6760a2161a59506efb4e767441ac029c99f0c2fb0",
+      "durationSeconds": 399.647375,
+      "sourceFiles": [
+        {
+          "name": "IELTS11_Test1_Section2.mp3",
+          "sha256": "5dd839e1cb611a0aa70773b6760a2161a59506efb4e767441ac029c99f0c2fb0",
+          "durationSeconds": 399.647375
+        }
+      ],
+      "playbackUrl": "/audio/cambridge-ielts/11-test-1-part-2.mp3?v=5dd839e1cb61",
+      "sourceBook": 11,
+      "sourceKind": "supplied-files",
+      "contentVerification": {
+        "method": "Opening and closing source audio samples compared with the supplied Academic question paper",
+        "topic": "Fiddy Working Heritage Farm",
+        "sourceSegmentsChecked": 1
+      }
+    },
+    {
+      "paperId": "cambridge-11-test-1-listening",
+      "part": 3,
+      "path": "/audio/cambridge-ielts/11-test-1-part-3.mp3",
+      "sha256": "552357e7d709e515d4023ccfc2fd0ecd2fc7dac22d49525f76d7ddfa22b4da52",
+      "durationSeconds": 492.199188,
+      "sourceFiles": [
+        {
+          "name": "IELTS11_Test1_Section3.mp3",
+          "sha256": "552357e7d709e515d4023ccfc2fd0ecd2fc7dac22d49525f76d7ddfa22b4da52",
+          "durationSeconds": 492.199188
+        }
+      ],
+      "playbackUrl": "/audio/cambridge-ielts/11-test-1-part-3.mp3?v=552357e7d709",
+      "sourceBook": 11,
+      "sourceKind": "supplied-files",
+      "contentVerification": {
+        "method": "Opening and closing source audio samples compared with the supplied Academic question paper",
+        "topic": "Study on Gender in Physics",
+        "sourceSegmentsChecked": 1
+      }
+    },
+    {
+      "paperId": "cambridge-11-test-1-listening",
+      "part": 4,
+      "path": "/audio/cambridge-ielts/11-test-1-part-4.mp3",
+      "sha256": "968f61ad2eb8f52685952337c3e25633119df9c890218ff3d49c64677124bbac",
+      "durationSeconds": 510.249813,
+      "sourceFiles": [
+        {
+          "name": "IELTS11_Test1_Section4.mp3",
+          "sha256": "968f61ad2eb8f52685952337c3e25633119df9c890218ff3d49c64677124bbac",
+          "durationSeconds": 510.249813
+        }
+      ],
+      "playbackUrl": "/audio/cambridge-ielts/11-test-1-part-4.mp3?v=968f61ad2eb8",
+      "sourceBook": 11,
+      "sourceKind": "supplied-files",
+      "contentVerification": {
+        "method": "Opening and closing source audio samples compared with the supplied Academic question paper",
+        "topic": "Ocean Biodiversity",
+        "sourceSegmentsChecked": 1
+      }
+    },
+    {
+      "paperId": "cambridge-11-test-2-listening",
+      "part": 1,
+      "path": "/audio/cambridge-ielts/11-test-2-part-1.mp3",
+      "sha256": "fb15471980500e3ca29e3eafd48c1f2c65992d824e3d520644779fd886fe224d",
+      "durationSeconds": 503.640813,
+      "sourceFiles": [
+        {
+          "name": "IELTS11_Test2_Section1.mp3",
+          "sha256": "fb15471980500e3ca29e3eafd48c1f2c65992d824e3d520644779fd886fe224d",
+          "durationSeconds": 503.640813
+        }
+      ],
+      "playbackUrl": "/audio/cambridge-ielts/11-test-2-part-1.mp3?v=fb1547198050",
+      "sourceBook": 11,
+      "sourceKind": "supplied-files",
+      "contentVerification": {
+        "method": "Opening and closing source audio samples compared with the supplied Academic question paper",
+        "topic": "Enquiry about joining Youth Council",
+        "sourceSegmentsChecked": 1
+      }
+    },
+    {
+      "paperId": "cambridge-11-test-2-listening",
+      "part": 2,
+      "path": "/audio/cambridge-ielts/11-test-2-part-2.mp3",
+      "sha256": "5fe31914f90ed318bd55660a87c4f016dd9e7e32da2ed5d039261d30cda29a0c",
+      "durationSeconds": 431.151,
+      "sourceFiles": [
+        {
+          "name": "IELTS11_Test2_Section2.mp3",
+          "sha256": "5fe31914f90ed318bd55660a87c4f016dd9e7e32da2ed5d039261d30cda29a0c",
+          "durationSeconds": 431.151
+        }
+      ],
+      "playbackUrl": "/audio/cambridge-ielts/11-test-2-part-2.mp3?v=5fe31914f90e",
+      "sourceBook": 11,
+      "sourceKind": "supplied-files",
+      "contentVerification": {
+        "method": "Opening and closing source audio samples compared with the supplied Academic question paper",
+        "topic": "New staff at theatre",
+        "sourceSegmentsChecked": 1
+      }
+    },
+    {
+      "paperId": "cambridge-11-test-2-listening",
+      "part": 3,
+      "path": "/audio/cambridge-ielts/11-test-2-part-3.mp3",
+      "sha256": "fd6c9e18a946a73611395d3cca491731e0c8af8d9e763c2f26470bb151b60aa7",
+      "durationSeconds": 457.0645,
+      "sourceFiles": [
+        {
+          "name": "IELTS11_Test2_Section3.mp3",
+          "sha256": "fd6c9e18a946a73611395d3cca491731e0c8af8d9e763c2f26470bb151b60aa7",
+          "durationSeconds": 457.0645
+        }
+      ],
+      "playbackUrl": "/audio/cambridge-ielts/11-test-2-part-3.mp3?v=fd6c9e18a946",
+      "sourceBook": 11,
+      "sourceKind": "supplied-files",
+      "contentVerification": {
+        "method": "Opening and closing source audio samples compared with the supplied Academic question paper",
+        "topic": "Rocky Bay field trip",
+        "sourceSegmentsChecked": 1
+      }
+    },
+    {
+      "paperId": "cambridge-11-test-2-listening",
+      "part": 4,
+      "path": "/audio/cambridge-ielts/11-test-2-part-4.mp3",
+      "sha256": "a9d2d62e8973b5ace212d6b56816eea909b43e8d42e30f74987a5a7f7b11c104",
+      "durationSeconds": 446.98125,
+      "sourceFiles": [
+        {
+          "name": "IELTS11_Test2_Section4.mp3",
+          "sha256": "a9d2d62e8973b5ace212d6b56816eea909b43e8d42e30f74987a5a7f7b11c104",
+          "durationSeconds": 446.98125
+        }
+      ],
+      "playbackUrl": "/audio/cambridge-ielts/11-test-2-part-4.mp3?v=a9d2d62e8973",
+      "sourceBook": 11,
+      "sourceKind": "supplied-files",
+      "contentVerification": {
+        "method": "Opening and closing source audio samples compared with the supplied Academic question paper",
+        "topic": "Designing a Public Building: The Taylor Concert Hall",
+        "sourceSegmentsChecked": 1
+      }
+    },
+    {
+      "paperId": "cambridge-11-test-3-listening",
+      "part": 1,
+      "path": "/audio/cambridge-ielts/11-test-3-part-1.mp3",
+      "sha256": "41d7dea5e40b035cc90a557316163143c4fe874fbefdd3d2c66c8b013a1e6460",
+      "durationSeconds": 483.004063,
+      "sourceFiles": [
+        {
+          "name": "IELTS11_Test3_Section1.mp3",
+          "sha256": "41d7dea5e40b035cc90a557316163143c4fe874fbefdd3d2c66c8b013a1e6460",
+          "durationSeconds": 483.004063
+        }
+      ],
+      "playbackUrl": "/audio/cambridge-ielts/11-test-3-part-1.mp3?v=41d7dea5e40b",
+      "sourceBook": 11,
+      "sourceKind": "supplied-files",
+      "contentVerification": {
+        "method": "Opening and closing source audio samples compared with the supplied Academic question paper",
+        "topic": "Free activities in the Burnham area",
+        "sourceSegmentsChecked": 1
+      }
+    },
+    {
+      "paperId": "cambridge-11-test-3-listening",
+      "part": 2,
+      "path": "/audio/cambridge-ielts/11-test-3-part-2.mp3",
+      "sha256": "340ea0ab4d5d80fb0f34b6f945a038bded98f0a70f423a534f31a72ac62e5569",
+      "durationSeconds": 427.36325,
+      "sourceFiles": [
+        {
+          "name": "IELTS11_Test3_Section2.mp3",
+          "sha256": "340ea0ab4d5d80fb0f34b6f945a038bded98f0a70f423a534f31a72ac62e5569",
+          "durationSeconds": 427.36325
+        }
+      ],
+      "playbackUrl": "/audio/cambridge-ielts/11-test-3-part-2.mp3?v=340ea0ab4d5d",
+      "sourceBook": 11,
+      "sourceKind": "supplied-files",
+      "contentVerification": {
+        "method": "Opening and closing source audio samples compared with the supplied Academic question paper",
+        "topic": "Changes in Barford",
+        "sourceSegmentsChecked": 1
+      }
+    },
+    {
+      "paperId": "cambridge-11-test-3-listening",
+      "part": 3,
+      "path": "/audio/cambridge-ielts/11-test-3-part-3.mp3",
+      "sha256": "00efa18eb7bf90097383d9da8f48b7534f4d22e3b2e5eae710fcc310626c426e",
+      "durationSeconds": 397.844875,
+      "sourceFiles": [
+        {
+          "name": "IELTS11_Test3_Section3.mp3",
+          "sha256": "00efa18eb7bf90097383d9da8f48b7534f4d22e3b2e5eae710fcc310626c426e",
+          "durationSeconds": 397.844875
+        }
+      ],
+      "playbackUrl": "/audio/cambridge-ielts/11-test-3-part-3.mp3?v=00efa18eb7bf",
+      "sourceBook": 11,
+      "sourceKind": "supplied-files",
+      "contentVerification": {
+        "method": "Opening and closing source audio samples compared with the supplied Academic question paper",
+        "topic": "Illustrating a children’s story",
+        "sourceSegmentsChecked": 1
+      }
+    },
+    {
+      "paperId": "cambridge-11-test-3-listening",
+      "part": 4,
+      "path": "/audio/cambridge-ielts/11-test-3-part-4.mp3",
+      "sha256": "54c118cc21d6d0bd39cb6b8ab88eab9580bfefb60a12983de69bd1e8aa3aec99",
+      "durationSeconds": 512.287375,
+      "sourceFiles": [
+        {
+          "name": "IELTS11_Test3_Section4.mp3",
+          "sha256": "54c118cc21d6d0bd39cb6b8ab88eab9580bfefb60a12983de69bd1e8aa3aec99",
+          "durationSeconds": 512.287375
+        }
+      ],
+      "playbackUrl": "/audio/cambridge-ielts/11-test-3-part-4.mp3?v=54c118cc21d6",
+      "sourceBook": 11,
+      "sourceKind": "supplied-files",
+      "contentVerification": {
+        "method": "Opening and closing source audio samples compared with the supplied Academic question paper",
+        "topic": "Ethnography in Business",
+        "sourceSegmentsChecked": 1
+      }
+    },
+    {
+      "paperId": "cambridge-11-test-4-listening",
+      "part": 1,
+      "path": "/audio/cambridge-ielts/11-test-4-part-1.mp3",
+      "sha256": "eb3b5c2efb08f0438daace5bb5b0c4931564b4f2cd64a2e755c03908800a0c14",
+      "durationSeconds": 490.527375,
+      "sourceFiles": [
+        {
+          "name": "IELTS11_Test4_Section1.mp3",
+          "sha256": "eb3b5c2efb08f0438daace5bb5b0c4931564b4f2cd64a2e755c03908800a0c14",
+          "durationSeconds": 490.527375
+        }
+      ],
+      "playbackUrl": "/audio/cambridge-ielts/11-test-4-part-1.mp3?v=eb3b5c2efb08",
+      "sourceBook": 11,
+      "sourceKind": "supplied-files",
+      "contentVerification": {
+        "method": "Opening and closing source audio samples compared with the supplied Academic question paper",
+        "topic": "Stratton Festival",
+        "sourceSegmentsChecked": 1
+      }
+    },
+    {
+      "paperId": "cambridge-11-test-4-listening",
+      "part": 2,
+      "path": "/audio/cambridge-ielts/11-test-4-part-2.mp3",
+      "sha256": "7633ebf240c4bb70b55319f9f3beff6f4b8922a25cae6899617c5442e738ab6a",
+      "durationSeconds": 362.605688,
+      "sourceFiles": [
+        {
+          "name": "IELTS11_Test4_Section2.mp3",
+          "sha256": "7633ebf240c4bb70b55319f9f3beff6f4b8922a25cae6899617c5442e738ab6a",
+          "durationSeconds": 362.605688
+        }
+      ],
+      "playbackUrl": "/audio/cambridge-ielts/11-test-4-part-2.mp3?v=7633ebf240c4",
+      "sourceBook": 11,
+      "sourceKind": "supplied-files",
+      "contentVerification": {
+        "method": "Opening and closing source audio samples compared with the supplied Academic question paper",
+        "topic": "Museum collections and facilities",
+        "sourceSegmentsChecked": 1
+      }
+    },
+    {
+      "paperId": "cambridge-11-test-4-listening",
+      "part": 3,
+      "path": "/audio/cambridge-ielts/11-test-4-part-3.mp3",
+      "sha256": "03270df3435dd3c9d19157a65e221f156a487e2610ea14df2636ddf7fac6e60c",
+      "durationSeconds": 436.7935,
+      "sourceFiles": [
+        {
+          "name": "IELTS11_Test4_Section3.mp3",
+          "sha256": "03270df3435dd3c9d19157a65e221f156a487e2610ea14df2636ddf7fac6e60c",
+          "durationSeconds": 436.7935
+        }
+      ],
+      "playbackUrl": "/audio/cambridge-ielts/11-test-4-part-3.mp3?v=03270df3435d",
+      "sourceBook": 11,
+      "sourceKind": "supplied-files",
+      "contentVerification": {
+        "method": "Opening and closing source audio samples compared with the supplied Academic question paper",
+        "topic": "Joanna’s psychology study",
+        "sourceSegmentsChecked": 1
+      }
+    },
+    {
+      "paperId": "cambridge-11-test-4-listening",
+      "part": 4,
+      "path": "/audio/cambridge-ielts/11-test-4-part-4.mp3",
+      "sha256": "b1678814952590e04e9c1769e64d451120dcc37203d83ca6506facb2c5930bc7",
+      "durationSeconds": 501.629375,
+      "sourceFiles": [
+        {
+          "name": "IELTS11_Test4_Section4.mp3",
+          "sha256": "b1678814952590e04e9c1769e64d451120dcc37203d83ca6506facb2c5930bc7",
+          "durationSeconds": 501.629375
+        }
+      ],
+      "playbackUrl": "/audio/cambridge-ielts/11-test-4-part-4.mp3?v=b16788149525",
+      "sourceBook": 11,
+      "sourceKind": "supplied-files",
+      "contentVerification": {
+        "method": "Opening and closing source audio samples compared with the supplied Academic question paper",
+        "topic": "Soil and carbon dioxide",
+        "sourceSegmentsChecked": 1
+      }
+    },
+    {
+      "paperId": "cambridge-13-test-1-listening",
+      "part": 1,
+      "path": "/audio/cambridge-ielts/13-test-1-part-1.mp3",
+      "sha256": "5c931d71026f8eb24fd4058a252e6098bef3e65e8df5e739716d6d9319d2a109",
+      "durationSeconds": 448.29425,
+      "sourceFiles": [
+        {
+          "name": "IELTS13-Test 1,Section-1.mp3",
+          "sha256": "5c931d71026f8eb24fd4058a252e6098bef3e65e8df5e739716d6d9319d2a109",
+          "durationSeconds": 448.29425
+        }
+      ],
+      "playbackUrl": "/audio/cambridge-ielts/13-test-1-part-1.mp3?v=5c931d71026f",
+      "sourceBook": 13,
+      "sourceKind": "supplied-files",
+      "contentVerification": {
+        "method": "Opening and closing source audio samples compared with the supplied Academic question paper",
+        "topic": "Cookery Classes",
+        "sourceSegmentsChecked": 1
+      }
+    },
+    {
+      "paperId": "cambridge-13-test-1-listening",
+      "part": 2,
+      "path": "/audio/cambridge-ielts/13-test-1-part-2.mp3",
+      "sha256": "10f6b4a9639ff33fb16aa7251be6298c97c92640e62559e2752fb6b3f650e401",
+      "durationSeconds": 405.595833,
+      "sourceFiles": [
+        {
+          "name": "IELTS13-Test 1, Section 2.mp3",
+          "sha256": "10f6b4a9639ff33fb16aa7251be6298c97c92640e62559e2752fb6b3f650e401",
+          "durationSeconds": 405.595833
+        }
+      ],
+      "playbackUrl": "/audio/cambridge-ielts/13-test-1-part-2.mp3?v=10f6b4a9639f",
+      "sourceBook": 13,
+      "sourceKind": "supplied-files",
+      "contentVerification": {
+        "method": "Opening and closing source audio samples compared with the supplied Academic question paper",
+        "topic": "Traffic Changes in Granford",
+        "sourceSegmentsChecked": 1
+      }
+    },
+    {
+      "paperId": "cambridge-13-test-1-listening",
+      "part": 3,
+      "path": "/audio/cambridge-ielts/13-test-1-part-3.mp3",
+      "sha256": "3bcab8afa54b3d726b7940c8cb689c19c91f6b5ed5675a153bf59a5d574d598d",
+      "durationSeconds": 426.645083,
+      "sourceFiles": [
+        {
+          "name": "IELTS13-Test 1, Section 3.mp3",
+          "sha256": "3bcab8afa54b3d726b7940c8cb689c19c91f6b5ed5675a153bf59a5d574d598d",
+          "durationSeconds": 426.645083
+        }
+      ],
+      "playbackUrl": "/audio/cambridge-ielts/13-test-1-part-3.mp3?v=3bcab8afa54b",
+      "sourceBook": 13,
+      "sourceKind": "supplied-files",
+      "contentVerification": {
+        "method": "Opening and closing source audio samples compared with the supplied Academic question paper",
+        "topic": "Seed germination experiment",
+        "sourceSegmentsChecked": 1
+      }
+    },
+    {
+      "paperId": "cambridge-13-test-1-listening",
+      "part": 4,
+      "path": "/audio/cambridge-ielts/13-test-1-part-4.mp3",
+      "sha256": "74ebd84b53a50c345b024553ad443ca01eee7557aa4b32d33277aa55e0f6e846",
+      "durationSeconds": 419.107,
+      "sourceFiles": [
+        {
+          "name": "IELTS13-Test 1, Section 4.mp3",
+          "sha256": "74ebd84b53a50c345b024553ad443ca01eee7557aa4b32d33277aa55e0f6e846",
+          "durationSeconds": 419.107
+        }
+      ],
+      "playbackUrl": "/audio/cambridge-ielts/13-test-1-part-4.mp3?v=74ebd84b53a5",
+      "sourceBook": 13,
+      "sourceKind": "supplied-files",
+      "contentVerification": {
+        "method": "Opening and closing source audio samples compared with the supplied Academic question paper",
+        "topic": "Urban environments and animals",
+        "sourceSegmentsChecked": 1
+      }
+    },
+    {
+      "paperId": "cambridge-13-test-2-listening",
+      "part": 1,
+      "path": "/audio/cambridge-ielts/13-test-2-part-1.mp3",
+      "sha256": "b44f7c3eb2e0048e509e1789e56d9181910fcb7fd776c0aa52f3e8c1e722a6b0",
+      "durationSeconds": 520.936333,
+      "sourceFiles": [
+        {
+          "name": "IELTS13-Test 2, Section 1.mp3",
+          "sha256": "b44f7c3eb2e0048e509e1789e56d9181910fcb7fd776c0aa52f3e8c1e722a6b0",
+          "durationSeconds": 520.936333
+        }
+      ],
+      "playbackUrl": "/audio/cambridge-ielts/13-test-2-part-1.mp3?v=b44f7c3eb2e0",
+      "sourceBook": 13,
+      "sourceKind": "supplied-files",
+      "contentVerification": {
+        "method": "Opening and closing source audio samples compared with the supplied Academic question paper",
+        "topic": "South City Cycling Club",
+        "sourceSegmentsChecked": 1
+      }
+    },
+    {
+      "paperId": "cambridge-13-test-2-listening",
+      "part": 2,
+      "path": "/audio/cambridge-ielts/13-test-2-part-2.mp3",
+      "sha256": "8aacc76533aec106ee36ff980ce9ef9f776e764c028c87edb986a43c72712728",
+      "durationSeconds": 439.84325,
+      "sourceFiles": [
+        {
+          "name": "IELTS13-Test 2, Section 2.mp3",
+          "sha256": "8aacc76533aec106ee36ff980ce9ef9f776e764c028c87edb986a43c72712728",
+          "durationSeconds": 439.84325
+        }
+      ],
+      "playbackUrl": "/audio/cambridge-ielts/13-test-2-part-2.mp3?v=8aacc76533ae",
+      "sourceBook": 13,
+      "sourceKind": "supplied-files",
+      "contentVerification": {
+        "method": "Opening and closing source audio samples compared with the supplied Academic question paper",
+        "topic": "Company volunteering projects",
+        "sourceSegmentsChecked": 1
+      }
+    },
+    {
+      "paperId": "cambridge-13-test-2-listening",
+      "part": 3,
+      "path": "/audio/cambridge-ielts/13-test-2-part-3.mp3",
+      "sha256": "a52410448709da044693d2370bb386056c77a87f4748993e4c33af990474bffc",
+      "durationSeconds": 428.444833,
+      "sourceFiles": [
+        {
+          "name": "IELTS13-Test 2, Section 3.mp3",
+          "sha256": "a52410448709da044693d2370bb386056c77a87f4748993e4c33af990474bffc",
+          "durationSeconds": 428.444833
+        }
+      ],
+      "playbackUrl": "/audio/cambridge-ielts/13-test-2-part-3.mp3?v=a52410448709",
+      "sourceBook": 13,
+      "sourceKind": "supplied-files",
+      "contentVerification": {
+        "method": "Opening and closing source audio samples compared with the supplied Academic question paper",
+        "topic": "Presentation on nanotechnology",
+        "sourceSegmentsChecked": 1
+      }
+    },
+    {
+      "paperId": "cambridge-13-test-2-listening",
+      "part": 4,
+      "path": "/audio/cambridge-ielts/13-test-2-part-4.mp3",
+      "sha256": "5b9a742c9be02876eb059cadb6944b4e48fd2b696a2c648bb49aa3616e05fbbe",
+      "durationSeconds": 543.394083,
+      "sourceFiles": [
+        {
+          "name": "IELTS13-Test 2, Section  4.mp3",
+          "sha256": "5b9a742c9be02876eb059cadb6944b4e48fd2b696a2c648bb49aa3616e05fbbe",
+          "durationSeconds": 543.394083
+        }
+      ],
+      "playbackUrl": "/audio/cambridge-ielts/13-test-2-part-4.mp3?v=5b9a742c9be0",
+      "sourceBook": 13,
+      "sourceKind": "supplied-files",
+      "contentVerification": {
+        "method": "Opening and closing source audio samples compared with the supplied Academic question paper",
+        "topic": "Episodic memory",
+        "sourceSegmentsChecked": 1
+      }
+    },
+    {
+      "paperId": "cambridge-13-test-3-listening",
+      "part": 1,
+      "path": "/audio/cambridge-ielts/13-test-3-part-1.mp3",
+      "sha256": "b0ff9209eca114f0ceb1329797ac9abe173b99912c65410c780491060cebf13f",
+      "durationSeconds": 548.349917,
+      "sourceFiles": [
+        {
+          "name": "IELTS13-Tests 3, Section 1.mp3",
+          "sha256": "b0ff9209eca114f0ceb1329797ac9abe173b99912c65410c780491060cebf13f",
+          "durationSeconds": 548.349917
+        }
+      ],
+      "playbackUrl": "/audio/cambridge-ielts/13-test-3-part-1.mp3?v=b0ff9209eca1",
+      "sourceBook": 13,
+      "sourceKind": "supplied-files",
+      "contentVerification": {
+        "method": "Opening and closing source audio samples compared with the supplied Academic question paper",
+        "topic": "Moving to Banford City",
+        "sourceSegmentsChecked": 1
+      }
+    },
+    {
+      "paperId": "cambridge-13-test-3-listening",
+      "part": 2,
+      "path": "/audio/cambridge-ielts/13-test-3-part-2.mp3",
+      "sha256": "e5c2e126797152cb643277451e187b4df650df708cac1a442d35b6fa820df770",
+      "durationSeconds": 380.816667,
+      "sourceFiles": [
+        {
+          "name": "IELTS13-Test 3, Section 2.mp3",
+          "sha256": "e5c2e126797152cb643277451e187b4df650df708cac1a442d35b6fa820df770",
+          "durationSeconds": 380.816667
+        }
+      ],
+      "playbackUrl": "/audio/cambridge-ielts/13-test-3-part-2.mp3?v=e5c2e1267971",
+      "sourceBook": 13,
+      "sourceKind": "supplied-files",
+      "contentVerification": {
+        "method": "Opening and closing source audio samples compared with the supplied Academic question paper",
+        "topic": "Physical activities",
+        "sourceSegmentsChecked": 1
+      }
+    },
+    {
+      "paperId": "cambridge-13-test-3-listening",
+      "part": 3,
+      "path": "/audio/cambridge-ielts/13-test-3-part-3.mp3",
+      "sha256": "717ccedb31a26be3fe4b1d6d6d29adde5b84ad3e4e507fa1c2952bc0ea8fcdc7",
+      "durationSeconds": 397.953417,
+      "sourceFiles": [
+        {
+          "name": "IELTS13-Test 3, Section 3.mp3",
+          "sha256": "717ccedb31a26be3fe4b1d6d6d29adde5b84ad3e4e507fa1c2952bc0ea8fcdc7",
+          "durationSeconds": 397.953417
+        }
+      ],
+      "playbackUrl": "/audio/cambridge-ielts/13-test-3-part-3.mp3?v=717ccedb31a2",
+      "sourceBook": 13,
+      "sourceKind": "supplied-files",
+      "contentVerification": {
+        "method": "Opening and closing source audio samples compared with the supplied Academic question paper",
+        "topic": "Natural dyes and fabrics",
+        "sourceSegmentsChecked": 1
+      }
+    },
+    {
+      "paperId": "cambridge-13-test-3-listening",
+      "part": 4,
+      "path": "/audio/cambridge-ielts/13-test-3-part-4.mp3",
+      "sha256": "edb709c76c66db9abc544593d972b641af4bf1390b9539d219c32a3d570d391f",
+      "durationSeconds": 398.99675,
+      "sourceFiles": [
+        {
+          "name": "IELTS13-Tests 3, Section 4.mp3",
+          "sha256": "edb709c76c66db9abc544593d972b641af4bf1390b9539d219c32a3d570d391f",
+          "durationSeconds": 398.99675
+        }
+      ],
+      "playbackUrl": "/audio/cambridge-ielts/13-test-3-part-4.mp3?v=edb709c76c66",
+      "sourceBook": 13,
+      "sourceKind": "supplied-files",
+      "contentVerification": {
+        "method": "Opening and closing source audio samples compared with the supplied Academic question paper",
+        "topic": "The sleepy lizard",
+        "sourceSegmentsChecked": 1
+      }
+    },
+    {
+      "paperId": "cambridge-13-test-4-listening",
+      "part": 1,
+      "path": "/audio/cambridge-ielts/13-test-4-part-1.mp3",
+      "sha256": "04e7b7a9c1810c10f67efe877b6f77ab7156a5646bff94a862c48fae9196a0ea",
+      "durationSeconds": 466.161333,
+      "sourceFiles": [
+        {
+          "name": "IELTS13-Test 4, Section 1.mp3",
+          "sha256": "04e7b7a9c1810c10f67efe877b6f77ab7156a5646bff94a862c48fae9196a0ea",
+          "durationSeconds": 466.161333
+        }
+      ],
+      "playbackUrl": "/audio/cambridge-ielts/13-test-4-part-1.mp3?v=04e7b7a9c181",
+      "sourceBook": 13,
+      "sourceKind": "supplied-files",
+      "contentVerification": {
+        "method": "Opening and closing source audio samples compared with the supplied Academic question paper",
+        "topic": "Alex’s Training",
+        "sourceSegmentsChecked": 1
+      }
+    },
+    {
+      "paperId": "cambridge-13-test-4-listening",
+      "part": 2,
+      "path": "/audio/cambridge-ielts/13-test-4-part-2.mp3",
+      "sha256": "e3ce4cee2475270d102ed85d0f434a55db1199b4ddddd59adc7f370a079efe11",
+      "durationSeconds": 412.0645,
+      "sourceFiles": [
+        {
+          "name": "IELTS13-Test 4, Section 2.mp3",
+          "sha256": "e3ce4cee2475270d102ed85d0f434a55db1199b4ddddd59adc7f370a079efe11",
+          "durationSeconds": 412.0645
+        }
+      ],
+      "playbackUrl": "/audio/cambridge-ielts/13-test-4-part-2.mp3?v=e3ce4cee2475",
+      "sourceBook": 13,
+      "sourceKind": "supplied-files",
+      "contentVerification": {
+        "method": "Opening and closing source audio samples compared with the supplied Academic question paper",
+        "topic": "Snow Centre activities",
+        "sourceSegmentsChecked": 1
+      }
+    },
+    {
+      "paperId": "cambridge-13-test-4-listening",
+      "part": 3,
+      "path": "/audio/cambridge-ielts/13-test-4-part-3.mp3",
+      "sha256": "7cec405d28222de83e7cab9bdbd0c0d42fc663e2dc748743864d9ce247677b15",
+      "durationSeconds": 450.198333,
+      "sourceFiles": [
+        {
+          "name": "IELTS13-Test 4, Section 3.mp3",
+          "sha256": "7cec405d28222de83e7cab9bdbd0c0d42fc663e2dc748743864d9ce247677b15",
+          "durationSeconds": 450.198333
+        }
+      ],
+      "playbackUrl": "/audio/cambridge-ielts/13-test-4-part-3.mp3?v=7cec405d2822",
+      "sourceBook": 13,
+      "sourceKind": "supplied-files",
+      "contentVerification": {
+        "method": "Opening and closing source audio samples compared with the supplied Academic question paper",
+        "topic": "Nutritional food labels",
+        "sourceSegmentsChecked": 1
+      }
+    },
+    {
+      "paperId": "cambridge-13-test-4-listening",
+      "part": 4,
+      "path": "/audio/cambridge-ielts/13-test-4-part-4.mp3",
+      "sha256": "0b27b357e7fda9ddb388f9457e536a1a8c34f4bc48667410f52bbba5b3cbf642",
+      "durationSeconds": 477.742333,
+      "sourceFiles": [
+        {
+          "name": "IELTS13-Test 4, Section 4.mp3",
+          "sha256": "0b27b357e7fda9ddb388f9457e536a1a8c34f4bc48667410f52bbba5b3cbf642",
+          "durationSeconds": 477.742333
+        }
+      ],
+      "playbackUrl": "/audio/cambridge-ielts/13-test-4-part-4.mp3?v=0b27b357e7fd",
+      "sourceBook": 13,
+      "sourceKind": "supplied-files",
+      "contentVerification": {
+        "method": "Opening and closing source audio samples compared with the supplied Academic question paper",
+        "topic": "Coffee",
+        "sourceSegmentsChecked": 1
+      }
+    },
+    {
+      "paperId": "cambridge-14-test-1-listening",
+      "part": 1,
+      "path": "/audio/cambridge-ielts/14-test-1-part-1.m4a",
+      "sha256": "f8bbb6b49d7cf60554bbd81bfa2c97ec071998431eafc20f9f0e771b6dab3b06",
+      "durationSeconds": 523.199002,
+      "sourceFiles": [
+        {
+          "name": "C14T1S1.mp3",
+          "sha256": "f8bbb6b49d7cf60554bbd81bfa2c97ec071998431eafc20f9f0e771b6dab3b06",
+          "durationSeconds": 523.199002
+        }
+      ],
+      "playbackUrl": "/audio/cambridge-ielts/14-test-1-part-1.m4a?v=f8bbb6b49d7c",
+      "sourceBook": 14,
+      "sourceKind": "supplied-files",
+      "contentVerification": {
+        "method": "Opening and closing source audio samples compared with the supplied Academic question paper",
+        "topic": "Crime Report Form",
+        "sourceSegmentsChecked": 1
+      }
+    },
+    {
+      "paperId": "cambridge-14-test-1-listening",
+      "part": 2,
+      "path": "/audio/cambridge-ielts/14-test-1-part-2.m4a",
+      "sha256": "25b2436cd4b0ee0a0a412bd3efd798975e44abd4423949c9885624992a0e02d9",
+      "durationSeconds": 404.65,
+      "sourceFiles": [
+        {
+          "name": "C14T1S2.mp3",
+          "sha256": "25b2436cd4b0ee0a0a412bd3efd798975e44abd4423949c9885624992a0e02d9",
+          "durationSeconds": 404.65
+        }
+      ],
+      "playbackUrl": "/audio/cambridge-ielts/14-test-1-part-2.m4a?v=25b2436cd4b0",
+      "sourceBook": 14,
+      "sourceKind": "supplied-files",
+      "contentVerification": {
+        "method": "Opening and closing source audio samples compared with the supplied Academic question paper",
+        "topic": "New apprentices",
+        "sourceSegmentsChecked": 1
+      }
+    },
+    {
+      "paperId": "cambridge-14-test-1-listening",
+      "part": 3,
+      "path": "/audio/cambridge-ielts/14-test-1-part-3.m4a",
+      "sha256": "24d4f7fc940869f313052264349984e6a6aef71cf1a38bf2e69e475bc56acee9",
+      "durationSeconds": 431.189002,
+      "sourceFiles": [
+        {
+          "name": "C14T1S3.mp3",
+          "sha256": "24d4f7fc940869f313052264349984e6a6aef71cf1a38bf2e69e475bc56acee9",
+          "durationSeconds": 431.189002
+        }
+      ],
+      "playbackUrl": "/audio/cambridge-ielts/14-test-1-part-3.m4a?v=24d4f7fc9408",
+      "sourceBook": 14,
+      "sourceKind": "supplied-files",
+      "contentVerification": {
+        "method": "Opening and closing source audio samples compared with the supplied Academic question paper",
+        "topic": "Cities built by the sea",
+        "sourceSegmentsChecked": 1
+      }
+    },
+    {
+      "paperId": "cambridge-14-test-1-listening",
+      "part": 4,
+      "path": "/audio/cambridge-ielts/14-test-1-part-4.m4a",
+      "sha256": "436c4ea5431405b0995df4550f6ca7105d6073d00554a964b63b3183576316ca",
+      "durationSeconds": 487.85,
+      "sourceFiles": [
+        {
+          "name": "C14T1S4.mp3",
+          "sha256": "436c4ea5431405b0995df4550f6ca7105d6073d00554a964b63b3183576316ca",
+          "durationSeconds": 487.85
+        }
+      ],
+      "playbackUrl": "/audio/cambridge-ielts/14-test-1-part-4.m4a?v=436c4ea54314",
+      "sourceBook": 14,
+      "sourceKind": "supplied-files",
+      "contentVerification": {
+        "method": "Opening and closing source audio samples compared with the supplied Academic question paper",
+        "topic": "Marine renewable energy",
+        "sourceSegmentsChecked": 1
+      }
+    },
+    {
+      "paperId": "cambridge-14-test-2-listening",
+      "part": 1,
+      "path": "/audio/cambridge-ielts/14-test-2-part-1.m4a",
+      "sha256": "39f8e825e45596fbac72e053e47d845dbc98b2ae990b32d7d4454478459e5bb2",
+      "durationSeconds": 462.037007,
+      "sourceFiles": [
+        {
+          "name": "C14T2S1.mp3",
+          "sha256": "39f8e825e45596fbac72e053e47d845dbc98b2ae990b32d7d4454478459e5bb2",
+          "durationSeconds": 462.037007
+        }
+      ],
+      "playbackUrl": "/audio/cambridge-ielts/14-test-2-part-1.m4a?v=39f8e825e455",
+      "sourceBook": 14,
+      "sourceKind": "supplied-files",
+      "contentVerification": {
+        "method": "Opening and closing source audio samples compared with the supplied Academic question paper",
+        "topic": "Total Health Clinic",
+        "sourceSegmentsChecked": 1
+      }
+    },
+    {
+      "paperId": "cambridge-14-test-2-listening",
+      "part": 2,
+      "path": "/audio/cambridge-ielts/14-test-2-part-2.m4a",
+      "sha256": "540e4275e303ca5f4cb2bb2b3cb30209e6219b02e39bcc318a40e0751ce23c05",
+      "durationSeconds": 443.113991,
+      "sourceFiles": [
+        {
+          "name": "C14T2S2.mp3",
+          "sha256": "540e4275e303ca5f4cb2bb2b3cb30209e6219b02e39bcc318a40e0751ce23c05",
+          "durationSeconds": 443.113991
+        }
+      ],
+      "playbackUrl": "/audio/cambridge-ielts/14-test-2-part-2.m4a?v=540e4275e303",
+      "sourceBook": 14,
+      "sourceKind": "supplied-files",
+      "contentVerification": {
+        "method": "Opening and closing source audio samples compared with the supplied Academic question paper",
+        "topic": "Visit to Branley Castle",
+        "sourceSegmentsChecked": 1
+      }
+    },
+    {
+      "paperId": "cambridge-14-test-2-listening",
+      "part": 3,
+      "path": "/audio/cambridge-ielts/14-test-2-part-3.m4a",
+      "sha256": "c21a6775fd56b4b4c28229f1f37404fe7b2fa54fd10abd7c85a37c8127ea1648",
+      "durationSeconds": 461.93,
+      "sourceFiles": [
+        {
+          "name": "C14T2S3.mp3",
+          "sha256": "c21a6775fd56b4b4c28229f1f37404fe7b2fa54fd10abd7c85a37c8127ea1648",
+          "durationSeconds": 461.93
+        }
+      ],
+      "playbackUrl": "/audio/cambridge-ielts/14-test-2-part-3.m4a?v=c21a6775fd56",
+      "sourceBook": 14,
+      "sourceKind": "supplied-files",
+      "contentVerification": {
+        "method": "Opening and closing source audio samples compared with the supplied Academic question paper",
+        "topic": "Woolly mammoths on St Paul’s Island",
+        "sourceSegmentsChecked": 1
+      }
+    },
+    {
+      "paperId": "cambridge-14-test-2-listening",
+      "part": 4,
+      "path": "/audio/cambridge-ielts/14-test-2-part-4.m4a",
+      "sha256": "0784229acdb0bfc5ae5c8658fa3ac41faeb2ed01942b066d7d9e150b43a6000e",
+      "durationSeconds": 515.042426,
+      "sourceFiles": [
+        {
+          "name": "C14T2S4.mp3",
+          "sha256": "08af39e570358cddf325d88dbe3438129dd880d1f788f306024f610e4573ae90",
+          "durationSeconds": 1040.809002
+        }
+      ],
+      "playbackUrl": "/audio/cambridge-ielts/14-test-2-part-4.m4a?v=0784229acdb0",
+      "sourceBook": 14,
+      "sourceKind": "supplied-files",
+      "sourceRange": {
+        "startSeconds": 0,
+        "endSeconds": 515,
+        "reason": "The supplied file appends Cambridge 14 Test 3 after the complete Test 2 Part 4. Cut in the silence before the next test starts; original encoded AAC frames preserved."
+      },
+      "contentVerification": {
+        "method": "Full original recording and corrected ending compared with the weather-forecasting question paper; all lecture answers and the closing announcement retained, appended next test excluded",
+        "topic": "The history of weather forecasting",
+        "sourceSegmentsChecked": 1
+      }
+    },
+    {
+      "paperId": "cambridge-14-test-3-listening",
+      "part": 1,
+      "path": "/audio/cambridge-ielts/14-test-3-part-1.m4a",
+      "sha256": "0c3a789d973e910d192b00ec771727d9e74cd45475f3f8e51e094130ffa7c59a",
+      "durationSeconds": 525.42,
+      "sourceFiles": [
+        {
+          "name": "C14T3S1.mp3",
+          "sha256": "0c3a789d973e910d192b00ec771727d9e74cd45475f3f8e51e094130ffa7c59a",
+          "durationSeconds": 525.42
+        }
+      ],
+      "playbackUrl": "/audio/cambridge-ielts/14-test-3-part-1.m4a?v=0c3a789d973e",
+      "sourceBook": 14,
+      "sourceKind": "supplied-files",
+      "contentVerification": {
+        "method": "Opening and closing source audio samples compared with the supplied Academic question paper",
+        "topic": "Flanders Conference Hotel",
+        "sourceSegmentsChecked": 1
+      }
+    },
+    {
+      "paperId": "cambridge-14-test-3-listening",
+      "part": 2,
+      "path": "/audio/cambridge-ielts/14-test-3-part-2.m4a",
+      "sha256": "f2022e64d4fd7015a9b6616245bfa95fab2a4e021e23449c5652aa80f57eb1ac",
+      "durationSeconds": 397.61,
+      "sourceFiles": [
+        {
+          "name": "C14T3S2.mp3",
+          "sha256": "f2022e64d4fd7015a9b6616245bfa95fab2a4e021e23449c5652aa80f57eb1ac",
+          "durationSeconds": 397.61
+        }
+      ],
+      "playbackUrl": "/audio/cambridge-ielts/14-test-3-part-2.m4a?v=f2022e64d4fd",
+      "sourceBook": 14,
+      "sourceKind": "supplied-files",
+      "contentVerification": {
+        "method": "Opening and closing source audio samples compared with the supplied Academic question paper",
+        "topic": "Volunteering",
+        "sourceSegmentsChecked": 1
+      }
+    },
+    {
+      "paperId": "cambridge-14-test-3-listening",
+      "part": 3,
+      "path": "/audio/cambridge-ielts/14-test-3-part-3.m4a",
+      "sha256": "e80037d9a5ea7daadf2765aaafd5b23d7c33bfe16df595b809cca358882b4555",
+      "durationSeconds": 381.44,
+      "sourceFiles": [
+        {
+          "name": "C14T3S3.mp3",
+          "sha256": "e80037d9a5ea7daadf2765aaafd5b23d7c33bfe16df595b809cca358882b4555",
+          "durationSeconds": 381.44
+        }
+      ],
+      "playbackUrl": "/audio/cambridge-ielts/14-test-3-part-3.m4a?v=e80037d9a5ea",
+      "sourceBook": 14,
+      "sourceKind": "supplied-files",
+      "contentVerification": {
+        "method": "Opening and closing source audio samples compared with the supplied Academic question paper",
+        "topic": "School marching band",
+        "sourceSegmentsChecked": 1
+      }
+    },
+    {
+      "paperId": "cambridge-14-test-3-listening",
+      "part": 4,
+      "path": "/audio/cambridge-ielts/14-test-3-part-4.m4a",
+      "sha256": "892ac0d394743b5fc558e6506de5f7c6bdf253c54dcab46b711adb9c656474f2",
+      "durationSeconds": 488.319002,
+      "sourceFiles": [
+        {
+          "name": "C14T3S4.mp3",
+          "sha256": "892ac0d394743b5fc558e6506de5f7c6bdf253c54dcab46b711adb9c656474f2",
+          "durationSeconds": 488.319002
+        }
+      ],
+      "playbackUrl": "/audio/cambridge-ielts/14-test-3-part-4.m4a?v=892ac0d39474",
+      "sourceBook": 14,
+      "sourceKind": "supplied-files",
+      "contentVerification": {
+        "method": "Opening and closing source audio samples compared with the supplied Academic question paper",
+        "topic": "Concerts in university arts festival",
+        "sourceSegmentsChecked": 1
+      }
+    },
+    {
+      "paperId": "cambridge-14-test-4-listening",
+      "part": 1,
+      "path": "/audio/cambridge-ielts/14-test-4-part-1.m4a",
+      "sha256": "b1f255690b01dd26ffa0326dd0e1fa6acfcde415dac60e20ba3477b7d01d50b6",
+      "durationSeconds": 491.710998,
+      "sourceFiles": [
+        {
+          "name": "C14T4S1.mp3",
+          "sha256": "b1f255690b01dd26ffa0326dd0e1fa6acfcde415dac60e20ba3477b7d01d50b6",
+          "durationSeconds": 491.710998
+        }
+      ],
+      "playbackUrl": "/audio/cambridge-ielts/14-test-4-part-1.m4a?v=b1f255690b01",
+      "sourceBook": 14,
+      "sourceKind": "supplied-files",
+      "contentVerification": {
+        "method": "Opening and closing source audio samples compared with the supplied Academic question paper",
+        "topic": "Hotel room for an event",
+        "sourceSegmentsChecked": 1
+      }
+    },
+    {
+      "paperId": "cambridge-14-test-4-listening",
+      "part": 2,
+      "path": "/audio/cambridge-ielts/14-test-4-part-2.m4a",
+      "sha256": "749becc46eb098dfd0c8087542cec26017694fcd19a0ffd6e1624a8bce608edd",
+      "durationSeconds": 432.532993,
+      "sourceFiles": [
+        {
+          "name": "C14T4S2.mp3",
+          "sha256": "749becc46eb098dfd0c8087542cec26017694fcd19a0ffd6e1624a8bce608edd",
+          "durationSeconds": 432.532993
+        }
+      ],
+      "playbackUrl": "/audio/cambridge-ielts/14-test-4-part-2.m4a?v=749becc46eb0",
+      "sourceBook": 14,
+      "sourceKind": "supplied-files",
+      "contentVerification": {
+        "method": "Opening and closing source audio samples compared with the supplied Academic question paper",
+        "topic": "Excursions",
+        "sourceSegmentsChecked": 1
+      }
+    },
+    {
+      "paperId": "cambridge-14-test-4-listening",
+      "part": 3,
+      "path": "/audio/cambridge-ielts/14-test-4-part-3.m4a",
+      "sha256": "f1c07be34b090154afde2aa87d2ffc35c537de367a264c45dfb20dfcee17deab",
+      "durationSeconds": 463.189002,
+      "sourceFiles": [
+        {
+          "name": "C14T4S3.mp3",
+          "sha256": "f1c07be34b090154afde2aa87d2ffc35c537de367a264c45dfb20dfcee17deab",
+          "durationSeconds": 463.189002
+        }
+      ],
+      "playbackUrl": "/audio/cambridge-ielts/14-test-4-part-3.m4a?v=f1c07be34b09",
+      "sourceBook": 14,
+      "sourceKind": "supplied-files",
+      "contentVerification": {
+        "method": "Opening and closing source audio samples compared with the supplied Academic question paper",
+        "topic": "Children’s literature",
+        "sourceSegmentsChecked": 1
+      }
+    },
+    {
+      "paperId": "cambridge-14-test-4-listening",
+      "part": 4,
+      "path": "/audio/cambridge-ielts/14-test-4-part-4.m4a",
+      "sha256": "42dd2bd3d5a3120246a4898428d31958fc09b2c9f7391603f9ea333196071005",
+      "durationSeconds": 558.399002,
+      "sourceFiles": [
+        {
+          "name": "C14T4S4.mp3",
+          "sha256": "42dd2bd3d5a3120246a4898428d31958fc09b2c9f7391603f9ea333196071005",
+          "durationSeconds": 558.399002
+        }
+      ],
+      "playbackUrl": "/audio/cambridge-ielts/14-test-4-part-4.m4a?v=42dd2bd3d5a3",
+      "sourceBook": 14,
+      "sourceKind": "supplied-files",
+      "contentVerification": {
+        "method": "Opening and closing source audio samples compared with the supplied Academic question paper",
+        "topic": "Sunken settlements and ancient shipwrecks",
+        "sourceSegmentsChecked": 1
+      }
+    },
+    {
+      "paperId": "cambridge-15-test-1-listening",
+      "part": 1,
+      "path": "/audio/cambridge-ielts/15-test-1-part-1.mp3",
+      "sha256": "7edd88c8836d92bffdc1a234aca55579c74ee3888eb84b4cbeca7f044dc8fe0d",
+      "durationSeconds": 459.038813,
+      "sourceFiles": [
+        {
+          "name": "IELTS15_test1_audio1.mp3",
+          "sha256": "7edd88c8836d92bffdc1a234aca55579c74ee3888eb84b4cbeca7f044dc8fe0d",
+          "durationSeconds": 459.038813
+        }
+      ],
+      "playbackUrl": "/audio/cambridge-ielts/15-test-1-part-1.mp3?v=7edd88c8836d",
+      "sourceBook": 15,
+      "sourceKind": "supplied-files",
+      "contentVerification": {
+        "method": "Opening and closing source audio samples compared with the supplied Academic question paper",
+        "topic": "Bankside Recruitment Agency",
+        "sourceSegmentsChecked": 1
+      }
+    },
+    {
+      "paperId": "cambridge-15-test-1-listening",
+      "part": 2,
+      "path": "/audio/cambridge-ielts/15-test-1-part-2.mp3",
+      "sha256": "02d6be66d31ed2405b34e2f40623b7c4577177267799c289cd653f777017eee5",
+      "durationSeconds": 417.338813,
+      "sourceFiles": [
+        {
+          "name": "IELTS15_test1_audio2.mp3",
+          "sha256": "02d6be66d31ed2405b34e2f40623b7c4577177267799c289cd653f777017eee5",
+          "durationSeconds": 417.338813
+        }
+      ],
+      "playbackUrl": "/audio/cambridge-ielts/15-test-1-part-2.mp3?v=02d6be66d31e",
+      "sourceBook": 15,
+      "sourceKind": "supplied-files",
+      "contentVerification": {
+        "method": "Opening and closing source audio samples compared with the supplied Academic question paper",
+        "topic": "Matthews Island Holidays",
+        "sourceSegmentsChecked": 1
+      }
+    },
+    {
+      "paperId": "cambridge-15-test-1-listening",
+      "part": 3,
+      "path": "/audio/cambridge-ielts/15-test-1-part-3.mp3",
+      "sha256": "84db93b03e9b964e22d1cb1d2581619006dc31f0fb2929a11fae9da4f0096a9a",
+      "durationSeconds": 431.69925,
+      "sourceFiles": [
+        {
+          "name": "IELTS15_test1_audio3.mp3",
+          "sha256": "84db93b03e9b964e22d1cb1d2581619006dc31f0fb2929a11fae9da4f0096a9a",
+          "durationSeconds": 431.69925
+        }
+      ],
+      "playbackUrl": "/audio/cambridge-ielts/15-test-1-part-3.mp3?v=84db93b03e9b",
+      "sourceBook": 15,
+      "sourceKind": "supplied-files",
+      "contentVerification": {
+        "method": "Opening and closing source audio samples compared with the supplied Academic question paper",
+        "topic": "Birth order and personality",
+        "sourceSegmentsChecked": 1
+      }
+    },
+    {
+      "paperId": "cambridge-15-test-1-listening",
+      "part": 4,
+      "path": "/audio/cambridge-ielts/15-test-1-part-4.mp3",
+      "sha256": "ee764d6b15e89da1e8dc463be50f92af32a651190730130b18969721730e3e04",
+      "durationSeconds": 545.2275,
+      "sourceFiles": [
+        {
+          "name": "IELTS15_test1_audio4.mp3",
+          "sha256": "ee764d6b15e89da1e8dc463be50f92af32a651190730130b18969721730e3e04",
+          "durationSeconds": 545.2275
+        }
+      ],
+      "playbackUrl": "/audio/cambridge-ielts/15-test-1-part-4.mp3?v=ee764d6b15e8",
+      "sourceBook": 15,
+      "sourceKind": "supplied-files",
+      "contentVerification": {
+        "method": "Opening and closing source audio samples compared with the supplied Academic question paper",
+        "topic": "The Eucalyptus Tree in Australia",
+        "sourceSegmentsChecked": 1
+      }
+    },
+    {
+      "paperId": "cambridge-15-test-2-listening",
+      "part": 1,
+      "path": "/audio/cambridge-ielts/15-test-2-part-1.mp3",
+      "sha256": "77d6a1fc3f48b174016f365dfd23f329425679fc5704f74160a7c9332283ef4d",
+      "durationSeconds": 486.847687,
+      "sourceFiles": [
+        {
+          "name": "IELTS15_test2_audio1.mp3",
+          "sha256": "77d6a1fc3f48b174016f365dfd23f329425679fc5704f74160a7c9332283ef4d",
+          "durationSeconds": 486.847687
+        }
+      ],
+      "playbackUrl": "/audio/cambridge-ielts/15-test-2-part-1.mp3?v=77d6a1fc3f48",
+      "sourceBook": 15,
+      "sourceKind": "supplied-files",
+      "contentVerification": {
+        "method": "Opening and closing source audio samples compared with the supplied Academic question paper",
+        "topic": "Festival information",
+        "sourceSegmentsChecked": 1
+      }
+    },
+    {
+      "paperId": "cambridge-15-test-2-listening",
+      "part": 2,
+      "path": "/audio/cambridge-ielts/15-test-2-part-2.mp3",
+      "sha256": "ffdd6badeb07e20d4af94024cb754ef6dda3ff1cbc40b4391e1e817bbac9910a",
+      "durationSeconds": 422.551313,
+      "sourceFiles": [
+        {
+          "name": "IELTS15_test2_audio2.mp3",
+          "sha256": "ffdd6badeb07e20d4af94024cb754ef6dda3ff1cbc40b4391e1e817bbac9910a",
+          "durationSeconds": 422.551313
+        }
+      ],
+      "playbackUrl": "/audio/cambridge-ielts/15-test-2-part-2.mp3?v=ffdd6badeb07",
+      "sourceBook": 15,
+      "sourceKind": "supplied-files",
+      "contentVerification": {
+        "method": "Opening and closing source audio samples compared with the supplied Academic question paper",
+        "topic": "Minster Park",
+        "sourceSegmentsChecked": 1
+      }
+    },
+    {
+      "paperId": "cambridge-15-test-2-listening",
+      "part": 3,
+      "path": "/audio/cambridge-ielts/15-test-2-part-3.mp3",
+      "sha256": "c8e512c3d8c0b67128c7e07b8beb0efb584547341ba9ee65328604314c5cd1f9",
+      "durationSeconds": 426.538875,
+      "sourceFiles": [
+        {
+          "name": "IELTS15_test2_audio3.mp3",
+          "sha256": "c8e512c3d8c0b67128c7e07b8beb0efb584547341ba9ee65328604314c5cd1f9",
+          "durationSeconds": 426.538875
+        }
+      ],
+      "playbackUrl": "/audio/cambridge-ielts/15-test-2-part-3.mp3?v=c8e512c3d8c0",
+      "sourceBook": 15,
+      "sourceKind": "supplied-files",
+      "contentVerification": {
+        "method": "Opening and closing source audio samples compared with the supplied Academic question paper",
+        "topic": "British life and literature display",
+        "sourceSegmentsChecked": 1
+      }
+    },
+    {
+      "paperId": "cambridge-15-test-2-listening",
+      "part": 4,
+      "path": "/audio/cambridge-ielts/15-test-2-part-4.mp3",
+      "sha256": "0b26a5057b476b2c9fd8fcfe79bdd9319d2c0fd042da539a82a539f39b59680e",
+      "durationSeconds": 523.465313,
+      "sourceFiles": [
+        {
+          "name": "IELTS15_test2_audio4.mp3",
+          "sha256": "0b26a5057b476b2c9fd8fcfe79bdd9319d2c0fd042da539a82a539f39b59680e",
+          "durationSeconds": 523.465313
+        }
+      ],
+      "playbackUrl": "/audio/cambridge-ielts/15-test-2-part-4.mp3?v=0b26a5057b47",
+      "sourceBook": 15,
+      "sourceKind": "supplied-files",
+      "contentVerification": {
+        "method": "Opening and closing source audio samples compared with the supplied Academic question paper",
+        "topic": "Agricultural programme in Mozambique",
+        "sourceSegmentsChecked": 1
+      }
+    },
+    {
+      "paperId": "cambridge-15-test-3-listening",
+      "part": 1,
+      "path": "/audio/cambridge-ielts/15-test-3-part-1.mp3",
+      "sha256": "5f9edf25975bb0baeb4c5d9cae0ab4b8d1df0e2072656e73eb7af6e046de10a3",
+      "durationSeconds": 469.359563,
+      "sourceFiles": [
+        {
+          "name": "IELTS15_test3_audio1.mp3",
+          "sha256": "5f9edf25975bb0baeb4c5d9cae0ab4b8d1df0e2072656e73eb7af6e046de10a3",
+          "durationSeconds": 469.359563
+        }
+      ],
+      "playbackUrl": "/audio/cambridge-ielts/15-test-3-part-1.mp3?v=5f9edf25975b",
+      "sourceBook": 15,
+      "sourceKind": "supplied-files",
+      "contentVerification": {
+        "method": "Opening and closing source audio samples compared with the supplied Academic question paper",
+        "topic": "Employment Agency: Possible Jobs",
+        "sourceSegmentsChecked": 1
+      }
+    },
+    {
+      "paperId": "cambridge-15-test-3-listening",
+      "part": 2,
+      "path": "/audio/cambridge-ielts/15-test-3-part-2.mp3",
+      "sha256": "fd035391d9862b88ef43f59701dc1235c134c0d203e58d6090aca33c73a0d924",
+      "durationSeconds": 423.385313,
+      "sourceFiles": [
+        {
+          "name": "IELTS15_test3_audio2.mp3",
+          "sha256": "fd035391d9862b88ef43f59701dc1235c134c0d203e58d6090aca33c73a0d924",
+          "durationSeconds": 423.385313
+        }
+      ],
+      "playbackUrl": "/audio/cambridge-ielts/15-test-3-part-2.mp3?v=fd035391d986",
+      "sourceBook": 15,
+      "sourceKind": "supplied-files",
+      "contentVerification": {
+        "method": "Opening and closing source audio samples compared with the supplied Academic question paper",
+        "topic": "Street Play Scheme",
+        "sourceSegmentsChecked": 1
+      }
+    },
+    {
+      "paperId": "cambridge-15-test-3-listening",
+      "part": 3,
+      "path": "/audio/cambridge-ielts/15-test-3-part-3.mp3",
+      "sha256": "1f551b6d729f698fbef5037781d9e25ba1eb838700fd4e77a1671ab064826b5d",
+      "durationSeconds": 408.946688,
+      "sourceFiles": [
+        {
+          "name": "IELTS15_test3_audio3.mp3",
+          "sha256": "1f551b6d729f698fbef5037781d9e25ba1eb838700fd4e77a1671ab064826b5d",
+          "durationSeconds": 408.946688
+        }
+      ],
+      "playbackUrl": "/audio/cambridge-ielts/15-test-3-part-3.mp3?v=1f551b6d729f",
+      "sourceBook": 15,
+      "sourceKind": "supplied-files",
+      "contentVerification": {
+        "method": "Opening and closing source audio samples compared with the supplied Academic question paper",
+        "topic": "Newspaper analysis assignment",
+        "sourceSegmentsChecked": 1
+      }
+    },
+    {
+      "paperId": "cambridge-15-test-3-listening",
+      "part": 4,
+      "path": "/audio/cambridge-ielts/15-test-3-part-4.mp3",
+      "sha256": "fe926b864a5de53c6d491775a9a25b3e11d5b7961a9f015bab92f9951e82dda8",
+      "durationSeconds": 465.815063,
+      "sourceFiles": [
+        {
+          "name": "IELTS15_test3_audio4.mp3",
+          "sha256": "fe926b864a5de53c6d491775a9a25b3e11d5b7961a9f015bab92f9951e82dda8",
+          "durationSeconds": 465.815063
+        }
+      ],
+      "playbackUrl": "/audio/cambridge-ielts/15-test-3-part-4.mp3?v=fe926b864a5d",
+      "sourceBook": 15,
+      "sourceKind": "supplied-files",
+      "contentVerification": {
+        "method": "Opening and closing source audio samples compared with the supplied Academic question paper",
+        "topic": "Early history of keeping clean",
+        "sourceSegmentsChecked": 1
+      }
+    },
+    {
+      "paperId": "cambridge-15-test-4-listening",
+      "part": 1,
+      "path": "/audio/cambridge-ielts/15-test-4-part-1.mp3",
+      "sha256": "f642a3c5d697fa4026450737d04e3c972d337c4989f53bd96dfd56f777572cac",
+      "durationSeconds": 473.425313,
+      "sourceFiles": [
+        {
+          "name": "IELTS15_test4_audio1.mp3",
+          "sha256": "f642a3c5d697fa4026450737d04e3c972d337c4989f53bd96dfd56f777572cac",
+          "durationSeconds": 473.425313
+        }
+      ],
+      "playbackUrl": "/audio/cambridge-ielts/15-test-4-part-1.mp3?v=f642a3c5d697",
+      "sourceBook": 15,
+      "sourceKind": "supplied-files",
+      "contentVerification": {
+        "method": "Opening and closing source audio samples compared with the supplied Academic question paper",
+        "topic": "Customer Satisfaction Survey",
+        "sourceSegmentsChecked": 1
+      }
+    },
+    {
+      "paperId": "cambridge-15-test-4-listening",
+      "part": 2,
+      "path": "/audio/cambridge-ielts/15-test-4-part-2.mp3",
+      "sha256": "453f4cfd7a14c70ed9e4d5ca62a3abcfdebeb5505c3d52b992f8ed8c15bc929d",
+      "durationSeconds": 380.121563,
+      "sourceFiles": [
+        {
+          "name": "IELTS15_test4_audio2.mp3",
+          "sha256": "453f4cfd7a14c70ed9e4d5ca62a3abcfdebeb5505c3d52b992f8ed8c15bc929d",
+          "durationSeconds": 380.121563
+        }
+      ],
+      "playbackUrl": "/audio/cambridge-ielts/15-test-4-part-2.mp3?v=453f4cfd7a14",
+      "sourceBook": 15,
+      "sourceKind": "supplied-files",
+      "contentVerification": {
+        "method": "Opening and closing source audio samples compared with the supplied Academic question paper",
+        "topic": "Croft Valley Park",
+        "sourceSegmentsChecked": 1
+      }
+    },
+    {
+      "paperId": "cambridge-15-test-4-listening",
+      "part": 3,
+      "path": "/audio/cambridge-ielts/15-test-4-part-3.mp3",
+      "sha256": "4cfacaa26ada48fafa2a9e909b03cb1b336577184fc36ce0270e280fcd03eed4",
+      "durationSeconds": 417.72975,
+      "sourceFiles": [
+        {
+          "name": "IELTS15_test4_audio3.mp3",
+          "sha256": "4cfacaa26ada48fafa2a9e909b03cb1b336577184fc36ce0270e280fcd03eed4",
+          "durationSeconds": 417.72975
+        }
+      ],
+      "playbackUrl": "/audio/cambridge-ielts/15-test-4-part-3.mp3?v=4cfacaa26ada",
+      "sourceBook": 15,
+      "sourceKind": "supplied-files",
+      "contentVerification": {
+        "method": "Opening and closing source audio samples compared with the supplied Academic question paper",
+        "topic": "Presentation about refrigeration",
+        "sourceSegmentsChecked": 1
+      }
+    },
+    {
+      "paperId": "cambridge-15-test-4-listening",
+      "part": 4,
+      "path": "/audio/cambridge-ielts/15-test-4-part-4.mp3",
+      "sha256": "82785fed5eaba57f8f2814a23ed5576fd13bc58b39bb6eb1e70477f1ac1455e4",
+      "durationSeconds": 466.570875,
+      "sourceFiles": [
+        {
+          "name": "IELTS15_test4_audio4.mp3",
+          "sha256": "82785fed5eaba57f8f2814a23ed5576fd13bc58b39bb6eb1e70477f1ac1455e4",
+          "durationSeconds": 466.570875
+        }
+      ],
+      "playbackUrl": "/audio/cambridge-ielts/15-test-4-part-4.mp3?v=82785fed5eab",
+      "sourceBook": 15,
+      "sourceKind": "supplied-files",
+      "contentVerification": {
+        "method": "Opening and closing source audio samples compared with the supplied Academic question paper",
+        "topic": "The Industrial Revolution and life in Britain",
+        "sourceSegmentsChecked": 1
+      }
+    },
+    {
+      "paperId": "cambridge-20-test-1-listening",
+      "part": 1,
+      "path": "/audio/cambridge-ielts/20-test-1-part-1.m4a",
+      "sha256": "0484ec69e944bed9be4e7ca9dcf3dbb3a7ef5c28b54246268e92c2bf5cff56ee",
+      "durationSeconds": 501.318821,
+      "sourceFiles": [
+        {
+          "name": "CAMBRIDGE IELTS 20 AUDIOS (@REALEXAMIELTS)/Windows/T1S1.m4a",
+          "sha256": "0484ec69e944bed9be4e7ca9dcf3dbb3a7ef5c28b54246268e92c2bf5cff56ee",
+          "durationSeconds": 501.318821
+        }
+      ],
+      "playbackUrl": "/audio/cambridge-ielts/20-test-1-part-1.m4a?v=0484ec69e944",
+      "sourceArchive": 20,
+      "contentVerification": {
+        "method": "Full recording compared with every numbered question, option, map location and printed answer key in the supplied Academic paper",
+        "topic": "Restaurant recommendations",
+        "sourceSegmentsChecked": 1,
+        "verifiedQuestionNumbers": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "questionChecks": [
+          {
+            "number": 1,
+            "printedAnswer": "fish",
+            "evidence": "Fish dishes recommended"
+          },
+          {
+            "number": 2,
+            "printedAnswer": "roof",
+            "evidence": "Roof terrace"
+          },
+          {
+            "number": 3,
+            "printedAnswer": "Spanish",
+            "evidence": "Spanish restaurant"
+          },
+          {
+            "number": 4,
+            "printedAnswer": "vegetarian",
+            "evidence": "Vegetarian options"
+          },
+          {
+            "number": 5,
+            "printedAnswer": "Audley",
+            "evidence": "Audley Street spelling"
+          },
+          {
+            "number": 6,
+            "printedAnswer": "hotel",
+            "evidence": "Parking at hotel"
+          },
+          {
+            "number": 7,
+            "printedAnswer": "reviews",
+            "evidence": "Online reviews"
+          },
+          {
+            "number": 8,
+            "printedAnswer": "local",
+            "evidence": "Local ingredients"
+          },
+          {
+            "number": 9,
+            "printedAnswer": "30 / thirty",
+            "evidence": "Thirty pounds"
+          },
+          {
+            "number": 10,
+            "printedAnswer": "average",
+            "evidence": "Average service"
+          }
+        ]
+      }
+    },
+    {
+      "paperId": "cambridge-20-test-1-listening",
+      "part": 2,
+      "path": "/audio/cambridge-ielts/20-test-1-part-2.m4a",
+      "sha256": "cfa18502f8eff7e0d47ee4607eaaa3a8da9c7530f9ed73331f83720fcbb44832",
+      "durationSeconds": 514.554195,
+      "sourceFiles": [
+        {
+          "name": "CAMBRIDGE IELTS 20 AUDIOS (@REALEXAMIELTS)/Windows/T1S2.m4a",
+          "sha256": "cfa18502f8eff7e0d47ee4607eaaa3a8da9c7530f9ed73331f83720fcbb44832",
+          "durationSeconds": 514.554195
+        }
+      ],
+      "playbackUrl": "/audio/cambridge-ielts/20-test-1-part-2.m4a?v=cfa18502f8ef",
+      "sourceArchive": 20,
+      "contentVerification": {
+        "method": "Full recording compared with every numbered question, option, map location and printed answer key in the supplied Academic paper",
+        "topic": "Pottery workshop",
+        "sourceSegmentsChecked": 1,
+        "verifiedQuestionNumbers": [
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20
+        ],
+        "questionChecks": [
+          {
+            "number": 11,
+            "printedAnswer": "A",
+            "evidence": "Lasting object from clay dug out of ground"
+          },
+          {
+            "number": 12,
+            "printedAnswer": "B",
+            "evidence": "Marks on pottery show its origin"
+          },
+          {
+            "number": 13,
+            "printedAnswer": "C",
+            "evidence": "Pottery outlives its maker"
+          },
+          {
+            "number": 14,
+            "printedAnswer": "A",
+            "evidence": "Working with clay is calming"
+          },
+          {
+            "number": 15,
+            "printedAnswer": "B",
+            "evidence": "Workshop suitable for beginners"
+          },
+          {
+            "number": 16,
+            "printedAnswer": "C",
+            "evidence": "Previous attendee made jewellery"
+          },
+          {
+            "number": 17,
+            "printedAnswer": "A",
+            "evidence": "Explanation of kiln operation"
+          },
+          {
+            "number": 18,
+            "printedAnswer": "E",
+            "evidence": "Pit firing technique"
+          },
+          {
+            "number": 19,
+            "printedAnswer": "C",
+            "evidence": "Essential tools included"
+          },
+          {
+            "number": 20,
+            "printedAnswer": "E",
+            "evidence": "Tools provided to participants"
+          }
+        ]
+      }
+    },
+    {
+      "paperId": "cambridge-20-test-1-listening",
+      "part": 3,
+      "path": "/audio/cambridge-ielts/20-test-1-part-3.m4a",
+      "sha256": "a6a084920d47251e9871c5225def393348c34bdb3b00b8fe0684ed7df1cd6d2e",
+      "durationSeconds": 479.027664,
+      "sourceFiles": [
+        {
+          "name": "CAMBRIDGE IELTS 20 AUDIOS (@REALEXAMIELTS)/Windows/T1S3.m4a",
+          "sha256": "a6a084920d47251e9871c5225def393348c34bdb3b00b8fe0684ed7df1cd6d2e",
+          "durationSeconds": 479.027664
+        }
+      ],
+      "playbackUrl": "/audio/cambridge-ielts/20-test-1-part-3.m4a?v=a6a084920d47",
+      "sourceArchive": 20,
+      "contentVerification": {
+        "method": "Full recording compared with every numbered question, option, map location and printed answer key in the supplied Academic paper",
+        "topic": "Loneliness research",
+        "sourceSegmentsChecked": 1,
+        "verifiedQuestionNumbers": [
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30
+        ],
+        "questionChecks": [
+          {
+            "number": 21,
+            "printedAnswer": "C",
+            "evidence": "Urban design affects loneliness"
+          },
+          {
+            "number": 22,
+            "printedAnswer": "E",
+            "evidence": "Mobility affects social contact"
+          },
+          {
+            "number": 23,
+            "printedAnswer": "A",
+            "evidence": "Immune-system effect"
+          },
+          {
+            "number": 24,
+            "printedAnswer": "C",
+            "evidence": "Cancer-related findings"
+          },
+          {
+            "number": 25,
+            "printedAnswer": "A",
+            "evidence": "Research has little practical application yet"
+          },
+          {
+            "number": 26,
+            "printedAnswer": "B",
+            "evidence": "Further research needed"
+          },
+          {
+            "number": 27,
+            "printedAnswer": "A",
+            "evidence": "No clinical cure for loneliness"
+          },
+          {
+            "number": 28,
+            "printedAnswer": "B",
+            "evidence": "Both experienced loneliness at university"
+          },
+          {
+            "number": 29,
+            "printedAnswer": "A",
+            "evidence": "Sense of belonging matters"
+          },
+          {
+            "number": 30,
+            "printedAnswer": "C",
+            "evidence": "Some people do not enjoy solitude"
+          }
+        ]
+      }
+    },
+    {
+      "paperId": "cambridge-20-test-1-listening",
+      "part": 4,
+      "path": "/audio/cambridge-ielts/20-test-1-part-4.m4a",
+      "sha256": "617a9c509ce6e6bbe759e27bcf711ee80bc7345bf5adcdfd22de6cc3e3b07f90",
+      "durationSeconds": 472.572517,
+      "sourceFiles": [
+        {
+          "name": "CAMBRIDGE IELTS 20 AUDIOS (@REALEXAMIELTS)/Windows/T1S4.m4a",
+          "sha256": "617a9c509ce6e6bbe759e27bcf711ee80bc7345bf5adcdfd22de6cc3e3b07f90",
+          "durationSeconds": 472.572517
+        }
+      ],
+      "playbackUrl": "/audio/cambridge-ielts/20-test-1-part-4.m4a?v=617a9c509ce6",
+      "sourceArchive": 20,
+      "contentVerification": {
+        "method": "Full recording compared with every numbered question, option, map location and printed answer key in the supplied Academic paper",
+        "topic": "Reusing industrial sites",
+        "sourceSegmentsChecked": 1,
+        "verifiedQuestionNumbers": [
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40
+        ],
+        "questionChecks": [
+          {
+            "number": 31,
+            "printedAnswer": "factories",
+            "evidence": "Old factories"
+          },
+          {
+            "number": 32,
+            "printedAnswer": "dead",
+            "evidence": "Dead industrial district"
+          },
+          {
+            "number": 33,
+            "printedAnswer": "whale",
+            "evidence": "Whale example"
+          },
+          {
+            "number": 34,
+            "printedAnswer": "apartments",
+            "evidence": "Converted apartments"
+          },
+          {
+            "number": 35,
+            "printedAnswer": "park",
+            "evidence": "Park"
+          },
+          {
+            "number": 36,
+            "printedAnswer": "art",
+            "evidence": "Art installations"
+          },
+          {
+            "number": 37,
+            "printedAnswer": "beaches",
+            "evidence": "Beaches"
+          },
+          {
+            "number": 38,
+            "printedAnswer": "ferry",
+            "evidence": "Ferry travel"
+          },
+          {
+            "number": 39,
+            "printedAnswer": "bikes",
+            "evidence": "Bikes"
+          },
+          {
+            "number": 40,
+            "printedAnswer": "drone",
+            "evidence": "Drone footage"
+          }
+        ]
+      }
+    },
+    {
+      "paperId": "cambridge-20-test-2-listening",
+      "part": 1,
+      "path": "/audio/cambridge-ielts/20-test-2-part-1.m4a",
+      "sha256": "a4af4597617b2cb03cd485e29c9d7ef3ed21cdc5369f34bb933e63de2ec93f10",
+      "durationSeconds": 408.253243,
+      "sourceFiles": [
+        {
+          "name": "CAMBRIDGE IELTS 20 AUDIOS (@REALEXAMIELTS)/Windows/T2S1.m4a",
+          "sha256": "a4af4597617b2cb03cd485e29c9d7ef3ed21cdc5369f34bb933e63de2ec93f10",
+          "durationSeconds": 408.253243
+        }
+      ],
+      "playbackUrl": "/audio/cambridge-ielts/20-test-2-part-1.m4a?v=a4af4597617b",
+      "sourceArchive": 20,
+      "contentVerification": {
+        "method": "Full recording compared with every numbered question, option, map location and printed answer key in the supplied Academic paper",
+        "topic": "Support services for carers",
+        "sourceSegmentsChecked": 1,
+        "verifiedQuestionNumbers": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "questionChecks": [
+          {
+            "number": 1,
+            "printedAnswer": "break",
+            "evidence": "Carers need a break"
+          },
+          {
+            "number": 2,
+            "printedAnswer": "time",
+            "evidence": "Time for themselves"
+          },
+          {
+            "number": 3,
+            "printedAnswer": "shower",
+            "evidence": "Help taking a shower"
+          },
+          {
+            "number": 4,
+            "printedAnswer": "money",
+            "evidence": "Help managing money"
+          },
+          {
+            "number": 5,
+            "printedAnswer": "memory",
+            "evidence": "Memory problems"
+          },
+          {
+            "number": 6,
+            "printedAnswer": "lifting",
+            "evidence": "Safe lifting"
+          },
+          {
+            "number": 7,
+            "printedAnswer": "fall",
+            "evidence": "Risk of a fall"
+          },
+          {
+            "number": 8,
+            "printedAnswer": "taxi",
+            "evidence": "Taxi transport"
+          },
+          {
+            "number": 9,
+            "printedAnswer": "insurance",
+            "evidence": "Insurance"
+          },
+          {
+            "number": 10,
+            "printedAnswer": "stress",
+            "evidence": "Stress"
+          }
+        ]
+      }
+    },
+    {
+      "paperId": "cambridge-20-test-2-listening",
+      "part": 2,
+      "path": "/audio/cambridge-ielts/20-test-2-part-2.m4a",
+      "sha256": "b4416d0b03a207faa485ec2cfb3310ffca4f11328d4690597049f9c755f57f3d",
+      "durationSeconds": 428.895782,
+      "sourceFiles": [
+        {
+          "name": "CAMBRIDGE IELTS 20 AUDIOS (@REALEXAMIELTS)/Windows/T2S2.m4a",
+          "sha256": "b4416d0b03a207faa485ec2cfb3310ffca4f11328d4690597049f9c755f57f3d",
+          "durationSeconds": 428.895782
+        }
+      ],
+      "playbackUrl": "/audio/cambridge-ielts/20-test-2-part-2.m4a?v=b4416d0b03a2",
+      "sourceArchive": 20,
+      "contentVerification": {
+        "method": "Full recording compared with every numbered question, option, map location and printed answer key in the supplied Academic paper",
+        "topic": "Volunteering opportunities",
+        "sourceSegmentsChecked": 1,
+        "verifiedQuestionNumbers": [
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20
+        ],
+        "questionChecks": [
+          {
+            "number": 11,
+            "printedAnswer": "D",
+            "evidence": "Give advice to visitors"
+          },
+          {
+            "number": 12,
+            "printedAnswer": "I",
+            "evidence": "Arrange seating"
+          },
+          {
+            "number": 13,
+            "printedAnswer": "H",
+            "evidence": "Work together with others"
+          },
+          {
+            "number": 14,
+            "printedAnswer": "E",
+            "evidence": "Collect feedback"
+          },
+          {
+            "number": 15,
+            "printedAnswer": "A",
+            "evidence": "Organise performances"
+          },
+          {
+            "number": 16,
+            "printedAnswer": "B",
+            "evidence": "Publicise through website"
+          },
+          {
+            "number": 17,
+            "printedAnswer": "B",
+            "evidence": "Science festival needs most volunteers"
+          },
+          {
+            "number": 18,
+            "printedAnswer": "A",
+            "evidence": "Social skills important"
+          },
+          {
+            "number": 19,
+            "printedAnswer": "B",
+            "evidence": "Training on September ninth"
+          },
+          {
+            "number": 20,
+            "printedAnswer": "A",
+            "evidence": "Boat trip for volunteers"
+          }
+        ]
+      }
+    },
+    {
+      "paperId": "cambridge-20-test-2-listening",
+      "part": 3,
+      "path": "/audio/cambridge-ielts/20-test-2-part-3.m4a",
+      "sha256": "8420f4282216f9d3f09e058a072f614bf0af851560522a933d2734da43112344",
+      "durationSeconds": 422.440635,
+      "sourceFiles": [
+        {
+          "name": "CAMBRIDGE IELTS 20 AUDIOS (@REALEXAMIELTS)/Windows/T2S3.m4a",
+          "sha256": "8420f4282216f9d3f09e058a072f614bf0af851560522a933d2734da43112344",
+          "durationSeconds": 422.440635
+        }
+      ],
+      "playbackUrl": "/audio/cambridge-ielts/20-test-2-part-3.m4a?v=8420f4282216",
+      "sourceArchive": 20,
+      "contentVerification": {
+        "method": "Full recording compared with every numbered question, option, map location and printed answer key in the supplied Academic paper",
+        "topic": "Human geography presentation",
+        "sourceSegmentsChecked": 1,
+        "verifiedQuestionNumbers": [
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30
+        ],
+        "questionChecks": [
+          {
+            "number": 21,
+            "printedAnswer": "D",
+            "evidence": "Population statistics easy to find"
+          },
+          {
+            "number": 22,
+            "printedAnswer": "G",
+            "evidence": "Health topic interesting"
+          },
+          {
+            "number": 23,
+            "printedAnswer": "B",
+            "evidence": "Economies removed from syllabus"
+          },
+          {
+            "number": 24,
+            "printedAnswer": "A",
+            "evidence": "Culture too vague"
+          },
+          {
+            "number": 25,
+            "printedAnswer": "E",
+            "evidence": "Poverty data can be manipulated"
+          },
+          {
+            "number": 26,
+            "printedAnswer": "C",
+            "evidence": "Unemployment"
+          },
+          {
+            "number": 27,
+            "printedAnswer": "A",
+            "evidence": "Conferences"
+          },
+          {
+            "number": 28,
+            "printedAnswer": "A",
+            "evidence": "Contamination clean-up expensive"
+          },
+          {
+            "number": 29,
+            "printedAnswer": "B",
+            "evidence": "Renewable energy"
+          },
+          {
+            "number": 30,
+            "printedAnswer": "C",
+            "evidence": "Progress of construction"
+          }
+        ]
+      }
+    },
+    {
+      "paperId": "cambridge-20-test-2-listening",
+      "part": 4,
+      "path": "/audio/cambridge-ielts/20-test-2-part-4.m4a",
+      "sha256": "41477fec1ded4af53c1192ef86cbb9ce41e0ac4950b0340c8d58fdabffdd43e2",
+      "durationSeconds": 571.466304,
+      "sourceFiles": [
+        {
+          "name": "CAMBRIDGE IELTS 20 AUDIOS (@REALEXAMIELTS)/Windows/T2S4.m4a",
+          "sha256": "41477fec1ded4af53c1192ef86cbb9ce41e0ac4950b0340c8d58fdabffdd43e2",
+          "durationSeconds": 571.466304
+        }
+      ],
+      "playbackUrl": "/audio/cambridge-ielts/20-test-2-part-4.m4a?v=41477fec1ded",
+      "sourceArchive": 20,
+      "contentVerification": {
+        "method": "Full recording compared with every numbered question, option, map location and printed answer key in the supplied Academic paper",
+        "topic": "Food and sustainability",
+        "sourceSegmentsChecked": 1,
+        "verifiedQuestionNumbers": [
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40
+        ],
+        "questionChecks": [
+          {
+            "number": 31,
+            "printedAnswer": "photos / photographs / pictures",
+            "evidence": "Food photos"
+          },
+          {
+            "number": 32,
+            "printedAnswer": "vegan",
+            "evidence": "Vegan food"
+          },
+          {
+            "number": 33,
+            "printedAnswer": "chefs / cooks",
+            "evidence": "Chefs and cooks"
+          },
+          {
+            "number": 34,
+            "printedAnswer": "journalists / reporters",
+            "evidence": "Journalists and reporters"
+          },
+          {
+            "number": 35,
+            "printedAnswer": "health",
+            "evidence": "Health"
+          },
+          {
+            "number": 36,
+            "printedAnswer": "coffee",
+            "evidence": "Coffee"
+          },
+          {
+            "number": 37,
+            "printedAnswer": "environment",
+            "evidence": "Environment"
+          },
+          {
+            "number": 38,
+            "printedAnswer": "reputation",
+            "evidence": "Reputation"
+          },
+          {
+            "number": 39,
+            "printedAnswer": "price / cost",
+            "evidence": "Price and cost"
+          },
+          {
+            "number": 40,
+            "printedAnswer": "soil",
+            "evidence": "Soil"
+          }
+        ]
+      }
+    },
+    {
+      "paperId": "cambridge-20-test-3-listening",
+      "part": 1,
+      "path": "/audio/cambridge-ielts/20-test-3-part-1.m4a",
+      "sha256": "49e2591ecdc89ae2087a0f9dd9c33c9db3c901feecaa0c7b20beeea213a245a3",
+      "durationSeconds": 439.693061,
+      "sourceFiles": [
+        {
+          "name": "CAMBRIDGE IELTS 20 AUDIOS (@REALEXAMIELTS)/Windows/T3S1.m4a",
+          "sha256": "49e2591ecdc89ae2087a0f9dd9c33c9db3c901feecaa0c7b20beeea213a245a3",
+          "durationSeconds": 439.693061
+        }
+      ],
+      "playbackUrl": "/audio/cambridge-ielts/20-test-3-part-1.m4a?v=49e2591ecdc8",
+      "sourceArchive": 20,
+      "contentVerification": {
+        "method": "Full recording compared with every numbered question, option, map location and printed answer key in the supplied Academic paper",
+        "topic": "Furniture purchase",
+        "sourceSegmentsChecked": 1,
+        "verifiedQuestionNumbers": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "questionChecks": [
+          {
+            "number": 1,
+            "printedAnswer": "239 / two hundred thirty-nine / two hundred and thirty-nine",
+            "evidence": "Two hundred and thirty-nine"
+          },
+          {
+            "number": 2,
+            "printedAnswer": "modern",
+            "evidence": "Modern furniture"
+          },
+          {
+            "number": 3,
+            "printedAnswer": "lamp",
+            "evidence": "Lamp"
+          },
+          {
+            "number": 4,
+            "printedAnswer": "Aaron",
+            "evidence": "Aaron spelling"
+          },
+          {
+            "number": 5,
+            "printedAnswer": "damage",
+            "evidence": "Check for damage"
+          },
+          {
+            "number": 6,
+            "printedAnswer": "electronic",
+            "evidence": "Electronic payment"
+          },
+          {
+            "number": 7,
+            "printedAnswer": "insurance",
+            "evidence": "Insurance"
+          },
+          {
+            "number": 8,
+            "printedAnswer": "space",
+            "evidence": "Available space"
+          },
+          {
+            "number": 9,
+            "printedAnswer": "app",
+            "evidence": "App"
+          },
+          {
+            "number": 10,
+            "printedAnswer": "exchanges",
+            "evidence": "Exchanges"
+          }
+        ]
+      }
+    },
+    {
+      "paperId": "cambridge-20-test-3-listening",
+      "part": 2,
+      "path": "/audio/cambridge-ielts/20-test-3-part-2.m4a",
+      "sha256": "f2a34d130e8d215520409d0428ed68610f1409db8f321e9130e8501e8ea9542e",
+      "durationSeconds": 525.421134,
+      "sourceFiles": [
+        {
+          "name": "CAMBRIDGE IELTS 20 AUDIOS (@REALEXAMIELTS)/Windows/T3S2.m4a",
+          "sha256": "f2a34d130e8d215520409d0428ed68610f1409db8f321e9130e8501e8ea9542e",
+          "durationSeconds": 525.421134
+        }
+      ],
+      "playbackUrl": "/audio/cambridge-ielts/20-test-3-part-2.m4a?v=f2a34d130e8d",
+      "sourceArchive": 20,
+      "contentVerification": {
+        "method": "Full recording compared with every numbered question, option, map location and printed answer key in the supplied Academic paper",
+        "topic": "Bidcaster Archaeological Dig",
+        "sourceSegmentsChecked": 1,
+        "verifiedQuestionNumbers": [
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20
+        ],
+        "questionChecks": [
+          {
+            "number": 11,
+            "printedAnswer": "B",
+            "evidence": "National charity funds dig"
+          },
+          {
+            "number": 12,
+            "printedAnswer": "A",
+            "evidence": "Rain exposed a coin"
+          },
+          {
+            "number": 13,
+            "printedAnswer": "A",
+            "evidence": "Historical maps investigated"
+          },
+          {
+            "number": 14,
+            "printedAnswer": "C",
+            "evidence": "Jewellery still not found"
+          },
+          {
+            "number": 15,
+            "printedAnswer": "B",
+            "evidence": "Outlines of fields"
+          },
+          {
+            "number": 16,
+            "printedAnswer": "C",
+            "evidence": "Organise school visits"
+          },
+          {
+            "number": 17,
+            "printedAnswer": "B",
+            "evidence": "Bridge: straight ahead then right towards river, B"
+          },
+          {
+            "number": 18,
+            "printedAnswer": "A",
+            "evidence": "Rubbish pit: northwest next to castle walls, A"
+          },
+          {
+            "number": 19,
+            "printedAnswer": "G",
+            "evidence": "Meeting hall: large central structure next to current dig, G"
+          },
+          {
+            "number": 20,
+            "printedAnswer": "E",
+            "evidence": "Fish pond: right into trees before river, E"
+          }
+        ]
+      }
+    },
+    {
+      "paperId": "cambridge-20-test-3-listening",
+      "part": 3,
+      "path": "/audio/cambridge-ielts/20-test-3-part-3.m4a",
+      "sha256": "7656cedcf3694ff801b5710b12d9ffb5f1b2acf4b58c645880b34522611c3d16",
+      "durationSeconds": 446.566168,
+      "sourceFiles": [
+        {
+          "name": "CAMBRIDGE IELTS 20 AUDIOS (@REALEXAMIELTS)/Windows/T3S3.m4a",
+          "sha256": "7656cedcf3694ff801b5710b12d9ffb5f1b2acf4b58c645880b34522611c3d16",
+          "durationSeconds": 446.566168
+        }
+      ],
+      "playbackUrl": "/audio/cambridge-ielts/20-test-3-part-3.m4a?v=7656cedcf369",
+      "sourceArchive": 20,
+      "contentVerification": {
+        "method": "Full recording compared with every numbered question, option, map location and printed answer key in the supplied Academic paper",
+        "topic": "Theatre programmes",
+        "sourceSegmentsChecked": 1,
+        "verifiedQuestionNumbers": [
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30
+        ],
+        "questionChecks": [
+          {
+            "number": 21,
+            "printedAnswer": "B",
+            "evidence": "No other students chose programmes"
+          },
+          {
+            "number": 22,
+            "printedAnswer": "A",
+            "evidence": "Companies pay for theatre programmes"
+          },
+          {
+            "number": 23,
+            "printedAnswer": "C",
+            "evidence": "Cast information was contractual"
+          },
+          {
+            "number": 24,
+            "printedAnswer": "A",
+            "evidence": "Self-promotion"
+          },
+          {
+            "number": 25,
+            "printedAnswer": "C",
+            "evidence": "Audiences wanted more information"
+          },
+          {
+            "number": 26,
+            "printedAnswer": "B",
+            "evidence": "Programme unchanged for twenty-five years"
+          },
+          {
+            "number": 27,
+            "printedAnswer": "F",
+            "evidence": "Ruy Blas: artwork, F"
+          },
+          {
+            "number": 28,
+            "printedAnswer": "E",
+            "evidence": "Man of La Mancha: production insights, E"
+          },
+          {
+            "number": 29,
+            "printedAnswer": "B",
+            "evidence": "Jane Shore: first Australian printing press, B"
+          },
+          {
+            "number": 30,
+            "printedAnswer": "D",
+            "evidence": "Sailors Festival: digital collection, D"
+          }
+        ]
+      }
+    },
+    {
+      "paperId": "cambridge-20-test-3-listening",
+      "part": 4,
+      "path": "/audio/cambridge-ielts/20-test-3-part-4.m4a",
+      "sha256": "cb58ed31ccf190e7caa41e742b237c8fbb262db40db814a0e1402677969bbad5",
+      "durationSeconds": 512.998458,
+      "sourceFiles": [
+        {
+          "name": "CAMBRIDGE IELTS 20 AUDIOS (@REALEXAMIELTS)/Windows/T3S4.m4a",
+          "sha256": "cb58ed31ccf190e7caa41e742b237c8fbb262db40db814a0e1402677969bbad5",
+          "durationSeconds": 512.998458
+        }
+      ],
+      "playbackUrl": "/audio/cambridge-ielts/20-test-3-part-4.m4a?v=cb58ed31ccf1",
+      "sourceArchive": 20,
+      "contentVerification": {
+        "method": "Full recording compared with every numbered question, option, map location and printed answer key in the supplied Academic paper",
+        "topic": "Inclusive product design",
+        "sourceSegmentsChecked": 1,
+        "verifiedQuestionNumbers": [
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40
+        ],
+        "questionChecks": [
+          {
+            "number": 31,
+            "printedAnswer": "adaptation",
+            "evidence": "Adaptation"
+          },
+          {
+            "number": 32,
+            "printedAnswer": "cognitive",
+            "evidence": "Cognitive differences"
+          },
+          {
+            "number": 33,
+            "printedAnswer": "desks",
+            "evidence": "Desks"
+          },
+          {
+            "number": 34,
+            "printedAnswer": "taps",
+            "evidence": "Taps"
+          },
+          {
+            "number": 35,
+            "printedAnswer": "blue",
+            "evidence": "Blue"
+          },
+          {
+            "number": 36,
+            "printedAnswer": "voice",
+            "evidence": "Voice"
+          },
+          {
+            "number": 37,
+            "printedAnswer": "pregnant",
+            "evidence": "Pregnant users"
+          },
+          {
+            "number": 38,
+            "printedAnswer": "shoulders",
+            "evidence": "Shoulders"
+          },
+          {
+            "number": 39,
+            "printedAnswer": "police",
+            "evidence": "Police equipment"
+          },
+          {
+            "number": 40,
+            "printedAnswer": "temperature",
+            "evidence": "Temperature"
+          }
+        ]
+      }
+    },
+    {
+      "paperId": "cambridge-20-test-4-listening",
+      "part": 1,
+      "path": "/audio/cambridge-ielts/20-test-4-part-1.m4a",
+      "sha256": "da967d49985c292856fd0e94ee6b2062955afd70ca1846e74c8a64465d5e3e00",
+      "durationSeconds": 442.340136,
+      "sourceFiles": [
+        {
+          "name": "CAMBRIDGE IELTS 20 AUDIOS (@REALEXAMIELTS)/Windows/T4S1.m4a",
+          "sha256": "da967d49985c292856fd0e94ee6b2062955afd70ca1846e74c8a64465d5e3e00",
+          "durationSeconds": 442.340136
+        }
+      ],
+      "playbackUrl": "/audio/cambridge-ielts/20-test-4-part-1.m4a?v=da967d49985c",
+      "sourceArchive": 20,
+      "contentVerification": {
+        "method": "Full recording compared with every numbered question, option, map location and printed answer key in the supplied Academic paper",
+        "topic": "Holiday arrangements",
+        "sourceSegmentsChecked": 1,
+        "verifiedQuestionNumbers": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "questionChecks": [
+          {
+            "number": 1,
+            "printedAnswer": "Kings / King's",
+            "evidence": "Kings name"
+          },
+          {
+            "number": 2,
+            "printedAnswer": "125 / one hundred and twenty-five / one hundred twenty-five",
+            "evidence": "One hundred and twenty-five"
+          },
+          {
+            "number": 3,
+            "printedAnswer": "walking",
+            "evidence": "Walking"
+          },
+          {
+            "number": 4,
+            "printedAnswer": "boat",
+            "evidence": "Boat"
+          },
+          {
+            "number": 5,
+            "printedAnswer": "Tuesday",
+            "evidence": "Tuesday"
+          },
+          {
+            "number": 6,
+            "printedAnswer": "space",
+            "evidence": "Space"
+          },
+          {
+            "number": 7,
+            "printedAnswer": "vegetarian",
+            "evidence": "Vegetarian"
+          },
+          {
+            "number": 8,
+            "printedAnswer": "2.30 / two thirty",
+            "evidence": "Two thirty"
+          },
+          {
+            "number": 9,
+            "printedAnswer": "75 / seventy-five",
+            "evidence": "Seventy-five"
+          },
+          {
+            "number": 10,
+            "printedAnswer": "port",
+            "evidence": "Port"
+          }
+        ]
+      }
+    },
+    {
+      "paperId": "cambridge-20-test-4-listening",
+      "part": 2,
+      "path": "/audio/cambridge-ielts/20-test-4-part-2.m4a",
+      "sha256": "f333fe95f797d89515b1a3c5071a7e8a1732c9d54ecaa0610bd315938ca05593",
+      "durationSeconds": 508.493787,
+      "sourceFiles": [
+        {
+          "name": "CAMBRIDGE IELTS 20 AUDIOS (@REALEXAMIELTS)/Windows/T4S2.m4a",
+          "sha256": "f333fe95f797d89515b1a3c5071a7e8a1732c9d54ecaa0610bd315938ca05593",
+          "durationSeconds": 508.493787
+        }
+      ],
+      "playbackUrl": "/audio/cambridge-ielts/20-test-4-part-2.m4a?v=f333fe95f797",
+      "sourceArchive": 20,
+      "contentVerification": {
+        "method": "Full recording compared with every numbered question, option, map location and printed answer key in the supplied Academic paper",
+        "topic": "Stadium visit and football history",
+        "sourceSegmentsChecked": 1,
+        "verifiedQuestionNumbers": [
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20
+        ],
+        "questionChecks": [
+          {
+            "number": 11,
+            "printedAnswer": "B",
+            "evidence": "Drawing contest"
+          },
+          {
+            "number": 12,
+            "printedAnswer": "C",
+            "evidence": "Supervising children"
+          },
+          {
+            "number": 13,
+            "printedAnswer": "A",
+            "evidence": "New VIP facilities"
+          },
+          {
+            "number": 14,
+            "printedAnswer": "C",
+            "evidence": "Audio guide"
+          },
+          {
+            "number": 15,
+            "printedAnswer": "D",
+            "evidence": "1870: goalkeeper"
+          },
+          {
+            "number": 16,
+            "printedAnswer": "F",
+            "evidence": "1874: send-off and changing ends"
+          },
+          {
+            "number": 17,
+            "printedAnswer": "B",
+            "evidence": "1875: crossbar"
+          },
+          {
+            "number": 18,
+            "printedAnswer": "H",
+            "evidence": "1877: ninety-minute match"
+          },
+          {
+            "number": 19,
+            "printedAnswer": "C",
+            "evidence": "1878: floodlights"
+          },
+          {
+            "number": 20,
+            "printedAnswer": "G",
+            "evidence": "1880: admission fee"
+          }
+        ]
+      }
+    },
+    {
+      "paperId": "cambridge-20-test-4-listening",
+      "part": 3,
+      "path": "/audio/cambridge-ielts/20-test-4-part-3.m4a",
+      "sha256": "495f432cb198ef5f40851774f543fd63b908fdfa4d206946acf1018a4ec9b68f",
+      "durationSeconds": 472.735057,
+      "sourceFiles": [
+        {
+          "name": "CAMBRIDGE IELTS 20 AUDIOS (@REALEXAMIELTS)/Windows/T4S3.m4a",
+          "sha256": "495f432cb198ef5f40851774f543fd63b908fdfa4d206946acf1018a4ec9b68f",
+          "durationSeconds": 472.735057
+        }
+      ],
+      "playbackUrl": "/audio/cambridge-ielts/20-test-4-part-3.m4a?v=495f432cb198",
+      "sourceArchive": 20,
+      "contentVerification": {
+        "method": "Full recording compared with every numbered question, option, map location and printed answer key in the supplied Academic paper",
+        "topic": "Handwriting research",
+        "sourceSegmentsChecked": 1,
+        "verifiedQuestionNumbers": [
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30
+        ],
+        "questionChecks": [
+          {
+            "number": 21,
+            "printedAnswer": "C",
+            "evidence": "Concentration"
+          },
+          {
+            "number": 22,
+            "printedAnswer": "E",
+            "evidence": "Spatial awareness"
+          },
+          {
+            "number": 23,
+            "printedAnswer": "A",
+            "evidence": "Spacing on grid paper"
+          },
+          {
+            "number": 24,
+            "printedAnswer": "C",
+            "evidence": "Pressure on pen"
+          },
+          {
+            "number": 25,
+            "printedAnswer": "C",
+            "evidence": "Laptops reduce frustration"
+          },
+          {
+            "number": 26,
+            "printedAnswer": "A",
+            "evidence": "Cursive difficult for learners with learning difficulties"
+          },
+          {
+            "number": 27,
+            "printedAnswer": "A",
+            "evidence": "Legibility affects marks"
+          },
+          {
+            "number": 28,
+            "printedAnswer": "B",
+            "evidence": "Handwriting will continue"
+          },
+          {
+            "number": 29,
+            "printedAnswer": "B",
+            "evidence": "Punctuation and spelling"
+          },
+          {
+            "number": 30,
+            "printedAnswer": "C",
+            "evidence": "Handwriting habit lost"
+          }
+        ]
+      }
+    },
+    {
+      "paperId": "cambridge-20-test-4-listening",
+      "part": 4,
+      "path": "/audio/cambridge-ielts/20-test-4-part-4.m4a",
+      "sha256": "8877fdee365226125807d6a4f6226465d92afd87cb2c1b3164bc367bf564938f",
+      "durationSeconds": 482.742857,
+      "sourceFiles": [
+        {
+          "name": "CAMBRIDGE IELTS 20 AUDIOS (@REALEXAMIELTS)/Windows/T4S4.m4a",
+          "sha256": "8877fdee365226125807d6a4f6226465d92afd87cb2c1b3164bc367bf564938f",
+          "durationSeconds": 482.742857
+        }
+      ],
+      "playbackUrl": "/audio/cambridge-ielts/20-test-4-part-4.m4a?v=8877fdee3652",
+      "sourceArchive": 20,
+      "contentVerification": {
+        "method": "Full recording compared with every numbered question, option, map location and printed answer key in the supplied Academic paper",
+        "topic": "Protecting birds",
+        "sourceSegmentsChecked": 1,
+        "verifiedQuestionNumbers": [
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40
+        ],
+        "questionChecks": [
+          {
+            "number": 31,
+            "printedAnswer": "rats",
+            "evidence": "Rats"
+          },
+          {
+            "number": 32,
+            "printedAnswer": "snakes",
+            "evidence": "Snakes"
+          },
+          {
+            "number": 33,
+            "printedAnswer": "tourism",
+            "evidence": "Tourism"
+          },
+          {
+            "number": 34,
+            "printedAnswer": "traffic",
+            "evidence": "Traffic"
+          },
+          {
+            "number": 35,
+            "printedAnswer": "rain",
+            "evidence": "Rain"
+          },
+          {
+            "number": 36,
+            "printedAnswer": "poison",
+            "evidence": "Poison"
+          },
+          {
+            "number": 37,
+            "printedAnswer": "building",
+            "evidence": "Building"
+          },
+          {
+            "number": 38,
+            "printedAnswer": "dog",
+            "evidence": "Dog"
+          },
+          {
+            "number": 39,
+            "printedAnswer": "noise",
+            "evidence": "Noise"
+          },
+          {
+            "number": 40,
+            "printedAnswer": "combination",
+            "evidence": "Combination of measures"
+          }
+        ]
+      }
     }
   ],
   "audioArchives": [
@@ -1850,6 +4623,11 @@
       "book": 18,
       "filename": "剑18 test 1-4.zip",
       "sha256": "8e8dc185ec2092bc46da10ef39f7eb346030bf322e524f9ef5b2f9281e102d47"
+    },
+    {
+      "book": 20,
+      "filename": "CAMBRIDGE IELTS 20 AUDIOS (@REALEXAMIELTS).zip",
+      "sha256": "b16f4cdb00511c6c76a606b9de1d684b565d24f7fb27cdd3a26b6fbf412c74ad"
     }
   ]
 }

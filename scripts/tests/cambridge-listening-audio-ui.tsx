@@ -16,7 +16,7 @@ export async function run() {
   const catalog = getIeltsVisibleFullTestCatalog('listening')
   const delay = (ms: number) => act(async () => { await new Promise(resolve => setTimeout(resolve, ms)) })
   try {
-    for (const book of [11, 13, 14, 15, 16, 17, 18, 19, 20, 21]) for (let ordinal = 1; ordinal <= 4; ordinal++) {
+    for (const book of [11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21]) for (let ordinal = 1; ordinal <= 4; ordinal++) {
       localStorage.clear()
       const id = `cambridge-${book}-test-${ordinal}-listening`
       const source = findCambridgeIeltsSource(id)!
@@ -25,7 +25,10 @@ export async function run() {
       assert.equal(isAvailableIeltsTrackTest('listening', id), true)
       assert.equal(catalog.find(entry => entry.testId === id)?.index, (book - 11) * 4 + ordinal)
       assert.equal(test.sections.length, 4)
-      assert.equal(test.continuousAudioUrl, undefined, 'Practice must retain access to each complete part')
+      const existingContinuous = book === 12 && ordinal === 2
+      if (existingContinuous) assert.equal(test.continuousAudioUrl, '/audio/cambridge-ielts/12-test-2.mp3', 'Retain the existing verified Test 6 recording')
+      else assert.equal(test.continuousAudioUrl, undefined, 'Practice must retain access to each complete part')
+      const tracks = existingContinuous ? [test.continuousAudioUrl!] : test.sections.map(section => section.audioUrl!)
       const results: unknown[] = []
       const root = createRoot(container)
       try {
@@ -34,17 +37,17 @@ export async function run() {
         const play = [...container.querySelectorAll('button')].find(button => button.textContent?.trim() === 'Play')
         assert.ok(play, `${id}: audio start control`)
         await act(async () => play.click())
-        for (let part = 1; part <= 4; part++) {
+        for (const [index, expected] of tracks.entries()) {
+          const part = index + 1
           const audio = container.querySelector('audio')!
-          const expected = test.sections[part - 1].audioUrl!
           const url = new URL(expected, 'https://ivygoo.com')
           const extension = [14, 20].includes(book) ? 'm4a' : 'mp3'
-          assert.equal(url.pathname, `/audio/cambridge-ielts/${book}-test-${ordinal}-part-${part}.${extension}`)
-          assert.match(url.searchParams.get('v') ?? '', /^[a-f0-9]{12}$/)
+          assert.equal(url.pathname, existingContinuous ? '/audio/cambridge-ielts/12-test-2.mp3' : `/audio/cambridge-ielts/${book}-test-${ordinal}-part-${part}.${extension}`)
+          if (!existingContinuous) assert.match(url.searchParams.get('v') ?? '', /^[a-f0-9]{12}$/)
           assert.equal(audio.getAttribute('src'), expected)
           assert.equal(container.querySelector('.listening-review-countdown'), null)
           await act(async () => audio.dispatchEvent(new window.Event('ended')))
-          if (part < 4) assert.equal(container.querySelector('.listening-review-countdown'), null, `${id}: an earlier part must not start the countdown`)
+          if (part < tracks.length) assert.equal(container.querySelector('.listening-review-countdown'), null, `${id}: an earlier part must not start the countdown`)
         }
         assert.equal(container.querySelector('[role="timer"]')?.textContent, '02:00')
         assert.equal(results.length, 0, 'The last part starts answer review before submission')
@@ -52,10 +55,10 @@ export async function run() {
         await act(async () => root.unmount())
       }
     }
-    for (const ordinal of [1, 3, 4]) assert.equal(isAvailableIeltsTrackTest('listening', `cambridge-12-test-${ordinal}-listening`), false, 'Unprovided recordings remain unavailable')
+    assert.equal(catalog.filter(entry => entry.cambridge && isAvailableIeltsTrackTest('listening', entry.testId)).length, 44, 'Every Cambridge Listening paper now has matching audio')
     const corrected = findCambridgeIeltsTest('cambridge-14-test-2-listening')!.sections[3]
     assert.ok(corrected.duration! > 510 && corrected.duration! < 516, 'The weather lecture must end before the appended next test')
-    console.log('PASS: Cambridge 11/13–21 forty real papers, original catalog order, 160 MP3/M4A recordings, automatic playlist progression and final-track-only 2-minute review')
+    console.log('PASS: all 44 Cambridge 11–21 Listening papers, original catalog order, 172 MP3/M4A parts and retained continuous Test 6, automatic playlist progression and final-track-only 2-minute review')
   } finally {
     globalThis.fetch = fetchBefore
   }

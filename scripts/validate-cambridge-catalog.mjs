@@ -168,11 +168,11 @@ for (const media of sources.media) {
       expectedDuration = endSeconds - startSeconds
     }
     assert.ok(Math.abs(expectedDuration - media.durationSeconds) < 0.15, `${media.path}: source duration mismatch`)
-    if (source.book === 20) {
+    if (source.book === 20 || media.contentVerification.verifiedQuestionNumbers) {
       const numbers = Array.from({ length: 10 }, (_, i) => (media.part - 1) * 10 + i + 1)
-      assert.deepEqual(media.contentVerification.verifiedQuestionNumbers, numbers, `${media.path}: Cambridge 20 requires comparison of every question`)
+      assert.deepEqual(media.contentVerification.verifiedQuestionNumbers, numbers, `${media.path}: complete content verification requires every question`)
       assert.deepEqual(media.contentVerification.questionChecks?.map(check => check.number), numbers)
-      const printed = printedKeys[`20-${source.test}-listening`].answers
+      const printed = printedKeys[`${source.book}-${source.test}-listening`].answers
       for (const check of media.contentVerification.questionChecks) {
         assert.equal(check.printedAnswer, printed[check.number - 1], `${media.path}: verification refers to another answer key`)
         assert.ok(check.evidence?.trim(), `${media.path} Q${check.number}: missing spoken-content evidence`)

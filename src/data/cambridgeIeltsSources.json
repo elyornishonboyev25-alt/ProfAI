@@ -86,7 +86,7 @@
   },
   "panels": 455,
   "readyReading": 44,
-  "readyListening": 41,
+  "readyListening": 44,
   "audioResearch": {
     "officialHelp": "https://cambridgeonehelp.cambridge.org/hc/en-gb/articles/31224501171986-Where-do-I-find-my-student-resources",
     "retiredResources": "https://www.cambridge.org/az/cambridgelms/student-parent"
@@ -97,7 +97,33 @@
       "path": "/audio/cambridge-ielts/12-test-2.mp3",
       "sha256": "a7ffb25f004ebcd0d8f2d72d4ec79773a98cc0c78e15bd8556ba2c7e380a2ef6",
       "durationSeconds": 2028.054059,
-      "existingSourceTestId": "ielts-listening-33"
+      "existingSourceTestId": "ielts-listening-33",
+      "additionalSuppliedRecordingsVerification": {
+        "printedTest": 6,
+        "method": "All four supplied part recordings match the existing Kenton festival, Munich theatres, Scandinavian studies and workplace conflict paper. Retain the verified continuous recording and its archived replacement identity; no duplicate paper or audio copies added.",
+        "sourceFiles": [
+          {
+            "name": "Test 6 Section 1.mp3",
+            "sha256": "fe401e58b9d9834cc4898a26c4ca8c7b5cb444ff99e54c280d4aad481d4ce4a2",
+            "durationSeconds": 540.878367
+          },
+          {
+            "name": "Test 6 Section 2.mp3",
+            "sha256": "47d8d55b71b73699cf05a00bbe731ed44a3c3cf95d928bb2d76fcba704e39a3c",
+            "durationSeconds": 469.302857
+          },
+          {
+            "name": "Test 6 Section 3.mp3",
+            "sha256": "0f738e7fcb495df4b815356343c1e936e3e2c348659d89359999426318894f50",
+            "durationSeconds": 430.641633
+          },
+          {
+            "name": "Test 6 Section 4.mp3",
+            "sha256": "d755624b365289ab23940bea9e6407937917a23f9e91efade4b24e4095519b01",
+            "durationSeconds": 517.002449
+          }
+        ]
+      }
     },
     {
       "paperId": "cambridge-19-test-1-listening",
@@ -4593,6 +4619,1050 @@
             "number": 40,
             "printedAnswer": "combination",
             "evidence": "Combination of measures"
+          }
+        ]
+      }
+    },
+    {
+      "paperId": "cambridge-12-test-1-listening",
+      "part": 1,
+      "path": "/audio/cambridge-ielts/12-test-1-part-1.mp3",
+      "sha256": "5f85abf06193280a4ac73ba0687638bbdadd0c842e4b5fbaa4fc2692f3407aef",
+      "durationSeconds": 500.440816,
+      "sourceBook": 12,
+      "sourceKind": "supplied-files",
+      "sourceFiles": [
+        {
+          "name": "Test 5 Section 1.mp3",
+          "sha256": "5f85abf06193280a4ac73ba0687638bbdadd0c842e4b5fbaa4fc2692f3407aef",
+          "durationSeconds": 500.440816
+        }
+      ],
+      "playbackUrl": "/audio/cambridge-ielts/12-test-1-part-1.mp3?v=5f85abf06193",
+      "contentVerification": {
+        "method": "Full supplied recording compared with every numbered question, choice, map location and printed answer key in the Cambridge 12 Academic paper",
+        "topic": "Family excursions",
+        "sourceSegmentsChecked": 1,
+        "printedTest": 5,
+        "verifiedQuestionNumbers": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "questionChecks": [
+          {
+            "number": 1,
+            "printedAnswer": "mountains",
+            "evidence": "nd don t forget to take pictures of the mountains they re all around you when you re on the boat and the"
+          },
+          {
+            "number": 2,
+            "printedAnswer": "horse",
+            "evidence": "o a 40 minute trek around the farm on a horse if he wants do you think he d manage it he hasn t done"
+          },
+          {
+            "number": 3,
+            "printedAnswer": "garden(s)",
+            "evidence": "and so on there are some very beautiful gardens along the side of the lake which also belonged to the "
+          },
+          {
+            "number": 4,
+            "printedAnswer": "lunch",
+            "evidence": "ell that all sounds good and can we get lunch there you can and it s very good though it s not inclu"
+          },
+          {
+            "number": 5,
+            "printedAnswer": "map",
+            "evidence": "scenery is wonderful they ll give you a map when you get your ticket for the cruise there s no ext"
+          },
+          {
+            "number": 6,
+            "printedAnswer": "experience",
+            "evidence": "d it needs someone who s got a bit more experience hmm well my daughter loves cycling and so do i maybe t"
+          },
+          {
+            "number": 7,
+            "printedAnswer": "Ratchesons",
+            "evidence": "Ratchesons is spelled R A T C H E S O N S"
+          },
+          {
+            "number": 8,
+            "printedAnswer": "helmet",
+            "evidence": " be a problem and i assume i can rent a helmet from the bike place sure you should definitely get tha"
+          },
+          {
+            "number": 9,
+            "printedAnswer": "shops",
+            "evidence": "ause it s very remote you won t see any shops around there or anywhere to stay so you need to get ba"
+          },
+          {
+            "number": 10,
+            "printedAnswer": "267",
+            "evidence": " your daughter was then i m afraid it s 267 because she has to pay the adult fare which is 75 inst"
+          }
+        ]
+      }
+    },
+    {
+      "paperId": "cambridge-12-test-1-listening",
+      "part": 2,
+      "path": "/audio/cambridge-ielts/12-test-1-part-2.mp3",
+      "sha256": "797d5797ef3e3a6e55e96a0a387efbd509f7b811dbf6cfc4df3bef3133c7bad4",
+      "durationSeconds": 408.202449,
+      "sourceBook": 12,
+      "sourceKind": "supplied-files",
+      "sourceFiles": [
+        {
+          "name": "Test 5 Section 2.mp3",
+          "sha256": "797d5797ef3e3a6e55e96a0a387efbd509f7b811dbf6cfc4df3bef3133c7bad4",
+          "durationSeconds": 408.202449
+        }
+      ],
+      "playbackUrl": "/audio/cambridge-ielts/12-test-1-part-2.mp3?v=797d5797ef3e",
+      "contentVerification": {
+        "method": "Full supplied recording compared with every numbered question, choice, map location and printed answer key in the Cambridge 12 Academic paper",
+        "topic": "Talk to new kitchen assistants",
+        "sourceSegmentsChecked": 1,
+        "printedTest": 5,
+        "verifiedQuestionNumbers": [
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20
+        ],
+        "questionChecks": [
+          {
+            "number": 11,
+            "printedAnswer": "A",
+            "evidence": "Variety of tasks prevents boredom"
+          },
+          {
+            "number": 12,
+            "printedAnswer": "A",
+            "evidence": "Rings and bracelets must be removed"
+          },
+          {
+            "number": 13,
+            "printedAnswer": "C",
+            "evidence": "Restaurant almost fully booked"
+          },
+          {
+            "number": 14,
+            "printedAnswer": "C",
+            "evidence": "Under-eighteens cannot use meat slicer"
+          },
+          {
+            "number": 15,
+            "printedAnswer": "A",
+            "evidence": "Orders must be followed immediately"
+          },
+          {
+            "number": 16,
+            "printedAnswer": "E",
+            "evidence": "Lifting and carrying all day is physically demanding"
+          },
+          {
+            "number": 17,
+            "printedAnswer": "F",
+            "evidence": "Joy Parkins organises work timetables"
+          },
+          {
+            "number": 18,
+            "printedAnswer": "C",
+            "evidence": "David Field gives first aid"
+          },
+          {
+            "number": 19,
+            "printedAnswer": "D",
+            "evidence": "Dexter Wills records breakages"
+          },
+          {
+            "number": 20,
+            "printedAnswer": "B",
+            "evidence": "Mike Smith manages food stocks"
+          }
+        ]
+      }
+    },
+    {
+      "paperId": "cambridge-12-test-1-listening",
+      "part": 3,
+      "path": "/audio/cambridge-ielts/12-test-1-part-3.mp3",
+      "sha256": "4adfdaaf998eba99914ae6d1516ab2d4f571e6410ef430821c3d5811f88dda37",
+      "durationSeconds": 398.040816,
+      "sourceBook": 12,
+      "sourceKind": "supplied-files",
+      "sourceFiles": [
+        {
+          "name": "Test 5 Section 3.mp3",
+          "sha256": "4adfdaaf998eba99914ae6d1516ab2d4f571e6410ef430821c3d5811f88dda37",
+          "durationSeconds": 398.040816
+        }
+      ],
+      "playbackUrl": "/audio/cambridge-ielts/12-test-1-part-3.mp3?v=4adfdaaf998e",
+      "contentVerification": {
+        "method": "Full supplied recording compared with every numbered question, choice, map location and printed answer key in the Cambridge 12 Academic paper",
+        "topic": "Paper on Public Libraries",
+        "sourceSegmentsChecked": 1,
+        "printedTest": 5,
+        "verifiedQuestionNumbers": [
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30
+        ],
+        "questionChecks": [
+          {
+            "number": 21,
+            "printedAnswer": "B",
+            "evidence": "Library changes reflect society"
+          },
+          {
+            "number": 22,
+            "printedAnswer": "C",
+            "evidence": "Free digitalised books are out of copyright and old"
+          },
+          {
+            "number": 23,
+            "printedAnswer": "C",
+            "evidence": "Stewart fears books will disappear"
+          },
+          {
+            "number": 24,
+            "printedAnswer": "budget",
+            "evidence": "ind out whether the library has its own budget or if that s controlled by the local council and what "
+          },
+          {
+            "number": 25,
+            "printedAnswer": "employment",
+            "evidence": "ngs like how the library is affected by employment laws i suppose there are rules about working hours fac"
+          },
+          {
+            "number": 26,
+            "printedAnswer": "safety",
+            "evidence": "s does the library take to ensure their safety they d need floor coverings that aren t slippery an em"
+          },
+          {
+            "number": 27,
+            "printedAnswer": "insurance",
+            "evidence": "ing there s the question of the kind of insurance the library needs to have in case anyone gets injured "
+          },
+          {
+            "number": 28,
+            "printedAnswer": "diary",
+            "evidence": "k years well next to it they ve got the diary of a well known politician from the late 19th century "
+          },
+          {
+            "number": 29,
+            "printedAnswer": "database",
+            "evidence": "orts clubs well i wonder if they keep a database or whether they just look online right i quite fancy f"
+          },
+          {
+            "number": 30,
+            "printedAnswer": "museum",
+            "evidence": " to the public and one that s part of a museum for example they must be very different hmm then somet"
+          }
+        ]
+      }
+    },
+    {
+      "paperId": "cambridge-12-test-1-listening",
+      "part": 4,
+      "path": "/audio/cambridge-ielts/12-test-1-part-4.mp3",
+      "sha256": "6813dc4d3951a5ffe5c521dfac132343b5024d5cdb50dfd4eb423ebaec0d745f",
+      "durationSeconds": 528.052245,
+      "sourceBook": 12,
+      "sourceKind": "supplied-files",
+      "sourceFiles": [
+        {
+          "name": "Test 5 Section 4.mp3",
+          "sha256": "6813dc4d3951a5ffe5c521dfac132343b5024d5cdb50dfd4eb423ebaec0d745f",
+          "durationSeconds": 528.052245
+        }
+      ],
+      "playbackUrl": "/audio/cambridge-ielts/12-test-1-part-4.mp3?v=6813dc4d3951",
+      "contentVerification": {
+        "method": "Full supplied recording compared with every numbered question, choice, map location and printed answer key in the Cambridge 12 Academic paper",
+        "topic": "Four business values",
+        "sourceSegmentsChecked": 1,
+        "printedTest": 5,
+        "verifiedQuestionNumbers": [
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40
+        ],
+        "questionChecks": [
+          {
+            "number": 31,
+            "printedAnswer": "damage",
+            "evidence": "pen as a result they can actually cause damage which is not at all the intention leaders generally tr"
+          },
+          {
+            "number": 32,
+            "printedAnswer": "side effects",
+            "evidence": " without understanding and managing the side effects that arise the values can easily get in the way of wha"
+          },
+          {
+            "number": 33,
+            "printedAnswer": "bridge",
+            "evidence": " put into groups and had to construct a bridge across a stream using building blocks that we were giv"
+          },
+          {
+            "number": 34,
+            "printedAnswer": "confusion",
+            "evidence": "ilding the structure and descended into confusion with everyone getting in each other s way our team lea"
+          },
+          {
+            "number": 35,
+            "printedAnswer": "smartphone",
+            "evidence": "on cause of poor sales in the case of a smartphone that a certain company launched one director wanted to"
+          },
+          {
+            "number": 36,
+            "printedAnswer": "resources",
+            "evidence": "operly targeted otherwise it wastes the resources that companies value most time and energy and that s b"
+          },
+          {
+            "number": 37,
+            "printedAnswer": "unnecessary/not necessary",
+            "evidence": "rational determination not to carry out unnecessary tasks it doesn t mean trying to avoid work altogether "
+          },
+          {
+            "number": 38,
+            "printedAnswer": "chocolate bar",
+            "evidence": "Chocolate bar advertising campaign remembered without product recognition"
+          },
+          {
+            "number": 39,
+            "printedAnswer": "problem",
+            "evidence": "instead of throwing more man hours at a problem the clever and lazy group looks for a more effective s"
+          },
+          {
+            "number": 40,
+            "printedAnswer": "market share",
+            "evidence": " that the pioneers commanded an average market share of 29 while the followers achieved less than half that"
+          }
+        ]
+      }
+    },
+    {
+      "paperId": "cambridge-12-test-3-listening",
+      "part": 1,
+      "path": "/audio/cambridge-ielts/12-test-3-part-1.mp3",
+      "sha256": "0c00318f314d80f20ea466824d2883b91241f3e86b10c00eb8c416132e3e612d",
+      "durationSeconds": 546.938776,
+      "sourceBook": 12,
+      "sourceKind": "supplied-files",
+      "sourceFiles": [
+        {
+          "name": "12test7s1.mp3",
+          "sha256": "0c00318f314d80f20ea466824d2883b91241f3e86b10c00eb8c416132e3e612d",
+          "durationSeconds": 546.938776
+        }
+      ],
+      "playbackUrl": "/audio/cambridge-ielts/12-test-3-part-1.mp3?v=0c00318f314d",
+      "contentVerification": {
+        "method": "Full supplied recording compared with every numbered question, choice, map location and printed answer key in the Cambridge 12 Academic paper",
+        "topic": "Public library",
+        "sourceSegmentsChecked": 1,
+        "printedTest": 7,
+        "verifiedQuestionNumbers": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "questionChecks": [
+          {
+            "number": 1,
+            "printedAnswer": "travel/travel(l)ing",
+            "evidence": "arger section of the library devoted to travel books now so you should come and have a look i can t r"
+          },
+          {
+            "number": 2,
+            "printedAnswer": "history",
+            "evidence": "ow carol s organising a project for the history class she teaches at school it s about life in the tow"
+          },
+          {
+            "number": 3,
+            "printedAnswer": "study",
+            "evidence": "but at other times people can use it to study i might use that it s hard to find anywhere quiet at h"
+          },
+          {
+            "number": 4,
+            "printedAnswer": "teenagers",
+            "evidence": "ection of fiction written specially for teenagers but they might be a bit young for that yes they would "
+          },
+          {
+            "number": 5,
+            "printedAnswer": "kitchen",
+            "evidence": "nts with stuff that everyone has in the kitchen sugar and flour and so on they might be interested yes"
+          },
+          {
+            "number": 6,
+            "printedAnswer": "crime",
+            "evidence": " the mouse and she based the story on a crime that actually took place here years ago right we re no"
+          },
+          {
+            "number": 7,
+            "printedAnswer": "appointment/booking",
+            "evidence": "day mornings they don t need to make an appointment or anything they just turn up well my mother might be "
+          },
+          {
+            "number": 8,
+            "printedAnswer": "sugar",
+            "evidence": " to come along and measure the level of sugar in your blood and they check cholesterol levels at the"
+          },
+          {
+            "number": 9,
+            "printedAnswer": "stamps",
+            "evidence": "all charts and greetings cards and also stamps so you can post the cards straight away which is reall"
+          },
+          {
+            "number": 10,
+            "printedAnswer": "parking",
+            "evidence": "thing i ll be bringing the car is there parking available yes and it s free in the evening and at week"
+          }
+        ]
+      }
+    },
+    {
+      "paperId": "cambridge-12-test-3-listening",
+      "part": 2,
+      "path": "/audio/cambridge-ielts/12-test-3-part-2.mp3",
+      "sha256": "5f52b564b4668f44ca1ee6a5f0a1b002554fb3b32f557c909a77b3e44556ece2",
+      "durationSeconds": 435.186939,
+      "sourceBook": 12,
+      "sourceKind": "supplied-files",
+      "sourceFiles": [
+        {
+          "name": "Test 7 Section 2.mp3",
+          "sha256": "5f52b564b4668f44ca1ee6a5f0a1b002554fb3b32f557c909a77b3e44556ece2",
+          "durationSeconds": 435.186939
+        }
+      ],
+      "playbackUrl": "/audio/cambridge-ielts/12-test-3-part-2.mp3?v=5f52b564b466",
+      "contentVerification": {
+        "method": "Full supplied recording compared with every numbered question, choice, map location and printed answer key in the Cambridge 12 Academic paper",
+        "topic": "BC Travel activity holidays",
+        "sourceSegmentsChecked": 1,
+        "printedTest": 7,
+        "verifiedQuestionNumbers": [
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20
+        ],
+        "questionChecks": [
+          {
+            "number": 11,
+            "printedAnswer": "D",
+            "evidence": "Bookings increasing for ages fifty-five to sixty-four"
+          },
+          {
+            "number": 12,
+            "printedAnswer": "E",
+            "evidence": "Bookings increasing for over sixty-fives"
+          },
+          {
+            "number": 13,
+            "printedAnswer": "A",
+            "evidence": "Clients make lasting friendships"
+          },
+          {
+            "number": 14,
+            "printedAnswer": "C",
+            "evidence": "Clients learn local customs"
+          },
+          {
+            "number": 15,
+            "printedAnswer": "C",
+            "evidence": "Five additional painting teachers"
+          },
+          {
+            "number": 16,
+            "printedAnswer": "B",
+            "evidence": "Cooking recipes from many countries"
+          },
+          {
+            "number": 17,
+            "printedAnswer": "A",
+            "evidence": "Small photography groups receive one-to-one tuition"
+          },
+          {
+            "number": 18,
+            "printedAnswer": "stress",
+            "evidence": "ind that they end up losing much of the stress they ve built up in their daily lives in greece we hav"
+          },
+          {
+            "number": 19,
+            "printedAnswer": "weight",
+            "evidence": "ts who want to do something about their weight this has all the features you d expect like a personal"
+          },
+          {
+            "number": 20,
+            "printedAnswer": "families",
+            "evidence": "r one which is tailored to the needs of families which is particularly popular okay so that s about all"
+          }
+        ]
+      }
+    },
+    {
+      "paperId": "cambridge-12-test-3-listening",
+      "part": 3,
+      "path": "/audio/cambridge-ielts/12-test-3-part-3.mp3",
+      "sha256": "74cf2bb4e2088edff2dd98a313150b6290fb99e56a29a7165d35babd2782cefc",
+      "durationSeconds": 509.557551,
+      "sourceBook": 12,
+      "sourceKind": "supplied-files",
+      "sourceFiles": [
+        {
+          "name": "Test 7 Section 3.mp3",
+          "sha256": "74cf2bb4e2088edff2dd98a313150b6290fb99e56a29a7165d35babd2782cefc",
+          "durationSeconds": 509.557551
+        }
+      ],
+      "playbackUrl": "/audio/cambridge-ielts/12-test-3-part-3.mp3?v=74cf2bb4e208",
+      "contentVerification": {
+        "method": "Full supplied recording compared with every numbered question, choice, map location and printed answer key in the Cambridge 12 Academic paper",
+        "topic": "Horton Castle tourism case study",
+        "sourceSegmentsChecked": 1,
+        "printedTest": 7,
+        "verifiedQuestionNumbers": [
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30
+        ],
+        "questionChecks": [
+          {
+            "number": 21,
+            "printedAnswer": "C",
+            "evidence": "Record article sources"
+          },
+          {
+            "number": 22,
+            "printedAnswer": "E",
+            "evidence": "Interview site employees"
+          },
+          {
+            "number": 23,
+            "printedAnswer": "H",
+            "evidence": "Contact city officials"
+          },
+          {
+            "number": 24,
+            "printedAnswer": "B",
+            "evidence": "Check permission to use interviewee names"
+          },
+          {
+            "number": 25,
+            "printedAnswer": "A",
+            "evidence": "Identify trends and patterns"
+          },
+          {
+            "number": 26,
+            "printedAnswer": "F",
+            "evidence": "End with reader questions, not proposed solutions"
+          },
+          {
+            "number": 27,
+            "printedAnswer": "A",
+            "evidence": "Castle website publicity dry and boring"
+          },
+          {
+            "number": 28,
+            "printedAnswer": "C",
+            "evidence": "Visitor centre requires difficult planning permission"
+          },
+          {
+            "number": 29,
+            "printedAnswer": "B",
+            "evidence": "Working-age residents leave for jobs elsewhere"
+          },
+          {
+            "number": 30,
+            "printedAnswer": "B",
+            "evidence": "Visitors should stay on marked paths"
+          }
+        ]
+      }
+    },
+    {
+      "paperId": "cambridge-12-test-3-listening",
+      "part": 4,
+      "path": "/audio/cambridge-ielts/12-test-3-part-4.mp3",
+      "sha256": "4eaf1eab0c562e1aa085b581dad662c85ec39e0afecbbd2c9c2099f5bcb4ae44",
+      "durationSeconds": 490.88,
+      "sourceBook": 12,
+      "sourceKind": "supplied-files",
+      "sourceFiles": [
+        {
+          "name": "Test 7 Section 4.mp3",
+          "sha256": "4eaf1eab0c562e1aa085b581dad662c85ec39e0afecbbd2c9c2099f5bcb4ae44",
+          "durationSeconds": 490.88
+        }
+      ],
+      "playbackUrl": "/audio/cambridge-ielts/12-test-3-part-4.mp3?v=4eaf1eab0c56",
+      "contentVerification": {
+        "method": "Full supplied recording compared with every numbered question, choice, map location and printed answer key in the Cambridge 12 Academic paper",
+        "topic": "Environmental change and birds",
+        "sourceSegmentsChecked": 1,
+        "printedTest": 7,
+        "verifiedQuestionNumbers": [
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40
+        ],
+        "questionChecks": [
+          {
+            "number": 31,
+            "printedAnswer": "insects",
+            "evidence": "l quite recently is that those that eat insects can also be affected so a woman called claire varian r"
+          },
+          {
+            "number": 32,
+            "printedAnswer": "behaviour/behavior",
+            "evidence": "effects and these may be to do with the behavior of the birds or with the effect of mercury on the way "
+          },
+          {
+            "number": 33,
+            "printedAnswer": "father",
+            "evidence": " listening to the songs produced by its father rather than by any other bird and varian ramos has alr"
+          },
+          {
+            "number": 34,
+            "printedAnswer": "complex/complicated",
+            "evidence": "y then the songs they produce aren t as complex as those produced by other birds so quite low level ex"
+          },
+          {
+            "number": 35,
+            "printedAnswer": "reproduction/breeding",
+            "evidence": "s and so it can affect their chances of reproduction now the way she s carrying out this research is worth "
+          },
+          {
+            "number": 36,
+            "printedAnswer": "control",
+            "evidence": "experimenter has a much higher level of control and that means they can be more confident about their "
+          },
+          {
+            "number": 37,
+            "printedAnswer": "duck(s)",
+            "evidence": " sites for example it s been found that ducks who d been feeding at a contaminated site were later s"
+          },
+          {
+            "number": 38,
+            "printedAnswer": "language",
+            "evidence": "elopmental delays in the acquisition of language and in fact this process is very similar in the brain "
+          },
+          {
+            "number": 39,
+            "printedAnswer": "food",
+            "evidence": " an unborn child can be affected if the food eaten by its mother contains high levels of mercury an"
+          },
+          {
+            "number": 40,
+            "printedAnswer": "cost(s)/price(s)/bill(s)",
+            "evidence": "ns of dollars to implement and increase costs for everyone some argue that s too much to pay to prot"
+          }
+        ]
+      }
+    },
+    {
+      "paperId": "cambridge-12-test-4-listening",
+      "part": 1,
+      "path": "/audio/cambridge-ielts/12-test-4-part-1.mp3",
+      "sha256": "0f77794375774c1342a893d7c503d5e3c8204d383807d9035618236e4eacf582",
+      "durationSeconds": 478.471837,
+      "sourceBook": 12,
+      "sourceKind": "supplied-files",
+      "sourceFiles": [
+        {
+          "name": "Test 8 Section 1.mp3",
+          "sha256": "0f77794375774c1342a893d7c503d5e3c8204d383807d9035618236e4eacf582",
+          "durationSeconds": 478.471837
+        }
+      ],
+      "playbackUrl": "/audio/cambridge-ielts/12-test-4-part-1.mp3?v=0f7779437577",
+      "contentVerification": {
+        "method": "Full supplied recording compared with every numbered question, choice, map location and printed answer key in the Cambridge 12 Academic paper",
+        "topic": "Cycle tour leader application",
+        "sourceSegmentsChecked": 1,
+        "printedTest": 8,
+        "verifiedQuestionNumbers": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "questionChecks": [
+          {
+            "number": 1,
+            "printedAnswer": "temporary",
+            "evidence": "looking for a permanent job margaret no temporary i ve got a permanent job starting in a few months time"
+          },
+          {
+            "number": 2,
+            "printedAnswer": "doctor",
+            "evidence": "ete career change and i m going to be a doctor i ve just finished my training right and have you had "
+          },
+          {
+            "number": 3,
+            "printedAnswer": "Africa",
+            "evidence": "rips yes i ve led several bike tours in africa the trip to india that i had arranged to lead next mon"
+          },
+          {
+            "number": 4,
+            "printedAnswer": "youth",
+            "evidence": " before yes i m a volunteer worker in a youth club where i help people to improve their cycling skil"
+          },
+          {
+            "number": 5,
+            "printedAnswer": "May",
+            "evidence": "tober the second and i m available from may the first until late september good now is there anyth"
+          },
+          {
+            "number": 6,
+            "printedAnswer": "cheese",
+            "evidence": " careful about that yes i m allergic to cheese would that be a problem no as long as we have enough n"
+          },
+          {
+            "number": 7,
+            "printedAnswer": "Arbuthnot",
+            "evidence": "Arbuthnot Place spelled A R B U T H N O T"
+          },
+          {
+            "number": 8,
+            "printedAnswer": "DG7 4PH",
+            "evidence": "Postcode D G seven four P H, with P clarified"
+          },
+          {
+            "number": 9,
+            "printedAnswer": "Tuesday",
+            "evidence": "riday this week we can interview you on tuesday next week say half possed too would that be possible f"
+          },
+          {
+            "number": 10,
+            "printedAnswer": "talk/presentation",
+            "evidence": " guide so could you prepare a 10 minute talk about that please you don t need slides or any complic"
+          }
+        ]
+      }
+    },
+    {
+      "paperId": "cambridge-12-test-4-listening",
+      "part": 2,
+      "path": "/audio/cambridge-ielts/12-test-4-part-2.mp3",
+      "sha256": "e67ada842c8d776dd70ef8c63c1a1a0aad6239049a1b0a97f7b0258539bef9c3",
+      "durationSeconds": 369.306122,
+      "sourceBook": 12,
+      "sourceKind": "supplied-files",
+      "sourceFiles": [
+        {
+          "name": "Test 8 Section 2.mp3",
+          "sha256": "e67ada842c8d776dd70ef8c63c1a1a0aad6239049a1b0a97f7b0258539bef9c3",
+          "durationSeconds": 369.306122
+        }
+      ],
+      "playbackUrl": "/audio/cambridge-ielts/12-test-4-part-2.mp3?v=e67ada842c8d",
+      "contentVerification": {
+        "method": "Full supplied recording compared with every numbered question, choice, map location and printed answer key in the Cambridge 12 Academic paper",
+        "topic": "Art and History in the Sheepmarket",
+        "sourceSegmentsChecked": 1,
+        "printedTest": 8,
+        "verifiedQuestionNumbers": [
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20
+        ],
+        "questionChecks": [
+          {
+            "number": 11,
+            "printedAnswer": "A",
+            "evidence": "Young graduates in fashion and design buy apartments"
+          },
+          {
+            "number": 12,
+            "printedAnswer": "C",
+            "evidence": "Side streets sell pictures, jewellery and ceramics"
+          },
+          {
+            "number": 13,
+            "printedAnswer": "B",
+            "evidence": "Competition designs based on music and technology"
+          },
+          {
+            "number": 14,
+            "printedAnswer": "B",
+            "evidence": "Parking free with receipt from local shop"
+          },
+          {
+            "number": 15,
+            "printedAnswer": "H",
+            "evidence": "Reynolds House: north side of Crawley Road by garden footpath, H"
+          },
+          {
+            "number": 16,
+            "printedAnswer": "C",
+            "evidence": "Thumb: on Hill Road opposite bank, C"
+          },
+          {
+            "number": 17,
+            "printedAnswer": "F",
+            "evidence": "Museum: east side of City Road facing Hill Road junction, F"
+          },
+          {
+            "number": 18,
+            "printedAnswer": "G",
+            "evidence": "Contemporary Art Gallery: dead-end road off Station Square, G"
+          },
+          {
+            "number": 19,
+            "printedAnswer": "I",
+            "evidence": "Warner Gallery: City Road near Crawley Road on garden side, I"
+          },
+          {
+            "number": 20,
+            "printedAnswer": "B",
+            "evidence": "Nucleus: winding road north of Hill Road, B"
+          }
+        ]
+      }
+    },
+    {
+      "paperId": "cambridge-12-test-4-listening",
+      "part": 3,
+      "path": "/audio/cambridge-ielts/12-test-4-part-3.mp3",
+      "sha256": "87d6f93cb04dd48933f94a8d99dcee2367153daa5375992c300e4abcb9c2da00",
+      "durationSeconds": 465.018776,
+      "sourceBook": 12,
+      "sourceKind": "supplied-files",
+      "sourceFiles": [
+        {
+          "name": "Test 8 Section 3.mp3",
+          "sha256": "87d6f93cb04dd48933f94a8d99dcee2367153daa5375992c300e4abcb9c2da00",
+          "durationSeconds": 465.018776
+        }
+      ],
+      "playbackUrl": "/audio/cambridge-ielts/12-test-4-part-3.mp3?v=87d6f93cb04d",
+      "contentVerification": {
+        "method": "Full supplied recording compared with every numbered question, choice, map location and printed answer key in the Cambridge 12 Academic paper",
+        "topic": "Shakespeare film adaptations",
+        "sourceSegmentsChecked": 1,
+        "printedTest": 8,
+        "verifiedQuestionNumbers": [
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30
+        ],
+        "questionChecks": [
+          {
+            "number": 21,
+            "printedAnswer": "classification",
+            "evidence": "books he came up with a straightforward classification of film adaptations based on how faithful they are to "
+          },
+          {
+            "number": 22,
+            "printedAnswer": "worst",
+            "evidence": "t i d ask the class to come up with the worst examples of shakespeare adaptations that they ve seen "
+          },
+          {
+            "number": 23,
+            "printedAnswer": "slides",
+            "evidence": "u re right okay well i d better do some slides instead saying how various films relate to what she sa"
+          },
+          {
+            "number": 24,
+            "printedAnswer": "issues",
+            "evidence": "aptation because they re concerned with issues of the time when the film is made you mean things like"
+          },
+          {
+            "number": 25,
+            "printedAnswer": "F",
+            "evidence": "Ran moves King Lear to Japan"
+          },
+          {
+            "number": 26,
+            "printedAnswer": "A",
+            "evidence": "Much Ado About Nothing shows original historical setting"
+          },
+          {
+            "number": 27,
+            "printedAnswer": "E",
+            "evidence": "Romeo and Juliet moves story to present day"
+          },
+          {
+            "number": 28,
+            "printedAnswer": "C",
+            "evidence": "Hamlet resembles action-hero movie"
+          },
+          {
+            "number": 29,
+            "printedAnswer": "G",
+            "evidence": "Prospero’s Books includes dance, singing and animation"
+          },
+          {
+            "number": 30,
+            "printedAnswer": "B",
+            "evidence": "Looking for Richard uses only a few scenes from play"
+          }
+        ]
+      }
+    },
+    {
+      "paperId": "cambridge-12-test-4-listening",
+      "part": 4,
+      "path": "/audio/cambridge-ielts/12-test-4-part-4.mp3",
+      "sha256": "443d8e9faec341d1fd6baa5a25645bf0056d05b5b143adaa5bc7195ac3fb98cb",
+      "durationSeconds": 474.213878,
+      "sourceBook": 12,
+      "sourceKind": "supplied-files",
+      "sourceFiles": [
+        {
+          "name": "Test 8 Section 4.mp3",
+          "sha256": "443d8e9faec341d1fd6baa5a25645bf0056d05b5b143adaa5bc7195ac3fb98cb",
+          "durationSeconds": 474.213878
+        }
+      ],
+      "playbackUrl": "/audio/cambridge-ielts/12-test-4-part-4.mp3?v=443d8e9faec3",
+      "contentVerification": {
+        "method": "Full supplied recording compared with every numbered question, choice, map location and printed answer key in the Cambridge 12 Academic paper",
+        "topic": "Noise in Cities",
+        "sourceSegmentsChecked": 1,
+        "printedTest": 8,
+        "verifiedQuestionNumbers": [
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40
+        ],
+        "questionChecks": [
+          {
+            "number": 31,
+            "printedAnswer": "garden(s)",
+            "evidence": "one might hear from the open windows or gardens of their neighbours and this sort of noise can be quit"
+          },
+          {
+            "number": 32,
+            "printedAnswer": "political",
+            "evidence": "s we need to deal with it and so it s a political matter and that s important we need rules and regulati"
+          },
+          {
+            "number": 33,
+            "printedAnswer": "work/study",
+            "evidence": "ol children don t have a quiet place to study work will suffer now one problem with decibel measurem"
+          },
+          {
+            "number": 34,
+            "printedAnswer": "fountain",
+            "evidence": "bel levels think of the sound made by a fountain in a town square for example that s not necessarily so"
+          },
+          {
+            "number": 35,
+            "printedAnswer": "social",
+            "evidence": "here instead many researchers are using social science techniques studying people s emotional respons"
+          },
+          {
+            "number": 36,
+            "printedAnswer": "lively",
+            "evidence": "e a sense of activity so it needs to be lively with sounds like the clack of high heels on a pavement"
+          },
+          {
+            "number": 37,
+            "printedAnswer": "training",
+            "evidence": "ustics these people receive very little training in this area but in fact they should be regarding soun"
+          },
+          {
+            "number": 38,
+            "printedAnswer": "culture",
+            "evidence": "t is the relationship between sound and culture what can we learn from disciplines such as psychology "
+          },
+          {
+            "number": 39,
+            "printedAnswer": "nature",
+            "evidence": "e learn anything from physics about the nature of sound itself today s powerful technologies can also"
+          },
+          {
+            "number": 40,
+            "printedAnswer": "silent",
+            "evidence": " virtual reality but these programs are silent in the future such programs could use realistic sounds"
           }
         ]
       }

@@ -86,7 +86,7 @@
   },
   "panels": 455,
   "readyReading": 44,
-  "readyListening": 9,
+  "readyListening": 21,
   "audioResearch": {
     "officialHelp": "https://cambridgeonehelp.cambridge.org/hc/en-gb/articles/31224501171986-Where-do-I-find-my-student-resources",
     "retiredResources": "https://www.cambridge.org/az/cambridgelms/student-parent"
@@ -815,6 +815,1014 @@
         "sourceSegmentsChecked": 1
       },
       "playbackUrl": "/audio/cambridge-ielts/21-test-4-part-4.mp3?v=2c3077e25144"
+    },
+    {
+      "paperId": "cambridge-16-test-1-listening",
+      "part": 1,
+      "path": "/audio/cambridge-ielts/16-test-1-part-1.mp3",
+      "sha256": "0e68698b953096b5147f503cb252c5e871dae72323926d7517921d36a4443f4f",
+      "durationSeconds": 422.040313,
+      "sourceArchive": 16,
+      "sourceFiles": [
+        {
+          "name": "Audio CD Cam 16/Test 1 Part 1.mp3",
+          "sha256": "0e68698b953096b5147f503cb252c5e871dae72323926d7517921d36a4443f4f",
+          "durationSeconds": 422.040313
+        }
+      ],
+      "playbackUrl": "/audio/cambridge-ielts/16-test-1-part-1.mp3?v=0e68698b9530",
+      "contentVerification": {
+        "method": "Opening and closing source audio samples compared with the supplied Academic question paper",
+        "topic": "Children’s engineering workshops",
+        "sourceSegmentsChecked": 1
+      }
+    },
+    {
+      "paperId": "cambridge-16-test-1-listening",
+      "part": 2,
+      "path": "/audio/cambridge-ielts/16-test-1-part-2.mp3",
+      "sha256": "92c23c941fa66616fcf330bfe815f8f195709116d8ddb14c6f41e29126d53dac",
+      "durationSeconds": 416.899844,
+      "sourceArchive": 16,
+      "sourceFiles": [
+        {
+          "name": "Audio CD Cam 16/Test 1 Part 2.mp3",
+          "sha256": "92c23c941fa66616fcf330bfe815f8f195709116d8ddb14c6f41e29126d53dac",
+          "durationSeconds": 416.899844
+        }
+      ],
+      "playbackUrl": "/audio/cambridge-ielts/16-test-1-part-2.mp3?v=92c23c941fa6",
+      "contentVerification": {
+        "method": "Opening and closing source audio samples compared with the supplied Academic question paper",
+        "topic": "Stevenson’s company induction",
+        "sourceSegmentsChecked": 1
+      }
+    },
+    {
+      "paperId": "cambridge-16-test-1-listening",
+      "part": 3,
+      "path": "/audio/cambridge-ielts/16-test-1-part-3.mp3",
+      "sha256": "20cdbb9a0abda3ea296d7f9b97dd09d28fdbfb2a4f79d8bf8c8074de68d11972",
+      "durationSeconds": 401.400156,
+      "sourceArchive": 16,
+      "sourceFiles": [
+        {
+          "name": "Audio CD Cam 16/Test 1 Part 3.mp3",
+          "sha256": "20cdbb9a0abda3ea296d7f9b97dd09d28fdbfb2a4f79d8bf8c8074de68d11972",
+          "durationSeconds": 401.400156
+        }
+      ],
+      "playbackUrl": "/audio/cambridge-ielts/16-test-1-part-3.mp3?v=20cdbb9a0abd",
+      "contentVerification": {
+        "method": "Opening and closing source audio samples compared with the supplied Academic question paper",
+        "topic": "Jess and Tom’s art projects",
+        "sourceSegmentsChecked": 1
+      }
+    },
+    {
+      "paperId": "cambridge-16-test-1-listening",
+      "part": 4,
+      "path": "/audio/cambridge-ielts/16-test-1-part-4.mp3",
+      "sha256": "c8420917e778a09f7271bfccd121b0643c2932e6a7325fbaff345c6e3ed50983",
+      "durationSeconds": 505.044531,
+      "sourceArchive": 16,
+      "sourceFiles": [
+        {
+          "name": "Audio CD Cam 16/Test 1 Part 4.mp3",
+          "sha256": "c8420917e778a09f7271bfccd121b0643c2932e6a7325fbaff345c6e3ed50983",
+          "durationSeconds": 505.044531
+        }
+      ],
+      "playbackUrl": "/audio/cambridge-ielts/16-test-1-part-4.mp3?v=c8420917e778",
+      "contentVerification": {
+        "method": "Opening and closing source audio samples compared with the supplied Academic question paper",
+        "topic": "Stoicism",
+        "sourceSegmentsChecked": 1
+      }
+    },
+    {
+      "paperId": "cambridge-16-test-2-listening",
+      "part": 1,
+      "path": "/audio/cambridge-ielts/16-test-2-part-1.mp3",
+      "sha256": "74f344c7603ebee1e126479c6e69e1de2b4e193d700ed605b539a158fb535aa3",
+      "durationSeconds": 397.538281,
+      "sourceArchive": 16,
+      "sourceFiles": [
+        {
+          "name": "Audio CD Cam 16/Test 2 Part 1.mp3",
+          "sha256": "74f344c7603ebee1e126479c6e69e1de2b4e193d700ed605b539a158fb535aa3",
+          "durationSeconds": 397.538281
+        }
+      ],
+      "playbackUrl": "/audio/cambridge-ielts/16-test-2-part-1.mp3?v=74f344c7603e",
+      "contentVerification": {
+        "method": "Opening and closing source audio samples compared with the supplied Academic question paper",
+        "topic": "Copying photos to digital format",
+        "sourceSegmentsChecked": 1
+      }
+    },
+    {
+      "paperId": "cambridge-16-test-2-listening",
+      "part": 2,
+      "path": "/audio/cambridge-ielts/16-test-2-part-2.mp3",
+      "sha256": "be4c89f08b5b3affc34989eaf2b916f247ca9e10cb09688ef3fc572b9db27141",
+      "durationSeconds": 463.685938,
+      "sourceArchive": 16,
+      "sourceFiles": [
+        {
+          "name": "Audio CD Cam 16/Test 2 Part 2.mp3",
+          "sha256": "be4c89f08b5b3affc34989eaf2b916f247ca9e10cb09688ef3fc572b9db27141",
+          "durationSeconds": 463.685938
+        }
+      ],
+      "playbackUrl": "/audio/cambridge-ielts/16-test-2-part-2.mp3?v=be4c89f08b5b",
+      "contentVerification": {
+        "method": "Opening and closing source audio samples compared with the supplied Academic question paper",
+        "topic": "Dartfield House school",
+        "sourceSegmentsChecked": 1
+      }
+    },
+    {
+      "paperId": "cambridge-16-test-2-listening",
+      "part": 3,
+      "path": "/audio/cambridge-ielts/16-test-2-part-3.mp3",
+      "sha256": "c8ef85aec0e62fa1e96f21c34d774355d3b157ae80840f409e258ce120500c12",
+      "durationSeconds": 416.221406,
+      "sourceArchive": 16,
+      "sourceFiles": [
+        {
+          "name": "Audio CD Cam 16/Test 2 Part 3.mp3",
+          "sha256": "c8ef85aec0e62fa1e96f21c34d774355d3b157ae80840f409e258ce120500c12",
+          "durationSeconds": 416.221406
+        }
+      ],
+      "playbackUrl": "/audio/cambridge-ielts/16-test-2-part-3.mp3?v=c8ef85aec0e6",
+      "contentVerification": {
+        "method": "Opening and closing source audio samples compared with the supplied Academic question paper",
+        "topic": "Assignment on sleep and dreams",
+        "sourceSegmentsChecked": 1
+      }
+    },
+    {
+      "paperId": "cambridge-16-test-2-listening",
+      "part": 4,
+      "path": "/audio/cambridge-ielts/16-test-2-part-4.mp3",
+      "sha256": "7a8a100cc10a74e68565018d0f15393d5540d9c4a7d0813a383fb5152265eb55",
+      "durationSeconds": 525.710781,
+      "sourceArchive": 16,
+      "sourceFiles": [
+        {
+          "name": "Audio CD Cam 16/Test 2 Part 4.mp3",
+          "sha256": "7a8a100cc10a74e68565018d0f15393d5540d9c4a7d0813a383fb5152265eb55",
+          "durationSeconds": 525.710781
+        }
+      ],
+      "playbackUrl": "/audio/cambridge-ielts/16-test-2-part-4.mp3?v=7a8a100cc10a",
+      "contentVerification": {
+        "method": "Opening and closing source audio samples compared with the supplied Academic question paper",
+        "topic": "Health benefits of dance",
+        "sourceSegmentsChecked": 1
+      }
+    },
+    {
+      "paperId": "cambridge-16-test-3-listening",
+      "part": 1,
+      "path": "/audio/cambridge-ielts/16-test-3-part-1.mp3",
+      "sha256": "74a217be7c2a0bee29a47afbaff366f71f427cce390d0459e95e286f84d0f70e",
+      "durationSeconds": 493.015313,
+      "sourceArchive": 16,
+      "sourceFiles": [
+        {
+          "name": "Audio CD Cam 16/Test 3 Part 1.mp3",
+          "sha256": "74a217be7c2a0bee29a47afbaff366f71f427cce390d0459e95e286f84d0f70e",
+          "durationSeconds": 493.015313
+        }
+      ],
+      "playbackUrl": "/audio/cambridge-ielts/16-test-3-part-1.mp3?v=74a217be7c2a",
+      "contentVerification": {
+        "method": "Opening and closing source audio samples compared with the supplied Academic question paper",
+        "topic": "Junior cycle camp",
+        "sourceSegmentsChecked": 1
+      }
+    },
+    {
+      "paperId": "cambridge-16-test-3-listening",
+      "part": 2,
+      "path": "/audio/cambridge-ielts/16-test-3-part-2.mp3",
+      "sha256": "224b96f76ab42a68d0f63bb261bcf49e084667c0beecba0aceec15bb586810f6",
+      "durationSeconds": 408.001875,
+      "sourceArchive": 16,
+      "sourceFiles": [
+        {
+          "name": "Audio CD Cam 16/Test 3 Part 2.mp3",
+          "sha256": "224b96f76ab42a68d0f63bb261bcf49e084667c0beecba0aceec15bb586810f6",
+          "durationSeconds": 408.001875
+        }
+      ],
+      "playbackUrl": "/audio/cambridge-ielts/16-test-3-part-2.mp3?v=224b96f76ab4",
+      "contentVerification": {
+        "method": "Opening and closing source audio samples compared with the supplied Academic question paper",
+        "topic": "Agriculture and horticulture careers",
+        "sourceSegmentsChecked": 1
+      }
+    },
+    {
+      "paperId": "cambridge-16-test-3-listening",
+      "part": 3,
+      "path": "/audio/cambridge-ielts/16-test-3-part-3.mp3",
+      "sha256": "db826903248846081971bdf836fd64747c9563d82b70b8f40a917c48db9757ed",
+      "durationSeconds": 410.924375,
+      "sourceArchive": 16,
+      "sourceFiles": [
+        {
+          "name": "Audio CD Cam 16/Test 3 Part 3.mp3",
+          "sha256": "db826903248846081971bdf836fd64747c9563d82b70b8f40a917c48db9757ed",
+          "durationSeconds": 410.924375
+        }
+      ],
+      "playbackUrl": "/audio/cambridge-ielts/16-test-3-part-3.mp3?v=db8269032488",
+      "contentVerification": {
+        "method": "Opening and closing source audio samples compared with the supplied Academic question paper",
+        "topic": "Experiments on artificial sweeteners and food presentation",
+        "sourceSegmentsChecked": 1
+      }
+    },
+    {
+      "paperId": "cambridge-16-test-3-listening",
+      "part": 4,
+      "path": "/audio/cambridge-ielts/16-test-3-part-4.mp3",
+      "sha256": "c431ec3beafed1b18d60fb0184acbc8636cc8d2dde9beb2ecb3848e990ae1556",
+      "durationSeconds": 514.516563,
+      "sourceArchive": 16,
+      "sourceFiles": [
+        {
+          "name": "Audio CD Cam 16/Test 3 Part 4.mp3",
+          "sha256": "c431ec3beafed1b18d60fb0184acbc8636cc8d2dde9beb2ecb3848e990ae1556",
+          "durationSeconds": 514.516563
+        }
+      ],
+      "playbackUrl": "/audio/cambridge-ielts/16-test-3-part-4.mp3?v=c431ec3beafe",
+      "contentVerification": {
+        "method": "Opening and closing source audio samples compared with the supplied Academic question paper",
+        "topic": "Hand knitting",
+        "sourceSegmentsChecked": 1
+      }
+    },
+    {
+      "paperId": "cambridge-16-test-4-listening",
+      "part": 1,
+      "path": "/audio/cambridge-ielts/16-test-4-part-1.mp3",
+      "sha256": "fb5c5bf9c664f829e167457dfb3335b48090b71b25def2d886b51f518cde6b3e",
+      "durationSeconds": 425.823906,
+      "sourceArchive": 16,
+      "sourceFiles": [
+        {
+          "name": "Audio CD Cam 16/Test 4 Part 1.mp3",
+          "sha256": "fb5c5bf9c664f829e167457dfb3335b48090b71b25def2d886b51f518cde6b3e",
+          "durationSeconds": 425.823906
+        }
+      ],
+      "playbackUrl": "/audio/cambridge-ielts/16-test-4-part-1.mp3?v=fb5c5bf9c664",
+      "contentVerification": {
+        "method": "Opening and closing source audio samples compared with the supplied Academic question paper",
+        "topic": "Holiday cottage rental",
+        "sourceSegmentsChecked": 1
+      }
+    },
+    {
+      "paperId": "cambridge-16-test-4-listening",
+      "part": 2,
+      "path": "/audio/cambridge-ielts/16-test-4-part-2.mp3",
+      "sha256": "fffb3a46e31238eaa5507f8259e02771ef98b45a5bef4a999cba424a075ac23d",
+      "durationSeconds": 384.674063,
+      "sourceArchive": 16,
+      "sourceFiles": [
+        {
+          "name": "Audio CD Cam 16/Test 4 Part 2.mp3",
+          "sha256": "fffb3a46e31238eaa5507f8259e02771ef98b45a5bef4a999cba424a075ac23d",
+          "durationSeconds": 384.674063
+        }
+      ],
+      "playbackUrl": "/audio/cambridge-ielts/16-test-4-part-2.mp3?v=fffb3a46e312",
+      "contentVerification": {
+        "method": "Opening and closing source audio samples compared with the supplied Academic question paper",
+        "topic": "Local council report on traffic and highways",
+        "sourceSegmentsChecked": 1
+      }
+    },
+    {
+      "paperId": "cambridge-16-test-4-listening",
+      "part": 3,
+      "path": "/audio/cambridge-ielts/16-test-4-part-3.mp3",
+      "sha256": "764a6c6798111a5bfd758d0a0f837b238a349bb796e003c9173d27747d8e314f",
+      "durationSeconds": 407.8975,
+      "sourceArchive": 16,
+      "sourceFiles": [
+        {
+          "name": "Audio CD Cam 16/Test 4 Part 3.mp3",
+          "sha256": "764a6c6798111a5bfd758d0a0f837b238a349bb796e003c9173d27747d8e314f",
+          "durationSeconds": 407.8975
+        }
+      ],
+      "playbackUrl": "/audio/cambridge-ielts/16-test-4-part-3.mp3?v=764a6c679811",
+      "contentVerification": {
+        "method": "Opening and closing source audio samples compared with the supplied Academic question paper",
+        "topic": "City bike-sharing schemes",
+        "sourceSegmentsChecked": 1
+      }
+    },
+    {
+      "paperId": "cambridge-16-test-4-listening",
+      "part": 4,
+      "path": "/audio/cambridge-ielts/16-test-4-part-4.mp3",
+      "sha256": "6213fbcddc51c9338c57a6ce1d58dde75c18646278294f6f28201a778d1eb1a3",
+      "durationSeconds": 553.344063,
+      "sourceArchive": 16,
+      "sourceFiles": [
+        {
+          "name": "Audio CD Cam 16/Test 4 Part 4.mp3",
+          "sha256": "6213fbcddc51c9338c57a6ce1d58dde75c18646278294f6f28201a778d1eb1a3",
+          "durationSeconds": 553.344063
+        }
+      ],
+      "playbackUrl": "/audio/cambridge-ielts/16-test-4-part-4.mp3?v=6213fbcddc51",
+      "contentVerification": {
+        "method": "Opening and closing source audio samples compared with the supplied Academic question paper",
+        "topic": "Extinction of the dodo bird",
+        "sourceSegmentsChecked": 1
+      }
+    },
+    {
+      "paperId": "cambridge-17-test-1-listening",
+      "part": 1,
+      "path": "/audio/cambridge-ielts/17-test-1-part-1.mp3",
+      "sha256": "2025747d4ee7d92d5e68113b556978f95d75b10699d8a74296fe617821b8b267",
+      "durationSeconds": 414.211313,
+      "sourceArchive": 17,
+      "sourceFiles": [
+        {
+          "name": "@ieltsbank Cambridge 17 Audio/ELT_IELTS17_t1_audio1.mp3",
+          "sha256": "2025747d4ee7d92d5e68113b556978f95d75b10699d8a74296fe617821b8b267",
+          "durationSeconds": 414.211313
+        }
+      ],
+      "playbackUrl": "/audio/cambridge-ielts/17-test-1-part-1.mp3?v=2025747d4ee7",
+      "contentVerification": {
+        "method": "Opening and closing source audio samples compared with the supplied Academic question paper",
+        "topic": "Buckworth Conservation Group",
+        "sourceSegmentsChecked": 1
+      }
+    },
+    {
+      "paperId": "cambridge-17-test-1-listening",
+      "part": 2,
+      "path": "/audio/cambridge-ielts/17-test-1-part-2.mp3",
+      "sha256": "03f904628bf0c3f9b01b2e196df298c0e23d0b3971928a4796af6eeb68228385",
+      "durationSeconds": 412.491188,
+      "sourceArchive": 17,
+      "sourceFiles": [
+        {
+          "name": "@ieltsbank Cambridge 17 Audio/ELT_IELTS17_t1_audio2.mp3",
+          "sha256": "03f904628bf0c3f9b01b2e196df298c0e23d0b3971928a4796af6eeb68228385",
+          "durationSeconds": 412.491188
+        }
+      ],
+      "playbackUrl": "/audio/cambridge-ielts/17-test-1-part-2.mp3?v=03f904628bf0",
+      "contentVerification": {
+        "method": "Opening and closing source audio samples compared with the supplied Academic question paper",
+        "topic": "Boat trip round Tasmania",
+        "sourceSegmentsChecked": 1
+      }
+    },
+    {
+      "paperId": "cambridge-17-test-1-listening",
+      "part": 3,
+      "path": "/audio/cambridge-ielts/17-test-1-part-3.mp3",
+      "sha256": "6c851b86b3414f52b6928d4bcca8d7e038fe7d5833cfb49bbbd0b813ceae09fb",
+      "durationSeconds": 443.244938,
+      "sourceArchive": 17,
+      "sourceFiles": [
+        {
+          "name": "@ieltsbank Cambridge 17 Audio/ELT_IELTS17_t1_audio3.mp3",
+          "sha256": "6c851b86b3414f52b6928d4bcca8d7e038fe7d5833cfb49bbbd0b813ceae09fb",
+          "durationSeconds": 443.244938
+        }
+      ],
+      "playbackUrl": "/audio/cambridge-ielts/17-test-1-part-3.mp3?v=6c851b86b341",
+      "contentVerification": {
+        "method": "Opening and closing source audio samples compared with the supplied Academic question paper",
+        "topic": "Veterinary science work experience",
+        "sourceSegmentsChecked": 1
+      }
+    },
+    {
+      "paperId": "cambridge-17-test-1-listening",
+      "part": 4,
+      "path": "/audio/cambridge-ielts/17-test-1-part-4.mp3",
+      "sha256": "462f67ccff868a129cb7bddd1130b086df6636e0ed6a77e41894dfa3870e4af2",
+      "durationSeconds": 454.660313,
+      "sourceArchive": 17,
+      "sourceFiles": [
+        {
+          "name": "@ieltsbank Cambridge 17 Audio/ELT_IELTS17_t1_audio4.mp3",
+          "sha256": "462f67ccff868a129cb7bddd1130b086df6636e0ed6a77e41894dfa3870e4af2",
+          "durationSeconds": 454.660313
+        }
+      ],
+      "playbackUrl": "/audio/cambridge-ielts/17-test-1-part-4.mp3?v=462f67ccff86",
+      "contentVerification": {
+        "method": "Opening and closing source audio samples compared with the supplied Academic question paper",
+        "topic": "Labyrinths",
+        "sourceSegmentsChecked": 1
+      }
+    },
+    {
+      "paperId": "cambridge-17-test-2-listening",
+      "part": 1,
+      "path": "/audio/cambridge-ielts/17-test-2-part-1.mp3",
+      "sha256": "23c3ea2f7d54700d62d5182dd53da85d36ffcc39106f18fa5c19bf143c9a252f",
+      "durationSeconds": 473.477438,
+      "sourceArchive": 17,
+      "sourceFiles": [
+        {
+          "name": "@ieltsbank Cambridge 17 Audio/ELT_IELTS17_t2_audio1.mp3",
+          "sha256": "23c3ea2f7d54700d62d5182dd53da85d36ffcc39106f18fa5c19bf143c9a252f",
+          "durationSeconds": 473.477438
+        }
+      ],
+      "playbackUrl": "/audio/cambridge-ielts/17-test-2-part-1.mp3?v=23c3ea2f7d54",
+      "contentVerification": {
+        "method": "Opening and closing source audio samples compared with the supplied Academic question paper",
+        "topic": "Voluntary work in Southoe village",
+        "sourceSegmentsChecked": 1
+      }
+    },
+    {
+      "paperId": "cambridge-17-test-2-listening",
+      "part": 2,
+      "path": "/audio/cambridge-ielts/17-test-2-part-2.mp3",
+      "sha256": "5efa7809be6d18fa0335544945570669c55bfe3572201bdf016fc79a3b5555a4",
+      "durationSeconds": 444.078938,
+      "sourceArchive": 17,
+      "sourceFiles": [
+        {
+          "name": "@ieltsbank Cambridge 17 Audio/ELT_IELTS17_t2_audio2.mp3",
+          "sha256": "5efa7809be6d18fa0335544945570669c55bfe3572201bdf016fc79a3b5555a4",
+          "durationSeconds": 444.078938
+        }
+      ],
+      "playbackUrl": "/audio/cambridge-ielts/17-test-2-part-2.mp3?v=5efa7809be6d",
+      "contentVerification": {
+        "method": "Opening and closing source audio samples compared with the supplied Academic question paper",
+        "topic": "Oniton Hall",
+        "sourceSegmentsChecked": 1
+      }
+    },
+    {
+      "paperId": "cambridge-17-test-2-listening",
+      "part": 3,
+      "path": "/audio/cambridge-ielts/17-test-2-part-3.mp3",
+      "sha256": "70bc899141223f4702880bbe51a493481aeb48119ae38b853e6a8bf7c2625656",
+      "durationSeconds": 401.518875,
+      "sourceArchive": 17,
+      "sourceFiles": [
+        {
+          "name": "@ieltsbank Cambridge 17 Audio/ELT_IELTS17_t2_audio3.mp3",
+          "sha256": "70bc899141223f4702880bbe51a493481aeb48119ae38b853e6a8bf7c2625656",
+          "durationSeconds": 401.518875
+        }
+      ],
+      "playbackUrl": "/audio/cambridge-ielts/17-test-2-part-3.mp3?v=70bc89914122",
+      "contentVerification": {
+        "method": "Opening and closing source audio samples compared with the supplied Academic question paper",
+        "topic": "Reviews of Romeo and Juliet",
+        "sourceSegmentsChecked": 1
+      }
+    },
+    {
+      "paperId": "cambridge-17-test-2-listening",
+      "part": 4,
+      "path": "/audio/cambridge-ielts/17-test-2-part-4.mp3",
+      "sha256": "8c39da5396f394a17b6b0677c9ac6f0bd1ed8d78ede814c8d52e9e6a85ad5356",
+      "durationSeconds": 433.393313,
+      "sourceArchive": 17,
+      "sourceFiles": [
+        {
+          "name": "@ieltsbank Cambridge 17 Audio/ELT_IELTS17_t2_audio4.mp3",
+          "sha256": "8c39da5396f394a17b6b0677c9ac6f0bd1ed8d78ede814c8d52e9e6a85ad5356",
+          "durationSeconds": 433.393313
+        }
+      ],
+      "playbackUrl": "/audio/cambridge-ielts/17-test-2-part-4.mp3?v=8c39da5396f3",
+      "contentVerification": {
+        "method": "Opening and closing source audio samples compared with the supplied Academic question paper",
+        "topic": "Digital technology and the Icelandic language",
+        "sourceSegmentsChecked": 1
+      }
+    },
+    {
+      "paperId": "cambridge-17-test-3-listening",
+      "part": 1,
+      "path": "/audio/cambridge-ielts/17-test-3-part-1.mp3",
+      "sha256": "a5595095babb920bcd4489f58b1f78e548dbcb97554cd6d5efc574e0005d6bb5",
+      "durationSeconds": 414.367688,
+      "sourceArchive": 17,
+      "sourceFiles": [
+        {
+          "name": "@ieltsbank Cambridge 17 Audio/ELT_IELTS17_t3_audio1.mp3",
+          "sha256": "a5595095babb920bcd4489f58b1f78e548dbcb97554cd6d5efc574e0005d6bb5",
+          "durationSeconds": 414.367688
+        }
+      ],
+      "playbackUrl": "/audio/cambridge-ielts/17-test-3-part-1.mp3?v=a5595095babb",
+      "contentVerification": {
+        "method": "Opening and closing source audio samples compared with the supplied Academic question paper",
+        "topic": "Surfing holidays in Ireland",
+        "sourceSegmentsChecked": 1
+      }
+    },
+    {
+      "paperId": "cambridge-17-test-3-listening",
+      "part": 2,
+      "path": "/audio/cambridge-ielts/17-test-3-part-2.mp3",
+      "sha256": "10da4d10f25ea86e66e9134122f0d0e4d09e726880eb5540135a616fcacadad2",
+      "durationSeconds": 449.343563,
+      "sourceArchive": 17,
+      "sourceFiles": [
+        {
+          "name": "@ieltsbank Cambridge 17 Audio/ELT_IELTS17_t3_audio2.mp3",
+          "sha256": "10da4d10f25ea86e66e9134122f0d0e4d09e726880eb5540135a616fcacadad2",
+          "durationSeconds": 449.343563
+        }
+      ],
+      "playbackUrl": "/audio/cambridge-ielts/17-test-3-part-2.mp3?v=10da4d10f25e",
+      "contentVerification": {
+        "method": "Opening and closing source audio samples compared with the supplied Academic question paper",
+        "topic": "School extended-hours childcare",
+        "sourceSegmentsChecked": 1
+      }
+    },
+    {
+      "paperId": "cambridge-17-test-3-listening",
+      "part": 3,
+      "path": "/audio/cambridge-ielts/17-test-3-part-3.mp3",
+      "sha256": "0fc392bb9678173f3c33829f03696fc20234f9e3a74ed291f56929de7b4f6682",
+      "durationSeconds": 451.71525,
+      "sourceArchive": 17,
+      "sourceFiles": [
+        {
+          "name": "@ieltsbank Cambridge 17 Audio/ELT_IELTS17_t3_audio3.mp3",
+          "sha256": "0fc392bb9678173f3c33829f03696fc20234f9e3a74ed291f56929de7b4f6682",
+          "durationSeconds": 451.71525
+        }
+      ],
+      "playbackUrl": "/audio/cambridge-ielts/17-test-3-part-3.mp3?v=0fc392bb9678",
+      "contentVerification": {
+        "method": "Opening and closing source audio samples compared with the supplied Academic question paper",
+        "topic": "Holly’s work placement at Orion Stadium",
+        "sourceSegmentsChecked": 1
+      }
+    },
+    {
+      "paperId": "cambridge-17-test-3-listening",
+      "part": 4,
+      "path": "/audio/cambridge-ielts/17-test-3-part-4.mp3",
+      "sha256": "7e41d9b8a544edb24c3b6fe40288d4202935454004e200b14ee3d2de54e864cf",
+      "durationSeconds": 485.70075,
+      "sourceArchive": 17,
+      "sourceFiles": [
+        {
+          "name": "@ieltsbank Cambridge 17 Audio/ELT_IELTS17_t3_audio4.mp3",
+          "sha256": "7e41d9b8a544edb24c3b6fe40288d4202935454004e200b14ee3d2de54e864cf",
+          "durationSeconds": 485.70075
+        }
+      ],
+      "playbackUrl": "/audio/cambridge-ielts/17-test-3-part-4.mp3?v=7e41d9b8a544",
+      "contentVerification": {
+        "method": "Opening and closing source audio samples compared with the supplied Academic question paper",
+        "topic": "Bird migration theories",
+        "sourceSegmentsChecked": 1
+      }
+    },
+    {
+      "paperId": "cambridge-17-test-4-listening",
+      "part": 1,
+      "path": "/audio/cambridge-ielts/17-test-4-part-1.mp3",
+      "sha256": "78a9b9b6c5d7f053c96ad96f7f9f295200835c8ac6e478526ada2e1dd751c770",
+      "durationSeconds": 382.232625,
+      "sourceArchive": 17,
+      "sourceFiles": [
+        {
+          "name": "@ieltsbank Cambridge 17 Audio/ELT_IELTS17_t4_audio1.mp3",
+          "sha256": "78a9b9b6c5d7f053c96ad96f7f9f295200835c8ac6e478526ada2e1dd751c770",
+          "durationSeconds": 382.232625
+        }
+      ],
+      "playbackUrl": "/audio/cambridge-ielts/17-test-4-part-1.mp3?v=78a9b9b6c5d7",
+      "contentVerification": {
+        "method": "Opening and closing source audio samples compared with the supplied Academic question paper",
+        "topic": "Easy Life Cleaning Services",
+        "sourceSegmentsChecked": 1
+      }
+    },
+    {
+      "paperId": "cambridge-17-test-4-listening",
+      "part": 2,
+      "path": "/audio/cambridge-ielts/17-test-4-part-2.mp3",
+      "sha256": "4e15a99ab89976f49d327db6b694ff310f55123a828b44e085b91b80674bdad6",
+      "durationSeconds": 471.548813,
+      "sourceArchive": 17,
+      "sourceFiles": [
+        {
+          "name": "@ieltsbank Cambridge 17 Audio/ELT_IELTS17_t4_audio2.mp3",
+          "sha256": "4e15a99ab89976f49d327db6b694ff310f55123a828b44e085b91b80674bdad6",
+          "durationSeconds": 471.548813
+        }
+      ],
+      "playbackUrl": "/audio/cambridge-ielts/17-test-4-part-2.mp3?v=4e15a99ab899",
+      "contentVerification": {
+        "method": "Opening and closing source audio samples compared with the supplied Academic question paper",
+        "topic": "Hotel staff retention and training",
+        "sourceSegmentsChecked": 1
+      }
+    },
+    {
+      "paperId": "cambridge-17-test-4-listening",
+      "part": 3,
+      "path": "/audio/cambridge-ielts/17-test-4-part-3.mp3",
+      "sha256": "0846b40fa45079757b84592f492e402f14292c0297ed1d653011925ef96ef057",
+      "durationSeconds": 410.666813,
+      "sourceArchive": 17,
+      "sourceFiles": [
+        {
+          "name": "@ieltsbank Cambridge 17 Audio/ELT_IELTS17_t4_audio3.mp3",
+          "sha256": "0846b40fa45079757b84592f492e402f14292c0297ed1d653011925ef96ef057",
+          "durationSeconds": 410.666813
+        }
+      ],
+      "playbackUrl": "/audio/cambridge-ielts/17-test-4-part-3.mp3?v=0846b40fa450",
+      "contentVerification": {
+        "method": "Opening and closing source audio samples compared with the supplied Academic question paper",
+        "topic": "Sporting activities and athlete training",
+        "sourceSegmentsChecked": 1
+      }
+    },
+    {
+      "paperId": "cambridge-17-test-4-listening",
+      "part": 4,
+      "path": "/audio/cambridge-ielts/17-test-4-part-4.mp3",
+      "sha256": "ac214f47d52c29a5b6b3d88dd9fbef3968b4a6c7e6b6ee8083e758e02cee4b8e",
+      "durationSeconds": 514.708313,
+      "sourceArchive": 17,
+      "sourceFiles": [
+        {
+          "name": "@ieltsbank Cambridge 17 Audio/ELT_IELTS17_t4_audio4.mp3",
+          "sha256": "ac214f47d52c29a5b6b3d88dd9fbef3968b4a6c7e6b6ee8083e758e02cee4b8e",
+          "durationSeconds": 514.708313
+        }
+      ],
+      "playbackUrl": "/audio/cambridge-ielts/17-test-4-part-4.mp3?v=ac214f47d52c",
+      "contentVerification": {
+        "method": "Opening and closing source audio samples compared with the supplied Academic question paper",
+        "topic": "Maple syrup",
+        "sourceSegmentsChecked": 1
+      }
+    },
+    {
+      "paperId": "cambridge-18-test-1-listening",
+      "part": 1,
+      "path": "/audio/cambridge-ielts/18-test-1-part-1.mp3",
+      "sha256": "c97e1b3aec47a05b54da77db01941e3b5064fbf4480d905c0a625310e1c92056",
+      "durationSeconds": 431.289688,
+      "sourceArchive": 18,
+      "sourceFiles": [
+        {
+          "name": "剑18 test 1-4/剑18 Test 1/剑18 section1-part1.mp3",
+          "sha256": "c97e1b3aec47a05b54da77db01941e3b5064fbf4480d905c0a625310e1c92056",
+          "durationSeconds": 431.289688
+        }
+      ],
+      "playbackUrl": "/audio/cambridge-ielts/18-test-1-part-1.mp3?v=c97e1b3aec47",
+      "contentVerification": {
+        "method": "Opening and closing source audio samples compared with the supplied Academic question paper",
+        "topic": "Transport survey",
+        "sourceSegmentsChecked": 1
+      }
+    },
+    {
+      "paperId": "cambridge-18-test-1-listening",
+      "part": 2,
+      "path": "/audio/cambridge-ielts/18-test-1-part-2.mp3",
+      "sha256": "8a06d26cbf606f37da5c6aef2c55f6e13bb8db4e59a5bfb30a60b8d85562ec98",
+      "durationSeconds": 398.088,
+      "sourceArchive": 18,
+      "sourceFiles": [
+        {
+          "name": "剑18 test 1-4/剑18 Test 1/剑18 section1-part2.mp3",
+          "sha256": "8a06d26cbf606f37da5c6aef2c55f6e13bb8db4e59a5bfb30a60b8d85562ec98",
+          "durationSeconds": 398.088
+        }
+      ],
+      "playbackUrl": "/audio/cambridge-ielts/18-test-1-part-2.mp3?v=8a06d26cbf60",
+      "contentVerification": {
+        "method": "Opening and closing source audio samples compared with the supplied Academic question paper",
+        "topic": "Becoming a volunteer for ACE",
+        "sourceSegmentsChecked": 1
+      }
+    },
+    {
+      "paperId": "cambridge-18-test-1-listening",
+      "part": 3,
+      "path": "/audio/cambridge-ielts/18-test-1-part-3.mp3",
+      "sha256": "299268607978510cea86fe2c9a0aac09935c4efd68874868e5e4cb578d33ed29",
+      "durationSeconds": 400.90925,
+      "sourceArchive": 18,
+      "sourceFiles": [
+        {
+          "name": "剑18 test 1-4/剑18 Test 1/剑18 section1-part3.mp3",
+          "sha256": "299268607978510cea86fe2c9a0aac09935c4efd68874868e5e4cb578d33ed29",
+          "durationSeconds": 400.90925
+        }
+      ],
+      "playbackUrl": "/audio/cambridge-ielts/18-test-1-part-3.mp3?v=299268607978",
+      "contentVerification": {
+        "method": "Opening and closing source audio samples compared with the supplied Academic question paper",
+        "topic": "Jobs in fashion design",
+        "sourceSegmentsChecked": 1
+      }
+    },
+    {
+      "paperId": "cambridge-18-test-1-listening",
+      "part": 4,
+      "path": "/audio/cambridge-ielts/18-test-1-part-4.mp3",
+      "sha256": "b5d43130bd1f3bfd569be6eed04e055cc04cd5776cd1545aa1524e738dd1ac9f",
+      "durationSeconds": 527.603125,
+      "sourceArchive": 18,
+      "sourceFiles": [
+        {
+          "name": "剑18 test 1-4/剑18 Test 1/剑18 section1-part4.mp3",
+          "sha256": "b5d43130bd1f3bfd569be6eed04e055cc04cd5776cd1545aa1524e738dd1ac9f",
+          "durationSeconds": 527.603125
+        }
+      ],
+      "playbackUrl": "/audio/cambridge-ielts/18-test-1-part-4.mp3?v=b5d43130bd1f",
+      "contentVerification": {
+        "method": "Opening and closing source audio samples compared with the supplied Academic question paper",
+        "topic": "Elephant translocation",
+        "sourceSegmentsChecked": 1
+      }
+    },
+    {
+      "paperId": "cambridge-18-test-2-listening",
+      "part": 1,
+      "path": "/audio/cambridge-ielts/18-test-2-part-1.mp3",
+      "sha256": "db4ddc60106225c83d8c8b102dae447b2f546a387b5406de5a8112ade461b262",
+      "durationSeconds": 468.8015,
+      "sourceArchive": 18,
+      "sourceFiles": [
+        {
+          "name": "剑18 test 1-4/剑18 test 2/剑18 section2-part1.mp3",
+          "sha256": "db4ddc60106225c83d8c8b102dae447b2f546a387b5406de5a8112ade461b262",
+          "durationSeconds": 468.8015
+        }
+      ],
+      "playbackUrl": "/audio/cambridge-ielts/18-test-2-part-1.mp3?v=db4ddc601062",
+      "contentVerification": {
+        "method": "Opening and closing source audio samples compared with the supplied Academic question paper",
+        "topic": "Working at Milo’s Restaurants",
+        "sourceSegmentsChecked": 1
+      }
+    },
+    {
+      "paperId": "cambridge-18-test-2-listening",
+      "part": 2,
+      "path": "/audio/cambridge-ielts/18-test-2-part-2.mp3",
+      "sha256": "34d1cfe240f4e2a06888de1419b82c0a81757e4c52a9b2e2648cb20d6addf31b",
+      "durationSeconds": 437.219438,
+      "sourceArchive": 18,
+      "sourceFiles": [
+        {
+          "name": "剑18 test 1-4/剑18 test 2/剑18 section2-part2.mp3",
+          "sha256": "34d1cfe240f4e2a06888de1419b82c0a81757e4c52a9b2e2648cb20d6addf31b",
+          "durationSeconds": 437.219438
+        }
+      ],
+      "playbackUrl": "/audio/cambridge-ielts/18-test-2-part-2.mp3?v=34d1cfe240f4",
+      "contentVerification": {
+        "method": "Opening and closing source audio samples compared with the supplied Academic question paper",
+        "topic": "Housing development site and facilities",
+        "sourceSegmentsChecked": 1
+      }
+    },
+    {
+      "paperId": "cambridge-18-test-2-listening",
+      "part": 3,
+      "path": "/audio/cambridge-ielts/18-test-2-part-3.mp3",
+      "sha256": "04bddc6ca1a14877e8e1d4e108bf5e6cd1b835bc6d541c9512f258802fe0320e",
+      "durationSeconds": 428.024375,
+      "sourceArchive": 18,
+      "sourceFiles": [
+        {
+          "name": "剑18 test 1-4/剑18 test 2/剑18 section2- part3.mp3",
+          "sha256": "04bddc6ca1a14877e8e1d4e108bf5e6cd1b835bc6d541c9512f258802fe0320e",
+          "durationSeconds": 428.024375
+        }
+      ],
+      "playbackUrl": "/audio/cambridge-ielts/18-test-2-part-3.mp3?v=04bddc6ca1a1",
+      "contentVerification": {
+        "method": "Opening and closing source audio samples compared with the supplied Academic question paper",
+        "topic": "Laki volcanic eruption of 1783",
+        "sourceSegmentsChecked": 1
+      }
+    },
+    {
+      "paperId": "cambridge-18-test-2-listening",
+      "part": 4,
+      "path": "/audio/cambridge-ielts/18-test-2-part-4.mp3",
+      "sha256": "9956aada224a2d1e3dd64bdf428aaf4f3da8abda2ac815949574ba571047b1df",
+      "durationSeconds": 425.960688,
+      "sourceArchive": 18,
+      "sourceFiles": [
+        {
+          "name": "剑18 test 1-4/剑18 test 2/剑18 section2- part4.mp3",
+          "sha256": "9956aada224a2d1e3dd64bdf428aaf4f3da8abda2ac815949574ba571047b1df",
+          "durationSeconds": 425.960688
+        }
+      ],
+      "playbackUrl": "/audio/cambridge-ielts/18-test-2-part-4.mp3?v=9956aada224a",
+      "contentVerification": {
+        "method": "Opening and closing source audio samples compared with the supplied Academic question paper",
+        "topic": "Pockets in clothing",
+        "sourceSegmentsChecked": 1
+      }
+    },
+    {
+      "paperId": "cambridge-18-test-3-listening",
+      "part": 1,
+      "path": "/audio/cambridge-ielts/18-test-3-part-1.mp3",
+      "sha256": "db7734781e43877228e9b5e682e2b8f7175ef08221ac5f955441860104d2661e",
+      "durationSeconds": 470.577813,
+      "sourceArchive": 18,
+      "sourceFiles": [
+        {
+          "name": "剑18 test 1-4/剑18 test 3/剑18 section3 part1.mp3",
+          "sha256": "db7734781e43877228e9b5e682e2b8f7175ef08221ac5f955441860104d2661e",
+          "durationSeconds": 470.577813
+        }
+      ],
+      "playbackUrl": "/audio/cambridge-ielts/18-test-3-part-1.mp3?v=db7734781e43",
+      "contentVerification": {
+        "method": "Opening and closing source audio samples compared with the supplied Academic question paper",
+        "topic": "Wayside Camera Club membership",
+        "sourceSegmentsChecked": 1
+      }
+    },
+    {
+      "paperId": "cambridge-18-test-3-listening",
+      "part": 2,
+      "path": "/audio/cambridge-ielts/18-test-3-part-2.mp3",
+      "sha256": "e363b7e68a0fb4adb8791a9c7c5aa9921d984c207816cf91f279f6fe273ba839",
+      "durationSeconds": 467.417,
+      "sourceArchive": 18,
+      "sourceFiles": [
+        {
+          "name": "剑18 test 1-4/剑18 test 3/剑18 section3 part2.mp3",
+          "sha256": "e363b7e68a0fb4adb8791a9c7c5aa9921d984c207816cf91f279f6fe273ba839",
+          "durationSeconds": 467.417
+        }
+      ],
+      "playbackUrl": "/audio/cambridge-ielts/18-test-3-part-2.mp3?v=e363b7e68a0f",
+      "contentVerification": {
+        "method": "Opening and closing source audio samples compared with the supplied Academic question paper",
+        "topic": "Picking and identifying mushrooms",
+        "sourceSegmentsChecked": 1
+      }
+    },
+    {
+      "paperId": "cambridge-18-test-3-listening",
+      "part": 3,
+      "path": "/audio/cambridge-ielts/18-test-3-part-3.mp3",
+      "sha256": "fd994ca01e1f98bf34f7d6c9cf4ef90ebbe32d81db65076c6a98ab5ae86aa0ad",
+      "durationSeconds": 355.247188,
+      "sourceArchive": 18,
+      "sourceFiles": [
+        {
+          "name": "剑18 test 1-4/剑18 test 3/剑18 section3 part3.mp3",
+          "sha256": "fd994ca01e1f98bf34f7d6c9cf4ef90ebbe32d81db65076c6a98ab5ae86aa0ad",
+          "durationSeconds": 355.247188
+        }
+      ],
+      "playbackUrl": "/audio/cambridge-ielts/18-test-3-part-3.mp3?v=fd994ca01e1f",
+      "contentVerification": {
+        "method": "Opening and closing source audio samples compared with the supplied Academic question paper",
+        "topic": "Luddites and technology",
+        "sourceSegmentsChecked": 1
+      }
+    },
+    {
+      "paperId": "cambridge-18-test-3-listening",
+      "part": 4,
+      "path": "/audio/cambridge-ielts/18-test-3-part-4.mp3",
+      "sha256": "c92a622f8c8988f5a7d45d466dbecb9ff7bf9960db4b0083b9a09bf0a287bb34",
+      "durationSeconds": 459.710875,
+      "sourceArchive": 18,
+      "sourceFiles": [
+        {
+          "name": "剑18 test 1-4/剑18 test 3/剑18 section3 part4.mp3",
+          "sha256": "c92a622f8c8988f5a7d45d466dbecb9ff7bf9960db4b0083b9a09bf0a287bb34",
+          "durationSeconds": 459.710875
+        }
+      ],
+      "playbackUrl": "/audio/cambridge-ielts/18-test-3-part-4.mp3?v=c92a622f8c89",
+      "contentVerification": {
+        "method": "Opening and closing source audio samples compared with the supplied Academic question paper",
+        "topic": "Space Traffic Management",
+        "sourceSegmentsChecked": 1
+      }
+    },
+    {
+      "paperId": "cambridge-18-test-4-listening",
+      "part": 1,
+      "path": "/audio/cambridge-ielts/18-test-4-part-1.mp3",
+      "sha256": "c4ba3cb30b3208acd298cf6a2c31a9fe46414d3fd35472680babd810fdbd5051",
+      "durationSeconds": 442.888,
+      "sourceArchive": 18,
+      "sourceFiles": [
+        {
+          "name": "剑18 test 1-4/剑18 test 4/剑18 section4 part1.mp3",
+          "sha256": "c4ba3cb30b3208acd298cf6a2c31a9fe46414d3fd35472680babd810fdbd5051",
+          "durationSeconds": 442.888
+        }
+      ],
+      "playbackUrl": "/audio/cambridge-ielts/18-test-4-part-1.mp3?v=c4ba3cb30b32",
+      "contentVerification": {
+        "method": "Opening and closing source audio samples compared with the supplied Academic question paper",
+        "topic": "Employment agency job details",
+        "sourceSegmentsChecked": 1
+      }
+    },
+    {
+      "paperId": "cambridge-18-test-4-listening",
+      "part": 2,
+      "path": "/audio/cambridge-ielts/18-test-4-part-2.mp3",
+      "sha256": "7758d048fb6b0280f89738cd740f80e3311157ee99c16381e3c3305ab50d564b",
+      "durationSeconds": 436.122313,
+      "sourceArchive": 18,
+      "sourceFiles": [
+        {
+          "name": "剑18 test 1-4/剑18 test 4/剑18 section4 part2.mp3",
+          "sha256": "7758d048fb6b0280f89738cd740f80e3311157ee99c16381e3c3305ab50d564b",
+          "durationSeconds": 436.122313
+        }
+      ],
+      "playbackUrl": "/audio/cambridge-ielts/18-test-4-part-2.mp3?v=7758d048fb6b",
+      "contentVerification": {
+        "method": "Opening and closing source audio samples compared with the supplied Academic question paper",
+        "topic": "Museum visitor information",
+        "sourceSegmentsChecked": 1
+      }
+    },
+    {
+      "paperId": "cambridge-18-test-4-listening",
+      "part": 3,
+      "path": "/audio/cambridge-ielts/18-test-4-part-3.mp3",
+      "sha256": "57096d17d19f60b1db2efa7d10c8d024086a69b8552eb13c02666e184c1eee40",
+      "durationSeconds": 418.097813,
+      "sourceArchive": 18,
+      "sourceFiles": [
+        {
+          "name": "剑18 test 1-4/剑18 test 4/剑18 section4 part3.mp3",
+          "sha256": "57096d17d19f60b1db2efa7d10c8d024086a69b8552eb13c02666e184c1eee40",
+          "durationSeconds": 418.097813
+        }
+      ],
+      "playbackUrl": "/audio/cambridge-ielts/18-test-4-part-3.mp3?v=57096d17d19f",
+      "contentVerification": {
+        "method": "Opening and closing source audio samples compared with the supplied Academic question paper",
+        "topic": "Children doing origami",
+        "sourceSegmentsChecked": 1
+      }
+    },
+    {
+      "paperId": "cambridge-18-test-4-listening",
+      "part": 4,
+      "path": "/audio/cambridge-ielts/18-test-4-part-4.mp3",
+      "sha256": "f5f5f91b3ed3b542207f2c0516afa73f3757b29dd424292e4c3633a571daef2e",
+      "durationSeconds": 497.431688,
+      "sourceArchive": 18,
+      "sourceFiles": [
+        {
+          "name": "剑18 test 1-4/剑18 test 4/剑18 section4 part4.mp3",
+          "sha256": "f5f5f91b3ed3b542207f2c0516afa73f3757b29dd424292e4c3633a571daef2e",
+          "durationSeconds": 497.431688
+        }
+      ],
+      "playbackUrl": "/audio/cambridge-ielts/18-test-4-part-4.mp3?v=f5f5f91b3ed3",
+      "contentVerification": {
+        "method": "Opening and closing source audio samples compared with the supplied Academic question paper",
+        "topic": "Victor Hugo",
+        "sourceSegmentsChecked": 1
+      }
     }
   ],
   "audioArchives": [
@@ -827,6 +1835,21 @@
       "book": 21,
       "filename": "IELTS 21 AUDIO.zip",
       "sha256": "81cecf1e00141648a72ac33e4120d5619738d1ced9b1369e5f7235d2656f5342"
+    },
+    {
+      "book": 16,
+      "filename": "@ieltsbank Audio CD Cam 16.rar",
+      "sha256": "f97d69d95ee83652acdff1ff1dedf30ce4ac1e104f406c6642b283115bf7c6fe"
+    },
+    {
+      "book": 17,
+      "filename": "@ieltsbank Cambridge 17 Audio.rar",
+      "sha256": "64a3865591711e571c5b6dc0c59479f169572610c3911ca8e74a81dcd63c5c9f"
+    },
+    {
+      "book": 18,
+      "filename": "剑18 test 1-4.zip",
+      "sha256": "8e8dc185ec2092bc46da10ef39f7eb346030bf322e524f9ef5b2f9281e102d47"
     }
   ]
 }

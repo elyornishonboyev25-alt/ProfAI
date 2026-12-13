@@ -1,6 +1,6 @@
 # Cambridge IELTS 11–21
 
-The 11 user-supplied Academic PDFs provide **44 Reading papers and 44 Listening question papers**, with four tests per book. All 44 Reading papers are available. **Nine Listening papers have matching recordings; 35 remain unavailable until matching audio is supplied.** Writing, Speaking, answer-key pages and advertisements are excluded from the displayed questions.
+The 11 user-supplied Academic PDFs provide **44 Reading papers and 44 Listening question papers**, with four tests per book. All 44 Reading papers are available. **Twenty-one Listening papers have matching recordings; 23 remain unavailable until matching audio is supplied.** Writing, Speaking, answer-key pages and advertisements are excluded from the displayed questions.
 
 The book's ordinal test number determines both skills' catalogue position:
 
@@ -8,7 +8,9 @@ The book's ordinal test number determines both skills' catalogue position:
 | --- | --- |
 | Cambridge 11 / 1 | 1 |
 | Cambridge 12 / 2 | 6 |
-| Cambridge 17 / 1 | 25 |
+| Cambridge 16 / 1–4 | 21–24 |
+| Cambridge 17 / 1–4 | 25–28 |
+| Cambridge 18 / 1–4 | 29–32 |
 | Cambridge 19 / 1–4 | 33–36 |
 | Cambridge 21 / 1–4 | 41–44 |
 | Cambridge 21 / 4 | 44 |
@@ -39,9 +41,11 @@ Cambridge 12 ordinal Test 2 (printed Test 6, catalogue Test 6) reuses the existi
 
 The user-supplied `Cambridge 19 Audio CD.rar` and `IELTS 21 AUDIO.zip` add all eight papers from those books. The archives contain 16 and 25 MP3 files respectively. Cambridge 21's split parts are joined in numeric segment order without re-encoding; single-file parts retain their original bytes. All eight tests expose four complete part recordings so practice can play an individual part and simulation advances through all four.
 
-`cambridgeIeltsSources.json` records each supplied archive's SHA-256 and every original track's name, SHA-256 and duration. Each of the 32 hosted parts has its own hash and duration; joined durations match their source segments. Playback URLs include the recording's hash as a version query so an earlier CDN response cannot hide newly published audio. File decoding and spoken content are checked against the supplied question papers before release. Test/question IDs, Reading pairings and catalogue positions remain the same.
+`@ieltsbank Audio CD Cam 16.rar`, `@ieltsbank Cambridge 17 Audio.rar` and `剑18 test 1-4.zip` add all 12 papers from Cambridge 16–18. Each archive contains 16 complete part recordings. All 48 MP3s retain their original bytes and encoding. Opening and closing audio samples are compared with each source question paper; all files are decoded from beginning to end and checked in the browser.
 
-The other 35 Listening papers are visibly marked **Audio pending** and cannot launch through catalogue cards, direct routes, source-test route state or a saved active session. A pending replacement never removes an available old recording.
+`cambridgeIeltsSources.json` records each supplied archive's SHA-256 and every original track's name, SHA-256 and duration. Each of the 80 hosted parts has its own hash and duration; joined durations match their source segments. Playback URLs include the recording's hash as a version query so an earlier CDN response cannot hide newly published audio. File decoding and spoken content are checked against the supplied question papers before release. Test/question IDs, Reading pairings and catalogue positions remain the same.
+
+The remaining 23 papers are Cambridge 11, 13, 14, 15 and 20 (all four tests in each), plus Cambridge 12 ordinal Tests 1, 3 and 4 (printed Tests 5, 7 and 8; printed Test 6 is ready). They are visibly marked **Audio pending** and cannot launch through catalogue cards, direct routes, source-test route state or a saved active session. A pending replacement never removes an available old recording.
 
 [Cambridge's resource instructions](https://cambridgeonehelp.cambridge.org/hc/en-gb/articles/31224501171986-Where-do-I-find-my-student-resources) describe accessing downloads through the book's resources or an activated Cambridge One code. [Cambridge's retired-course guidance](https://www.cambridge.org/az/cambridgelms/student-parent) explains the resources for IELTS 10–15. No missing recording is represented by a fabricated URL, unrelated track or synthetic narration.
 
@@ -72,4 +76,4 @@ Adapted papers stay: the previous Cambridge 15/Test 1 version changes question 3
 
 `npm run validate:cambridge` checks all 88 papers against the printed keys, including original Roman/letter-to-word widget mappings: **40/40 for every paper**. It also checks pairing, all 40 numbered slots, IDs, readiness, local audio, native SVG geometry/content hashes, absence of unrelated modules, original paragraph labels, cover assets, replacement identities and archived resolvability.
 
-`npm run test:cambridge` adds catalogue, book-filter, archived source-panel, all 132 native Reading layouts, selectable correct choices, multi-slot input, unordered partial-credit, one-mark multipart answers and saved-review checks. It also launches all eight Cambridge 19/21 Listening papers with their real four-part playlists, checking progression and final-track-only answer review. The standard Reading/Listening bank validators and Listening completion regression suite cover the existing exam system.
+`npm run test:cambridge` adds catalogue, book-filter, archived source-panel, all 132 native Reading layouts, selectable correct choices, multi-slot input, unordered partial-credit, one-mark multipart answers and saved-review checks. It also launches all 20 Cambridge 16–19/21 Listening papers with their real four-part playlists, checking progression and final-track-only answer review. The standard Reading/Listening bank validators and Listening completion regression suite cover the existing exam system.

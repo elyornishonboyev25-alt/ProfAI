@@ -16,7 +16,7 @@ export async function run() {
   const catalog = getIeltsVisibleFullTestCatalog('listening')
   const delay = (ms: number) => act(async () => { await new Promise(resolve => setTimeout(resolve, ms)) })
   try {
-    for (const book of [19, 21]) for (let ordinal = 1; ordinal <= 4; ordinal++) {
+    for (const book of [16, 17, 18, 19, 21]) for (let ordinal = 1; ordinal <= 4; ordinal++) {
       localStorage.clear()
       const id = `cambridge-${book}-test-${ordinal}-listening`
       const source = findCambridgeIeltsSource(id)!
@@ -52,7 +52,7 @@ export async function run() {
       }
     }
     assert.equal(isAvailableIeltsTrackTest('listening', 'cambridge-20-test-1-listening'), false, 'Unprovided recordings remain unavailable')
-    console.log('PASS: Cambridge 19/21 eight real papers, original catalog order, 32 part recordings, automatic playlist progression and final-track-only 2-minute review')
+    console.log('PASS: Cambridge 16–19/21 twenty real papers, original catalog order, 80 part recordings, automatic playlist progression and final-track-only 2-minute review')
   } finally {
     globalThis.fetch = fetchBefore
   }

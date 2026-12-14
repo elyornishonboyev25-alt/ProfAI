@@ -1,5 +1,6 @@
 import { accountStorageFor } from './accountStorage'
 import { deleteTestAudioPrefix } from './testAudioStorage'
+import { isRetiredCambridge1ReadingTest } from '@/data/cambridge1ReadingTests'
 
 const KEY = 'ielts:active-attempts:v1'
 
@@ -25,7 +26,7 @@ export type IeltsAttemptResume = {
   state: unknown
 }
 
-export function getIeltsAttemptResumes(owner: string): IeltsAttemptResume[] {
+function readIeltsAttemptResumes(owner: string): IeltsAttemptResume[] {
   try {
     const storage = accountStorageFor(owner)
     const saved: unknown = JSON.parse(storage.getItem(KEY) ?? '[]')
@@ -38,14 +39,18 @@ export function getIeltsAttemptResumes(owner: string): IeltsAttemptResume[] {
   } catch { return [] }
 }
 
+export function getIeltsAttemptResumes(owner: string): IeltsAttemptResume[] {
+  return readIeltsAttemptResumes(owner).filter(item => !isRetiredCambridge1ReadingTest(item.pathname.split('/')[3]))
+}
+
 export function saveIeltsAttemptResume(owner: string, attempt: IeltsAttemptResume) {
-  const items = getIeltsAttemptResumes(owner).filter(item => item.sessionKey !== attempt.sessionKey)
+  const items = readIeltsAttemptResumes(owner).filter(item => item.sessionKey !== attempt.sessionKey)
   accountStorageFor(owner).setItem(KEY, JSON.stringify([attempt, ...items]))
 }
 
 export async function discardIeltsAttempt(owner: string, sessionKey: string) {
   const storage = accountStorageFor(owner)
-  const attempts = getIeltsAttemptResumes(owner)
+  const attempts = readIeltsAttemptResumes(owner)
   const attempt = attempts.find(item => item.sessionKey === sessionKey)
   if (!attempt && !storage.getItem(sessionKey)) return
   let session: { audioKey?: string } = {}

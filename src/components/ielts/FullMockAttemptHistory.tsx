@@ -58,8 +58,9 @@ export default function FullMockAttemptHistory() {
       <FullMockResults mock={mock} results={selected.sections} overall={selected.overallBand} readOnly
         onBack={() => setSelected(null)} onReview={section => {
           const saved = selected.sections[section.key]
-          if (!section.launchPath || !saved?.result) return
-          navigate(section.launchPath, { state: { reviewPayload: { result: saved.result, showCorrectAnswers: true }, fromResults: false, returnTo: '/profile', fullMockReview: { mockId: selected.mockId, completedAt: selected.completedAt } } })
+          const path = section.reviewPath ?? section.launchPath
+          if (!path || !saved?.result) return
+          navigate(path, { state: { reviewPayload: { result: saved.result, showCorrectAnswers: true }, fromResults: false, returnTo: '/profile', fullMockReview: { mockId: selected.mockId, completedAt: selected.completedAt } } })
         }} />
     </div>, document.body)}
   </section>

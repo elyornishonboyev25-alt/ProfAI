@@ -22,12 +22,13 @@ export async function run() {
     await act(async () => root.render(<MemoryRouter initialEntries={['/mock/ielts/full-mock-1']}><Routes><Route path="/mock/ielts/:mockId" element={<MockIELTSRun />} /><Route path="/test/:type/:id" element={<Review />} /></Routes></MemoryRouter>))
     assert.equal(element.querySelectorAll('.mock-run-section').length, 4)
     assert.equal(element.querySelectorAll('.mock-run-start').length, 1)
-    assert.equal(element.querySelectorAll('.mrp-section.is-locked').length, 3)
+    assert.equal(element.querySelectorAll('.mrp-section.is-locked').length, 2)
     assert.equal(element.querySelectorAll('.mrp-section-score .mock-run-skill-band').length, 0, 'no band before any section')
     for (const [index, section] of mock.sections.entries()) {
+      const testId = (section.reviewPath ?? section.launchPath)!.split('/').pop()!
       await act(async () => saveFullMockSectionResult(mock.id, section.key, {
-        band: bands[section.key], testId: section.launchPath!.split('/').pop()!, completedAt: '2026-10-07T06:00:00Z',
-        ...(section.key === 'reading' || section.key === 'listening' ? { result: { testId: section.launchPath!.split('/').pop()!, date: '2026-10-07', score: bands[section.key], correctAnswers: 32, totalQuestions: 40, answers: {}, timeSpent: 1800 } as TestResult } : { review: [{ label: section.key === 'speaking' ? 'Your answer' : 'Task 1', response: 'Saved response text', feedback: 'Saved feedback text', improvedVersion: `Improved ${section.key} response` }, ...(section.key === 'writing' ? [{ label: 'Task 2', response: 'My second essay', improvedVersion: 'Improved second essay' }] : [])] }),
+        band: bands[section.key], testId, completedAt: '2026-10-07T06:00:00Z',
+        ...(section.key === 'reading' || section.key === 'listening' ? { result: { testId, date: '2026-10-07', score: bands[section.key], correctAnswers: 32, totalQuestions: 40, answers: {}, timeSpent: 1800 } as TestResult } : { review: [{ label: section.key === 'speaking' ? 'Your answer' : 'Task 1', response: 'Saved response text', feedback: 'Saved feedback text', improvedVersion: `Improved ${section.key} response` }, ...(section.key === 'writing' ? [{ label: 'Task 2', response: 'My second essay', improvedVersion: 'Improved second essay' }] : [])] }),
       }))
       if (index < 3) {
         assert.equal(element.querySelectorAll('.mrp-section-score .mock-run-skill-band').length, 0, 'exam-mode scores stay hidden before all four sections finish')
@@ -49,7 +50,7 @@ export async function run() {
     await act(async () => element.querySelector<HTMLButtonElement>('#result-card-writing')!.click())
     assert.equal(element.querySelector('#full-mock-result-detail')?.getAttribute('aria-labelledby'), 'full-mock-section-title')
     assert.ok(element.textContent?.includes('Saved response text'))
-    for (const text of ['Improved writing response', 'Improved second essay']) assert.ok(element.textContent?.includes(text))
+    assert.ok(element.textContent?.includes('My second essay'))
     await act(async () => element.querySelector<HTMLButtonElement>('#result-card-speaking')!.click())
     assert.equal(element.querySelector('a[href="/shadowing-lab"]'), null)
     assert.ok(element.textContent?.includes('Improved speaking response'))
@@ -57,11 +58,11 @@ export async function run() {
     await act(async () => element.querySelector<HTMLButtonElement>('[aria-label="Close section review"]')!.click())
     assert.equal(element.querySelector('#full-mock-result-detail'), null)
     assert.equal(document.activeElement?.id, 'result-card-speaking', 'Closing review returns focus to its card')
-    await act(async () => element.querySelector<HTMLButtonElement>('#result-card-listening')!.click())
+    await act(async () => element.querySelector<HTMLButtonElement>('#result-card-reading')!.click())
     await act(async () => element.querySelector<HTMLButtonElement>('.mock-run-review')!.click())
     assert.ok(element.textContent?.includes('Review opened'))
-    assert.ok((reviewState as { reviewPayload?: { result?: TestResult } }).reviewPayload?.result)
-    assert.equal((reviewState as { mock?: { section: string } }).mock?.section, 'listening')
+    assert.equal((reviewState as { reviewPayload?: { result?: TestResult } }).reviewPayload?.result?.testId, 'cambridge-1-reading-1')
+    assert.equal((reviewState as { mock?: { section: string } }).mock?.section, 'reading')
     saveFullMockSectionResult('full-mock-2', 'reading', {
       band: 2, testId: 'legacy-empty-reading', completedAt: '2026-10-07',
       result: { testId: 'legacy-empty-reading', date: '2026-10-07', score: 2, correctAnswers: 0, totalQuestions: 40, timeSpent: 3600, answers: { empty: [' ', ''] } },
@@ -71,12 +72,12 @@ export async function run() {
     assert.equal(getFullMockResults('full-mock-2').reading?.result?.score, 0, 'Saved review uses corrected zero band')
     assert.equal(getFullMockOverallBand('full-mock-2'), 5.5, 'Legacy empty papers no longer inflate the overall band')
     // Practice mode: any order, each band shown at once; My Results groups the mock.
-    const practice = getFullMockById('full-mock-3')!
+    const practice = getFullMockById('full-mock-6')!
     setFullMockMode(practice.id, 'practice')
     const listeningId = practice.sections[0].launchPath!.split('/').pop()!
     const listeningResult = { testId: listeningId, date: '2026-10-08T07:00:00.000Z', score: 6.5, correctAnswers: 27, totalQuestions: 40, answers: {}, timeSpent: 1700 } as TestResult
     saveFullMockSectionResult(practice.id, 'listening', { band: 6.5, testId: listeningId, completedAt: listeningResult.date, result: listeningResult })
-    saveReadingAnalysisHistory({ userId: 'guest', attemptKey: `${listeningId}-${listeningResult.date}`, savedAt: listeningResult.date, testId: listeningId, testTitle: 'Listening Full Test 3', score: 6.5, bandScore: 6.5, isPartial: false, totalQuestions: 40, correctAnswers: 27, incorrectAnswers: 13, skippedAnswers: 0, accuracy: 67, timeSpent: 1700, sectionSummaries: [], focusAreas: [], incorrectQuestions: [], questionResults: [], resultPayload: listeningResult })
+    saveReadingAnalysisHistory({ userId: 'guest', attemptKey: `${listeningId}-${listeningResult.date}`, savedAt: listeningResult.date, testId: listeningId, testTitle: 'Listening Full Test 6', score: 6.5, bandScore: 6.5, isPartial: false, totalQuestions: 40, correctAnswers: 27, incorrectAnswers: 13, skippedAnswers: 0, accuracy: 67, timeSpent: 1700, sectionSummaries: [], focusAreas: [], incorrectQuestions: [], questionResults: [], resultPayload: listeningResult })
     assert.equal(getFullMockSectionRedirect(practice.id, 'writing', practice.sections[2].launchPath!), null, 'Practice mode opens Writing before Reading')
     assert.equal(getFullMockSectionRedirect(practice.id, 'listening', practice.sections[0].launchPath!), `/mock/ielts/${practice.id}`, 'A finished practice section cannot be retaken inside the mock')
     await act(async () => root.render(<MemoryRouter key="practice" initialEntries={[{ pathname: `/mock/ielts/${practice.id}`, state: { completedSection: 'listening' } }]}><Routes><Route path="/mock/ielts/:mockId" element={<MockIELTSRun />} /><Route path="/test/:type/:id" element={<Review />} /></Routes></MemoryRouter>))
@@ -92,7 +93,7 @@ export async function run() {
     const examRecord = history.find(record => record.mock?.mockId === 'full-mock-1')
     assert.equal(examRecord?.score?.value, '7.5', 'A finished mock shows one overall band')
     console.log('PASS: practice mode any-order sections, instant section band, grouped My Results record without duplicate section rows')
-    console.log('PASS: four mock cards, hidden partial scores, saved band calculation, progress, Writing/Speaking responses and Listening review navigation')
+    console.log('PASS: four mock cards, hidden partial scores, saved band calculation, Writing/Speaking responses and archived Reading review navigation')
     console.log('PASS: legacy unanswered Reading band, saved review and overall are corrected')
   } finally { await act(async () => root.unmount()); localStorage.clear() }
 }

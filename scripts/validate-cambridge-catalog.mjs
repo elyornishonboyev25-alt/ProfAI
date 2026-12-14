@@ -132,6 +132,12 @@ console.log('Presentation: 132 native Reading passages and 176 native Listening 
 for (const track of ['reading', 'listening']) {
   const legacy = track === 'reading' ? catalog.getIeltsReadingUnifiedCatalog() : catalog.getIeltsFullTestCatalog(track)
   const { entries, replacedIds } = catalog.buildCambridgeTrackCatalog(track, legacy, sourcePairs, catalog.resolveIeltsTestById)
+  if (track === 'reading') {
+    assert.ok(entries.every(entry => !entry.testId.startsWith('cambridge-1-reading-')), 'Retired Cambridge 1 papers must stay out of the active catalog')
+    const firstLegacy = entries[catalog.CAMBRIDGE_TEST_COUNT]
+    assert.equal(firstLegacy?.testId, 'reading-roadmap-full-1', 'Cambridge IELTS 9 Test 4 must be the first existing paper')
+    assert.equal(firstLegacy?.index, 45)
+  }
   const legacyQuestionIds = new Set(legacy.flatMap(entry => catalog.resolveIeltsTestById(entry.testId)?.sections.flatMap(section => section.questions.map(question => question.id)) ?? []))
   const ids = new Set()
   const existingWholeDuplicates = []

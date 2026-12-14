@@ -339,7 +339,8 @@ function mockRecords(userId: string, sessions: SpeakingSessionRecord[]) {
       if ((section.key === 'listening' || section.key === 'reading') && saved.result) {
         owned.add(`reading-${saved.result.testId}-${saved.result.date}`)
         owned.add(`reading-${saved.testId}-${saved.completedAt}`)
-        if (section.launchPath) analyze = { type: 'review', path: section.launchPath, result: saved.result, mockId: group.mockId, section: section.key }
+        const path = section.reviewPath ?? section.launchPath
+        if (path) analyze = { type: 'review', path, result: saved.result, mockId: group.mockId, section: section.key }
       } else if (section.key === 'writing') {
         const entries = writing.filter((entry) => entry.fullTest?.id === saved.testId && nearTime(entry.savedAt, saved.completedAt))
         entries.forEach((entry) => owned.add(`writing-${entry.attemptKey}`))

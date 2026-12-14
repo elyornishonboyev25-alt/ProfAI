@@ -156,7 +156,6 @@ export function createCambridgeCatalogEntries(
 ): CambridgeCatalogEntry[] {
   const ordered = [...pairs].sort((a, b) => getCambridgeTestNumber(a.reading) - getCambridgeTestNumber(b.reading))
   const label = track === 'reading' ? 'Reading' : 'Listening'
-  const earlyCambridgeCovers = track === 'reading' ? legacy.filter(entry => entry.testId.startsWith('cambridge-1-reading-')).length : 0
   const entries: CambridgeCatalogEntry[] = ordered.map(pair => {
     const source = pair[track]
     const index = getCambridgeTestNumber(source)
@@ -169,7 +168,7 @@ export function createCambridgeCatalogEntries(
     ...entry,
     index: pairs.length ? CAMBRIDGE_TEST_COUNT + offset + 1 : entry.index,
     title: pairs.length ? `${label} Full Test ${CAMBRIDGE_TEST_COUNT + offset + 1}` : entry.title,
-    coverNumber: entry.index - (entry.testId.startsWith('cambridge-1-reading-') ? 0 : earlyCambridgeCovers),
+    coverNumber: entry.index,
   })))
   return entries
 }

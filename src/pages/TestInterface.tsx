@@ -1,6 +1,7 @@
 import { useCopy } from '@/i18n/interface'
 import { hasIncompleteListeningRecording } from '@/data/listeningContentIntegrity'
 import { findCambridgeIeltsSource } from '@/data/cambridgeIeltsTests'
+import { isRetiredCambridge1ReadingTest } from '@/data/cambridge1ReadingTests'
 import AttemptEntryBoundary from '@/components/tests/AttemptEntryBoundary'
 import { testReturnPath } from '@/utils/testNavigation'
 import { accountStorageFor } from '@/utils/accountStorage'
@@ -54,6 +55,11 @@ function clamp(value: number, min: number, max: number) {
 }
 
 export default function TestInterface() {
+  const { type, id } = useParams()
+  const state = useLocation().state as { reviewPayload?: { result?: TestResult } } | null
+  if (type === 'reading' && isRetiredCambridge1ReadingTest(id) && !state?.reviewPayload?.result) {
+    return <Navigate replace to="/ielts/reading/tests" />
+  }
   return <AttemptEntryBoundary exam="IELTS"><FullMockSectionGate><TestInterfaceContent /></FullMockSectionGate></AttemptEntryBoundary>
 }
 

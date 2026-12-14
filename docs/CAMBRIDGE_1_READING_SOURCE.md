@@ -1,11 +1,14 @@
 # Cambridge IELTS 1 Reading
 
+These papers are retired from the active Reading catalog. Their original
+identifiers still resolve completed attempts in Analyze.
+
 Source: the user's `Cambridge IELTS 1.pdf`, supplied on 2026-12-11.
 SHA-256: `f32be97876bbfb40f17c504c866fa2a5376990eed9e35ce706b6bbfb192342fa`.
 Page references below use the printed page numbers, rather than the PDF viewer index.
 The user explicitly requested adding these as new papers even if older questions overlap.
 
-| New catalog number | Source paper | Reading pages | Answer pages | Answer slots |
+| Import order | Source paper | Reading pages | Answer pages | Answer slots |
 | --- | --- | --- | --- | --- |
 | 1 | Academic Practice Test 1 | 20–30 | 131–133 | 40 |
 | 2 | Academic Practice Test 2 | 40–50 | 135–137 | 41 |
@@ -33,11 +36,6 @@ controls; correct-answer feedback is below the drawing so it cannot obscure
 source labels or arrows.
 
 Stable test IDs are `cambridge-1-reading-1` through `cambridge-1-reading-5`.
-Existing test, section and question IDs are unchanged. Previous Reading
-catalog entries follow the five new papers, beginning at 6, with presentation
-titles updated for the runner and saved reviews. The first old library paper
-(`ielts-reading-full-vol1`) is now catalog number 18. Bookmark and attempt
-references continue to use their existing IDs.
 
 Every answerable question has an exact matching source quotation. The 194
 question objects include two grouped selection objects covering five extra

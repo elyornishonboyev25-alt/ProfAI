@@ -68,6 +68,11 @@ The existing Listening runner handles the verified recording. Its two-minute rev
 
 Both skills reserve positions 1–44 for Cambridge. Remaining old papers follow from 45 in their previous relative order. Stable old paper/question IDs, result records, source objects and archived review routes remain intact. Renumbering does not change existing full-mock source IDs. Existing cover assets are retained.
 
+The Cambridge IELTS 1 Reading papers are retired from new attempts. Reading
+Full Test 45 is the existing Cambridge IELTS 9 Academic Test 4
+(`reading-roadmap-full-1`). The Cambridge 1 source papers remain available
+through review of submitted results.
+
 Seven old Reading entries and one Listening entry are removed from discovery after complete-paper comparison:
 
 | Existing paper ID | Cambridge source |

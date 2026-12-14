@@ -2,6 +2,7 @@ import type { WritingEvaluation } from '@/services/geminiAI'
 import type { WritingTask } from '@/data/writingTestData'
 import { accountStorage, accountStorageFor } from '@/utils/accountStorage'
 import { useAuthStore } from '@/store/authStore'
+import { cambridge1ReadingTests } from '@/data/cambridge1ReadingTests'
 import { compactIeltsResult } from './ieltsPaperSnapshots'
 // Full Mock catalog. Each Full Mock N bundles the four IELTS sections —
 // Listening N, Reading N, Writing N, Speaking N — into one exam package, in the
@@ -34,6 +35,8 @@ export type MockSection = {
   available: boolean
   /** Route to launch this section; null while the section is coming soon. */
   launchPath: string | null
+  /** Completed attempts of a withdrawn paper still open in review mode. */
+  reviewPath?: string
 }
 
 export type FullMockEntry = {
@@ -47,9 +50,12 @@ export type FullMockEntry = {
   fullyReady: boolean
 }
 
-// Keep unavailable slots visible without shifting any original test numbers.
+// Retired Cambridge 1 papers occupied the first five Reading slots in Full Mocks.
+// Keep the other mocks linked to their original papers after the catalog closes that gap.
+const readingCatalog = getIeltsReadingUnifiedCatalog()
+const retiredReadingSlots = cambridge1ReadingTests.length
 const FULL_MOCK_INDICES = getIeltsFullTestCatalog('listening')
-  .filter(entry => getIeltsReadingUnifiedCatalog().some(reading => reading.index === entry.index)
+  .filter(entry => entry.index <= retiredReadingSlots + readingCatalog.length
     && getWritingFullTestCatalog()[entry.index - 1]?.available
     && getIeltsSpeakingFullMockCatalog()[entry.index - 1]?.available)
   .map(entry => entry.index)
@@ -57,7 +63,9 @@ export const TOTAL_FULL_MOCKS = FULL_MOCK_INDICES.length
 export const MOCK_SECTION_COUNT = 4
 
 function buildSections(index: number): MockSection[] {
-  const readingEntry = getIeltsReadingUnifiedCatalog()[index - 1]
+  const retiredReading = cambridge1ReadingTests[index - 1]
+  const readingEntry = readingCatalog[index - 1 - retiredReadingSlots]
+  const reading = retiredReading ?? readingEntry
   const listeningEntry = getIeltsFullTestCatalog('listening').find(entry => entry.index === index)
   const speakingEntry = getIeltsSpeakingFullMockCatalog()[index - 1]
   const writingEntry = getWritingFullTestCatalog()[index - 1]
@@ -86,9 +94,10 @@ function buildSections(index: number): MockSection[] {
       order: 2,
       title: 'Reading',
       durationMinutes: 60,
-      meta: `${readingEntry?.testType === 'General Training' ? '3 parts' : '3 passages'} · ${readingEntry?.totalQuestions ?? 40} questions`,
+      meta: `${(retiredReading?.type ?? readingEntry?.testType) === 'General Training' ? '3 parts' : '3 passages'} · ${reading?.totalQuestions ?? 40} questions`,
       available: readingAvailable,
       launchPath: readingAvailable && readingEntry ? `/test/reading/${readingEntry.testId}` : null,
+      reviewPath: retiredReading ? `/test/reading/${retiredReading.id}` : undefined,
     },
     {
       key: 'writing',

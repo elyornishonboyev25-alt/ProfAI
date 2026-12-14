@@ -1,12 +1,14 @@
 import assert from 'node:assert/strict'
 import React, { act } from 'react'
 import { createRoot } from 'react-dom/client'
-import { MemoryRouter } from 'react-router-dom'
+import { MemoryRouter, Route, Routes } from 'react-router-dom'
 import '@/i18n'
 import ReadingInterface from '@/components/IELTSReadingInterface'
+import TestInterface from '@/pages/TestInterface'
 import { cambridge1ReadingTests } from '@/data/cambridge1ReadingTests'
 import { resolveIeltsTestById } from '@/utils/ieltsTestCatalog'
-import { getIeltsFullTestCatalog, getIeltsReadingUnifiedCatalog, getIeltsVisibleFullTestCatalog, isAvailableIeltsTrackTest } from '@/utils/ieltsTrackCatalog'
+import { getIeltsFullTestCatalog, getIeltsReadingUnifiedCatalog, getIeltsVisibleFullTestCatalog, isAvailableIeltsTrackTest, isIeltsTrackCatalogTest } from '@/utils/ieltsTrackCatalog'
+import { getFullMockById } from '@/utils/ieltsMockCatalog'
 import { calculateIeltsPaperBandScore, evaluateReadingAnswers } from '@/utils/ieltsUtils'
 import { resolveAnswerEvidence, sourceBlocks, findSourceRanges } from '@/utils/answerEvidence'
 import { ieltsResultDetails } from '@/features/learningCenter/ieltsResultDetails'
@@ -18,20 +20,26 @@ import type { TestResult } from '@/types/ieltsTypes'
 
 export async function run() {
   const catalog = getIeltsReadingUnifiedCatalog()
-  assert.deepEqual(catalog.slice(0, 5).map(entry => entry.testId), cambridge1ReadingTests.map(test => test.id))
   assert.deepEqual(catalog.map(entry => entry.index), Array.from({ length: catalog.length }, (_, i) => i + 1))
-  assert.equal(catalog[5].testId, 'reading-roadmap-full-1')
-  assert.equal(catalog.find(entry => entry.testId === 'ielts-reading-full-vol1')!.index, 18)
+  assert.equal(catalog[0].testId, 'reading-roadmap-full-1')
+  assert.equal(catalog.find(entry => entry.testId === 'ielts-reading-full-vol1')!.index, 13)
   assert.deepEqual(getIeltsFullTestCatalog('reading').map(entry => entry.testId), catalog.map(entry => entry.testId))
   assert.equal(new Set(catalog.map(entry => entry.testId)).size, catalog.length)
   const visible = getIeltsVisibleFullTestCatalog('reading')
+  assert.deepEqual(visible.map(entry => entry.index), Array.from({ length: visible.length }, (_, i) => i + 1))
+  assert.equal(visible[43].testId, 'cambridge-21-test-4-reading')
+  assert.deepEqual(visible[44], { ...catalog[0], index: 45, title: 'Reading Full Test 45', coverNumber: 1 })
+  assert.equal(visible[45].testId, 'reading-roadmap-full-2')
+  assert.equal(getFullMockById('full-mock-6')!.sections[1].launchPath, '/test/reading/reading-roadmap-full-1')
   for (const testId of ['reading-roadmap-full-1', 'ielts-reading-full-vol1']) {
     assert.ok(resolveIeltsTestById(testId)!.title.startsWith(`IELTS Reading Full Test ${visible.find(entry => entry.testId === testId)!.index}`))
   }
   assert.deepEqual(cambridge1ReadingTests.map(test => test.totalQuestions), [40, 41, 38, 39, 41])
   let evidenceCount = 0
   for (const test of cambridge1ReadingTests) {
-    assert.equal(isAvailableIeltsTrackTest('reading', test.id), true)
+    assert.equal(visible.some(entry => entry.testId === test.id), false)
+    assert.equal(isIeltsTrackCatalogTest('reading', test.id), false)
+    assert.equal(isAvailableIeltsTrackTest('reading', test.id), false)
     assert.equal(resolveIeltsTestById(test.id)!.id, test.id)
     const answers = Object.fromEntries(test.sections.flatMap(s => s.questions.map(q => [q.id, Array.isArray(q.correctAnswer) ? q.correctAnswer : q.correctAnswer.split(' / ')[0]])))
     const analysis = evaluateReadingAnswers(test.sections, answers)
@@ -68,9 +76,34 @@ export async function run() {
   assert.deepEqual(cambridge1ReadingTests[2].sections[0].questions.slice(0, 6).map(q => q.correctAnswer), ['vi','ii','x','viii','iv','ix'])
   assert.deepEqual(cambridge1ReadingTests[3].sections[0].questions.slice(0, 5).map(q => q.correctAnswer), ['viii','i','ix','iii','vi'])
   assert.deepEqual(cambridge1ReadingTests[4].sections[0].questions.slice(0, 4).map(q => q.correctAnswer), ['D','A','C','E'])
-  console.log(`PASS: five Cambridge papers, 199 raw answer slots, ${evidenceCount} evidence records, unchanged legacy IDs, consecutive numbering and matching client/server scores`)
+  console.log(`PASS: Reading 45 starts with Cambridge 9, five retired papers retain 199 raw answer slots and ${evidenceCount} evidence records for review`)
 
   const container = document.getElementById('root')!
+  const retired = cambridge1ReadingTests[0]
+  const retiredPath = `/test/reading/${retired.id}`
+  assert.equal(getFullMockById('full-mock-1')!.sections[1].launchPath, null)
+  assert.equal(getFullMockById('full-mock-1')!.sections[1].reviewPath, retiredPath)
+  const renderRoute = async (state: object) => {
+    const root = createRoot(container)
+    try {
+      await act(async () => root.render(<MemoryRouter initialEntries={[{ pathname: retiredPath, state }]}><Routes>
+        <Route path="/test/:type/:id" element={<TestInterface />} />
+        <Route path="/ielts/reading/tests" element={<p>Reading catalog</p>} />
+      </Routes></MemoryRouter>))
+      return {
+        text: container.textContent,
+        readOnly: Boolean(container.querySelector('input[data-source-question]:disabled, select[data-source-question]:disabled')),
+      }
+    } finally {
+      await act(async () => root.unmount())
+    }
+  }
+  assert.match((await renderRoute({ sourceTest: retired })).text!, /Reading catalog/, 'The withdrawn route redirects even with cached launch data')
+  const savedResult: TestResult = { testId: retired.id, date: '2026-12-11', score: 0, correctAnswers: 0, totalQuestions: 40, timeSpent: 3600, answers: {} }
+  const review = await renderRoute({ reviewPayload: { result: savedResult } })
+  assert.match(review.text!, /How fire leapt to life/i)
+  assert.ok(review.readOnly, 'The retired route still opens submitted attempts in read-only mode')
+
   for (const [paperIndex, sectionIndex, diagram, number] of [[1,1,'beehive',20],[2,0,'corpus',7],[3,0,'ribbon',6],[4,0,'iron',1]] as const) {
     localStorage.clear()
     const paper = cambridge1ReadingTests[paperIndex]

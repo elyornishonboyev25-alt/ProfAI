@@ -196,11 +196,12 @@ function MockIELTSRunContent() {
   const liveDone = mock.sections.filter(
     (section) => section.available && completedSet.has(section.key),
   ).length
-  const allSectionsDone = mock.fullyReady && liveDone === MOCK_SECTION_COUNT
+  const allSectionsDone = completedSet.size === MOCK_SECTION_COUNT
   const reviewSection = (section: MockSection) => {
     const saved = sectionResults[section.key]
-    if (!saved?.result || !section.launchPath) return
-    navigate(section.launchPath, {
+    const path = section.reviewPath ?? section.launchPath
+    if (!saved?.result || !path) return
+    navigate(path, {
       state: {
         entry: 'mock-ielts',
         from: from ?? 'mock',

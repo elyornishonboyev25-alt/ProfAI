@@ -51,7 +51,7 @@ export default function IELTSSectionTests({ sectionOverride, embedded = false }:
         cambridge: entry.cambridge,
         coverNumber: entry.coverNumber,
         subtitle: entry.cambridge ? `Cambridge IELTS ${entry.cambridge.book} · Test ${entry.cambridge.test}`
-          : entry.source === 'cambridge' ? `Cambridge IELTS 1 · ${entry.testType === 'General Training' ? 'General Training' : `Academic Test ${entry.testId.split('-').slice(-1)[0]}`}`
+          : entry.testId === 'reading-roadmap-full-1' ? 'Cambridge IELTS 9 · Test 4'
             : entry.source === 'roadmap' ? 'Original passages combined' : 'Independent academic test',
         badge: 'Full test',
         durationMinutes: 60,

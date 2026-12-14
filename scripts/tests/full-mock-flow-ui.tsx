@@ -9,7 +9,6 @@ import MockIELTSRun from '@/pages/MockIELTSRun'
 import { getWritingFullTestById } from '@/data/writingTestData'
 import { accountStorage } from '@/utils/accountStorage'
 import { fullMockLaunchState, getFullMockCatalog, getFullMockPendingSection, getFullMockResults, getFullMockSectionRedirect, saveFullMockSectionResult } from '@/utils/ieltsMockCatalog'
-import { getIeltsReadingUnifiedCatalog } from '@/utils/ieltsTrackCatalog'
 import { useAuthStore } from '@/store/authStore'
 import { useBadgeStore } from '@/store/badgeStore'
 import i18n from '@/i18n'
@@ -47,7 +46,7 @@ export async function run() {
         <Route path="/mock/ielts/:mockId" element={<MockIELTSRun />} />
       </Routes>
     </MemoryRouter>
-    await act(async () => root!.render(pathname.endsWith('/writing-full-1') ? <StrictMode>{tree}</StrictMode> : tree))
+    await act(async () => root!.render(pathname.endsWith('/writing-full-6') ? <StrictMode>{tree}</StrictMode> : tree))
     await flush()
   }
   const click = async (label: string) => {
@@ -78,14 +77,14 @@ export async function run() {
     useAuthStore.getState().setSession({ user: { id: 'mock-flow-qa', fullName: 'QA', email: 'qa@example.test', role: 'USER', premium: true, xp: 0, level: 1, currentStreak: 0, onboardingCompleted: true }, accessToken: 'local-qa', refreshToken: 'local-qa' })
     const catalog = getFullMockCatalog()
     assert.equal(catalog.length, 34)
-    assert.equal(catalog.filter(mock => mock.fullyReady).length, 32)
+    assert.equal(catalog.filter(mock => mock.fullyReady).length, 27)
     for (const mock of catalog) {
       if (mock.index === 17) {
         assert.equal(mock.fullyReady, false, 'incomplete Listening recording cannot form a runnable full mock')
         assert.equal(mock.sections.find(section => section.key === 'listening')!.available, false)
         continue
       }
-      if (getIeltsReadingUnifiedCatalog().find(paper => paper.index === mock.index)?.testId === 'reading-roadmap-full-10') {
+      if (mock.index <= 5 || mock.index === 15) {
         assert.equal(mock.fullyReady, false, 'withdrawn Reading paper cannot form a runnable full mock')
         assert.equal(mock.sections.find(section => section.key === 'reading')!.available, false)
         continue
@@ -122,7 +121,7 @@ export async function run() {
       await type('Task one response for this mock exam.')
       await click('Next: Task 2')
       await type('Task two response for this mock exam.')
-      if (mock.index === 1) failWriting = true
+      if (mock.index === 6) failWriting = true
       await click('Submit Full Test')
       await click('Submit full test')
       if (failWriting) {

@@ -19,10 +19,15 @@ const module = { exports: {} }
 new Function('module', 'exports', bundle.outputFiles[0].text)(module, module.exports)
 const catalog = module.exports
 catalog.validateCambridgePairs(catalog.cambridgeIeltsPairs)
+const sourcePairs = JSON.parse(readFileSync('src/data/cambridgeIeltsPapers.json', 'utf8'))
 const printedKeys = JSON.parse(readFileSync('src/data/cambridgeIeltsAnswerKeys.json', 'utf8'))
 const readingPresentation = JSON.parse(readFileSync('src/data/cambridgeReadingPresentation.json', 'utf8')).sections
 assert.equal(Object.keys(readingPresentation).length, 132, 'Every Cambridge Reading passage needs native question copy')
 const panelKeys = new Set()
+// Older app builds and paper snapshots can still reference the immutable source assets.
+for (const pair of sourcePairs) for (const skill of ['reading', 'listening']) for (const section of pair[skill].paper.sections) {
+  for (const match of (section.sourceQuestionsHtml ?? '').matchAll(/data-cambridge-panel="([^"]+)"/g)) panelKeys.add(match[1])
+}
 const romans = ['i', 'ii', 'iii', 'iv', 'v', 'vi', 'vii', 'viii', 'ix', 'x']
 function sourceVariants(value) {
   const alternatives = text => {
@@ -55,11 +60,37 @@ for (const pair of catalog.cambridgeIeltsPairs) for (const skill of ['reading', 
       assert.deepEqual([...boundIds].sort(), section.questions.map(q => q.id).sort(), `${section.id}: native question bindings are incomplete`)
       assert.deepEqual(Object.keys(presentation.questions).sort(), [...boundIds].sort(), `${section.id}: display metadata disagrees with controls`)
       for (const question of section.questions) assert.doesNotMatch(question.text, /^Questions.*answer\s*\d+$/, `${question.id}: placeholder copy remains`)
+    } else {
+      assert.equal(section.sourceQuestionsHtml, undefined, `${section.id}: Listening must use native question groups`)
+      assert.ok(section.groups?.length, `${section.id}: missing native Listening groups`)
+      const boundSlots = []
+      for (const group of section.groups) {
+        assert.ok(group.range.trim() && group.instruction.trim() && group.blocks.length, `${section.id}: incomplete Listening group`)
+        const addSegments = segments => boundSlots.push(...segments.filter(segment => typeof segment === 'object').map(segment => segment.blank))
+        for (const block of group.blocks) {
+          if (block.kind === 'note') addSegments(block.segments)
+          if (block.kind === 'flow') for (const box of block.boxes) addSegments(box.segments)
+          if (block.kind === 'table') for (const row of block.rows) {
+            assert.equal(row.length, block.columns.length, `${section.id}: malformed Listening table`)
+            for (const cell of row) addSegments(cell.segments)
+          }
+          if (block.kind === 'grid') boundSlots.push(...block.rows.map(row => row.blank))
+          if (block.kind === 'mcq' || block.kind === 'multi-mcq') {
+            assert.ok(block.options.length >= 3 && block.options.every(option => option.trim()), `${section.id}: missing choice text`)
+            boundSlots.push(...(block.kind === 'mcq' ? [block.blank] : block.blanks))
+          }
+          if (block.kind === 'drawing') {
+            assert.ok(block.label && block.width > 0 && block.height > 0 && /^[M0-9, z-]+$/.test(block.path), `${section.id}: invalid inline map or plan`)
+          }
+        }
+      }
+      const expectedSlots = Array.from({ length: 10 }, (_, index) => section.questions[0].number + index)
+      assert.deepEqual(boundSlots.sort((a, b) => a - b), expectedSlots, `${section.id}: native controls must cover each answer slot once`)
+      for (const question of section.questions) assert.doesNotMatch(question.text, /^Questions.*answer\s*\d+$/, `${question.id}: placeholder copy remains`)
     }
     const prose = [section.content ?? '', ...(section.paragraphs ?? []).map(item => item.content)].join(' ')
     assert.ok(!/1718867188|LouisQuang|LoulsQuang|irLanguage|AFARINESH|zandienglish|@realexamielts/i.test(prose), `${section.id}: source advertising remains in prose`)
     assert.ok(!/untorgeable|searrien|moressive|wisits|errdangered|conte tale like prac/i.test(prose), `${section.id}: reviewed OCR corruption returned`)
-    for (const match of (section.sourceQuestionsHtml ?? '').matchAll(/data-cambridge-panel="([^"]+)"/g)) panelKeys.add(match[1])
     if (section.showParagraphLabels && section.paragraphs) {
       const labels = section.paragraphs.map(item => item.label).filter(Boolean)
       assert.deepEqual(labels, Array.from({ length: labels.length }, (_, i) => String.fromCharCode(65 + i)), `${section.id}: source paragraph letters are incomplete`)
@@ -96,11 +127,11 @@ for (const key of panelKeys) {
 }
 assert.equal(readdirSync('public/assets/cambridge-ielts/panels').filter(name => name.endsWith('.json')).length, panelKeys.size, 'Unused source panels must not ship')
 console.log(`Printed keys: ${catalog.cambridgeIeltsPairs.length * 2} papers grade 40/40; ${panelKeys.size} immutable native SVG question panels.`)
-console.log('Reading presentation: 132 native HTML passages with complete question bindings; original diagrams remain inline SVG.')
+console.log('Presentation: 132 native Reading passages and 176 native Listening parts with complete answer bindings.')
 
 for (const track of ['reading', 'listening']) {
   const legacy = track === 'reading' ? catalog.getIeltsReadingUnifiedCatalog() : catalog.getIeltsFullTestCatalog(track)
-  const { entries, replacedIds } = catalog.buildCambridgeTrackCatalog(track, legacy, catalog.cambridgeIeltsPairs, catalog.resolveIeltsTestById)
+  const { entries, replacedIds } = catalog.buildCambridgeTrackCatalog(track, legacy, sourcePairs, catalog.resolveIeltsTestById)
   const legacyQuestionIds = new Set(legacy.flatMap(entry => catalog.resolveIeltsTestById(entry.testId)?.sections.flatMap(section => section.questions.map(question => question.id)) ?? []))
   const ids = new Set()
   const existingWholeDuplicates = []

@@ -3754,11 +3754,10 @@ export default function IELTSReadingInterface({
         .map((blank) => listeningQuestionByNumber.get(blank))
         .filter((question): question is Question => Boolean(question))
       if (questions.length === 0) return null
-      const selected = questions
-        .map((question) => answers[question.id])
-        .filter((answer): answer is string => typeof answer === 'string' && answer.length > 0)
-      const correctSelections = new Set(questions.flatMap((question) => getCorrectChoiceTokens(question)))
       const primaryQuestion = questions[0]
+      const usesUnorderedSlots = primaryQuestion.scoring === 'unordered-slots'
+      const selected = questions.flatMap(getSelectedChoiceTokens)
+      const correctSelections = new Set(questions.flatMap(getCorrectChoiceTokens))
       const primaryIndex = getCurrentSectionGlobalIndex(primaryQuestion.id)
       const isFlagged = questions.some((question) => flaggedQuestions.includes(getCurrentSectionGlobalIndex(question.id)))
       const toggleChoice = (letter: string) => {
@@ -3766,7 +3765,8 @@ export default function IELTSReadingInterface({
           ? selected.filter((answer) => answer !== letter)
           : [...selected, letter].slice(0, block.selectionLimit)
         next.sort()
-        questions.forEach((question, index) => handleAnswerChange(question.id, next[index] ?? ''))
+        if (usesUnorderedSlots) handleAnswerChange(primaryQuestion.id, next)
+        else questions.forEach((question, index) => handleAnswerChange(question.id, next[index] ?? ''))
       }
 
       return (
@@ -3921,6 +3921,13 @@ export default function IELTSReadingInterface({
               review={isReviewMode} showCorrectAnswers={reviewShowCorrectAnswers} reviewQuestions={reviewQuestionMap} />
           </div>
           return <ListeningDiagram key={key} src={block.src} alt={block.alt} caption={block.caption} />
+        case 'drawing':
+          return (
+            <svg key={key} role="img" aria-label={block.label} viewBox={`0 0 ${block.width} ${block.height}`}
+              className="mx-auto my-3 block h-auto w-full max-w-3xl text-slate-900">
+              <path d={block.path} fill="currentColor" fillRule="evenodd" />
+            </svg>
+          )
         case 'diagram':
           if (block.diagram === 'old-water-mill') return <OldWaterMillDiagram key={key} renderAnswer={number => blankInput(number, 'sm', true, /[^A-G]/g)} />
           return <EducationHouseDiagram key={key} renderAnswer={number => blankInput(number, 'sm', true)} />

@@ -27,7 +27,8 @@ Cambridge 12 prints its four tests as 5–8. These are represented as ordinal te
 - `src/data/cambridgeIeltsSources.json`: supplied filenames, PDF SHA-256 values, source/media records and verified replacements.
 - `src/data/cambridgeIeltsAnswerKeys.json`: independently transcribed printed keys, unordered answer ranges and original option lists where existing widgets use words instead of source letters.
 - `src/data/cambridgeReadingPresentation.json`: native question text and controls for all 132 Reading passages, keyed by stable section/question IDs.
-- `public/assets/cambridge-ielts/panels`: 455 immutable source panels retained for Listening and archived source markup. Their source hashes remain stable.
+- `src/data/cambridgeListeningPresentation.json`: native question groups, controls and inline map geometry keyed by Listening section and question IDs.
+- `public/assets/cambridge-ielts/panels`: 455 immutable panels retained for archived source markup and older app builds.
 
 All 44 Reading papers use the shared exam typography and question cards: selectable question text, radio choices, matching menus, inline completion fields, semantic tables and option banks. Full question-page drawings and detached answer grids are replaced by native HTML. Passage titles appear in the passage heading. The Falkirk Wheel, Mary Rose and Roman qanat figures remain inline SVG; the biogas flowchart uses native boxes and SVG arrows. No displayed drawing depends on a raster image or external image decoder.
 
@@ -37,7 +38,9 @@ Passage text was checked for OCR artifacts and broken paragraph joins. Correctio
 
 Parenthesized answer alternatives preserve their surrounding words: `(its/huarango/the) branches` accepts `branches`, `its branches`, `huarango branches` and `the branches`, never bare `its`. Accepted Reading variants respect the printed word limit. Numbered answers accepted in either order earn one mark per distinct match, including partial credit.
 
-## Listening audio
+## Listening presentation and audio
+
+All 44 Cambridge Listening papers use the same layouts as the existing IvyGoo Listening tests. Notes, forms, tables and flow charts have numbered fields in the question content. Choice and matching questions use the shared Listening controls. Maps and plans render as inline SVG. Saved attempts use the current presentation through their original section IDs and answer bindings.
 
 Cambridge 12 ordinal Test 2 (printed Test 6, catalogue Test 6) reuses the existing `ielts-listening-33` recording. Its local copy is `/audio/cambridge-ielts/12-test-2.mp3`, lasts 2028.054 seconds and matches the existing verified transcript's SHA-256:
 

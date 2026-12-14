@@ -163,14 +163,15 @@ export const evaluateReadingAnswers = (
     let sectionSkipped = 0
     const multiChoiceScores = new Map<string, number>()
 
-    // Listening's numbered slots share an unordered answer pool. Each correct
-    // choice earns one mark, including when the other choice is wrong or empty.
+    // Some Listening papers store one question per numbered slot in an
+    // unordered pool. Questions that already store the entire pool are
+    // graded by checkAnswer below.
     for (const group of section.groups ?? []) {
       for (const block of group.blocks) {
         if (block.kind !== 'multi-mcq') continue
         const questions = block.blanks
           .map((number) => section.questions.find((question) => question.number === number))
-          .filter((question): question is Question => Boolean(question))
+          .filter((question): question is Question => Boolean(question && question.scoring !== 'unordered-slots'))
         const remainingChoices = new Set(questions.flatMap((question) =>
           (Array.isArray(question.correctAnswer)
             ? question.correctAnswer

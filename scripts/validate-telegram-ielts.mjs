@@ -9,6 +9,7 @@ const evidence = JSON.parse(fs.readFileSync('scripts/fixtures/telegram-ielts-int
 const bundled = await build({ stdin: { contents: `
 export { evaluateReadingAnswers } from './src/utils/ieltsUtils';
 export { listKnownIeltsTests, resolveIeltsTestById } from './src/utils/ieltsTestCatalog';
+export { findCambridgeIeltsSource } from './src/data/cambridgeIeltsTests';
 export { readingDaySections } from './src/data/readingDaySections';
 export { readingMockDayTests } from './src/data/readingMockDayTests';
 export { getWritingFullTestCatalog, getWritingTaskById } from './src/data/writingTestData';
@@ -24,7 +25,9 @@ const known = c.listKnownIeltsTests()
 const oldReading = [...known.filter(t => t.module === 'Reading' && !t.sections.some(s => s.sourceQuestionsHtml)).flatMap(t => t.sections), ...Object.values(c.readingDaySections), ...Object.values(c.readingMockDayTests).flatMap(t => t.sections)]
 const seenPassages = new Set(oldReading.map(s => normalize(s.title)))
 const seenOpening = new Set(oldReading.map(s => normalize(s.content ?? s.paragraphs?.map(p => p.content).join(' ') ?? '').split(' ').slice(0, 60).join(' ')))
-const baseline = known.filter(t => t.module === 'Listening' && !t.sections.some(s => s.sourceQuestionsHtml))
+// Cambridge imports have their own whole-paper comparison and can intentionally
+// share a printed key with a previously published Telegram paper.
+const baseline = known.filter(t => t.module === 'Listening' && !c.findCambridgeIeltsSource(t.id) && !t.sections.some(s => s.sourceQuestionsHtml))
 const seenListeningKeys = new Set(baseline.map(t => t.sections.flatMap(s => s.questions.flatMap(q => Array.isArray(q.correctAnswer) ? q.correctAnswer : [q.correctAnswer])).map(normalize).join('|')))
 const mediaHashes = new Set()
 

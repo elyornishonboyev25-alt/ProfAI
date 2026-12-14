@@ -57,6 +57,7 @@ export type ListeningBlock =
     | { kind: 'multi-mcq'; blanks: number[]; prompt: string; options: string[]; selectionLimit: number }
     | { kind: 'table'; columns: string[]; rows: { segments: ListeningSegment[] }[][] }
     | { kind: 'image'; src: string; alt: string; caption?: string }
+    | { kind: 'drawing'; width: number; height: number; path: string; label: string }
     | { kind: 'diagram'; diagram: 'education-house' | 'old-water-mill' }
     | { kind: 'space' }
 

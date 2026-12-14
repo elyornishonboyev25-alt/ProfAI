@@ -1,8 +1,15 @@
 import type { CambridgeIeltsPair } from '@/utils/cambridgeIelts'
 import papers from './cambridgeIeltsPapers.json'
 import sources from './cambridgeIeltsSources.json'
+import { presentCambridgeListeningSection } from './cambridgeListeningPresentation'
 
-export const cambridgeIeltsPairs = papers as readonly CambridgeIeltsPair[]
+export const cambridgeIeltsPairs = (papers as CambridgeIeltsPair[]).map(({ reading, listening }) => ({
+  reading,
+  listening: {
+    ...listening,
+    paper: { ...listening.paper, sections: listening.paper.sections.map(presentCambridgeListeningSection) },
+  },
+}))
 export const cambridgeReplacedTestIds = sources.replacedTestIds
 
 export function findCambridgeIeltsSource(id: string) {

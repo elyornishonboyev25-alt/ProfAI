@@ -20,7 +20,7 @@ import { mockListeningTests } from '../data/listeningPassages'
 import { resolveGeneratedTestById } from './generatedIeltsTests'
 import { readingEvidenceKeyConflicts } from '../data/readingAnswerEvidence'
 import { cambridgeIeltsPairs } from '../data/cambridgeIeltsTests'
-import { presentCambridgeListeningSection } from '../data/cambridgeListeningPresentation'
+import { presentCambridgeListeningTest } from '../data/cambridgeListeningPresentation'
 
 const CATALOG: IELTSTest[] = [
   ...cambridgeIeltsPairs.flatMap(pair => [pair.reading.paper, pair.listening.paper]),
@@ -54,9 +54,9 @@ export function resolveIeltsTestById(testId: string, result?: Pick<TestResult, '
   const known = CATALOG.find((test) => test.id === normalized) ?? resolveGeneratedTestById(normalized)
   const repairVerifiedCorrections = (paper: IELTSTest): IELTSTest => {
     if (paper.module === 'Listening' && known) {
+      const presented = presentCambridgeListeningTest(paper)
+      if (presented !== paper) return presented
       const sections = paper.sections.map(section => {
-        const presented = presentCambridgeListeningSection(section)
-        if (presented !== section) return presented
         const current = known.sections.find(item => item.id === section.id)
         if (!current) return section
         if ((section.id === 'tg-l31-part1' && section.sourceQuestionsHtml?.includes('102 Street, Northbridge'))

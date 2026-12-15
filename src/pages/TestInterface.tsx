@@ -1,6 +1,7 @@
 import { useCopy } from '@/i18n/interface'
 import { hasIncompleteListeningRecording } from '@/data/listeningContentIntegrity'
 import { findCambridgeIeltsSource } from '@/data/cambridgeIeltsTests'
+import { presentCambridgeListeningTest } from '@/data/cambridgeListeningPresentation'
 import { isRetiredCambridge1ReadingTest } from '@/data/cambridge1ReadingTests'
 import AttemptEntryBoundary from '@/components/tests/AttemptEntryBoundary'
 import { testReturnPath } from '@/utils/testNavigation'
@@ -165,7 +166,7 @@ function TestInterfaceContent() {
       const randomSession = id === 'random' ? accountStorageFor(owner).getItem('ielts_test_route_reading_random') : null
       const saved = readActiveTestPaper<IELTSTest>(randomSession ?? key, owner)
       if (saved && (saved.id === id || id === 'random')) {
-        setTestData(withReadingCatalogTitle(saved))
+        setTestData(withReadingCatalogTitle(presentCambridgeListeningTest(saved)))
         setLoading(false)
         return
       }

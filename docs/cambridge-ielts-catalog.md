@@ -40,7 +40,7 @@ Parenthesized answer alternatives preserve their surrounding words: `(its/huaran
 
 ## Listening presentation and audio
 
-All 44 Cambridge Listening papers use the same layouts as the existing IvyGoo Listening tests. Notes, forms, tables and flow charts have numbered fields in the question content. Choice and matching questions use the shared Listening controls. Maps and plans render as inline SVG. Saved attempts use the current presentation through their original section IDs and answer bindings.
+All 44 Cambridge Listening papers use the shared IvyGoo Listening workspace, including resumed drafts, Full Mocks and direct review links. Notes, forms, tables and flow charts have numbered fields in the question content. Choice and matching questions use the shared Listening controls. Maps and plans render as inline SVG. Resuming a draft or opening a saved review applies the current presentation through the original section and answer IDs, preserving the learner's responses.
 
 Cambridge 12 ordinal Test 2 (printed Test 6, catalogue Test 6) reuses the existing `ielts-listening-33` recording. Its local copy is `/audio/cambridge-ielts/12-test-2.mp3`, lasts 2028.054 seconds and matches the existing verified transcript's SHA-256:
 

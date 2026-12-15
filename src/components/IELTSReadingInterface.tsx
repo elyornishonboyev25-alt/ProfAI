@@ -1,4 +1,5 @@
 import { useCheckpointState } from '@/hooks/useCheckpointState'
+import { presentCambridgeListeningTest } from '@/data/cambridgeListeningPresentation'
 import { presentCambridgeReadingSection } from '@/data/cambridgeReadingPresentation'
 import '@/styles/cambridge-reading-presentation.css'
 import { useCopy } from '@/i18n/interface'
@@ -15,6 +16,7 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { useLocation } from 'react-router-dom'
 import {
   ArrowLeftIcon,
+  ArrowPathIcon,
   BookmarkIcon,
   ChatBubbleBottomCenterTextIcon,
   LightBulbIcon,
@@ -84,6 +86,7 @@ interface IELTSReadingInterfaceProps {
   fullMockId?: string
   onComplete: (results: TestResult) => void
   onExit: () => void
+  onRetake?: () => void
   reviewPayload?: {
     result: TestResult
     showCorrectAnswers?: boolean
@@ -97,10 +100,14 @@ interface IELTSReadingInterfaceProps {
   }
 }
 
-function scrollReadingReviewQuestionIntoView(questionId: string) {
-  const pane = document.getElementById('reading-questions-pane')
+function scrollReviewQuestionIntoView(questionId: string) {
   const card = document.getElementById(`question-card-${questionId}`)
-  if (!pane || !card) return
+  if (!card) return
+  const pane = document.getElementById('reading-questions-pane')
+  if (!pane) {
+    card.scrollIntoView({ block: 'center', inline: 'nearest' })
+    return
+  }
   const headerHeight = pane.querySelector<HTMLElement>('.sticky')?.offsetHeight ?? 0
   pane.scrollTop += card.getBoundingClientRect().top - pane.getBoundingClientRect().top - headerHeight - 12
 }
@@ -223,15 +230,17 @@ function PremiumCard({ children, onClick, className = "", gradient = "from-ivy-5
 }
 
 export default function IELTSReadingInterface({
-  test,
+  test: sourceTest,
   onComplete,
   onExit,
+  onRetake,
   reviewPayload,
   launchPreset,
   fullMockId,
   startAccess,
 }: IELTSReadingInterfaceProps) {
   const { c: uiCopy } = useCopy()
+  const test = useMemo(() => presentCambridgeListeningTest(sourceTest), [sourceTest])
   const isReviewMode = Boolean(reviewPayload?.result)
   const isListening = test.module === 'Listening'
   const startRequestRef = useRef(false)
@@ -886,31 +895,34 @@ export default function IELTSReadingInterface({
   const reviewFocusedQuestion = currentSection?.questions.find(question => question.id === reviewFocusedQuestionId)
     ?? currentSection?.questions[0]
   const reviewRouteKey = useLocation().key
+  const initialReviewQuestionId = reviewPayload?.initialQuestionId
   const reviewFocusKey = `ielts-review-focus:${badgeUserId ?? 'guest'}:${test.id}:${reviewPayload?.result.date ?? ''}:${reviewRouteKey}`
+    + (isListening && initialReviewQuestionId ? `:${initialReviewQuestionId}` : '')
   const pendingReviewFocusRef = useRef<string | null>(null)
   useEffect(() => {
-    if (!isReviewMode || isListening) return
+    if (!isReviewMode) return
     let savedId: string | null = null
     try { savedId = window.sessionStorage.getItem(reviewFocusKey) } catch { /* review still works without storage */ }
-    const id = savedId ?? reviewPayload?.initialQuestionId
-    const sectionIndex = activeSections.findIndex(section => section.questions.some(question => question.id === id))
+    const id = savedId ?? initialReviewQuestionId
+    if (!id) return
+    const sectionIndex = sectionMeta.findIndex(section => section.questionIds.includes(id))
     if (sectionIndex < 0) return
-    pendingReviewFocusRef.current = id!
+    pendingReviewFocusRef.current = id
     const meta = sectionMeta[sectionIndex]
     setCurrentSectionIndex(sectionIndex)
-    setLastActiveQuestionIndex(meta.startIndex + meta.questionIds.indexOf(id!))
-    const timeout = window.setTimeout(() => scrollReadingReviewQuestionIntoView(id!), 150)
+    setLastActiveQuestionIndex(meta.startIndex + meta.questionIds.indexOf(id))
+    const timeout = window.setTimeout(() => scrollReviewQuestionIntoView(id), 150)
     return () => window.clearTimeout(timeout)
-  }, [isReviewMode, isListening, reviewPayload?.initialQuestionId, reviewFocusKey, activeSections, sectionMeta])
+  }, [isReviewMode, initialReviewQuestionId, reviewFocusKey, sectionMeta])
 
   useEffect(() => {
-    if (!isReviewMode || isListening || !reviewFocusedQuestionId) return
+    if (!isReviewMode || !reviewFocusedQuestionId) return
     // The initial default question must not overwrite the restored selection
     // before React has applied the section/question state updates above.
     if (pendingReviewFocusRef.current && pendingReviewFocusRef.current !== reviewFocusedQuestionId) return
     pendingReviewFocusRef.current = null
     try { window.sessionStorage.setItem(reviewFocusKey, reviewFocusedQuestionId) } catch { /* optional focus persistence */ }
-  }, [isReviewMode, isListening, reviewFocusKey, reviewFocusedQuestionId])
+  }, [isReviewMode, reviewFocusKey, reviewFocusedQuestionId])
 
   const submitPreview = useMemo(() => {
     const sections = activeSections.map((section, sectionIndex) => {
@@ -1842,8 +1854,8 @@ export default function IELTSReadingInterface({
       const localIdx = globalIndex - meta.startIndex;
       const qId = meta.questionIds[localIdx];
       if (qId) {
-        if (isReviewMode && !isListening) {
-          scrollReadingReviewQuestionIntoView(qId)
+        if (isReviewMode) {
+          scrollReviewQuestionIntoView(qId)
           return
         }
         const el = document.getElementById(`question-card-${qId}`);
@@ -6610,6 +6622,12 @@ export default function IELTSReadingInterface({
               <button type="button" onClick={() => { setOptionsPage('menu'); setShowOptionsModal(true) }} aria-label={uiCopy("Display settings")} className="p-2.5 rounded-xl text-slate-600 hover:bg-ivy-50 transition-colors" title={uiCopy("Menu")}>
                 <Bars3Icon className="h-5 w-5" />
               </button>
+              {isReviewMode && onRetake && (
+                <button type="button" onClick={onRetake} aria-label={uiCopy("Re-Do Test")} title={uiCopy("Re-Do Test")}
+                  className="rounded-xl p-2.5 text-slate-600 transition-colors hover:bg-ivy-50">
+                  <ArrowPathIcon className="h-5 w-5" />
+                </button>
+              )}
               {!isReviewMode ? (
                 <>
                   <button type="button" onClick={() => setShowNotes(!showNotes)} aria-label={uiCopy("Notes")} aria-pressed={showNotes} className="p-2.5 rounded-xl text-slate-600 hover:bg-ivy-50 transition-colors" title={uiCopy("Notes")}>

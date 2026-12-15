@@ -2,9 +2,13 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import React, { act } from 'react'
 import { createRoot } from 'react-dom/client'
-import { MemoryRouter } from 'react-router-dom'
+import { MemoryRouter, Route, Routes } from 'react-router-dom'
 import Listening from '@/components/IELTSReadingInterface'
+import ResultsReview from '@/pages/ResultsReview'
+import TestInterface from '@/pages/TestInterface'
 import { findCambridgeIeltsSource, findCambridgeIeltsTest } from '@/data/cambridgeIeltsTests'
+import { saveActiveTestPaper } from '@/utils/activeTestPaper'
+import { accountStorageFor } from '@/utils/accountStorage'
 import { isAvailableIeltsTrackTest, getIeltsVisibleFullTestCatalog } from '@/utils/ieltsTrackCatalog'
 import { resolveIeltsTestById } from '@/utils/ieltsTestCatalog'
 import { evaluateReadingAnswers } from '@/utils/ieltsUtils'
@@ -39,10 +43,15 @@ export async function run() {
         await delay(2400)
         const play = [...container.querySelectorAll('button')].find(button => button.textContent?.trim() === 'Play')
         assert.ok(play, `${id}: audio start control`)
-        const firstQuestion = test.sections[0].questions[0]
-        assert.ok(container.querySelector(`#question-card-${firstQuestion.id} :is(input, button)`), `${id}: answer control should be inside the question`)
-        assert.equal(container.querySelector('[data-cambridge-panel], .cambridge-answer-grid'), null, `${id}: use native Listening components`)
         await act(async () => play.click())
+        for (const [index, section] of test.sections.entries()) {
+          await act(async () => container.querySelector<HTMLButtonElement>(`[aria-label="Go to Part ${index + 1}"]`)!.click())
+          for (const question of section.questions) {
+            assert.ok(container.querySelector(`#question-card-${question.id}`), `${question.id}: question must have a native answer position`)
+          }
+          assert.ok(container.querySelector('[id^="question-card-"] :is(input, button)'), `${section.id}: part must have native answer controls`)
+          assert.equal(container.querySelector('[data-cambridge-panel], .cambridge-answer-grid'), null, `${section.id}: uses the shared Listening layout`)
+        }
         for (const [index, expected] of tracks.entries()) {
           const part = index + 1
           const audio = container.querySelector('audio')!
@@ -67,20 +76,55 @@ export async function run() {
     const archived = JSON.parse(readFileSync('src/data/cambridgeIeltsPapers.json', 'utf8')) as { listening: { paper: IELTSTest } }[]
     const snapshot = archived[0].listening.paper
     const answer = snapshot.sections[1].questions[0]
-    const savedAnswers = { [answer.id]: String(answer.correctAnswer) }
+    const savedAnswers = { [answer.id]: 'animals' }
+    const assertNativeFarmNotes = (readOnly: boolean) => {
+      const input = container.querySelector<HTMLInputElement>(`#question-card-${answer.id} input`)
+      assert.equal(input?.value, savedAnswers[answer.id])
+      assert.equal(input?.disabled, readOnly)
+      assert.ok(input?.closest('p')?.textContent?.includes('take care not to harm any'), 'Answer field is inline with the question')
+      assert.ok(container.querySelector('svg[aria-label="Fiddy Working Heritage Farm"] path'), 'The original map remains inline')
+      assert.equal(container.querySelector('[data-cambridge-panel], .cambridge-answer-grid'), null)
+    }
+
+    assert.match(snapshot.sections[1].sourceQuestionsHtml!, /data-cambridge-panel/, 'The resume fixture uses the published old layout')
+    localStorage.clear()
+    const session = `ielts_test_session_${snapshot.id}`
+    accountStorageFor('guest').setItem(session, JSON.stringify({
+      isTestActive: true, testMode: 'simulation', currentSectionIndex: 1, currentAudioIndex: 1,
+      audioCurrentTime: 34, lastActiveQuestionIndex: 10, flaggedQuestions: [10], answers: savedAnswers,
+    }))
+    saveActiveTestPaper(session, snapshot, 'guest')
+    const draftRoot = createRoot(container)
+    try {
+      await act(async () => draftRoot.render(<MemoryRouter initialEntries={[{ pathname: `/test/listening/${snapshot.id}`, state: { resumeIntent: true } }]}>
+        <Routes><Route path="/test/:type/:id" element={<TestInterface />} /></Routes>
+      </MemoryRouter>))
+      assertNativeFarmNotes(false)
+      assert.equal(container.querySelector('audio')?.getAttribute('src'), snapshot.sections[1].audioUrl)
+      const resumed = JSON.parse(accountStorageFor('guest').getItem(session)!)
+      assert.equal(resumed.audioCurrentTime, 34)
+      assert.deepEqual(resumed.flaggedQuestions, [10])
+      assert.deepEqual(resumed.answers, savedAnswers)
+    } finally {
+      await act(async () => draftRoot.unmount())
+    }
+
+    localStorage.clear()
     const result = {
       testId: snapshot.id, date: new Date().toISOString(), score: 0, correctAnswers: 1, totalQuestions: 40, timeSpent: 1,
-      answers: savedAnswers, detailedBreakdown: { paperSnapshot: snapshot, activeSectionIds: [snapshot.sections[1].id] },
+      answers: savedAnswers, detailedBreakdown: { paperSnapshot: snapshot, activeSectionIds: snapshot.sections.map(section => section.id) },
     } as TestResult
     const restored = resolveIeltsTestById(snapshot.id, result)!
     const root = createRoot(container)
     try {
-      await act(async () => root.render(<MemoryRouter><Listening test={restored}
-        reviewPayload={{ result, showCorrectAnswers: true, initialQuestionId: answer.id }}
-        onComplete={() => {}} onExit={() => {}} /></MemoryRouter>))
-      assert.equal(container.querySelector<HTMLInputElement>(`#question-card-${answer.id} input`)?.value, savedAnswers[answer.id])
-      assert.ok(container.querySelector('svg[aria-label="Fiddy Working Heritage Farm"] path'), 'Archived review retains the inline map')
-      assert.equal(container.querySelector('[data-cambridge-panel], .cambridge-answer-grid'), null)
+      assert.equal(restored.sections[1].sourceQuestionsHtml, undefined)
+      await act(async () => root.render(<MemoryRouter initialEntries={[{ pathname: `/results/${snapshot.id}/review`, state: { result, initialQuestionId: answer.id } }]}>
+        <Routes><Route path="/results/:testId/review" element={<ResultsReview />} /></Routes>
+      </MemoryRouter>))
+      assert.ok(container.querySelector('.ielts-listening-workspace'))
+      assert.equal(container.querySelector('[aria-label="Go to Part 2"]')?.getAttribute('aria-pressed'), 'true')
+      assertNativeFarmNotes(true)
+      assert.equal(container.querySelector('.listening-review-countdown'), null)
     } finally {
       await act(async () => root.unmount())
     }
@@ -91,7 +135,7 @@ export async function run() {
     const score = (value: string[]) => evaluateReadingAnswers([section], { [multiQuestion.id]: value }).summary.correctAnswers
     assert.equal(score([second, first]), 2, 'Grouped controls preserve unordered scoring')
     assert.equal(score([first]), 1, 'Grouped controls preserve partial credit')
-    console.log('PASS: all 44 Cambridge 11–21 Listening papers, original catalog order, 172 MP3/M4A parts and retained continuous Test 6, automatic playlist progression and final-track-only 2-minute review')
+    console.log('PASS: all 176 Cambridge 11–21 Listening parts use native question controls. Audio playlist, final-track countdown, old draft recovery and full saved review passed.')
   } finally {
     globalThis.fetch = fetchBefore
   }

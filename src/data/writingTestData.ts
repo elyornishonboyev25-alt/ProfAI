@@ -1,6 +1,8 @@
 import { WRITING_TESTS_5_TO_30 } from './writingFullTests5to30'
 
 import { telegramWritingTests } from './telegramIeltsPapers'
+import { cambridgeWritingTests } from './cambridgeProductiveTests'
+import type { CambridgeCoordinate } from '@/utils/cambridgeIelts'
 
 export type WritingTaskType = 'task1' | 'task2'
 
@@ -62,11 +64,12 @@ export type WritingTask = {
   promptLead?: string
   promptQuestion?: string
   instructions?: string
-  source?: { publisher: 'British Council' | 'IDP IELTS' | 'IELTS'; url: string; material: string; checkedOn: string }
+  source?: { publisher: 'British Council' | 'IDP IELTS' | 'IELTS' | 'Cambridge University Press'; url: string; material: string; checkedOn: string }
   available: boolean
 }
 
 export type WritingFullTest = {
+  cambridge?: CambridgeCoordinate
   id: string
   index: number
   title: string
@@ -372,7 +375,7 @@ export function getWritingFullTestCatalog(): WritingFullTest[] {
     tests.push(WRITING_TESTS_5_TO_30[i - 5])
   }
 
-  return [...tests, ...telegramWritingTests]
+  return [...tests, ...telegramWritingTests, ...cambridgeWritingTests]
 }
 
 export function getWritingTaskById(id: string): WritingTask | null {

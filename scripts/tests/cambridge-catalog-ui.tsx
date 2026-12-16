@@ -155,7 +155,7 @@ export async function run() {
     assert.match(document.querySelector('.tl-card')!.textContent!, /Audio pending/)
     assert.equal(document.querySelectorAll('.tl-cambridge-book:nth-child(7) .is-ready').length, 0)
     await render('writing')
-    assert.equal(document.querySelector('[data-status="cambridge"]'), null)
+    assert.ok(document.querySelector('[data-status="cambridge"]'))
     console.log('PASS: Cambridge 11–21, tests 1–44 pairing, complete-paper deduplication, legacy IDs/covers, 11 book groups, book filtering and truthful empty state')
   } finally {
     await act(async () => root.unmount())

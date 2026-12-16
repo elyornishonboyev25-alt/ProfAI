@@ -23,10 +23,10 @@ const titles = new Set(c.CUE_CARDS.map(card => normalize(card.title)))
 const catalog = c.getIeltsSpeakingFullMockCatalog()
 assert.equal(papers.length, 5)
 assert.equal(evidence.length, 5)
-assert.equal(catalog.length, 35)
+assert.equal(catalog.filter(test => !test.cambridge).length, 35)
 assert.equal(c.getIeltsFullTestCatalog('listening').length, 34)
 assert.equal(c.getIeltsReadingUnifiedCatalog().filter(entry => entry.source !== 'cambridge').length, 35)
-assert.equal(c.getWritingFullTestCatalog().length, 35)
+assert.equal(c.getWritingFullTestCatalog().filter(test => !test.cambridge).length, 35)
 for (const [offset, paper] of papers.entries()) {
   const source = evidence[offset]
   assert.equal(paper.index, offset + 31)

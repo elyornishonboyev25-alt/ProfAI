@@ -4,6 +4,7 @@ import { useLocation, useNavigate } from 'react-router-dom'
 import CompactIeltsCatalog from '@/components/catalog/TestLibraryCatalog'
 import type { CompactIeltsTestRow } from '@/components/catalog/CompactIeltsCatalog'
 import { getWritingFullTestCatalog } from '@/data/writingTestData'
+import { orderProductiveLibrary } from '@/data/cambridgeProductiveTests'
 import { useAuthStore, type AuthState } from '@/store/authStore'
 import { getWritingAnalysisHistory } from '@/utils/writingAnalysisStorage'
 import { useAccountDataRevision } from '@/hooks/useAccountDataRevision'
@@ -26,14 +27,16 @@ export default function IELTSWritingTests({ embedded = false }: { embedded?: boo
   const mockResults = useMemo(() => getCatalogMockResults(user?.id, 'writing'), [user?.id, revision])
 
   const rows = useMemo<CompactIeltsTestRow[]>(
-    () => getWritingFullTestCatalog().flatMap((test) => {
+    () => orderProductiveLibrary(getWritingFullTestCatalog()).flatMap(({ test, number, coverNumber }) => {
       if (activeFilter !== 'full') {
         return test.tasks
           .filter((task) => task.taskType === activeFilter)
           .map((task) => ({
             id: task.id,
-            number: test.index,
-            title: `Writing Task ${activeFilter === 'task1' ? 1 : 2} · Test ${test.index}`,
+            number,
+            cambridge: test.cambridge,
+            coverNumber,
+            title: `Writing Task ${activeFilter === 'task1' ? 1 : 2} · Test ${number}`,
             subtitle: task.subtitle,
             badge: activeFilter === 'task1' ? 'Task 1' : 'Task 2',
             durationMinutes: task.durationMinutes,
@@ -44,9 +47,12 @@ export default function IELTSWritingTests({ embedded = false }: { embedded?: boo
       }
       return [{
         id: test.id,
-        number: test.index,
-        title: `Writing Full Test ${test.index}`,
-        subtitle: test.available ? 'Complete academic writing simulation' : 'New full test in preparation',
+        number,
+        cambridge: test.cambridge,
+        coverNumber,
+        title: `Writing Full Test ${number}`,
+        subtitle: test.cambridge ? `Cambridge IELTS ${test.cambridge.book} · Test ${test.cambridge.test}`
+          : test.available ? 'Complete academic writing simulation' : 'New full test in preparation',
         badge: 'Full test',
         durationMinutes: 60,
         detail: '2 tasks · 400+ words',

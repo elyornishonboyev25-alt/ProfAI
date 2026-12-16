@@ -1,5 +1,7 @@
 import { accountStorageFor } from '@/utils/accountStorage'
 import telegramSpeaking from '@/data/telegramIeltsSpeaking.json'
+import { cambridgeSpeakingTests } from '@/data/cambridgeProductiveTests'
+import type { CambridgeCoordinate } from './cambridgeIelts'
 // Speaking practice catalog (1–30) + Full Mock catalog (1–35). Practice tests
 // cycle through Part 1 → Part 2 (cue card) → Part 3, then repeat from Part 1.
 //
@@ -60,6 +62,7 @@ export type SpeakingDayEntry = {
 }
 
 export type SpeakingFullMockEntry = {
+  cambridge?: CambridgeCoordinate
   id: string
   index: number
   title: string
@@ -67,7 +70,7 @@ export type SpeakingFullMockEntry = {
   durationMinutes: number
   available: boolean
   premiumOnly: boolean
-  source?: { url: string; channelPost: string; sha256: string; pages?: number[]; selection?: string }
+  source?: { url: string; channelPost?: string; sha256: string; pages?: number[]; selection?: string }
   /** One Part 1 topic + one Part 2 cue card + one Part 3 theme. */
   parts: {
     part1: Part1Topic
@@ -164,7 +167,7 @@ export function getIeltsSpeakingFullMockCatalog(): SpeakingFullMockEntry[] {
       },
     }
   })
-  return [...originalCatalog, ...(telegramSpeaking as SpeakingFullMockEntry[])]
+  return [...originalCatalog, ...(telegramSpeaking as SpeakingFullMockEntry[]), ...cambridgeSpeakingTests]
 }
 
 export function findIeltsSpeakingDay(id: string): SpeakingDayEntry | null {

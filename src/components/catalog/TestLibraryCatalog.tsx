@@ -79,7 +79,6 @@ function PremiumCatalog({ search, resetSearch, ...props }: Props & { search: str
   const [cambridgeBook, setCambridgeBook] = useState(0)
   const [savedOnly, setSavedOnly] = useState(false)
   const info = meta[section]
-  const objective = section === 'reading' || section === 'listening'
   const Icon = info.icon
   const available = rows.filter(row => row.available)
   const completed = available.filter(row => row.completed).length
@@ -132,7 +131,7 @@ function PremiumCatalog({ search, resetSearch, ...props }: Props & { search: str
     </header>
     <div className="tl-toolbar">
       <div className="tl-status-bar" role="group" aria-label={uiCopy('Test status')}>
-        {statuses.filter(item => item.id !== 'cambridge' || objective).map(({ id, label, icon: StatusIcon }) => <button key={id} type="button" aria-pressed={status === id} data-status={id}
+        {statuses.map(({ id, label, icon: StatusIcon }) => <button key={id} type="button" aria-pressed={status === id} data-status={id}
           title={id === 'new' ? 'New to you: no saved progress or completed work.' : undefined} onClick={() => setStatus(id)}>
           <StatusIcon size={19} aria-hidden="true" /><span><UiText text={label} /></span><b>{matchingRows.filter(row => matchesStatus(row, id)).length}</b>
         </button>)}
@@ -147,7 +146,7 @@ function PremiumCatalog({ search, resetSearch, ...props }: Props & { search: str
         </div>
       </details>
     </div>
-    {status === 'cambridge' && objective && <CambridgeBookFilter rows={matchingRows} selectedBook={cambridgeBook} onSelect={setCambridgeBook} />}
+    {status === 'cambridge' && <CambridgeBookFilter rows={matchingRows} selectedBook={cambridgeBook} onSelect={setCambridgeBook} />}
     {headerExtra && <div className="tl-access-note">{headerExtra}</div>}
     <ProgressiveCatalog items={visible} resetKey={JSON.stringify([owner, section, query, status, cambridgeBook, sort, savedOnly, props.activeFilter, visible.map(row => row.id)])}>{shown => <div className="tl-grid" aria-live="polite" aria-relevant="additions removals">
       {shown.map(row => {

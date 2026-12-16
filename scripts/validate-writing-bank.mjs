@@ -2,35 +2,32 @@ import assert from 'node:assert/strict'
 import { readFileSync, existsSync } from 'node:fs'
 import { execFileSync } from 'node:child_process'
 import { fileURLToPath } from 'node:url'
-import { runInNewContext } from 'node:vm'
-import ts from 'typescript'
+import { buildSync } from 'esbuild'
 
-const options = { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2020 }
 const modules = new Map()
 function loadData(name) {
   if (modules.has(name)) return modules.get(name)
-  assert.match(name, /^(writing\w+|telegramIeltsPapers)$/)
-  const exports = {}
-  modules.set(name, exports)
-  const source = readFileSync(new URL(`../src/data/${name}.ts`, import.meta.url), 'utf8')
-  runInNewContext(ts.transpileModule(source, { compilerOptions: options }).outputText, {
-    exports, require: (moduleName) => moduleName === './telegramIeltsPapers.json'
-      ? { default: JSON.parse(readFileSync(new URL('../src/data/telegramIeltsPapers.json', import.meta.url), 'utf8')) }
-      : loadData(moduleName.replace('./', '')),
-  })
-  return exports
+  assert.match(name, /^(writing\w+|telegramIeltsPapers|cambridgeProductiveTests)$/)
+  const bundle = buildSync({ entryPoints: [fileURLToPath(new URL(`../src/data/${name}.ts`, import.meta.url))],
+    bundle: true, platform: 'node', format: 'cjs', write: false })
+  const module = { exports: {} }
+  new Function('module', 'exports', bundle.outputFiles[0].text)(module, module.exports)
+  modules.set(name, module.exports)
+  return module.exports
 }
 const practice = loadData('writingFullTestPracticeVisuals')
 const supplied = loadData('writingFullTestSourceVisuals')
 const native = loadData('writingSuppliedTaskVisuals')
 const tests = loadData('writingFullTests5to30').WRITING_TESTS_5_TO_30
 const catalog = loadData('writingTestData').getWritingFullTestCatalog()
-assert.equal(catalog.length, 30 + JSON.parse(readFileSync('src/data/telegramIeltsPapers.json', 'utf8')).writing.length)
+assert.equal(catalog.length, 30 + JSON.parse(readFileSync('src/data/telegramIeltsPapers.json', 'utf8')).writing.length + loadData('cambridgeProductiveTests').cambridgeWritingTests.length)
 // Check the complete live catalog, including the first four full tests.
 const essayPrompts = new Set()
 const task1Prompts = new Set()
 const normalize = (text) => text.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim()
-for (const test of catalog) {
+// Legacy mixed practice pairs may share an individual task with an original
+// Cambridge paper. Complete source pairs are checked separately below.
+for (const test of catalog.filter(test => !test.cambridge)) {
   const task1Text = normalize(test.tasks.find(task => task.taskType === 'task1').promptLead)
   assert.ok(!task1Prompts.has(task1Text), `Duplicate Task 1 in full catalog: ${test.id}`)
   task1Prompts.add(task1Text)
@@ -153,3 +150,4 @@ assert.ok(kindCounts.get('Maps') >= 2)
 assert.ok(kindCounts.get('Process diagram') >= 2)
 execFileSync(process.execPath, [fileURLToPath(new URL('./generate-writing-practice-images.mjs', import.meta.url)), '--check'])
 console.log(`Writing bank valid: ${catalog.length} full tests, unique Task 1 and Task 2 prompts, 21 official Task 2 replacements, 19 supplied native SVG diagrams.`)
+await import('./validate-cambridge-productive.mjs')

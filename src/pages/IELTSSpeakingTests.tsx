@@ -15,6 +15,7 @@ import { accountStorageFor } from '@/utils/accountStorage'
 import { recoverSpeakingDayHistory } from '@/utils/speakingDayHistory'
 import { useSpeakingStore } from '@/store/speakingStore'
 import { getCatalogMockResults, speakingCatalogResult } from '@/utils/ieltsCatalogResults'
+import { orderProductiveLibrary } from '@/data/cambridgeProductiveTests'
 
 export default function IELTSSpeakingTests({ embedded = false }: { embedded?: boolean } = {}) {
   const { c: uiCopy } = useCopy()
@@ -35,10 +36,12 @@ export default function IELTSSpeakingTests({ embedded = false }: { embedded?: bo
 
   const rows = useMemo<CompactIeltsTestRow[]>(
     () => activeFilter === 'full'
-      ? getIeltsSpeakingFullMockCatalog().map((test) => ({
+      ? orderProductiveLibrary(getIeltsSpeakingFullMockCatalog()).map(({ test, number, coverNumber }) => ({
         id: test.id,
-        number: test.index,
-        title: test.title,
+        number,
+        cambridge: test.cambridge,
+        coverNumber,
+        title: `Speaking Full Test ${number}`,
         subtitle: test.subtitle,
         badge: 'Full test',
         durationMinutes: test.durationMinutes,

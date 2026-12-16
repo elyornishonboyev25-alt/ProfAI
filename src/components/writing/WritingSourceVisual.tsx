@@ -11,7 +11,7 @@ export default function WritingSourceVisual({ task, allVisuals = false }: { task
   const { language } = useCopy()
   if (!task || task.taskType !== 'task1') return null
   const isMap = maps.includes(task.diagram ?? '')
-  if (!allVisuals && !isMap && !processes.includes(task.diagram ?? '')) return null
+  if (!allVisuals && task.source?.publisher !== 'Cambridge University Press' && !isMap && !processes.includes(task.diagram ?? '')) return null
   if (!task.diagram && !task.visual && !task.chart && !task.imageUrl) return null
   const label = isMap
     ? language.startsWith('uz') ? 'Asl xarita' : language.startsWith('ru') ? 'Исходная карта' : 'Source map'

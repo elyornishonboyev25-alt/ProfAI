@@ -1240,6 +1240,314 @@
     }
   },
   {
+    "book": 15,
+    "test": 1,
+    "source": {
+      "filename": "Cambridge IELTS 15 [@cambridgematerials].pdf",
+      "sha256": "0c5688f2176267ba38f0a27a9efed2c6f04a5486639ce53719b569f21300ff18",
+      "writingPages": [
+        28,
+        29
+      ],
+      "speakingPage": 30
+    },
+    "writing": {
+      "task1": {
+        "lead": "The chart below shows the results of a survey about people's coffee and tea buying and drinking habits in five Australian cities.",
+        "instructions": "Summarise the information by selecting and reporting the main features, and make comparisons where relevant. Write at least 150 words.",
+        "visualContext": "The chart below shows the results of a survey about people's coffee and tea buying and drinking habits in five Australian cities. Original chart labels and data: Coffee and tea buying and drinking habits in five cities in Australia. Cities: Sydney, Melbourne, Brisbane, Adelaide, Hobart. Percentage of city residents, labelled vertical scale 20%–70%. Original series: Bought fresh coffee in last 4 weeks; Bought instant coffee in last 4 weeks; Went to a café for coffee or tea in last 4 weeks. Original bar heights and hatch patterns are retained.",
+        "imageUrl": "/images/ielts-writing/cambridge/cambridge-15-test-1-a3685aa5e915.webp",
+        "visualSource": {
+          "page": 28,
+          "renderWidth": 2000,
+          "crop": [
+            277,
+            1165,
+            1824,
+            2540
+          ],
+          "width": 1547,
+          "height": 1375,
+          "sha256": "a3685aa5e9152bd9b50199516bb3e7cb2eec69830d38df312247081618e93a5c"
+        }
+      },
+      "task2": {
+        "lead": "In some countries, owning a home rather than renting one is very important for people.",
+        "question": "Why might this be the case? Do you think this is a positive or negative situation?",
+        "instructions": "Give reasons for your answer and include any relevant examples from your own knowledge or experience. Write at least 250 words."
+      }
+    },
+    "speaking": {
+      "part1": {
+        "topic": "Email",
+        "questions": [
+          "What kinds of emails do you receive about your work or studies?",
+          "Do you prefer to email, phone or text your friends? [Why?]",
+          "Do you reply to emails and messages as soon as you receive them? [Why/Why not?]",
+          "Are you happy to receive emails that are advertising things? [Why/Why not?]"
+        ]
+      },
+      "part2": {
+        "title": "Describe a hotel that you know.",
+        "bullets": [
+          "where this hotel is",
+          "what this hotel looks like",
+          "what facilities this hotel has",
+          "and explain whether you think this is a nice hotel to stay in."
+        ]
+      },
+      "part3": [
+        {
+          "topic": "Staying in hotels",
+          "questions": [
+            "What things are important when people are choosing a hotel?",
+            "Why do some people not like staying in hotels?",
+            "Do you think staying in a luxury hotel is a waste of money?"
+          ]
+        },
+        {
+          "topic": "Working in a hotel",
+          "questions": [
+            "Do you think hotel work is a good career for life?",
+            "How does working in a big hotel compare with working in a small hotel?",
+            "What skills are needed to be a successful hotel manager?"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "book": 15,
+    "test": 2,
+    "source": {
+      "filename": "Cambridge IELTS 15 [@cambridgematerials].pdf",
+      "sha256": "0c5688f2176267ba38f0a27a9efed2c6f04a5486639ce53719b569f21300ff18",
+      "writingPages": [
+        49,
+        50
+      ],
+      "speakingPage": 51
+    },
+    "writing": {
+      "task1": {
+        "lead": "The graph below shows the number of tourists visiting a particular Caribbean island between 2010 and 2017.",
+        "instructions": "Summarise the information by selecting and reporting the main features, and make comparisons where relevant. Write at least 150 words.",
+        "visualContext": "The graph below shows the number of tourists visiting a particular Caribbean island between 2010 and 2017. Original chart labels and data: Number of tourists visiting a Caribbean island (2010–2017). Millions of visitors, vertical scale 0–4 in 0.5 increments. Years 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017. Original series: Visitors staying on cruise ships; Visitors staying on island; Total. Original plotted points, line styles and symbols are retained.",
+        "imageUrl": "/images/ielts-writing/cambridge/cambridge-15-test-2-a3863cb16277.webp",
+        "visualSource": {
+          "page": 49,
+          "renderWidth": 2000,
+          "crop": [
+            190,
+            1169,
+            1724,
+            2448
+          ],
+          "width": 1534,
+          "height": 1279,
+          "sha256": "a3863cb16277fd0e4216094ea875b603e5b55dfad363c42463c8dea19ed898ca"
+        }
+      },
+      "task2": {
+        "lead": "In the future, nobody will buy printed newspapers or books because they will be able to read everything they want online without paying.",
+        "question": "To what extent do you agree or disagree with this statement?",
+        "instructions": "Give reasons for your answer and include any relevant examples from your own knowledge or experience. Write at least 250 words."
+      }
+    },
+    "speaking": {
+      "part1": {
+        "topic": "Languages",
+        "questions": [
+          "How many languages can you speak? [Why/Why not?]",
+          "How useful will English be to you in your future? [Why/Why not?]",
+          "What do you remember about learning languages at school? [Why/Why not?]",
+          "What do you think would be the hardest language for you to learn? [Why?]"
+        ]
+      },
+      "part2": {
+        "title": "Describe a website that you bought something from.",
+        "bullets": [
+          "what the website is",
+          "what you bought from this website",
+          "how satisfied you were with what you bought",
+          "and explain what you liked or disliked about using this website."
+        ]
+      },
+      "part3": [
+        {
+          "topic": "Shopping online",
+          "questions": [
+            "What kinds of things do people in your country often buy from online shops?",
+            "Why do you think online shopping has become so popular nowadays?",
+            "What are some possible disadvantages of buying things from online shops?"
+          ]
+        },
+        {
+          "topic": "The culture of consumerism",
+          "questions": [
+            "Why do many people today keep buying things which they do not need?",
+            "Do you believe the benefits of a consumer society outweigh the disadvantages?",
+            "How possible is it to avoid the culture of consumerism?"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "book": 15,
+    "test": 3,
+    "source": {
+      "filename": "Cambridge IELTS 15 [@cambridgematerials].pdf",
+      "sha256": "0c5688f2176267ba38f0a27a9efed2c6f04a5486639ce53719b569f21300ff18",
+      "writingPages": [
+        71,
+        72
+      ],
+      "speakingPage": 73
+    },
+    "writing": {
+      "task1": {
+        "lead": "The diagram below shows how instant noodles are manufactured.",
+        "instructions": "Summarise the information by selecting and reporting the main features, and make comparisons where relevant. Write at least 150 words.",
+        "visualContext": "The diagram below shows how instant noodles are manufactured. Original chart labels and data: Manufacturing instant noodles. Original labels: 1 Storage silos; FLOUR delivered by truck; Water + oil; 2 Mixer; Rollers; 3 Dough sheets; 4 Dough strips; 5 Noodles discs; 6 Cooking (oil) + drying; 7 Vegetables + spices; Cups; 8 Labelling + sealing; Labels. The original illustrations, ordering and arrows are retained.",
+        "imageUrl": "/images/ielts-writing/cambridge/cambridge-15-test-3-0c3bddebdcfa.webp",
+        "visualSource": {
+          "page": 71,
+          "renderWidth": 2000,
+          "crop": [
+            169,
+            1148,
+            1736,
+            2360
+          ],
+          "width": 1567,
+          "height": 1212,
+          "sha256": "0c3bddebdcfa269663a16b1b1c75f7482191e2a9f7b702d7a409cfe2e99a4af4"
+        }
+      },
+      "task2": {
+        "lead": "Some people say that advertising is extremely successful at persuading us to buy things. Other people think that advertising is so common that we no longer pay attention to it.",
+        "question": "Discuss both these views and give your own opinion.",
+        "instructions": "Give reasons for your answer and include any relevant examples from your own knowledge or experience. Write at least 250 words."
+      }
+    },
+    "speaking": {
+      "part1": {
+        "topic": "Swimming",
+        "questions": [
+          "Did you learn to swim when you were a child? [Why/Why not?]",
+          "How often do you go swimming now? [Why/Why not?]",
+          "What places are there for swimming where you live? [Why?]",
+          "Do you think it would be more enjoyable to go swimming outdoors or at an indoor pool? [Why?]"
+        ]
+      },
+      "part2": {
+        "title": "Describe a famous business person that you know about.",
+        "bullets": [
+          "who this person is",
+          "what kind of business this person is involved in",
+          "what you know about this business person",
+          "and explain what you think of this business person."
+        ]
+      },
+      "part3": [
+        {
+          "topic": "Famous people today",
+          "questions": [
+            "What kinds of people are most famous in your country today?",
+            "Why are there so many stories about famous people in the news?",
+            "Do you agree or disagree that many young people today want to be famous?"
+          ]
+        },
+        {
+          "topic": "Advantages of being famous",
+          "questions": [
+            "Do you think it is easy for famous people to earn a lot of money?",
+            "Why might famous people enjoy having fans?",
+            "In what ways could famous people use their influence to do good things in the world?"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "book": 15,
+    "test": 4,
+    "source": {
+      "filename": "Cambridge IELTS 15 [@cambridgematerials].pdf",
+      "sha256": "0c5688f2176267ba38f0a27a9efed2c6f04a5486639ce53719b569f21300ff18",
+      "writingPages": [
+        93,
+        94
+      ],
+      "speakingPage": 95
+    },
+    "writing": {
+      "task1": {
+        "lead": "The chart below shows what Anthropology graduates from one university did after finishing their undergraduate degree course. The table shows the salaries of the anthropologists in work after five years.",
+        "instructions": "Summarise the information by selecting and reporting the main features, and make comparisons where relevant. Write at least 150 words.",
+        "visualContext": "The chart below shows what Anthropology graduates from one university did after finishing their undergraduate degree course. The table shows the salaries of the anthropologists in work after five years. Original chart labels and data: Destination of Anthropology graduates (from one university): Full-time work 52%; Part-time work 15%; Part-time work + postgrad study 5%; Full-time postgrad study 8%; Unemployed 12%; Not known 8%. Salaries of Anthropology graduates (after 5 years’ work). Salary columns: $25,000–49,999; $50,000–74,999; $75,000–99,999; $100,000+. Freelance consultants: 5%, 15%, 40%, 40%. Government sector: 5%, 15%, 30%, 50%. Private companies: 10%, 35%, 25%, 30%.",
+        "imageUrl": "/images/ielts-writing/cambridge/cambridge-15-test-4-d5f1359dbf9e.webp",
+        "visualSource": {
+          "page": 93,
+          "renderWidth": 2000,
+          "crop": [
+            286,
+            1203,
+            1569,
+            2561
+          ],
+          "width": 1283,
+          "height": 1358,
+          "sha256": "d5f1359dbf9ea06bd7e3ee816ac158086c0e9c2456643099ee2ecdfab96ee8a6"
+        }
+      },
+      "task2": {
+        "lead": "In some cultures, children are often told that they can achieve anything if they try hard enough.",
+        "question": "What are the advantages and disadvantages of giving children this message?",
+        "instructions": "Give reasons for your answer and include any relevant examples from your own knowledge or experience. Write at least 250 words."
+      }
+    },
+    "speaking": {
+      "part1": {
+        "topic": "Jewellery",
+        "questions": [
+          "How often do you wear jewellery? [Why/Why not?]",
+          "What type of jewellery do you like best? [Why/Why not?]",
+          "When do people like to give jewellery in your country [Why?]",
+          "Have you ever given jewellery to someone as a gift? [Why/Why not?]"
+        ]
+      },
+      "part2": {
+        "title": "Describe an interesting TV programme you watched about a science topic.",
+        "bullets": [
+          "what science topic this TV programme was about",
+          "when you saw this TV programme",
+          "what you learnt from this TV programme about a science topic",
+          "and explain why you found this TV programme interesting."
+        ]
+      },
+      "part3": [
+        {
+          "topic": "Science and the public",
+          "questions": [
+            "How interested are most people in your country in science?",
+            "Why do you think children today might be better at science than their parents?",
+            "How do you suggest the public can learn more about scientific developments?"
+          ]
+        },
+        {
+          "topic": "Scientific discoveries",
+          "questions": [
+            "What do you think are the most important scientific discoveries in the last 100 years?",
+            "Do you agree or disagree that there are no more major scientific discoveries left to make?",
+            "Who should pay for scientific research – governments or private companies?"
+          ]
+        }
+      ]
+    }
+  },
+  {
     "book": 16,
     "test": 1,
     "source": {
@@ -2470,6 +2778,391 @@
             "Why do many people equate youth with beauty?",
             "Do you think that being beautiful could affect a person's success in life?",
             "Why might society's ideas about beauty change over time?"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "book": 20,
+    "test": 1,
+    "source": {
+      "filename": "CAMBRIDGE IELTS 20 (@REALEXAMIELTS).pdf",
+      "sha256": "4b26037fa85cac2a520d70ca624c02fd587b1b70aed71fdbf36bb11ffdf5d3bf",
+      "writingPages": [
+        23,
+        24
+      ],
+      "speakingPage": 31,
+      "speakingPages": [
+        31,
+        32
+      ]
+    },
+    "writing": {
+      "task1": {
+        "lead": "The first table below shows changes in the total population of New York City from 1800 to 2000. The second and third tables show changes in the population of the five districts of the city (Manhattan, Brooklyn, Bronx, Queens, Staten Island) over the same period.",
+        "instructions": "Summarise the information by selecting and reporting the main features, and make comparisons where relevant. Write at least 150 words.",
+        "visualContext": "The first table below shows changes in the total population of New York City from 1800 to 2000. The second and third tables show changes in the population of the five districts of the city (Manhattan, Brooklyn, Bronx, Queens, Staten Island) over the same period. Original chart labels and data: New York City (all five districts): 1800 79,216; 1900 3,437,202; 2000 8,009,185. Manhattan: 1800 60,515 (76%); 1900 1,850,093 (54%); 2000 1,538,096 (19%). Other districts (Brooklyn, Bronx, Queens, Staten Island): 1800 18,701 (24%); 1900 1,587,109 (46%); 2000 6,471,089 (81%).",
+        "imageUrl": "/images/ielts-writing/cambridge/cambridge-20-test-1-b21a5e2d76d7.webp",
+        "visualSource": {
+          "page": 23,
+          "renderWidth": 2000,
+          "crop": [
+            455,
+            1269,
+            1570,
+            1835
+          ],
+          "width": 1725,
+          "height": 1789,
+          "sha256": "b21a5e2d76d7409e7c0d257c6af6c4acf833d2672154da41767527b0b985fdc9",
+          "segments": [
+            {
+              "page": 23,
+              "renderWidth": 2000,
+              "crop": [
+                455,
+                1269,
+                1570,
+                1835
+              ],
+              "position": [
+                305,
+                0
+              ]
+            },
+            {
+              "page": 24,
+              "renderWidth": 2000,
+              "crop": [
+                120,
+                153,
+                1845,
+                1328
+              ],
+              "position": [
+                0,
+                614
+              ]
+            }
+          ],
+          "composition": "Unscaled original source crops, vertically stacked with white spacing only."
+        }
+      },
+      "task2": {
+        "lead": "Access to clean water is a basic human right. Therefore every home should have a water supply that is provided free of charge.",
+        "question": "Do you agree or disagree?",
+        "instructions": "Give reasons for your answer and include any relevant examples from your own knowledge or experience. Write at least 250 words."
+      }
+    },
+    "speaking": {
+      "part1": {
+        "topic": "Walking",
+        "questions": [
+          "How much walking do you do in your daily life?",
+          "Did you walk more when you were at school than now?",
+          "What places are there to go for a walk near where you live?",
+          "Would you ever like to go on a walking holiday?"
+        ]
+      },
+      "part2": {
+        "title": "Describe a play or a film you have seen that you would like to see again with friends.",
+        "bullets": [
+          "what play or film you'd like to go to see again",
+          "who you would go with",
+          "what other people have said about this play or film",
+          "and explain why you would like to see this play or film again with friends."
+        ]
+      },
+      "part3": [
+        {
+          "topic": "Theatre",
+          "questions": [
+            "What are the most popular kinds of plays or shows at theatres in your country?",
+            "How easy is it to get tickets to the theatre?",
+            "Do you think theatres need to do more to attract younger audiences?"
+          ]
+        },
+        {
+          "topic": "Acting",
+          "questions": [
+            "What do you think attracts people to working as an actor?",
+            "What are some of the qualities that a person needs to have if they want to become an actor?",
+            "Can you think of any disadvantages of working as an actor?"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "book": 20,
+    "test": 2,
+    "source": {
+      "filename": "CAMBRIDGE IELTS 20 (@REALEXAMIELTS).pdf",
+      "sha256": "4b26037fa85cac2a520d70ca624c02fd587b1b70aed71fdbf36bb11ffdf5d3bf",
+      "writingPages": [
+        59,
+        60
+      ],
+      "speakingPage": 67,
+      "speakingPages": [
+        67
+      ]
+    },
+    "writing": {
+      "task1": {
+        "lead": "The plans below show the site of a farm in 1950 and the same site today.",
+        "instructions": "Summarise the information by selecting and reporting the main features, and make comparisons where relevant. Write at least 150 words.",
+        "visualContext": "The plans below show the site of a farm in 1950 and the same site today. Original chart labels and data: Beechwood Farm, 1950 and Today. Original map labels: River, Track, Fruit trees, Soft fruits, Vegetables, Sheep, Barn, Farmhouse, Chickens. Today also shows Farm shop, Parking, Road, Camping field, Solar panels and Holiday cottages. All original boundaries and positions are retained in the source maps.",
+        "imageUrl": "/images/ielts-writing/cambridge/cambridge-20-test-2-b260f73d24ee.webp",
+        "visualSource": {
+          "page": 59,
+          "renderWidth": 2000,
+          "crop": [
+            131,
+            957,
+            1796,
+            2420
+          ],
+          "width": 1665,
+          "height": 2818,
+          "sha256": "b260f73d24eeba25cd03ea761ed53ec5eb7f481f732bc92753ea2b02f692308b",
+          "segments": [
+            {
+              "page": 59,
+              "renderWidth": 2000,
+              "crop": [
+                131,
+                957,
+                1796,
+                2420
+              ],
+              "position": [
+                0,
+                0
+              ]
+            },
+            {
+              "page": 60,
+              "renderWidth": 2000,
+              "crop": [
+                131,
+                163,
+                1796,
+                1470
+              ],
+              "position": [
+                0,
+                1511
+              ]
+            }
+          ],
+          "composition": "Unscaled original source crops, vertically stacked with white spacing only."
+        }
+      },
+      "task2": {
+        "lead": "In many countries, primary and secondary schools close for two months or more in the summer holidays.",
+        "question": "What is the value of long school holidays? What are the arguments in favour of shorter school holidays?",
+        "instructions": "Give reasons for your answer and include any relevant examples from your own knowledge or experience. Write at least 250 words."
+      }
+    },
+    "speaking": {
+      "part1": {
+        "topic": "Fruit",
+        "questions": [
+          "What's your favourite fruit?",
+          "Are there any kinds of fruit that you don't like eating?",
+          "Do you like eating cooked food that has fruit in it?",
+          "Where's the best place to buy fruit where you live?"
+        ]
+      },
+      "part2": {
+        "title": "Describe a time when you changed a plan you had made.",
+        "bullets": [
+          "what your original plan was",
+          "why you changed it",
+          "what new plan you made",
+          "and explain how you felt about changing your plan."
+        ]
+      },
+      "part3": [
+        {
+          "topic": "Friends and future plans",
+          "questions": [
+            "What kinds of plans do friends make together?",
+            "Do you think it's better to discuss future plans with friends or with family?",
+            "When making plans for the future, is it important not to copy friends?"
+          ]
+        },
+        {
+          "topic": "Education and careers",
+          "questions": [
+            "When people are choosing what to study, how important is it that their course should lead directly to a career?",
+            "Why is it a good idea to get some work experience before deciding on a future career?",
+            "How easy do you think it is for people to change from one career to another?"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "book": 20,
+    "test": 3,
+    "source": {
+      "filename": "CAMBRIDGE IELTS 20 (@REALEXAMIELTS).pdf",
+      "sha256": "4b26037fa85cac2a520d70ca624c02fd587b1b70aed71fdbf36bb11ffdf5d3bf",
+      "writingPages": [
+        91,
+        92,
+        93
+      ],
+      "speakingPage": 98,
+      "speakingPages": [
+        98
+      ]
+    },
+    "writing": {
+      "task1": {
+        "lead": "The charts below give information about a public library in a town called Little Chalfont.",
+        "instructions": "Summarise the information by selecting and reporting the main features, and make comparisons where relevant. Write at least 150 words.",
+        "visualContext": "The charts below give information about a public library in a town called Little Chalfont. Original chart labels and data: Little Chalfont Library. Age of library members (2016): Children 22%; Young adults 13–17 15%; Adults 18–64 51%; Adults 65 and over 12%. Total loans by category (2016): Children's fiction 38%; Children's non-fiction 6%; Children's DVDs 1%; Young adults 2%; Adult fiction 38%; Adult non-fiction 13%; Adult audio books 2%. Total number of loans (2007–2016), vertical scale 0–25,000. Original bar lengths are preserved.",
+        "imageUrl": "/images/ielts-writing/cambridge/cambridge-20-test-3-4063bfaf30e5.webp",
+        "visualSource": {
+          "page": 92,
+          "renderWidth": 2000,
+          "crop": [
+            182,
+            120,
+            1472,
+            1636
+          ],
+          "width": 1290,
+          "height": 1516,
+          "sha256": "4063bfaf30e5590a8f4eb90f4ca7f69f254e238d2e88e94d3f72c8eb755dbc3b"
+        }
+      },
+      "task2": {
+        "lead": "Some people have decided to reduce the number of times they fly every year or to stop flying altogether.",
+        "question": "Do you think the environmental benefits of this development outweigh the disadvantages for individuals and businesses?",
+        "instructions": "Give reasons for your answer and include any relevant examples from your own knowledge or experience. Write at least 250 words."
+      }
+    },
+    "speaking": {
+      "part1": {
+        "topic": "Museums",
+        "questions": [
+          "Did you enjoy going to museums when you were a child?",
+          "Are there any interesting museums near where you live now?",
+          "Do you think it is best to go to museums by yourself or with friends?",
+          "When you visit another city or country, do you think it's important to go to a museum there?"
+        ]
+      },
+      "part2": {
+        "title": "Describe a piece of work you did for your job or your studies that you felt very satisfied with.",
+        "bullets": [
+          "what this piece of work was",
+          "why you did this piece of work",
+          "who or what helped you to do this work",
+          "and explain why you felt so satisfied with this piece of work."
+        ]
+      },
+      "part3": [
+        {
+          "topic": "Satisfaction in life",
+          "questions": [
+            "What are some aspects of people's lives that they can often be dissatisfied with?",
+            "Would you say that having ambitions in life is always a positive thing?",
+            "What do you believe the most important components are of a satisfying life?"
+          ]
+        },
+        {
+          "topic": "Job satisfaction",
+          "questions": [
+            "What makes a job more satisfying: a high salary or having good colleagues?",
+            "Do you think people need to change jobs regularly if they want to stay satisfied at work?",
+            "Is it possible to find job satisfaction in all types of work?"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "book": 20,
+    "test": 4,
+    "source": {
+      "filename": "CAMBRIDGE IELTS 20 (@REALEXAMIELTS).pdf",
+      "sha256": "4b26037fa85cac2a520d70ca624c02fd587b1b70aed71fdbf36bb11ffdf5d3bf",
+      "writingPages": [
+        122,
+        123
+      ],
+      "speakingPage": 128,
+      "speakingPages": [
+        128,
+        129
+      ]
+    },
+    "writing": {
+      "task1": {
+        "lead": "The diagram below shows how fabric is manufactured from bamboo.",
+        "instructions": "Summarise the information by selecting and reporting the main features, and make comparisons where relevant. Write at least 150 words.",
+        "visualContext": "The diagram below shows how fabric is manufactured from bamboo. Original chart labels and data: How bamboo fabric is made. Original numbered stages: 1 Plant bamboo plants (Spring); 2 Harvest (Autumn); 3 Cut into strips; 4 Crush strips (to make liquid pulp); 5 Filter (separate long fibres from liquid); 6 Soften fibres (add water and amine oxide); 7 Spin (to make yarn); 8 Weave (to make fabric); 9 clothing shown as a shirt and socks. All original illustrations and arrows are preserved.",
+        "imageUrl": "/images/ielts-writing/cambridge/cambridge-20-test-4-76faca53c4a8.webp",
+        "visualSource": {
+          "page": 122,
+          "renderWidth": 2000,
+          "crop": [
+            157,
+            1160,
+            1359,
+            2340
+          ],
+          "width": 1202,
+          "height": 1180,
+          "sha256": "76faca53c4a8c5d499a49a26b4063ed6f05636f19db2072ae046709c31121a9b"
+        }
+      },
+      "task2": {
+        "lead": "Many aspects of the way people dress today are influenced by global fashion trends.",
+        "question": "How has global fashion become such a strong influence on people's lives? Do you think this is a positive or negative development?",
+        "instructions": "Give reasons for your answer and include any relevant examples from your own knowledge or experience. Write at least 250 words."
+      }
+    },
+    "speaking": {
+      "part1": {
+        "topic": "Personal qualities",
+        "questions": [
+          "What do you think your best personal qualities are? [Why?]",
+          "Do you have the same personal qualities as your parents? [Why/Why not?]",
+          "What personal qualities are important to you in a friend? [Why?]",
+          "Do you think you have the personal qualities to be a good/successful leader? [Why/Why not?]"
+        ]
+      },
+      "part2": {
+        "title": "Describe a time when you had a long discussion about a news story.",
+        "bullets": [
+          "what the news story was about",
+          "who you discussed this news story with",
+          "what people's opinions were",
+          "and explain why you had such a long discussion about this news story."
+        ]
+      },
+      "part3": [
+        {
+          "topic": "News",
+          "questions": [
+            "How do most people find out about the news in your country?",
+            "Are people more interested in local news than national news?",
+            "How important is it to know about international news?"
+          ]
+        },
+        {
+          "topic": "Discussion programmes",
+          "questions": [
+            "Why are discussion programmes involving members of the public popular on [TV and radio]?",
+            "What kinds of people want to take part in discussion programmes?",
+            "Do discussion programmes influence people in a good or bad way?"
           ]
         }
       ]

@@ -30,10 +30,10 @@ unique(writing, test => test.tasks.map(task => normalize(`${task.promptLead} ${t
 unique(speaking, test => normalize(JSON.stringify([
   test.parts.part1.questions.map(q => q.q), test.parts.part2.title, test.parts.part2.bullets, test.parts.part3.questions.map(q => q.q),
 ])), 'Duplicate complete Speaking paper')
-assert.equal(papers.length, 36, 'Only the nine supplied complete books are published')
-assert.deepEqual([...new Set(papers.map(p => p.book))], [11, 12, 13, 14, 16, 17, 18, 19, 21])
+assert.equal(papers.length, 44, 'All eleven supplied books contain four complete papers')
+assert.deepEqual([...new Set(papers.map(p => p.book))], [11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21])
 for (const book of new Set(papers.map(p => p.book))) assert.deepEqual(papers.filter(p => p.book === book).map(p => p.test), [1, 2, 3, 4])
-const advertising = /iyuce|Edit by|MirslIELTS|1718867188|IELTS Daisy|shohrukhposts|UNPARSED|imporiant|advantates|aitention/i
+const advertising = /iyuce|Edit by|MirslIELTS|1718867188|IELTS Daisy|shohrukhposts|realexamielts|cambridgematerials|Sample Writing answers|UNPARSED|imporiant|advantates|aitention/i
 for (const paper of papers) {
   const index = (paper.book - 11) * 4 + paper.test
   const w = c.getWritingFullTestById(`cambridge-${paper.book}-test-${paper.test}-writing`)
@@ -44,8 +44,21 @@ for (const paper of papers) {
   assert.deepEqual(w.cambridge, { book: paper.book, test: paper.test })
   assert.deepEqual(s.cambridge, w.cambridge)
   assert.match(paper.source.sha256, /^[a-f0-9]{64}$/)
-  assert.equal(paper.source.writingPages.length, 2)
+  assert.ok(paper.source.writingPages.length >= 2)
   assert.ok(paper.source.writingPages.every(Number.isInteger) && Number.isInteger(paper.source.speakingPage))
+  assert.deepEqual(s.source.pages, paper.source.speakingPages ?? [paper.source.speakingPage])
+  if (paper.writing.task1.visualSource.segments) {
+    const visual = paper.writing.task1.visualSource
+    assert.equal(visual.segments.length, 2)
+    for (const segment of visual.segments) {
+      assert.ok(paper.source.writingPages.includes(segment.page))
+      assert.ok(segment.crop.every(Number.isInteger) && segment.position.every(Number.isInteger))
+      const [left, top, right, bottom] = segment.crop
+      const [x, y] = segment.position
+      assert.ok(right > left && bottom > top && x >= 0 && y >= 0)
+      assert.ok(x + right - left <= visual.width && y + bottom - top <= visual.height, 'Complete original panels fit without cropping or resizing')
+    }
+  }
   assert.equal(w.tasks.length, 2)
   assert.deepEqual(w.tasks.map(task => task.durationMinutes), [20, 40])
   assert.deepEqual(w.tasks.map(task => task.suggestedWordCount.min), [150, 250])
@@ -84,11 +97,9 @@ for (const paper of papers) {
 assert.equal(readdirSync('public/images/ielts-writing/cambridge').length, papers.length)
 for (const [catalog, label] of [[writing, 'Writing'], [speaking, 'Speaking']]) {
   const ordered = c.orderProductiveLibrary(catalog)
-  assert.deepEqual(ordered.slice(0, 36).map(row => row.number), [
-    ...Array.from({ length: 16 }, (_, i) => i + 1), ...Array.from({ length: 16 }, (_, i) => i + 21), 41, 42, 43, 44,
-  ])
-  assert.equal(ordered[36].number, 45)
-  assert.equal(ordered[36].test.id, `${label.toLowerCase()}-full-1`)
+  assert.deepEqual(ordered.slice(0, 44).map(row => row.number), Array.from({ length: 44 }, (_, i) => i + 1))
+  assert.equal(ordered[44].number, 45)
+  assert.equal(ordered[44].test.id, `${label.toLowerCase()}-full-1`)
   assert.equal(catalog[0].id, `${label.toLowerCase()}-full-1`, 'Legacy full mock links remain stable')
 }
-console.log('PASS: 36 original Academic Writing papers, 36 complete Speaking papers (360 questions + 36 cue cards), immutable source crops, book numbering, legacy IDs and no duplicate full papers.')
+console.log('PASS: 44 original Academic Writing papers, 44 complete Speaking papers (440 questions + 44 cue cards), immutable source crops, complete multi-page sources, book numbering, legacy IDs and no duplicate full papers.')

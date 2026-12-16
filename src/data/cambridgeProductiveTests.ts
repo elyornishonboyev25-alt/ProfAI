@@ -13,7 +13,7 @@ export const cambridgeWritingTests: WritingFullTest[] = papers.map(paper => {
   const label = `Cambridge IELTS ${paper.book} · Test ${paper.test}`
   const source: WritingTask['source'] = {
     publisher: 'Cambridge University Press', url: 'https://www.cambridge.org/elt/ielts/',
-    material: `${label} · Academic · ${paper.source.filename}`, checkedOn: '2026-12-16',
+    material: `${label} · Academic · ${paper.source.filename}`, checkedOn: '2026-12-17',
   }
   return {
     id, index, title, cambridge: { book: paper.book, test: paper.test }, available: true,
@@ -48,7 +48,7 @@ export const cambridgeSpeakingTests: SpeakingFullMockEntry[] = papers.map(paper 
     subtitle: `Cambridge IELTS ${paper.book} · Test ${paper.test}`,
     cambridge: { book: paper.book, test: paper.test }, durationMinutes: 14, available: true, premiumOnly: false,
     source: { url: 'https://www.cambridge.org/elt/ielts/', sha256: paper.source.sha256,
-      pages: [paper.source.speakingPage], selection: `${paper.source.filename} · complete Parts 1–3` },
+      pages: paper.source.speakingPages ?? [paper.source.speakingPage], selection: `${paper.source.filename} · complete Parts 1–3` },
     parts: {
       part1: { id: `${id}-part-1`, icon: 'book', topic: speaking.part1.topic,
         questions: speaking.part1.questions.map(q => ({ q, sample: '' })) },

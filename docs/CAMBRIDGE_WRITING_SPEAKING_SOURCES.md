@@ -1,21 +1,21 @@
 # Cambridge Academic Writing and Speaking sources
 
-The productive-skills library imports four full Writing papers and four full Speaking papers from each supplied complete book: **11, 12, 13, 14, 16, 17, 18, 19 and 21** (36 papers per skill). It does not fabricate material for missing source pages.
+The productive-skills library imports four full Writing papers and four full Speaking papers from every supplied book, **Cambridge 11–21** (44 papers per skill). All eleven book cards have four available tests. Writing and Speaking display numbers run from 1 through 44, consistently with Reading/Listening.
 
 `src/data/cambridgeProductivePapers.json` records the original filename, SHA-256, one-based PDF page numbers, complete task/question text, image crop coordinates and image SHA-256 for every paper. Cambridge 12 prints Tests 5–8; these are presented as book slots 1–4 to match the existing Reading/Listening catalog.
 
-## Source gaps
+## Cambridge 15 and 20 source completion
 
-- Cambridge 15: only `@ieltsbank Cambridge-IELTS-15-Test-1.pdf` was available locally; it contains objective-skills material, not the complete Writing/Speaking book.
-- Cambridge 20: the supplied `CAMBRIDGE 20 @shohrukhposts.pdf` contains 73 Reading/Listening pages, without Writing/Speaking pages.
-- These two book cards truthfully show 0/4 available. Numbering reserves their original positions, so Cambridge 21 starts at 41, consistently with Reading/Listening.
-- The publisher's public excerpts for [Cambridge 15](https://assets.cambridge.org/97811087/81619/excerpt/9781108781619_excerpt.pdf) and [Cambridge 20](https://assets.cambridge.org/97810098/14904/excerpt/9781009814904_excerpt.pdf) were checked: they contain introductory pages, without the missing full Writing/Speaking papers. Complete user-provided source pages are still required for these imports.
+- The subsequently supplied `Cambridge IELTS 15 [@cambridgematerials].pdf` contains 145 pages. Its original Writing/Speaking pages are PDF pages 28–30, 49–51, 71–73 and 93–95. These populate tests 17–20.
+- The original `CAMBRIDGE 20 @shohrukhposts.pdf` still contains only 73 Reading/Listening pages. The user then supplied the new `CAMBRIDGE IELTS 20 (@REALEXAMIELTS).pdf` (130 pages); its complete Writing/Speaking material populates tests 37–40.
+- Cambridge 20 is a reformatted source with some tables, maps and questions split across pages. Source records retain every Writing page and all Speaking pages. Test 1's three population tables and Test 2's two farm maps use unscaled original image panels stacked with white spacing. `visualSource.segments` records each page, crop rectangle and destination position; no chart content is reconstructed. Tests 3 and 4 use single original crops.
+- Repeated instructions, answer keys, sample answers, Chinese commentary, channel branding and page borders are excluded. Question text is transcribed from the supplied pages; topic captions group the Speaking questions for the existing interface. Full-paper duplicate checks passed against the live catalogs before the eight additions, and all previous 36 source records and assets remain identical.
 
 ## Artwork and cleaning
 
 Task 1 artwork is rendered from source PDF pages and cropped, then stored as lossless WebP. No diagram, chart, map, label, symbol or numerical value is redrawn. Image filenames contain their content hash so saved attempts keep their original source image.
 
-A separate pixel comparison rerendered all 36 source PDF pages, applied the recorded crop rectangles (and the documented Cambridge 19 PDF-layer removal), decoded the shipped lossless assets, and confirmed identical RGB pixels for every image.
+A separate pixel comparison rerendered all 44 source visuals, applied the recorded crop rectangles, unscaled panel positions and documented Cambridge 19 PDF-layer removal, decoded the shipped lossless assets, and confirmed identical RGB pixels for every source image. Cambridge 19's optional display-only correction is described below.
 
 The Cambridge 12 scan has advertising printed over its artwork. The four diagrams instead use matching original scans from a [cleaner copy of the same book](https://hasanboy.uz/wp-content/uploads/2018/06/Cambridge-Practice-Tests-for-IELTS-12.pdf), with its URL and SHA-256 recorded in each visual's provenance. Redrawn third-party charts were rejected.
 

@@ -38,7 +38,7 @@ export async function run() {
       await click('[data-status="cambridge"]')
       assert.equal(container.querySelectorAll('.tl-cambridge-book').length, 11)
       assert.equal(container.querySelectorAll('.tl-cambridge-test-slots > span').length, 44)
-      assert.equal(container.querySelectorAll('.tl-cambridge-test-slots .is-ready').length, 36)
+      assert.equal(container.querySelectorAll('.tl-cambridge-test-slots .is-ready').length, 44)
       await click('.tl-cambridge-book:nth-child(1)')
       assert.equal(container.querySelectorAll('.tl-card').length, 4)
       assert.deepEqual([...container.querySelectorAll('.tl-card h3')].map(node => node.textContent), [1, 2, 3, 4].map(n => `${skill} Full Test ${n}`))
@@ -46,10 +46,11 @@ export async function run() {
       assert.equal(container.querySelectorAll('.tl-card').length, 4)
       assert.match(container.querySelector('.tl-card')!.textContent!, /Cambridge IELTS 21 · Test 1/)
       assert.match(container.querySelector('.tl-card h3')!.textContent!, new RegExp(`${skill} Full Test 41$`))
-      for (const bookIndex of [5, 10]) {
+      for (const [bookIndex, book, start] of [[5, 15, 17], [10, 20, 37]]) {
         await click(`.tl-cambridge-book:nth-child(${bookIndex})`)
-        assert.equal(container.querySelectorAll('.tl-card').length, 0, 'Missing source pages cannot launch a fabricated test')
-        assert.equal(container.querySelectorAll(`.tl-cambridge-book:nth-child(${bookIndex}) .is-ready`).length, 0)
+        assert.equal(container.querySelectorAll('.tl-card').length, 4, `Complete Cambridge ${book} source papers`)
+        assert.equal(container.querySelectorAll(`.tl-cambridge-book:nth-child(${bookIndex}) .is-ready`).length, 4)
+        assert.deepEqual([...container.querySelectorAll('.tl-card h3')].map(node => node.textContent), Array.from({ length: 4 }, (_, i) => `${skill} Full Test ${start + i}`))
       }
     }
     for (const mock of cambridgeSpeakingTests) {
@@ -66,7 +67,7 @@ export async function run() {
     }
     const evaluation: WritingEvaluation = { overallBand: 7, taskAchievement: 7, coherenceCohesion: 7, lexicalResource: 7,
       grammaticalRange: 7, errors: [], summary: 'Source image regression fixture', source: 'ai' } as WritingEvaluation
-    for (const test of cambridgeWritingTests.filter(test => test.cambridge?.test === 1 || test.cambridge?.book === 19)) {
+    for (const test of cambridgeWritingTests.filter(test => test.cambridge?.test === 1 || [15, 19, 20].includes(test.cambridge?.book ?? 0))) {
       const book = test.cambridge!.book
       const task = test.tasks[0]
       const checkSource = () => {
@@ -92,6 +93,6 @@ export async function run() {
       await render(<WritingResultModal entry={{ ...saved, testId: 'retired-source-id' }} onClose={() => {}} />)
       checkSource()
     }
-    console.log('PASS: Writing/Speaking Cambridge book groups and numbering; exact examiner questions; original Task 1 images in resumed tests and saved review for all nine books.')
+    console.log('PASS: all 44 Writing/Speaking Cambridge book slots and numbering; exact examiner questions; original Task 1 images in resumed tests and saved review for all eleven books, including every Cambridge 15/20 paper.')
   } finally { await act(async () => root.unmount()) }
 }

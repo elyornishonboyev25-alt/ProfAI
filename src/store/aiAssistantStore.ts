@@ -1,5 +1,6 @@
 import { create } from 'zustand'
-import { persist } from 'zustand/middleware'
+import { createJSONStorage, persist } from 'zustand/middleware'
+import { resilientBrowserStorage } from '@/utils/resilientBrowserStorage'
 import type { AiReportResponse } from '@/types/platform'
 import type { AiWorkspaceId } from '@/services/ai/workspaces'
 import type { SpeechLang } from '@/lib/speech'
@@ -366,6 +367,9 @@ export const useAiAssistantStore = create<AiAssistantState>()(
     }),
     {
       name: 'profai-ai-chat',
+      // The dock starts a draft on every signed-in page. A full browser cache
+      // must retain that draft in the overflow store instead of crashing React.
+      storage: createJSONStorage(() => resilientBrowserStorage),
       version: 6,
       migrate: (persistedState, version) => {
         const old = persistedState as Partial<AiAssistantState> & {

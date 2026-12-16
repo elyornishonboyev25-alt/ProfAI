@@ -45,6 +45,15 @@ const IMPORTED_IMAGE_WINDOWS: Record<string, DisplayWindow> = {
   'ielts-telegram-16354-image-1.png': { width: 1536, height: 1024, top: 110 },
 }
 
+// These immutable source scans contain a pale blue scan overlay. Use only a
+// per-pixel channel correction: no resampling, inpainting or replacement art.
+// Neutral greys remain unchanged because the two coefficients sum to one.
+const CAMBRIDGE_SCAN_CLEANUP = new Set([
+  'cambridge-19-test-2-7ae379f582a7.webp',
+  'cambridge-19-test-3-e1e818e0c11b.webp',
+  'cambridge-19-test-4-3a6c1e638c97.webp',
+])
+
 type Props = {
   task: WritingTask
   className?: string
@@ -83,7 +92,14 @@ function TaskImage({ task, className = '' }: Props) {
   const displayWindow = IMPORTED_IMAGE_WINDOWS[filename] ?? (sourceIndex ? SOURCE_IMAGE_WINDOWS[Number(sourceIndex)] : undefined)
 
   if (!displayWindow) {
-    return <>{recovery}<img key={src} src={src} alt={alt} className={className} draggable={false} decoding="async"
+    const cleanScan = CAMBRIDGE_SCAN_CLEANUP.has(filename)
+    const filterId = `${cleanupId}-source-scan`
+    return <>{recovery}{cleanScan ? <svg width="0" height="0" aria-hidden="true" focusable="false" className="absolute overflow-hidden">
+      <defs><filter id={filterId} x="0" y="0" width="100%" height="100%" colorInterpolationFilters="sRGB">
+        <feColorMatrix type="matrix" values="0 -0.777777778 1.777777778 0 0  0 -0.777777778 1.777777778 0 0  0 -0.777777778 1.777777778 0 0  0 0 0 1 0" />
+      </filter></defs>
+    </svg> : null}<img key={src} src={src} alt={alt} className={className} draggable={false} decoding="async"
+      style={cleanScan ? { filter: `url(#${filterId})` } : undefined}
       onLoad={() => setStatus('ready')} onError={() => setStatus('failed')} /></>
   }
 

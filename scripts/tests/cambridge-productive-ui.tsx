@@ -66,18 +66,31 @@ export async function run() {
     }
     const evaluation: WritingEvaluation = { overallBand: 7, taskAchievement: 7, coherenceCohesion: 7, lexicalResource: 7,
       grammaticalRange: 7, errors: [], summary: 'Source image regression fixture', source: 'ai' } as WritingEvaluation
-    for (const book of [11, 12, 13, 14, 16, 17, 18, 19, 21]) {
-      const test = cambridgeWritingTests.find(test => test.cambridge?.book === book)!
+    for (const test of cambridgeWritingTests.filter(test => test.cambridge?.test === 1 || test.cambridge?.book === 19)) {
+      const book = test.cambridge!.book
       const task = test.tasks[0]
+      const checkSource = () => {
+        const image = container.querySelector<HTMLImageElement>(`img[src="${task.imageUrl}"]`)
+        assert.ok(image, `Immutable original ${book} Test ${test.cambridge!.test} visual`)
+        const cleanup = book === 19 && test.cambridge!.test > 1
+        if (cleanup) {
+          const filterId = image.style.filter.match(/^url\(["']?#([^"')]+)["']?\)$/)?.[1]
+          assert.ok(filterId, `Scan correction stays attached to the original image: ${image.style.filter}`)
+          const filter = document.getElementById(filterId)
+          assert.ok(filter)
+          assert.deepEqual([...filter.children].map(node => node.tagName.toLowerCase()), ['fecolormatrix'], 'Colour correction cannot redraw, blur or move artwork')
+          assert.equal(filter.getAttribute('color-interpolation-filters'), 'sRGB')
+        } else assert.equal(image.style.filter, '', 'Other source artwork stays unchanged')
+      }
       accountStorageFor('guest').setItem(`profai:writing:draft:guest:${test.id}:session`, JSON.stringify({ timerEnabled: false, deadline: null }))
       await render(<IELTSWritingFullTestInterface fullTest={test} onExit={() => {}} />)
-      assert.ok(container.querySelector(`img[src="${task.imageUrl}"]`), `Original ${book} visual in resumed Writing test`)
+      checkSource()
       assert.ok(container.textContent?.includes(task.promptLead!))
       assert.equal(container.querySelector('svg[data-supplied-writing-diagram]'), null, 'Cambridge artwork is not redrawn')
       saveWritingAnalysis(undefined, task.id, task.title, 'task1', 160, 1200, true, 'Saved original answer.', evaluation, undefined, task)
       const saved = getWritingAnalysisHistory()[0]
       await render(<WritingResultModal entry={{ ...saved, testId: 'retired-source-id' }} onClose={() => {}} />)
-      assert.ok(container.querySelector(`img[src="${task.imageUrl}"]`), `Saved ${book} attempt retains the immutable source visual`)
+      checkSource()
     }
     console.log('PASS: Writing/Speaking Cambridge book groups and numbering; exact examiner questions; original Task 1 images in resumed tests and saved review for all nine books.')
   } finally { await act(async () => root.unmount()) }

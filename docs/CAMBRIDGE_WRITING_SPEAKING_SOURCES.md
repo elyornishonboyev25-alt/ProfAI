@@ -19,7 +19,29 @@ A separate pixel comparison rerendered all 36 source PDF pages, applied the reco
 
 The Cambridge 12 scan has advertising printed over its artwork. The four diagrams instead use matching original scans from a [cleaner copy of the same book](https://hasanboy.uz/wp-content/uploads/2018/06/Cambridge-Practice-Tests-for-IELTS-12.pdf), with its URL and SHA-256 recorded in each visual's provenance. Redrawn third-party charts were rejected.
 
-Headers, page numbers, instruction text, scan borders and footer advertising are cropped away. Cambridge 19's separate PDF `Artifact / Watermark` layer is removed before rendering. **A pale logo baked into the original Cambridge 19 Test 2, 3 and 4 artwork remains.** Alternate copies inspected had the same logo, were recoloured/redrawn, or did not have sufficient resolution. Removing it by painting over the diagram would risk changing source artwork; a clean original scan is still needed for these three visuals.
+Headers, page numbers, instruction text, scan borders and footer advertising are cropped away. Cambridge 19's separate PDF `Artifact / Watermark` layer is removed before rendering. The user subsequently requested conservative restoration of the remaining three scans while preserving their original appearance.
+
+`WritingTaskImage` now applies an sRGB channel correction only to the three immutable Cambridge 19 Test 2, 3 and 4 source filenames. Each displayed channel is `clamp((16B - 7G) / 9)`: neutral greys are unchanged, while the pale blue cast is reduced. This is a per-pixel display filter, without spatial sampling, blurring, inpainting, reconstructed text or replacement artwork. Image files, source hashes, dimensions, chart geometry and labels stay intact. The same renderer covers active tests, resumed drafts and saved Analyze/review snapshots.
+
+**Grey portions of the logo embedded in chart shading remain visible.** They cannot be distinguished from original grey artwork by a channel correction. A clean scan is still required for completely unmarked artwork; these variants must not be described as fully watermark-free.
+
+### Restoration attempt and rejected variants
+
+Built-in `image_gen` editing was tried with the original three scans. The returned images were rejected because they reconstructed details and omitted some faint guide lines. None of those outputs replaces a source asset. The accepted implementation is the deterministic display correction above.
+
+Prompt set used for the rejected built-in edits:
+
+> Use case: precise-object-edit. Edit target: the attached ORIGINAL Cambridge IELTS scanned test diagram. Primary request: perform conservative scan restoration ONLY: remove the very pale blue/purple diagonal M-shaped advertising watermark embedded across the scan and gently improve legibility.
+
+The per-image preservation requirements were:
+
+- Test 2: Two black and white Porth Harbour maps, one in 2000 and one today. Preserve every single shoreline, wave, arrow, boat, building, car park, road, beach, compass, label and title at its EXACT original position and size.
+- Test 3: The black and white ethanol biofuel production diagram. Preserve every arrow, tree, crop, tractor, processing vessel, cellulose piece, molecule, microbe, vehicle and label EXACTLY. Preserve the wide grey circular arrows and their exact shapes and shading.
+- Test 4: A pie chart above a horizontal bar chart for dance classes. Preserve all original fonts and text, pie slice boundaries, fill shades, all six bar lengths, category labels and all numeric values EXACTLY.
+
+Each prompt ended with:
+
+> STRICT INVARIANTS: retain the exact original composition, aspect ratio, typography, geometry, stroke positions, data values and grayscale appearance. Do not redraw, recreate, redesign, stylize, crop, rearrange, add, remove or substitute any actual diagram element. Do not typeset new labels. Remove only the unrelated pale watermark and scan haze. Keep the original educational artwork visually identical. White background; no new text, no added watermark. Output one restored version of this same image.
 
 ## Integration and checks
 

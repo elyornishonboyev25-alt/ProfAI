@@ -44,8 +44,10 @@ async function main() {
     listening: tracks.getIeltsFullTestCatalog('listening').map((entry) => ({ id: entry.testId, test: resolveIeltsTestById(entry.testId) })),
     // Keep curated pack IDs stable; new papers receive words only from a verified identical source.
     reading: tracks.getIeltsReadingUnifiedCatalog().filter(entry => entry.source !== 'cambridge').map((entry) => ({ id: entry.testId, index: entry.index, test: resolveIeltsTestById(entry.testId) })),
-    writing: getWritingFullTestCatalog().map((test) => ({ id: test.id, test })),
-    speaking: getIeltsSpeakingFullMockCatalog().map((test) => ({ id: test.id, test })),
+    // Cambridge source papers have no curated vocabulary pack yet, just as in
+    // Reading above. Never attach an old pack by its now-reused display number.
+    writing: getWritingFullTestCatalog().filter(test => !test.cambridge).map((test) => ({ id: test.id, test })),
+    speaking: getIeltsSpeakingFullMockCatalog().filter(test => !test.cambridge).map((test) => ({ id: test.id, test })),
   }
   const wordPattern = (term) => new RegExp(`\\b${term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`, 'i')
   const normalize = (text) => text.replace(/<[^>]*>/g, ' ').replace(/&[a-z]+;/g, ' ').replace(/[’‘]/g, "'").replace(/\s+/g, ' ').trim()

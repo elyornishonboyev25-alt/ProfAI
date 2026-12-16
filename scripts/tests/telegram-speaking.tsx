@@ -32,7 +32,7 @@ export async function run() {
   }
   assert.equal(getIeltsFullTestCatalog('listening').length, 34)
   assert.equal(getIeltsReadingUnifiedCatalog().length, 35)
-  assert.equal(getIeltsSpeakingFullMockCatalog().length, 35)
-  assert.equal(getWritingFullTestCatalog().length, 35)
+  assert.equal(getIeltsSpeakingFullMockCatalog().filter(test => !test.cambridge).length, 35)
+  assert.equal(getWritingFullTestCatalog().filter(test => !test.cambridge).length, 35)
   console.log('PASS: 34 Full Mocks retain their original section identities; Speaking stages contain no generated extra questions')
 }

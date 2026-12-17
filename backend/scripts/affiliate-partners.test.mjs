@@ -25,14 +25,16 @@ const users = [
   { id: 'owner', email: 'elyornishonboyev000@gmail.com' },
   { id: 'a', email: 'partner-a@gmail.com' }, { id: 'b', email: 'partner-b@gmail.com' },
   { id: 'customer', email: 'customer@gmail.com' }, { id: 'outsider', email: 'outsider@gmail.com' },
+  ...Array.from({ length: 6 }, (_, i) => ({ id: `buyer${i}`, email: `buyer${i}@gmail.com` })),
 ].map(user => ({ ...user, role: 'USER', fullName: user.id, createdAt: new Date('2026-01-01') }))
-let partners, referrals, orders, commissions, subscriptions, server, base, restoreSessions
+let partners, referrals, orders, commissions, bonuses, subscriptions, server, base, restoreSessions
 const original = []
 function replace(target, key, value) { original.push(() => { target[key] = value }); target[key] = value }
 function matches(row, where = {}) {
   return Object.entries(where).every(([key, value]) => {
     if (value && typeof value === 'object' && !(value instanceof Date)) {
       if ('in' in value) return value.in.includes(row[key])
+      if ('not' in value) return row[key] !== value.not
       return true
     }
     return row[key] === value
@@ -55,22 +57,24 @@ const call = async (path, options = {}) => {
 }
 
 before(async () => {
+  replace(prisma.xpEvent, 'createMany', async () => ({ count: 1 }))
   replace(prisma.user, 'findUnique', lookup(() => users))
   replace(prisma.user, 'findUniqueOrThrow', async args => { const user = await prisma.user.findUnique(args); assert.ok(user); return user })
   replace(prisma.ownerPromoCode, 'findUnique', async () => null)
   replace(prisma.premiumEvent, 'create', async ({ data }) => data)
   replace(prisma.affiliatePartner, 'findUnique', lookup(() => partners))
-  replace(prisma.affiliatePartner, 'findMany', list(() => partners))
+  replace(prisma.affiliatePartner, 'findMany', async args => list(() => partners.map(row => ({ ...row, user: users.find(user => user.id === row.userId) ?? null })))(args))
   replace(prisma.affiliatePartner, 'count', count(() => partners))
   replace(prisma.affiliatePartner, 'create', async ({ data }) => {
     if (partners.some(partner => partner.email === data.email)) throw Object.assign(new Error('duplicate'), { code: 'P2002' })
-    const partner = { id: `partner-${partners.length}`, active: true, createdAt: new Date(), _count: { referrals: 0 }, ...data }
+    const partner = { id: `partner-${partners.length}`, active: true, joinedAt: null, sponsorId: null, sponsorLinkedAt: null, createdAt: new Date(), _count: { referrals: 0 }, ...data }
     partners.push(partner); return partner
   })
   replace(prisma.affiliatePartner, 'updateMany', async ({ where, data }) => {
     const partner = partners.find(row => matches(row, where)); if (partner) Object.assign(partner, data)
     return { count: partner ? 1 : 0 }
   })
+  replace(prisma.affiliatePartner, 'update', async ({ where, data }) => Object.assign(partners.find(row => matches(row, where)), data))
   replace(prisma.affiliateReferral, 'findUnique', async ({ where, select }) => {
     const referral = referrals.find(row => matches(row, where))
     if (!referral) return null
@@ -96,15 +100,24 @@ before(async () => {
   })
   replace(prisma.affiliateCommission, 'create', async ({ data }) => {
     assert.equal(commissions.some(row => row.paymentId === data.paymentId), false, 'one ledger entry per invoice')
-    const row = { id: `commission-${commissions.length}`, paidAt: null, payoutStatus: 'WAITING_SETUP', createdAt: new Date(), ...data }
+    const row = { id: `commission-${commissions.length}`, paidAt: null, reversedAt: null, payoutStatus: 'WAITING_SETUP', createdAt: new Date(), ...data }
     commissions.push(row); return row
   })
   replace(prisma.affiliateCommission, 'count', count(() => commissions))
+  replace(prisma.affiliateCommission, 'findUnique', lookup(() => commissions))
+  replace(prisma.affiliateCommission, 'updateMany', async ({ where, data }) => { const rows = commissions.filter(row => matches(row, where)); rows.forEach(row => Object.assign(row, data)); return { count: rows.length } })
+  replace(prisma.affiliateCommission, 'aggregate', async ({ where }) => { const rows = commissions.filter(row => matches(row, where)); return { _count: rows.length, _sum: { commissionMinor: rows.reduce((s, row) => s + row.commissionMinor, 0) } } })
+  replace(prisma.affiliateBonus, 'create', async ({ data }) => { assert.equal(bonuses.some(row => row.commissionId === data.commissionId), false); const row = { id: `bonus-${bonuses.length}`, createdAt: new Date(), reversedAt: null, paidAt: null, ...data }; bonuses.push(row); return row })
+  replace(prisma.affiliateBonus, 'findMany', async args => list(() => bonuses.map(row => ({ ...row, sourcePartner: { user: users.find(user => user.id === partners.find(partner => partner.id === row.sourcePartnerId)?.userId) ?? null } })))(args))
+  replace(prisma.affiliateBonus, 'count', count(() => bonuses))
+  replace(prisma.affiliateBonus, 'findFirst', async ({ where }) => bonuses.find(row => matches(row, where)) ?? null)
+  replace(prisma.affiliateBonus, 'updateMany', async ({ where, data }) => { const rows = bonuses.filter(row => matches(row, where)); rows.forEach(row => Object.assign(row, data)); return { count: rows.length } })
+  replace(prisma.affiliateBonus, 'groupBy', async ({ where }) => ['UZS', 'USD'].map(currency => ({ currency, _sum: { bonusMinor: bonuses.filter(row => matches(row, where) && row.currency === currency).reduce((s,row) => s + row.bonusMinor, 0) } })))
   replace(prisma.affiliateCommission, 'findMany', async args => list(() => commissions.map(row => ({ ...row, payment: orders.find(order => order.id === row.paymentId) ?? null })))(args))
-  replace(prisma.affiliateCommission, 'groupBy', async ({ where }) => {
+  replace(prisma.affiliateCommission, 'groupBy', async ({ where, by }) => {
     const grouped = new Map()
     for (const entry of commissions.filter(row => matches(row, where))) {
-      const key = `${entry.currency}:${entry.paidAt ?? 'pending'}`
+      const key = `${entry.currency}:${by.includes('paidAt') ? entry.paidAt ?? 'pending' : ''}`
       const row = grouped.get(key) ?? { currency: entry.currency, paidAt: entry.paidAt, _sum: { commissionMinor: 0 }, _count: 0 }
       row._sum.commissionMinor += entry.commissionMinor; row._count++
       grouped.set(key, row)
@@ -116,8 +129,8 @@ before(async () => {
   replace(prisma.telegramLink, 'findUnique', async () => null)
   replace(prisma.wheelSpin, 'findFirst', async () => ({ id: 'wheel', percent: 50, usedAt: null, expiresAt: new Date(Date.now() + 600000) }))
   replace(prisma, '$transaction', async work => {
-    const saved = structuredClone({ partners, referrals, orders, commissions, subscriptions })
-    try { return await work(prisma) } catch (error) { ({ partners, referrals, orders, commissions, subscriptions } = saved); throw error }
+    const saved = structuredClone({ partners, referrals, orders, commissions, bonuses, subscriptions })
+    try { return await work(prisma) } catch (error) { ({ partners, referrals, orders, commissions, bonuses, subscriptions } = saved); throw error }
   })
   restoreSessions = installSessionFixtures(prisma)
   const app = express(); app.use(express.json()); app.use('/billing', billing); app.use(errorHandler)
@@ -129,7 +142,7 @@ beforeEach(() => {
     { id: 'pa', email: 'partner-a@gmail.com', code: codeA, active: true, userId: 'a', createdAt: new Date(), _count: { referrals: 0 } },
     { id: 'pb', email: 'partner-b@gmail.com', code: codeB, active: true, userId: 'b', createdAt: new Date(), _count: { referrals: 0 } },
   ]
-  referrals = []; orders = []; commissions = []; subscriptions = []
+  referrals = []; orders = []; commissions = []; bonuses = []; subscriptions = []
 })
 after(async () => { await new Promise(resolve => server.close(resolve)); restoreSessions(); original.reverse().forEach(restore => restore()); await prisma.$disconnect() })
 
@@ -202,7 +215,7 @@ test('only confirmed payment earns 20% of actual money; repeated callbacks canno
   assert.equal(subscriptions[0].expiresAt.getTime(), expires)
   const account = (await call('/billing/affiliates/me', { user: 'a' })).body
   assert.equal(account.payoutReady, false)
-  assert.deepEqual(account.summary.find(row => row.currency === 'USD'), { currency: 'USD', earned: 95, paid: 0, pending: 95, sales: 1 })
+  assert.deepEqual(account.summary.find(row => row.currency === 'USD'), { currency: 'USD', ownEarned: 95, bonusEarned: 0, earned: 95, paid: 0, pending: 95, sales: 1 })
   assert.equal(affiliateCommission(8000000), 1600000)
 })
 
@@ -238,4 +251,81 @@ test('commission creation failure rolls back fulfillment; anonymized purchases r
   assert.equal(account.summary.find(row => row.currency === 'UZS').earned, 1600000)
   const sales = (await call('/billing/affiliates/me/sales', { user: 'a' })).body
   assert.equal(sales.items[0].user.fullName, null); assert.equal(sales.items[0].affiliateCommissionMinor, 1600000)
+})
+
+const join = (user, sponsorCode) => call('/billing/affiliates/join', { user, method: 'POST', body: { accepted: true, termsVersion: '2026-12-17', ...(sponsorCode ? { sponsorCode } : {}) } })
+async function purchase(partnerId, userId = 'customer', createdAt = new Date()) {
+  const order = await prisma.paymentRequest.create({ data: { userId, affiliatePartnerId: partnerId, currency: 'UZS', amountMinor: 8000000, amountUzs: 80000, plan: 'PRO_1', audience: 'PRO', months: 1, createdAt } })
+  await prisma.$transaction(tx => fulfillPayment(tx, order, 'CLICK'))
+  return order
+}
+test('any verified account can enroll for free, acceptance is required and inviter is immutable', async () => {
+  assert.equal((await call('/billing/affiliates/join', { user: null, method: 'POST', body: {} })).status, 401)
+  assert.equal((await call('/billing/affiliates/join', { user: 'customer', method: 'POST', body: { accepted: false, termsVersion: '2026-12-17' } })).status, 400)
+  const enrolled = await join('customer', codeA)
+  assert.equal(enrolled.status, 201)
+  const record = partners.find(p => p.email === 'customer@gmail.com')
+  assert.equal(record.sponsorId, 'pa'); assert.ok(record.joinedAt)
+  const repeated = await join('customer', codeB)
+  assert.equal(repeated.body.partner.code, record.code); assert.equal(record.sponsorId, 'pa')
+  const plain = await join('outsider')
+  assert.equal(plain.status, 201); assert.equal(partners.find(p => p.id === plain.body.partner.id).sponsorId, null)
+  assert.equal(commissions.length, 0); assert.equal(bonuses.length, 0)
+})
+test('inviter receives only 10 percent of direct commission, never commission on a bonus or a third-level sale', async () => {
+  await join('b', codeA)
+  const c = (await join('outsider', codeB)).body.partner
+  await purchase('pb', 'buyer0')
+  assert.equal(commissions[0].commissionMinor, 1600000)
+  assert.equal(bonuses[0].partnerId, 'pa'); assert.equal(bonuses[0].bonusMinor, 160000)
+  await purchase(c.id, 'buyer1')
+  assert.equal(bonuses.length, 2)
+  assert.equal(bonuses[1].partnerId, 'pb')
+  const a = (await call('/billing/affiliates/me', { user: 'a' })).body
+  assert.equal(a.summary[0].ownEarned, 0); assert.equal(a.summary[0].bonusEarned, 160000)
+  assert.equal(a.eligibility.qualifiedBuyers, 1, 'third-level buyers do not qualify A')
+  const b = (await call('/billing/affiliates/me', { user: 'b' })).body
+  assert.equal(b.summary[0].ownEarned, 1600000); assert.equal(b.summary[0].bonusEarned, 160000)
+  const history = await call('/billing/affiliates/me/bonuses', { user: 'a' })
+  assert.equal(history.body.total, 1); assert.equal(history.body.items[0].affiliateCommissionMinor, 160000)
+  assert.equal(history.body.items[0].sourceCommissionMinor, 1600000); assert.equal(history.body.items[0].user.fullName, 'b')
+  assert.equal(JSON.stringify(history.body).includes('@gmail.com'), false)
+  const team = await call('/billing/affiliates/me/partners', { user: 'a' })
+  assert.equal(team.body.items.length, 1); assert.equal(team.body.items[0].id, 'pb')
+  assert.equal(team.body.items[0].sales, 1); assert.equal(team.body.items[0].directEarned[0].amountMinor, 1600000)
+  assert.equal((await call('/billing/affiliates/owner/pb/bonuses', { user: 'a' })).status, 403)
+})
+test('withdrawal requires five distinct confirmed buyers across own and direct partner sales', async () => {
+  await join('b', codeA)
+  await purchase('pa', 'buyer0'); await purchase('pb', 'buyer0')
+  for (const buyer of ['buyer1', 'buyer2', 'buyer3']) await purchase('pb', buyer)
+  let a = (await call('/billing/affiliates/me', { user: 'a' })).body
+  assert.equal(a.eligibility.qualifiedBuyers, 4)
+  assert.equal((await call('/billing/affiliates/me/withdraw', { user: 'a', method: 'POST' })).body.code, 'BUYERS_REQUIRED')
+  await purchase('pa', 'buyer4')
+  a = (await call('/billing/affiliates/me', { user: 'a' })).body
+  assert.equal(a.eligibility.unlocked, true); assert.equal(a.eligibility.qualifiedBuyers, 5)
+  assert.equal((await call('/billing/affiliates/me/withdraw', { user: 'a', method: 'POST' })).body.code, 'PAYOUT_NOT_CONNECTED')
+})
+test('confirmed reversal removes direct and sponsor earnings and qualifying buyer, without changing transferred records', async () => {
+  await join('b', codeA)
+  const order = await purchase('pb', 'buyer0')
+  const path = `/billing/affiliates/owner/commissions/${order.id}/reverse`
+  assert.equal((await call(path, { user: 'customer', method: 'POST', body: { reference: 'refund-confirmed-1' } })).status, 403)
+  assert.equal((await call(path, { method: 'POST', body: { reference: 'refund-confirmed-1' } })).status, 200)
+  assert.equal((await call(path, { method: 'POST', body: { reference: 'refund-confirmed-1' } })).status, 200)
+  assert.equal((await call('/billing/affiliates/me', { user: 'a' })).body.summary[0].earned, 0)
+  assert.equal((await call('/billing/affiliates/me', { user: 'a' })).body.eligibility.qualifiedBuyers, 0)
+  assert.equal((await call('/billing/affiliates/me', { user: 'b' })).body.summary[0].earned, 0)
+  const paid = await purchase('pb', 'buyer1'); commissions.find(row => row.paymentId === paid.id).paidAt = new Date()
+  assert.equal((await call(`/billing/affiliates/owner/commissions/${paid.id}/reverse`, { method: 'POST', body: { reference: 'paid-refund' } })).status, 409)
+})
+test('self-enrollment prevents invitation cycles, self invitations and retroactive bonuses', async () => {
+  assert.equal((await join('a', codeA)).body.code, 'SELF_REFERRAL')
+  await join('b', codeA)
+  assert.equal((await join('a', codeB)).body.code, 'INVALID_SPONSOR')
+  await purchase('pb', 'buyer0', new Date('2020-01-01'))
+  assert.equal(bonuses.length, 0)
+  await purchase('pb', 'a')
+  assert.equal(bonuses.length, 0, 'the inviter does not earn a self-bonus for their own purchase')
 })

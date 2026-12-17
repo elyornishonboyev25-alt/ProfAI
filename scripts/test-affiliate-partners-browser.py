@@ -26,10 +26,14 @@ with sync_playwright() as p:
             page.set_viewport_size({'width': width, 'height': height})
             page.evaluate("window.show('partner')")
             expect(page.get_by_role('heading', name='Hamkor kabineti', exact=True)).to_be_visible()
+            expect(page.locator('.affiliate-withdraw-button')).to_have_count(0)
+            expect(page.get_by_role('cell', name='Dilshod', exact=False)).to_be_visible()
             page.get_by_role('button', name='Xaridlar', exact=True).click()
             expect(page.get_by_text('O‘tkazma ulanishi kutilmoqda', exact=True)).to_be_visible()
             assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1'), 'Page must not overflow on mobile'
             page.screenshot(path=str(output / f'partner-{width}.png'), full_page=True)
+            page.get_by_role('button', name='Hamkor bonuslari', exact=True).click()
+            expect(page.locator('.affiliate-activity')).to_contain_text('Dilshod')
             page.evaluate("window.show('owner')")
             page.get_by_role('button', name='Kodni to‘xtatish', exact=True).click()
             expect(page.get_by_text('To‘xtatilgan', exact=True)).to_be_visible()
@@ -44,8 +48,42 @@ with sync_playwright() as p:
         expect(page.locator('.billing-checkout-promo-applied')).to_contain_text('Qo‘llandi')
         expect(page.locator('.billing-checkout-amount > strong')).to_contain_text('62 270')
         page.screenshot(path=str(output / 'checkout-mobile.png'), full_page=True)
+        page.evaluate("window.qualified=5; window.show('partner')")
+        expect(page.locator('.affiliate-withdraw-button')).to_be_disabled()
+        page.evaluate('window.qualified=3')
+        for width, height in [(1440, 1000), (390, 844), (320, 740)]:
+            page.set_viewport_size({'width': width, 'height': height})
+            for mode in ['program', 'about', 'landing']:
+                page.evaluate(f"window.show('{mode}')")
+                expect(page.locator('.program-main' if mode != 'landing' else '.program-landing')).to_be_visible()
+                if mode == 'program':
+                    slider = page.locator('#program-example')
+                    slider.fill('200000')
+                    expect(page.locator('.program-receipt-total dd')).to_contain_text('160')
+                    expect(page.locator('.program-consent input')).not_to_be_checked()
+                if mode == 'about':
+                    expect(page.locator('#ai')).to_contain_text('Google Gemini')
+                    expect(page.locator('#data')).to_contain_text('Gmail')
+                assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1'), f'{mode} must not overflow at {width}px'
+                page.screenshot(path=str(output / f'{mode}-{width}.png'), full_page=True)
+        page.evaluate("window.show('program')")
+        page.locator('.program-consent input').check()
+        page.locator('.program-join button[type=submit]').click()
+        expect(page.locator('#fixture-register')).to_contain_text('/partners')
+        expect(page.locator('#fixture-register')).to_contain_text('via=PARTNERABCDEF123456')
+        page.evaluate("window.show('join')")
+        page.locator('.program-consent input').check()
+        page.locator('.program-join button[type=submit]').click()
+        expect(page.get_by_role('heading', name='Hamkor kabineti', exact=True)).to_be_visible()
+        enrollment = page.evaluate("window.calls.find(call=>call.path.endsWith('/join')).body")
+        assert enrollment == {'accepted': True, 'termsVersion': '2026-12-17', 'sponsorCode': 'PARTNERABCDEF123456'}
+        page.evaluate("window.show('guestCheckout')")
+        page.locator('.billing-plan-featured button').click()
+        expect(page.locator('#fixture-register')).to_contain_text('/premium')
+        expect(page.locator('#fixture-register')).to_contain_text('product=')
+        expect(page.locator('#fixture-register')).to_contain_text('promo=PARTNERABCDEF123456')
         assert not errors, errors
-        print(json.dumps({'result': 'passed', 'viewports': [1440, 390], 'checks': ['Gmail invitation', 'code', 'pause/reactivate', 'partner sales', 'payout setup state', '20% checkout', 'no page overflow'], 'screenshots': str(output)}, ensure_ascii=True), flush=True)
+        print(json.dumps({'result': 'passed', 'viewports': [1440, 390], 'checks': ['Gmail invitation', 'code', 'pause/reactivate', 'partner sales and team', 'five-buyer withdrawal gate', '20% checkout', 'public enrollment and consent', 'one-level invitation', 'guest checkout return', 'AI and data information', 'no page overflow'], 'screenshots': str(output)}, ensure_ascii=True), flush=True)
     finally:
         context.close()
         browser.close()

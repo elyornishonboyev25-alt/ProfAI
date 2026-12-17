@@ -1,25 +1,51 @@
-# Partner promo codes
+# Public partner program
 
-Owners add a Gmail in **Owner dashboard → Partners**. An account need not exist yet. The server creates a unique `PARTNER…` code. Signing in with the invited Gmail reveals **Account → Partner dashboard**, a dedicated page at `/partner`. Partners see only their referrals and invoice history; customer email addresses are not returned.
+The landing page links to `/partners`, with an interactive calculation, program rules and explicit enrollment consent. Joining is free and does not require an invitation or a subscription. Visitors verify Gmail through the existing signup flow, return to the program and accept rules version `2026-12-17`. The server records `joinedAt` and `termsVersion`; the learning account is retained.
 
-The code can be entered at checkout, in the promo box, or shared as `/premium?promo=CODE`. Applying it records when the customer applied the code, including customers who have not bought anything. Registration dates and application dates are shown separately in Tashkent time. A customer can have one partner; reapplying the same code is harmless. Self-referrals and switching partners are rejected. Pausing a code blocks new claims and checkout but preserves existing reports.
+Owners can still add a Gmail before an account exists in Owner dashboard > Partners. That Gmail opens Account > Partner dashboard at `/partner`. Owner invitations retain their code and financial history. `/about` explains actual AI providers, submitted data, payments and support; `/privacy` and `/terms` provide focused views of the same maintained information.
 
-The buyer receives 20% off the selected plan's full invoice. Partner discounts do not stack with wheel discounts. Existing non-partner promotions retain their previous behavior. A signed, account-bound quote must still match at checkout.
+## Three sharing actions
 
-Only confirmed payments accrue commission, within the same transaction that activates the subscription. The commission is 20% of the actual paid amount, rounded down to the smallest currency unit. For example, an invoice of 100,000 UZS becomes 80,000 UZS and earns 16,000 UZS. Callback retries cannot credit it twice. Pending, failed and canceled invoices earn nothing. UZS and USD balances remain separate.
+- Copy code shares text to enter at checkout.
+- Copy buyer link shares `/premium?promo=CODE`, applying the discount and recording buyer attribution.
+- Invite a partner shares `/partners?via=CODE`, linking the inviter after explicit enrollment consent. This does not automatically apply a checkout discount.
 
-The commission ledger is independent of the customer's personal account. Deleting a customer's account removes their identity and referral but preserves the confirmed commission and an anonymized purchase record. Deleting a partner's account removes their partner invitation, referrals and ledger; owners can pause a code without deleting that history.
+Buyer attribution and partner invitations are separate. Pending partner invitations survive signup in session storage. A buyer can have one code owner; reapplying the same code is idempotent. Self-referrals and switching code owners are rejected. A partner's inviter is fixed on first enrollment. Self-invitations, cycles, inactive invitations and retroactive bonuses are rejected. Pausing a code stops new claims and invitations while preserving confirmed earnings and reports.
 
-## Card payout setup still required
+## Confirmed purchases and one-level bonuses
 
-The owner has not connected a business payout service. This release records earned commission as `WAITING_SETUP`, shows that state to both parties, and never reports a transfer as paid. `payoutReady` is false. It does not collect card numbers or pretend that merchant payment acceptance credentials can transfer money to a recipient.
+A partner code gives the buyer 20% off the full invoice, without stacking a wheel discount. The signed account-bound quote must match at checkout. The selected product and promo survive signup; returning to checkout does not automatically charge a card. Card details are entered on the payment provider's page.
 
-To activate automatic card transfers, first connect a bank or payout provider with outgoing transfer support and obtain its merchant-specific API documentation and credentials. [ATMOS Payout](https://atmos.uz/en/solutions/taxi-fleets) is one service advertising automated card payout APIs; it is not configured in this release.
+The code owner earns 20% of the actual payment. Their direct inviter receives a platform-funded bonus equal to 10% of this sales commission, additional to the code owner's earnings. Amounts round down to the smallest currency unit. UZS and USD remain separate.
 
-The provider integration must add hosted/tokenized recipient enrollment, currency support or an explicit exchange policy for USD commissions, idempotent outgoing transfer creation keyed by commission ledger ID, durable retries and status reconciliation. Only a provider-confirmed successful transfer may populate the ledger's `paidAt` and `payoutReference`. Provider charges must not silently reduce the promised 20% share. Do not reuse a charge/refund API as a payout API.
+Example: a 100,000 UZS invoice becomes 80,000 UZS. The code owner earns 16,000 UZS; their inviter earns an additional 1,600 UZS.
 
-## Deployment and verification
+If A invites B and B invites C, A receives a bonus only from B's own sales, never from C's sales or B's partner bonuses. Enrollment alone earns nothing. A sponsor buying through their own invited partner receives no self-bonus.
 
-The normal backend startup runs `prisma migrate deploy`; migration `20261216090000_affiliate_partners` adds partner, referral and commission tables plus order attribution. Deploy the migration before serving the updated API. No existing test content or invoices are rewritten.
+Commission and bonus are created in the same transaction that confirms payment and activates access. Pending, failed and canceled invoices earn nothing. A unique payment commission and unique bonus-to-commission link prevent duplicate callback credits. Orders created before the inviter connection do not generate retroactive bonuses.
 
-Run `npm run test:affiliates` for the backend build, API/commission tests, component tests and desktop/mobile browser checks. The existing backend billing and frontend billing UI suites also include the partner regressions.
+## Dashboard and withdrawal qualification
+
+The private dashboard shows own-sales earnings, bonus earnings, transferred amounts, balances, buyer signup/application dates, purchases and bonus history. The direct partner table shows names, join dates, buyer counts, paid purchases, own-sales earnings and the viewer's bonus. Bonus history shows the source partner, plan, actual payment, source commission, bonus and timestamp. Buyer contact details are private. Tables are paginated; dates use Tashkent time.
+
+Withdrawal requires **five distinct confirmed buyer accounts** across own sales and direct sales generating the inviter bonus. A buyer in both groups counts once. Repeated purchases do not add buyers. Unpaid, reversed and third-level purchases do not qualify. Free partner registrations do not count.
+
+Before five buyers, there is no withdrawal button. At five, it appears but remains unavailable until a payout provider is connected. The API enforces the threshold before returning `PAYOUT_NOT_CONNECTED`. It never reports a transfer that has not happened.
+
+## Reversals and account deletion
+
+After confirming an actual refund with the provider, an owner can select Record a confirmed refund and supply its reference. This records a ledger reversal; it does not send a bank refund, change a subscription or call the provider. Commission and its unpaid inviter bonus reverse atomically. Repeated reversal is idempotent. Already-transferred commission or bonus requires reconciliation and is rejected. Buyer qualification is removed unless another qualifying purchase remains.
+
+Deleting a buyer removes identity/referral but preserves an anonymized commission and opaque buyer grouping key. Deleting a source partner removes their own ledger and identifying relation while preserving the surviving inviter's earned bonus snapshot. Pausing participation preserves all history.
+
+## Automatic card payout prerequisite
+
+The owner has not connected a business payout service. `payoutReady` and `canWithdraw` remain false. Earnings are recorded as `WAITING_SETUP`. Raw card numbers are not collected or stored; payment-acceptance credentials are not outgoing-transfer credentials.
+
+Activation requires the bank/payout provider's business account, outgoing-transfer API documentation and credentials, hosted/tokenized recipient enrollment, a USD settlement policy, idempotent transfers, durable retries and status reconciliation. Only provider-confirmed success may mark earnings transferred. Provider charges must not silently reduce the promised partner share.
+
+## Deployment and checks
+
+Backend startup runs `prisma migrate deploy`. Migration `20261216090000_affiliate_partners` introduces the original ledger. Migration `20261217120000_public_partner_program` adds consent, sponsor connections, one-level bonus snapshots, reversals and buyer grouping backfill. Apply both before serving the API. IELTS content and exam timers are unaffected.
+
+`npm run test:affiliates` covers backend build, API rules, PGlite migrations, components and desktop/mobile browser scenarios. Billing, owner-promo and account-deletion regressions provide additional coverage. Browser fixtures never create live accounts, make payments or transfer funds.

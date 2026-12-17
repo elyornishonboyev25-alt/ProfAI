@@ -5,6 +5,7 @@ import { BillingError } from './billing.service.js'
 import { resolveCheckoutPromotion, normalizeCheckoutCode, isConfiguredCheckoutCode, type CheckoutPromotion } from './checkoutPromo.service.js'
 import type { BillingProduct } from '../utils/billingCatalog.js'
 import { AFFILIATE_PERCENT, affiliateCode } from '../utils/affiliate.js'
+import { PARTNER_TERMS_VERSION } from './affiliateProgram.service.js'
 export { affiliateCommission, affiliateCode } from '../utils/affiliate.js'
 
 type Tx = Prisma.TransactionClient
@@ -39,17 +40,37 @@ export async function claimAffiliate(tx: Tx, userId: string, partnerId: string) 
   return referral
 }
 
-export async function createAffiliate(email: string) {
+export async function createAffiliate(email: string, enrollment?: { sponsorCode?: string; accepted: true }) {
   // Reserved namespace keeps partner codes distinct from reward and campaign codes.
   try {
     return await prisma.$transaction(async tx => {
       await tx.$queryRaw`SELECT 1::int FROM pg_advisory_xact_lock(hashtextextended('owner-promo-registry', 0))`
       const user = await tx.user.findUnique({ where: { email }, select: { id: true } })
+      const existing = await tx.affiliatePartner.findUnique({ where: { email } })
+      if (existing?.joinedAt && enrollment) return existing
+      if (existing && !enrollment) throw new BillingError('PARTNER_EXISTS', 'This Gmail already has a partner invitation.', 409)
+      let sponsorId: string | null = null
+      if (enrollment?.sponsorCode) {
+        const sponsor = await tx.affiliatePartner.findUnique({ where: { code: enrollment.sponsorCode } })
+        if (!sponsor?.active) throw new BillingError('INVALID_SPONSOR', 'This partner invitation is inactive or invalid.', 400)
+        if (sponsor.email === email) throw new BillingError('SELF_REFERRAL', 'You cannot invite yourself.', 400)
+        const visited = new Set<string>(existing ? [existing.id] : [])
+        let ancestor: typeof sponsor | null = sponsor
+        for (let depth = 0; ancestor; depth++) {
+          if (visited.has(ancestor.id) || depth >= 128) throw new BillingError('INVALID_SPONSOR', 'This invitation would create an invalid partner connection.', 400)
+          visited.add(ancestor.id)
+          ancestor = ancestor.sponsorId ? await tx.affiliatePartner.findUnique({ where: { id: ancestor.sponsorId } }) : null
+        }
+        sponsorId = sponsor.id
+      }
+      const enrollmentData = enrollment ? { joinedAt: new Date(), termsVersion: PARTNER_TERMS_VERSION, sponsorId,
+        sponsorLinkedAt: sponsorId ? new Date() : null, userId: user?.id } : {}
+      if (existing) return tx.affiliatePartner.update({ where: { id: existing.id }, data: enrollmentData })
       for (let attempt = 0; attempt < 5; attempt++) {
         const code = `PARTNER${randomBytes(6).toString('hex').toUpperCase()}`
         if (isConfiguredCheckoutCode(code) || await tx.ownerPromoCode.findUnique({ where: { key: code } }) ||
             await tx.affiliatePartner.findUnique({ where: { code } })) continue
-        return tx.affiliatePartner.create({ data: { email, userId: user?.id, code } })
+        return tx.affiliatePartner.create({ data: { email, userId: user?.id, code, ...enrollmentData } })
       }
       throw new BillingError('CODE_UNAVAILABLE', 'Could not generate a partner code. Please retry.', 503)
     })
@@ -59,15 +80,4 @@ export async function createAffiliate(email: string) {
     }
     throw error
   }
-}
-
-export async function affiliateSummary(partnerId: string) {
-  const rows = await prisma.affiliateCommission.groupBy({ by: ['currency', 'paidAt'],
-    where: { partnerId }, _sum: { commissionMinor: true }, _count: true })
-  return ['UZS', 'USD'].map(currency => {
-    const items = rows.filter(row => row.currency === currency)
-    const earned = items.reduce((sum, row) => sum + (row._sum.commissionMinor ?? 0), 0)
-    const paid = items.filter(row => row.paidAt).reduce((sum, row) => sum + (row._sum.commissionMinor ?? 0), 0)
-    return { currency, earned, paid, pending: earned - paid, sales: items.reduce((sum, row) => sum + row._count, 0) }
-  })
 }

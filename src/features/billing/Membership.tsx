@@ -67,6 +67,14 @@ export default function Membership() {
   const [partnerCodeError, setPartnerCodeError] = useState(false)
   const promoParam = params.get('promo') ?? ''
   const affiliateAccountId = user?.id
+  const requestedProduct = params.get('product') ?? ''
+  useEffect(() => {
+    if (!affiliateAccountId || !catalog || !requestedProduct) return
+    const product = catalog.products.find(item => item.code === requestedProduct)
+    if (!product) return
+    setSelected(product); setMonths(product.months)
+    setProvider(catalog.providers.find(item => item.enabled && item.currency === 'UZS')?.code ?? catalog.providers.find(item => item.enabled)?.code ?? 'PAYME')
+  }, [affiliateAccountId, catalog, requestedProduct])
 
   // Save invitations before purchase and restore their discount after reload.
   useEffect(() => {
@@ -148,7 +156,7 @@ export default function Membership() {
   }
 
   function choose(product: BillingProduct) {
-    if (!user) { navigate('/register', { state: { from: { pathname: '/premium', search: params.toString() ? `?${params}` : '' } } }); return }
+    if (!user) { const next = new URLSearchParams(params); next.set('product', product.code); navigate('/register', { state: { from: { pathname: '/premium', search: `?${next}` } } }); return }
     setQuote(null); setQuoteError(false); setSelected(product); setError('')
     setProvider(providers.find(p => p.enabled && p.currency === 'UZS')?.code ?? providers.find(p => p.enabled)?.code ?? 'PAYME')
     setQuoteVersion(v => v + 1)
@@ -183,6 +191,7 @@ export default function Membership() {
     finally { setBusy(false) }
   }
   return <main className="workspace-page billing-page billing-simple-page"><div className="billing-content">
+    <ol className="billing-purchase-steps" aria-label={text('Purchase steps', 'Xarid bosqichlari', 'Шаги покупки')}><li data-complete={!!user}><span>1</span>{text('Verify Gmail', 'Gmail’ni tasdiqlash', 'Подтвердить Gmail')}</li><li data-complete={!!selected}><span>2</span>{text('Plan and promo code', 'Tarif va promokod', 'Тариф и промокод')}</li><li data-complete={returnedOrder?.status === 'APPROVED'}><span>3</span>{text('Pay and activate', 'To‘lash va faollashtirish', 'Оплатить и активировать')}</li></ol>
     {partnerCodeError && <p role="alert" className="billing-error">{text('This partner code could not be applied. Check the code or use your existing partner code.', 'Hamkor kodi qo‘llanmadi. Kodni tekshiring yoki avvalgi hamkor kodingizni ishlating.', 'Не удалось применить код. Проверьте код или используйте ранее применённый код партнёра.')}</p>}
     <div className="billing-page-nav"><Link to="/dashboard" className="billing-text-button"><ArrowLeft size={17} />{text('Dashboard', 'Bosh sahifa', 'Главная')}</Link><span><ShieldCheck size={15} />{text('No auto-renewal', 'Avtomatik uzaytirilmaydi', 'Без автопродления')}</span></div>
     {user && access?.active && <div className="billing-status is-success" role="status"><CheckCircle2 size={20} />{text(`${access.tier === 'MAX' ? 'IvyGoo Elite' : 'IvyGoo Pro'} is active${access.expiresAt ? ` until ${new Date(access.expiresAt).toLocaleDateString()}` : ''}.`, `${access.tier === 'MAX' ? 'IvyGoo Elite' : 'IvyGoo Pro'} faol${access.expiresAt ? ` — ${new Date(access.expiresAt).toLocaleDateString()} gacha` : ''}.`, `${access.tier === 'MAX' ? 'IvyGoo Elite' : 'IvyGoo Pro'} активен${access.expiresAt ? ` до ${new Date(access.expiresAt).toLocaleDateString()}` : ''}.`)}</div>}

@@ -18,6 +18,7 @@ import { useLandingTour } from '@/hooks/useLandingTour'
 import '@/styles/landing-arena.css'
 import '@/styles/landing-showcase.css'
 import '@/styles/landing-presentation.css'
+import { ProgramLandingSection } from '@/features/affiliates/ProgramPublic'
 
 const SUPPORT_TELEGRAM = 'https://t.me/nishonboyev7'
 const EASE = [0.22, 1, 0.36, 1] as const
@@ -286,6 +287,7 @@ export default function Landing() {
     { label: t(['Features', 'Imkoniyatlar', 'Возможности']), id: `tour-${tourFeatures[0].id}` },
     { label: c('Comments'), id: 'voices' },
     { label: c('Plans'), id: 'plans' },
+    { label: t(['Partnership', 'Hamkorlik', 'Партнёрство']), id: 'partners' },
     { label: c('FAQ'), id: 'faq' },
   ]
 
@@ -323,6 +325,7 @@ export default function Landing() {
 
       <Screen id="voices" label={c('Comments')} className="lx-voices"><Testimonials /></Screen>
       <Screen id="plans" label={c('Plans')} className="lx-plans"><div className="lx-plans-inner"><LandingPlans /></div></Screen>
+      <ProgramLandingSection />
 
       <Screen id="faq" label={c('FAQ')} className="lx-final">
         <div className="lx-faq lx-glass">
@@ -343,7 +346,7 @@ export default function Landing() {
         </div>
         <footer className="lx-footer">
           <div className="lx-footer-brand"><BrandLogo height={44} className="brand-logo--landing" /><small>{c('Preparation and planning for the journey ahead.')}</small></div>
-          <nav aria-label={c('Footer navigation')}>{navItems.map(({ label, id }) => <button type="button" key={id} onClick={() => scrollTo(id)}>{label}</button>)}<a href={SUPPORT_TELEGRAM} target="_blank" rel="noopener noreferrer">Telegram</a></nav>
+          <nav aria-label={c('Footer navigation')}>{navItems.map(({ label, id }) => <button type="button" key={id} onClick={() => scrollTo(id)}>{label}</button>)}<button type="button" onClick={() => navigate('/about')}>{t(['About IvyGoo', 'IvyGoo haqida', 'Об IvyGoo'])}</button><a href={SUPPORT_TELEGRAM} target="_blank" rel="noopener noreferrer">Telegram</a></nav>
           <p>© {new Date().getFullYear()} Ivygoo. {c('All rights reserved.')} · {c('Independent platform · Not affiliated with IELTS, College Board or any university.')}</p>
         </footer>
       </Screen>

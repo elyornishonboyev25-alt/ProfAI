@@ -18,8 +18,10 @@ import '@/styles/gmail-access.css'
 import '@/styles/auth-access.css'
 import '@/styles/auth-viewport.css'
 import '@/styles/mobile-auth.css'
+import { useBillingText } from '@/features/billing/copy'
 
 export default function Login() {
+  const text = useBillingText()
   const { c } = useCopy()
   const location = useLocation()
   const createMode = location.pathname === '/register'
@@ -62,10 +64,13 @@ export default function Login() {
             <Link to="/register" state={location.state} aria-current={createMode ? 'page' : undefined} className={createMode ? 'is-active' : ''}>{c('Create account')}</Link>
           </nav>
           <div className="auth-cinema-intro"><h1>{c(createMode ? 'Create your account.' : 'Welcome back.')}</h1></div>
+          {redirectPath.startsWith('/partners') && <p className="auth-return-context">{text('Verify your Gmail, then accept the partner rules to get your own code.', 'Gmail’ni tasdiqlang, so‘ng shaxsiy kodni olish uchun hamkorlik qoidalarini qabul qiling.', 'Подтвердите Gmail, затем примите правила программы, чтобы получить свой код.')}</p>}
+          {redirectPath.startsWith('/premium') && <p className="auth-return-context">{text('Your selected plan and promo link will be waiting after sign-in. Card payment follows in the next step.', 'Kirishdan keyin tanlangan tarif va promokod havolasi saqlanadi. Keyingi bosqichda karta bilan to‘laysiz.', 'После входа выбранный тариф и промокод сохранятся. Оплата картой будет на следующем шаге.')}</p>}
           <GoogleAuthButton mode={createMode ? 'signup' : 'signin'} onCredential={googleSignIn} promptOnMount={!emailOpen} />
           <div className="auth-cinema-divider"><span />{c('or continue with')}<span /></div>
           <button ref={emailTrigger} type="button" className="auth-email-choice" onClick={() => setEmailOpen(true)} aria-haspopup="dialog"><Mail size={18} /><span>{c('Gmail address')}</span><ArrowRight size={17} /></button>
           <p className="auth-cinema-privacy"><ShieldCheck size={15} />{c('Your Gmail password is never requested.')}</p>
+          <p className="auth-information-links"><Link to="/about#data">{text('Your data', 'Ma’lumotlaringiz', 'Ваши данные')}</Link><Link to="/about#ai">{text('How AI works', 'AI qanday ishlaydi', 'Как работает AI')}</Link></p>
         </div>
       </section>
     </motion.div>

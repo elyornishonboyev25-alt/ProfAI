@@ -310,9 +310,18 @@ model AffiliatePartner {
   userId    String? @unique
   createdAt DateTime @default(now())
   user      User? @relation(fields: [userId], references: [id], onDelete: SetNull)
+  joinedAt DateTime?
+  termsVersion String?
+  sponsorId String?
+  sponsorLinkedAt DateTime?
+  sponsor AffiliatePartner? @relation("PartnerSponsor", fields: [sponsorId], references: [id], onDelete: SetNull)
+  invitedPartners AffiliatePartner[] @relation("PartnerSponsor")
+  bonuses AffiliateBonus[] @relation("BonusRecipient")
+  bonusesGenerated AffiliateBonus[] @relation("BonusSource")
   referrals AffiliateReferral[]
   orders    PaymentRequest[]
   commissions AffiliateCommission[]
+  @@index([sponsorId, createdAt])
 }
 
 // Confirmed financial obligations survive a customer's account deletion.
@@ -327,11 +336,38 @@ model AffiliateCommission {
   payoutStatus    String @default("WAITING_SETUP")
   paidAt          DateTime?
   payoutReference String?
+  buyerKey        String?
+  reversedAt      DateTime?
+  reversalReference String?
+  sponsorBonus    AffiliateBonus?
   createdAt       DateTime @default(now())
   partner         AffiliatePartner @relation(fields: [partnerId], references: [id], onDelete: Cascade)
   payment         PaymentRequest? @relation(fields: [paymentId], references: [id], onDelete: SetNull)
 
   @@index([partnerId, createdAt])
+}
+
+model AffiliateBonus {
+  id String @id @default(cuid())
+  partnerId String
+  sourcePartnerId String?
+  commissionId String? @unique
+  plan String
+  currency String
+  paidAmountMinor Int
+  directCommissionMinor Int
+  bonusMinor Int
+  buyerKey String
+  payoutStatus String @default("WAITING_SETUP")
+  paidAt DateTime?
+  reversedAt DateTime?
+  createdAt DateTime @default(now())
+  partner AffiliatePartner @relation("BonusRecipient", fields: [partnerId], references: [id], onDelete: Cascade)
+  sourcePartner AffiliatePartner? @relation("BonusSource", fields: [sourcePartnerId], references: [id], onDelete: SetNull)
+  commission AffiliateCommission? @relation(fields: [commissionId], references: [id], onDelete: SetNull)
+
+  @@index([partnerId, createdAt])
+  @@index([sourcePartnerId])
 }
 
 model AffiliateReferral {

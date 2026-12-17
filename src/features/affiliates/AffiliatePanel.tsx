@@ -4,15 +4,17 @@ import { apiClient, ApiError } from '@/lib/apiClient'
 import { useAuthStore } from '@/store/authStore'
 import { useBillingText } from '@/features/billing/copy'
 import { productLabel, orderStatusLabel } from '@/features/billing/labels'
+import { PARTNER_MIN_BUYERS } from './program'
 import './affiliates.css'
 
-type Summary = { currency: string; earned: number; paid: number; pending: number; sales: number }
+type Summary = { currency: string; earned: number; paid: number; pending: number; sales: number; ownEarned?: number; bonusEarned?: number }
 type Partner = { id: string; email: string; code: string; active: boolean }
-type PartnerRow = Partner & { summary: Summary[]; _count: { referrals: number } }
-type Account = { partner: Partner | null; summary?: Summary[]; referrals?: number; payoutReady?: boolean }
+type PartnerRow = Partner & { summary: Summary[]; _count: { referrals: number }; eligibility?: Eligibility }
+type Eligibility = { qualifiedBuyers: number; requiredBuyers: number; unlocked: boolean; payoutReady: boolean; canWithdraw: boolean }
+type Account = { partner: Partner | null; summary?: Summary[]; referrals?: number; payoutReady?: boolean; eligibility?: Eligibility; invitedPartners?: number }
 type Page<T> = { items: T[]; total: number; page: number; pageSize: number }
 type Referral = { createdAt: string; user: { id: string; fullName: string; createdAt: string } }
-type Sale = { id: string; plan: string; currency: string; amountMinor: number; status: string; createdAt: string; performedAt: string | null;
+type Sale = { sourceCommissionMinor?: number; id: string; paymentId?: string | null; plan: string; currency: string; amountMinor: number; status: string; createdAt: string; performedAt: string | null;
   affiliateCommissionMinor: number; affiliatePaidAt: string | null; affiliatePayoutStatus: string | null; user: { fullName: string | null } }
 const money = (minor: number, currency: string) => new Intl.NumberFormat(currency === 'UZS' ? 'uz-UZ' : 'en-US', { style: 'currency', currency, maximumFractionDigits: 2 }).format(minor / 100)
 const date = (value: string) => new Intl.DateTimeFormat('uz-UZ', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'Asia/Tashkent' }).format(new Date(value))
@@ -24,7 +26,7 @@ function usePartnerText() {
 
 export function useAffiliateAccount() {
   const userId = useAuthStore(state => state.user?.id)
-  const [state, setState] = useState<{ userId?: string; data: Account | null; failed: boolean }>({ data: null, failed: false })
+  const [state, setState] = useState<{ userId?: string; data: Account | null; failed: boolean; fetchedAt?: number }>({ data: null, failed: false })
   const [revision, setRevision] = useState(0)
   useEffect(() => {
     if (!userId) return
@@ -34,7 +36,7 @@ export function useAffiliateAccount() {
       pending = true
       try {
         const data = await apiClient.get<Account>('/billing/affiliates/me')
-        if (alive) setState({ userId, data, failed: false })
+        if (alive) setState({ userId, data, failed: false, fetchedAt: Date.now() })
       } catch { if (alive) setState({ userId, data: null, failed: true }) }
       finally { pending = false }
     }
@@ -42,7 +44,7 @@ export function useAffiliateAccount() {
     const timer = window.setInterval(() => { if (!document.hidden) void refresh() }, 30000)
     return () => { alive = false; window.clearInterval(timer) }
   }, [userId, revision])
-  return { data: state.userId === userId ? state.data : null, failed: state.userId === userId && state.failed, refresh: () => setRevision(value => value + 1) }
+  return { revision: state.fetchedAt ?? 0, data: state.userId === userId ? state.data : null, failed: state.userId === userId && state.failed, refresh: () => setRevision(value => value + 1) }
 }
 
 function PayoutNotice() {
@@ -52,12 +54,23 @@ function PayoutNotice() {
     'Для автоматических выплат на карту нужно подключить сервис выплат. Подтверждённые комиссии учитываются здесь; банковские переводы пока не выполняются.')}</p>
 }
 
+function WithdrawalProgress({ eligibility }: { eligibility?: Eligibility }) {
+  const { text } = usePartnerText()
+  const value = eligibility?.qualifiedBuyers ?? 0, required = eligibility?.requiredBuyers ?? PARTNER_MIN_BUYERS
+  return <div className="affiliate-withdrawal"><div><strong>{text('Withdrawal progress', 'Pul yechish sharti', 'Условие вывода')}</strong><b>{value} / {required}</b></div><progress value={Math.min(value, required)} max={required} aria-label={text('Unique confirmed buyers', 'Alohida tasdiqlangan xaridorlar', 'Уникальные подтверждённые покупатели')} />
+    <p>{text('Your buyers and the direct sales buyers of partners you invited count together. Each buyer counts once.', 'O‘z xaridorlaringiz va bevosita taklif qilgan hamkorlaringizning xaridorlari birgalikda sanaladi. Har bir xaridor bir marta hisoblanadi.', 'Учитываются ваши покупатели и покупатели личных продаж приглашённых вами партнёров. Каждый покупатель считается один раз.')}</p>
+    {eligibility?.unlocked && <><button type="button" className="affiliate-withdraw-button" disabled={!eligibility.canWithdraw}>{text('Withdraw to card', 'Kartaga yechish', 'Вывести на карту')}</button>{!eligibility.payoutReady && <p role="status">{text('Your 5-buyer requirement is complete. Card payouts are awaiting the payout service connection; your balance is saved.', '5 ta xaridor sharti bajarildi. Kartaga o‘tkazish xizmati ulanishi kutilmoqda; balansingiz saqlangan.', 'Условие 5 покупателей выполнено. Ожидается подключение выплат на карту; баланс сохранён.')}</p>}</>}
+  </div>
+}
+
 function Balances({ summary }: { summary: Summary[] }) {
   const { text } = usePartnerText()
   return <div className="affiliate-balances">{summary.map(row => <dl key={row.currency}>
     <div><dt>{text('Earned', 'Hisoblangan', 'Начислено')} ({row.currency})</dt><dd>{money(row.earned, row.currency)}</dd></div>
+    {row.ownEarned !== undefined && <div><dt>{text('Your sales', 'O‘z savdongiz', 'Ваши продажи')}</dt><dd>{money(row.ownEarned, row.currency)}</dd></div>}
+    {row.bonusEarned !== undefined && <div><dt>{text('Direct partner bonus', 'Bevosita hamkor bonusi', 'Бонус прямых партнёров')}</dt><dd>{money(row.bonusEarned, row.currency)}</dd></div>}
     <div><dt>{text('Transferred', 'O‘tkazilgan', 'Переведено')}</dt><dd>{money(row.paid, row.currency)}</dd></div>
-    <div><dt>{text('Awaiting transfer', 'O‘tkazma kutilmoqda', 'Ожидает выплаты')}</dt><dd>{money(row.pending, row.currency)}</dd></div>
+    <div><dt>{text('Balance', 'Balans', 'Баланс')}</dt><dd>{money(row.pending, row.currency)}</dd></div>
   </dl>)}</div>
 }
 
@@ -70,7 +83,8 @@ function CodeShare({ code }: { code: string }) {
   }
   return <div className="affiliate-code"><span>{text('Promo code', 'Promokod', 'Промокод')}</span><code>{code}</code>
     <button type="button" onClick={() => void copy(code)}><Copy size={15} />{text('Copy code', 'Kodni nusxalash', 'Копировать код')}</button>
-    <button type="button" onClick={() => void copy(`${window.location.origin}/premium?promo=${code}`)}>{text('Copy invitation link', 'Taklif havolasini nusxalash', 'Копировать ссылку')}</button>
+    <button type="button" onClick={() => void copy(`${window.location.origin}/premium?promo=${code}`)}>{text('Copy buyer link', 'Xaridor havolasini nusxalash', 'Ссылка для покупателя')}</button>
+    <button type="button" onClick={() => void copy(`${window.location.origin}/partners?via=${code}`)}>{text('Invite a partner', 'Hamkor taklif qilish', 'Пригласить партнёра')}</button>
     {feedback && <small role="status">{feedback}</small>}
   </div>
 }
@@ -82,9 +96,9 @@ function Pagination({ data, page, change }: { data: { total: number; pageSize: n
   return <div className="affiliate-pagination"><button type="button" disabled={!data || page <= 1} onClick={() => change(page - 1)}>{text('Previous', 'Oldingi', 'Назад')}</button><span>{page} / {pages}</span><button type="button" disabled={!data || page >= pages} onClick={() => change(page + 1)}>{text('Next', 'Keyingi', 'Далее')}</button></div>
 }
 
-export function AffiliateActivity({ partnerId, owner = false, revision = 0 }: { partnerId: string; owner?: boolean; revision?: number }) {
+export function AffiliateActivity({ partnerId, owner = false, revision = 0, onChanged }: { partnerId: string; owner?: boolean; revision?: number; onChanged?: () => void }) {
   const { text, loading, retry } = usePartnerText()
-  const [tab, setTab] = useState<'activity' | 'sales'>('activity')
+  const [tab, setTab] = useState<'activity' | 'sales' | 'bonuses'>('activity')
   const [page, setPage] = useState(1)
   const [data, setData] = useState<Page<Referral | Sale> | null>(null)
   const [failed, setFailed] = useState(false)
@@ -102,17 +116,31 @@ export function AffiliateActivity({ partnerId, owner = false, revision = 0 }: { 
     return () => { alive = false }
   }, [owner, partnerId, tab, page, reload, revision])
   return <div className="affiliate-activity">
-    <div className="affiliate-tabs"><button type="button" aria-pressed={tab === 'activity'} onClick={() => { setTab('activity'); setPage(1) }}>{text('People who used your code', 'Kodni qo‘llaganlar', 'Применили код')}</button><button type="button" aria-pressed={tab === 'sales'} onClick={() => { setTab('sales'); setPage(1) }}>{text('Purchases', 'Xaridlar', 'Покупки')}</button><button type="button" aria-label={text('Refresh activity', 'Faollikni yangilash', 'Обновить активность')} onClick={() => setReload(value => value + 1)}><RefreshCw size={16} /></button></div>
+    <div className="affiliate-tabs"><button type="button" aria-pressed={tab === 'activity'} onClick={() => { setTab('activity'); setPage(1) }}>{text('People who used your code', 'Kodni qo‘llaganlar', 'Применили код')}</button><button type="button" aria-pressed={tab === 'sales'} onClick={() => { setTab('sales'); setPage(1) }}>{text('Purchases', 'Xaridlar', 'Покупки')}</button><button type="button" aria-pressed={tab === 'bonuses'} onClick={() => { setTab('bonuses'); setPage(1) }}>{text('Partner bonuses', 'Hamkor bonuslari', 'Бонусы партнёров')}</button><button type="button" aria-label={text('Refresh activity', 'Faollikni yangilash', 'Обновить активность')} onClick={() => setReload(value => value + 1)}><RefreshCw size={16} /></button></div>
     <p className="affiliate-note">{text('Dates use Tashkent time (UTC+5).', 'Vaqt Toshkent bo‘yicha (UTC+5).', 'Время указано по Ташкенту (UTC+5).')}</p>
     {failed ? <p role="alert">{text('Could not load activity.', 'Faollik yuklanmadi.', 'Не удалось загрузить активность.')} <button type="button" onClick={() => setReload(value => value + 1)}>{retry}</button></p> : !data ? <p role="status">{loading}</p> : !data.items.length ? <p className="affiliate-empty">{text('No activity yet. Share your promo code to invite people.', 'Hozircha ma’lumot yo‘q. Odamlarni taklif qilish uchun promokodingizni ulashing.', 'Пока нет данных. Поделитесь промокодом, чтобы пригласить людей.')}</p> : <div className="affiliate-table-scroll"><table>
-      <thead><tr><th>{text('Person', 'Foydalanuvchi', 'Пользователь')}</th><th>{tab === 'activity' ? text('Joined', 'Ro‘yxatdan o‘tgan', 'Регистрация') : text('Order created', 'Buyurtma yaratilgan', 'Заказ создан')}</th>{tab === 'activity' ? <th>{text('Code applied', 'Kod qo‘llangan', 'Код применён')}</th> : <><th>{text('Plan', 'Tarif', 'Тариф')}</th><th>{text('Paid amount', 'To‘lov summasi', 'Сумма оплаты')}</th><th>{text('Commission', 'Komissiya', 'Комиссия')}</th><th>{text('Status / date', 'Holat / sana', 'Статус / дата')}</th></>}</tr></thead>
+      <thead><tr><th>{tab === 'bonuses' ? text('Partner', 'Hamkor', 'Партнёр') : text('Person', 'Foydalanuvchi', 'Пользователь')}</th><th>{tab === 'activity' ? text('Joined', 'Ro‘yxatdan o‘tgan', 'Регистрация') : text('Order created', 'Buyurtma yaratilgan', 'Заказ создан')}</th>{tab === 'activity' ? <th>{text('Code applied', 'Kod qo‘llangan', 'Код применён')}</th> : <><th>{text('Plan', 'Tarif', 'Тариф')}</th><th>{text('Paid amount', 'To‘lov summasi', 'Сумма оплаты')}</th>{tab === 'bonuses' && <th>{text('Partner commission', 'Hamkor komissiyasi', 'Комиссия партнёра')}</th>}<th>{tab === 'bonuses' ? text('Your bonus', 'Sizga bonus', 'Ваш бонус') : text('Commission', 'Komissiya', 'Комиссия')}</th><th>{text('Status / date', 'Holat / sana', 'Статус / дата')}</th></>}</tr></thead>
       <tbody>{data.items.map(item => 'plan' in item ? <tr key={item.id}>
-        <td>{item.user.fullName ?? text('Deleted account', 'O‘chirilgan hisob', 'Удалённый аккаунт')}</td><td>{date(item.createdAt)}</td><td>{productLabel(item.plan, text)}</td><td>{money(item.amountMinor, item.currency)}</td><td>{money(item.affiliateCommissionMinor, item.currency)}</td>
-        <td>{orderStatusLabel(item.status, text)}{item.performedAt && <small>{date(item.performedAt)}</small>}{item.status === 'APPROVED' && <small>{item.affiliatePaidAt ? text('Transferred', 'O‘tkazilgan', 'Переведено') : text('Awaiting payout connection', 'O‘tkazma ulanishi kutilmoqda', 'Ожидает подключения выплат')}</small>}</td>
-      </tr> : <tr key={item.user.id}><td>{item.user.fullName}</td><td>{date(item.user.createdAt)}</td><td>{date(item.createdAt)}</td></tr>)}</tbody>
+        <td data-label={tab === 'bonuses' ? text('Partner', 'Hamkor', 'Партнёр') : text('Person', 'Foydalanuvchi', 'Пользователь')}>{item.user.fullName ?? text('Deleted account', 'O‘chirilgan hisob', 'Удалённый аккаунт')}</td><td data-label={text('Date', 'Sana', 'Дата')}>{date(item.createdAt)}</td><td data-label={text('Plan', 'Tarif', 'Тариф')}>{productLabel(item.plan, text)}</td><td data-label={text('Paid amount', 'To‘lov summasi', 'Сумма оплаты')}>{money(item.amountMinor, item.currency)}</td>{tab === 'bonuses' && <td data-label={text('Partner commission', 'Hamkor komissiyasi', 'Комиссия партнёра')}>{money(item.sourceCommissionMinor ?? 0, item.currency)}</td>}<td data-label={tab === 'bonuses' ? text('Your bonus', 'Sizga bonus', 'Ваш бонус') : text('Commission', 'Komissiya', 'Комиссия')}>{money(item.affiliateCommissionMinor, item.currency)}</td>
+        <td data-label={text('Status / date', 'Holat / sana', 'Статус / дата')}>{item.status === 'REVERSED' ? text('Reversed', 'Bekor qilingan', 'Отменено') : orderStatusLabel(item.status, text)}{item.performedAt && <small>{date(item.performedAt)}</small>}{item.status === 'APPROVED' && <small>{item.affiliatePaidAt ? text('Transferred', 'O‘tkazilgan', 'Переведено') : text('Awaiting payout connection', 'O‘tkazma ulanishi kutilmoqda', 'Ожидает подключения выплат')}</small>}{owner && tab === 'sales' && item.status === 'APPROVED' && !item.affiliatePaidAt && <CommissionReversal referenceId={item.paymentId ?? item.id} onChanged={() => { setReload(value => value + 1); onChanged?.() }} />}</td>
+      </tr> : <tr key={item.user.id}><td data-label={text('Person', 'Foydalanuvchi', 'Пользователь')}>{item.user.fullName}</td><td data-label={text('Joined', 'Ro‘yxatdan o‘tgan', 'Регистрация')}>{date(item.user.createdAt)}</td><td data-label={text('Code applied', 'Kod qo‘llangan', 'Код применён')}>{date(item.createdAt)}</td></tr>)}</tbody>
     </table></div>}
     <Pagination data={data} page={page} change={setPage} />
   </div>
+}
+
+function CommissionReversal({ referenceId, onChanged }: { referenceId: string; onChanged: () => void }) {
+  const { text } = usePartnerText()
+  const [open, setOpen] = useState(false), [reference, setReference] = useState(''), [busy, setBusy] = useState(false), [error, setError] = useState(false)
+  async function submit(event: FormEvent) {
+    event.preventDefault(); if (busy || reference.trim().length < 3) return
+    if (!window.confirm(text('Confirm that the payment provider has already refunded this purchase. This action only reverses the related commission and bonus.', 'To‘lov provayderi xarid pulini allaqachon qaytarganini tasdiqlang. Bu amal faqat tegishli komissiya va bonusni bekor qiladi.', 'Подтвердите, что платёжный провайдер уже вернул деньги. Действие отменяет только комиссию и бонус.'))) return
+    setBusy(true); setError(false)
+    try { await apiClient.post(`/billing/affiliates/owner/commissions/${encodeURIComponent(referenceId)}/reverse`, { reference: reference.trim() }); setOpen(false); onChanged() }
+    catch { setError(true) } finally { setBusy(false) }
+  }
+  if (!open) return <button type="button" className="affiliate-reversal-toggle" onClick={() => setOpen(true)}>{text('Record a confirmed refund', 'Tasdiqlangan qaytarishni qayd etish', 'Зафиксировать возврат')}</button>
+  return <form className="affiliate-reversal-form" onSubmit={event => void submit(event)}><label>{text('Refund reference', 'Qaytarish tasdiq raqami', 'Номер подтверждения возврата')}<input required minLength={3} maxLength={160} value={reference} onChange={event => setReference(event.target.value)} /></label><small>{text('This does not send a bank refund.', 'Bu amal bankdan pul qaytarmaydi.', 'Это действие не возвращает деньги из банка.')}</small><button type="submit" disabled={busy}>{text('Record reversal', 'Bekor qilishni qayd etish', 'Зафиксировать отмену')}</button><button type="button" onClick={() => setOpen(false)}>{text('Cancel', 'Yopish', 'Закрыть')}</button>{error && <small role="alert">{text('Could not record the reversal. Check whether the commission has already been transferred.', 'Qayd etilmadi. Komissiya allaqachon o‘tkazilmaganini tekshiring.', 'Не удалось зафиксировать. Проверьте, не выплачена ли комиссия.')}</small>}</form>
 }
 
 export function AffiliateAccount({ account }: { account: ReturnType<typeof useAffiliateAccount> }) {
@@ -126,8 +154,27 @@ export function AffiliateAccount({ account }: { account: ReturnType<typeof useAf
     {!partner.active && <p role="status" className="affiliate-payout-notice">{text('Your code is paused. Previous earnings remain visible.', 'Kodingiz to‘xtatilgan. Avvalgi daromadlar ko‘rinib turadi.', 'Код приостановлен. Предыдущие начисления доступны.')}</p>}
     <CodeShare code={partner.code} />
     <p className="affiliate-people"><Users size={17} />{text('People who applied your code', 'Kodingizni qo‘llaganlar', 'Применили ваш код')}: <strong>{account.data?.referrals ?? 0}</strong></p>
-    <Balances summary={account.data?.summary ?? []} /><PayoutNotice />
-    <AffiliateActivity key={partner.id} partnerId={partner.id} revision={(account.data?.summary ?? []).reduce((sum, row) => sum + row.sales, 0) + (account.data?.referrals ?? 0)} />
+    <Balances summary={account.data?.summary ?? []} />
+    <WithdrawalProgress eligibility={account.data?.eligibility} />
+    <PartnerTeam partnerId={partner.id} revision={account.revision} />
+    <AffiliateActivity key={partner.id} partnerId={partner.id} revision={account.revision} />
+  </section>
+}
+
+type TeamMember = { id: string; name: string | null; active: boolean; joinedAt: string; referrals: number; sales: number; directEarned?: Array<{ currency: string; amountMinor: number }>; bonus: Array<{ currency: string; amountMinor: number }> }
+function PartnerTeam({ partnerId, owner = false, revision = 0 }: { partnerId: string; owner?: boolean; revision?: number }) {
+  const { text, loading, retry } = usePartnerText()
+  const [page, setPage] = useState(1), [reload, setReload] = useState(0)
+  const [data, setData] = useState<Page<TeamMember> | null>(null), [failed, setFailed] = useState(false)
+  useEffect(() => {
+    let alive = true; setData(null); setFailed(false)
+    const prefix = owner ? `/owner/${encodeURIComponent(partnerId)}` : '/me'
+    void apiClient.get<Page<TeamMember>>(`/billing/affiliates${prefix}/partners?page=${page}`).then(value => { if (alive) setData(value) }).catch(() => { if (alive) setFailed(true) })
+    return () => { alive = false }
+  }, [partnerId, owner, page, reload, revision])
+  return <section className="affiliate-team"><div className="affiliate-heading"><h3>{text('Partners you invited', 'Taklif qilgan hamkorlaringiz', 'Приглашённые вами партнёры')}</h3><button type="button" onClick={() => setReload(v => v + 1)} aria-label={text('Refresh partners', 'Hamkorlarni yangilash', 'Обновить партнёров')}><RefreshCw size={16} /></button></div><p>{text('You receive 10% of their direct sales commission. Their partner bonuses and further referrals do not generate a bonus for you.', 'Ularning o‘z savdo komissiyasidan 10% olasiz. Ularning hamkorlik bonuslari va keyingi pog‘onadagi takliflaridan sizga ulush hisoblanmaydi.', 'Вы получаете 10% их комиссии от личных продаж. Их партнёрские бонусы и последующие приглашения не дают вам начислений.')}</p>
+    {failed ? <p role="alert">{text('Could not load partners.', 'Hamkorlar yuklanmadi.', 'Не удалось загрузить партнёров.')} <button type="button" onClick={() => setReload(v => v + 1)}>{retry}</button></p> : !data ? <p role="status">{loading}</p> : !data.items?.length ? <p className="affiliate-empty">{text('Use “Invite a partner” to share your partner invitation link.', 'Hamkorlik havolangizni ulashish uchun “Hamkor taklif qilish” tugmasidan foydalaning.', 'Поделитесь ссылкой с помощью кнопки «Пригласить партнёра».')}</p> : <div className="affiliate-table-scroll"><table><thead><tr><th>{text('Partner', 'Hamkor', 'Партнёр')}</th><th>{text('Joined', 'Qo‘shilgan sana', 'Дата вступления')}</th><th>{text('Buyers / paid purchases', 'Xaridorlar / to‘langan xaridlar', 'Покупатели / покупки')}</th><th>{text('Their sales earnings', 'Uning savdo daromadi', 'Доход от личных продаж')}</th><th>{text('Your bonus', 'Sizga bonus', 'Ваш бонус')}</th></tr></thead><tbody>{data.items.map(member => <tr key={member.id}><td data-label={text('Partner', 'Hamkor', 'Партнёр')}>{member.name ?? text('Partner', 'Hamkor', 'Партнёр')}<small>{member.active ? text('Active', 'Faol', 'Активен') : text('Paused', 'To‘xtatilgan', 'Приостановлен')}</small></td><td data-label={text('Joined', 'Qo‘shilgan sana', 'Дата вступления')}>{date(member.joinedAt)}</td><td data-label={text('Buyers / paid purchases', 'Xaridorlar / xaridlar', 'Покупатели / покупки')}>{member.referrals} / {member.sales}</td><td data-label={text('Their sales earnings', 'Uning savdo daromadi', 'Доход от продаж')}>{member.directEarned?.length ? member.directEarned.map(row => <small key={row.currency}>{money(row.amountMinor, row.currency)}</small>) : '—'}</td><td data-label={text('Your bonus', 'Sizga bonus', 'Ваш бонус')}>{member.bonus.length ? member.bonus.map(row => <small key={row.currency}>{money(row.amountMinor, row.currency)}</small>) : '—'}</td></tr>)}</tbody></table></div>}
+    <Pagination data={data} page={page} change={setPage} />
   </section>
 }
 
@@ -174,7 +221,7 @@ export default function OwnerAffiliates({ revision = 0 }: { revision?: number })
       <div className="affiliate-heading"><h3>{partner.email}</h3><span className={partner.active ? 'affiliate-active' : ''}>{partner.active ? text('Active', 'Faol', 'Активен') : text('Paused', 'To‘xtatilgan', 'Приостановлен')}</span></div>
       <CodeShare code={partner.code} /><p>{text('People', 'Foydalanuvchilar', 'Пользователи')}: {partner._count.referrals}</p><Balances summary={partner.summary} />
       <div className="affiliate-actions"><button type="button" disabled={busy} onClick={() => void toggle(partner)}>{partner.active ? text('Pause code', 'Kodni to‘xtatish', 'Приостановить код') : text('Activate code', 'Kodni faollashtirish', 'Активировать код')}</button><button type="button" aria-expanded={selected === partner.id} onClick={() => setSelected(value => value === partner.id ? null : partner.id)}>{text('View people and purchases', 'Foydalanuvchi va xaridlarni ko‘rish', 'Посмотреть пользователей и покупки')}</button></div>
-      {selected === partner.id && <AffiliateActivity key={partner.id} partnerId={partner.id} owner revision={reload + revision} />}
+      {selected === partner.id && <><WithdrawalProgress eligibility={partner.eligibility} /><PartnerTeam partnerId={partner.id} owner revision={reload + revision} /><AffiliateActivity key={partner.id} partnerId={partner.id} owner revision={reload + revision} onChanged={() => setReload(value => value + 1)} /></>}
     </article>)}{!data.items.length && <p className="affiliate-empty">{text('No partners yet. Add the first Gmail above.', 'Hali hamkorlar yo‘q. Yuqoridan birinchi Gmail manzilini qo‘shing.', 'Партнёров пока нет. Добавьте первый Gmail выше.')}</p>}</div>}
     <Pagination data={data} page={page} change={setPage} />
   </section>

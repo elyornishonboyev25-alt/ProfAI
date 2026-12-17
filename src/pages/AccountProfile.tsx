@@ -713,7 +713,7 @@ export default function AccountProfile() {
       ) : (
         <>
           <nav aria-label={uiCopy("Profile sections")} className="account-profile-tabs sticky top-3 z-20 mt-6 flex gap-1 overflow-x-auto rounded-2xl border border-white/90 bg-white/80 p-1.5 shadow-[0_14px_40px_rgba(15,23,42,0.1)] backdrop-blur-2xl">
-            {affiliateAccount.data?.partner && <Link to="/partner" className="min-h-10 shrink-0 rounded-xl px-4 py-2.5 text-xs font-black text-blue-700">{partnerText('Partner dashboard', 'Hamkor kabineti', 'Кабинет партнёра')}</Link>}
+            <Link to={affiliateAccount.data?.partner ? '/partner' : '/partners'} className="min-h-10 shrink-0 rounded-xl px-4 py-2.5 text-xs font-black text-blue-700">{affiliateAccount.data?.partner ? partnerText('Partner dashboard', 'Hamkor kabineti', 'Кабинет партнёра') : partnerText('Become a partner', 'Hamkor bo‘lish', 'Стать партнёром')}</Link>
             {PROFILE_SECTIONS.map(({ id, label }) => (
               <a
                 key={id}

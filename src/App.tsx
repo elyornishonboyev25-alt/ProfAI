@@ -54,6 +54,8 @@ const SpinWheel = lazy(() => import('@/pages/SpinWheel'))
 const Dashboard = lazy(() => import('@/pages/Dashboard'))
 const OwnerDashboard = lazy(() => import('@/pages/OwnerDashboard'))
 const PartnerDashboard = lazy(() => import('@/pages/PartnerDashboard'))
+const PartnerProgram = lazy(() => import('@/features/affiliates/ProgramPublic'))
+const AboutIvyGoo = lazy(() => import('@/pages/AboutIvyGoo'))
 const AcademicSkills = lazy(() => import('@/pages/AcademicSkills'))
 const SAT = lazy(() => import('@/pages/SAT'))
 const SATSection = lazy(() => import('@/pages/SATLibrary'))
@@ -236,7 +238,7 @@ function App() {
   const isLearningCenterMode = pathname === '/learning-center' || pathname.startsWith('/learning-center/')
   const isClassWorkspaceMode = /^\/learning-center\/(?!join(?:\/|$))[^/]+(?:\/|$)/.test(pathname)
   const isGuestDiagnostic = pathname === '/diagnostic'
-  const isGuestExperience = isGuestLanding || isGuestDiagnostic
+  const isGuestExperience = isGuestLanding || isGuestDiagnostic || ['/partners', '/about', '/privacy', '/terms'].includes(pathname)
   const isVocabularyMode = pathname === '/vocabulary' || pathname.startsWith('/vocabulary/')
   const isLeaderboardMode = pathname === '/leaderboard'
   const isProfileStandalone = pathname === '/profile'
@@ -428,10 +430,10 @@ function App() {
       <ToastViewport />
       <XpNotification deferActivityRewards={isTestMode || isExamModeActive} />
       <BillingNotice />
-      <LaunchGift enabled={!telegramLaunch && !isTestMode && !isExamModeActive && !isAuthPage && !isLearningCenterMode && pathname !== '/onboarding' && pathname !== '/focus'} />
-      <NovaReleaseAnnouncement enabled={accountData.ready && !isTestMode && !isExamModeActive && !isAuthPage && !isLearningCenterMode && pathname !== '/onboarding' && pathname !== '/focus' && !pathname.startsWith('/shared/')} />
-      <DecemberPredictionInvitation enabled={accountData.ready && !isTestMode && !isExamModeActive && !isAuthPage && !isLearningCenterMode && pathname !== '/onboarding' && pathname !== '/focus' && !pathname.startsWith('/shared/')} />
-      <CompanionPrompts enabled={!isAuthPage && !isTestMode && !isExamModeActive && !isGuestDiagnostic && !isLearningCenterMode && pathname !== '/onboarding' && pathname !== '/focus' && pathname !== '/spin' && !pathname.startsWith('/shared/')} />
+      <LaunchGift enabled={!isGuestExperience && !telegramLaunch && !isTestMode && !isExamModeActive && !isAuthPage && !isLearningCenterMode && pathname !== '/onboarding' && pathname !== '/focus'} />
+      <NovaReleaseAnnouncement enabled={!isGuestExperience && accountData.ready && !isTestMode && !isExamModeActive && !isAuthPage && !isLearningCenterMode && pathname !== '/onboarding' && pathname !== '/focus' && !pathname.startsWith('/shared/')} />
+      <DecemberPredictionInvitation enabled={!isGuestExperience && accountData.ready && !isTestMode && !isExamModeActive && !isAuthPage && !isLearningCenterMode && pathname !== '/onboarding' && pathname !== '/focus' && !pathname.startsWith('/shared/')} />
+      <CompanionPrompts enabled={!isGuestExperience && !isAuthPage && !isTestMode && !isExamModeActive && !isGuestDiagnostic && !isLearningCenterMode && pathname !== '/onboarding' && pathname !== '/focus' && pathname !== '/spin' && !pathname.startsWith('/shared/')} />
       <ClassAssignmentContext />
       {isAuthPage && <div className="liquid-auth-language glass-control"><LanguageSelector /></div>}
       <DeferredRegisterModal />
@@ -466,7 +468,10 @@ function App() {
                       <Route path="/journey-plan" element={<Navigate to="/dashboard" replace />} />
                       <Route path="/owner" element={<ProtectedRoute><OwnerRoute><AnimatedRoute><OwnerDashboard /></AnimatedRoute></OwnerRoute></ProtectedRoute>} />
                       <Route path="/partner" element={<ProtectedRoute><AnimatedRoute><PartnerDashboard /></AnimatedRoute></ProtectedRoute>} />
-                      <Route path="/about" element={<AnimatedRoute dashboardEntrance><Dashboard /></AnimatedRoute>} />
+                      <Route path="/about" element={<AnimatedRoute><AboutIvyGoo /></AnimatedRoute>} />
+                      <Route path="/partners" element={<AnimatedRoute><PartnerProgram /></AnimatedRoute>} />
+                      <Route path="/privacy" element={<AnimatedRoute><AboutIvyGoo focus="privacy" /></AnimatedRoute>} />
+                      <Route path="/terms" element={<AnimatedRoute><AboutIvyGoo focus="terms" /></AnimatedRoute>} />
                       <Route
                         path="/academic-skills"
                         element={<AnimatedRoute><AcademicSkills /></AnimatedRoute>}

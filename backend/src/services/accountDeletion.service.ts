@@ -28,6 +28,7 @@ export async function permanentlyDeleteAccount(user: { id: string; email: string
     await tx.guestDiagnostic.deleteMany({ where: { claimedById: user.id } })
     await tx.premiumGrant.updateMany({ where: { grantedBy: user.id }, data: { grantedBy: null } })
     await tx.paymentRequest.updateMany({ where: { reviewedBy: user.id }, data: { reviewedBy: null } })
+    await tx.affiliatePartner.deleteMany({ where: { email } })
 
     // Cascades erase attempts and answers, learning data, recordings and share
     // links, AI threads, vocabulary, plans, badges, XP, billing and memberships.

@@ -196,6 +196,8 @@ model User {
   testDiscussionPosts                 TestDiscussionPost[]
   testDiscussionChecks                TestDiscussionCheck[]
   launchGift                          LaunchGift?
+  affiliatePartner                    AffiliatePartner?
+  affiliateReferral                   AffiliateReferral?
 
   @@index([xp, level])
   @@index([createdAt])
@@ -286,6 +288,9 @@ model PaymentRequest {
   promoDiscountMinor Int?
   wheelSpinId   String?
   reference     String?
+  affiliatePartnerId String?
+  affiliateCommission AffiliateCommission?
+  affiliatePartner AffiliatePartner? @relation(fields: [affiliatePartnerId], references: [id], onDelete: SetNull)
   reviewedBy    String?
   reviewedAt    DateTime?
   createdAt     DateTime @default(now())
@@ -294,6 +299,49 @@ model PaymentRequest {
 
   @@index([userId, createdAt])
   @@index([status, createdAt])
+  @@index([affiliatePartnerId, status, createdAt])
+}
+
+model AffiliatePartner {
+  id        String @id @default(cuid())
+  email     String @unique
+  code      String @unique
+  active    Boolean @default(true)
+  userId    String? @unique
+  createdAt DateTime @default(now())
+  user      User? @relation(fields: [userId], references: [id], onDelete: SetNull)
+  referrals AffiliateReferral[]
+  orders    PaymentRequest[]
+  commissions AffiliateCommission[]
+}
+
+// Confirmed financial obligations survive a customer's account deletion.
+model AffiliateCommission {
+  id              String @id @default(cuid())
+  partnerId       String
+  paymentId       String? @unique
+  plan            String
+  currency        String
+  paidAmountMinor Int
+  commissionMinor Int
+  payoutStatus    String @default("WAITING_SETUP")
+  paidAt          DateTime?
+  payoutReference String?
+  createdAt       DateTime @default(now())
+  partner         AffiliatePartner @relation(fields: [partnerId], references: [id], onDelete: Cascade)
+  payment         PaymentRequest? @relation(fields: [paymentId], references: [id], onDelete: SetNull)
+
+  @@index([partnerId, createdAt])
+}
+
+model AffiliateReferral {
+  userId    String @id
+  partnerId String
+  createdAt DateTime @default(now())
+  user      User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  partner   AffiliatePartner @relation(fields: [partnerId], references: [id], onDelete: Cascade)
+
+  @@index([partnerId, createdAt])
 }
 
 model BillingSubscription {

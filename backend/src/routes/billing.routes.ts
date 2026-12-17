@@ -16,11 +16,15 @@ import { paymentProviders, checkoutUrl, expireStripeCheckout } from '../services
 import { approvedMedia } from '../services/educationalMedia.service.js'
 import { voiceUsageSnapshot } from '../services/voiceAllowance.service.js'
 import { createPaymentQuote, dollarRate, readPaymentQuote, verifyPaymentQuote } from '../services/billingQuote.service.js'
-import { checkoutAmounts, resolveCheckoutPromotion } from '../services/checkoutPromo.service.js'
+import { checkoutAmounts } from '../services/checkoutPromo.service.js'
 import { createOwnerPromo, deleteOwnerPromo, ownerPromoKey } from '../services/ownerPromo.service.js'
 import { cancelExpiredUserClickPayments } from '../services/paymentExpiry.service.js'
 
+import affiliateRoutes from './affiliate.routes.js'
+import { affiliatePromotion, claimAffiliate } from '../services/affiliate.service.js'
+
 const router = Router()
+router.use('/affiliates', affiliateRoutes)
 const grantSchema = z.object({
   plan: z.string().refine(value => ['MONTHLY', 'QUARTERLY', 'YEARLY', 'UNLIMITED'].includes(value) || Boolean(billingProduct(value))),
   source: z.enum(['OWNER', 'PAYMENT']).default('OWNER'),
@@ -43,12 +47,13 @@ router.get('/quote', requireAuth, asyncHandler(async (req, res) => {
   const product = billingProduct(payload.product)
   if (!product) throw new BillingError('INVALID_PLAN', 'Choose a valid plan.', 400)
   const { discount } = await activeDiscount(req.user!.id)
-  const promo = await resolveCheckoutPromotion(payload.promoCode, product)
+  const promo = await affiliatePromotion(payload.promoCode, product, req.user!.id)
+  const partnerId = promo?.partnerId ?? null
   const rate = payload.currency === 'UZS' || promo?.amountUzs !== undefined ? await dollarRate() : { rate: 0, date: '' }
-  const amounts = checkoutAmounts(product, discount?.percent ?? 0, promo, rate.rate)
+  const amounts = checkoutAmounts(product, partnerId ? 0 : discount?.percent ?? 0, promo, rate.rate)
   return res.json({ ...createPaymentQuote({ ...product, amountUsd: amounts.amountUsd }, rate, Date.now(), {
     currency: payload.currency, userId: req.user!.id, promoCode: promo?.code ?? '', amountUzs: amounts.amountUzs,
-  }), ...amounts, discountPercent: discount?.percent ?? 0, listAmountUsd: product.amountUsd })
+  }), ...amounts, discountPercent: partnerId ? 20 : discount?.percent ?? 0, listAmountUsd: product.amountUsd })
 }))
 
 router.get('/account', requireAuth, asyncHandler(async (req, res) => {
@@ -84,10 +89,11 @@ router.post('/checkout', requireAuth, asyncHandler(async (req, res) => {
   if (!listed) throw new BillingError('INVALID_PLAN', 'Choose a valid plan.', 400)
   // The wheel discount must still be valid when the order is created.
   const { discount } = await activeDiscount(req.user!.id)
-  const promo = await resolveCheckoutPromotion(payload.promoCode, listed)
+  const promo = await affiliatePromotion(payload.promoCode, listed, req.user!.id)
+  const partnerId = promo?.partnerId ?? null
   const signed = payload.currency === 'UZS' || promo ? readPaymentQuote(payload.quote) : null
   if (payload.currency === 'UZS' && (!signed || signed.rate <= 0)) throw new BillingError('QUOTE_EXPIRED', 'Please refresh the payment amount before continuing.', 409)
-  const amounts = checkoutAmounts(listed, discount?.percent ?? 0, promo, signed?.rate ?? 0)
+  const amounts = checkoutAmounts(listed, partnerId ? 0 : discount?.percent ?? 0, promo, signed?.rate ?? 0)
   const product = { ...listed, amountUsd: amounts.amountUsd }
   if (signed) verifyPaymentQuote(payload.quote, product, Date.now(), {
     currency: payload.currency, userId: req.user!.id, promoCode: promo?.code ?? '', amountUzs: amounts.amountUzs,
@@ -104,7 +110,7 @@ router.post('/checkout', requireAuth, asyncHandler(async (req, res) => {
         throw new BillingError('INVALID_PROMO_CODE', 'This promo code has changed or is no longer active.', 400)
       }
     }
-    if (discount) {
+    if (discount && !partnerId) {
       await lockBot(tx)
       const reserved = await tx.botOrder.count({ where: { wheelSpinId: discount.id, OR: [{ status: 'PROCESSING' }, { status: 'PENDING', expiresAt: { gt: new Date() } }] } })
       const spin = await tx.wheelSpin.findUnique({ where: { id: discount.id } })
@@ -113,8 +119,10 @@ router.post('/checkout', requireAuth, asyncHandler(async (req, res) => {
     await cancelExpiredUserClickPayments(req.user!.id, new Date(), tx)
     const existing = await tx.paymentRequest.findFirst({ where: { userId: req.user!.id, status: { in: ['PENDING', 'SUBMITTED', 'PROCESSING'] } } })
     if (existing) throw new BillingError('REQUEST_OPEN', 'Finish or cancel your existing order first.', 409)
+    if (partnerId) await claimAffiliate(tx, req.user!.id, partnerId)
     const order = await tx.paymentRequest.create({ data: { userId: req.user!.id, plan: product.code, audience: product.audience, months: product.months,
-      currency: payload.currency, amountUzs, discountPercent: Math.round((1 - product.amountUsd / listed.amountUsd) * 100), wheelSpinId: discount?.id ?? null,
+      currency: payload.currency, amountUzs, discountPercent: Math.round((1 - product.amountUsd / listed.amountUsd) * 100), wheelSpinId: partnerId ? null : discount?.id ?? null,
+      affiliatePartnerId: partnerId,
       reference: promo ? `promo:${promo.code}` : null,
       promoDiscountMinor: promo ? (payload.currency === 'USD' ? amounts.promoDiscountUsd : amounts.promoDiscountUzs * 100) : null,
       amountMinor: payload.currency === 'UZS' ? amountUzs * 100 : product.amountUsd, method: free ? 'PROMO' : payload.provider } })

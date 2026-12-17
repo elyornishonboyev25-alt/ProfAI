@@ -6,6 +6,7 @@ import { isPremiumUser } from '../utils/premium.js'
 import { isFreeStudyResource } from '../utils/studyAccess.js'
 import { recordPremiumEvent } from './premiumHistory.service.js'
 import { botAccessForEmail } from './botClassroom.service.js'
+import { affiliateCommission } from '../utils/affiliate.js'
 type Tx = Prisma.TransactionClient
 export class BillingError extends Error {
   constructor(public code: string, message: string, public statusCode = 402) { super(message) }
@@ -126,6 +127,10 @@ export async function fulfillPayment(tx: Tx, order: PaymentRequest, source: stri
   const claimed = await tx.paymentRequest.updateMany({ where: { id: order.id, status: { in: ['PENDING', 'SUBMITTED', 'PROCESSING'] } },
     data: { status: 'APPROVED', reviewedAt: new Date(), performedAt: new Date(), reviewedBy: source } })
   if (!claimed.count) return false
+  if (order.affiliatePartnerId) await tx.affiliateCommission.create({ data: {
+    partnerId: order.affiliatePartnerId, paymentId: order.id, plan: order.plan, currency: order.currency,
+    paidAmountMinor: order.amountMinor, commissionMinor: affiliateCommission(order.amountMinor),
+  } })
   if (order.wheelSpinId) {
     const used = await tx.wheelSpin.updateMany({ where: { id: order.wheelSpinId, usedAt: null }, data: { usedAt: new Date() } })
     if (used.count !== 1) throw new BillingError('DISCOUNT_ALREADY_USED', 'This wheel discount was already used.', 409)

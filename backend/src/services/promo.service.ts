@@ -4,6 +4,9 @@ import { prisma } from '../lib/prisma.js'
 import { claimReferral, grantAccessDays, normalizeReferralCode } from './referral.service.js'
 import { CAMPAIGN_PROMOS, redeemCampaignPromo, type CampaignRedeemResult } from './campaignPromo.service.js'
 import { redeemOwnerPromo, type OwnerPromoResult } from './ownerPromo.service.js'
+import { affiliateCode } from '../utils/affiliate.js'
+import { claimAffiliate } from './affiliate.service.js'
+import { lockBilling } from './billing.service.js'
 
 const PROMO_ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'
 const PROMO_PREFIX = 'IVY'
@@ -45,6 +48,13 @@ export type RedeemResult =
 export async function redeemCode(userId: string, rawCode: string): Promise<RedeemResult> {
   const normalized = normalizePromoCode(rawCode)
   if (normalized.length < 3) return { ok: false, code: 'INVALID_CODE' }
+  if (affiliateCode(normalized)) {
+    const partner = await prisma.affiliatePartner.findUnique({ where: { code: normalized } })
+    if (partner) {
+      await prisma.$transaction(async tx => { await lockBilling(tx, userId); await claimAffiliate(tx, userId, partner.id) })
+      return { ok: true, kind: 'DISCOUNT', code: partner.code, percent: 20 }
+    }
+  }
   const campaign = CAMPAIGN_PROMOS.find(promo => normalizePromoCode(promo.code) === normalized)
   if (campaign) return redeemCampaignPromo(userId, campaign)
   const ownerPromo = await redeemOwnerPromo(userId, normalized)

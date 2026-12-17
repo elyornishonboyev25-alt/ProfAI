@@ -32,7 +32,7 @@ export async function run() {
   try {
     await act(async () => root.render(<MemoryRouter><OwnerDashboard /></MemoryRouter>)); await settle()
     const nav = element.querySelectorAll<HTMLButtonElement>('.owner-navigation button')
-    assert.equal(nav.length, 6); assert.match(nav[4].textContent ?? '', /^Reviews/); assert.equal(nav[5].textContent, 'Promocode')
+    assert.equal(nav.length, 7); assert.match(nav[4].textContent ?? '', /^Reviews/); assert.equal(nav[5].textContent, 'Promocode'); assert.equal(nav[6].textContent, 'Partners')
     await act(async () => nav[5].click()); await settle()
     assert.equal(nav[5].getAttribute('aria-pressed'), 'true')
     const activate = () => element.querySelector<HTMLButtonElement>('.owner-promo-activate')!

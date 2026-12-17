@@ -1,0 +1,60 @@
+import { createServer } from 'node:http'
+import { spawn } from 'node:child_process'
+import { mkdir, readFile } from 'node:fs/promises'
+import { build } from 'esbuild'
+import postcss from 'postcss'
+import tailwindcss from 'tailwindcss'
+
+// Isolated fixture: no production accounts, bank transfers or database writes.
+const source = `
+import React from 'react'; import {createRoot} from 'react-dom/client'; import {MemoryRouter} from 'react-router-dom';
+import i18n from './src/i18n';
+import OwnerAffiliates from './src/features/affiliates/AffiliatePanel';
+import PartnerDashboard from './src/pages/PartnerDashboard';
+import Membership from './src/features/billing/Membership';
+import {apiClient} from './src/lib/apiClient'; import {useAuthStore} from './src/store/authStore';
+import {useBillingStore} from './src/features/billing/store'; import {BILLING_PRODUCTS} from './src/features/billing/catalog';
+const partner={id:'partner-a',email:'partner@gmail.com',code:'PARTNERABCDEF123456',active:true};
+const summary=[{currency:'UZS',earned:1600000,paid:0,pending:1600000,sales:1},{currency:'USD',earned:95,paid:0,pending:95,sales:1}];
+const wallet={canCreateClass:false,canJoinClass:false,subscriptions:[],orders:[],access:{kind:'FREE',tier:'FREE',active:false,startsAt:null,expiresAt:null,trialDays:null,daysRemaining:null}};
+useAuthStore.setState({user:{id:'affiliate-browser',email:partner.email,fullName:'Partner',role:'USER',access:wallet.access},accessToken:'fixture'});
+useBillingStore.setState({userId:'affiliate-browser',wallet});
+const page=items=>({items,total:items.length,page:1,pageSize:20});
+let invited=false; window.calls=[];
+apiClient.get=async path=>{
+ if(path==='/billing/affiliates/me')return {partner,summary,referrals:1,payoutReady:false};
+ if(path==='/billing/affiliates/referral')return {code:partner.code};
+ if(path.startsWith('/billing/affiliates/owner?'))return page(invited?[{...partner,summary,_count:{referrals:1}}]:[]);
+ if(path.includes('/activity?'))return page([{createdAt:'2026-12-15T10:00:00Z',user:{id:'customer',fullName:'Aziza Karimova',createdAt:'2026-12-14T08:00:00Z'}}]);
+ if(path.includes('/sales?'))return page([{id:'sale',plan:'PRO_1',currency:'UZS',amountMinor:8000000,status:'APPROVED',createdAt:'2026-12-15T10:01:00Z',performedAt:'2026-12-15T10:02:00Z',affiliateCommissionMinor:1600000,affiliatePaidAt:null,affiliatePayoutStatus:'WAITING_SETUP',user:{fullName:'Aziza Karimova'}}]);
+ if(path==='/billing/plans')return {products:BILLING_PRODUCTS,providers:[{code:'PAYME',currency:'UZS',enabled:true}]};
+ if(path==='/billing/discount')return {spun:false,discount:null};
+ if(path==='/promo/status')return {telegramEnabled:true,botUsername:'IvyGoo_bot'};
+ if(path.startsWith('/billing/quote?')){const q=new URL(path,'http://localhost').searchParams;const p=BILLING_PRODUCTS.find(p=>p.code===q.get('product')); const cents=Math.round(p.amountUsd*.8);return {product:p.code,currency:'UZS',promoCode:partner.code,amountUsd:cents,amountUzs:cents*130,subtotalUsd:p.amountUsd,subtotalUzs:p.amountUsd*130,promoDiscountUsd:p.amountUsd-cents,promoDiscountUzs:(p.amountUsd-cents)*130,rate:13000,date:'2026-12-16',expiresAt:Date.now()+900000,token:'fixture-quote'};}
+ return wallet;
+};
+apiClient.post=async(path,body)=>{window.calls.push({path,body});if(path.endsWith('/owner')){invited=true;partner.email=body.email;return partner;}if(path.endsWith('/claim'))return {code:partner.code};throw Error('Fixture stops before payment');};
+apiClient.patch=async(path,body)=>{partner.active=body.active;return body;};
+const root=createRoot(document.getElementById('root'));
+window.show=mode=>root.render(<MemoryRouter key={mode} initialEntries={[mode==='checkout'?'/premium?promo='+partner.code:'/account']}><div style={{maxWidth:1180,margin:'32px auto',padding:16}}>{mode==='owner'?<OwnerAffiliates/>:mode==='partner'?<PartnerDashboard/>:<Membership/>}</div></MemoryRouter>);
+i18n.changeLanguage('uz').then(()=>window.show('owner'));
+`
+const bundle = await build({ stdin: { contents: source, resolveDir: process.cwd(), loader: 'tsx' }, bundle: true, platform: 'browser', format: 'iife',
+  outfile: 'fixture.js', write: false, tsconfig: 'tsconfig.json', define: { 'import.meta.env': '{}', 'process.env.NODE_ENV': '"production"' },
+  loader: { '.jpg': 'dataurl', '.png': 'dataurl', '.woff2': 'dataurl', '.woff': 'dataurl', '.ttf': 'dataurl' } })
+const baseCss = (await postcss([tailwindcss()]).process(await readFile('src/index.css', 'utf8'), { from: 'src/index.css' })).css
+const css = baseCss + bundle.outputFiles.filter(file => file.path.endsWith('.css')).map(file => file.text).join('\n')
+const server = createServer((req, res) => {
+  res.setHeader('Content-Type', (req.url === '/fixture.js' ? 'application/javascript' : req.url === '/fixture.css' ? 'text/css' : 'text/html') + '; charset=utf-8')
+  res.end(req.url === '/fixture.js' ? bundle.outputFiles.find(file => file.path.endsWith('.js')).text : req.url === '/fixture.css' ? css : '<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="/fixture.css"></head><body><div id="root"></div><script src="/fixture.js"></script></body></html>')
+})
+await new Promise(resolve => server.listen(0, '127.0.0.1', resolve))
+try {
+  const output = 'artifacts/affiliate-partners'
+  await mkdir(output, { recursive: true })
+  const python = process.env.AFFILIATE_TEST_PYTHON || (process.platform === 'win32' ? 'C:/Users/User/.codex/skill-tools/python/Scripts/python.exe' : 'python3')
+  await new Promise((resolve, reject) => {
+    const child = spawn(python, ['scripts/test-affiliate-partners-browser.py', `http://127.0.0.1:${server.address().port}`, output], { stdio: 'inherit', windowsHide: true })
+    child.once('error', reject); child.once('exit', code => code === 0 ? resolve() : reject(new Error(`Browser checks exited with ${code}`)))
+  })
+} finally { await new Promise(resolve => server.close(resolve)) }

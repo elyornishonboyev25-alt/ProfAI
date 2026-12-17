@@ -47,6 +47,8 @@ import { AmbientBackdrop, CountUp, Reveal } from '@/components/fx'
 import BadgeShelf from '@/components/achievements/BadgeShelf'
 import DeleteAccountDialog from '@/components/profile/DeleteAccountDialog'
 import ReferralTelegramCard from '@/components/profile/ReferralTelegramCard'
+import { useAffiliateAccount } from '@/features/affiliates/AffiliatePanel'
+import { useBillingText } from '@/features/billing/copy'
 import AccountDevices from '@/components/profile/AccountDevices'
 import { ProfileAvatar } from '@/components/profile/ProfileAvatar'
 import { setFlashToast } from '@/utils/authFlash'
@@ -261,6 +263,8 @@ function CountryPicker({ value, onChange }: { value: string; onChange: (country:
 }
 
 export default function AccountProfile() {
+  const affiliateAccount = useAffiliateAccount()
+  const partnerText = useBillingText()
   const { c: uiCopy } = useCopy()
   const location = useLocation()
   const navigate = useNavigate()
@@ -709,6 +713,7 @@ export default function AccountProfile() {
       ) : (
         <>
           <nav aria-label={uiCopy("Profile sections")} className="account-profile-tabs sticky top-3 z-20 mt-6 flex gap-1 overflow-x-auto rounded-2xl border border-white/90 bg-white/80 p-1.5 shadow-[0_14px_40px_rgba(15,23,42,0.1)] backdrop-blur-2xl">
+            {affiliateAccount.data?.partner && <Link to="/partner" className="min-h-10 shrink-0 rounded-xl px-4 py-2.5 text-xs font-black text-blue-700">{partnerText('Partner dashboard', 'Hamkor kabineti', 'Кабинет партнёра')}</Link>}
             {PROFILE_SECTIONS.map(({ id, label }) => (
               <a
                 key={id}

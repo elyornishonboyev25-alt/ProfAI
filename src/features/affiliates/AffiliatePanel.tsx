@@ -1,0 +1,181 @@
+import { useEffect, useState, type FormEvent } from 'react'
+import { Copy, RefreshCw, TicketPercent, Users } from 'lucide-react'
+import { apiClient, ApiError } from '@/lib/apiClient'
+import { useAuthStore } from '@/store/authStore'
+import { useBillingText } from '@/features/billing/copy'
+import { productLabel, orderStatusLabel } from '@/features/billing/labels'
+import './affiliates.css'
+
+type Summary = { currency: string; earned: number; paid: number; pending: number; sales: number }
+type Partner = { id: string; email: string; code: string; active: boolean }
+type PartnerRow = Partner & { summary: Summary[]; _count: { referrals: number } }
+type Account = { partner: Partner | null; summary?: Summary[]; referrals?: number; payoutReady?: boolean }
+type Page<T> = { items: T[]; total: number; page: number; pageSize: number }
+type Referral = { createdAt: string; user: { id: string; fullName: string; createdAt: string } }
+type Sale = { id: string; plan: string; currency: string; amountMinor: number; status: string; createdAt: string; performedAt: string | null;
+  affiliateCommissionMinor: number; affiliatePaidAt: string | null; affiliatePayoutStatus: string | null; user: { fullName: string | null } }
+const money = (minor: number, currency: string) => new Intl.NumberFormat(currency === 'UZS' ? 'uz-UZ' : 'en-US', { style: 'currency', currency, maximumFractionDigits: 2 }).format(minor / 100)
+const date = (value: string) => new Intl.DateTimeFormat('uz-UZ', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'Asia/Tashkent' }).format(new Date(value))
+
+function usePartnerText() {
+  const text = useBillingText()
+  return { text, retry: text('Retry', 'Qayta urinish', 'Повторить'), loading: text('Loading…', 'Yuklanmoqda…', 'Загрузка…') }
+}
+
+export function useAffiliateAccount() {
+  const userId = useAuthStore(state => state.user?.id)
+  const [state, setState] = useState<{ userId?: string; data: Account | null; failed: boolean }>({ data: null, failed: false })
+  const [revision, setRevision] = useState(0)
+  useEffect(() => {
+    if (!userId) return
+    let alive = true, pending = false
+    const refresh = async () => {
+      if (pending) return
+      pending = true
+      try {
+        const data = await apiClient.get<Account>('/billing/affiliates/me')
+        if (alive) setState({ userId, data, failed: false })
+      } catch { if (alive) setState({ userId, data: null, failed: true }) }
+      finally { pending = false }
+    }
+    void refresh()
+    const timer = window.setInterval(() => { if (!document.hidden) void refresh() }, 30000)
+    return () => { alive = false; window.clearInterval(timer) }
+  }, [userId, revision])
+  return { data: state.userId === userId ? state.data : null, failed: state.userId === userId && state.failed, refresh: () => setRevision(value => value + 1) }
+}
+
+function PayoutNotice() {
+  const { text } = usePartnerText()
+  return <p className="affiliate-payout-notice">{text('Automatic card payouts await a payout service connection. Confirmed commissions are recorded here; no bank transfer has been made yet.',
+    'Kartaga avtomatik o‘tkazish uchun pul o‘tkazish xizmati ulanishi kutilmoqda. Tasdiqlangan komissiyalar shu yerda yig‘iladi; hozircha bank o‘tkazmasi amalga oshirilmaydi.',
+    'Для автоматических выплат на карту нужно подключить сервис выплат. Подтверждённые комиссии учитываются здесь; банковские переводы пока не выполняются.')}</p>
+}
+
+function Balances({ summary }: { summary: Summary[] }) {
+  const { text } = usePartnerText()
+  return <div className="affiliate-balances">{summary.map(row => <dl key={row.currency}>
+    <div><dt>{text('Earned', 'Hisoblangan', 'Начислено')} ({row.currency})</dt><dd>{money(row.earned, row.currency)}</dd></div>
+    <div><dt>{text('Transferred', 'O‘tkazilgan', 'Переведено')}</dt><dd>{money(row.paid, row.currency)}</dd></div>
+    <div><dt>{text('Awaiting transfer', 'O‘tkazma kutilmoqda', 'Ожидает выплаты')}</dt><dd>{money(row.pending, row.currency)}</dd></div>
+  </dl>)}</div>
+}
+
+function CodeShare({ code }: { code: string }) {
+  const { text } = usePartnerText()
+  const [feedback, setFeedback] = useState('')
+  const copy = async (value: string) => {
+    try { await navigator.clipboard.writeText(value); setFeedback(text('Copied', 'Nusxalandi', 'Скопировано')) }
+    catch { setFeedback(text('Select and copy the code below.', 'Quyidagi kodni belgilab nusxalang.', 'Выделите и скопируйте код ниже.')) }
+  }
+  return <div className="affiliate-code"><span>{text('Promo code', 'Promokod', 'Промокод')}</span><code>{code}</code>
+    <button type="button" onClick={() => void copy(code)}><Copy size={15} />{text('Copy code', 'Kodni nusxalash', 'Копировать код')}</button>
+    <button type="button" onClick={() => void copy(`${window.location.origin}/premium?promo=${code}`)}>{text('Copy invitation link', 'Taklif havolasini nusxalash', 'Копировать ссылку')}</button>
+    {feedback && <small role="status">{feedback}</small>}
+  </div>
+}
+
+function Pagination({ data, page, change }: { data: { total: number; pageSize: number } | null; page: number; change: (value: number) => void }) {
+  const { text } = usePartnerText()
+  const pages = Math.max(1, Math.ceil((data?.total ?? 0) / (data?.pageSize ?? 20)))
+  if (pages === 1) return null
+  return <div className="affiliate-pagination"><button type="button" disabled={!data || page <= 1} onClick={() => change(page - 1)}>{text('Previous', 'Oldingi', 'Назад')}</button><span>{page} / {pages}</span><button type="button" disabled={!data || page >= pages} onClick={() => change(page + 1)}>{text('Next', 'Keyingi', 'Далее')}</button></div>
+}
+
+export function AffiliateActivity({ partnerId, owner = false, revision = 0 }: { partnerId: string; owner?: boolean; revision?: number }) {
+  const { text, loading, retry } = usePartnerText()
+  const [tab, setTab] = useState<'activity' | 'sales'>('activity')
+  const [page, setPage] = useState(1)
+  const [data, setData] = useState<Page<Referral | Sale> | null>(null)
+  const [failed, setFailed] = useState(false)
+  const [reload, setReload] = useState(0)
+  useEffect(() => {
+    let alive = true
+    setData(null); setFailed(false)
+    const path = owner ? `/owner/${encodeURIComponent(partnerId)}` : '/me'
+    void apiClient.get<Page<Referral | Sale>>(`/billing/affiliates${path}/${tab}?page=${page}`).then(value => {
+      if (!alive) return
+      const max = Math.max(1, Math.ceil(value.total / value.pageSize))
+      if (page > max) setPage(max)
+      else setData(value)
+    }).catch(() => { if (alive) setFailed(true) })
+    return () => { alive = false }
+  }, [owner, partnerId, tab, page, reload, revision])
+  return <div className="affiliate-activity">
+    <div className="affiliate-tabs"><button type="button" aria-pressed={tab === 'activity'} onClick={() => { setTab('activity'); setPage(1) }}>{text('People who used your code', 'Kodni qo‘llaganlar', 'Применили код')}</button><button type="button" aria-pressed={tab === 'sales'} onClick={() => { setTab('sales'); setPage(1) }}>{text('Purchases', 'Xaridlar', 'Покупки')}</button><button type="button" aria-label={text('Refresh activity', 'Faollikni yangilash', 'Обновить активность')} onClick={() => setReload(value => value + 1)}><RefreshCw size={16} /></button></div>
+    <p className="affiliate-note">{text('Dates use Tashkent time (UTC+5).', 'Vaqt Toshkent bo‘yicha (UTC+5).', 'Время указано по Ташкенту (UTC+5).')}</p>
+    {failed ? <p role="alert">{text('Could not load activity.', 'Faollik yuklanmadi.', 'Не удалось загрузить активность.')} <button type="button" onClick={() => setReload(value => value + 1)}>{retry}</button></p> : !data ? <p role="status">{loading}</p> : !data.items.length ? <p className="affiliate-empty">{text('No activity yet. Share your promo code to invite people.', 'Hozircha ma’lumot yo‘q. Odamlarni taklif qilish uchun promokodingizni ulashing.', 'Пока нет данных. Поделитесь промокодом, чтобы пригласить людей.')}</p> : <div className="affiliate-table-scroll"><table>
+      <thead><tr><th>{text('Person', 'Foydalanuvchi', 'Пользователь')}</th><th>{tab === 'activity' ? text('Joined', 'Ro‘yxatdan o‘tgan', 'Регистрация') : text('Order created', 'Buyurtma yaratilgan', 'Заказ создан')}</th>{tab === 'activity' ? <th>{text('Code applied', 'Kod qo‘llangan', 'Код применён')}</th> : <><th>{text('Plan', 'Tarif', 'Тариф')}</th><th>{text('Paid amount', 'To‘lov summasi', 'Сумма оплаты')}</th><th>{text('Commission', 'Komissiya', 'Комиссия')}</th><th>{text('Status / date', 'Holat / sana', 'Статус / дата')}</th></>}</tr></thead>
+      <tbody>{data.items.map(item => 'plan' in item ? <tr key={item.id}>
+        <td>{item.user.fullName ?? text('Deleted account', 'O‘chirilgan hisob', 'Удалённый аккаунт')}</td><td>{date(item.createdAt)}</td><td>{productLabel(item.plan, text)}</td><td>{money(item.amountMinor, item.currency)}</td><td>{money(item.affiliateCommissionMinor, item.currency)}</td>
+        <td>{orderStatusLabel(item.status, text)}{item.performedAt && <small>{date(item.performedAt)}</small>}{item.status === 'APPROVED' && <small>{item.affiliatePaidAt ? text('Transferred', 'O‘tkazilgan', 'Переведено') : text('Awaiting payout connection', 'O‘tkazma ulanishi kutilmoqda', 'Ожидает подключения выплат')}</small>}</td>
+      </tr> : <tr key={item.user.id}><td>{item.user.fullName}</td><td>{date(item.user.createdAt)}</td><td>{date(item.createdAt)}</td></tr>)}</tbody>
+    </table></div>}
+    <Pagination data={data} page={page} change={setPage} />
+  </div>
+}
+
+export function AffiliateAccount({ account }: { account: ReturnType<typeof useAffiliateAccount> }) {
+  const { text, retry } = usePartnerText()
+  if (account.failed) return <section id="partner" className="affiliate-panel"><p role="alert">{text('Could not check partner access.', 'Hamkorlik ma’lumotlari yuklanmadi.', 'Не удалось проверить доступ партнёра.')} <button type="button" onClick={account.refresh}>{retry}</button></p></section>
+  const partner = account.data?.partner
+  if (!partner) return null
+  return <section id="partner" className="affiliate-panel mt-6 scroll-mt-24">
+    <div className="affiliate-heading"><h2><TicketPercent size={23} />{text('Partner dashboard', 'Hamkor kabineti', 'Кабинет партнёра')}</h2><button type="button" onClick={account.refresh}><RefreshCw size={16} />{text('Refresh', 'Yangilash', 'Обновить')}</button></div>
+    <p>{text('Your code gives a 20% discount. You earn 20% of the amount actually paid.', 'Kodingiz xaridorga 20% chegirma beradi. Sizga haqiqiy to‘langan summaning 20% ulushi hisoblanadi.', 'Ваш код даёт скидку 20%. Вам начисляется 20% от фактически оплаченной суммы.')}</p>
+    {!partner.active && <p role="status" className="affiliate-payout-notice">{text('Your code is paused. Previous earnings remain visible.', 'Kodingiz to‘xtatilgan. Avvalgi daromadlar ko‘rinib turadi.', 'Код приостановлен. Предыдущие начисления доступны.')}</p>}
+    <CodeShare code={partner.code} />
+    <p className="affiliate-people"><Users size={17} />{text('People who applied your code', 'Kodingizni qo‘llaganlar', 'Применили ваш код')}: <strong>{account.data?.referrals ?? 0}</strong></p>
+    <Balances summary={account.data?.summary ?? []} /><PayoutNotice />
+    <AffiliateActivity key={partner.id} partnerId={partner.id} revision={(account.data?.summary ?? []).reduce((sum, row) => sum + row.sales, 0) + (account.data?.referrals ?? 0)} />
+  </section>
+}
+
+export default function OwnerAffiliates({ revision = 0 }: { revision?: number }) {
+  const { text, loading, retry } = usePartnerText()
+  const [email, setEmail] = useState('')
+  const [data, setData] = useState<Page<PartnerRow> | null>(null)
+  const [page, setPage] = useState(1)
+  const [reload, setReload] = useState(0)
+  const [busy, setBusy] = useState(false)
+  const [error, setError] = useState('')
+  const [failed, setFailed] = useState(false)
+  const [selected, setSelected] = useState<string | null>(null)
+  useEffect(() => {
+    let alive = true
+    setData(null); setFailed(false)
+    void apiClient.get<Page<PartnerRow>>(`/billing/affiliates/owner?page=${page}`).then(value => {
+      if (alive) { const max = Math.max(1, Math.ceil(value.total / value.pageSize)); if (page > max) setPage(max); else setData(value) }
+    }).catch(() => { if (alive) setFailed(true) })
+    return () => { alive = false }
+  }, [page, reload, revision])
+  async function add(event: FormEvent) {
+    event.preventDefault()
+    if (busy) return
+    setBusy(true); setError('')
+    try { await apiClient.post('/billing/affiliates/owner', { email: email.trim().toLowerCase() }); setEmail(''); setPage(1); setReload(value => value + 1) }
+    catch (error) { setError(error instanceof ApiError && error.code === 'PARTNER_EXISTS' ? text('This Gmail is already a partner.', 'Bu Gmail allaqachon hamkor sifatida qo‘shilgan.', 'Этот Gmail уже добавлен.') : text('Could not add the partner. Check the Gmail address and retry.', 'Hamkor qo‘shilmadi. Gmail manzilini tekshirib, qayta urining.', 'Не удалось добавить партнёра. Проверьте Gmail и повторите.')) }
+    finally { setBusy(false) }
+  }
+  async function toggle(partner: Partner) {
+    if (busy) return
+    setBusy(true); setError('')
+    try { await apiClient.patch(`/billing/affiliates/owner/${encodeURIComponent(partner.id)}`, { active: !partner.active }); setReload(value => value + 1) }
+    catch { setError(text('Could not update the partner.', 'Hamkor holati yangilanmadi.', 'Не удалось обновить партнёра.')) }
+    finally { setBusy(false) }
+  }
+  return <section className="affiliate-panel" aria-labelledby="owner-affiliates-title">
+    <div className="affiliate-heading"><h2 id="owner-affiliates-title"><Users size={23} />{text('Partners', 'Hamkorlar', 'Партнёры')}</h2><button type="button" onClick={() => setReload(value => value + 1)}><RefreshCw size={16} />{text('Refresh', 'Yangilash', 'Обновить')}</button></div>
+    <p>{text('Invite a partner by Gmail. They can see their code, referrals and earnings in Account → Partner dashboard after signing in with that Gmail.', 'Hamkorni Gmail orqali qo‘shing. U shu Gmail bilan kirgach, Hisob → Hamkor kabinetida o‘z kodi, taklif qilganlari va daromadini ko‘radi.', 'Добавьте партнёра по Gmail. После входа с этим Gmail он увидит код, приглашённых и начисления в разделе Аккаунт → Кабинет партнёра.')}</p>
+    <form className="affiliate-invite" onSubmit={event => void add(event)}><label htmlFor="affiliate-email">Gmail</label><div><input id="affiliate-email" type="email" autoComplete="email" required maxLength={254} pattern="[^@\s]+@gmail\.com" placeholder="hamkor@gmail.com" value={email} onChange={event => setEmail(event.target.value)} disabled={busy} /><button type="submit" disabled={busy}>{text('Add partner', 'Hamkor qo‘shish', 'Добавить партнёра')}</button></div></form>
+    <PayoutNotice />
+    {error && <p role="alert" className="affiliate-error">{error}</p>}
+    {failed ? <p role="alert">{text('Could not load partners.', 'Hamkorlar yuklanmadi.', 'Не удалось загрузить партнёров.')} <button type="button" onClick={() => setReload(value => value + 1)}>{retry}</button></p> : !data ? <p role="status">{loading}</p> : <div className="affiliate-partners">{data.items.map(partner => <article key={partner.id}>
+      <div className="affiliate-heading"><h3>{partner.email}</h3><span className={partner.active ? 'affiliate-active' : ''}>{partner.active ? text('Active', 'Faol', 'Активен') : text('Paused', 'To‘xtatilgan', 'Приостановлен')}</span></div>
+      <CodeShare code={partner.code} /><p>{text('People', 'Foydalanuvchilar', 'Пользователи')}: {partner._count.referrals}</p><Balances summary={partner.summary} />
+      <div className="affiliate-actions"><button type="button" disabled={busy} onClick={() => void toggle(partner)}>{partner.active ? text('Pause code', 'Kodni to‘xtatish', 'Приостановить код') : text('Activate code', 'Kodni faollashtirish', 'Активировать код')}</button><button type="button" aria-expanded={selected === partner.id} onClick={() => setSelected(value => value === partner.id ? null : partner.id)}>{text('View people and purchases', 'Foydalanuvchi va xaridlarni ko‘rish', 'Посмотреть пользователей и покупки')}</button></div>
+      {selected === partner.id && <AffiliateActivity key={partner.id} partnerId={partner.id} owner revision={reload + revision} />}
+    </article>)}{!data.items.length && <p className="affiliate-empty">{text('No partners yet. Add the first Gmail above.', 'Hali hamkorlar yo‘q. Yuqoridan birinchi Gmail manzilini qo‘shing.', 'Партнёров пока нет. Добавьте первый Gmail выше.')}</p>}</div>}
+    <Pagination data={data} page={page} change={setPage} />
+  </section>
+}

@@ -1,0 +1,106 @@
+import assert from 'node:assert/strict'
+import { act } from 'react'
+import { createRoot } from 'react-dom/client'
+import { MemoryRouter } from 'react-router-dom'
+import OwnerAffiliates from '@/features/affiliates/AffiliatePanel'
+import PartnerDashboard from '@/pages/PartnerDashboard'
+import Membership from '@/features/billing/Membership'
+import { BILLING_PRODUCTS } from '@/features/billing/catalog'
+import { apiClient, ApiError } from '@/lib/apiClient'
+import { useAuthStore } from '@/store/authStore'
+import { useBillingStore, type WalletOverview } from '@/features/billing/store'
+import i18n from '@/i18n'
+
+export async function run() {
+  const element = document.getElementById('root')!, root = createRoot(element)
+  const savedGet = apiClient.get, savedPost = apiClient.post, savedPatch = apiClient.patch
+  const previousUser = useAuthStore.getState().user
+  const partner = { id: 'partner-a', email: 'partner@gmail.com', code: 'PARTNERABCDEF123456', active: true }
+  const summary = [{ currency: 'UZS', earned: 1600000, paid: 0, pending: 1600000, sales: 1 }, { currency: 'USD', earned: 0, paid: 0, pending: 0, sales: 0 }]
+  const page = <T,>(items: T[]) => ({ items, total: items.length, page: 1, pageSize: 20 })
+  const posts: Array<{ path: string; body: unknown }> = []
+  let invited = false, rejectInvite = false, hasPartner = true, restoredCode: string | null = partner.code
+  const wallet: WalletOverview = { canCreateClass: false, canJoinClass: false, subscriptions: [], orders: [], access: { kind: 'FREE', tier: 'FREE', active: false, startsAt: null, expiresAt: null, trialDays: null, daysRemaining: null } }
+  useAuthStore.setState({ user: { id: 'affiliate-ui', email: partner.email, fullName: 'Partner', role: 'USER', access: wallet.access } as NonNullable<typeof previousUser> })
+  useBillingStore.setState({ userId: 'affiliate-ui', wallet })
+  apiClient.get = async <T,>(path: string) => {
+    if (path === '/billing/affiliates/me') return { partner: hasPartner ? { ...partner } : null, summary, referrals: 1, payoutReady: false } as T
+    if (path === '/billing/affiliates/referral') return { code: restoredCode } as T
+    if (path.startsWith('/billing/affiliates/owner?')) return page(invited ? [{ ...partner, summary, _count: { referrals: 1 } }] : []) as T
+    if (path.includes('/activity?')) return page([{ createdAt: '2026-12-15T10:00:00Z', user: { id: 'customer', fullName: 'Aziza', createdAt: '2026-12-14T08:00:00Z' } }]) as T
+    if (path.includes('/sales?')) return page([{ id: 'sale', plan: 'PRO_1', currency: 'UZS', amountMinor: 8000000, status: 'APPROVED', createdAt: '2026-12-15T10:01:00Z', performedAt: '2026-12-15T10:02:00Z', affiliateCommissionMinor: 1600000, affiliatePaidAt: null, affiliatePayoutStatus: 'WAITING_SETUP', user: { fullName: 'Aziza' } }]) as T
+    if (path === '/billing/plans') return { products: BILLING_PRODUCTS, providers: [{ code: 'PAYME', currency: 'UZS', enabled: true }] } as T
+    if (path === '/billing/discount') return { spun: true, discount: { id: 'wheel', percent: 50, expiresAt: new Date(Date.now() + 100000).toISOString() } } as T
+    if (path.startsWith('/billing/quote?')) {
+      const query = new URL(path, 'http://localhost').searchParams
+      const product = BILLING_PRODUCTS.find(value => value.code === query.get('product'))!
+      const promoCode = query.get('promoCode') ?? ''
+      const amountUsd = Math.round(product.amountUsd * (promoCode ? .8 : .5))
+      return { product: product.code, currency: 'UZS', promoCode, amountUsd, amountUzs: amountUsd * 130, subtotalUsd: product.amountUsd, subtotalUzs: product.amountUsd * 130, promoDiscountUsd: product.amountUsd - amountUsd, promoDiscountUzs: (product.amountUsd - amountUsd) * 130, rate: 13000, date: '2026-12-16', expiresAt: Date.now() + 900000, token: 'signed-affiliate-quote' } as T
+    }
+    if (path === '/promo/status') return { telegramEnabled: true, botUsername: 'IvyGoo_bot' } as T
+    return wallet as T
+  }
+  apiClient.post = async <T,>(path: string, body?: unknown) => {
+    posts.push({ path, body })
+    if (path.endsWith('/owner')) {
+      if (rejectInvite) throw new ApiError('duplicate', 409, 'PARTNER_EXISTS')
+      invited = true; return partner as T
+    }
+    if (path.endsWith('/claim')) return { code: partner.code, percent: 20 } as T
+    if (path === '/billing/checkout') throw new Error('Payment intercepted')
+    throw new Error(`Unexpected POST ${path}`)
+  }
+  apiClient.patch = async <T,>(_path: string, body?: unknown) => { partner.active = (body as { active: boolean }).active; return { active: partner.active } as T }
+  const settle = async () => { await act(async () => { await new Promise(resolve => setTimeout(resolve, 20)) }) }
+  const mount = async (node: React.ReactNode, path = '/') => { await act(async () => root.render(<MemoryRouter key={path + Math.random()} initialEntries={[path]}>{node}</MemoryRouter>)); await settle() }
+  const click = async (label: string) => {
+    const button = [...element.querySelectorAll<HTMLButtonElement>('button')].find(value => value.textContent === label)
+    assert.ok(button, label); await act(async () => button.click()); await settle()
+  }
+  const input = async (selector: string, value: string) => { await act(async () => {
+    const node = element.querySelector<HTMLInputElement>(selector)!; assert.ok(node)
+    Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')!.set!.call(node, value)
+    node.dispatchEvent(new Event('input', { bubbles: true }))
+  }) }
+  const submit = async (selector: string) => { await act(async () => element.querySelector(selector)!.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }))); await settle() }
+  try {
+    await i18n.changeLanguage('en')
+    await mount(<OwnerAffiliates />)
+    assert.match(element.textContent ?? '', /No partners yet/)
+    await input('#affiliate-email', '  Partner@Gmail.com  '); await submit('.affiliate-invite')
+    assert.deepEqual(posts[0], { path: '/billing/affiliates/owner', body: { email: 'partner@gmail.com' } })
+    assert.match(element.textContent ?? '', /PARTNERABCDEF123456/)
+    assert.match(element.textContent ?? '', /no bank transfer has been made yet/)
+    await click('Pause code'); assert.equal(partner.active, false); assert.match(element.textContent ?? '', /Paused/)
+    await click('Activate code'); assert.equal(partner.active, true)
+    await click('View people and purchases'); assert.match(element.textContent ?? '', /Aziza/)
+    await click('Purchases'); assert.match(element.textContent ?? '', /IvyGoo Pro/); assert.match(element.textContent ?? '', /Awaiting payout connection/)
+    rejectInvite = true
+    await input('#affiliate-email', 'partner@gmail.com'); await submit('.affiliate-invite')
+    assert.match(element.querySelector('[role="alert"]')?.textContent ?? '', /already a partner/)
+    await mount(<PartnerDashboard />)
+    assert.ok(element.querySelector('#partner')); assert.match(element.textContent ?? '', /20% of the amount actually paid/)
+    assert.match(element.textContent ?? '', /Aziza/)
+    await click('Purchases'); assert.match(element.textContent ?? '', /Awaiting payout connection/)
+    hasPartner = false; await mount(<PartnerDashboard />)
+    assert.equal(element.querySelector('#partner'), null, 'ordinary accounts have no partner dashboard')
+    assert.match(element.textContent ?? '', /This account has no partner invitation/)
+    await mount(<Membership />, '/premium')
+    await act(async () => element.querySelector<HTMLButtonElement>('.billing-plan-featured button')!.click()); await settle()
+    assert.equal(element.querySelector<HTMLInputElement>('#checkout-promo-code')?.value, partner.code, 'saved attribution restores the checkout code')
+    assert.equal(element.querySelector('.billing-checkout-discount'), null, 'wheel copy must not imply a stacked partner discount')
+    await act(async () => element.querySelector<HTMLButtonElement>('.billing-checkout-pay')!.click()); await settle()
+    assert.equal((posts.find(value => value.path === '/billing/checkout')?.body as { promoCode?: string }).promoCode, partner.code)
+    restoredCode = null; posts.length = 0
+    await mount(<Membership />, `/premium?promo=${partner.code}`)
+    assert.ok(posts.some(value => value.path.endsWith('/claim')), 'invitation links record attribution before a purchase')
+    await act(async () => i18n.changeLanguage('uz')); await mount(<OwnerAffiliates />)
+    assert.match(element.textContent ?? '', /Hamkorlar/); assert.match(element.textContent ?? '', /pul o‘tkazish xizmati ulanishi kutilmoqda/)
+  } finally {
+    await act(async () => root.unmount())
+    apiClient.get = savedGet; apiClient.post = savedPost; apiClient.patch = savedPatch
+    useAuthStore.setState({ user: previousUser })
+  }
+  console.log('Affiliate partner UI checks passed')
+}

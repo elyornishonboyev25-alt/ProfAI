@@ -10,6 +10,7 @@ import { claimLaunchGift } from './launchGift.service.js'
 export const ownerPromoKey = (code: string) => code.trim().toUpperCase().replace(/[^A-Z0-9]/g, '')
 const codeSchema = z.string().trim().min(3).max(24).regex(/^[A-Za-z0-9_]+$/).transform(code => code.toUpperCase())
   .refine(code => ownerPromoKey(code).length >= 3)
+  .refine(code => !/^PARTNER[A-Z0-9]{12}$/.test(ownerPromoKey(code)), 'This code format is reserved for partner invitations.')
 export const ownerPromoSchema = z.discriminatedUnion('kind', [
   z.object({ code: codeSchema, kind: z.literal('DISCOUNT'), percent: z.union([z.literal(10), z.literal(20), z.literal(30)]) }).strict(),
   z.object({ code: codeSchema, kind: z.literal('PREMIUM'), duration: z.enum(['WEEK', 'MONTH', 'QUARTER', 'UNLIMITED']) }).strict(),

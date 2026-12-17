@@ -36,7 +36,7 @@ export default function PromoCode({ wheel, onRedeemed, onDiscount }: { wheel: Wh
     return () => { alive = false }
   }, [user?.id])
 
-  const needAccount = () => navigate('/register', { state: { from: { pathname: '/premium' } } })
+  const needAccount = () => navigate('/register', { state: { from: { pathname: '/premium', search: code ? `?promo=${encodeURIComponent(code)}` : '' } } })
   const botUrl = `https://t.me/${status?.botUsername ?? 'IvyGoo_bot'}`
 
   const errorMessage = (error: unknown) => {
@@ -55,6 +55,12 @@ export default function PromoCode({ wheel, onRedeemed, onDiscount }: { wheel: Wh
     if (code.length < 3 || busy) return
     setBusy('apply'); setOutcome(null)
     try {
+      if (/^PARTNER[A-Z0-9]{12}$/.test(code)) {
+        const result = await apiClient.post<{ code: string }>('/billing/affiliates/claim', { code })
+        navigate(`/premium?promo=${encodeURIComponent(result.code)}`)
+        setOutcome({ tone: 'success', message: text('Partner code saved. Select a plan to get 20% off.', 'Hamkor kodi saqlandi. 20% chegirma olish uchun tarifni tanlang.', 'Код партнёра сохранён. Выберите тариф со скидкой 20%.') })
+        return
+      }
       const result = await apiClient.post<RedeemResponse>('/promo/redeem', { code })
       if (result.kind === 'DISCOUNT') {
         onDiscount?.(result.code)

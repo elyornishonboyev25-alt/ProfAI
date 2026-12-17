@@ -139,6 +139,10 @@ function seed() {
   rows.AssessmentResult.push({ id: 'other-result', userId: other.id, score: 8 })
   rows.LearningCenterInvitation.push({ id: 'invitation-to-deleted-user', invitedById: other.id, email: email.toUpperCase() })
   rows.PaymentRequest.push({ id: 'other-payment', userId: other.id, reviewedBy: owner.id })
+  rows.AffiliatePartner[0].email = email
+  rows.AffiliatePartner.push({ id: 'other-partner', email: other.email, userId: other.id })
+  rows.AffiliateCommission.push({ id: 'earned-by-other', partnerId: 'other-partner', paymentId: rows.PaymentRequest[0].id, commissionMinor: 1600000 })
+  rows.AffiliateCommission.push({ id: 'owned-commission', partnerId: rows.AffiliatePartner[0].id, paymentId: 'other-payment', commissionMinor: 200000 })
   rows.PremiumGrant.push({ userId: other.id, grantedBy: owner.id })
 }
 function personalData() {
@@ -171,6 +175,8 @@ try {
   assert.deepEqual(rows.BotTeacher.map(row => row.email), [other.email], 'Deleted accounts must verify Gmail again before creating another class')
   assert.equal(rows.AssessmentResult[0].id, 'other-result')
   assert.equal(rows.PaymentRequest[0].reviewedBy, null)
+  assert.equal(rows.AffiliatePartner.some(row => row.email === email), false, 'Partner invitations are erased with the partner account')
+  assert.deepEqual(rows.AffiliateCommission, [{ id: 'earned-by-other', partnerId: 'other-partner', paymentId: null, commissionMinor: 1600000 }], 'Deleting a customer preserves another partner’s earned commission without retaining customer identity')
   assert.equal(rows.PremiumGrant[0].grantedBy, null)
   assert.equal(rows.Test.length, 1, 'Shared test catalog remains usable')
   assert.equal(rows.ShadowingVideo.length, 1, 'Shared media catalog remains usable')

@@ -13,7 +13,8 @@ with sync_playwright() as p:
     try:
         page.goto(base, wait_until='networkidle')
         expect(page.get_by_role('heading', name='Hamkorlar', exact=True)).to_be_visible()
-        page.get_by_label('Gmail', exact=True).fill('partner@gmail.com')
+        page.get_by_label('Gmail', exact=True).fill('Partner@Gmail.com')
+        expect(page.get_by_label('Gmail', exact=True)).to_have_value('partner@gmail.com')
         page.get_by_role('button', name='Hamkor qo‘shish', exact=True).click()
         expect(page.locator('.affiliate-code code')).to_have_text('PARTNERABCDEF123456')
         page.get_by_role('button', name='Foydalanuvchi va xaridlarni ko‘rish', exact=True).click()

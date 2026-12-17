@@ -19,7 +19,7 @@ import {useBillingStore} from './src/features/billing/store'; import {BILLING_PR
 const partner={id:'partner-a',email:'partner@gmail.com',code:'PARTNERABCDEF123456',active:true};
 window.qualified=3;
 const fixtureUser=useAuthStore.getState().user;
-const summary=[{currency:'UZS',earned:1600000,paid:0,pending:1600000,sales:1},{currency:'USD',earned:95,paid:0,pending:95,sales:1}];
+const summary=[{currency:'UZS',earned:1760000,ownEarned:1600000,bonusEarned:160000,paid:0,pending:1760000,sales:1},{currency:'USD',earned:95,ownEarned:95,bonusEarned:0,paid:0,pending:95,sales:1}];
 const wallet={canCreateClass:false,canJoinClass:false,subscriptions:[],orders:[],access:{kind:'FREE',tier:'FREE',active:false,startsAt:null,expiresAt:null,trialDays:null,daysRemaining:null}};
 useAuthStore.setState({user:{id:'affiliate-browser',email:partner.email,fullName:'Partner',role:'USER',access:wallet.access},accessToken:'fixture'});
 useBillingStore.setState({userId:'affiliate-browser',wallet});

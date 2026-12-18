@@ -88,7 +88,7 @@ export default function SourceListeningMap({ map, alt, questions, answers, onAns
   }
   const [selectedQuestion, setSelectedQuestion] = useState<string | null>(null)
 
-  if (map.id === 'british-library') return <SourceWordMapWorkspace map={map} alt={alt} questions={mapQuestions} answers={answers}
+  if (map.kind === 'words') return <SourceWordMapWorkspace map={map} alt={alt} questions={mapQuestions} answers={answers}
     onAnswer={onAnswer} onQuestionFocus={onQuestionFocus} renderFlag={renderFlag} review={review} showCorrectAnswers={showCorrectAnswers} reviewQuestions={reviewQuestions} />
 
   return <figure className="source-map" data-source-map-kind={map.kind}>

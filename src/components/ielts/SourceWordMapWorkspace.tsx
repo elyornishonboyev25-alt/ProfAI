@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react'
+import { useRef, useState, type CSSProperties } from 'react'
 import SourceMapDrawing from './SourceMapDrawing'
 import type { SourceListeningMapProps } from './SourceListeningMap'
 import { formatCorrectAnswer } from '@/utils/readingReview'
@@ -10,7 +10,7 @@ export default function SourceWordMapWorkspace({ map, alt, questions, answers, o
   const workspace = useRef<HTMLElement>(null)
   return <figure ref={workspace} className="source-map source-word-map" data-source-map-kind={map.kind} data-annotation-ignore="true">
     <div className="source-word-map-preview">
-      <div className="source-map-canvas source-word-map-canvas">
+      <div className="source-map-canvas source-word-map-canvas" style={{ aspectRatio: `${map.width} / ${map.height}`, '--source-map-ratio': map.width / map.height } as CSSProperties}>
         <SourceMapDrawing id={map.id} alt={alt} />
         {map.points.map(point => {
           const question = questions.find(item => item.number === Number(point.label))

@@ -1,0 +1,178 @@
+{
+  "sectionId": "c15-l3-part1",
+  "title": "Part 1",
+  "audioSha256": "5f9edf25975bb0baeb4c5d9cae0ab4b8d1df0e2072656e73eb7af6e046de10a3",
+  "audioUrl": "/audio/cambridge-ielts/15-test-3-part-1.mp3?v=5f9edf25975b",
+  "source": {
+    "label": "IvyGoo Listening recording"
+  },
+  "status": "audio-derived",
+  "turns": [
+    {
+      "startSeconds": 92.0,
+      "endSeconds": 114.0,
+      "text": "Good morning. Thanks for coming in to see us here at the agency Joe. I'm one of the agency representatives and my name's Sally Baker. Hi Sally. I think we spoke on the phone didn't we? That's right we did. So thank you for sending in your CV. We've had quite a careful look at it and I think we have two jobs that might be suitable for you.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 114.0,
+      "endSeconds": 148.08,
+      "text": "For you. Okay. The first one is in a company based in North London. They're looking for an administrative assistant. Okay. What sort of company is it? They're called home solutions and they design and make furniture. Oh, I don't know much about that. But it sounds interesting. Yes, well, as I said, they want someone in their office and looking at your past experience, it does look as if you fit quite a few of the requirements. So on your CV it appears you've done some data entry?",
+      "evidence": [
+        {
+          "start": 206,
+          "end": 215,
+          "quote": "furniture",
+          "questionIds": [
+            "c15-l3-q1"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 148.08,
+      "endSeconds": 170.24,
+      "text": "Yes. So that's one skill they want. Then they expect the person they appoint to attend meetings and take notes there. OK. I've done that before, yes. And you need to be able to cope with General Admin. Filing and keeping records and so on. That should be OK. And in my last job I also had to manage the diary.",
+      "evidence": [
+        {
+          "start": 87,
+          "end": 95,
+          "quote": "meetings",
+          "questionIds": [
+            "c15-l3-q2"
+          ]
+        },
+        {
+          "start": 303,
+          "end": 308,
+          "quote": "diary",
+          "questionIds": [
+            "c15-l3-q3"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 170.24,
+      "endSeconds": 196.2,
+      "text": "Excellent. That's something they want here too. I'd suggest you add it to your CV. I don't think you mentioned that, did you? No. So as far as the requirements go, they want good computer skills, of course, and they particularly mention spreadsheets. That should be fine. And interpersonal skills, which would be something they'd check with your references. I think that should be Okay, yes.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 196.2,
+      "endSeconds": 217.44,
+      "text": "Hmm. And then they mentioned that they want someone who is careful and takes care with details. Just looking at your CV, I'd say you're probably all right there. I think so, yes. Do they want any special experience? I think they wanted some experience of teleconferencing. Oh, I've got three years' experience of that.",
+      "evidence": [
+        {
+          "start": 87,
+          "end": 94,
+          "quote": "details",
+          "questionIds": [
+            "c15-l3-q4"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 217.44,
+      "endSeconds": 236.78,
+      "text": "Uh-huh. Let's see. Yes, good. In fact, they're only asking for at least one year. So that's great. So is that something that might interest you? It is, yes. The only thing is, you said they were in North London, so it would be quite a long commute for me. Okay.",
+      "evidence": [
+        {
+          "start": 72,
+          "end": 80,
+          "quote": "one year",
+          "questionIds": [
+            "c15-l3-q5"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 245.46,
+      "endSeconds": 246.06,
+      "text": "To 10.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 278.34,
+      "endSeconds": 301.46,
+      "text": "So the second position might suit you better as far as the location goes, and that's for a warehouse assistant and that's in south London. Yes, that would be a lot closer. And you've worked in a warehouse before haven't you? Yes. So as far as the responsibilities for this position go, they want someone who could manage the stock obviously and also deliveries.",
+      "evidence": [
+        {
+          "start": 350,
+          "end": 360,
+          "quote": "deliveries",
+          "questionIds": [
+            "c15-l3-q6"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 301.46,
+      "endSeconds": 324.42,
+      "text": "That should be okay. You've got to keep track of stuff. But I've always been quite good with numbers. Good. That's their first requirement. They want someone who's computer literate, which we know you are. Sure. Then they mention organizational skills. They want someone who's well-organized. Yes, I think I am.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 324.42,
+      "endSeconds": 346.48,
+      "text": "And tidy? Yes, they go together really, don't they? Sure. Then the usual stuff, they want someone who can communicate well both orally and in writing. Okay. And for the last warehouse job I had, one of the things I enjoyed most was being part of a team. I found that was really essential for the job.",
+      "evidence": [
+        {
+          "start": 4,
+          "end": 8,
+          "quote": "tidy",
+          "questionIds": [
+            "c15-l3-q7"
+          ]
+        },
+        {
+          "start": 248,
+          "end": 252,
+          "quote": "team",
+          "questionIds": [
+            "c15-l3-q8"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 346.48,
+      "endSeconds": 371.8,
+      "text": "Excellent. Yes, they do mention that they want someone who's used to that. Now, when you were working in a warehouse last time, what sorts of items were you dealing with? It was mostly bathroom and kitchen equipment, sinks and stoves and fridges. So you're okay moving heavy things. Sure. I'm quite strong and I've had the training.",
+      "evidence": [
+        {
+          "start": 269,
+          "end": 274,
+          "quote": "heavy",
+          "questionIds": [
+            "c15-l3-q9"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 371.8,
+      "endSeconds": 395.08,
+      "text": "Good. Now as far as experience goes they mention they want someone with a license and that you have experience of driving in London. So you can cope with the traffic and so on. Yes, no problem. And you've got experience of warehouse work. And the final thing they mention is customer service. I think looking at your CV, you're okay there.",
+      "evidence": [
+        {
+          "start": 275,
+          "end": 283,
+          "quote": "customer",
+          "questionIds": [
+            "c15-l3-q10"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 395.08,
+      "endSeconds": 403.08,
+      "text": "Right. So what about pay? Can you tell me a bit more about that please?",
+      "evidence": []
+    }
+  ]
+}

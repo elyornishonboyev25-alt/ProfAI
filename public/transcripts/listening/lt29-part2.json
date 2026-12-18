@@ -1,0 +1,111 @@
+{
+  "sectionId": "lt29-part2",
+  "title": "Davison Wildlife Park",
+  "audioSha256": "b5558337a3db5d5c42015c6d14a4e357d2e954eab30e2f3b576c1816f5c9eae8",
+  "audioUrl": "/audio/ielts-listening/test29-part2.mp3",
+  "source": {
+    "label": "IvyGoo Listening recording"
+  },
+  "status": "audio-derived",
+  "turns": [
+    {
+      "startSeconds": 50.0,
+      "endSeconds": 89.1,
+      "text": "Hello, my name is Damon and I would like to share my experiences of Oceanic Island travelling. First of all, some of you have been asking me how Oceanic Island travelling keeps its tall group members updated while they are on the travel trip. Please note that the information board is updated daily and we encourage you to check it every morning before you begin your day on the beach, in the cottage or participating in any of the many activities offered. So please remember to check it at the reception area in the front of the visitor center of the resort.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 89.1,
+      "endSeconds": 124.18,
+      "text": "You are probably aware of the many different activities offered on our trips. There is something you should know before booking. Reservations are not necessary for most activities, such as sand soccer, beach volleyball, and even scuba diving. However, if you are planning to participate in our water skiing activity, we encourage you to book that activity at least 48 hours beforehand, as we hire an outside group to conduct this activity and we need to notify them of how many participants will be involved.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 124.18,
+      "endSeconds": 149.62,
+      "text": "One of the many activities available to the guests is the Mystery Cave Tour. Some people interested in participating in those tours don't know what the ticket price includes. The ticket price includes transportation to the caves. All participants are required to wear a safety helmet inside the caves and the ticket has covered that for you.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 149.62,
+      "endSeconds": 175.28,
+      "text": "If you are joining this tour you will need to wear some comfortable shoes as there will be some walking involved with this tour. If you are interested to see a map of the mystery cave in advance of your trip you can see it on the Oceanic Island Traveling website. Of course, we will offer you a map of the cave if you need it during the tour, but it will cost an extra fee.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 175.28,
+      "endSeconds": 219.08,
+      "text": "For those of you interested in visiting the Davison Wildlife Park, you should know that the park is an excellent site for families, though it does attract a lot of zoologists to do some research. Again, transportation to the park is included in your ticket price. And please note that children aged 12 and under receive a discounted ticket price. In the World Life Park, children can often watch elephant shows which are really an attraction, but now some elephants are ill and they need some time to recover. Still, there is another activity that should entertain kids, they are allowed to feed the animals.",
+      "evidence": [
+        {
+          "start": 591,
+          "end": 607,
+          "quote": "feed the animals",
+          "questionIds": [
+            "lt29-q15"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 219.08,
+      "endSeconds": 242.4,
+      "text": "This activity is extremely popular with kids. Among the most popular animals at the zoo are the collection of red kangaroos. The size of these kangaroos is similar to that of black bears, but generally they are bigger than adults and if you're lucky you might even be able to see some baby kangaroos while you are visiting.",
+      "evidence": [
+        {
+          "start": 223,
+          "end": 229,
+          "quote": "adults",
+          "questionIds": [
+            "lt29-q16"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 242.4,
+      "endSeconds": 264.72,
+      "text": "The crocodiles are also very popular at the wildlife park. These prehistoric animals have a lifespan of over 50 years. A male crocodile can even be expected to live to the age of 80. You won't get as close to the crocodiles as you will to some of the other animals in the park as they are somewhat dangerous.",
+      "evidence": [
+        {
+          "start": 109,
+          "end": 117,
+          "quote": "50 years",
+          "questionIds": [
+            "lt29-q17"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 264.72,
+      "endSeconds": 271.72,
+      "text": "You will be able to view these animals from a distance in their natural habitats.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 297.72,
+      "endSeconds": 333.84,
+      "text": "For those of you that have previously participated in this tour, please know that some of the activities which were previously available are no longer available and have been replaced with new activities. The BBQ and the bonfire are now restricted by ordnance due to fire precautions in the area. Instead of going hiking on the hills, most of our tourists prefer to visit many of the gift shops in the area to buy souvenirs for themselves or for family and friends who are not on the tour.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 333.84,
+      "endSeconds": 361.16,
+      "text": "The E-New Farm, which has previously been a popular place to visit, is now temporarily closed for business. But newly available to you is a popular trip offered to the Nelson Cheese factory in which visitors can take a tour and learn all about the process of manufacturing cheese. And finally, a visit to the St John's Fruit Farm is another very popular day trip.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 361.16,
+      "endSeconds": 383.36,
+      "text": "The Fruit Farm is within walking distance of our cottages and you can get there by mini bus this time but we'll have a few nature trails that go past the cottages in the future. At the farm, you will be able to pick strawberries and apples in the farms orchards and fields. Many tourists enjoy this activity a lot.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 383.36,
+      "endSeconds": 394.36,
+      "text": "We don't have hill hiking in the area, but we do have tours that involve in other destinations. Contact me if you are interested.",
+      "evidence": []
+    }
+  ]
+}

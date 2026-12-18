@@ -11,11 +11,13 @@ export type ListeningTranscript = {
   audioSha256: string
   audioUrl: string
   source: { label: string; url?: string }
-  /** Only checked transcripts belong in the public review bank. */
-  status: 'verified'
+  status: 'verified' | 'audio-derived'
+  coverage?: 'excerpt'
   turns: {
-    speaker: string
+    speaker?: string
     text: string
+    startSeconds?: number
+    endSeconds?: number
     evidence: TranscriptEvidence[]
   }[]
 }

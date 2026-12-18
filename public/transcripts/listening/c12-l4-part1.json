@@ -1,0 +1,137 @@
+{
+  "sectionId": "c12-l4-part1",
+  "title": "Part 1",
+  "audioSha256": "0f77794375774c1342a893d7c503d5e3c8204d383807d9035618236e4eacf582",
+  "audioUrl": "/audio/cambridge-ielts/12-test-4-part-1.mp3?v=0f7779437577",
+  "source": {
+    "label": "IvyGoo Listening recording"
+  },
+  "status": "audio-derived",
+  "turns": [
+    {
+      "startSeconds": 156.72,
+      "endSeconds": 186.84,
+      "text": "Six. Hello, Pembrok's cycling holidays, Bob speaking. Oh hello! I've seen your advert for people to lead cycle trips. Are you the right person to speak to? Yes I am. Could I have your name please? It's Margaret Smith. Are you looking for a permanent job Margaret? No temporary. I've got a permanent job starting in a few months time and I want to do something else until then.",
+      "evidence": [
+        {
+          "start": 267,
+          "end": 276,
+          "quote": "temporary",
+          "questionIds": [
+            "c12-l4-q1"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 186.84,
+      "endSeconds": 212.52,
+      "text": "What work do you do? This will probably sound crazy. I used to be a lawyer and then I made a complete career change and I'm going to be a doctor. I've just finished my training. Right. And have you had any experience of leading cycle trips? Yes. I've led several bike tours in Africa. The trip to India that I had arranged to lead next month has now been cancelled.",
+      "evidence": [
+        {
+          "start": 138,
+          "end": 144,
+          "quote": "doctor",
+          "questionIds": [
+            "c12-l4-q2"
+          ]
+        },
+        {
+          "start": 277,
+          "end": 283,
+          "quote": "Africa",
+          "questionIds": [
+            "c12-l4-q3"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 212.52,
+      "endSeconds": 246.04,
+      "text": "So when I saw you were advertising for tour leaders, I decided to apply. Okay, now we normally have two or three leaders on a trip depending on the size of the group. Some tours are four very experienced cyclists, but we've got a tour coming up soon in Spain, which is proving so popular we need an additional leader. It's a cycling holiday for families, would that suit you? It certainly would. I enjoy working with children, and I probably need some more experience before I go on a really challenging trip.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 246.04,
+      "endSeconds": 270.76,
+      "text": "That tour includes several teenagers. Have you worked with that age group before? Yes. I'm a volunteer worker in a youth club where I help people to improve their cycling skills. Before that, I helped out in a cycling club where I taught beginners. Well, that's great. Now, the trip I mentioned is just for a fortnight, but there might be the possibility of leading other tours after that.",
+      "evidence": [
+        {
+          "start": 115,
+          "end": 120,
+          "quote": "youth",
+          "questionIds": [
+            "c12-l4-q4"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 270.76,
+      "endSeconds": 296.56,
+      "text": "Would that fit in with your plans? That would be fine. I'll be free for five months. My job is due to start on October the second, and I'm available from May the first until late September. Good. Now, is there anything I need to know about the food you eat? We usually have one or two people in the group who don't eat meat, or have some sort of food allergy, so we're always very careful about that.",
+      "evidence": [
+        {
+          "start": 154,
+          "end": 157,
+          "quote": "May",
+          "questionIds": [
+            "c12-l4-q5"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 296.56,
+      "endSeconds": 305.72,
+      "text": "Yes, I'm allergic to cheese. Would that be a problem? No, as long as we have enough notice, we can deal with that. That's great.",
+      "evidence": [
+        {
+          "start": 21,
+          "end": 27,
+          "quote": "cheese",
+          "questionIds": [
+            "c12-l4-q6"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 342.4,
+      "endSeconds": 384.68,
+      "text": "It sounds really interesting. Would you like me to fill in an application form? Yes please. Where should I post it to? Did you send it to 27? Our bus not place. A R B U T H N O T place. Dumb freeze. And what's the post code please? D G 7 for P H. Was that P Pupa or B Bravo? P Pupa. Got that. If you could return the application form by Friday this week, we can interview you on Tuesday next week. Say, half-possed too? Would that be possible for you?",
+      "evidence": [
+        {
+          "start": 379,
+          "end": 386,
+          "quote": "Tuesday",
+          "questionIds": [
+            "c12-l4-q9"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 384.68,
+      "endSeconds": 416.72,
+      "text": "Yes, it's fine. You're quite a long way from where I live, so I'll drive over on Monday. Should I bring anything to the interview? We'll have your application form, of course. But we'll need to see any certificates you've got that are relevant, in cycling, first aid or whatever. Okay. And at the interview, we'd like to find out about your experience of being a tool guide. So could you prepare a 10 minute talk about that please? You don't need slides or any complicated equipment, just some notes.",
+      "evidence": [
+        {
+          "start": 408,
+          "end": 412,
+          "quote": "talk",
+          "questionIds": [
+            "c12-l4-q10"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 416.72,
+      "endSeconds": 430.2,
+      "text": "Right, I'll start thinking about that straight away. Good. Well, we'll look forward to receiving your application form and we'll contact you to confirm the interview. Thanks very much. Thank you Margaret. Goodbye. Bye.",
+      "evidence": []
+    }
+  ]
+}

@@ -1,0 +1,172 @@
+{
+  "sectionId": "c16-l3-part1",
+  "title": "Part 1",
+  "audioSha256": "74a217be7c2a0bee29a47afbaff366f71f427cce390d0459e95e286f84d0f70e",
+  "audioUrl": "/audio/cambridge-ielts/16-test-3-part-1.mp3?v=74a217be7c2a",
+  "source": {
+    "label": "IvyGoo Listening recording"
+  },
+  "status": "audio-derived",
+  "turns": [
+    {
+      "startSeconds": 85.0,
+      "endSeconds": 116.9,
+      "text": "Hello, Junius Cycle Camp, Jake speaking. Hi, I'm calling for some information about the Cycle Camp. I'm thinking of sending my son. Great. Well, it's held every week day morning over the summer vacation, and we focus on basic cycling skills and safety. We have eight levels for children from three years upwards.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 116.9,
+      "endSeconds": 146.18,
+      "text": "How old's your son? Charlie, he's seven. He can ride a bike, but he needs a little more training before he's safe to go on the road. He'd probably be best in level five. They start off practicing on the site here. And we aim to get them riding on the road, but first they're taken to ride in the park away from the traffic.",
+      "evidence": [
+        {
+          "start": 296,
+          "end": 300,
+          "quote": "park",
+          "questionIds": [
+            "c16-l3-q1"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 146.18,
+      "endSeconds": 179.34,
+      "text": "Right, and can you tell me a bit about the instructors? Well, all our staff wear different colored shirts. So we have three supervisors and they have red shirts. They support the instructors and they also stand in for me if I'm not around. Then the instructors themselves are in blue shirts and one of these is responsible for each class.",
+      "evidence": [
+        {
+          "start": 279,
+          "end": 283,
+          "quote": "blue",
+          "questionIds": [
+            "c16-l3-q2"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 179.34,
+      "endSeconds": 210.02,
+      "text": "Okay. In order to be accepted, all our instructors have to submit a reference from someone who's seen them work with children. Like if they've worked as a babysitter, for example. Then they have to complete our training course, including how to do lesson plans, and generally care for the well-being of the kids in their class.",
+      "evidence": [
+        {
+          "start": 68,
+          "end": 77,
+          "quote": "reference",
+          "questionIds": [
+            "c16-l3-q3"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 210.02,
+      "endSeconds": 247.7,
+      "text": "They do a great job, I have to say. Right. And tell me a bit about the classes. What size will Charlie's class be? We have a limit of eight children in each class, so their instructor really gets to know them well. They're out riding most of the time, but they have quiet times too, where their instructor might tell them a story that's got something to do with cycling, or get them to play a game together.",
+      "evidence": [
+        {
+          "start": 324,
+          "end": 329,
+          "quote": "story",
+          "questionIds": [
+            "c16-l3-q4"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 247.7,
+      "endSeconds": 269.58,
+      "text": "It's a lot of fun. must be. Now, what happens if there is rain? Do the classes still run? Oh yes, we don't let that put us off. We just put on our waterproofs and keep cycling.",
+      "evidence": [
+        {
+          "start": 58,
+          "end": 62,
+          "quote": "rain",
+          "questionIds": [
+            "c16-l3-q5"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 273.9,
+      "endSeconds": 300.5,
+      "text": "6 to 10.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 303.74,
+      "endSeconds": 343.26,
+      "text": "And is there anything special Charlie should bring along with him? Well, maybe some spare clothes, especially if the weather's not so good. And a snack for break time? How about a drink? No, we'll provide that. Make sure he has shoes, not sandals. Sure. And just at present, Charlie has to take medication every few hours, so I'll make sure he has that.",
+      "evidence": [
+        {
+          "start": 146,
+          "end": 151,
+          "quote": "snack",
+          "questionIds": [
+            "c16-l3-q6"
+          ]
+        },
+        {
+          "start": 295,
+          "end": 305,
+          "quote": "medication",
+          "questionIds": [
+            "c16-l3-q7"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 343.26,
+      "endSeconds": 376.56,
+      "text": "Absolutely. Just give us details of when he has to take it, and we'll make sure he does. Thanks. Now, there are a few things you should know about day one of the camp. The classes normally start at 9.30 every morning, but on day one, you should aim to get Charlie here by 9.20. The finishing time will be 12.30 as usual.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 376.56,
+      "endSeconds": 404.24,
+      "text": "We need the additional time because there are a few extra things to do. The most important is that we have a very careful check to make sure that every child's helmet fits properly. If it doesn't fit, we'll try to adjust it or we'll find him another one. But he must wear it all the time he's on the bike.",
+      "evidence": [
+        {
+          "start": 160,
+          "end": 166,
+          "quote": "helmet",
+          "questionIds": [
+            "c16-l3-q8"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 404.24,
+      "endSeconds": 449.08,
+      "text": "Of course. Then, after that, all the instructors will be waiting to meet their classes, and they will meet up in the tent. You can't miss it, and each instructor will take their class away and get started. Okay, well that all sounds good. Now, can you tell me how much the camp costs a week? $199. We've managed to keep the price more or less the same as last year. It was $190 then. But the places are filling up quite quickly.",
+      "evidence": [
+        {
+          "start": 117,
+          "end": 121,
+          "quote": "tent",
+          "questionIds": [
+            "c16-l3-q9"
+          ]
+        },
+        {
+          "start": 293,
+          "end": 296,
+          "quote": "199",
+          "questionIds": [
+            "c16-l3-q10"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 449.08,
+      "endSeconds": 457.2,
+      "text": "Right. Okay. Well, I'd like to book for the...",
+      "evidence": []
+    }
+  ]
+}

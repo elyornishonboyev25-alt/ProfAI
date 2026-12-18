@@ -1,0 +1,34 @@
+{
+  "sectionId": "lt22-part1",
+  "title": "A1 Furniture Removals",
+  "audioSha256": "9fe36ef61ea84479919218cc9c05943a3bf979b18294a962c562f67de2cc9995",
+  "audioUrl": "/audio/ielts-listening/listening-full-test-22.mp3",
+  "source": {
+    "label": "IvyGoo Listening recording"
+  },
+  "status": "audio-derived",
+  "turns": [
+    {
+      "startSeconds": 82.44,
+      "endSeconds": 105.66,
+      "text": "Good morning, A1 furniture removal's mark speaking. Oh hello, I wanted a few pieces of furniture moving. Does your company do that sort of thing? Is that a move within the UK? It's not to another country. No. That's fine then. So I'll just take a few details then I can give you a price. So how many items do you want moved?",
+      "evidence": [
+        {
+          "start": 5,
+          "end": 12,
+          "quote": "morning",
+          "questionIds": [
+            "lt22-q8"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 105.66,
+      "endSeconds": 108.46,
+      "text": "Just four. My sons just moved into a way.",
+      "evidence": []
+    }
+  ],
+  "coverage": "excerpt"
+}

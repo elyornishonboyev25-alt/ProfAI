@@ -1,0 +1,175 @@
+{
+  "sectionId": "c12-l1-part1",
+  "title": "Part 1",
+  "audioSha256": "5f85abf06193280a4ac73ba0687638bbdadd0c842e4b5fbaa4fc2692f3407aef",
+  "audioUrl": "/audio/cambridge-ielts/12-test-1-part-1.mp3?v=5f85abf06193",
+  "source": {
+    "label": "IvyGoo Listening recording"
+  },
+  "status": "audio-derived",
+  "turns": [
+    {
+      "startSeconds": 0.0,
+      "endSeconds": 43.2,
+      "text": "Cambridge English, IELTS 12, TESTS 5 to 8 Published by Cambridge University Press and Cambridge English Language Assessment 2017 This recording is copyright. CD1 TESTS 5 You will hear a number of different recordings and you will have to answer questions on what you hear. There will be time for you to read the instructions and questions and you will have a chance to check your work.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 44.4,
+      "endSeconds": 61.2,
+      "text": "All the recordings will be played once only. The test is in four sections. At the end of the test, you will be given 10 minutes to transfer your answers to an answer sheet.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 70.2,
+      "endSeconds": 118.8,
+      "text": "Section 1. You will hear a man enquiring in a tourist's centre about activities suitable for families. First, you have some time to look at questions 1 to 4. You will see that there is an example that has been done for you. On this occasion only, the conversation relating to this will be played first.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 118.8,
+      "endSeconds": 150.08,
+      "text": "Hi, can I help you? I'd like to find out if you have any excursions suitable for families. Sure. How about taking your family for a cruise? We have a steamship that takes passengers out several times a day. over a hundred years old. The cruise takes place on a steamship. So steamship has been written in the space.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 150.08,
+      "endSeconds": 179.8,
+      "text": "Now we shall begin. You should answer the questions as you listen, because you will not hear the recording a second time. carefully and answer questions one to four. Hi, can I help you? I'd like to find out if you have any excursions suitable for families. Sure. How about taking your family for a cruise?",
+      "evidence": []
+    },
+    {
+      "startSeconds": 179.8,
+      "endSeconds": 200.08,
+      "text": "We have a steamship that takes passengers out several times a day. It's over 100 years old. That sounds interesting. How long is the trip? About an hour and a half. And don't forget to take pictures of the mountains. They're all around you when you're on the boat and they look fantastic. Okay. And I assume there's a cafe or something on board?",
+      "evidence": [
+        {
+          "start": 206,
+          "end": 215,
+          "quote": "mountains",
+          "questionIds": [
+            "c12-l1-q1"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 200.08,
+      "endSeconds": 222.44,
+      "text": "Sure. How old are your children? My daughter's 15 and my son's 7. Right. Well there are various things you can do once you've crossed the lake to make a day of it. One thing that's very popular is a visit to the country farm. You're met off the boat by the farmer and he'll take you to the holding pens where the sheep are kept. Children love feeding them.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 222.44,
+      "endSeconds": 254.92,
+      "text": "My son would love that. He really likes animals. Well, there's also a 40 minute trek around the farm on a horse if he wants. Do you think he'd manage it? He hasn't done that before. Sure. It's suitable for complete beginners. Good. And again, visitors are welcome to explore the farm on their own, as long as they take care to close gates and so on. There are some very beautiful gardens along the side of the lake, which also belonged to the farm. They'll be just at their best now. You could easily spend an hour or two there.",
+      "evidence": [
+        {
+          "start": 106,
+          "end": 111,
+          "quote": "horse",
+          "questionIds": [
+            "c12-l1-q2"
+          ]
+        },
+        {
+          "start": 380,
+          "end": 387,
+          "quote": "gardens",
+          "questionIds": [
+            "c12-l1-q3"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 254.92,
+      "endSeconds": 268.16,
+      "text": "Okay, well, that all sounds good. And can we get lunch there? You can. And it's very good, though it's not included in the basic cost. You pay when you get there. Right.",
+      "evidence": [
+        {
+          "start": 49,
+          "end": 54,
+          "quote": "lunch",
+          "questionIds": [
+            "c12-l1-q4"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 313.92,
+      "endSeconds": 334.32,
+      "text": "So is there anything else to do over on that side of the lake? Well what you can do is take a bike over on the ship and then go on a cycling trip. There's a trail there called the back road. You could easily spend three or four hours exploring it and the scenery is wonderful. They'll give you a map when you get your ticket for the cruise.",
+      "evidence": [
+        {
+          "start": 296,
+          "end": 299,
+          "quote": "map",
+          "questionIds": [
+            "c12-l1-q5"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 334.32,
+      "endSeconds": 357.48,
+      "text": "There's no extra charge. What's the trail like in terms of difficulty? Quite challenging in places. It wouldn't be suitable for your seven-year-old. It needs someone who's got a bit more experience. Hmm. Well, my daughter loves cycling and so do I. Maybe the two of us could go and my wife and son could stay on the farm.",
+      "evidence": [
+        {
+          "start": 187,
+          "end": 197,
+          "quote": "experience",
+          "questionIds": [
+            "c12-l1-q6"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 357.48,
+      "endSeconds": 392.48,
+      "text": "That might work out quite well, but we don't have bikes here. Is there somewhere we could rent them? Yes, there's a place here in the city. It's called Ratchessons. I'll just make a note of that. How do you spell it? R-A-T-C-H-E-S-O-N-S. just by the cruise ship terminal. Okay. You'd also need to pick up a repair kit for the bike from there to take along with you, and you'd need to take along a snack and some water.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 392.48,
+      "endSeconds": 414.24,
+      "text": "It'd be best to get those in the city. Fine, that shouldn't be a problem. And I assume I can rent a helmet from the bike place. Sure, you should definitely get that. It's a great ride, but you want to be well prepared because it's very remote. You won't see any shops around there or anywhere to stay, so you need to get back in time for the last boat.",
+      "evidence": [
+        {
+          "start": 100,
+          "end": 106,
+          "quote": "helmet",
+          "questionIds": [
+            "c12-l1-q8"
+          ]
+        },
+        {
+          "start": 262,
+          "end": 267,
+          "quote": "shops",
+          "questionIds": [
+            "c12-l1-q9"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 414.24,
+      "endSeconds": 456.0,
+      "text": "Yeah, so what sort of prices are we looking at here? Let's see. That'd be one adult and one child for the cruise with Farm Tour. That's $117 and an adult and a child for the cruise only, so that's $214 all together. Oh, wait a minute. How old did you say your daughter was? Then I'm afraid it's $267 because she has to pay the adult fare, which is $75 instead of the child fare which is $22. Sorry about that. That's okay. So how do we find out?",
+      "evidence": [
+        {
+          "start": 296,
+          "end": 299,
+          "quote": "267",
+          "questionIds": [
+            "c12-l1-q10"
+          ]
+        }
+      ]
+    }
+  ]
+}

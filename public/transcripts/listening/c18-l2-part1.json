@@ -1,0 +1,169 @@
+{
+  "sectionId": "c18-l2-part1",
+  "title": "Part 1",
+  "audioSha256": "db4ddc60106225c83d8c8b102dae447b2f546a387b5406de5a8112ade461b262",
+  "audioUrl": "/audio/cambridge-ielts/18-test-2-part-1.mp3?v=db4ddc601062",
+  "source": {
+    "label": "IvyGoo Listening recording"
+  },
+  "status": "audio-derived",
+  "turns": [
+    {
+      "startSeconds": 81.0,
+      "endSeconds": 107.4,
+      "text": "So I understand you're interested in restaurant work. Yes, I've got a bit of experience and I can provide references. That's good. I can check all that later. Now, my Lowe's restaurants have some vacancies at the moment. They're a really good company to work for. Lots of benefits. Alright. Yes. They've got a very good reputation for looking after staff.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 107.4,
+      "endSeconds": 134.84,
+      "text": "For example, all employees get training, even temporary staff. Oh really? That's quite unusual isn't it? Certainly is. And do staff get free uniforms too? Erm, you just need to wear a white t-shirt and black trousers it says here. So I guess not. But another benefit of working for a big company like this is that you can get a discount at any of their restaurants.",
+      "evidence": [
+        {
+          "start": 31,
+          "end": 39,
+          "quote": "training",
+          "questionIds": [
+            "c18-l2-q1"
+          ]
+        },
+        {
+          "start": 328,
+          "end": 336,
+          "quote": "discount",
+          "questionIds": [
+            "c18-l2-q2"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 134.84,
+      "endSeconds": 156.36,
+      "text": "Even at weekends? No, but you'll be working then anyway. Oh yes, I suppose so. Um, most of their restaurants are in the city centre, aren't they? So, easy to get to by boss? Yes, that's right. But if you have to do a late shift and finish work after midnight, the company will pay for you to get a taxi home.",
+      "evidence": [
+        {
+          "start": 298,
+          "end": 302,
+          "quote": "taxi",
+          "questionIds": [
+            "c18-l2-q3"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 156.36,
+      "endSeconds": 176.28,
+      "text": "I probably won't need one. I think I'd use my bike. Okay. Now they do have some quite specific requirements for the kind of person they're looking for. Myelos is a young dynamic company and they're really keen on creating a strong team. It's really important that you can fit in and get on well with everyone.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 176.28,
+      "endSeconds": 198.88,
+      "text": "Yep, I've got no problem with that. It sounds good actually. The last place I worked for was quite demanding too. We had to make sure we gave a really high level of service. That's good to hear because that will be equally important at Myelos. I know they want people who have an eye for detail. That's fine. I'm very used to working in that kind of environment.",
+      "evidence": [
+        {
+          "start": 165,
+          "end": 172,
+          "quote": "service",
+          "questionIds": [
+            "c18-l2-q4"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 198.88,
+      "endSeconds": 207.08,
+      "text": "Perfect. So the only other thing that's required is good communication skills. So you'll need to have a certificate in English. Sure.",
+      "evidence": [
+        {
+          "start": 119,
+          "end": 126,
+          "quote": "English",
+          "questionIds": [
+            "c18-l2-q5"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 248.24,
+      "endSeconds": 276.92,
+      "text": "Okay, let's have a look at the current job vacancies at Milo's. The first one is in Whivenhoe Street. Sorry where? Whivenhoe. W-I-V-E-N-H-O-E. It's quite central, just off Cork Street. Oh right. They're looking for a breakfast supervisor. That would be ok. So you're probably familiar with the kind of responsibilities involved.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 276.92,
+      "endSeconds": 304.2,
+      "text": "Obviously checking that all the portions are correct etc. And then things like checking all the procedures for cleaning the equipment are being followed. Okay. And what about the salary? In my last job I was getting £9.50 per hour. I was hoping to get a bit more than that. Well, to begin with you'd be getting £9.75, but that goes up to £11.25 after three months.",
+      "evidence": [
+        {
+          "start": 124,
+          "end": 133,
+          "quote": "equipment",
+          "questionIds": [
+            "c18-l2-q7"
+          ]
+        },
+        {
+          "start": 312,
+          "end": 316,
+          "quote": "9.75",
+          "questionIds": [
+            "c18-l2-q8"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 304.2,
+      "endSeconds": 325.76,
+      "text": "That's not too bad. And I suppose it's a very early start. That's the only unattractive thing about this job. But then you have the afternoons and evenings free. So the restaurant starts serving breakfast from 7am and you'd have to be there at 5.30 to set everything up. But you'd be finished at 12.30.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 325.76,
+      "endSeconds": 347.76,
+      "text": "Well, as you say, there are advantages to that. Now you might also be interested in the job at the City Road branch. That's for a junior chef, so again a position of responsibility. I might prefer that actually. Right. Well obviously this role would involve supporting the Sue Chef and other senior staff.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 347.76,
+      "endSeconds": 367.16,
+      "text": "And you'd be responsible for making sure there's enough stock each week, and sorting out all the deliveries. I've never done that before, but I imagine it's fairly straightforward once you get the hang of it. and you'd be working alongside more experienced staff to begin with, so I'm sure it wouldn't be a problem.",
+      "evidence": [
+        {
+          "start": 97,
+          "end": 107,
+          "quote": "deliveries",
+          "questionIds": [
+            "c18-l2-q9"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 367.16,
+      "endSeconds": 391.76,
+      "text": "The salary's slightly higher here. It's an annual salary of £23,000. Right. I know that if they like you, it's likely you'll be promoted quite quickly, so that's worth thinking about. Yes, it does sound interesting. What are the hours like? The usual, I think, there's a lot of evening and weekend work, but they're closed on Mondays.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 391.76,
+      "endSeconds": 402.4,
+      "text": "But you do get one Sunday off every four weeks. So would you like me to send off your CV?",
+      "evidence": [
+        {
+          "start": 19,
+          "end": 25,
+          "quote": "Sunday",
+          "questionIds": [
+            "c18-l2-q10"
+          ]
+        }
+      ]
+    }
+  ]
+}

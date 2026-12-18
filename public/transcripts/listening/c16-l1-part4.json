@@ -1,0 +1,153 @@
+{
+  "sectionId": "c16-l1-part4",
+  "title": "Part 4",
+  "audioSha256": "c8420917e778a09f7271bfccd121b0643c2932e6a7325fbaff345c6e3ed50983",
+  "audioUrl": "/audio/cambridge-ielts/16-test-1-part-4.mp3?v=c8420917e778",
+  "source": {
+    "label": "IvyGoo Listening recording"
+  },
+  "status": "audio-derived",
+  "turns": [
+    {
+      "startSeconds": 72.4,
+      "endSeconds": 116.5,
+      "text": "Ancient philosophy is not just about talking or lecturing or even reading long, dense books. In fact, it is something people have used throughout history to solve their problems and to achieve their greatest triumphs. Specifically, I am referring to Stoicism, which in my opinion is the most practical of all philosophies and therefore the most appealing. Stoicism was founded in ancient Greece by Zeno of Citium in the early third century BC but It was practiced by the likes of Epictetus, Cato, Seneca and Marcus Aurelius.",
+      "evidence": [
+        {
+          "start": 292,
+          "end": 301,
+          "quote": "practical",
+          "questionIds": [
+            "c16-l1-q31"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 116.5,
+      "endSeconds": 166.24,
+      "text": "Amazingly, we still have access to these ideas, despite the fact that the most famous Stoics never wrote anything down for publication. Cato definitely didn't, Marcus Aurelius never intended his meditations to be anything but personal. letters were, well, letters, and Epictetus' thoughts come to us by way of unnoted taking students. Stoic principles were based on the idea that its followers could have an unshakable happiness in this life, and the key to achieving this was virtue. The road to virtue, in turn, They in understanding that destructive emotions like anger and jealousy are under our conscious",
+      "evidence": [
+        {
+          "start": 123,
+          "end": 134,
+          "quote": "publication",
+          "questionIds": [
+            "c16-l1-q32"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 166.24,
+      "endSeconds": 198.68,
+      "text": "Control. They don't have to control us, because we can learn to control them. In the words of Epictetus, external events I cannot control, but the choices I make with regard to them I do control. The modern day philosopher and writer, Naseem Nicholas Talib, defines Astoic as someone who has a different perspective on experiences which most of us would see as wholly negative.",
+      "evidence": [
+        {
+          "start": 147,
+          "end": 154,
+          "quote": "choices",
+          "questionIds": [
+            "c16-l1-q33"
+          ]
+        },
+        {
+          "start": 368,
+          "end": 376,
+          "quote": "negative",
+          "questionIds": [
+            "c16-l1-q34"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 198.68,
+      "endSeconds": 232.2,
+      "text": "Astoic transforms fear into caution, pain into transformation, mistakes into initiation and desire into undertaking. Using this definition as a model, we can see that throughout the centuries stoicism has been practiced in more recent history by kings, presidents, artists, writers and entrepreneurs.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 232.2,
+      "endSeconds": 273.08,
+      "text": "The founding fathers of the United States were inspired by the philosophy. George Washington was introduced to Stoicism by his neighbours at age 17, and later put on a play based on the life of Cato to inspire his men. Thomas Jefferson kept a copy of Seneca beside his bed. Writers and artists have also been inspired by the Stoics. Eugene Delacroix, the renowned French romantic artist known best for his painting Liberty Leading the People, was an ardent stoic, referring to it as his consoling religion.",
+      "evidence": [
+        {
+          "start": 168,
+          "end": 172,
+          "quote": "play",
+          "questionIds": [
+            "c16-l1-q35"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 273.08,
+      "endSeconds": 308.68,
+      "text": "The economist, Adam Smith's theories on capitalism were significantly influenced by the stoicism that he studied as a schoolboy, under a teacher who had translated Marcus Aurelius' works. Today's political leaders are no different, with many finding their inspiration from ancient texts. Former US President Bill Clinton re-reads Marcus Aurelius every single year, and many have compared former President Obama's calm leadership style to that of Cato.",
+      "evidence": [
+        {
+          "start": 40,
+          "end": 50,
+          "quote": "capitalism",
+          "questionIds": [
+            "c16-l1-q36"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 308.68,
+      "endSeconds": 352.8,
+      "text": "When Zhao Bao, the former Prime Minister of China, claims that meditations is one of two books he travels with, and that he has read it more than 100 times over the course of his life. Stoicism had a profound influence on Albert Ellis, who invented cognitive behavior therapy, which is used to help people manage their problems by changing the way that they think and behave. It's most commonly used to treat depression. The idea is that we can take control of our lives by challenging the irrational beliefs that create our faulty thinking, symptoms and behaviours by using logic instead.",
+      "evidence": [
+        {
+          "start": 409,
+          "end": 419,
+          "quote": "depression",
+          "questionIds": [
+            "c16-l1-q37"
+          ]
+        },
+        {
+          "start": 575,
+          "end": 580,
+          "quote": "logic",
+          "questionIds": [
+            "c16-l1-q38"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 352.8,
+      "endSeconds": 401.58,
+      "text": "Stoicism has also become popular in the world of business. Stoic principles can build the resilience and state of mind required to overcome setbacks because Stoics teach turning obstacles into opportunity. A lesson every business entrepreneur needs to learn. I would argue that studying Stoicism is as relevant today as it was two thousand years ago, thanks to its brilliant insights into how to lead a good life. At the very root of the thinking, there is a very simple way of living. Control what you can, and accept what you can't. This is not as easy as it sounds, and will require considerable practice.",
+      "evidence": [
+        {
+          "start": 193,
+          "end": 204,
+          "quote": "opportunity",
+          "questionIds": [
+            "c16-l1-q39"
+          ]
+        },
+        {
+          "start": 599,
+          "end": 607,
+          "quote": "practice",
+          "questionIds": [
+            "c16-l1-q40"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 401.58,
+      "endSeconds": 424.82,
+      "text": "Can take a lifetime to master. The Stoics also believed the most important foundation for a good and happy life is not money, fame, power or pleasure, but having a disciplined and principled character, something which seems to resonate with many people today.",
+      "evidence": []
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "sectionId": "c15-l1-part3",
+  "title": "Part 3",
+  "audioSha256": "84db93b03e9b964e22d1cb1d2581619006dc31f0fb2929a11fae9da4f0096a9a",
+  "audioUrl": "/audio/cambridge-ielts/15-test-1-part-3.mp3?v=84db93b03e9b",
+  "source": {
+    "label": "IvyGoo Listening recording"
+  },
+  "status": "audio-derived",
+  "turns": [
+    {
+      "startSeconds": 51.0,
+      "endSeconds": 83.28,
+      "text": "Ed, how are you getting on with the reading for our presentation next week? Well, okay, Ruth, but there's so much of it. I know. I hadn't realised Berth order was such a popular area of research. But the stuff on Berth order and personality is mostly unreliable. From what I've been reading, a lot of the claims about how your position in the family determines certain personality traits are just stereotypes with no robust evidence to support them.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 83.28,
+      "endSeconds": 106.04,
+      "text": "Okay, but that's an interesting point. We could start by outlining what previous research has shown. There are studies going back over a hundred years. Yeah. So we could just run through some of the typical traits, like the consensus seems to be that oldest children are generally less well adjusted because they never get over the arrival of a younger sibling.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 106.04,
+      "endSeconds": 128.68,
+      "text": "Right, but on a positive note, some studies claim that they were thought to be good at nurturing. Certainly in the past when people had large families, they would have been expected to look after the younger ones. There isn't such a clear picture for middle children. But one trait that a lot of the studies mention is that they are easier to get on with than older or younger siblings.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 128.68,
+      "endSeconds": 150.68,
+      "text": "Hmm, generally eager to please and helpful. Although that's certainly not accurate as far as my family goes. My middle brother was a nightmare, always causing fights and envious of whatever I had. As I said, none of this seems to relate to my own experience. I'm the youngest in my family and I don't recognise myself in any of the studies I've read about.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 150.68,
+      "endSeconds": 177.84,
+      "text": "I'm supposed to have been a sociable and confident child who made friends easily, but I was actually terribly shy. Really? That's funny. There have been hundreds of studies on twins, but mostly about nurture versus nature. There was one on personality which said that a twin is likely to be quite shy in social situations because they always have their twin around to depend on for support.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 177.84,
+      "endSeconds": 198.24,
+      "text": "My cousins were like that when they were small. They were only interested in each other and found it hard to engage with other kids. They're fine now though. Only children have had a really bad press. A lot of studies have branded them as loners who think the world revolves around them because they've never had to fight for their parents' attention?",
+      "evidence": []
+    },
+    {
+      "startSeconds": 198.24,
+      "endSeconds": 223.24,
+      "text": "That does seem a bit harsh. One category I hadn't considered before was children with much older siblings. A couple of studies mentioned that these children grew up more quickly and are expected to do basic things for themselves, like getting dressed. I can see how that might be true, although I expect there sometimes the exact opposite, playing the baby role and clamoring for special treatment,",
+      "evidence": []
+    },
+    {
+      "startSeconds": 265.96,
+      "endSeconds": 290.92,
+      "text": "What was the problem with most of these studies? Do you think? I think it was because in a lot of cases data was collected from only one sibling per family who rated him or herself and his or her siblings at the same time. How are the old research into the relationship between birth order and academic achievement has been proved to be accurate though?",
+      "evidence": []
+    },
+    {
+      "startSeconds": 290.92,
+      "endSeconds": 316.88,
+      "text": "Performances in intelligence tests declined slightly from the eldest child to his or her younger siblings. This has been proved in lots of recent studies. Yes, although what many of them didn't take into consideration was family size. The more siblings that are the likelier the family is to have a low socio-economic status, can also account for differences between siblings in academic performance.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 316.88,
+      "endSeconds": 342.64,
+      "text": "The oldest boy might be given more opportunities than his younger sisters, for example. Exactly. But the main reason for the marginally higher academic performance of oldest children is quite surprising, I think. It's not only that they benefit intellectually from extra attention at a young age, which is what I would have expected. It's that they benefit from being teachers for their younger siblings by verbalizing processes.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 342.64,
+      "endSeconds": 364.28,
+      "text": "Right. And this gives them status and confidence, which again contributes in a small way to better performance. So would you say sibling rivalry has been a useful thing for you? I think so. My younger brother was incredibly annoying and we fought a lot. But I think this has made me a stronger person.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 364.28,
+      "endSeconds": 385.76,
+      "text": "I know how to defend myself. We had some terrible arguments and I would have died rather than apologize to him. But we had to put up with each other and most of the time we coexisted amicably enough. Yes, my situation was pretty similar. But I don't think having two older brothers made me any less selfish.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 385.76,
+      "endSeconds": 391.52,
+      "text": "I was never prepared to let my brothers use any of my stuff. That's perfectly normal.",
+      "evidence": []
+    }
+  ]
+}

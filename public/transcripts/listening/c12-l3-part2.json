@@ -1,0 +1,111 @@
+{
+  "sectionId": "c12-l3-part2",
+  "title": "Part 2",
+  "audioSha256": "5f52b564b4668f44ca1ee6a5f0a1b002554fb3b32f557c909a77b3e44556ece2",
+  "audioUrl": "/audio/cambridge-ielts/12-test-3-part-2.mp3?v=5f52b564b466",
+  "source": {
+    "label": "IvyGoo Listening recording"
+  },
+  "status": "audio-derived",
+  "turns": [
+    {
+      "startSeconds": 59.68,
+      "endSeconds": 85.12,
+      "text": "In this session in your training day, we're going to look at some of the more specialized holidays we offer at BC Travel. Now the travel business is very competitive and it's important to be aware of how the market's changing and developing. In terms of age groups, the over sixty-fives are an important market and one that's increasing steadily year on year.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 85.12,
+      "endSeconds": 111.28,
+      "text": "The fewest holidays are taken by the 31-42 year olds, and that figure shows no sign of rising. The biggest market at present is still the youngest group, the 16-30s, but this group has also seen the biggest drop over the last few years, whereas there is a noticeable growth in the number of holidays taken by the 55-64 year olds.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 111.28,
+      "endSeconds": 143.06,
+      "text": "Far as the 43 to 54-year-olds are concerned, bookings there are steady, but I have to say we haven't seen the increase we expected. One trend we're noticing with nearly all age groups is the growing popularity of holidays in which clients do some kind of specialized activity. I'm not talking here about adventure holidays where clients take part in high-risk activities like white water rafting just for the thrill of it.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 143.06,
+      "endSeconds": 166.68,
+      "text": "Activity holidays usually involve rather less high-risk sports or things like art and music. They're not necessarily cheaper than ordinary holidays, often the opposite in fact, but they do often take place outside the main tourist centers, which gives an opportunity for clients to find out more about the local people and customs.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 166.68,
+      "endSeconds": 192.14,
+      "text": "Many say this is one of the most positive features of these holidays. Of course, they offer the chance to develop a new skill or talent, but clients often say that more than this, it's the chance to create lasting relationships with other like-minded people. That's the main draw. Let me give you some examples of BC travel activity holidays.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 192.14,
+      "endSeconds": 219.38,
+      "text": "Our painting holidays take place in four different centers in France and Italy, and they're very popular with clients of all abilities from beginners onwards. We've got an excellent team of artists to lead the classes. Some of them have been with us from the start, and five additional ones will be joining us this year, so that we can offer a greater number of classes in each center.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 219.38,
+      "endSeconds": 248.62,
+      "text": "As far as cooking holidays are concerned, I know a lot of agents offer holidays where clients cook recipes related to one particular country, usually the one they're staying in, but we focus on dishes from a great many different ones. Apart from that, you'll find the usual emphasis on good quality organic ingredients that's more or less a given nowadays, and there are generally some meat-free recipes included.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 248.62,
+      "endSeconds": 270.6,
+      "text": "Our photography holidays take place in a wide range of countries from Iceland to Vietnam, and clients have the opportunity to see some stunning scenery. Groups are small, no more than eight, so clients can have one-on-one tuition during the holiday, and excursions are arranged with fully-trained guides.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 270.6,
+      "endSeconds": 284.06,
+      "text": "At the end of each holiday, an exhibition is held of the photographs taken, so that The clients can see one another's work and receive valuable feedback from the tutor.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 314.06,
+      "endSeconds": 342.54,
+      "text": "Finally, let me tell you about our fitness holidays. In Ireland and Italy, we run one week general fitness classes for all ages and levels of fitness. Clients start the course with a consultation with a trainer and together they draw up an individual program. As well as improving general fitness, clients find that they end up losing much of the stress they've built up in their daily lives.",
+      "evidence": [
+        {
+          "start": 347,
+          "end": 353,
+          "quote": "stress",
+          "questionIds": [
+            "c12-l3-q18"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 342.54,
+      "endSeconds": 364.42,
+      "text": "In Greece, we have a two-week holiday for clients who want to do something about their weight. This has all the features you'd expect like a personalized diet program, but one of its most popular features is that the exercise classes are all held on the beach. say it's far preferable to being in a gym.",
+      "evidence": [
+        {
+          "start": 87,
+          "end": 93,
+          "quote": "weight",
+          "questionIds": [
+            "c12-l3-q19"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 364.42,
+      "endSeconds": 387.34,
+      "text": "Finally, we offer several holidays in Morocco. One very popular one is the mountain biking holiday. Bikes are provided, and there are different routes according to people's ability. We offer one which is tailored to the needs of families, which is particularly popular. Okay, so that's about all the time I have today, so thank you very much.",
+      "evidence": [
+        {
+          "start": 229,
+          "end": 237,
+          "quote": "families",
+          "questionIds": [
+            "c12-l3-q20"
+          ]
+        }
+      ]
+    }
+  ]
+}

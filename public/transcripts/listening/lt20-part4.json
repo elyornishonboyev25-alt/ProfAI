@@ -1,0 +1,135 @@
+{
+  "sectionId": "lt20-part4",
+  "title": "After Action Review Process",
+  "audioSha256": "d54104a204a288728b822c297c6f0e97dbab4d23899df34e9f7f41de2465007b",
+  "audioUrl": "/audio/ielts-listening/listening-full-test-20.mp3",
+  "source": {
+    "label": "IvyGoo Listening recording"
+  },
+  "status": "audio-derived",
+  "turns": [
+    {
+      "startSeconds": 1331.76,
+      "endSeconds": 1354.48,
+      "text": "In the last lecture, we looked at managing a project to completion. Today, we're going to be looking at a way of judging just how successful your project has been. It's called the after-action review process. A typical project review is completed long after the project is finished and so it's too late to change the outcome.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 1354.48,
+      "endSeconds": 1377.04,
+      "text": "Wouldn't it be better to evaluate it along the way so you can learn from your mistakes at each stage and improve on them? It was for this reason that the Army devised the after-action review process as a way for everyone to learn quickly from experiences in the field. Okay, so what are the benefits of using an after-action review?",
+      "evidence": [
+        {
+          "start": 154,
+          "end": 158,
+          "quote": "Army",
+          "questionIds": [
+            "lt20-q31"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 1377.04,
+      "endSeconds": 1404.88,
+      "text": "Firstly, it's not just limited to very large or very formal projects, but is useful for all sorts of things. For example, you may want to use it to debrief following a staff meeting or any other regular operational function. In the same manner, it's an extremely effective tool to use following a safety incident and can reveal important lessons so that accidents can be avoided in the future.",
+      "evidence": [
+        {
+          "start": 297,
+          "end": 303,
+          "quote": "safety",
+          "questionIds": [
+            "lt20-q32"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 1404.88,
+      "endSeconds": 1428.0,
+      "text": "So you can see that this would definitely be a positive step for any business. An added benefit of the review is that because the focus is on learning, it really improves communication within working groups. So let's have a look at what an after action review is. It's a structured session or meeting that does the following.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 1428.0,
+      "endSeconds": 1443.28,
+      "text": "It focuses on the resulting outcomes and the reasons for these. encourages active participation among the team and very importantly emphasises how vital it is for the team to trust one another.",
+      "evidence": [
+        {
+          "start": 45,
+          "end": 52,
+          "quote": "reasons",
+          "questionIds": [
+            "lt20-q34"
+          ]
+        },
+        {
+          "start": 175,
+          "end": 180,
+          "quote": "trust",
+          "questionIds": [
+            "lt20-q35"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 1446.48,
+      "endSeconds": 1466.88,
+      "text": "Here are some of the key elements to remember for when you're conducting an after-action review. Where possible it's really good to have an external person to facilitate the process. This helps to direct the discussion and can and also prevent a stronger member of the review from dominating the others.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 1466.88,
+      "endSeconds": 1507.46,
+      "text": "Make sure that you encourage active involvement. Often, shy members won't say anything, so one way to encourage them to get involved is to ask people to put their comments in writing. If they aren't given the opportunity to do this, they may be intimidated by other members of the group. Another key element is to be aware of the type of questions you ask. In order to make sure that participants don't search for what they think is the perfect answer, always ask open questions. For example, what would you do differently next time? Ensure that every member of the team has the chance to",
+      "evidence": [
+        {
+          "start": 175,
+          "end": 182,
+          "quote": "writing",
+          "questionIds": [
+            "lt20-q36"
+          ]
+        },
+        {
+          "start": 464,
+          "end": 468,
+          "quote": "open",
+          "questionIds": [
+            "lt20-q37"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 1507.46,
+      "endSeconds": 1549.42,
+      "text": "Speak. It's also important to make sure you write down the specific recommendations made by everyone. But don't forget to pass this information on to non-participating team leaders so that they too can learn from the experience. This is how after-action reviews contribute to organisation-wide learning and improvement. However, if no one follows up on these recommendations, then the process is wasted. You should also ensure that the ideas from the after-action review are incorporated into your business by organizing staff training around them.",
+      "evidence": [
+        {
+          "start": 173,
+          "end": 180,
+          "quote": "leaders",
+          "questionIds": [
+            "lt20-q38"
+          ]
+        },
+        {
+          "start": 527,
+          "end": 535,
+          "quote": "training",
+          "questionIds": [
+            "lt20-q39"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 1549.42,
+      "endSeconds": 1570.98,
+      "text": "Finally, the last thing you want is to find that you don't get through everything because you've been talking too much, so make sure you keep a constant eye on the time. And after action review is not something that you should ever plan on conducting in two sessions. Now, before we go on to look at the next type of project review,",
+      "evidence": []
+    }
+  ]
+}

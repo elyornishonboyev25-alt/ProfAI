@@ -17,3 +17,18 @@
 .listening-transcript-source a{color:#25647b;text-decoration:underline;text-underline-offset:3px}
 .listening-transcript-notice{color:#64748b;font-size:14px;padding:12px 0}
 @media(max-width:640px){.listening-transcript{padding:20px 16px}.listening-transcript-turn p{font-size:15px}}
+.listening-transcript-turn { padding: 10px 12px; border: 1px solid transparent; border-radius: 10px; }
+.listening-transcript-turn[data-playing='true'] { border-color: #c8d8eb; background: #f3f7fc; }
+.listening-transcript-turn-header { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; }
+.listening-transcript-turn-header h3 { margin: 0; }
+.listening-transcript-time {
+  border: 1px solid #d6e1ee;
+  border-radius: 6px;
+  padding: 2px 8px;
+  color: #243d5c;
+  background: #f2f6fb;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 750;
+}
+.listening-transcript-time:hover { background: #e4edf8; }

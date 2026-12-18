@@ -51,6 +51,13 @@ export async function run() {
           }
           assert.ok(container.querySelector('[id^="question-card-"] :is(input, button)'), `${section.id}: part must have native answer controls`)
           assert.equal(container.querySelector('[data-cambridge-panel], .cambridge-answer-grid'), null, `${section.id}: uses the shared Listening layout`)
+          for (const group of section.groups ?? []) {
+            if (!group.blocks.some(block => block.kind === 'drawing')) continue
+            const grid = group.blocks.find(block => block.kind === 'grid')
+            assert.ok(grid, `${section.id}: map labels have answer rows`)
+            assert.ok(container.querySelector('.listening-map-workspace .listening-map-preview svg'))
+            assert.equal(container.querySelectorAll('.listening-map-workspace .listening-map-answer select').length, grid.rows.length)
+          }
         }
         for (const [index, expected] of tracks.entries()) {
           const part = index + 1

@@ -1,0 +1,158 @@
+{
+  "sectionId": "c20-l3-part1",
+  "title": "Part 1",
+  "audioSha256": "49e2591ecdc89ae2087a0f9dd9c33c9db3c901feecaa0c7b20beeea213a245a3",
+  "audioUrl": "/audio/cambridge-ielts/20-test-3-part-1.m4a?v=49e2591ecdc8",
+  "source": {
+    "label": "IvyGoo Listening recording"
+  },
+  "status": "audio-derived",
+  "turns": [
+    {
+      "startSeconds": 100.88,
+      "endSeconds": 123.2,
+      "text": "Good morning. Hi. This is Shelley Meyer. I'm renting your house on Archwood Avenue. I'm due to move in next week. Oh, yes. Hello, Ms. Meyer. What can I do for you? When I viewed the house, I told you I most probably need to rent some furniture, at least until I know whether my temporary work contract is going to be made permanent.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 123.2,
+      "endSeconds": 144.08,
+      "text": "Yes, of course, I remember, and I said I could give you some information about furniture rental companies in the city. That's right. Well, the biggest company is called Peac-Rendels. I've recommended them to other people and have always heard positive reports about them. I gave me an idea of their costs.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 144.08,
+      "endSeconds": 170.08,
+      "text": "Sure. I actually have one of their brochures here. It says the monthly price per room starts at $105 and goes up to $239. That depends on which rooms you need furniture for, of course. Sure. It's just to get a general idea of how much it's going to cost. And you said you had some positive feedback about this company?",
+      "evidence": [
+        {
+          "start": 117,
+          "end": 120,
+          "quote": "239",
+          "questionIds": [
+            "c20-l3-q1"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 170.08,
+      "endSeconds": 191.08,
+      "text": "People have mentioned that the furniture from peak rentals is more modern than any of the other companies. And also, once you place an order, the furniture will be delivered to you in just one or two days. That would be really helpful. Oh, and the brochure says that there's a special offer at the moment.",
+      "evidence": [
+        {
+          "start": 67,
+          "end": 73,
+          "quote": "modern",
+          "questionIds": [
+            "c20-l3-q2"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 191.08,
+      "endSeconds": 220.08,
+      "text": "If you rent living room furniture, I believe that's a set of chairs and a TV table, You'll also get a lamp at no extra cost. Okay, but you know that price range you gave is more than I was hoping to pay. Then you could try Aaron and Oliver. Sorry, what and Oliver? Aaron, AA-O-N. Okay, are they cheaper?",
+      "evidence": [
+        {
+          "start": 102,
+          "end": 106,
+          "quote": "lamp",
+          "questionIds": [
+            "c20-l3-q3"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 220.08,
+      "endSeconds": 245.58,
+      "text": "I'd say they're a mid-price company. If you chose them, you need to be aware that they charge an extra 12% every month in case of damage. Oh, I see. I'd have to do the math carefully then. Right. But one helpful thing is that they also do cleaning for customers. For the furniture? For the house. Oh, I see. I probably won't need that.",
+      "evidence": [
+        {
+          "start": 130,
+          "end": 136,
+          "quote": "damage",
+          "questionIds": [
+            "c20-l3-q5"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 254.58,
+      "endSeconds": 255.08,
+      "text": "To 10.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 275.58,
+      "endSeconds": 318.1,
+      "text": "Now, listen and answer questions 6 to 10. There's another company called Large Furniture. It's quite new and it has the lowest prices in town. for both furniture and also electronic equipment. Well, that would be good. I'm not bringing much with me and I won't have much time to go shopping after I start my job.",
+      "evidence": [
+        {
+          "start": 171,
+          "end": 181,
+          "quote": "electronic",
+          "questionIds": [
+            "c20-l3-q6"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 318.1,
+      "endSeconds": 341.5,
+      "text": "There are two things you need to know about large furniture. First of all, you have to take out insurance on the furniture and you need to organize that yourself. That wouldn't be too hard. So you can't take out a contract for less than six months, but I figure that might not be a problem for you. You're renting the house for 12 months after all, aren't you?",
+      "evidence": [
+        {
+          "start": 96,
+          "end": 105,
+          "quote": "insurance",
+          "questionIds": [
+            "c20-l3-q7"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 341.5,
+      "endSeconds": 364.26,
+      "text": "Yes, okay. Well, I- Sorry to interrupt. I just thought of another furniture rental company. It's called Space Rendels. And it's located very near to the house. Okay. I don't have any information about their charges. So it's best to use their app to find out what it would cost you to use them. Okay, thanks.",
+      "evidence": [
+        {
+          "start": 104,
+          "end": 109,
+          "quote": "Space",
+          "questionIds": [
+            "c20-l3-q8"
+          ]
+        },
+        {
+          "start": 242,
+          "end": 245,
+          "quote": "app",
+          "questionIds": [
+            "c20-l3-q9"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 364.26,
+      "endSeconds": 387.3,
+      "text": "I'll do that. One good thing about that company is that if you don't like the furniture once it's delivered, you can request exchanges. As long as you do that within a week I've receiving it. That sounds really great. Okay, well thanks very much. That's so helpful.",
+      "evidence": [
+        {
+          "start": 125,
+          "end": 134,
+          "quote": "exchanges",
+          "questionIds": [
+            "c20-l3-q10"
+          ]
+        }
+      ]
+    }
+  ]
+}

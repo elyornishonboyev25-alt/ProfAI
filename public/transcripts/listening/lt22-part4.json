@@ -1,0 +1,115 @@
+{
+  "sectionId": "lt22-part4",
+  "title": "Employment Survey on Graduates",
+  "audioSha256": "9fe36ef61ea84479919218cc9c05943a3bf979b18294a962c562f67de2cc9995",
+  "audioUrl": "/audio/ielts-listening/listening-full-test-22.mp3",
+  "source": {
+    "label": "IvyGoo Listening recording"
+  },
+  "status": "audio-derived",
+  "turns": [
+    {
+      "startSeconds": 978.96,
+      "endSeconds": 1013.24,
+      "text": "I'd like to give you a brief overview of a research project I've been working on as part of a team of four. We wanted to get some data on what happens to students after they graduate and also find out how useful they felt their degree course wants to them. We focused on graduates from the course in business management, since this is one of the most popular and long established courses. We decided to use two different data gathering methods. We started off by emailing a brief questionnaire to all last year's graduates from that course, and then we selected a number of those who had replied, and with",
+      "evidence": [
+        {
+          "start": 300,
+          "end": 319,
+          "quote": "business management",
+          "questionIds": [
+            "lt22-q31"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 1013.24,
+      "endSeconds": 1052.36,
+      "text": "Them we carried out phone interviews. We'd originally intended to use face-to-face interviews, but didn't feel that would be practical. And in fact, we found this method provided a combination of wide coverage and depth, which is what we wanted. So, what do we find? Well, I suppose our most surprising finding was just how many graduates had gone on to work towards an additional qualification, rather than getting a job immediately. That was 32% almost a third. Of the rest, a very small proportion were unemployed, just 4% and all the rest were in employment. More than half of them were in the public sector, with a",
+      "evidence": [
+        {
+          "start": 20,
+          "end": 36,
+          "quote": "phone interviews",
+          "questionIds": [
+            "lt22-q32"
+          ]
+        },
+        {
+          "start": 381,
+          "end": 394,
+          "quote": "qualification",
+          "questionIds": [
+            "lt22-q33"
+          ]
+        },
+        {
+          "start": 598,
+          "end": 604,
+          "quote": "public",
+          "questionIds": [
+            "lt22-q34"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 1052.36,
+      "endSeconds": 1076.84,
+      "text": "Sizeable minority in the private sector and a small number in the not-for-profit sector. We were also interested in the attitudes of those who were employed towards their The majority said that their expectations had been fulfilled. They were generally satisfied in terms of their salary and also happy with their prospects for career development with very few of them feeling that they were in a dead end job with no prospects of promotion.",
+      "evidence": [
+        {
+          "start": 281,
+          "end": 287,
+          "quote": "salary",
+          "questionIds": [
+            "lt22-q35"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 1081.84,
+      "endSeconds": 1097.88,
+      "text": "For the second main part of our research we wanted to get some feedback from the graduates on how useful they felt their degree course had been to them. There were really three main skills which the graduates felt they'd gained from doing the course and identified as having been the most valuable to them.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 1097.88,
+      "endSeconds": 1117.12,
+      "text": "They highlighted the fact that they developed the ability to work as members of the team. Another skill which they cited as valuable was that of personal organisation, things like meeting deadlines, time management and so on. And finally a lot of them said that what they learned about approaches to problem solving had been very useful.",
+      "evidence": [
+        {
+          "start": 300,
+          "end": 315,
+          "quote": "problem solving",
+          "questionIds": [
+            "lt22-q37"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 1117.12,
+      "endSeconds": 1134.16,
+      "text": "We also asked them about which elements of the course had been least valuable to them. To our surprise, the thing that was mentioned most often here was presentations. They hadn't enjoyed having to give these as part of their course, nor had they found it useful having to listen to those given by their fellow students.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 1134.16,
+      "endSeconds": 1165.08,
+      "text": "The reason given for this was that they felt they weren't trained how to do it properly. And the second thing that got very negative feedback was work on essay writing. people thought this was unnecessary and that it would have been better to work on report writing. And finally some respondents said that they would have liked more guidance on the best way to go about looking for a job that the course could have done more to help them. Finally we asked if there were any skills.",
+      "evidence": [
+        {
+          "start": 154,
+          "end": 167,
+          "quote": "essay writing",
+          "questionIds": [
+            "lt22-q39"
+          ]
+        }
+      ]
+    }
+  ]
+}

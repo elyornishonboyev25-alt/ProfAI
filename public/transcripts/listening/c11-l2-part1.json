@@ -1,0 +1,170 @@
+{
+  "sectionId": "c11-l2-part1",
+  "title": "Part 1",
+  "audioSha256": "fb15471980500e3ca29e3eafd48c1f2c65992d824e3d520644779fd886fe224d",
+  "audioUrl": "/audio/cambridge-ielts/11-test-2-part-1.mp3?v=fb1547198050",
+  "source": {
+    "label": "IvyGoo Listening recording"
+  },
+  "status": "audio-derived",
+  "turns": [
+    {
+      "startSeconds": 0.0,
+      "endSeconds": 39.64,
+      "text": "Test 2. You will hear a number of different recordings and you will have to answer questions on what you hear. There will be time for you to read the instructions and questions and you will have a chance to check your work. All the recordings will be played once only. The test is in four sections. At the end of the test, you will be given ten minutes to transfer your answers to an answer sheet.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 43.64,
+      "endSeconds": 99.44,
+      "text": "Section one. You will hear a young man phoning a town's youth council. First, you have some time to look at questions 1 to 5. You will see that there is an example that has been done for you. On this occasion only, the conversation relating to this will be played first. Good morning, Youth Council, Caroline speaking.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 99.44,
+      "endSeconds": 135.92,
+      "text": "Oh, hello. I am interested in standing for election to the Youth Council and I was told to give you a call. That's good. Could I have your name please? Yes, it's Roger Brown. Thank you. The young man's name is Roger Brown, so Brown has been written in the space. Now we shall begin. You should answer the questions as you listen, because you will not hear the recording a second time.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 135.92,
+      "endSeconds": 167.2,
+      "text": "Carefully and answer questions one to five. Good morning youth council Caroline speaking. Oh hello I'm interested in standing for election to the youth council and I was told to give you a call. That's good. Could I have your name please? Yes it's Roger Brown. Thank you. I'm Caroline the youth council administrator. So do you know much about about what the council does, Roger.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 167.2,
+      "endSeconds": 187.2,
+      "text": "I've talked to Stephanie. I think she's the chair of the council. That's right. And she told me a lot about it. How it's away for young people to discuss local issues, for example, and make suggestions to the town council. That's what made me interested. Fine. Well, let me take down some of your details.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 187.2,
+      "endSeconds": 211.2,
+      "text": "First of all, how old are you? You know the council is for young people aged from 13 to 18. I've just turned 18. And where do you live, Roger? Well, that's a bit complicated. At the moment, I'm looking for a flat to rent here. So I'm in a hostel from Monday to Friday. I go back to my parents' place at the weekend.",
+      "evidence": [
+        {
+          "start": 239,
+          "end": 245,
+          "quote": "hostel",
+          "questionIds": [
+            "c11-l2-q1"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 211.2,
+      "endSeconds": 244.2,
+      "text": "Okay, so where's the best place to send you some information about the council? Oh, to my parents' address, please. That's 17 Buckley Street. B-U-C-K-L-E-I-G-H, St. Stumford, Lincolnshire, though you don't really need the county. Oh, I know Stumford, it's a lovely town. And what's the postcode? P-E-9-7-Q-T.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 244.2,
+      "endSeconds": 267.22,
+      "text": "Right, thank you. So are you working here or are you a student? I started studying at the University a couple of weeks ago, and I've got a part-time job for a few hours a week. What do you do? Well, I've done several different things. I've just finished a short-term contract as a courier. And now I'm working as a waiter in one of the big hotels.",
+      "evidence": [
+        {
+          "start": 315,
+          "end": 321,
+          "quote": "waiter",
+          "questionIds": [
+            "c11-l2-q4"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 267.22,
+      "endSeconds": 290.12,
+      "text": "Uh-huh. That can't leave you much time for studying. Oh, it's not too bad. I managed to fit it all in. What are you studying? My ambition is to go into Parliament eventually, so my major subject is politics. That's partly why I think the Youth Council is important and want to be a part of it. And I suppose you're also taking a minor subject aren't you?",
+      "evidence": [
+        {
+          "start": 198,
+          "end": 206,
+          "quote": "politics",
+          "questionIds": [
+            "c11-l2-q5"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 290.12,
+      "endSeconds": 299.12,
+      "text": "I know a lot of people study economics too. I chose history. To be honest, I'm not finding it as interesting as I expected.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 308.12,
+      "endSeconds": 308.72,
+      "text": "To 10.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 339.12,
+      "endSeconds": 371.16,
+      "text": "Okay, so with your studying and your part-time job, do you have time for any other interests or hobbies? Well, I spend quite a lot of time cycling, both around town to get to university and to work and also long distance from here to London for instance. That's pretty impressive. Anything else? For relaxation I'm also keen on the cinema. I used to go at least once a week but I can't manage to go so often now.",
+      "evidence": [
+        {
+          "start": 139,
+          "end": 146,
+          "quote": "cycling",
+          "questionIds": [
+            "c11-l2-q6"
+          ]
+        },
+        {
+          "start": 332,
+          "end": 338,
+          "quote": "cinema",
+          "questionIds": [
+            "c11-l2-q7"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 371.16,
+      "endSeconds": 396.88,
+      "text": "Right. Are you sure you'll have enough time for the youth council? Yes, I've worked out that I can afford to reduce my hours at work and that will make the time. So is there any particular aspect of the youth council's work that appeals to you, Roger? Well, my sister is blind, so I'm particularly interested in working with disabled young people to try and improve the quality of their lives.",
+      "evidence": [
+        {
+          "start": 325,
+          "end": 333,
+          "quote": "disabled",
+          "questionIds": [
+            "c11-l2-q8"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 396.88,
+      "endSeconds": 418.88,
+      "text": "That's great. Well, the best way to get involved is to be nominated by some people who you know. Right. Can you tell me how to set about organising that? You should talk to Jeffrey, our elections officer. I can arrange a meeting in the council office with him, if you like. Yes, please. He'll be here next Monday, if that suits you.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 418.88,
+      "endSeconds": 443.32,
+      "text": "That's the 14th, isn't it? Yes. I can manage late afternoon. Would you like to suggest a time? He generally leaves around 5.30. Well, would 4.30 be OK? My last class finishes at 4, so I'd have plenty of time to get to your office. Right, that's fine. Oh, and could I have a phone number we can contact you on?",
+      "evidence": [
+        {
+          "start": 140,
+          "end": 144,
+          "quote": "4.30",
+          "questionIds": [
+            "c11-l2-q9"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 443.32,
+      "endSeconds": 459.44,
+      "text": "Yes, my mobile numbers, oh, double seven, double eight. One, three, six, seven, double one. Thank you. Well, we'll look forward to seeing you next week. Thanks very much. Goodbye. Bye.",
+      "evidence": []
+    }
+  ]
+}

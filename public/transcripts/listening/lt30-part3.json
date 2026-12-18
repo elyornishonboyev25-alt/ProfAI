@@ -1,0 +1,84 @@
+{
+  "sectionId": "lt30-part3",
+  "title": "University Study Discussion",
+  "audioSha256": "ecf29ba4d368c88af8a6c9dfcf3ae89bb15ad6b4d8e69605f1c663bad8a42c53",
+  "audioUrl": "/audio/ielts-listening/test30-part3.mp3",
+  "source": {
+    "label": "IvyGoo Listening recording"
+  },
+  "status": "audio-derived",
+  "turns": [
+    {
+      "startSeconds": 0.0,
+      "endSeconds": 7.0,
+      "text": "You will hear a professor talking to her student about his study options.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 30.0,
+      "endSeconds": 70.5,
+      "text": "Come in, Rangi. Thank you, Professor Anderson. I've been meaning to contact you, but I just got back last night. Where have you been? Conferences in Massachusetts and New York. The physics? Yes. Great. I'm looking forward to attending conferences one day. I imagine that won't be so far away. I was extremely impressed with your classical mechanics exam.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 70.5,
+      "endSeconds": 93.58,
+      "text": "In fact, you were one of only two students out of 180 to get an A+. Wow. I really did enjoy the course. So how can I help you? I'm sorry to say it's a bit of a long story. You see, I've had to rethink my studies completely. I wonder if I'm making the right decision. You're doing two degrees, aren't you? Science and Arts.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 93.58,
+      "endSeconds": 115.82,
+      "text": "I was doing two. I've decided to focus on science. Oh? It all came about because I wanted to study abroad for a year. I was thinking about Edinburgh. Firstly, I sought approval from the maths and physics departments. I wanted to take quantum mechanics and computer simulations at Edinburgh. Those are third year courses, right?",
+      "evidence": []
+    },
+    {
+      "startSeconds": 115.82,
+      "endSeconds": 139.3,
+      "text": "Yeah, so I received approval from maths and physics. The stumbling block was the higher authority, the science faculty. When I submitted my application, it was rejected. What? It turns out that students who study abroad for a year can only do first or second year courses or third year courses in a subject that's not their major.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 139.3,
+      "endSeconds": 159.7,
+      "text": "I've never heard that before. Needless to say, the lecturers who approved my transfer hadn't either. and nor does the regulation appear on the science faculty website. That'd be right, this faculty is disorganized. So then I thought I'd take arts courses at Edinburgh and leave the third year maths until I came back.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 159.7,
+      "endSeconds": 177.7,
+      "text": "I quickly got approval for second year history and philosophy from the arts faculty. When are you heading off? That's just it. During this process I began to think carefully about my studies. To be honest, the arts courses I've done were less challenging than the science ones, so I've decided to drop arts.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 200.7,
+      "endSeconds": 240.14,
+      "text": "Where do I figure in all this? The first week after I'd made my decision, I felt fine. Without doing the arts courses, I could finish my science degree earlier. But this week, I've had some doubts. When I started the two degrees, lecturers in the science faculty assured me that these days scientists need a rounded education, which they get if they take some arts courses.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 240.14,
+      "endSeconds": 264.3,
+      "text": "I was even told I'd learned to write and think better if I did philosophy. I do think the claims made by some lecturers are dubious. Then there's the fact that now I'm going to be stuck here next year. I was so excited about going to Europe. It is disappointing to give that up. Still, the reason I wanted to contact you, Rangi, is that I'm looking for students to work six hours a week in my lab.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 264.3,
+      "endSeconds": 283.7,
+      "text": "It's paid work, not highly paid, but probably better than I'm working in a bar. Also, we've just bought a new laser, which you'd learn to use. That sounds excellent. As to going abroad, why not do your postgraduate studies in the US? There's some amazing physics being done in Massachusetts. If you like, I can send you the papers from the conference.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 283.7,
+      "endSeconds": 303.74,
+      "text": "Thanks. Of course, I'd be sad to lose you if you did go abroad, but an A-plus student like you has a very good chance of winning a major scholarship. Goodness. I've never even considered that. Personally, I think committing yourself to science is the way to go. Thanks, Professor Anderson. You've taken a load off my mind.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 303.74,
+      "endSeconds": 313.26,
+      "text": "Now I don't have to deal with Hegel or Leibniz. I've plenty of time to read those conference papers.",
+      "evidence": []
+    }
+  ]
+}

@@ -1,0 +1,173 @@
+{
+  "sectionId": "c12-l2-part4",
+  "title": "Part 4",
+  "audioSha256": "a7ffb25f004ebcd0d8f2d72d4ec79773a98cc0c78e15bd8556ba2c7e380a2ef6",
+  "audioUrl": "/audio/cambridge-ielts/12-test-2.mp3",
+  "source": {
+    "label": "IvyGoo Listening recording"
+  },
+  "status": "audio-derived",
+  "turns": [
+    {
+      "startSeconds": 1431.68,
+      "endSeconds": 1455.28,
+      "text": "Turn to section 4. Section 4. You will hear part of a lecture about conflict at work, given by a business studies lecturer. First, you have some time to look at questions 31 to 40.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 1479.68,
+      "endSeconds": 1510.04,
+      "text": "Now Alison carefully and answer questions 31 to 40.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 1513.32,
+      "endSeconds": 1543.0,
+      "text": "Over the years, attitudes towards workers have changed considerably. After all, there was a time when workers had no rights at all and laboured in appalling conditions. Conditions have improved a lot, but conflict in the workplace is still common. and human resources managers nowadays need to be able to deal with it when necessary.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 1543.0,
+      "endSeconds": 1590.68,
+      "text": "What is conflict in the workplace? Definitions vary, but I'm taking it to refer to a whole range of behaviours that the victim finds unacceptable, from minor, harmless arguments to at the opposite extreme physical violence. Much of this is covered by the term bullying, by which I mean one or more people behaving abusively or aggressively against another who is in a weaker position. Although all behaviour like this is a form of conflict, not all conflict can be described in these terms.",
+      "evidence": [
+        {
+          "start": 260,
+          "end": 268,
+          "quote": "bullying",
+          "questionIds": [
+            "c12-l2-q31"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 1590.68,
+      "endSeconds": 1628.24,
+      "text": "As with all human behaviour, there are numerous reasons for it, but often it's caused by someone who feels the need to show their superiority over someone else, in order to feel that they aren't at the lowest level in a hierarchy or a group of people. In some cases, one person simply dislikes the other, on the basis that the personality of one is in some way incompatible with that of the other person.",
+      "evidence": [
+        {
+          "start": 130,
+          "end": 141,
+          "quote": "superiority",
+          "questionIds": [
+            "c12-l2-q32"
+          ]
+        },
+        {
+          "start": 327,
+          "end": 338,
+          "quote": "personality",
+          "questionIds": [
+            "c12-l2-q33"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 1628.24,
+      "endSeconds": 1674.28,
+      "text": "A general habit of optimism in one person could make them intolerant of a colleague who's constantly pessimistic, not that that justifies treating them badly, of course. Some conflicts arise when people are more interested in promoting themselves and their team than in the company as a whole. These conflicts are called structural and could come about, For example, when a sales team believe they are the only people in the business who do any useful work and look down on behind the scenes administrators.",
+      "evidence": [
+        {
+          "start": 321,
+          "end": 331,
+          "quote": "structural",
+          "questionIds": [
+            "c12-l2-q34"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 1674.28,
+      "endSeconds": 1706.68,
+      "text": "Conflict obviously affects the individual's concerned. The situation is likely to be very stressful for victims, resulting in their absence from work, possibly for months. For the company, if no effort is made to deal with conflict, it can spiral out of control and even lead to the breakdown of the business.",
+      "evidence": [
+        {
+          "start": 132,
+          "end": 139,
+          "quote": "absence",
+          "questionIds": [
+            "c12-l2-q35"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 1706.68,
+      "endSeconds": 1741.48,
+      "text": "Some interesting work with chief executives, CEOs, has uncovered some of the reasons why may treat colleagues badly. Many CEOs combine two opposing characteristics. Confidence? That is the belief that they are capable of great achievements with a high level of anxiety, a fear of missing targets, whether set by themselves or by the directors of the company.",
+      "evidence": [
+        {
+          "start": 165,
+          "end": 175,
+          "quote": "Confidence",
+          "questionIds": [
+            "c12-l2-q36"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 1741.48,
+      "endSeconds": 1792.36,
+      "text": "This combination can make them respond badly to anyone who questions their decisions. In a high-pressure work environment such characteristics become problematic and it's particularly difficult to tackle the situation where colleagues, managers and board members are all trying to achieve their own own visions. When they can't agree on strategic issues and on where they see the business going there are real problems. For managers at lower levels within the organisation it might seem that an autocratic form of management where the chief executive gives orders",
+      "evidence": [
+        {
+          "start": 303,
+          "end": 310,
+          "quote": "visions",
+          "questionIds": [
+            "c12-l2-q37"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 1792.36,
+      "endSeconds": 1824.06,
+      "text": "And everyone else has to obey, would see more conflict than others. Interestingly though, a company with a more democratic business model can suffer more when uncertainty about who to report to leads to conflicting demands. Now I'll say a little about dealing with the type of conflict that has harmful effects.",
+      "evidence": [
+        {
+          "start": 112,
+          "end": 122,
+          "quote": "democratic",
+          "questionIds": [
+            "c12-l2-q38"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 1824.06,
+      "endSeconds": 1854.1,
+      "text": "Of course, the ideal is to prevent it arising in the first place. A good manager at any level will make efforts to earn the respect of the people they work with, particularly those who report to them. That will involve politeness in all communications and treating them as equals who happen to have a different role within the organisation.",
+      "evidence": [
+        {
+          "start": 124,
+          "end": 131,
+          "quote": "respect",
+          "questionIds": [
+            "c12-l2-q39"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 1854.1,
+      "endSeconds": 1905.26,
+      "text": "Sometimes of course conflict does occur and can get out of hand. In such cases the human resources department often gets involved. However, if one of the parties in a conflict sees human resources as simply a mouthpiece for the chief executive, then an external mediator might be able to help. By talking to both sides and trying to find the truth of what's been happening, they They can build a clear picture of the situation and give feedback that both sides will accept, precisely because they're independent.",
+      "evidence": [
+        {
+          "start": 262,
+          "end": 270,
+          "quote": "mediator",
+          "questionIds": [
+            "c12-l2-q40"
+          ]
+        }
+      ]
+    }
+  ]
+}

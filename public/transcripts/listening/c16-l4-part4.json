@@ -1,0 +1,166 @@
+{
+  "sectionId": "c16-l4-part4",
+  "title": "Part 4",
+  "audioSha256": "6213fbcddc51c9338c57a6ce1d58dde75c18646278294f6f28201a778d1eb1a3",
+  "audioUrl": "/audio/cambridge-ielts/16-test-4-part-4.mp3?v=6213fbcddc51",
+  "source": {
+    "label": "IvyGoo Listening recording"
+  },
+  "status": "audio-derived",
+  "turns": [
+    {
+      "startSeconds": 72.24,
+      "endSeconds": 112.42,
+      "text": "One of the most famous cases of extinction is that of a bird known as the dodo. In fact, there's even a saying in English, as dead as the dodo, used to refer to something which no longer exists. But for many centuries the dodo was alive and well, although it could only be found in one place, the island of Mauritius in the Indian Ocean. It was a very large bird, about one metre tall, and over the centuries it had lost the ability to fly, but it survived happily under the trees that covered the island.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 112.42,
+      "endSeconds": 145.12,
+      "text": "In the year 1507 the first Portuguese ships stopped at the island. The sailors were carrying spices back to Europe and found the island a convenient stopping place where they could stock up with food and water for the rest of the voyage, but they didn't settle on Mauritius. However, in 1638 the Dutch arrived and set up a colony there.",
+      "evidence": [
+        {
+          "start": 93,
+          "end": 99,
+          "quote": "spices",
+          "questionIds": [
+            "c16-l4-q31"
+          ]
+        },
+        {
+          "start": 323,
+          "end": 329,
+          "quote": "colony",
+          "questionIds": [
+            "c16-l4-q32"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 145.12,
+      "endSeconds": 171.66,
+      "text": "These first human inhabitants of the island found the Dodo birds a convenient source of meat, although not everyone liked the taste. It's hard to get an accurate description of what the Dodo actually looked like. We do have some written records from sailors and a few pictures, but we don't know how reliable these are.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 171.66,
+      "endSeconds": 203.58,
+      "text": "The best-known picture is a Dutch painting in which the bird appears to be extremely fat, but this may not be accurate. An Indian painting done at the same time shows a much thinner bird. No attempts were made to preserve the bodies of some of the birds. No complete specimen survives. In the early 17th century, four dried parts of a bird were known to exist.",
+      "evidence": [
+        {
+          "start": 85,
+          "end": 88,
+          "quote": "fat",
+          "questionIds": [
+            "c16-l4-q33"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 203.58,
+      "endSeconds": 246.24,
+      "text": "Of these, three have disappeared. So only one example of soft tissue from the dodo survives, a dodo head. have also been found, but there is only one complete skeleton in existence. This single dodo skeleton has recently been the subject of scientific research which suggests that many of the earlier beliefs about dodos may have been incorrect. For For example, early accounts of the birds mentioned how slow and clumsy it was.",
+      "evidence": [
+        {
+          "start": 100,
+          "end": 104,
+          "quote": "head",
+          "questionIds": [
+            "c16-l4-q34"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 246.24,
+      "endSeconds": 273.72,
+      "text": "But scientists now believe the birds' strong knee joints would have made it capable of movement which was not slow, but actually quite fast. In fact, one 17th century sailor wrote that he found the birds hard to catch. It's true that the Dodo's small wings wouldn't have allowed it to leave the ground.",
+      "evidence": [
+        {
+          "start": 87,
+          "end": 95,
+          "quote": "movement",
+          "questionIds": [
+            "c16-l4-q35"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 273.72,
+      "endSeconds": 304.36,
+      "text": "But the scientists suggest that these were probably employed for balance while going over uneven ground. Another group of scientists carried out analysis of the Dodo's skull. They found that the reports of the lack of intelligence of the Dodo were not borne out by their research, which suggested the bird's brain was not small but average in size.",
+      "evidence": [
+        {
+          "start": 65,
+          "end": 72,
+          "quote": "balance",
+          "questionIds": [
+            "c16-l4-q36"
+          ]
+        },
+        {
+          "start": 308,
+          "end": 313,
+          "quote": "brain",
+          "questionIds": [
+            "c16-l4-q37"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 304.36,
+      "endSeconds": 341.28,
+      "text": "In fact, in relation to its body size, it was similar to that of the pigeon, which is known to be a highly intelligent bird. The researchers also found that the structure of the bird's skull suggested that one sense which was particularly well developed was that of smell. So the dodo may also have been particularly good at locating ripe fruit and other food in the island's thick vegetation.",
+      "evidence": [
+        {
+          "start": 266,
+          "end": 271,
+          "quote": "smell",
+          "questionIds": [
+            "c16-l4-q38"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 341.28,
+      "endSeconds": 392.84,
+      "text": "So it looks as if the dodo was better able to survive and defend itself than was originally believed. Yet, less than 200 years after Europeans first arrived on the island, they had become extinct. So what was the reason for this? For a long time it was believed that the dodos were hunted to extinction. But scientists now believe the situation was more complicated than this. Another factor may have been the new species brought to the island by the sailors. These included dogs, which would have been a threat to the Dodos, and also monkeys, which ate the fruit that was the main part of the Dodos diet. These",
+      "evidence": []
+    },
+    {
+      "startSeconds": 392.84,
+      "endSeconds": 431.9,
+      "text": "Were brought to the island deliberately, but the ships also brought another type of creature, rats, which came to land from the ships and rapidly overran the island. These upset the ecology of the island, not just the dodos, but other species too. However, they were a particular danger to the dodos because they consumed their eggs. And since each dodo only laid one at a time, this probably had a devastating effect on populations.",
+      "evidence": [
+        {
+          "start": 94,
+          "end": 98,
+          "quote": "rats",
+          "questionIds": [
+            "c16-l4-q39"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 431.9,
+      "endSeconds": 473.12,
+      "text": "However, we now think that probably the main cause of the birds' extinction was not the introduction of non-native species, but the introduction of agriculture. This meant that the forest that had once covered all the island and that had provided a perfect home for the dodo was cut down so that crops such as sugar could be grown. So although the dodo had survived for thousands of years, suddenly it was gone.",
+      "evidence": [
+        {
+          "start": 181,
+          "end": 187,
+          "quote": "forest",
+          "questionIds": [
+            "c16-l4-q40"
+          ]
+        }
+      ]
+    }
+  ]
+}

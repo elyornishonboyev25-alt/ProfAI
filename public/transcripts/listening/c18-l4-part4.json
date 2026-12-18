@@ -1,0 +1,148 @@
+{
+  "sectionId": "c18-l4-part4",
+  "title": "Part 4",
+  "audioSha256": "f5f5f91b3ed3b542207f2c0516afa73f3757b29dd424292e4c3633a571daef2e",
+  "audioUrl": "/audio/cambridge-ielts/18-test-4-part-4.mp3?v=f5f5f91b3ed3",
+  "source": {
+    "label": "IvyGoo Listening recording"
+  },
+  "status": "audio-derived",
+  "turns": [
+    {
+      "startSeconds": 72.56,
+      "endSeconds": 123.36,
+      "text": "The person I've chosen to talk about is the French writer Victor Hugo. Many people have heard of him because his novel Les Misérables, which he wrote in 1862, is famous around the world. It became a stage musical in the 1980s and a film version was also released in 2012. So some of us, I'm sure, have a pretty general idea of the plot, but we know much less about the author. Today I'm going to provide a little more insight into this talented man and I'm going to talk particularly about the home he had on the island of Guernsey in British Channel Islands. But first, his early career. As I've said, he was a writer. He",
+      "evidence": [
+        {
+          "start": 331,
+          "end": 335,
+          "quote": "plot",
+          "questionIds": [
+            "c18-l4-q31"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 123.36,
+      "endSeconds": 171.96,
+      "text": "Was at the height of his career in Paris and he was very highly regarded by his colleagues. As far as literature was concerned, he was the leading figure of the romantic movement. However, as well as being a literary genius, he also gave many speeches about issues like the level of poverty in his society. He felt very strongly about this and about other areas where change was needed, like education. This kind of outspoken criticism was not well liked by the rulers of France, and eventually the emperor, Napoleon III, told Victor Hugo to leave Paris and not return. In other words, he sent him into exile.",
+      "evidence": [
+        {
+          "start": 283,
+          "end": 290,
+          "quote": "poverty",
+          "questionIds": [
+            "c18-l4-q32"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 171.96,
+      "endSeconds": 214.76,
+      "text": "So, Victor Hugo was forced to reside in other parts of Europe. Guernsey was actually his third place of exile and he landed there in 1855. He produced a lot while on Guernsey, including Les Misérables, and to do this he had to spend a great deal of time in the home that he had there. This was a property that he bought using the money he'd made in France from the publication of a collection of his poetry. It was the only property he ever owned and he was very proud of it.",
+      "evidence": [
+        {
+          "start": 55,
+          "end": 61,
+          "quote": "Europe",
+          "questionIds": [
+            "c18-l4-q33"
+          ]
+        },
+        {
+          "start": 400,
+          "end": 406,
+          "quote": "poetry",
+          "questionIds": [
+            "c18-l4-q34"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 214.76,
+      "endSeconds": 266.44,
+      "text": "The property Victor Hugo bought on Guernsey was a large five-story house in the capital town of St. Peterport, and he lived there for fifteen years, returning to France in 1870 when Napoleon's empire collapsed. He decorated and furnished each level or floor of the house in unique and wonderful ways, and many people considered the inside of the house to be a work of art. Today it's a museum that attracts 200,000 visitors a year. He lived in the house with his family and portraits of its members still hang in rooms on the ground floor, along with drawings that he did during his travels that he felt were important to him.",
+      "evidence": [
+        {
+          "start": 551,
+          "end": 559,
+          "quote": "drawings",
+          "questionIds": [
+            "c18-l4-q35"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 266.44,
+      "endSeconds": 290.18,
+      "text": "In other ground floor rooms, there are huge tapestries that he would have designed and loved. The walls are covered in dark wood panelling that Victor Hugo created himself using wooden furniture that he bought in the market. The items were relatively inexpensive, and he used them to create intricate carvings.",
+      "evidence": [
+        {
+          "start": 185,
+          "end": 194,
+          "quote": "furniture",
+          "questionIds": [
+            "c18-l4-q36"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 290.18,
+      "endSeconds": 327.54,
+      "text": "Gave an atmosphere on the lower level that was shadowy and rather solemn. On the next level of the house there are two impressive lounges where he entertained his guests. One lounge has entirely red furnishings, such as sofas and wall coverings, and the other blue. There's a strong Chinese influence in these areas in things like the wallpaper pattern and the lamps, which he would have made himself by copying original versions.",
+      "evidence": [
+        {
+          "start": 361,
+          "end": 366,
+          "quote": "lamps",
+          "questionIds": [
+            "c18-l4-q37"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 327.54,
+      "endSeconds": 377.18,
+      "text": "His library, where he left many of his favourite books, forms the hallway to the third floor, and was a comfortable area where he could relax and enjoy his afternoons. And then, at the very top of the house, there's a room called the Lookout. Called that because it looks out over the harbour. In contrast to the rather dark lower levels, it's full of light and was like a glass office where he would write until lunchtime, often at his desk. So, Victor Hugo was a man of many talents, but he was also true to his values. While living in his house on Guernsey, he entertained many other famous writers, but he also invited",
+      "evidence": [
+        {
+          "start": 285,
+          "end": 292,
+          "quote": "harbour",
+          "questionIds": [
+            "c18-l4-q38"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 377.18,
+      "endSeconds": 414.5,
+      "text": "A large group of local children from the deprived areas of the island to dinner once a week. What's more, he served them their food, which was an extraordinary gesture for the time period. In 1927 the house was owned by his relatives, and they decided to donate it to the city of Paris. It has since been restored using photographs from the period and, as I mentioned earlier, is now a museum that is open to the public.",
+      "evidence": [
+        {
+          "start": 23,
+          "end": 31,
+          "quote": "children",
+          "questionIds": [
+            "c18-l4-q39"
+          ]
+        },
+        {
+          "start": 224,
+          "end": 233,
+          "quote": "relatives",
+          "questionIds": [
+            "c18-l4-q40"
+          ]
+        }
+      ]
+    }
+  ]
+}

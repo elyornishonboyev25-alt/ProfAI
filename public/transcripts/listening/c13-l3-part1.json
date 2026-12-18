@@ -1,0 +1,131 @@
+{
+  "sectionId": "c13-l3-part1",
+  "title": "Part 1",
+  "audioSha256": "b0ff9209eca114f0ceb1329797ac9abe173b99912c65410c780491060cebf13f",
+  "audioUrl": "/audio/cambridge-ielts/13-test-3-part-1.mp3?v=b0ff9209eca1",
+  "source": {
+    "label": "IvyGoo Listening recording"
+  },
+  "status": "audio-derived",
+  "turns": [
+    {
+      "startSeconds": 177.9,
+      "endSeconds": 210.02,
+      "text": "Hello, Linda speaking. Oh, Hi Linda. This is Matt Brooks. Alex White gave me your number. He said you'd be able to give me some advice about moving to Banford. Yes! Alex did mention you. How can I help? Well, first of all, which area to live in? Well, I live in Dalton, which is a really nice suburb.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 210.02,
+      "endSeconds": 240.74,
+      "text": "Not too expensive and there's a nice park. Sounds good. Do you know how much it would be to rent a two-bedroom flat there? Yeah, you should be able to get something reasonable for £850 per month. That's what people typically pay. You certainly wouldn't want to pay more than £900. That doesn't include bills or anything.",
+      "evidence": [
+        {
+          "start": 181,
+          "end": 184,
+          "quote": "850",
+          "questionIds": [
+            "c13-l3-q1"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 240.74,
+      "endSeconds": 270.9,
+      "text": "No, that sounds all right. I'll definitely have a look there. Are the transport links easy from where you live? Well, I'm very lucky. I work in the city centre, so I don't have to use public transport. I go by bike. Oh, I wish I could do that. Is it safe to cycle around the city? Yes, it's fine. And it keeps me fit.",
+      "evidence": [
+        {
+          "start": 210,
+          "end": 214,
+          "quote": "bike",
+          "questionIds": [
+            "c13-l3-q2"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 270.9,
+      "endSeconds": 305.3,
+      "text": "Anyway, driving to work in the city centre would be a nightmare, because there's hardly any parking. And the traffic during the rush hour can be bad. I'd be working from home, but I'd have to go to London one or two days a week. Oh, that's perfect. Getting to London is no problem. There's a fast train every 30 minutes, which only takes 45 minutes.",
+      "evidence": [
+        {
+          "start": 92,
+          "end": 99,
+          "quote": "parking",
+          "questionIds": [
+            "c13-l3-q3"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 305.3,
+      "endSeconds": 336.54,
+      "text": "That's good. Yeah, the train service isn't bad during the week and they run quite late at night. It's weak-hens that are a problem. They're always doing engineering work and you have to take a bus to HADAM and pick up the train there, which is really slow. But other than that, Banford's a great place to live.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 336.54,
+      "endSeconds": 341.74,
+      "text": "I've never been happier.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 347.02,
+      "endSeconds": 373.06,
+      "text": "To 10.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 380.06,
+      "endSeconds": 410.62,
+      "text": "There are some nice restaurants in the city centre and a brand new cinema which has only been open a couple of months. There's a good art centre too. Sounds like Banford's got it all. Yes, we're really lucky. There are lots of really good aspects to living here. The schools are good and the hospital here is one of the best in the country.",
+      "evidence": [
+        {
+          "start": 67,
+          "end": 73,
+          "quote": "cinema",
+          "questionIds": [
+            "c13-l3-q6"
+          ]
+        },
+        {
+          "start": 292,
+          "end": 300,
+          "quote": "hospital",
+          "questionIds": [
+            "c13-l3-q7"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 410.62,
+      "endSeconds": 440.72,
+      "text": "Everyone I know who's been there has had a positive experience. Oh, I can give you the name of my dentist too in Bridge Street, if you're interested. I've been going to him for years and I've never had any problems. Oh, okay, thanks. I'll find his number and send it to you. Thanks. That would be really helpful.",
+      "evidence": [
+        {
+          "start": 98,
+          "end": 105,
+          "quote": "dentist",
+          "questionIds": [
+            "c13-l3-q8"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 440.72,
+      "endSeconds": 469.22,
+      "text": "Are you planning to visit Banford soon? Yes. My wife and I are both coming next week. We want to make some appointments with a state agents. I could meet you if you like and show you around. Are you sure? We'd really appreciate that. Either Tuesday or Thursday is good for me, after 5.30. Thursday's preferable.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 469.22,
+      "endSeconds": 502.22,
+      "text": "Tuesday I need to get home before 6pm. Okay. Great. Let me know which train you're catching, and I'll meet you in the cafe outside. You can't miss it. It's opposite the station and next to the museum. Brilliant. I'll text you next week then. Thanks so much for all the advice. No problem. I'll see you next week.",
+      "evidence": []
+    }
+  ]
+}

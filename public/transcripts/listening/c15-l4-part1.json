@@ -1,0 +1,165 @@
+{
+  "sectionId": "c15-l4-part1",
+  "title": "Part 1",
+  "audioSha256": "f642a3c5d697fa4026450737d04e3c972d337c4989f53bd96dfd56f777572cac",
+  "audioUrl": "/audio/cambridge-ielts/15-test-4-part-1.mp3?v=f642a3c5d697",
+  "source": {
+    "label": "IvyGoo Listening recording"
+  },
+  "status": "audio-derived",
+  "turns": [
+    {
+      "startSeconds": 93.0,
+      "endSeconds": 120.84,
+      "text": "Hello. Do you mind if I ask you some questions about your journey today? We're doing a customer satisfaction survey. Yes, OK. I've got about ten minutes before my train home leaves. I'm on a day trip. Great. Thank you. So first of all could you tell me your name? It's Sophie Bird. Thank you. And would you mind telling me what you do? I'm a journalist.",
+      "evidence": [
+        {
+          "start": 342,
+          "end": 352,
+          "quote": "journalist",
+          "questionIds": [
+            "c15-l4-q1"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 120.84,
+      "endSeconds": 159.24,
+      "text": "Oh really? That must be interesting. Yes it is. So was the reason for your visit here to day work? Actually it's my day off. I came here to do some shopping. Oh right. But I do sometimes come here for work. Okay, now I'd like to ask some questions about your journey today if that's okay. Yes, no problem. Right, so can you tell me which station you're travelling back to? Storm first, where I live. Can I just check the spelling? S-T-A-U-N-F-I-R-T-H.",
+      "evidence": [
+        {
+          "start": 148,
+          "end": 156,
+          "quote": "shopping",
+          "questionIds": [
+            "c15-l4-q2"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 159.24,
+      "endSeconds": 183.96,
+      "text": "Right? And you travelled from there this morning? Yes. Okay, good. Next can I ask what kind of ticket you bought? I assume it wasn't a season ticket as you don't travel every day. That's right, no I just got a normal return ticket. I don't have a rail card so I didn't get any discount. I keep meaning to get one because it's a lot cheaper.",
+      "evidence": [
+        {
+          "start": 217,
+          "end": 223,
+          "quote": "return",
+          "questionIds": [
+            "c15-l4-q4"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 183.96,
+      "endSeconds": 206.28,
+      "text": "Yes, you'd have saved 20% on your ticket today. Oh. So you paid the full price for your ticket? I paid £23.70. OK. Do you think that's good value for money? Not really. I think it's too much for a journey that only takes 45 minutes. Yes, that's one of the main complaints we get. So you didn't buy your ticket in advance?",
+      "evidence": [
+        {
+          "start": 104,
+          "end": 109,
+          "quote": "23.70",
+          "questionIds": [
+            "c15-l4-q5"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 206.28,
+      "endSeconds": 229.6,
+      "text": "No. I know it's cheaper if you buy a week in advance, but I didn't know I was coming then. I know you can't always plan ahead so did you buy it this morning? No it was yesterday. Right and do you usually buy your tickets at the station? Well I do usually but the ticket office closes early and I hate using ticket machines.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 229.9,
+      "endSeconds": 244.2,
+      "text": "I think ticket offices should be open for longer hours. There's always a queue for the machines and they're off and out of order. Mmm a lot of customers are seeing the same thing. So to answer your question, I got an e-ticket online.",
+      "evidence": [
+        {
+          "start": 226,
+          "end": 232,
+          "quote": "online",
+          "questionIds": [
+            "c15-l4-q6"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 277.2,
+      "endSeconds": 301.68,
+      "text": "Okay, thank you. Now I'd like to ask you about your satisfaction with your journey. So what would you say you were most satisfied with today? Well, I like the Wi-Fi on the train. It's improved a lot. It makes it easier for me to work if I want to. That's the first time today anyone's mentioned that.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 301.68,
+      "endSeconds": 326.52,
+      "text": "It's good to get some positive feedback on that. And is there anything you weren't satisfied with? Well, normally the trains run on time and pretty reliable, but today there was a delay. The train was about 15 minutes behind schedule. Okay, I'll put that down. Now I'd also like to ask about the facilities at this station.",
+      "evidence": [
+        {
+          "start": 180,
+          "end": 185,
+          "quote": "delay",
+          "questionIds": [
+            "c15-l4-q7"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 326.52,
+      "endSeconds": 348.52,
+      "text": "You've probably noticed that the whole station's been upgraded. What are you most satisfied with? Erm, I think the best thing is that they've improved the amount of information about train times etc that's given to passengers. It's much clearer. Before there was only one board and I couldn't always see it properly which was frustrating.",
+      "evidence": [
+        {
+          "start": 165,
+          "end": 176,
+          "quote": "information",
+          "questionIds": [
+            "c15-l4-q8"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 348.52,
+      "endSeconds": 371.6,
+      "text": "That's good. And is there anything you're not satisfied with? Let's see. I think things have generally improved a lot. The trains are much more modern and I like the new cafe. But one thing is that there aren't enough places to sit down, especially on the platforms. Okay, so I'll put seating down shall I?",
+      "evidence": [
+        {
+          "start": 256,
+          "end": 265,
+          "quote": "platforms",
+          "questionIds": [
+            "c15-l4-q9"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 371.6,
+      "endSeconds": 395.72,
+      "text": "As the thing you're least satisfied with? Yes, okay. Can I ask your opinion about some of the other facilities? like feedback on whether people are satisfied, dissatisfied or neither satisfied nor dissatisfied. Okay. What about the parking at the station? Well, to be honest, I don't really have an opinion as I never use it.",
+      "evidence": [
+        {
+          "start": 232,
+          "end": 239,
+          "quote": "parking",
+          "questionIds": [
+            "c15-l4-q10"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 395.72,
+      "endSeconds": 407.16,
+      "text": "So neither satisfied nor dissatisfied for that then. Yes, I suppose so. Okay, and what about these?",
+      "evidence": []
+    }
+  ]
+}

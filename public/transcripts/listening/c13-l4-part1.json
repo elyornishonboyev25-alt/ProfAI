@@ -1,0 +1,170 @@
+{
+  "sectionId": "c13-l4-part1",
+  "title": "Part 1",
+  "audioSha256": "04e7b7a9c1810c10f67efe877b6f77ab7156a5646bff94a862c48fae9196a0ea",
+  "audioUrl": "/audio/cambridge-ielts/13-test-4-part-1.mp3?v=04e7b7a9c181",
+  "source": {
+    "label": "IvyGoo Listening recording"
+  },
+  "status": "audio-derived",
+  "turns": [
+    {
+      "startSeconds": 0.0,
+      "endSeconds": 36.36,
+      "text": "Test 4. You will hear a number of different recordings and you will have to answer questions on what you hear. There will be time for you to read the instructions and questions and you will have a chance to check your work. All the recordings will be played once only. The test is in four sections. At the end of the test, you will be given 10 minutes to transfer your answers to an answer sheet.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 44.16,
+      "endSeconds": 62.28,
+      "text": "Section 1. You will hear a phone conversation between Alex, an employee at a company called JPNW, Martha who wants to work as a trainee at the company. First, you have some time to look at questions 1 to 7.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 83.24,
+      "endSeconds": 126.28,
+      "text": "You will see that there is an example that has been done for you. On this occasion only, the conversation relating to this will be played first. Hi, Alex. It's Martha Kline's here. James White gave me your number. I hope you don't mind me calling you. Of course not. How are you, Martha? Good thanks. I'm ringing because I need a bit of advice.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 126.28,
+      "endSeconds": 163.44,
+      "text": "Oh yeah, what about? The training you did at JPNW a few years ago. I'm applying for the same thing. Oh right, yes, I did mine in 2014. Best thing I ever did, I'm still working there. Alex did his training in 2014. So 2014 has been written in the space. Now we shall begin. You should answer the questions as you listen because you will not hear the recording a second time.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 163.44,
+      "endSeconds": 193.24,
+      "text": "Carefully and answer questions one to seven. Hi Alex! It's Martha Kynes here. James White gave me your number. I hope you don't mind me calling you. Of course not. How are you Martha? Good thanks. I'm ringing because I need a bit of advice. Oh yeah, what about? The training you did at JPNW a few years ago. I'm applying for the same thing.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 193.24,
+      "endSeconds": 214.88,
+      "text": "Oh right, yes, I did mine in 2014. Best thing I ever did, I'm still working there. Really? What are you doing? Well now I work in the customer services department, but I did my initial training in finance. I stayed there for the first two years and then moved to where I am now. That's the same department I'm applying for.",
+      "evidence": [
+        {
+          "start": 197,
+          "end": 204,
+          "quote": "finance",
+          "questionIds": [
+            "c13-l4-q1"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 214.88,
+      "endSeconds": 233.64,
+      "text": "Did you enjoy it? I was pretty nervous to begin with. I didn't do well in my exams at school and I was really worried because I failed maths. But it didn't actually matter because I did lots of courses on the job. Did you get a diploma at the end of your trainee period? I'm hoping to do the one in business skills.",
+      "evidence": [
+        {
+          "start": 299,
+          "end": 307,
+          "quote": "business",
+          "questionIds": [
+            "c13-l4-q3"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 233.64,
+      "endSeconds": 257.72,
+      "text": "Yes, that sounds good. I took the one on IT skills, but I wish I'd done that one instead. Okay, that's good to know. Erm, what about the other trainees? How did you get on with them? There were about 20 of us who started at the same time, And we were all around the same age. I was 18 and there was only one person younger than me who was 17.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 257.72,
+      "endSeconds": 281.44,
+      "text": "The rest were between 18 and 20. I made some good friends. I've had lots of good things about the training at JP and W. It seems like there are a lot of opportunities there. Yeah, definitely. Because of its size you can work in loads of different areas within the organisation. What about pay? I know you get a lower minimum wage than regular employees.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 281.44,
+      "endSeconds": 301.96,
+      "text": "That's right, which isn't great. But you get the same number of days holidays everyone else. And the pay goes up massively if they offer you a job at the end of the training period. Yeah, but I'm not doing it for the money. It's the experience I think will be really useful. Everyone says by the end of the year you gained so much confidence.",
+      "evidence": [
+        {
+          "start": 69,
+          "end": 77,
+          "quote": "holidays",
+          "questionIds": [
+            "c13-l4-q5"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 301.96,
+      "endSeconds": 321.28,
+      "text": "You're right, that's the most useful part about it. There's a lot of variety too. You're given lots of different things to do. I enjoyed it all. I didn't even mind the studying. Do you have to spend any time in college? Yes, one day each month. So you get lots of support from both your tutor and your manager.",
+      "evidence": [
+        {
+          "start": 211,
+          "end": 218,
+          "quote": "college",
+          "questionIds": [
+            "c13-l4-q6"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 321.28,
+      "endSeconds": 331.28,
+      "text": "Hmm, that's good. And the company is easy to get to, isn't it? Yes, it's very close to the train station. So the locations are real advantage.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 339.4,
+      "endSeconds": 355.92,
+      "text": "8 to 10.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 362.92,
+      "endSeconds": 385.72,
+      "text": "Have you got a date for your interview yet? Yes, it's on the 23rd of this month. So long as you're well prepared there's nothing to worry about. Everyone's very friendly. I am not sure what I should wear. What do you think? Nothing too casual like jeans for example. If you've got a nice jacket wear that with a skirt or trousers.",
+      "evidence": [
+        {
+          "start": 248,
+          "end": 253,
+          "quote": "jeans",
+          "questionIds": [
+            "c13-l4-q8"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 385.72,
+      "endSeconds": 410.28,
+      "text": "Okay, thanks. Any other tips? Um, well, I know it's really obvious, but arrive in plenty of time. They hate people who are late. So make sure you know exactly where you have to get to. And one other useful piece of advice my manager told me before I had the interview for this job is to smile. Even if you feel terrified, it makes people respond better to you.",
+      "evidence": [
+        {
+          "start": 123,
+          "end": 127,
+          "quote": "late",
+          "questionIds": [
+            "c13-l4-q9"
+          ]
+        },
+        {
+          "start": 287,
+          "end": 292,
+          "quote": "smile",
+          "questionIds": [
+            "c13-l4-q10"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 410.28,
+      "endSeconds": 419.24,
+      "text": "I'll have to practice doing that in the mirror. Yeah, well good luck. Let me know if you need any more information. Thanks very much.",
+      "evidence": []
+    }
+  ]
+}

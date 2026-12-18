@@ -1,0 +1,156 @@
+{
+  "sectionId": "lt28-part3",
+  "title": "Four-Wheel Drive Vehicles",
+  "audioSha256": "bb3ebdab3a01bd5f16a83b4cc76af191d840109dc45ecf914ce279d751310e28",
+  "audioUrl": "/audio/ielts-listening/test28-part3.mp3",
+  "source": {
+    "label": "IvyGoo Listening recording"
+  },
+  "status": "audio-derived",
+  "turns": [
+    {
+      "startSeconds": 50.0,
+      "endSeconds": 76.2,
+      "text": "Hello guys. How have you been getting on with your research on 4 wheel drive vehicles? Fine, and we've been working hard on that to collect relevant data. Shall we discuss what we've each found together? Yes, and then we can think about how we will put our data together. As you see, we have to do a presentation in next week's marketing seminar.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 76.2,
+      "endSeconds": 107.08,
+      "text": "Okay. Yeah, sure. I think first we should talk about the purposes for which these cars were originally designed. Oh, I found some data on that here. Well, four-wheel drives or sports utility vehicles, as they're officially known, SEVs for short were actually first designed for off-road use by those who need to get to the areas with white distance. But the interesting thing is that at present, they are also frequently used by people who live in cities.",
+      "evidence": [
+        {
+          "start": 448,
+          "end": 454,
+          "quote": "cities",
+          "questionIds": [
+            "lt28-q21"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 107.08,
+      "endSeconds": 137.08,
+      "text": "That's right. From this, we can see how they make use of them differently than in the second part. Let's talk about the advantages, shall we? Yeah, let me look at here. Okay, first, they're generally used for commercial reasons, right? Yes, that's the same with what I've found. Okay, what else? Well, another advantage from my notes is that the power of the engine is increased.",
+      "evidence": [
+        {
+          "start": 209,
+          "end": 219,
+          "quote": "commercial",
+          "questionIds": [
+            "lt28-q22"
+          ]
+        },
+        {
+          "start": 359,
+          "end": 365,
+          "quote": "engine",
+          "questionIds": [
+            "lt28-q23"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 137.08,
+      "endSeconds": 163.48,
+      "text": "Yes, I think that's a big benefit. In addition, I've got one more point here. SUVs are heavier, so they're suitable for towing larger loads. So that's why SUVs have become so popular in the market then. Oh, that's part of it. But they've gained popularity now for rather different reasons. For example, relevant research shows that people buy them for business mainly because of the image they present.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 163.48,
+      "endSeconds": 190.12,
+      "text": "And nowadays, many moms like to drive their kids to school in SUVs because they think that they're safe, So that's another reason. And then I think a larger seating capacity is also a factor. You know, we can get about seven people into an SUV, while in an ordinary car there are only five seats. Yeah, and I think that's why families with two or more children like to buy SUVs.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 190.12,
+      "endSeconds": 201.52,
+      "text": "Right, and another thing I found from my research is that drivers tend to buy SUVs with higher seats, which means they can get a better view of the traffic ahead. Yeah, so these are all the reasons.",
+      "evidence": [
+        {
+          "start": 88,
+          "end": 100,
+          "quote": "higher seats",
+          "questionIds": [
+            "lt28-q25"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 228.72,
+      "endSeconds": 266.2,
+      "text": "Now, listen and answer questions 26 to 30. But I think some of these reasons just don't work. For example, to some extent, SUVs are safe. But if we look at them in a collision, they can do terrible damage to a small car. I think it's just a misconception. Hmm, I agree with you. So next, shall we discuss the disadvantages of SCVs?",
+      "evidence": []
+    },
+    {
+      "startSeconds": 266.2,
+      "endSeconds": 292.8,
+      "text": "Okay, so firstly, from what we've just considered, we can see that SUVs are harmful in central areas and the damage they cause is highly related to their weight, right? Yes, and I've also got something about their chassis. The body work on SCVs is stiffer, so it doesn't crumple to absorb impact in an accent the way it does in smaller cars.",
+      "evidence": [
+        {
+          "start": 76,
+          "end": 83,
+          "quote": "harmful",
+          "questionIds": [
+            "lt28-q26"
+          ]
+        },
+        {
+          "start": 154,
+          "end": 160,
+          "quote": "weight",
+          "questionIds": [
+            "lt28-q27"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 292.8,
+      "endSeconds": 315.52,
+      "text": "Hmmm. Moreover, as SCVs have a high center of gravity, it's more likely for them to roll over the ordinary cars. That's another disadvantage from my research. Good. So, these are all the disadvantages. How about the last part? Well, maybe we could end up with a few ideas on how to limit the use of these SCVs.",
+      "evidence": [
+        {
+          "start": 84,
+          "end": 93,
+          "quote": "roll over",
+          "questionIds": [
+            "lt28-q28"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 315.52,
+      "endSeconds": 338.48,
+      "text": "Okay, for one thing, I think we should restrict them to people like farmers, to whom SUVs are used very frequently. Hmm, that's a good idea, but it might be difficult to enforce, and I think companies could also increase the insurance paid by SCV drivers, as we know it will cause more damage when there is an accident.",
+      "evidence": [
+        {
+          "start": 68,
+          "end": 75,
+          "quote": "farmers",
+          "questionIds": [
+            "lt28-q29"
+          ]
+        },
+        {
+          "start": 225,
+          "end": 234,
+          "quote": "insurance",
+          "questionIds": [
+            "lt28-q30"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 338.48,
+      "endSeconds": 350.48,
+      "text": "Hmm, that's a good idea too. I think we've got this very useful information together. Next, I'll write up these notes onto the slides so that everyone can see them when we give the presentation in the seminar. Good idea!",
+      "evidence": []
+    }
+  ]
+}

@@ -1,0 +1,137 @@
+{
+  "sectionId": "c15-l3-part4",
+  "title": "Part 4",
+  "audioSha256": "fe926b864a5de53c6d491775a9a25b3e11d5b7961a9f015bab92f9951e82dda8",
+  "audioUrl": "/audio/cambridge-ielts/15-test-3-part-4.mp3?v=fe926b864a5d",
+  "source": {
+    "label": "IvyGoo Listening recording"
+  },
+  "status": "audio-derived",
+  "turns": [
+    {
+      "startSeconds": 71.12,
+      "endSeconds": 101.72,
+      "text": "Nowadays we use different products for personal cleanliness, laundry, dishwashing and household cleaning but this is very much a 20th century development. The origins of cleanliness date back to prehistoric times. Since water is essential for life, the earliest people lived near water and knew something about its cleansing properties, at least that it rinsed mud off their hands.",
+      "evidence": [
+        {
+          "start": 361,
+          "end": 364,
+          "quote": "mud",
+          "questionIds": [
+            "c15-l3-q31"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 101.72,
+      "endSeconds": 127.84,
+      "text": "During the excavation of ancient Babylon, evidence was found that soap-making was known as earliest 2,800 BC. Archaeologists discovered cylinders made of clay, with inscriptions on them saying that fats were boiled with ashes. This is a method of making soap, though there's no reference to the purpose of this material.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 127.84,
+      "endSeconds": 179.08,
+      "text": "The early Greeks bathed for aesthetic reasons and apparently didn't use soap. Instead, they cleaned their bodies with blocks of sand, at pumice and ashes. Then anointed themselves with oil and scraped off the oil and dirt with a metal instrument known as a stridgel. They also used oil mixed with ashes. Clothes were washed without soap in streams. The ancient Germans and Gauls are also credited with discovering how to make a substance called soap made of melted animal fat and ashes. They used this mixture to tint their hair red. Soap got its name, according to an ancient Roman legend, from Mount Sappho,",
+      "evidence": [
+        {
+          "start": 229,
+          "end": 234,
+          "quote": "metal",
+          "questionIds": [
+            "c15-l3-q33"
+          ]
+        },
+        {
+          "start": 524,
+          "end": 528,
+          "quote": "hair",
+          "questionIds": [
+            "c15-l3-q34"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 179.08,
+      "endSeconds": 228.78,
+      "text": "Where animals were sacrificed, leaving deposits of animal fat. Rain washed these deposits, along with wood ashes, down into the clay soil along the river-tiber. Women found that this mixture greatly reduced the effort required to wash their clothes. Roman civilization advanced, so did bathing. The first of the famous Roman baths supplied with water from their aqueducts was built around 312 B.C. The baths were luxurious, and bathing became very popular. And by the 2nd century A.D., the Greek physician in Galen recommended soap for both medicinal and cleansing purposes.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 232.62,
+      "endSeconds": 258.94,
+      "text": "After the fall of Rome in 467 AD and the resulting decline in bathing habits, much of Europe felt the impact of filth on public health. This lack of personal cleanliness and related sanitary living conditions were major factors in the outbreaks of disease in the Middle Ages, and especially the Black Death of the 14th century.",
+      "evidence": [
+        {
+          "start": 248,
+          "end": 255,
+          "quote": "disease",
+          "questionIds": [
+            "c15-l3-q36"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 258.94,
+      "endSeconds": 285.86,
+      "text": "Nevertheless, soap-making became an established craft in Europe, and associations of soap-makers guarded their trade secrets closely. Vegetable and animal oils were used with ashes of plants, along with perfume, apparently for the first time. Gradually, more varieties of soap became available for shaving and shampooing, as well as bathing and laundering.",
+      "evidence": [
+        {
+          "start": 203,
+          "end": 210,
+          "quote": "perfume",
+          "questionIds": [
+            "c15-l3-q37"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 285.86,
+      "endSeconds": 316.44,
+      "text": "A major step toward large-scale commercial soap-making occurred in 1791, when a French chemist, Nicolas Le Blanc, patented a process for turning salt into soda ash or sodium carbonate. soda ash is the alkali obtained from ashes that combines with fat to form soap. The Leblanc process yielded quantities of good quality inexpensive soda ash.",
+      "evidence": [
+        {
+          "start": 145,
+          "end": 149,
+          "quote": "salt",
+          "questionIds": [
+            "c15-l3-q38"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 316.44,
+      "endSeconds": 361.58,
+      "text": "Modern soap-making was born some twenty years later, in the early nineteenth century, with the discovery by Michel Eugène Chevroil, another French chemist, of the chemical nature and relationship of fats, glycerine and fatty acids. His studies established the bases for both fat and soap chemistry and soap making became a science. Further developments during the 19th century made it easier and cheaper to manufacture soap. Until the 19th century soap was regarded as a luxury item and was heavily taxed in several countries. As it became more readily available, it became an everyday necessity, a development that",
+      "evidence": [
+        {
+          "start": 323,
+          "end": 330,
+          "quote": "science",
+          "questionIds": [
+            "c15-l3-q39"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 361.58,
+      "endSeconds": 393.86,
+      "text": "Was reinforced when the high tax was removed. Soap was then something ordinary people could afford, and cleanliness standards improved. With this widespread use came the development of milder soaps for bathing and soaps for use in the washing machines that were available to consumers by the turn of the twentieth century.",
+      "evidence": [
+        {
+          "start": 29,
+          "end": 32,
+          "quote": "tax",
+          "questionIds": [
+            "c15-l3-q40"
+          ]
+        }
+      ]
+    }
+  ]
+}

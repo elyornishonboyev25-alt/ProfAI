@@ -1,0 +1,151 @@
+{
+  "sectionId": "c21-l1-part1",
+  "title": "Part 1",
+  "audioSha256": "e0e3025d15712b39278e522b98bdcfb0491795b56810e4435877d0dacb8d097a",
+  "audioUrl": "/audio/cambridge-ielts/21-test-1-part-1.mp3?v=e0e3025d1571",
+  "source": {
+    "label": "IvyGoo Listening recording"
+  },
+  "status": "audio-derived",
+  "turns": [
+    {
+      "startSeconds": 117.58,
+      "endSeconds": 143.22,
+      "text": "Hello Oyster Bay Sailing Club, how can I help you? Oh hi, I'd like to find out about sailing courses for beginners. No problem, is it for yourself? Yes, I had a look online but I'm not sure which course would be best. Okay, well you might be interested in our Taster days. So these are for people who've never sailed before.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 143.22,
+      "endSeconds": 168.86,
+      "text": "It's basically an introduction to sailing to find out whether you enjoy it and want to carry on with it. And how much is that? It's £120 for the day, but it's reduced to £110 each if there are two of you. No, it would just be me. Oh, that's fine. You'd be in a small group, usually about 8 people, but no more than 10.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 168.86,
+      "endSeconds": 203.9,
+      "text": "And everyone's always very friendly. Uh huh. And are there any other suitable courses? The other option is the Level 1 course. These are two-day weekend courses and we run those all year round. Okay. And what do you learn on that course? This is a mix of theory and practical skills. So you learn about things like the weather, which is obviously really important, and also the tides, as well as learning basic sailing skills.",
+      "evidence": [
+        {
+          "start": 319,
+          "end": 326,
+          "quote": "weather",
+          "questionIds": [
+            "c21-l1-q2"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 203.9,
+      "endSeconds": 232.46,
+      "text": "You go out into the harbour in special training dinghies for beginners, two people in each dinghy and an instructor. He or she will make sure you understand everything you need to know about safety. It sounds like hard work. Yes, but you'll have a lot of fun too. And the cost of that one is... £200, but it's a bit cheaper if you decide to join the club.",
+      "evidence": [
+        {
+          "start": 191,
+          "end": 197,
+          "quote": "safety",
+          "questionIds": [
+            "c21-l1-q3"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 232.46,
+      "endSeconds": 260.02,
+      "text": "There's a discount for members. Well, I'm not sure about that yet. You've got plenty of time to decide. And does the cost include everything? Yes, everything's included, and you also get a really good dictionary, explaining all the sailing terminology. A lot of people struggle with this at first. It's got lots of pictures, so I'm sure you'd find it really helpful.",
+      "evidence": [
+        {
+          "start": 10,
+          "end": 18,
+          "quote": "discount",
+          "questionIds": [
+            "c21-l1-q4"
+          ]
+        },
+        {
+          "start": 201,
+          "end": 211,
+          "quote": "dictionary",
+          "questionIds": [
+            "c21-l1-q5"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 260.02,
+      "endSeconds": 268.42,
+      "text": "And on completion of the course, you get a certificate. Then you're ready to move on to the level two course. Sounds good?",
+      "evidence": [
+        {
+          "start": 43,
+          "end": 54,
+          "quote": "certificate",
+          "questionIds": [
+            "c21-l1-q6"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 311.26,
+      "endSeconds": 335.18,
+      "text": "I think that's all the info you need for now, just a couple of general things. For example, it's really important that you know how to swim. Yes, I'm pretty confident in the water. Great. The other thing I should tell you is that we provide wet suits and life jackets, you need to bring swimming trunks and some old trainers.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 335.18,
+      "endSeconds": 360.38,
+      "text": "And a towel? Yes, definitely. And you might want to bring your own toiletries, things like shampoo. OK. What about food and drink? Do I need to bring that or is there a cafe at the club? Yes, you can get sandwiches, cakes and snacks there. The food's pretty reasonable. OK, good. Well, I think I'm interested in the level one course.",
+      "evidence": [
+        {
+          "start": 6,
+          "end": 11,
+          "quote": "towel",
+          "questionIds": [
+            "c21-l1-q7"
+          ]
+        },
+        {
+          "start": 169,
+          "end": 173,
+          "quote": "cafe",
+          "questionIds": [
+            "c21-l1-q8"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 360.38,
+      "endSeconds": 382.74,
+      "text": "But I know absolutely nothing about sailing. So is there anything I can do to prepare myself a bit? I recommend you watch some videos we use for training. They're available online. I can send you the link. They'll give you an idea of what to expect. Perfect, thanks. That would be very helpful. Oh, and just one other thing.",
+      "evidence": [
+        {
+          "start": 127,
+          "end": 133,
+          "quote": "videos",
+          "questionIds": [
+            "c21-l1-q9"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 382.74,
+      "endSeconds": 397.54,
+      "text": "I'll be cycling to the club and we'll need somewhere to put valuables. I'm just wondering if there are lockers for people to use? Yes, there are plenty in the changing rooms. Great! Okay, well, could you book me onto the...",
+      "evidence": [
+        {
+          "start": 103,
+          "end": 110,
+          "quote": "lockers",
+          "questionIds": [
+            "c21-l1-q10"
+          ]
+        }
+      ]
+    }
+  ]
+}

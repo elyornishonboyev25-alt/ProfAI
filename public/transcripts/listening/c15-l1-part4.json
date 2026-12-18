@@ -1,0 +1,162 @@
+{
+  "sectionId": "c15-l1-part4",
+  "title": "Part 4",
+  "audioSha256": "ee764d6b15e89da1e8dc463be50f92af32a651190730130b18969721730e3e04",
+  "audioUrl": "/audio/cambridge-ielts/15-test-1-part-4.mp3?v=ee764d6b15e8",
+  "source": {
+    "label": "IvyGoo Listening recording"
+  },
+  "status": "audio-derived",
+  "turns": [
+    {
+      "startSeconds": 89.96,
+      "endSeconds": 116.84,
+      "text": "Today I'm going to talk about the eucalyptus tree. This is a very common tree here in Australia where it's also sometimes called the gum tree. First, I'm going to talk about why it's important. Then I'm going to describe some problems it faces at present. Right, well, the eucalyptus tree is an important tree for lots of reasons.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 116.84,
+      "endSeconds": 146.0,
+      "text": "For example, it gives shelter to creatures like birds and bats, and these and other species also depend on it for food, particularly the nectar from its flowers. So it supports biodiversity. It's useful to us humans too, because we can kill germs with a disinfectant made from oil extracted from eucalyptus leaves.",
+      "evidence": [
+        {
+          "start": 22,
+          "end": 29,
+          "quote": "shelter",
+          "questionIds": [
+            "c15-l1-q31"
+          ]
+        },
+        {
+          "start": 277,
+          "end": 280,
+          "quote": "oil",
+          "questionIds": [
+            "c15-l1-q32"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 146.0,
+      "endSeconds": 178.58,
+      "text": "The eucalyptus grows all over Australia and the trees can live for up to 400 years. So it's alarming that all across the country numbers of eucalyptus are falling because the trees are dying off prematurely. So what are the reasons for this? One possible reason is disease. As far back as the 1970s, the trees started getting a disease called mundula yellows.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 178.58,
+      "endSeconds": 207.14,
+      "text": "The trees' leaves would gradually turn yellow, then the tree would die. It wasn't until 2004 that they found the cause of the problem was lime, or calcium hydroxide to give it its proper chemical name, which was being used in the construction of roads. The lime was being washed away into the ground and affecting the roots of the eucalyptus trees nearby.",
+      "evidence": [
+        {
+          "start": 246,
+          "end": 251,
+          "quote": "roads",
+          "questionIds": [
+            "c15-l1-q33"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 207.14,
+      "endSeconds": 239.0,
+      "text": "What it was doing was preventing the trees from sucking up the iron they needed for healthy growth. When this was injected back into the affected trees, they immediately recovered. But this problem only affected a relatively small number of trees. By 2000, huge numbers of eucalyptus were dying along Australia's east coast of a disease known as Bell Minor Associated Dieback.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 239.0,
+      "endSeconds": 266.32,
+      "text": "The Bell Minor is a bird and the disease seems to be common where there are high populations of Bell Miners. Again it's the leaves of the trees that are affected. What happens is that insects settle on the leaves and eat their way round them, destroying them as they go, and at the same time they secrete a solution which has sugar in it.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 266.32,
+      "endSeconds": 301.16,
+      "text": "The bell miner birds really like this solution, and in order to get as much as possible, they keep away other creatures that might try to get it. So these birds and insects flourish at the expense of other species, and eventually so much damage is done to the leaves that the tree dies. But experts say that trees can start looking sick before any sign of Bell Minor associated dieback.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 301.16,
+      "endSeconds": 327.44,
+      "text": "So it looks as if the problem might have another explanation. One possibility is that it's to do with the huge bushfires that we have in Australia. A theory proposed over 40 years ago by ecologist William Jackson is that the frequency of bushfires in a particular region affects the type of vegetation that grows there.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 327.44,
+      "endSeconds": 364.04,
+      "text": "If there are very frequent bushfires in a region, this encourages grass to grow afterwards, Well if the bushfires are rather less frequent, this results in the growth of eucalyptus forests. So why is this? Why do fairly frequent bushfires actually support the growth of eucalyptus? Well one reason is that the fire stops the growth of other species which would consume water needed by eucalyptus trees.",
+      "evidence": [
+        {
+          "start": 66,
+          "end": 71,
+          "quote": "grass",
+          "questionIds": [
+            "c15-l1-q35"
+          ]
+        },
+        {
+          "start": 369,
+          "end": 374,
+          "quote": "water",
+          "questionIds": [
+            "c15-l1-q36"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 364.04,
+      "endSeconds": 390.88,
+      "text": "And there's another reason. If these other quick growing species of bushes and plants are allowed to proliferate, they harm the eucalyptus in another way by affecting the composition of the soil and removing nutrients from it. So some bushfires are actually essential for the eucalyptus to survive as long as they are not too frequent.",
+      "evidence": [
+        {
+          "start": 190,
+          "end": 194,
+          "quote": "soil",
+          "questionIds": [
+            "c15-l1-q37"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 390.88,
+      "endSeconds": 430.54,
+      "text": "In fact, there's evidence that Australia's indigenous people practiced regular burning of bushland for thousands of years before the arrival of the Europeans. But since Europeans arrived on the continent, the number of bushfires has been strictly controlled. Now scientists believe that this reduced frequency of bushfires to low levels has led to what's known as dry rainforest, which seems an odd name as usually we associate tropical rain forest with wet conditions. And what's special about this type of rainforest?",
+      "evidence": [
+        {
+          "start": 364,
+          "end": 367,
+          "quote": "dry",
+          "questionIds": [
+            "c15-l1-q38"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 431.26,
+      "endSeconds": 466.46,
+      "text": "Well, unlike tropical rainforest, which is a rich ecosystem, this type of ecosystem is usually a simple one. It has very thick, dense vegetation, but not much variety of species. The vegetation provides lots of shade, so one species that does find it ideal is the bell-minor bird, which builds its nests in the undergrowth there. But again, that's not helpful for the eucalyptus tree.",
+      "evidence": [
+        {
+          "start": 97,
+          "end": 103,
+          "quote": "simple",
+          "questionIds": [
+            "c15-l1-q39"
+          ]
+        },
+        {
+          "start": 298,
+          "end": 303,
+          "quote": "nests",
+          "questionIds": [
+            "c15-l1-q40"
+          ]
+        }
+      ]
+    }
+  ]
+}

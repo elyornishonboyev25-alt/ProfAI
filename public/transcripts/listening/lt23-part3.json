@@ -1,0 +1,90 @@
+{
+  "sectionId": "lt23-part3",
+  "title": "Research Project",
+  "audioSha256": "f84e6669d33491dbfd49c3922aa7b8374e1736c6d497f8cb59a0bdf335c3cddf",
+  "audioUrl": "/audio/ielts-listening/test23-part3.mp3",
+  "source": {
+    "label": "IvyGoo Listening recording"
+  },
+  "status": "audio-derived",
+  "turns": [
+    {
+      "startSeconds": 71.0,
+      "endSeconds": 96.0,
+      "text": "Hello John, come in and sit down. You're here to discuss your research projects, are you? Yes, I've more or less decided what to do, but I'd like your opinion. Fine, you've chosen a topic. Yes, I want to look at how people use public services in their local area. Things like parks and swimming pools.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 96.0,
+      "endSeconds": 115.84,
+      "text": "Right, well, the kind of information you'll get is very useful for town planning, of course. Do you have a special interest in public services? Not really, it's just that I found a report in the College Library about an investigation that was done ten years ago and I thought it'd be interesting to do a parallel one.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 115.84,
+      "endSeconds": 139.68,
+      "text": "10 years is a relatively short space of time. What do you expect to find? Do you think things will be more or less the same as before? I think there will be some differences. For example, I think the number of people going to the library will have decreased. And I'd guess that older people are using the sports centre more often than they used to.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 139.68,
+      "endSeconds": 162.44,
+      "text": "Fine. So those are your hypotheses. Now what sort of data are you going to use? I was thinking of using official records from the management or the local council and analyzing them. They should be easy to obtain. I don't think that sort of information would be confidential. Yes, you're probably right.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 162.44,
+      "endSeconds": 182.96,
+      "text": "There might not be as much information as you'd like, but it'd certainly be the easiest kind of data to work with. But have you considered using a questionnaire as well? It's okay to get data from more than one source. Absolutely. It's a bonus. You've already done the module on questionnaire design, haven't you?",
+      "evidence": []
+    },
+    {
+      "startSeconds": 182.96,
+      "endSeconds": 203.8,
+      "text": "And it'll be good to get experience. Because next year, you'll have to do something similar for your final dissertation on a bigger scale. Okay. And what are the variables you'll be looking at? Are you going to look at people's level of education? Whether they have a degree, for example? I hadn't planned to. Do you think I should?",
+      "evidence": []
+    },
+    {
+      "startSeconds": 203.8,
+      "endSeconds": 233.4,
+      "text": "Well, you might see some interesting patterns. Okay, and that'll tie in nicely with my plans to analyse the kind of work people do. Hmm. What about the size of your sample? Have you got any thoughts on the number of questionnaires you might send out? The previous study surveyed 120 people. I don't think I can really analyse more than 50 working by myself, So I should probably distribute about 80 questionnaires altogether to allow for wastage.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 233.4,
+      "endSeconds": 250.3,
+      "text": "Do you think that's enough? Definitely. I know that your project guidelines recommend a minimum of 100, but that's an ideal number, and you're working by yourself. And anyway, this assignment is mainly about giving you practice in research methods. Right.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 290.44,
+      "endSeconds": 310.0,
+      "text": "And think of ways you can encourage people to actually complete the questionnaire. For example, to make sure that your questions make sense, you should try them out beforehand. Okay, that's no problem, my friends will help. Good. Sometimes you get unpredicted responses and you have to rephrase a question.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 310.0,
+      "endSeconds": 337.24,
+      "text": "And I know that you usually get a better return if you deliver questionnaires in person, But there will be too many. But I could enclose a stamped envelope for the return post. It's a bit expensive, but I think it would be worth it. Yes, good. Some people say that another way of increasing returns is to make the question as anonymous. But usually people put their names on anyway, so I don't think that would make much difference.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 337.24,
+      "endSeconds": 359.72,
+      "text": "Okay. And can you give me a bit more advice about the questionnaire? Would it be a good idea to have a short paragraph at the top explaining what I'm doing and why. Definitely. And don't forget, you'll need to get a bit of information about your subjects, what age group they're in and perhaps how long they've lived in the area. So you'll need questions for that.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 359.72,
+      "endSeconds": 381.44,
+      "text": "Ah yes. I suppose that'll mean it takes a bit longer to complete, but should I give them my phone number in case there's anything they're not sure about? I wouldn't if I were you, no. Okay. And do I have to use open-ended questions as well as closed questions? I know the books say it's better to have a mixture.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 381.44,
+      "endSeconds": 395.44,
+      "text": "Well, it depends. In this case, I'd stick to closed questions. The results will be much more manageable like that. If I draft some questions tomorrow, would it be okay to bring them to...",
+      "evidence": []
+    }
+  ]
+}

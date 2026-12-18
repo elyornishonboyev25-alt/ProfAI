@@ -1,0 +1,174 @@
+{
+  "sectionId": "lt21-part4",
+  "title": "Translating ancient Mayan",
+  "audioSha256": "d109b72573454a0a706bc9efaca812b41a4e211f52a4fc8714237720196806ca",
+  "audioUrl": "/audio/ielts-listening/listening-full-test-21.mp3",
+  "source": {
+    "label": "IvyGoo Listening recording"
+  },
+  "status": "audio-derived",
+  "turns": [
+    {
+      "startSeconds": 1218.78,
+      "endSeconds": 1253.14,
+      "text": "When the Spanish arrived in Central America in the 1500s, they were surprised by the variety of Indian cultures there. One of the most interesting of the cultures, the Maya, had partially collapsed hundreds of years before. There were Mayan ruins everywhere, and they They showed evidence of advanced engineering and a sophisticated tradition of writing.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 1253.14,
+      "endSeconds": 1282.18,
+      "text": "The Spanish thought that this written language of the Mayans, which had survived, could be a threat to the dominance of the Spanish language in the region, and so they tried to destroy all traces of it. Luckily, three books written in Mayan survived the destruction and were rediscovered in the 18th and 19th century in Europe.",
+      "evidence": [
+        {
+          "start": 93,
+          "end": 99,
+          "quote": "threat",
+          "questionIds": [
+            "lt21-q31"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 1282.18,
+      "endSeconds": 1329.46,
+      "text": "Each of the books contained a vast collection of ancient Mayan writings. All of these books were basically handbooks to be used by the priests, but for a long time no one could read them. In the 19th and early 20th century investigators managed to decode some numbers and some parts of the text which seemed to be on the subject of astronomy, but there were still large parts of the text they couldn't understand. Then In the 1950s and 1960s, there were some breakthroughs.",
+      "evidence": [
+        {
+          "start": 332,
+          "end": 341,
+          "quote": "astronomy",
+          "questionIds": [
+            "lt21-q32"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 1329.46,
+      "endSeconds": 1368.98,
+      "text": "An amateur Mayan scholar called Heinrich Berlin, working in Mexico, decoded the first Mayan glyphs, which is the name given to the symbols that make up the Mayan script. He showed that these glyphs, in fact, represented famous cities that had once been a part of the Mayan empire. He was then able to match these symbols with spoken words, because the name for somewhere famous doesn't usually change much over the centuries.",
+      "evidence": [
+        {
+          "start": 227,
+          "end": 233,
+          "quote": "cities",
+          "questionIds": [
+            "lt21-q33"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 1368.98,
+      "endSeconds": 1405.38,
+      "text": "So by studying modern day Mayan and listening to speakers of the evolved language, Berlin discovered how to say these symbols. Next to enter the picture was Yuri Norazov, a Soviet linguistics expert. He discovered that many Mayan glyphs actually played a phonetic role in the text. That means they stood for a sound, not just a single word as previously thought.",
+      "evidence": [
+        {
+          "start": 310,
+          "end": 315,
+          "quote": "sound",
+          "questionIds": [
+            "lt21-q34"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 1405.38,
+      "endSeconds": 1441.02,
+      "text": "So two phonetic symbols together could in fact be one word, not two separate words. The door was open to crack the code. Beginning in the 1980s, several younger academics took a new approach. Unlike their forebears, who studied Mayans from a distance, this new generation immersed themselves by living among the Central American indigenous people.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 1441.02,
+      "endSeconds": 1474.94,
+      "text": "These young researchers came to have a deeper understanding of Mayan art, and also a greater appreciation of the culture of the Mayans, both past and present, as well as of their religion. All this meant that there was a dramatic improvement in the quality and quantity of translation. The young academics discovered that many of the great events of Mayan history were recorded.",
+      "evidence": [
+        {
+          "start": 113,
+          "end": 120,
+          "quote": "culture",
+          "questionIds": [
+            "lt21-q35"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 1474.94,
+      "endSeconds": 1505.78,
+      "text": "In particular, many of the manuscripts described successes when kings fought wars with one another. But if the text was formal, the writing was not. The Mayans' scribes who carved and painted the glyphs were often trying to be creative. So there simply wasn't a standard system that scholars could refer to.",
+      "evidence": [
+        {
+          "start": 77,
+          "end": 81,
+          "quote": "wars",
+          "questionIds": [
+            "lt21-q36"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 1505.78,
+      "endSeconds": 1524.54,
+      "text": "But once the young academics got familiar with the style used by a particular Mayan writer, steady translations became possible. But this type of translation takes a lot of time. Help was needed.",
+      "evidence": [
+        {
+          "start": 51,
+          "end": 56,
+          "quote": "style",
+          "questionIds": [
+            "lt21-q37"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 1528.86,
+      "endSeconds": 1569.78,
+      "text": "Starting in 2003, one prominent scholar, David Stewart, looked for an online way for scholars and amateurs to post new inscriptions, refined translations, and discuss the subtleties of Mayan language. So, he started a blog that evolved into what is now the Maya Decipherment Project. Scholars in remote areas, who were often cut out of earlier research because of logistics, have become eager translation partners.",
+      "evidence": [
+        {
+          "start": 218,
+          "end": 222,
+          "quote": "blog",
+          "questionIds": [
+            "lt21-q38"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 1569.78,
+      "endSeconds": 1600.54,
+      "text": "Comments can be posted from anywhere in the world at high speed. It's estimated that there are more than 30 translators in 15 different countries currently at work studying and translating Maya's script through the Maya Decipherment Project. Text by text, they are giving the modern world a better understanding of the lost Mayan world.",
+      "evidence": [
+        {
+          "start": 58,
+          "end": 63,
+          "quote": "speed",
+          "questionIds": [
+            "lt21-q39"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 1600.54,
+      "endSeconds": 1638.22,
+      "text": "The direction of this new understanding is that Mayans were not necessarily peaceful people who were wholly preoccupied with ceremony. This had been the general conclusion when scholarship was limited to the handbooks for priests that survived the Spanish. in part to the Maya Decipherment Project. New scholarship shows that the Mayans were interested in and wrote about the same topics as other ancient societies.",
+      "evidence": [
+        {
+          "start": 125,
+          "end": 133,
+          "quote": "ceremony",
+          "questionIds": [
+            "lt21-q40"
+          ]
+        }
+      ]
+    }
+  ]
+}

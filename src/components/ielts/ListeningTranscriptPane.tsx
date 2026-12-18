@@ -7,9 +7,21 @@ import { formatCorrectAnswer } from '@/utils/readingReview'
 import { getQuestionSlotCount } from '@/utils/ieltsQuestionSlots'
 import '@/styles/listening-transcript.css'
 
-type Props = { section: Section; audioUrl?: string; focusedQuestionId?: string; onQuestionFocus?: (questionId: string) => void }
+type Props = {
+  section: Section
+  audioUrl?: string
+  focusedQuestionId?: string
+  onQuestionFocus?: (questionId: string) => void
+  playbackSeconds?: number
+  onSeek?: (seconds: number) => void
+}
 
-export default function ListeningTranscriptPane({ section, audioUrl, focusedQuestionId, onQuestionFocus }: Props) {
+function timestamp(seconds: number) {
+  const whole = Math.floor(seconds)
+  return [Math.floor(whole / 60), whole % 60].map(value => String(value).padStart(2, '0')).join(':')
+}
+
+export default function ListeningTranscriptPane({ section, audioUrl, focusedQuestionId, onQuestionFocus, playbackSeconds, onSeek }: Props) {
   const { c } = useCopy()
   const recordingSection = useMemo(() => audioUrl ? { ...section, audioUrl } : section, [section, audioUrl])
   const [loaded, setLoaded] = useState<{ sectionId: string; audioUrl: string | undefined; transcript: ListeningTranscript | null } | null>(null)
@@ -32,14 +44,26 @@ export default function ListeningTranscriptPane({ section, audioUrl, focusedQues
     <header className="listening-transcript-header">
       <h2>{c('Listening transcript')}</h2>
       <p>{section.partLabel} · {current?.transcript?.title ?? section.title}</p>
-      <span>{c('Highlighted passages explain the correct answers.')}</span>
+      {current?.transcript?.status === 'audio-derived'
+        ? <span>{c('Transcribed from the recording. Select a timestamp to listen from there.')}</span>
+        : current?.transcript && <span>{c('Highlighted passages explain the correct answers.')}</span>}
+      {current?.transcript?.coverage === 'excerpt' && <p className="listening-transcript-notice">
+        {c('The source recording cuts off during this part. This transcript covers the available audio.')}
+      </p>}
     </header>
     {!current ? <p className="listening-transcript-notice" role="status">{c('Loading transcript…')}</p>
       : !current.transcript ? <p className="listening-transcript-notice">{c('A verified transcript is not available for this recording yet.')}</p>
         : <>
           <div className="listening-transcript-turns">
-            {current.transcript.turns.map((turn, index) => <section className="listening-transcript-turn" key={`${index}-${turn.speaker}`}>
-              <h3>{turn.speaker}</h3>
+            {current.transcript.turns.map((turn, index) => <section className="listening-transcript-turn" key={index}
+              data-playing={playbackSeconds !== undefined && turn.startSeconds !== undefined && turn.endSeconds !== undefined
+                && playbackSeconds >= turn.startSeconds && playbackSeconds < turn.endSeconds}>
+              {(turn.speaker || turn.startSeconds !== undefined) && <div className="listening-transcript-turn-header">
+                {turn.startSeconds !== undefined && onSeek && <button type="button" className="listening-transcript-time"
+                  aria-label={c('Play from {{value1}}', { value1: timestamp(turn.startSeconds) })}
+                  onClick={() => onSeek(turn.startSeconds!)}>{timestamp(turn.startSeconds)}</button>}
+                {turn.speaker && <h3>{turn.speaker}</h3>}
+              </div>}
               <p>{transcriptHighlights(turn.text, turn.evidence).map(segment => segment.questionIds.length
                 ? <mark key={segment.start} data-transcript-questions={segment.questionIds.join(' ')} data-focused={segment.questionIds.includes(focusedQuestionId ?? '')}>{segment.text}</mark>
                 : <span key={segment.start}>{segment.text}</span>)}</p>

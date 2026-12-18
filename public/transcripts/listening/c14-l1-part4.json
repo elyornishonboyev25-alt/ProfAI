@@ -1,0 +1,146 @@
+{
+  "sectionId": "c14-l1-part4",
+  "title": "Part 4",
+  "audioSha256": "436c4ea5431405b0995df4550f6ca7105d6073d00554a964b63b3183576316ca",
+  "audioUrl": "/audio/cambridge-ielts/14-test-1-part-4.m4a?v=436c4ea54314",
+  "source": {
+    "label": "IvyGoo Listening recording"
+  },
+  "status": "audio-derived",
+  "turns": [
+    {
+      "startSeconds": 77.28,
+      "endSeconds": 111.96,
+      "text": "Producing enough energy to meet our needs has become a serious problem. Demand is rising rapidly because of the world's increasing population and expanding industry. Burning fossil fuels like gas, coal and oil seriously damages the environment and they will eventually run out. For a number of years now, scientists have been working out how we can derive energy from renewable sources such as the Sun and wind without causing pollution.",
+      "evidence": [
+        {
+          "start": 156,
+          "end": 164,
+          "quote": "industry",
+          "questionIds": [
+            "c14-l1-q31"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 111.96,
+      "endSeconds": 165.36,
+      "text": "Today I'll outline marine renewable energy, also called ocean energy, which harnesses the movement of the oceans. Marine renewable energy can be divided into three main categories. Wave energy, tidal energy, and ocean thermal energy conversion. And I'll say a few words about each one. wave energy. Numerous devices have been invented to harvest wave energy with names such as wave dragon, the penguin and mighty whale and researchers going on to try and come up with a really efficient method. This form of energy has plenty of potential as the source is constant and there's no danger of",
+      "evidence": [
+        {
+          "start": 556,
+          "end": 564,
+          "quote": "constant",
+          "questionIds": [
+            "c14-l1-q32"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 165.36,
+      "endSeconds": 216.32,
+      "text": "Waves coming to a standstill. Electricity can be generated using onshore systems, using a reservoir or offshore systems. But the problem with ocean waves is that they are erratic, with the winds making them travel in every direction. This adds to the difficulty of creating efficient technology. Ideally, all the waves would travel smoothly and regularly along the same straight line. Another drawback is that sand and other sediment on the ocean floor might be stopped from flowing normally, which can lead to environmental problems.",
+      "evidence": [
+        {
+          "start": 447,
+          "end": 452,
+          "quote": "floor",
+          "questionIds": [
+            "c14-l1-q34"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 216.32,
+      "endSeconds": 269.84,
+      "text": "The second category of marine energy that I'll mention is tidal energy. One major advantage of using the tide rather than waves as a source of energy is that it's predictable. We know the exact times of high and low tides for years to come. For tidal energy to be effective, the difference between high and low tides needs to be at least 5 metres, and this occurs naturally in only about 40 places on earth. But the right conditions can be created by constructing a tidal lagoon, an area of sea water separated from the sea. One current plan is to create a tidal lagoon on the coast of Wales. This",
+      "evidence": [
+        {
+          "start": 163,
+          "end": 174,
+          "quote": "predictable",
+          "questionIds": [
+            "c14-l1-q35"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 269.84,
+      "endSeconds": 312.26,
+      "text": "This will be an area of water within a bay at Swansea, sheltered by a U-shaped breakwater or dam built out from the coast. The breakwater will contain 16 hydro turbines and as the tide rises water rushes through the breakwater, activating the turbines which turn a generator to produce electricity. Then, for three hours as the tide goes out, the water is held back within the breakwater, increasing the difference in water level until it's several meters higher within the lagoon than in the open sea.",
+      "evidence": [
+        {
+          "start": 39,
+          "end": 42,
+          "quote": "bay",
+          "questionIds": [
+            "c14-l1-q36"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 312.26,
+      "endSeconds": 351.92,
+      "text": "Then in order to release the stored water, gates in the breakwater are opened. It pours powerfully out of the lagoon, driving the turbines in the breakwater in the opposite direction and again generating thousands of megawatts of electricity. As there are two high tides a day, this lagoon scheme would generate electricity four times a day, every day for a total of around 14 hours in every 24, and enough electricity for over 150,000 homes.",
+      "evidence": [
+        {
+          "start": 43,
+          "end": 48,
+          "quote": "gates",
+          "questionIds": [
+            "c14-l1-q37"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 351.92,
+      "endSeconds": 383.38,
+      "text": "This system has quite a lot in its favour. Unlike solar and wind energy, it doesn't depend on the weather. The turbines are operated without the need for fuel, so it doesn't create any greenhouse gas emissions and very little maintenance is needed. It's estimated that electricity generated in this way will be relatively cheap and that manufacturing the components would create more than 2,000 jobs, a big boost to the local economy.",
+      "evidence": [
+        {
+          "start": 154,
+          "end": 158,
+          "quote": "fuel",
+          "questionIds": [
+            "c14-l1-q38"
+          ]
+        },
+        {
+          "start": 395,
+          "end": 399,
+          "quote": "jobs",
+          "questionIds": [
+            "c14-l1-q39"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 383.38,
+      "endSeconds": 409.12,
+      "text": "On the other hand, there are fears that legumes might harm both fish and birds, for example by disturbing migration patterns and causing a build up of silt, affecting local ecosystems. There are other forms of tidal energy, but I'll go on to the third category of marine energy, ocean thermal energy conversion.",
+      "evidence": [
+        {
+          "start": 106,
+          "end": 115,
+          "quote": "migration",
+          "questionIds": [
+            "c14-l1-q40"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 409.12,
+      "endSeconds": 437.14,
+      "text": "This depends on there being a big difference in temperature between surface water and the water a couple of kilometers below the surface, and this occurs in tropical coastal areas. The idea is to bring cold water up to the surface using a submerged pipe. The concept dates back to 1881.",
+      "evidence": []
+    }
+  ]
+}

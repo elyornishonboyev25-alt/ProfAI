@@ -1,0 +1,158 @@
+{
+  "sectionId": "lt25-part4",
+  "title": "Organic Farming",
+  "audioSha256": "b71999ebba3076f5acf0237c419a34b4d16c5f77be9d28a408c0cd4f00158a0e",
+  "audioUrl": "/audio/ielts-listening/test25-part4.mp3",
+  "source": {
+    "label": "IvyGoo Listening recording"
+  },
+  "status": "audio-derived",
+  "turns": [
+    {
+      "startSeconds": 90.0,
+      "endSeconds": 110.16,
+      "text": "To grow crops and raise animals. Virtually all organic farmers prefer to use renewable resources and recycling to give what conventional farmers might consider waste back to the soil of Mother Nature. From this, we can see organic farming is a sustainable production system, which is one of its advantages.",
+      "evidence": [
+        {
+          "start": 244,
+          "end": 255,
+          "quote": "sustainable",
+          "questionIds": [
+            "lt25-q31"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 110.16,
+      "endSeconds": 134.5,
+      "text": "Organic farmers use numerous techniques to promote the quality of life of plants and animals within existing ecosystems and minimise pollution that occurs with all conventional farming practices. Another benefit is that, with the increasing consumer demand for a healthier, more nutritionally balanced product, the sales of organically produced food are promoted.",
+      "evidence": [
+        {
+          "start": 315,
+          "end": 320,
+          "quote": "sales",
+          "questionIds": [
+            "lt25-q32"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 134.5,
+      "endSeconds": 162.78,
+      "text": "According to the research, it has become the fastest growing sector of agriculture and has shown an annual increase of at least 20% during the last six years. What's more, both chemical fertilizers and synthetic pesticides consume non-renewable resources such as oil and coal, but the development of organic farming can lower the demand for these fertilizers and pesticides, so it is conducive to the conservation of essential energy.",
+      "evidence": [
+        {
+          "start": 427,
+          "end": 433,
+          "quote": "energy",
+          "questionIds": [
+            "lt25-q33"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 162.78,
+      "endSeconds": 186.5,
+      "text": "At the same time, it also can reduce industrial pollution caused by the production of these chemical substances. ! Organic farming differs greatly from the traditional one in a number of ways. Let's discuss it from the perspective of agricultural biodiversity. Firstly, for instance, earthworms are an important indicator of soil fertility.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 186.5,
+      "endSeconds": 206.18,
+      "text": "Studies have shown that the density and species number of earthworms in organically managed soils are three times as high as those in conventional fields. Moreover, the biodiversity in organic farming can also be reflected in the number of insects, which is twice as many as those in traditional farms.",
+      "evidence": [
+        {
+          "start": 240,
+          "end": 247,
+          "quote": "insects",
+          "questionIds": [
+            "lt25-q34"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 206.18,
+      "endSeconds": 233.2,
+      "text": "This might be highly related to the fact that organic vegetables are grown without any human-made pesticides, making these vegetables more likely to be damaged. The other main difference between organic and traditional farming lies in crop yields, one of the biggest concerns of organic farmers. Organic farms, though possibly well adapted for certain local environments, produce less food per unit of land.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 233.2,
+      "endSeconds": 257.74,
+      "text": "For example, organic vegetables like tomatoes and potatoes yielded are 40% less than conventional ones. In addition, research has also found the number of weeds produced in winter is about 90% at present, which has decreased by 10% than before. However, lower crop yields inorganic farming are still inevitable at the moment.",
+      "evidence": [
+        {
+          "start": 50,
+          "end": 58,
+          "quote": "potatoes",
+          "questionIds": [
+            "lt25-q35"
+          ]
+        },
+        {
+          "start": 228,
+          "end": 231,
+          "quote": "10%",
+          "questionIds": [
+            "lt25-q36"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 257.74,
+      "endSeconds": 287.62,
+      "text": "Anyway, organic farming is a new direction for agricultural development. These days a variety of organic products are cultivated not only for humans but also for animals, for example, organic grass. It is commonly used in organic farms to feed cows. Because of the non-use of synthetic fertilizers or pesticides, it can protect cows from diseases is brought by large-scale breeding, thus ensuring the quality of raw milk.",
+      "evidence": [
+        {
+          "start": 192,
+          "end": 197,
+          "quote": "grass",
+          "questionIds": [
+            "lt25-q37"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 287.62,
+      "endSeconds": 320.66,
+      "text": "But an interesting phenomenon is that its production has remained constant these years, which is quite unique compared with other types of crops. Research on organic farming has covered various aspects and involved many countries, according to one study, organic farming was proposed in India in the early 1960s, when it was faced with acute shortages of food grains due to the ever-increasing population and natural disasters.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 320.66,
+      "endSeconds": 340.66,
+      "text": "Although it could not be applied successfully at first, as farmers had been familiar with conventional instructions, proponents of organic farming claimed that organic agriculture emphasized biodiversity and effective soil management could enhance the capacity to mitigate and even reverse the effects of climate change.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 340.66,
+      "endSeconds": 366.68,
+      "text": "So, India needed organic farming along with modern scientific agriculture. The study shows that in 2016, India became the country with the largest number of organic products and the production of crops kept growing year on year. Another international review about organic farming presents in the first part that people Today have become increasingly interested in organic food.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 366.68,
+      "endSeconds": 391.12,
+      "text": "And this opinion is quite the same as that of other articles. But what impressed me most was the volume of the investigation the author did in different countries. He conducted a survey in 99 countries, of which 66 are convinced that organic farming is beneficial to animals, while 8 hold the opposite opinion and the remaining 25 say it is inconclusive.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 391.12,
+      "endSeconds": 411.36,
+      "text": "Therefore, the last part of the review is mainly talking about whether organic farming brings positive effects to animals. We can see there are different views about the advantages of organic farming. Some may think it can provide more nutritious and healthier food. Others may say it can protect the natural environment and benefit wildlife.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 411.36,
+      "endSeconds": 428.3,
+      "text": "However, as far as I'm concerned, it's you, the ones who buy organic products that will decide what they can bring to you because market demand determines everything. Okay, that's all I want to say. Now, let's open it up for discussion.",
+      "evidence": []
+    }
+  ]
+}

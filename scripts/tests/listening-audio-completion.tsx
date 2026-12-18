@@ -98,7 +98,21 @@ export async function run() {
 
       const reviewRoot = createRoot(container)
       await act(async () => reviewRoot.render(<IELTSReadingInterface test={test} reviewPayload={{ result: results[0], showCorrectAnswers: true }} onComplete={() => assert.fail('Review must not submit')} onExit={() => {}} />))
+      const reviewAudio = container.querySelector('audio')!
+      Object.defineProperty(reviewAudio, 'duration', { configurable: true, value: 180 })
+      await act(async () => reviewAudio.dispatchEvent(new window.Event('loadedmetadata')))
+      const slider = container.querySelector<HTMLInputElement>('[aria-label="Seek Listening audio"]')!
+      await act(async () => {
+        Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, 'value')!.set!.call(slider, '134')
+        slider.dispatchEvent(new window.Event('input', { bubbles: true }))
+      })
+      assert.equal(reviewAudio.currentTime, 134, 'Review slider sets the recording position while paused')
       await ended()
+      if (playlist) {
+        assert.equal(reviewAudio.getAttribute('src'), '/part-0.mp3', 'Ending review audio does not advance to another part')
+        await act(async () => container.querySelector<HTMLButtonElement>('[aria-label="Go to Part 2"]')!.click())
+        assert.equal(reviewAudio.getAttribute('src'), '/part-1.mp3', 'Review loads the displayed part audio')
+      }
       assert.equal(deadlines.size, 0, 'Review is not a timed attempt')
       assert.equal(container.querySelector('.listening-review-countdown'), null, 'Review playback has no answer-review countdown')
       await act(async () => reviewRoot.unmount())

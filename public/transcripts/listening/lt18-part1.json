@@ -1,0 +1,141 @@
+{
+  "sectionId": "lt18-part1",
+  "title": "Pearson's Estate Agency",
+  "audioSha256": "4c0b9a0439c23e812ae0b4322cdcf359d19834997244320673b853b650b41c1b",
+  "audioUrl": "/audio/ielts-listening/listening-full-test-18.mp3",
+  "source": {
+    "label": "IvyGoo Listening recording"
+  },
+  "status": "audio-derived",
+  "turns": [
+    {
+      "startSeconds": 156.14,
+      "endSeconds": 186.56,
+      "text": "Pearson's estate agents can I help you? Yes, good morning. I'd like to register with your agency. Oh yes, okay. Did you want to rent a property or buy one? Buy. Okay, right. I'll just get a registration form. Right. So, in which area are you hoping to find a property? In the Huddersfield area. Fine. I'll just take some personal details as if I may. You are?",
+      "evidence": []
+    },
+    {
+      "startSeconds": 186.56,
+      "endSeconds": 226.92,
+      "text": "Mary King. Fine. And can I have your present address please? It's 59 Franklin Avenue. Is that spelled L-I-N at the end? No, it's F-R-A-N-K-L-Y-N. Oh right. Okay. And the town? Barnsley. Right. And do you happen to know your postcode? It's T-Y-12-6-O-S. Is that T for tango? Yes, it is. Fine. Now, obviously, I'll put you on our mailing list for property details.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 226.92,
+      "endSeconds": 259.64,
+      "text": "But sometimes we might want to contact you quickly. So can you give me a phone number? Yes, my number's 0194, 8536. And is that daytime or evening or both? No, it's an office number, so from 8 in the morning to 3.30. Do you need an evening number as well? No, not really. Thanks. Okay, well now I'll take some details about the kind of property you're looking for.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 259.64,
+      "endSeconds": 287.64,
+      "text": "Er, was it a house or a flat? House. Okay, any particular kind? Yes, I don't really like modern houses very much. I'd like something traditional really. Hahaha, yes, ok. And how big? Three bedrooms? Four bedrooms? Yes, that sort of size. I wouldn't want anything with less than three I think. Right. Got that?",
+      "evidence": [
+        {
+          "start": 133,
+          "end": 144,
+          "quote": "traditional",
+          "questionIds": [
+            "lt18-q4"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 287.64,
+      "endSeconds": 308.64,
+      "text": "Erm, anything else as far as the property itself is concerned? I'd really like to find somewhere with central heating. I know a lot of those cottages still just have fireplaces, But I don't really want that and those electric heaters are very expensive to run. You're right. They are. Okay, I'll make a note of that.",
+      "evidence": [
+        {
+          "start": 102,
+          "end": 117,
+          "quote": "central heating",
+          "questionIds": [
+            "lt18-q5"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 308.64,
+      "endSeconds": 332.74,
+      "text": "Anything else? What about outside? Do you need a garden, for example? Well, that'd be nice, but it's not essential. But one thing I really must have is a garage. I know that a lot of older places don't have one of those either, but... Well, that's true, but we'll do our best. I've made a note. Right. And what about the location?",
+      "evidence": [
+        {
+          "start": 154,
+          "end": 160,
+          "quote": "garage",
+          "questionIds": [
+            "lt18-q6"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 332.74,
+      "endSeconds": 339.64,
+      "text": "If possible, I'd like something in a village, but not too far away from the town. Right.",
+      "evidence": [
+        {
+          "start": 37,
+          "end": 44,
+          "quote": "village",
+          "questionIds": [
+            "lt18-q7"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 349.14,
+      "endSeconds": 351.14,
+      "text": "On page 3.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 377.78,
+      "endSeconds": 401.7,
+      "text": "Now what about the price? What's your budget? I could go up to £120,000, not more. But if I can get something suitable for less, I'd rather of course. And will you be applying for a loan from the bank to help cover the cost? I've already done that, and the banks approved it. Oh good. Could you just give me a few details?",
+      "evidence": [
+        {
+          "start": 64,
+          "end": 71,
+          "quote": "120,000",
+          "questionIds": [
+            "lt18-q8"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 401.7,
+      "endSeconds": 428.5,
+      "text": "What's the name of your bank? York. Right, and which branch is that? It's in Park Square. I used to live in that area, and then when I moved I kept my account there. That's excellent. You'll be able to go straight ahead then. That's a real advantage when you're bidding for property. Now we've got a few things on the books already that you might be interested in. Shall I put the details in the post?",
+      "evidence": [
+        {
+          "start": 77,
+          "end": 88,
+          "quote": "Park Square",
+          "questionIds": [
+            "lt18-q9"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 428.5,
+      "endSeconds": 438.14,
+      "text": "Well actually I can collect them myself. My office is quite near yours. That would probably be easier.",
+      "evidence": [
+        {
+          "start": 20,
+          "end": 27,
+          "quote": "collect",
+          "questionIds": [
+            "lt18-q10"
+          ]
+        }
+      ]
+    }
+  ]
+}

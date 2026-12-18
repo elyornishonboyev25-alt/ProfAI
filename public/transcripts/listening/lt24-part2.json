@@ -1,0 +1,113 @@
+{
+  "sectionId": "lt24-part2",
+  "title": "Photography Skills",
+  "audioSha256": "0fd41ffa6b4cae907ea4b0ba13599a9f9da17f143d98683ff10bc29f4fe100ce",
+  "audioUrl": "/audio/ielts-listening/test24-part2.mp3",
+  "source": {
+    "label": "IvyGoo Listening recording"
+  },
+  "status": "audio-derived",
+  "turns": [
+    {
+      "startSeconds": 65.12,
+      "endSeconds": 89.16,
+      "text": "Good afternoon our beloved listeners, welcome to today's Capturing the Moment program. Today we have Darren Armond here with us. He's a college student who has just won an award for his set of shots of red squirrels. Welcome Darren. Now, can you tell us a bit about this lovely creature and how you manage to take such wonderful photos?",
+      "evidence": []
+    },
+    {
+      "startSeconds": 89.16,
+      "endSeconds": 125.24,
+      "text": "Wow, the red squirrel is Britain's only native squirrel. graceful and athletic. Its Latin name, Skirrus Volgares, comes from the Greek words, describing a common type of animal which sits in the shadow of its own tail. At first I thought this description was funny and was kind of an exaggeration. But now I realize that this name suits them very well. Their fluffy tails under the sun normally cast a big shadow over themselves. You will be lucky to see a red squirrel in the areas where they still survive, due to its timid nature and decreasing number in the wild.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 125.24,
+      "endSeconds": 147.52,
+      "text": "In the late 1800s when grey squirrels, anoxotic species, were first introduced into Britain, there were only about 20,000 red squirrels left, the majority of which lived in the north of England, the grey's carrier disease called the squirrelpox virus, which could lead to the deaths of red squirrels, but their number had already declined before the disease spread there.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 147.52,
+      "endSeconds": 169.4,
+      "text": "The shrinking population actually corresponds to decreases in the number of nuts available, the Red Squirrel's primary food source. I accidentally left some nuts in my garden one day, and I found that they had been eaten the next morning. It could have been rats as they have a very similar food category to Red Squirrels, but I knew it was Red Squirrels because of their different feeding habits.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 169.4,
+      "endSeconds": 191.76,
+      "text": "Rats bite a hole in the nuts, whereas Red Squirrels crack the nuts in half and eat the kernels. After a week or so, the red squirrels became regular visitors to my garden, making them ideal subjects for my photography project. Unfortunately, I had to shoot only in my garden, partly because I couldn't find another spot to sight red squirrels on a regular basis.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 191.76,
+      "endSeconds": 211.24,
+      "text": "Also, this could block out any outside distractions and I could focus solely on my subject. During the shooting, other animals like birds got caught in the frame together sometimes. I'm more than satisfied with my photos, even though I only practiced a few times and used just a second hand camera from my friend.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 211.24,
+      "endSeconds": 221.16,
+      "text": "My great mentor helped me with the shooting. I got great tutorials from him and was able to shoot better photos.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 258.16,
+      "endSeconds": 284.8,
+      "text": "Thank you Darren. The award winning photos will be on display in a local museum for the coming month. We're looking forward to the exhibition. So tell us about the award. Ok, I sent my portfolio for the competition hosted by a national newspaper. I wasn't expecting the third prize, so when they notified me of the result on the phone, I was really excited.",
+      "evidence": [
+        {
+          "start": 67,
+          "end": 79,
+          "quote": "local museum",
+          "questionIds": [
+            "lt24-q16"
+          ]
+        },
+        {
+          "start": 227,
+          "end": 245,
+          "quote": "national newspaper",
+          "questionIds": [
+            "lt24-q17"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 284.8,
+      "endSeconds": 322.36,
+      "text": "Do you have some tips for our audience to help improve their photography skills? Of course, here are three things I think photographers can work on to get a better shot. First of all, good composition is key to a lovely shot. Normally, an images centre of interest is placed at one of the intersections that trisect the whole picture, in order to achieve balance, a secondary object, so to speak, can be added to the scene at the opposing intersection. So, for instance, in one of my shots, a red squirrel at the top left is staring at a nut at the lower right corner. This is called",
+      "evidence": [
+        {
+          "start": 366,
+          "end": 382,
+          "quote": "secondary object",
+          "questionIds": [
+            "lt24-q18"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 322.36,
+      "endSeconds": 344.8,
+      "text": "The rule of thirds. Lighting is another essential element if you want to be rewarded with a superb photo. The direction of the light falling on your subject is most important of all, you need to look at your subject carefully and watch how the shadows fall. If you're able to choose the time of day to shoot your pictures, lighting is most ideal in the late afternoon.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 344.8,
+      "endSeconds": 370.44,
+      "text": "Try to position yourself so that the sun hits your subject from the side. This helps create a 3D effect in the picture. To further improve on your photography skills, it is advised to take detailed notes of timing, position, weather etc. by doing so it's easier to review and adjust accordingly and there is always room for improvement.",
+      "evidence": [
+        {
+          "start": 189,
+          "end": 203,
+          "quote": "detailed notes",
+          "questionIds": [
+            "lt24-q20"
+          ]
+        }
+      ]
+    }
+  ]
+}

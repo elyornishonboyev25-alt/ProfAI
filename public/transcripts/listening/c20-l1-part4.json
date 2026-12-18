@@ -1,0 +1,150 @@
+{
+  "sectionId": "c20-l1-part4",
+  "title": "Part 4",
+  "audioSha256": "617a9c509ce6e6bbe759e27bcf711ee80bc7345bf5adcdfd22de6cc3e3b07f90",
+  "audioUrl": "/audio/cambridge-ielts/20-test-1-part-4.m4a?v=617a9c509ce6",
+  "source": {
+    "label": "IvyGoo Listening recording"
+  },
+  "status": "audio-derived",
+  "turns": [
+    {
+      "startSeconds": 72.8,
+      "endSeconds": 96.92,
+      "text": "It's quite hard to think of a city that doesn't have a big river running through it. If you think about the major cities in the world, Shanghai, New York, Mumbai, London, nearly all built on rivers. When these cities were established hundreds or even thousands of years ago, the rivers were a big part of people's lives.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 96.92,
+      "endSeconds": 130.68,
+      "text": "In 16th century London, the quickest way to get from one part of the city to another was by river. But people also used the river for fishing, as the water then was relatively clean, and they would also go on boat trips up and down the river just for pleasure, as a relaxing escape from the noise and bustle of the city streets. But as industries developed and populations increased, city rivers suffered. The rising number of people meant there was a huge increase in the amount of sewage discharged into the rivers. Rivers had always been",
+      "evidence": []
+    },
+    {
+      "startSeconds": 130.68,
+      "endSeconds": 170.8,
+      "text": "Used for this purpose, but when the number of inhabitants was so small, that wasn't such a problem. However, as cities grew to over a million inhabitants, the impact on the rivers became more serious. In addition, other types of pollution increased as factories were built beside the river and discharged their waste materials into the water. This got worse over time. As recently as 1957, scientists at London's Natural History Museum declared that the river Thames was dead in biological terms, as the water was too filthy to support any kind of life.",
+      "evidence": [
+        {
+          "start": 252,
+          "end": 261,
+          "quote": "factories",
+          "questionIds": [
+            "c20-l1-q31"
+          ]
+        },
+        {
+          "start": 471,
+          "end": 475,
+          "quote": "dead",
+          "questionIds": [
+            "c20-l1-q32"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 170.8,
+      "endSeconds": 207.4,
+      "text": "But in recent years, as rivers lost their industrial function, cities have begun to recognise their true value and to take steps to clean them up. For example, the River Thames is now cleaner than it's been for a hundred and fifty years. These days you can see seals swimming in the water and recently people had to try to rescue a whale which had got lost and swam up the River from the sea by mistake. Unfortunately they didn't succeed, but the problem was disorientation rather than the quality of the water. Then, all around the world, riverside",
+      "evidence": [
+        {
+          "start": 332,
+          "end": 337,
+          "quote": "whale",
+          "questionIds": [
+            "c20-l1-q33"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 207.4,
+      "endSeconds": 240.44,
+      "text": "Areas are now seen as prime sites for development. Warehouse that were once used for storing goods are now being converted into expensive restaurants and also into apartments with River views which are in great demand and sell for astronomical prices. In Los Angeles on the west coast of the USA an architect has plans to revitalise the banks of the river and to make a park there which can provide facilities for sports as well as a natural environment for relaxing in.",
+      "evidence": [
+        {
+          "start": 164,
+          "end": 174,
+          "quote": "apartments",
+          "questionIds": [
+            "c20-l1-q34"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 240.44,
+      "endSeconds": 279.84,
+      "text": "It's also hoped that the riverside can be used for other purposes. been proposed that facilities could be provided for displaying projects related to various kinds of art that have been produced by local people, for example. In the city of Paris, during the summer months of July and August, all the traffic is banned from the roads by the sides of the river and the banks are transformed into beaches where people can relax in deck chairs under potted palm trees, sunbathe or buy a drink or a snack while enjoying the view.",
+      "evidence": [
+        {
+          "start": 167,
+          "end": 170,
+          "quote": "art",
+          "questionIds": [
+            "c20-l1-q36"
+          ]
+        },
+        {
+          "start": 394,
+          "end": 401,
+          "quote": "beaches",
+          "questionIds": [
+            "c20-l1-q37"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 279.84,
+      "endSeconds": 318.24,
+      "text": "But to make the most of our rivers in our increasingly crowded cities, we need to allow them to regain their original purpose and be used as a means of transport, reclaiming our streets from cars and lorries. To do this, we'll have to shift more traffic back to the river, but this time, cleanly and silently making the most of modern technology. Already, more than two billion passengers use the ferry to travel in cities around the world like Istanbul, San Francisco and New York and these numbers are set to rise further. Admittedly, it's not a fast way",
+      "evidence": [
+        {
+          "start": 397,
+          "end": 402,
+          "quote": "ferry",
+          "questionIds": [
+            "c20-l1-q38"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 318.24,
+      "endSeconds": 340.28,
+      "text": "Of travelling but neither is a car when it's stuck in traffic. Of course, passenger traffic on roads might decrease as more people start working from home. But another recent development, the huge rise in online shopping, has meant that another form of urban traffic just keeps on growing and that's deliveries.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 340.28,
+      "endSeconds": 381.7,
+      "text": "Trucks and vans in the city pollute and double park while dropping off parcels. Imagine using the immense capacity of shipping to take these trucks off the road. One freight Barge can replace 44 large trucks, uses far less energy, and causes less pollution. When the Barge docks at the riverside, the parcels could be taken the last few kilometers to their final destination on cargo bikes, electric ones of course. This is already happening in the Dutch city of Amsterdam, and in future the final stage could even be carried out by drone, although at present this isn't allowed. Wouldn't it be great",
+      "evidence": [
+        {
+          "start": 384,
+          "end": 389,
+          "quote": "bikes",
+          "questionIds": [
+            "c20-l1-q39"
+          ]
+        },
+        {
+          "start": 533,
+          "end": 538,
+          "quote": "drone",
+          "questionIds": [
+            "c20-l1-q40"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 381.7,
+      "endSeconds": 390.46,
+      "text": "To unblock our city centres in this way? Looking further ahead.",
+      "evidence": []
+    }
+  ]
+}

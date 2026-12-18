@@ -1,0 +1,116 @@
+{
+  "sectionId": "lt28-part1",
+  "title": "Fridge Repair",
+  "audioSha256": "a7a97a7116d011a2e6d8be0b1866032cc8c678cf07e7451f44d79767b48ae453",
+  "audioUrl": "/audio/ielts-listening/test28-part1.mp3",
+  "source": {
+    "label": "IvyGoo Listening recording"
+  },
+  "status": "audio-derived",
+  "turns": [
+    {
+      "startSeconds": 89.64,
+      "endSeconds": 116.4,
+      "text": "Good morning, Ken's appliance. Can I help you? Yes, I'm ringing about my fridge. It's not working at the moment. I'd like to find out a few more details if I may. Yes, sure. First, I need to make sure if your fridge is still covered by warranty. Alright, I bought it just last week and it originally came with two years of warranty coverage, but I've extended the period to three years, so it's definitely under warranty.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 116.4,
+      "endSeconds": 141.2,
+      "text": "Right, now what model is it? Let me take a look. It should be somewhere on this warranty card. Oh here, on the top right hand corner, it's a top mount. And the colour of the fridge? It's a silver one. It is really modern and perfectly matches the whole decor of my kitchen. I've made a note of that. So can you tell me the exact date you purchased the fridge?",
+      "evidence": [
+        {
+          "start": 189,
+          "end": 195,
+          "quote": "silver",
+          "questionIds": [
+            "lt28-q2"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 141.2,
+      "endSeconds": 162.4,
+      "text": "I remember it was delivered on January the 15th. I must have bought it a couple of days earlier. Right, it was on the 12th. Okay, then what is the problem with the fridge? Oh, it's a complete disaster. First, there's something wrong with the alarm. I mean, it's beeping continuously, even when the door is shut.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 162.4,
+      "endSeconds": 180.24,
+      "text": "It's really annoying. And there's also a problem with its temperature control. It's now 10 degrees, but I set it to be minus 8. It seemed to be working fine for the first couple of days. Sorry about that, but rest assured, madam, we'll fix it all.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 194.16,
+      "endSeconds": 238.84,
+      "text": "Now, listen and answer question 6 to 10. Where is your maintenance centre? Ken's appliance is located on Elm Street, just a few steps up from the station. And did the broken fridge cause any loss to you? Yes, actually, it was used to store food for my sandwich shop. Any idea of the total value of the loss?",
+      "evidence": [
+        {
+          "start": 146,
+          "end": 153,
+          "quote": "station",
+          "questionIds": [
+            "lt28-q6"
+          ]
+        },
+        {
+          "start": 252,
+          "end": 260,
+          "quote": "sandwich",
+          "questionIds": [
+            "lt28-q7"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 238.84,
+      "endSeconds": 263.72,
+      "text": "Let me make an estimate here. The vegetables in the fridge cost me around $50, and the meat cost more than $100. So the overall loss is about $180. I didn't notice the abnormal temperature until something inside went bad and the whole fridge smelled terrible. I had to toss everything away. Luckily no one ate the food inside and got sick.",
+      "evidence": [
+        {
+          "start": 143,
+          "end": 146,
+          "quote": "180",
+          "questionIds": [
+            "lt28-q8"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 263.72,
+      "endSeconds": 281.4,
+      "text": "That's a relief. But the damage has really caused me great inconvenience. I've nowhere to put the raw materials and thus could not open for business these days. The longer it takes to fix the fridge the more it will cost me. You know, I have a whole bunch of bills to pay like water, electricity, rent.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 281.4,
+      "endSeconds": 298.2,
+      "text": "Don't worry, we'll attend to your problems as soon as possible. I need to know precisely when you can send a guy to fix all the problems. It is very urgent. Is there anyone who can keep me posted on the latest information? How about this? I'll have the manager ring you later. Does that work for you?",
+      "evidence": [
+        {
+          "start": 253,
+          "end": 260,
+          "quote": "manager",
+          "questionIds": [
+            "lt28-q9"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 298.2,
+      "endSeconds": 319.5,
+      "text": "Okay, I'll be expecting his call then. Do you know what exactly is wrong with the fridge? For your case, we'll assume it's the door that has to be fixed. The abnormal temperature and the noisy alarm both indicate that. Yes indeed, I've just noticed that the door is dented. It may have to be replaced then, but we'll have to check the availability of our repair guy first.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 319.5,
+      "endSeconds": 323.78,
+      "text": "We'll phone you back later. Okay, thank you. You're welcome. Bye.",
+      "evidence": []
+    }
+  ]
+}

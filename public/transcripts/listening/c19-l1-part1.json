@@ -1,0 +1,154 @@
+{
+  "sectionId": "c19-l1-part1",
+  "title": "Part 1",
+  "audioSha256": "0bcd40b51a5a99d2f38014890d42243f2fff8576894d6fbb4d7c985a161b47aa",
+  "audioUrl": "/audio/cambridge-ielts/19-test-1-part-1.mp3?v=0bcd40b51a5a",
+  "source": {
+    "label": "IvyGoo Listening recording"
+  },
+  "status": "audio-derived",
+  "turns": [
+    {
+      "startSeconds": 0.0,
+      "endSeconds": 29.0,
+      "text": "IELTS 19. Published by Cambridge University Press and Assessment 2024. This recording is copyright. Test 1. This is the IELTS Listening Test. You will hear a number of different recordings and you will have to answer questions on what you hear. There will be time for you to read the instructions and questions and you will have a chance to check your work.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 30.0,
+      "endSeconds": 45.84,
+      "text": "All the recordings will be played once only. The test is in four parts. At the end of the test, you will be given ten minutes to transfer your answers to an answer sheet.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 52.72,
+      "endSeconds": 59.92,
+      "text": "Part one. You will hear a teaching assistant calling a country park about a school visit.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 119.92,
+      "endSeconds": 151.92,
+      "text": "What would you like to know? Well, I'm new to this area. So perhaps you could tell me something about the park first, please. Of course. Altogether, the park covers 170 acres, that 69 hectares. There are three main types of habitat, wetland, grassland and woodland. The woods are well established and varied and varied with an oak plantation and other areas of mixed species.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 151.92,
+      "endSeconds": 183.92,
+      "text": "Right. The wetland is quite varied too. The original farmland was dug up around 40 years ago to extract gravel. Once this work was completed, the gravel pits filled with water, forming the two large lakes. There are also several smaller ones, ponds and a stream that flows through the park. Okay, so I suppose with these different habitats there's quite a variety of wildlife.",
+      "evidence": [
+        {
+          "start": 255,
+          "end": 261,
+          "quote": "stream",
+          "questionIds": [
+            "c19-l1-q2"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 183.92,
+      "endSeconds": 209.52,
+      "text": "There certainly is. A lot of different species of birds and insects and also animals like deer and rabbits. And I understand you organise educational visits for school parties. That's right. We can organise a wide range of activities and adapt them to suit all ages. Can you give me some examples of the activities?",
+      "evidence": []
+    },
+    {
+      "startSeconds": 209.52,
+      "endSeconds": 236.2,
+      "text": "Well, one focus is on science where we help children to discover and study plants, trees and insects. They also collect and analyse data about the things they see. Another focus is on geography. The park is a great environment to learn and practice reading a map and using a compass to navigate around the park.",
+      "evidence": [
+        {
+          "start": 132,
+          "end": 136,
+          "quote": "data",
+          "questionIds": [
+            "c19-l1-q3"
+          ]
+        },
+        {
+          "start": 259,
+          "end": 262,
+          "quote": "map",
+          "questionIds": [
+            "c19-l1-q4"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 236.2,
+      "endSeconds": 264.16,
+      "text": "Do you do anything connected with history? Yes, we do. For instance, the children can explore how the use of the land has changed over time. Then there's leisure and tourism. That focuses on your visitors, I would imagine. Yes, mostly. The children find out about them, their requirements, the problems they make and how we manage these.",
+      "evidence": [
+        {
+          "start": 196,
+          "end": 204,
+          "quote": "visitors",
+          "questionIds": [
+            "c19-l1-q5"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 264.16,
+      "endSeconds": 280.16,
+      "text": "And another subject we cover is music. Hear the children experiment with natural materials to create sounds and explore rhythm and tempo. That must be fun. Most children really enjoy it.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 316.36,
+      "endSeconds": 343.08,
+      "text": "And of course, all the activities are educational too. Learning outside the classroom encourages children to be creative and to explore and discover for themselves. I would imagine they get a sense of freedom that might not be a normal part of their lives. That's right. And very often, the children discover that they can do things they didn't know they could do.",
+      "evidence": [
+        {
+          "start": 201,
+          "end": 208,
+          "quote": "freedom",
+          "questionIds": [
+            "c19-l1-q7"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 343.08,
+      "endSeconds": 378.66,
+      "text": "And they develop new skills. This gives them greater self-confidence. It sounds great. So what about the practical side of it? How much does it cost for a full day visit? We would expect to bring between 30 and 40 children. If there are over 30, it costs £4.95 for each child who attends on the day. We invoice you afterwards, so you don't pay for children who can't come because of sickness, for example.",
+      "evidence": [
+        {
+          "start": 21,
+          "end": 27,
+          "quote": "skills",
+          "questionIds": [
+            "c19-l1-q8"
+          ]
+        },
+        {
+          "start": 256,
+          "end": 260,
+          "quote": "4.95",
+          "questionIds": [
+            "c19-l1-q9"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 378.66,
+      "endSeconds": 402.16,
+      "text": "There's no charge for leaders and other adults, as many as you want to bring. That sounds very fair. Well, thanks for all the information. I'll need to discuss it with my colleagues, and I hope to get back to you soon to make a booking. We'll look forward to hearing from you. Goodbye. Goodbye and thank you.",
+      "evidence": [
+        {
+          "start": 22,
+          "end": 29,
+          "quote": "leaders",
+          "questionIds": [
+            "c19-l1-q10"
+          ]
+        }
+      ]
+    }
+  ]
+}

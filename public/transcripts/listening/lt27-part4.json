@@ -1,0 +1,166 @@
+{
+  "sectionId": "lt27-part4",
+  "title": "Cube Houses",
+  "audioSha256": "e731d04f8337b4e10d7c8b689b9fa7c7fb6cd73302f2f2a371fbcf63a393e6ef",
+  "audioUrl": "/audio/ielts-listening/test27-part4.mp3",
+  "source": {
+    "label": "IvyGoo Listening recording"
+  },
+  "status": "audio-derived",
+  "turns": [
+    {
+      "startSeconds": 71.52,
+      "endSeconds": 95.7,
+      "text": "Good morning. In today's lecture, we're going to look at the cube houses, an iconic architectural complex in Rotterdam. First, I'm going to be telling you about the history behind it. As many may know, not much survived the bombing of Rotterdam during World War II, and it took a long while for the city to start the urban regeneration project.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 95.7,
+      "endSeconds": 117.84,
+      "text": "Dutch architect Jie Blomm designed Rotterdam's cube houses in the late 70s at the request of the city's planners. He had previously experimented with cubic architecture in the city of Helmand. So, when he was offered this project in the older Harvan area of the city, he decided to expand upon his original idea.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 117.84,
+      "endSeconds": 141.28,
+      "text": "Blom believed that urban communities should live together under an urban roof. He designed the cube houses to recreate daily life in a village, where individuals are closely connected and yet have their own separate space. And even after more than 30 years, the cube houses remain one of the city's most eye-catching developments.",
+      "evidence": [
+        {
+          "start": 135,
+          "end": 142,
+          "quote": "village",
+          "questionIds": [
+            "lt27-q31"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 141.28,
+      "endSeconds": 181.36,
+      "text": "It's easy to see why these striking homes are cubes tilted 45 degrees on their side. The result is buildings that look, feel and behave unlike anything you'll find elsewhere in the world. The concept behind these houses is that each elevated cube seems like a tree. and collectively the cube houses are in the shape of a forest with each triangular roof representing a treetop. Interestingly these houses are located right over a pedestrian bridge across one of the busiest streets into the city centre next to a railway station.",
+      "evidence": [
+        {
+          "start": 260,
+          "end": 264,
+          "quote": "tree",
+          "questionIds": [
+            "lt27-q32"
+          ]
+        },
+        {
+          "start": 441,
+          "end": 447,
+          "quote": "bridge",
+          "questionIds": [
+            "lt27-q33"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 181.36,
+      "endSeconds": 219.74,
+      "text": "The traffic-free area that connects the cubes includes a little children's playground as well as small offices and studios. With thriving restaurants and cafes right on the doorstep, they were designed with the community very much in mind. However, the cube housing's development endured various challenges and complications during design and construction, and it once stopped as the designer had difficulty in finance. Luckily, the project resumed within two weeks, after the designer received another round of grants from the city council.",
+      "evidence": [
+        {
+          "start": 411,
+          "end": 418,
+          "quote": "finance",
+          "questionIds": [
+            "lt27-q34"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 223.74,
+      "endSeconds": 266.46,
+      "text": "So, what makes the Cube House is different from traditional architecture? Let's look at some of its unique design features. Each Cube House has a space of 100 square meters and is divided into three floors and it is very striking to see these houses fixed on one angle. The tilted residences are constructed on three concrete pillars. The whole construction is made of 38 regular cube units all connected together with two super-sized cubes at both ends of the string. One of the two larger cubes was developed as an architecture school and there is another building recently built between",
+      "evidence": [
+        {
+          "start": 317,
+          "end": 325,
+          "quote": "concrete",
+          "questionIds": [
+            "lt27-q35"
+          ]
+        },
+        {
+          "start": 530,
+          "end": 536,
+          "quote": "school",
+          "questionIds": [
+            "lt27-q36"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 266.46,
+      "endSeconds": 288.54,
+      "text": "Between it and a warehouse. Standing at three floors tall, their ground floor is the entrance. When you enter a cube house, the first thing to get used to is that all the walls are slanted. You must take a narrow staircase to reach the lower floor. This level and the top level are both triangle shaped.",
+      "evidence": [
+        {
+          "start": 287,
+          "end": 295,
+          "quote": "triangle",
+          "questionIds": [
+            "lt27-q37"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 288.54,
+      "endSeconds": 318.86,
+      "text": "The lower level contains an open kitchen and a living room. The medium level houses a bathroom and two bedrooms, while the top level provides a great view, since the apex of the room is a three-sided pyramid with windows all around. In some cases the top floor is used as a small rooftop garden. And as you enter the top half of the structure, your initial inclination may well be to mind your head.",
+      "evidence": [
+        {
+          "start": 288,
+          "end": 294,
+          "quote": "garden",
+          "questionIds": [
+            "lt27-q38"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 318.86,
+      "endSeconds": 343.06,
+      "text": "Now that you know the history and design features behind these odd-looking houses, you might be thinking about how it is to live in them. After curious bystanders kept disturbing the cube houses' residents, one shrewd owner opened the Show Cube Museum, which gives visitors the chance to take a tour around a fully furnished cube house.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 343.06,
+      "endSeconds": 388.14,
+      "text": "It also highlights some of the everyday challenges that the residents face, such as buying and fitting furniture for a structure without straight walls. In recent years, Rotterdam's cube houses have been joined by another architectural icon just across the square. Rotterdam's market hall, the largest indoor market in the Netherlands, is another multi-purpose residential and retail complex that will live long in your memory as well as helping to fill your belly with tasty treats. In 2009, the Rotterdam-based personal architecture BNA converted one of the larger cubes for one of the leading stay-okay hostile chains",
+      "evidence": [
+        {
+          "start": 284,
+          "end": 288,
+          "quote": "hall",
+          "questionIds": [
+            "lt27-q39"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 388.14,
+      "endSeconds": 418.62,
+      "text": "In the Netherlands. Today, the hostel invites everyone to experience what it's like to live in a cube house and enjoy a stunning panoramic vista of the surrounding area. What attracts guests most is its ideal location with a major railway station within a five minute walk. The accommodation is also offered at a fair price which appeals to visitors both from home and abroad.",
+      "evidence": [
+        {
+          "start": 209,
+          "end": 217,
+          "quote": "location",
+          "questionIds": [
+            "lt27-q40"
+          ]
+        }
+      ]
+    }
+  ]
+}

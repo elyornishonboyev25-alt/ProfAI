@@ -1,0 +1,171 @@
+{
+  "sectionId": "c11-l3-part4",
+  "title": "Part 4",
+  "audioSha256": "54c118cc21d6d0bd39cb6b8ab88eab9580bfefb60a12983de69bd1e8aa3aec99",
+  "audioUrl": "/audio/cambridge-ielts/11-test-3-part-4.mp3?v=54c118cc21d6",
+  "source": {
+    "label": "IvyGoo Listening recording"
+  },
+  "status": "audio-derived",
+  "turns": [
+    {
+      "startSeconds": 96.44,
+      "endSeconds": 120.08,
+      "text": "So what I'm going to talk about to you today is something called ethnography. This is a type of research aimed at exploring the way human cultures work. It was first developed for use in anthropology and it has also been used in sociology and communication studies. So, what's it got to do with business, you may ask?",
+      "evidence": []
+    },
+    {
+      "startSeconds": 120.08,
+      "endSeconds": 142.48,
+      "text": "Well, business is a finding that ethnography can offer them deeper insight into the possible needs of customers, either present or future, as well as providing valuable information about their attitudes towards existing products. And ethnography can also help companies to design new products or services that customers really want.",
+      "evidence": [
+        {
+          "start": 193,
+          "end": 202,
+          "quote": "attitudes",
+          "questionIds": [
+            "c11-l3-q31"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 142.48,
+      "endSeconds": 182.86,
+      "text": "Let's look at some examples of how ethnographic research works in business. One team of researchers did a project for a company manufacturing kitchen equipment. They watched how cooks used measuring cups to measure out things like sugar and flour. They saw that the cooks had to check and recheck the contents because although the measuring cups had numbers inside them, the cooks couldn't see these easily. So a new design of cup was developed to overcome this problem and it was a top seller. Another team of ethnographic researchers looked",
+      "evidence": [
+        {
+          "start": 350,
+          "end": 357,
+          "quote": "numbers",
+          "questionIds": [
+            "c11-l3-q32"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 182.86,
+      "endSeconds": 213.82,
+      "text": "At how cell phones were used in Uganda, in Africa. They found that people who didn't have their own phones could pay to use the phones of local entrepreneurs. Because these customers paid in advance for their calls, they were eager to know how much time they'd spent on the call so far. So the phone company designed phones for use globally with this added feature. Ethnographic research has also been carried out in computer companies.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 213.82,
+      "endSeconds": 239.34,
+      "text": "In one company IT systems administrators were observed for several weeks. It was found that a large amount of their work involved communicating with colleagues in order to solve problems, but that they didn't have a standard way of exchanging information from spreadsheets and so on. So the team came up with an idea for software that would help them to do this.",
+      "evidence": [
+        {
+          "start": 321,
+          "end": 329,
+          "quote": "software",
+          "questionIds": [
+            "c11-l3-q34"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 239.34,
+      "endSeconds": 263.74,
+      "text": "In another piece of research, a team observed and talked to nurses working in hospitals. This led to the recognition that the nurses needed to access the computer records of their patients no matter where they were. This led to the development of a portable computer tablet that allowed the nurses to check records in locations throughout the hospital.",
+      "evidence": [
+        {
+          "start": 180,
+          "end": 188,
+          "quote": "patients",
+          "questionIds": [
+            "c11-l3-q35"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 263.74,
+      "endSeconds": 293.4,
+      "text": "Occasionally, research can be done even in environments where the researchers can't be present. For example, in one project done for an airline, respondents used their smartphones to record information during airline trips, in a study aiming at tracking the emotions of passengers during a flight. So, what makes studies like these different from ordinary research?",
+      "evidence": [
+        {
+          "start": 258,
+          "end": 266,
+          "quote": "emotions",
+          "questionIds": [
+            "c11-l3-q36"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 293.4,
+      "endSeconds": 317.18,
+      "text": "Let's look at some of the general principles behind ethnographic research in business. First of all, the researcher has to be completely open-minded. He or she hasn't thought up a hypothesis to be tested, as is the case in other types of research. Instead, they wait for the participants in the research to inform them.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 317.18,
+      "endSeconds": 346.68,
+      "text": "As far as choosing the participants themselves is concerned, that's not really all that different from ordinary research. The criteria, according to which the participants are chosen, may be something as simple as the age bracket they fall into, or the researchers may select them according to their income, or they might try to find a set of people who all use a particular product, for example. But it's absolutely crucial to recruit the right people as participants.",
+      "evidence": [
+        {
+          "start": 300,
+          "end": 306,
+          "quote": "income",
+          "questionIds": [
+            "c11-l3-q37"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 346.68,
+      "endSeconds": 371.8,
+      "text": "As well as the criteria I've mentioned, they have to be comfortable talking about themselves and being watched as they go about their activities. Actually, most researchers say that people open up pretty easily, maybe because they're often in their own home or workplace. So what makes this type of research special is that it's not just a matter of sending a questionnaire to the participants.",
+      "evidence": [
+        {
+          "start": 56,
+          "end": 67,
+          "quote": "comfortable",
+          "questionIds": [
+            "c11-l3-q38"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 371.8,
+      "endSeconds": 404.48,
+      "text": "Instead, the research is usually based on first-hand observation of what they are doing at the time. But that doesn't mean that the researcher never talks to the participants. However, unlike in traditional research, in this case, it's the participant rather than the researchers, who decides what direction the interview will follow. This means that there is less likelihood of the researcher imposing his or her own ideas on the participant.",
+      "evidence": [
+        {
+          "start": 53,
+          "end": 64,
+          "quote": "observation",
+          "questionIds": [
+            "c11-l3-q39"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 404.48,
+      "endSeconds": 425.84,
+      "text": "But after they have said goodbye to their participants and got back to their office, the researchers work isn't finished. Most researchers estimate that 70 to 80 percent of their time is spent not on the collecting of data, but on its analysis, looking at photos, listening to recordings and transcribing them and so on.",
+      "evidence": [
+        {
+          "start": 235,
+          "end": 243,
+          "quote": "analysis",
+          "questionIds": [
+            "c11-l3-q40"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 425.84,
+      "endSeconds": 456.3,
+      "text": "The researchers may end up with hundreds of pages of notes, and to determine what significant they don't focus on the sensational things or the unusual things. Instead, they try to identify a pattern of some sort in all this data, and to discern the meaning behind This can result in some compelling insights that can in turn feed back to the whole design process.",
+      "evidence": []
+    }
+  ]
+}

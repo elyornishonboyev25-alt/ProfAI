@@ -1,0 +1,170 @@
+{
+  "sectionId": "c14-l3-part1",
+  "title": "Part 1",
+  "audioSha256": "0c3a789d973e910d192b00ec771727d9e74cd45475f3f8e51e094130ffa7c59a",
+  "audioUrl": "/audio/cambridge-ielts/14-test-3-part-1.m4a?v=0c3a789d973e",
+  "source": {
+    "label": "IvyGoo Listening recording"
+  },
+  "status": "audio-derived",
+  "turns": [
+    {
+      "startSeconds": 0.0,
+      "endSeconds": 37.1,
+      "text": "IELTS 14. TESTS 1-4. Published by Cambridge University Press and UCLS 2019. This recording is copyright. TESTS 3. You will hear a number of different recordings and you will have to answer questions on what you hear. There will be time for you to read the instructions and questions and you will have a chance to check your work.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 37.1,
+      "endSeconds": 75.12,
+      "text": "All the recordings will be played once only. The test is in four sections. At the end of the test, you will be given ten minutes to transfer your answers to an answer sheet. turn to section 1. Section 1. You will hear a man phoning the customer services manager of a hotel to get information about holding a conference there.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 75.12,
+      "endSeconds": 79.6,
+      "text": "First, you have some time to look at questions 1 to 5.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 104.96,
+      "endSeconds": 132.6,
+      "text": "You will see that there is an example that has been done for you. On this occasion only, the conversation relating to this will be played first. Hello, Flanders conference hotel. Oh hi, I wanted to ask about conference facilities at the hotel. Have I come through to the right person? You have under customer services manager.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 132.6,
+      "endSeconds": 161.72,
+      "text": "My name is Angela. The name of the customer services manager is Angela. So Angela has been written in the space. Now we shall begin. You should answer the questions as you listen, because you will not hear the recording a second time. carefully and answer questions one to five.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 164.72,
+      "endSeconds": 186.72,
+      "text": "Hello, Flanders Conference Hotel. Oh hi, I wanted to ask about conference facilities at the hotel. Have I come through to the right person? You have under customer services manager. My name is Angela. So how can I help you? Well, I'm calling from Barritan Stansons. We're a medical company based in Perth.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 186.72,
+      "endSeconds": 215.48,
+      "text": "Oh yes. And we're organising a conference for our clients to be held in Sydney. It'll be held over two days and we're expecting about 50 or 60 people. When were you thinking of having it? Some time early next year, like the end of January, it'd have to be a weekend. Ah, let me see. Our conference facilities are already booked for the weekend beginning January the 28th.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 215.48,
+      "endSeconds": 244.8,
+      "text": "You could do the first weekend in February. How about January the 21st? Erm, I'm afraid that's book 2. Well let's go for the February date then. So that's the weekend beginning the 4th. Ok, now can you tell me a bit about what conference facilities you have? Sure, so for talks and presentations we have the Tesla room.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 244.8,
+      "endSeconds": 275.72,
+      "text": "Sorry? Tesla, that's spelled T-E-S-L-A. It holds up to a hundred people and it's fully equipped with a projector and so on. How about a microphone? Yes, that'll be all set up ready for you and there'll be one that members of the audience can use too for questions if necessary. Fine. And we'll also need some sort of open area where people can sit and have a cup of coffee.",
+      "evidence": [
+        {
+          "start": 136,
+          "end": 146,
+          "quote": "microphone",
+          "questionIds": [
+            "c14-l3-q2"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 275.72,
+      "endSeconds": 298.0,
+      "text": "And we'd like to have an exhibition of our products and services there as well. So that'll need to be quite a big space. Mm-hmm, that's fine. There's a central atrium with all those facilities. And you can come before the conference starts if you want to set everything up. Great. And presume there's Wi-Fi.",
+      "evidence": [
+        {
+          "start": 25,
+          "end": 35,
+          "quote": "exhibition",
+          "questionIds": [
+            "c14-l3-q3"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 298.0,
+      "endSeconds": 326.0,
+      "text": "Oh yes, that's free and available throughout the hotel. Okay. Would you also like us to provide a buffet lunch? We can do a two course meal with a number of different options. What sort of price are we looking at for that? Well, I can send you a copy of this standard menu. That's $45 per person. Or you can have the special for $25 more.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 326.0,
+      "endSeconds": 331.4,
+      "text": "I think the standard should be okay, but yes send me the menu.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 373.44,
+      "endSeconds": 400.14,
+      "text": "Now we're also going to need accommodation on the Saturday night for some of the participants. I'm not sure how many, but probably about 25. So what do you charge for a room? Well, for Conferenced attendees, we have a 25% reduction. So we can offer you rooms at $135. Normally, a standard room's $180.",
+      "evidence": [
+        {
+          "start": 263,
+          "end": 266,
+          "quote": "135",
+          "questionIds": [
+            "c14-l3-q6"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 400.14,
+      "endSeconds": 425.16,
+      "text": "And does that include breakfast? Sure. And of course, guests can also make use of all the other facilities at the hotel. So we've got a spa where you can get massages and facials and so on. And there's a pool up on the roof for the use of guests. Oh, great. Now, what about transport links? The hotel's downtown, isn't it?",
+      "evidence": [
+        {
+          "start": 204,
+          "end": 208,
+          "quote": "pool",
+          "questionIds": [
+            "c14-l3-q7"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 425.16,
+      "endSeconds": 453.2,
+      "text": "Yes. It's about 12 kilometres from the airport. But there's a complimentary shuttle bus for guests. And it's only about 10 minutes' walk from this central railway station. OK. Now, I don't know Sydney very well. Can you just give me an idea of the location of the hotel? Ah well, it's downtown on Wilby Street. That's quite a small street and it's not very far from the sea.",
+      "evidence": [
+        {
+          "start": 39,
+          "end": 46,
+          "quote": "airport",
+          "questionIds": [
+            "c14-l3-q8"
+          ]
+        },
+        {
+          "start": 370,
+          "end": 373,
+          "quote": "sea",
+          "questionIds": [
+            "c14-l3-q9"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 453.66,
+      "endSeconds": 478.9,
+      "text": "And of course, if the conference attendees want to go out on their Saturday evening, there's a huge choice of places to eat. Then, if they want to make a night of it, they can go on to one of the clubs in the area. There are a great many to choose from. Okay, so if we go ahead with this, can you give me some information about how much we're looking at it?",
+      "evidence": [
+        {
+          "start": 196,
+          "end": 201,
+          "quote": "clubs",
+          "questionIds": [
+            "c14-l3-q10"
+          ]
+        }
+      ]
+    }
+  ]
+}

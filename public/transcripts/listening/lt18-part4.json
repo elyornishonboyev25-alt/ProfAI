@@ -1,0 +1,164 @@
+{
+  "sectionId": "lt18-part4",
+  "title": "Insects as a food source",
+  "audioSha256": "4c0b9a0439c23e812ae0b4322cdcf359d19834997244320673b853b650b41c1b",
+  "audioUrl": "/audio/ielts-listening/listening-full-test-18.mp3",
+  "source": {
+    "label": "IvyGoo Listening recording"
+  },
+  "status": "audio-derived",
+  "turns": [
+    {
+      "startSeconds": 1408.16,
+      "endSeconds": 1440.84,
+      "text": "Good morning. Over the last few weeks we have been talking about the challenges of producing food for the global population. And there has been a lot of interest recently in new sources of food and one of the most interesting is insects. Well, why should insects be considered as a food source? Well, for a start, a number of them are full of protein, and many also have certain vitamins, which may surprise you, more so than a typical farm animal in fact.",
+      "evidence": [
+        {
+          "start": 379,
+          "end": 387,
+          "quote": "vitamins",
+          "questionIds": [
+            "lt18-q31"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 1440.84,
+      "endSeconds": 1460.84,
+      "text": "And compared to farm animals whose waste products contain a great deal of ammonia, the waste products of insects are far less acidic and would therefore do very little to the soil or to any of the rivers that run through farmland. Furthermore, when it comes to the production of insects, the expense would be very low.",
+      "evidence": [
+        {
+          "start": 197,
+          "end": 203,
+          "quote": "rivers",
+          "questionIds": [
+            "lt18-q32"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 1460.84,
+      "endSeconds": 1484.68,
+      "text": "No trees need be chopped down or forest turned to pasture, so the space that they would occupy would be radically smaller than for say cows or sheep. But even if some consumers decided that they'd rather not put insects in their shopping basket, We could also consider how insects might be added to animal feed, the food given to farm animals.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 1484.68,
+      "endSeconds": 1503.68,
+      "text": "It's already known that some insects, if they were part of the animal feed, would act as a sort of natural antibiotic within a cow or sheep's digestive system. Thus, removing the need for human intervention. This would be a cost effective and environmentally friendly alternative for farmers.",
+      "evidence": [
+        {
+          "start": 107,
+          "end": 117,
+          "quote": "antibiotic",
+          "questionIds": [
+            "lt18-q34"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 1507.84,
+      "endSeconds": 1535.36,
+      "text": "However, if consumers do decide that insects are a potential superfood, a way of feeding the world, then the next question is where do we source them from? The wild perhaps? Or should there be bread on insect farms? Well if we take from the wild, one potential consequence of this is that too many will be taken and in turn a species could become endangered or extinct.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 1535.36,
+      "endSeconds": 1557.72,
+      "text": "For insects which are harvested from the wild, we have no way of knowing where they have been or what they have come in contact with and this could have harmful consequences for human health. Imagine the scenario of food producers or retailers were supplied with insects that were carrying bacteria. This is not something we want to add to the food chain.",
+      "evidence": [
+        {
+          "start": 290,
+          "end": 298,
+          "quote": "bacteria",
+          "questionIds": [
+            "lt18-q35"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 1557.72,
+      "endSeconds": 1578.44,
+      "text": "If insects are bred on farms, the problems I've just outlined could be avoided and In many countries it's already the case that demand for insects is growing, really growing. And it's not in rural areas where you'd expect, but in fact in the cities, in Thailand for example where the demand has really shot up.",
+      "evidence": [
+        {
+          "start": 242,
+          "end": 248,
+          "quote": "cities",
+          "questionIds": [
+            "lt18-q36"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 1578.44,
+      "endSeconds": 1603.0,
+      "text": "However, people in countries where insects are traditionally what people eat, they'll tell you that when insects are intensively farmed their taste is simply not the same. Ironically, this is the same accusation that people have when it comes to the way that cows and sheep are raised. Insect farmers also face a series of challenges and researchers are keen to assist.",
+      "evidence": [
+        {
+          "start": 142,
+          "end": 147,
+          "quote": "taste",
+          "questionIds": [
+            "lt18-q37"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 1603.0,
+      "endSeconds": 1623.48,
+      "text": "First of all, when it comes to breeding, different insects have different requirements. For a start, it's essential to maintain a suitable temperature for many species to reproduce. If this isn't right, nothing's going to happen. The problem is something that often happens when any species is bred in a confined space.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 1623.48,
+      "endSeconds": 1651.44,
+      "text": "And so far researchers and farmers have not come up with any clear or long-term effective solution to it. We're talking about the problem of disease. You don't want to hold colony wiped out in one go. There's also the question of where insects need to be kept. If insects are to be bred as a superfood, then the tanks used to house them have to be better designed and this has to happen so that cleaning takes up less time.",
+      "evidence": [
+        {
+          "start": 141,
+          "end": 148,
+          "quote": "disease",
+          "questionIds": [
+            "lt18-q38"
+          ]
+        },
+        {
+          "start": 395,
+          "end": 403,
+          "quote": "cleaning",
+          "questionIds": [
+            "lt18-q39"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 1651.44,
+      "endSeconds": 1677.88,
+      "text": "If we're talking about mass production, we don't want this to be a time-consuming activity. And finally, like I said before, insects have long been part of the diet in some countries, but not so in others. If farmers want to encourage people and say England or France or Germany to eat insects, Then they're going to have to develop a strategy and I'm not talking about production but marketing.",
+      "evidence": [
+        {
+          "start": 385,
+          "end": 394,
+          "quote": "marketing",
+          "questionIds": [
+            "lt18-q40"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 1677.88,
+      "endSeconds": 1691.88,
+      "text": "Something that'll persuade potential customers to try something different. Well, I've given you a general overview of the situation. Now let's look at some specific examples.",
+      "evidence": []
+    }
+  ]
+}

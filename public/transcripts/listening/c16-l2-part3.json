@@ -1,0 +1,122 @@
+{
+  "sectionId": "c16-l2-part3",
+  "title": "Part 3",
+  "audioSha256": "c8ef85aec0e62fa1e96f21c34d774355d3b157ae80840f409e258ce120500c12",
+  "audioUrl": "/audio/cambridge-ielts/16-test-2-part-3.mp3?v=c8ef85aec0e6",
+  "source": {
+    "label": "IvyGoo Listening recording"
+  },
+  "status": "audio-derived",
+  "turns": [
+    {
+      "startSeconds": 53.2,
+      "endSeconds": 85.04,
+      "text": "So Luke, for our next psychology assignment we have to do something on sleep and dreams. Right. I've just read an article suggesting why we tend to forget most of our dreams soon after we wake up. I mean, most of my dreams aren't that interesting anyway. But what it said was that if we remembered everything, we might get mixed up about what actually happened and what we dreamed. So it's a sort of protection. I haven't heard that idea before.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 85.04,
+      "endSeconds": 112.24,
+      "text": "I'd always assumed that it was just that we didn't have room in our memories for all All that stuff. Me too. What do you think about the idea that our dreams may predict the future? It's a belief that you get all over the world. Yeah. Lots of people have a story of it happening to them. But the explanation I've read is that for each dream that comes true, we have thousands that don't, but we don't notice those.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 112.24,
+      "endSeconds": 141.32,
+      "text": "We don't even remember them. We just remember the ones where something in the real world, like a view or an action, happens to trigger a dream memory. Right. So it's just a coincidence really. Something else I read about is what they call segmented sleeping. That's a theory that hundreds of years ago, people used to get up in the middle of the night and have a chat or something to eat, then go back to bed.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 141.32,
+      "endSeconds": 165.12,
+      "text": "So I tried it myself. Why? Well, it's meant to make you more creative. I don't know why. But I gave it up after a week. It just didn't fit in with my lifestyle. But most preschool children have a short sleep in the day, don't they? There was an experiment some students did here last term to see at what age kids should stop having naps.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 165.12,
+      "endSeconds": 188.56,
+      "text": "But they didn't really find an answer. They spent a lot of time working out the most appropriate methodology, But the results didn't seem to show any obvious patterns. Right. Anyway, let's think about our assignment. Last time I had problems with the final stage, where we had to describe and justify how successful we thought we'd been.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 188.56,
+      "endSeconds": 203.92,
+      "text": "I struggled a bit with the action plan too. I was OK with the planning, but I got marked down for the self-assessment as well. And I had big problems with the statistical stuff. where I really lost marks. Right.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 250.92,
+      "endSeconds": 279.64,
+      "text": "So shall we plan what we have to do for this assignment? Okay. First we have to decide on our research question. So how about… is there a relationship between hours of sleep and number of dreams? Ok. Then we need to think about who we'll do the study on. About twelve people. Right. And shall we use other psychology students?",
+      "evidence": []
+    },
+    {
+      "startSeconds": 279.64,
+      "endSeconds": 306.6,
+      "text": "Let's use people from a different department. What about history? Yes. They might have interesting dreams. Or literature students. I don't really know any. Okay, forget that idea. Then we have to think about our methodology. So we could use observation, but that doesn't seem appropriate. No, it needs to be self-reporting I think.",
+      "evidence": [
+        {
+          "start": 57,
+          "end": 64,
+          "quote": "history",
+          "questionIds": [
+            "c16-l2-q25"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 306.6,
+      "endSeconds": 331.6,
+      "text": "And we could ask them to answer questions online. But in this case, paper might be better, as they'll be doing it straight after they wake up. In fact, while they're still half asleep. Right. And we'll have to check the ethical guidelines for this sort of research. Mmm. Because our experiment involves humans, so there are special regulations.",
+      "evidence": [
+        {
+          "start": 68,
+          "end": 73,
+          "quote": "paper",
+          "questionIds": [
+            "c16-l2-q26"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 331.6,
+      "endSeconds": 358.76,
+      "text": "Yes. I had a look at those for another assignment I did. There's a whole section on risk assessment. And another section on making sure they aren't put under any unnecessary stress. Let's hope they don't have any bad dreams. Yeah. Then, when we've collected all our data, we have to analyse it and calculate the correlation between our two variables.",
+      "evidence": [
+        {
+          "start": 174,
+          "end": 180,
+          "quote": "stress",
+          "questionIds": [
+            "c16-l2-q28"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 358.76,
+      "endSeconds": 376.6,
+      "text": "That's time-sleeping and number of dreams. And then present our results visually in a graph. Right, and the final thing is to think about our research and evaluate it. So that seems quite straightforward. Yeah. So now let's get started.",
+      "evidence": [
+        {
+          "start": 86,
+          "end": 91,
+          "quote": "graph",
+          "questionIds": [
+            "c16-l2-q29"
+          ]
+        },
+        {
+          "start": 155,
+          "end": 163,
+          "quote": "evaluate",
+          "questionIds": [
+            "c16-l2-q30"
+          ]
+        }
+      ]
+    }
+  ]
+}

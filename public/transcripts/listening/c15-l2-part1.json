@@ -1,0 +1,169 @@
+{
+  "sectionId": "c15-l2-part1",
+  "title": "Part 1",
+  "audioSha256": "77d6a1fc3f48b174016f365dfd23f329425679fc5704f74160a7c9332283ef4d",
+  "audioUrl": "/audio/cambridge-ielts/15-test-2-part-1.mp3?v=77d6a1fc3f48",
+  "source": {
+    "label": "IvyGoo Listening recording"
+  },
+  "status": "audio-derived",
+  "turns": [
+    {
+      "startSeconds": 84.64,
+      "endSeconds": 106.64,
+      "text": "Good morning, your through to the tourist information office. Tim speaking, how can I help you? Oh, hello. Could you give me some information about next month's festival please? My family and I will be staying in the town that week. Of course. Well, it starts with a concert on the afternoon of the 17th.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 106.64,
+      "endSeconds": 133.64,
+      "text": "Oh, I heard about that. The orchestra and singers come from the USA, don't they? They're from Canada. They're very popular over there. They're going to perform a number of well-known pieces that will appeal to children as well as adults. That sounds good. My whole family are interested in music. The next day, the 18th, there's a performance by a ballet company called Youstarters.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 133.64,
+      "endSeconds": 166.6,
+      "text": "Sorry? The name is spelled E-U-S-T-A-T-I-S. They appeared in last year's festival and went down very well. Again, their program is designed for all ages. Good. I expect we'll go to that. I hope there's going to be a play during the festival. A comedy, ideally. You're in luck. On the 19th and 20th, a local amateur group are performing one written by a member of the group.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 166.6,
+      "endSeconds": 189.8,
+      "text": "It's called Jemima. That'll be on in the town hall. They've already performed it two or three times. I haven't seen it myself, but the review in the local paper was very good. And is it suitable for children? Yes. In fact, it's aimed more at children than at adults. So both performances are in the afternoon.",
+      "evidence": [
+        {
+          "start": 135,
+          "end": 141,
+          "quote": "review",
+          "questionIds": [
+            "c15-l2-q2"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 189.8,
+      "endSeconds": 215.32,
+      "text": "And what about dance? Will there be any performances? Yes, also on the 20th, but in the evening. A professional company is putting on a show of modern pieces with electronic music by young composers. Uh-huh. The show is about how people communicate, or fail to communicate with each other. So it's got the rather strange name, chat.",
+      "evidence": [
+        {
+          "start": 15,
+          "end": 20,
+          "quote": "dance",
+          "questionIds": [
+            "c15-l2-q3"
+          ]
+        },
+        {
+          "start": 327,
+          "end": 331,
+          "quote": "chat",
+          "questionIds": [
+            "c15-l2-q4"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 215.32,
+      "endSeconds": 222.12,
+      "text": "I suppose that's because that's something we do both face to face and online. That's right.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 245.32,
+      "endSeconds": 286.14,
+      "text": "Now, listen and answer questions 5 to 10. Now there are also some workshops and other activities. They'll all take place at least once every day, so everyone who wants to take part will have a chance. Good. We're particularly interested in cookery. You don't happen to have a cookery workshop, do you?",
+      "evidence": []
+    },
+    {
+      "startSeconds": 286.14,
+      "endSeconds": 308.44,
+      "text": "We certainly do. It's going to focus on how to make food part of a healthy lifestyle. And it'll show that even sweet things like cakes can contain much less sugar than they usually do. Hmm, that might be worth going to. We're trying to encourage our children to cook. Another workshop is just for children.",
+      "evidence": [
+        {
+          "start": 67,
+          "end": 74,
+          "quote": "healthy",
+          "questionIds": [
+            "c15-l2-q5"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 308.44,
+      "endSeconds": 333.32,
+      "text": "And that's on creating posters to reflect the history of the town. The aim is to make children aware of how both the town and people's lives have changed over the centuries. The results will be exhibited in the community centre. Then the other workshop is in toy making. And that's for adults only. Oh, why is that?",
+      "evidence": [
+        {
+          "start": 23,
+          "end": 30,
+          "quote": "posters",
+          "questionIds": [
+            "c15-l2-q6"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 333.32,
+      "endSeconds": 358.12,
+      "text": "Because it involves carpentry. Participants will be making toys out of wood. So there'll be a lot of sharp chisels and other tools around. Mmm, it makes sense to keep children away from it. Exactly. Now let me tell you about some of the outdoor activities. They'll be supervised while swimming. Wild swimming? What's that?",
+      "evidence": [
+        {
+          "start": 71,
+          "end": 75,
+          "quote": "wood",
+          "questionIds": [
+            "c15-l2-q7"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 358.12,
+      "endSeconds": 382.92,
+      "text": "It just means swimming in natural waters rather than a swimming pool. Oh, okay. In a lake, for instance. Yes. There's a beautiful one just outside the town, and that'll be the venue for the swimming. There'll be lifeguards on duty, so it's suitable for all ages. And finally, there'll be a walk in some nearby woods every day.",
+      "evidence": [
+        {
+          "start": 85,
+          "end": 89,
+          "quote": "lake",
+          "questionIds": [
+            "c15-l2-q8"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 382.92,
+      "endSeconds": 405.52,
+      "text": "The leader is an expert on insects. He'll show some that live in the woods and how important they are for the environment. So, there are going to be all sorts of different things to do during the festival. They certainly are. If you'd like to read about how the preparations for the festival are going, the festival organizer is keeping a blog.",
+      "evidence": [
+        {
+          "start": 27,
+          "end": 34,
+          "quote": "insects",
+          "questionIds": [
+            "c15-l2-q9"
+          ]
+        },
+        {
+          "start": 339,
+          "end": 343,
+          "quote": "blog",
+          "questionIds": [
+            "c15-l2-q10"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 405.52,
+      "endSeconds": 415.92,
+      "text": "Just search online for the festival website and you'll find it. Well, thank you very much for all the information. You're welcome. Goodbye.",
+      "evidence": []
+    }
+  ]
+}

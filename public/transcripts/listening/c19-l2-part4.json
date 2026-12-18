@@ -1,0 +1,161 @@
+{
+  "sectionId": "c19-l2-part4",
+  "title": "Part 4",
+  "audioSha256": "d3fb038b8fd265e45ce01f4c36605f3895c5445e9a291d2d522a333428c6b56c",
+  "audioUrl": "/audio/cambridge-ielts/19-test-2-part-4.mp3?v=d3fb038b8fd2",
+  "source": {
+    "label": "IvyGoo Listening recording"
+  },
+  "status": "audio-derived",
+  "turns": [
+    {
+      "startSeconds": 72.24,
+      "endSeconds": 102.02,
+      "text": "For my project on invertebrates I chose to study tardigrades. These are microscopic or to be more precise near microscopic animals. There are well over a thousand known species of these tiny animals which belong to the phylum Tardigrada. Most Tardigrades range in length from 0.05 to 1mm, though the largest species can grow to be 1.2mm in length.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 102.02,
+      "endSeconds": 127.98,
+      "text": "They are also sometimes called water bears, water because that's where they thrive best and bear because of the way they move. Moss Piglet is another name for Tardigrades because of the way they look when viewed from the front. They were first discovered in Germany in 1773 by Johann Goetzer, who coined the name Tardigrade.",
+      "evidence": [
+        {
+          "start": 121,
+          "end": 125,
+          "quote": "move",
+          "questionIds": [
+            "c19-l2-q31"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 127.98,
+      "endSeconds": 155.92,
+      "text": "As I say, there are many different species of Tardigrade. Too many to describe here, but generally speaking, the different species share similar physical traits. They have The body which is short and also rounded, a bit like a barrel. And the body comprises four segments. Each segment has a pair of legs, at the end of which are between four and eight sharp claws.",
+      "evidence": [
+        {
+          "start": 190,
+          "end": 195,
+          "quote": "short",
+          "questionIds": [
+            "c19-l2-q32"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 155.92,
+      "endSeconds": 185.82,
+      "text": "I should also say that some species don't have any claws. What they have are discs. And these work by means of suction. They enable the tardigrade to cling on to surfaces or to grip its prey. Within the body there are no lungs or any organs for breathing at all. Instead, oxygen and also blood are transported in a fluid that fills the cavity of the body.",
+      "evidence": [
+        {
+          "start": 77,
+          "end": 82,
+          "quote": "discs",
+          "questionIds": [
+            "c19-l2-q33"
+          ]
+        },
+        {
+          "start": 272,
+          "end": 278,
+          "quote": "oxygen",
+          "questionIds": [
+            "c19-l2-q34"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 185.82,
+      "endSeconds": 211.94,
+      "text": "As far as the tardigrade's head is concerned, the best way I can describe this is that it looks rather strange, a bit squashed even. So many of the websites I looked at described its appearance as cute, which isn't exactly very scientific. The tardigrade's mouth is a kind of tube that can open outwards to reveal teeth like structures known as stylates.",
+      "evidence": [
+        {
+          "start": 276,
+          "end": 280,
+          "quote": "tube",
+          "questionIds": [
+            "c19-l2-q35"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 211.94,
+      "endSeconds": 260.26,
+      "text": "These are sharp enough to pierce plant or animal cells. So where are tardigrades found? Well, they live in every part of the world in a variety of habitats, most commonly on the bed of a lake or on many kinds of plants or in very wet environments. There's been some interesting research which has found that tardigrades are capable of surviving radiation and very high pressure and they're also able to withstand temperatures as cold as minus 200 degrees centigrade or highs of more than 148 degrees centigrade, which is incredibly hot.",
+      "evidence": [
+        {
+          "start": 413,
+          "end": 425,
+          "quote": "temperatures",
+          "questionIds": [
+            "c19-l2-q36"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 260.26,
+      "endSeconds": 304.74,
+      "text": "It has been said that tardigrades could survive long after human beings have been wiped out, even in the event of an asteroid hitting the earth. conditions become too extreme and tardigrades are at risk of drying out, they enter a state called cryptobiosis. They curl into a ball called a ton, that's TUN, by retracting their head and legs, and their metabolism drops to less than 1% of normal levels. They can remain like this until they are reintroduced to water, when they will come back to life in a matter of a few hours. While in a state of cryptobiosis, tardigrades produce a protein",
+      "evidence": [
+        {
+          "start": 583,
+          "end": 590,
+          "quote": "protein",
+          "questionIds": [
+            "c19-l2-q37"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 304.74,
+      "endSeconds": 338.58,
+      "text": "That protects their DNA. In 2016, scientists revived two tardigrades that had been tons for more than 30 years. There was a report that, in 1948, a 120-year-old ton was revived, but this experiment has never been repeated. There are currently several tests taking place in space to determine how long tardigrades might be able to survive there. I believe the record so far is ten days.",
+      "evidence": [
+        {
+          "start": 273,
+          "end": 278,
+          "quote": "space",
+          "questionIds": [
+            "c19-l2-q38"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 338.58,
+      "endSeconds": 386.62,
+      "text": "So moving on, in terms of their diet, tardigrades consume liquids in order to survive, although though they have teeth, they don't use these for chewing. They suck the juices from moss or extract fluid from seaweed, but some species prey on other tardigrades, from other species or within their own. I suppose this isn't surprising given that tardigrades are mainly comprised of liquid and are coated with a type of gel. Finally I'd like to mention the conservation status of Tardigrades. It is estimated that they have been in existence for approximately half a billion years and in that time they have survived five mass",
+      "evidence": [
+        {
+          "start": 207,
+          "end": 214,
+          "quote": "seaweed",
+          "questionIds": [
+            "c19-l2-q39"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 386.62,
+      "endSeconds": 412.68,
+      "text": "Extinctions. So it will probably come as no surprise to you that Tardigrades have not been evaluated by the International Union for Conservation of Nature and are not on any endangered list. Some researchers have described them as thriving. Does anyone have any questions they'd like to ask?",
+      "evidence": [
+        {
+          "start": 174,
+          "end": 184,
+          "quote": "endangered",
+          "questionIds": [
+            "c19-l2-q40"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,158 @@
+{
+  "sectionId": "lt20-part1",
+  "title": "Insurance Claim Form",
+  "audioSha256": "d54104a204a288728b822c297c6f0e97dbab4d23899df34e9f7f41de2465007b",
+  "audioUrl": "/audio/ielts-listening/listening-full-test-20.mp3",
+  "source": {
+    "label": "IvyGoo Listening recording"
+  },
+  "status": "audio-derived",
+  "turns": [
+    {
+      "startSeconds": 104.2,
+      "endSeconds": 125.56,
+      "text": "Hello Trinity Insurance Company. How can I help you? Oh hello, I need to make an insurance claim. There's been a lot of damage to my house. I have your name please. It's John Turner. Thank you. And do you have your client reference details? Yes. Do you need the letters as well? The three letters at the start.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 125.56,
+      "endSeconds": 154.0,
+      "text": "Yes please. Okay. It's TCJ-700-785. That's great. Bear with me a moment. Okay. I've got your details on the screen. Can I just confirm your address? It's number 23, Ocean Drive in Browns Bay. Correct. We've got a good view of the sea, but we get the bad weather as well. And I'll just make sure we've got the right phone number.",
+      "evidence": [
+        {
+          "start": 165,
+          "end": 170,
+          "quote": "Ocean",
+          "questionIds": [
+            "lt20-q2"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 154.0,
+      "endSeconds": 177.88,
+      "text": "071 884 9923. Yes, that's my cell phone. Okay, so you said that your house had suffered some damage. What was the cause of the damage? There was a really severe storm along our part of the coast. You might have seen it on the news. That was the 18th of May, wasn't it? Yes. We won't be forgetting that date in a hurry.",
+      "evidence": [
+        {
+          "start": 0,
+          "end": 12,
+          "quote": "071 884 9923",
+          "questionIds": [
+            "lt20-q3"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 177.88,
+      "endSeconds": 202.12,
+      "text": "So the storm? Did it cause any damage inside the house? Yes. We didn't think so at first, but the children have their own computer. Just a small one, and we can't get it to operate now. Strangely enough, it was next to their television, and that's still coming on. Anyway, we'd like to get it fixed as soon as possible because they need it for a school project work.",
+      "evidence": [
+        {
+          "start": 122,
+          "end": 130,
+          "quote": "computer",
+          "questionIds": [
+            "lt20-q4"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 202.12,
+      "endSeconds": 222.96,
+      "text": "Anything else? Well, there was so much rainwater that the area outside the house flooded and a lot of water got into the living room. So I suppose the carpet got very wet. Yes, particularly by the door. It's not so bad in the rest of the room, at least the furniture was safe. Alright, well that was lucky.",
+      "evidence": [
+        {
+          "start": 151,
+          "end": 157,
+          "quote": "carpet",
+          "questionIds": [
+            "lt20-q5"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 222.96,
+      "endSeconds": 245.96,
+      "text": "Yes, but the water got into the garage as well. Fortunately it didn't reach all the tools, but we'd just put a big suitcase in there and that really soaked up the water. You can't use it now. Okay, anything else in the garage? Well, yes, it's annoying because we don't need just bought the stuff. That's some equipment that we were going to use for camping.",
+      "evidence": [
+        {
+          "start": 115,
+          "end": 123,
+          "quote": "suitcase",
+          "questionIds": [
+            "lt20-q6"
+          ]
+        },
+        {
+          "start": 349,
+          "end": 356,
+          "quote": "camping",
+          "questionIds": [
+            "lt20-q7"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 245.96,
+      "endSeconds": 259.1,
+      "text": "We're going to have a go at cleaning it up this weekend, but we'll see. It might need to be replaced. Well, if you've just bought it, make sure you hang on to the receipts. That'll help speed up the claim. Right.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 286.96,
+      "endSeconds": 309.96,
+      "text": "And what about outside the house? Any external damage? Yes, there's some damage there too. We've already been in touch with the builder because there's water coming in through the roof, so we needed them to get up there and have a look. Alright, I see. And, um, our kitchen is just over the fence from our neighbor's house.",
+      "evidence": [
+        {
+          "start": 180,
+          "end": 184,
+          "quote": "roof",
+          "questionIds": [
+            "lt20-q8"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 309.96,
+      "endSeconds": 326.96,
+      "text": "They got a new aerial fitted a few weeks ago and it came away in the wind and it smashed a window that's on the side wall of our kitchen. It's not a big one so we've put some cardboard over it for the time being. I think it'll be your neighbor's insurance that covers that damage, but I'll make a note of it for now.",
+      "evidence": [
+        {
+          "start": 91,
+          "end": 97,
+          "quote": "window",
+          "questionIds": [
+            "lt20-q9"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 326.96,
+      "endSeconds": 345.96,
+      "text": "Okay, we need to arrange an inspection of your property. The inspector that's responsible for your area, she'll call you to work out a suitable time for her visit. Her name's Julia Lockhead. Because of that storm she's extremely busy. But look, in the meantime one thing you should do as soon as possible.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 345.96,
+      "endSeconds": 356.96,
+      "text": "You need to take a whole lot of photographs of all the items you described and send them to us. Buy email if that's convenient. We'll do. Okay, I just need a cuddle.",
+      "evidence": [
+        {
+          "start": 32,
+          "end": 43,
+          "quote": "photographs",
+          "questionIds": [
+            "lt20-q10"
+          ]
+        }
+      ]
+    }
+  ]
+}

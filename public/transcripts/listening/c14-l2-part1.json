@@ -1,0 +1,131 @@
+{
+  "sectionId": "c14-l2-part1",
+  "title": "Part 1",
+  "audioSha256": "39f8e825e45596fbac72e053e47d845dbc98b2ae990b32d7d4454478459e5bb2",
+  "audioUrl": "/audio/cambridge-ielts/14-test-2-part-1.m4a?v=39f8e825e455",
+  "source": {
+    "label": "IvyGoo Listening recording"
+  },
+  "status": "audio-derived",
+  "turns": [
+    {
+      "startSeconds": 152.82,
+      "endSeconds": 175.82,
+      "text": "Hi, come and take a seat. Thank you. My name's Carl Rogers and I'm one of the doctors here at the Total Health Clinic. So I understand this is your first visit to the clinic. Yes it is. Okay, well I hope you'll be very happy with the service you receive here. So if it's alright with you, I'll take a few details to help me give you the best possible service.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 175.82,
+      "endSeconds": 204.46,
+      "text": "Sure. So can I check first of all that we have the correct personal details for you? So your full name is Julie Ann Garcia. That's correct. Perfect and can I have a contact phone number? It's 219-442-9785 Okay and then can I just check that we have the correct date of birth? October 10th, 1992 Oh, I actually have 1991. I'll just correct that now.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 205.26,
+      "endSeconds": 227.44,
+      "text": "Right, so that's all good? Now I just need a few more personal details. Do you have an occupation either full-time or part-time? Yes, I work full time in estrahazes, you know the restaurant chain. I started off as a waitress there a few years ago and I'm a manager now. I know them. Yeah, they're down on 114th Street, aren't they?",
+      "evidence": [
+        {
+          "start": 257,
+          "end": 264,
+          "quote": "manager",
+          "questionIds": [
+            "c14-l2-q3"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 227.44,
+      "endSeconds": 247.74,
+      "text": "That's right. Yeah, I've been there a few times. I just love their salads. That's good to hear. Right. So one more thing I need to know before we talk about why you're here, Julie. And that's the name of your insurance company. It's cally life insurance. That's C-A-W-L-E-Y. Excellent. Thank you so much.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 271.74,
+      "endSeconds": 312.54,
+      "text": "Now, listen and answer questions 5 to 10. Now, Julie, let's look at how we can help you. So tell me a little about what brought you here today. Well, I've been getting a pain in my knee, the left one. Not very serious at first, but it's gotten worse, so I thought I ought to see someone about it. That's certainly the right decision.",
+      "evidence": [
+        {
+          "start": 181,
+          "end": 185,
+          "quote": "knee",
+          "questionIds": [
+            "c14-l2-q5"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 312.54,
+      "endSeconds": 332.86,
+      "text": "So how long have you been aware of this pain? Is it just a few days or is it longer than that? Longer. It's been worse for the last couple of days, but it's three weeks since I first noticed it. It came on quite gradually though, so I kind of ignored it first. And have you taken any medication yourself or treated it in any way?",
+      "evidence": []
+    },
+    {
+      "startSeconds": 332.86,
+      "endSeconds": 353.1,
+      "text": "Um, yeah, I've been taking medication to deal with the pain, Tylenol. And that works okay for a few hours. But I don't like to keep taking it. Okay. And what about heat treatment? Have you tried applying heat at all? No, but I have been using ice on it for the last few days. And does that seem to help the pain at all?",
+      "evidence": []
+    },
+    {
+      "startSeconds": 353.1,
+      "endSeconds": 373.86,
+      "text": "A little, yes. Good. Now you look as if you quite fit normally. I am, yes. So do you do any sport on a regular basis? Yes, I play a lot of tennis. I belong to a club so I go there a lot. I'm quite competitive so I enjoy that side of it as well as the exercise, but I haven't gone since I started. Sure.",
+      "evidence": [
+        {
+          "start": 139,
+          "end": 145,
+          "quote": "tennis",
+          "questionIds": [
+            "c14-l2-q7"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 373.86,
+      "endSeconds": 392.3,
+      "text": "And do you do any other types of exercise? Yeah, I sometimes do a little swimming, but usually just when I'm on vacation. But normally I go running a few times a week, maybe three or four times. Mmm, so your legs are getting quite a pounding, but you haven't had any problems up to now. No, not with my legs.",
+      "evidence": [
+        {
+          "start": 140,
+          "end": 147,
+          "quote": "running",
+          "questionIds": [
+            "c14-l2-q8"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 392.3,
+      "endSeconds": 413.3,
+      "text": "I did have an accident last year when I slipped and hurt my shoulder, but that's better now. Excellent. And do you have any allergies? No, none that I'm aware of. And do you take any medication on a regular basis? Well, I take vitamins, but that's all. I'm generally very healthy. Okay, well let's have a closer look and see what might be causing this problem.",
+      "evidence": [
+        {
+          "start": 60,
+          "end": 68,
+          "quote": "shoulder",
+          "questionIds": [
+            "c14-l2-q9"
+          ]
+        },
+        {
+          "start": 227,
+          "end": 235,
+          "quote": "vitamins",
+          "questionIds": [
+            "c14-l2-q10"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 413.3,
+      "endSeconds": 415.3,
+      "text": "If you can just get up.",
+      "evidence": []
+    }
+  ]
+}

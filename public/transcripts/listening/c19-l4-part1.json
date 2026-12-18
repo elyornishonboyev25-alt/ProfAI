@@ -1,0 +1,155 @@
+{
+  "sectionId": "c19-l4-part1",
+  "title": "Part 1",
+  "audioSha256": "a4ea91ef885ba0692aee0fd7c3d56765483eb42d4267a6ca89d72d5c62cdf11f",
+  "audioUrl": "/audio/cambridge-ielts/19-test-4-part-1.mp3?v=a4ea91ef885b",
+  "source": {
+    "label": "IvyGoo Listening recording"
+  },
+  "status": "audio-derived",
+  "turns": [
+    {
+      "startSeconds": 83.86,
+      "endSeconds": 114.86,
+      "text": "Hello Charlotte. I'm Kaidan. One of the supervisors. Welcome to the team. Hi, Aiden. It's Kaidan. I'm so sorry. Don't worry. People often get my name wrong. They never get me wrong. I'm not sure. I'm so sorry. Oh, don't worry. People often get my name wrong. They never know how to spell it. It's K-A-E-D-E-N, in case you ever need to write it.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 114.86,
+      "endSeconds": 138.66,
+      "text": "I'll try and remember. So, there are a few practical things you need to sort out this morning. Then I'll show you what you're going to do today. The email I received said to go to the front desk to show my letter of appointment and pick up my badge. You'll need that for the staff from and other areas of the supermarket where shoppers aren't allowed.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 138.66,
+      "endSeconds": 162.54,
+      "text": "So after you've finished at the front desk, I'll take you to the staff from. Put your coat and ruck-circuit in one of the lockers there. Take whichever one is free. Will I have a key? Yes, try not to lose it. At the end of the day, leave it in the door for the next person to use. Will do. You also need to go to the HR department to see Tiffany.",
+      "evidence": [
+        {
+          "start": 122,
+          "end": 129,
+          "quote": "lockers",
+          "questionIds": [
+            "c19-l4-q2"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 162.54,
+      "endSeconds": 184.54,
+      "text": "She's really helpful. I was told to bring my passport with me. HR need to take a note of the number in it. That's right. Or you can show your ID card. I don't have one of those. Okay. Tiffany will give you a uniform. They have lots in different sizes so you just tell her what you need. I won't come with you to HR.",
+      "evidence": [
+        {
+          "start": 45,
+          "end": 53,
+          "quote": "passport",
+          "questionIds": [
+            "c19-l4-q3"
+          ]
+        },
+        {
+          "start": 208,
+          "end": 215,
+          "quote": "uniform",
+          "questionIds": [
+            "c19-l4-q4"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 184.54,
+      "endSeconds": 206.42,
+      "text": "I've got to go and sort something else out. Um, problem with a bread slicer. Is the HR office near the staff room? The staff room's on the first floor and HR are a couple of floors above that, on the third floor. There's a staircase outside the staff room. OK. When you're finished with HR, come and find me in the bakery section of the shop.",
+      "evidence": [
+        {
+          "start": 200,
+          "end": 205,
+          "quote": "third",
+          "questionIds": [
+            "c19-l4-q5"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 206.42,
+      "endSeconds": 227.58,
+      "text": "I'm looking forward to getting started. I'll just give you my phone number in case you can't find me. Uh, have you got your phone there? Yes, OK. Ready? It's 0412665903. OK, done.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 265.1,
+      "endSeconds": 288.12,
+      "text": "So Charlotte your tasks today are in the bakery section on the sushi counter and on the meat and fish counters. The first job is to check sell-by dates on the bread and cakes. If any of the dates are todays, put a new price label on the packaging. What if any of the labels are yesterday's dates or older?",
+      "evidence": []
+    },
+    {
+      "startSeconds": 288.12,
+      "endSeconds": 310.24,
+      "text": "Do I throw those items away? Yes, but that shouldn't happen. We check the stock every day. When something needs a new price label, put a yellow one on the package next to the original price. Okay. After that you'll go to the sushi takeaway counter. Will I be preparing boxes of food? For today you'll just be helping the staff.",
+      "evidence": [
+        {
+          "start": 137,
+          "end": 143,
+          "quote": "yellow",
+          "questionIds": [
+            "c19-l4-q7"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 310.24,
+      "endSeconds": 333.72,
+      "text": "Yes, of course. You'll see lots of flat cardboard boxes at one end of the counter. Beneath those is where we keep the plastic boxes. We run out of those really quickly, so you should bring more from the store room. Is that my only task on the sushi counter? No, you also need to clean the area where they prepare the dishes. There are cloths and bottles of spray by the sink.",
+      "evidence": [
+        {
+          "start": 118,
+          "end": 125,
+          "quote": "plastic",
+          "questionIds": [
+            "c19-l4-q8"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 333.72,
+      "endSeconds": 353.84,
+      "text": "Oh and please make sure you clean that too. Sure, that's important isn't it? Absolutely, but you mustn't wash up knives. You have to do some training before you're allowed to touch sharp objects. What should I do if there are any? Ask someone to put them in the dishwasher. Okay, thanks. I don't want to get anything wrong.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 353.84,
+      "endSeconds": 376.08,
+      "text": "Don't worry, you'll be fine. And I'll be around to help. Right. Er, finally the meat and fish counters. You need to clean the area where staff serve customers, including wiping the weighing scales. Okay. Anything else? Erm, the fish is laid on ice, but when that starts to melt you'll need to get more from the coldrum.",
+      "evidence": [
+        {
+          "start": 244,
+          "end": 247,
+          "quote": "ice",
+          "questionIds": [
+            "c19-l4-q9"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 376.08,
+      "endSeconds": 397.44,
+      "text": "I know the staff on the food counters wear a hat. Will that be the same for me? You won't be serving customers directly so, no. But make sure you put on thermal gloves when you take anything out of the cold room. The temperature is low enough in there to get frostbite from touching things. Understood.",
+      "evidence": [
+        {
+          "start": 161,
+          "end": 167,
+          "quote": "gloves",
+          "questionIds": [
+            "c19-l4-q10"
+          ]
+        }
+      ]
+    }
+  ]
+}

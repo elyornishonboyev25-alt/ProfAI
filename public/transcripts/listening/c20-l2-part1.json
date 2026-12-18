@@ -1,0 +1,150 @@
+{
+  "sectionId": "c20-l2-part1",
+  "title": "Part 1",
+  "audioSha256": "a4af4597617b2cb03cd485e29c9d7ef3ed21cdc5369f34bb933e63de2ec93f10",
+  "audioUrl": "/audio/cambridge-ielts/20-test-2-part-1.m4a?v=a4af4597617b",
+  "source": {
+    "label": "IvyGoo Listening recording"
+  },
+  "status": "audio-derived",
+  "turns": [
+    {
+      "startSeconds": 85.6,
+      "endSeconds": 106.16,
+      "text": "It's really good to see you, Tom. Since I had to give up work, I feel I'm losing touch with my friends and colleagues. We really miss you in the office. We were all so sorry you had to leave. But you must be relieved to have more time to look after your mother. How is she? Well, she's very cheerful, but she needs a lot of help.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 106.16,
+      "endSeconds": 124.72,
+      "text": "Have you tried to get any support from the local council? No, I didn't know I could. Yes, they offer different kinds of practical support. They realise that care is sometimes need time for all the other responsibilities they have, apart from the person they're caring for, and also that they sometimes need a break.",
+      "evidence": [
+        {
+          "start": 309,
+          "end": 314,
+          "quote": "break",
+          "questionIds": [
+            "c20-l2-q1"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 124.72,
+      "endSeconds": 155.24,
+      "text": "Absolutely. Okay, so tell me more. How do I go about getting this support? Well, you'd have to have an assessment of your mother's needs. That means someone would come round and talk to you about the situation and what you need. So for a start they'd want to know the amount of time you spend looking after your mother every day. Okay. Then they'll probably ask you what sorts of tasks you do for your mother during the day. Things like if she needs help with getting dressed, for example. Right.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 155.24,
+      "endSeconds": 179.48,
+      "text": "I help her with that. And also I help her get into the shower in the morning. Yes, that sort of thing. They'll probably ask you if you do the shopping for her and help her at meal times and whether she can cope using money. Yes, that's becoming a bit of a problem. used to be very good at it but not anymore.",
+      "evidence": [
+        {
+          "start": 55,
+          "end": 61,
+          "quote": "shower",
+          "questionIds": [
+            "c20-l2-q3"
+          ]
+        },
+        {
+          "start": 217,
+          "end": 222,
+          "quote": "money",
+          "questionIds": [
+            "c20-l2-q4"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 185.08,
+      "endSeconds": 185.48,
+      "text": "10.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 222.92,
+      "endSeconds": 245.44,
+      "text": "And be ready to tell them about anything you find particularly difficult about caring for your mother. So recently I've noticed she started to have quite bad problems with her memory. If I wasn't there I think she'd forget to eat, for example. And often she doesn't seem quite sure what day it is. Yes, tell them about that.",
+      "evidence": [
+        {
+          "start": 176,
+          "end": 182,
+          "quote": "memory",
+          "questionIds": [
+            "c20-l2-q5"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 245.44,
+      "endSeconds": 266.16,
+      "text": "And are there any physical difficulties you have caring for her? Lifting her, for example? Yes, she's quite heavy. And I'm afraid of hurting my back. I'd be in real trouble if that happened. They can give you advice about that and also about how to avoid the possibility of your mum having a fall. Great.",
+      "evidence": [
+        {
+          "start": 65,
+          "end": 72,
+          "quote": "Lifting",
+          "questionIds": [
+            "c20-l2-q6"
+          ]
+        },
+        {
+          "start": 292,
+          "end": 296,
+          "quote": "fall",
+          "questionIds": [
+            "c20-l2-q7"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 266.16,
+      "endSeconds": 287.86,
+      "text": "So once they've done this assessment, if I'm eligible, what happens next? Well, they might support you financially. So they might help you with transport costs, like if you have to get a taxi to take your mother for an appointment for example. I usually drive her myself actually. So could I claim for the petrol?",
+      "evidence": [
+        {
+          "start": 187,
+          "end": 191,
+          "quote": "taxi",
+          "questionIds": [
+            "c20-l2-q8"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 287.86,
+      "endSeconds": 306.44,
+      "text": "You could. And you can claim for the insurance too. Oh right. And if you need help with the housework, they can arrange for someone to come along once or twice a week. And one other thing. I hope you don't mind me saying this, but it's important you look after yourself. And it seems to me you're under quite a bit of stress.",
+      "evidence": [
+        {
+          "start": 37,
+          "end": 46,
+          "quote": "insurance",
+          "questionIds": [
+            "c20-l2-q9"
+          ]
+        },
+        {
+          "start": 318,
+          "end": 324,
+          "quote": "stress",
+          "questionIds": [
+            "c20-l2-q10"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 306.44,
+      "endSeconds": 326.0,
+      "text": "I am, yes. Well, tell the council, because they may be able to give you some advice how to minimise it. Really? Though, actually, I feel so much better having talked to you. I'll get in touch with the council straight away. Now, shall we go for",
+      "evidence": []
+    }
+  ]
+}

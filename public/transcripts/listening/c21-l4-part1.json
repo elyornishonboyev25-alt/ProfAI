@@ -1,0 +1,151 @@
+{
+  "sectionId": "c21-l4-part1",
+  "title": "Part 1",
+  "audioSha256": "b68d69b421351d881516ba6c4ddc2f6938a3d58864b7bcdb8593ef416cad250f",
+  "audioUrl": "/audio/cambridge-ielts/21-test-4-part-1.mp3?v=b68d69b42135",
+  "source": {
+    "label": "IvyGoo Listening recording"
+  },
+  "status": "audio-derived",
+  "turns": [
+    {
+      "startSeconds": 99.44,
+      "endSeconds": 125.6,
+      "text": "Good morning. I'm doing a survey of shoppers on Broad Beach. Would you have a few minutes to spare to answer some questions. Oh, um, yes, I guess it would be OK. Thank you very much. Everybody seems so busy today. Well, actually I don't have loads of time so... Oh, yes, of course. It really won't take long. Could I start by taking your name please?",
+      "evidence": []
+    },
+    {
+      "startSeconds": 125.6,
+      "endSeconds": 158.24,
+      "text": "Martyn Lee. Martyn's with a Y. And is your family name spelled L-double-E? Let's L E I G H. Thank you. We don't actually publish your name or details. It just makes it easier for me to identify people when I look at all the results at the end. I see. And can I ask, how did you get into town today? Well, normally I catch the bus, but I'm on my motorbike today because I'm going to work later.",
+      "evidence": [
+        {
+          "start": 345,
+          "end": 354,
+          "quote": "motorbike",
+          "questionIds": [
+            "c21-l4-q2"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 158.24,
+      "endSeconds": 177.88,
+      "text": "And could you tell me what you're doing this morning? I mean, the reason for your trip into town. Well, I've just been to the hairdresser. You see, I have a job interview at the council in a few days. Oh, really? Well, good luck with that. Thanks a lot. And now I'm on my way to buy a suit that I can wear to the interview.",
+      "evidence": [
+        {
+          "start": 126,
+          "end": 137,
+          "quote": "hairdresser",
+          "questionIds": [
+            "c21-l4-q3"
+          ]
+        },
+        {
+          "start": 285,
+          "end": 289,
+          "quote": "suit",
+          "questionIds": [
+            "c21-l4-q4"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 177.88,
+      "endSeconds": 197.28,
+      "text": "I don't actually own one at the moment. OK. Is that everything you're planning to do in town? Yeah. Well, I've got to go and pick up my laptop. It broke a couple of days ago, So I took it to the shop to get it fixed. They had to order a spare part, but apparently it's ready for collection now. I can't wait to get it back.",
+      "evidence": [
+        {
+          "start": 136,
+          "end": 142,
+          "quote": "laptop",
+          "questionIds": [
+            "c21-l4-q5"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 197.28,
+      "endSeconds": 216.68,
+      "text": "I'm sure. I hate it when my technology breaks down. One more thing. It's Saturday today. Is that when you like to do your shopping? Well, it's more of a question of when I'm free. If I'm free on a Monday, that's when I choose to come into town. The shops are less busy then, which I always prefer.",
+      "evidence": [
+        {
+          "start": 197,
+          "end": 203,
+          "quote": "Monday",
+          "questionIds": [
+            "c21-l4-q6"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 265.16,
+      "endSeconds": 287.52,
+      "text": "So I'd like to ask you a few more questions to get your views about shopping in Broad Beach if that's okay. Sure, what would you like to know specifically? What would you say you like best about the shops here? I'd probably say it's the service you get wherever you go. Okay, and what do you think about the range of shops on Broad Beach?",
+      "evidence": []
+    },
+    {
+      "startSeconds": 287.52,
+      "endSeconds": 310.0,
+      "text": "Oh, you can get almost anything you want here. And what about recent changes? What do you like and dislike about them? For example, there are a lot of new coffee shops now. Are you enjoying them? No, there are too many of them. It's a shame as those places could be occupied by other kinds of shops. What would you like to see instead?",
+      "evidence": [
+        {
+          "start": 155,
+          "end": 161,
+          "quote": "coffee",
+          "questionIds": [
+            "c21-l4-q7"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 310.0,
+      "endSeconds": 330.6,
+      "text": "Well, I think we have enough clothing shops, but there's only one place that sells books at the moment. It'd be nice to have a choice, you know. Right. And have you been to the new shopping centre outside Broadbeach yet, Martin? Yes, once or twice. It's not that far from where I live. It's a very modern looking building, isn't it?",
+      "evidence": [
+        {
+          "start": 83,
+          "end": 88,
+          "quote": "books",
+          "questionIds": [
+            "c21-l4-q8"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 330.6,
+      "endSeconds": 354.2,
+      "text": "Yes, and it's lovely. The glass roof is certainly impressive, but my favourite thing is the plants they've put around the building. They're amazing and so big already. And what about the entertainment facilities? Have you used any of them yet? Like the new cinema? Nah, not yet. I can't see any advantage in having it there because the one in town is actually bigger.",
+      "evidence": [
+        {
+          "start": 92,
+          "end": 98,
+          "quote": "plants",
+          "questionIds": [
+            "c21-l4-q9"
+          ]
+        },
+        {
+          "start": 257,
+          "end": 263,
+          "quote": "cinema",
+          "questionIds": [
+            "c21-l4-q10"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 354.2,
+      "endSeconds": 360.44,
+      "text": "Okay, well thank you so much for your time.",
+      "evidence": []
+    }
+  ]
+}

@@ -1,0 +1,154 @@
+{
+  "sectionId": "lt21-part1",
+  "title": "Information about School Registration",
+  "audioSha256": "d109b72573454a0a706bc9efaca812b41a4e211f52a4fc8714237720196806ca",
+  "audioUrl": "/audio/ielts-listening/listening-full-test-21.mp3",
+  "source": {
+    "label": "IvyGoo Listening recording"
+  },
+  "status": "audio-derived",
+  "turns": [
+    {
+      "startSeconds": 91.68,
+      "endSeconds": 119.2,
+      "text": "Good afternoon Lemon Grove School District. Hi, I'm calling for information on school registration. I think my son should attend one of the schools in your district. What grade will your son be entering? He just turned five. He'll be starting school this year. Okay, one moment please. I'll get the information for Kindergarten registration.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 120.24,
+      "endSeconds": 149.56,
+      "text": "Okay, thank you. Can you give me your address? Yes, it's 7418 De Mareno Street. Okay, thanks. Yes, at that address, your child should attend Monterey Heights Elementary. Can you spell that please? Yes, it's M-O-N-T-E-R-E-Y Heights. Great. So how do I register him? We have registration at each school site Monday through Thursday from 9 to 1.",
+      "evidence": [
+        {
+          "start": 141,
+          "end": 149,
+          "quote": "Monterey",
+          "questionIds": [
+            "lt21-q1"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 149.56,
+      "endSeconds": 169.98,
+      "text": "Oh, no, sorry, 130. You'll need to pick up a kindergarten registration packet from the school beforehand, though. It has all the forms you'll need to fill out. Can I pick up the packet anytime? Sure. The school office is usually open till 3.30 in the afternoons. Oh, no. I can't really get there that early.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 169.98,
+      "endSeconds": 194.26,
+      "text": "Well, the school has late office hours until four on Thursdays, or I think you can pick up a packet in the school library any day before five. Oh, okay. I'll stop by there someday this week then before five. Can you tell me what forms we'll need? I'm sure you need his immunization records. Yes, those, and we also need a general health history signed by your child's doctor.",
+      "evidence": [
+        {
+          "start": 114,
+          "end": 121,
+          "quote": "library",
+          "questionIds": [
+            "lt21-q2"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 194.26,
+      "endSeconds": 216.8,
+      "text": "A form filled out by the dentist, emergency contact information and a residency verification form with proof of residence. Oh, and an original birth certificate. Okay, that shouldn't be a problem. Can I ask one more question? Sure, go ahead. I was wondering about before and after school care. Do you provide transportation after school?",
+      "evidence": [
+        {
+          "start": 25,
+          "end": 32,
+          "quote": "dentist",
+          "questionIds": [
+            "lt21-q3"
+          ]
+        },
+        {
+          "start": 309,
+          "end": 323,
+          "quote": "transportation",
+          "questionIds": [
+            "lt21-q4"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 216.8,
+      "endSeconds": 236.76,
+      "text": "No, unfortunately we don't. Parents or caregivers need to pick up the children. There is, however, an on-site licensed daycare for working parents who need after school of care for their children. It's housed within the school grounds and someone from the daycare will walk to the main school building to pick up your child each day.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 236.76,
+      "endSeconds": 249.24,
+      "text": "It's run by the City Youth Council and comes highly recommended. Can I get information about that as well? Yes. Fliers and contact information will be included with your packet. Okay. Thank you.",
+      "evidence": [
+        {
+          "start": 21,
+          "end": 26,
+          "quote": "Youth",
+          "questionIds": [
+            "lt21-q6"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 257.76,
+      "endSeconds": 278.68,
+      "text": "10.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 308.68,
+      "endSeconds": 329.08,
+      "text": "This year since schools start a little early this year. Once your child is registered, you'll get all that information in the mail and it'll be on the school website as well. Great! I'm assuming that during the open house we get to tour the school and meet our child's teacher? Yes, and you will set up a time for kindergarten entrance testing as well.",
+      "evidence": [
+        {
+          "start": 126,
+          "end": 130,
+          "quote": "mail",
+          "questionIds": [
+            "lt21-q7"
+          ]
+        },
+        {
+          "start": 269,
+          "end": 276,
+          "quote": "teacher",
+          "questionIds": [
+            "lt21-q8"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 329.08,
+      "endSeconds": 348.8,
+      "text": "Wow, testing already. That starts early. Well, we want to make sure children are properly placed and qualified for special services, of necessary. Okay. I guess that makes sense. Oh, and the first day of school? The first day will be August 19. We start in the middle of the week to help with the adjustment.",
+      "evidence": [
+        {
+          "start": 234,
+          "end": 243,
+          "quote": "August 19",
+          "questionIds": [
+            "lt21-q9"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 348.8,
+      "endSeconds": 367.6,
+      "text": "And for Kindergarteners, the first three days are half days, from eight to 1230. Oh, okay. And then the next week, the regular schedule, eight o'clock to two o' five will be in force. Yes. And you can access the full school calendar of holidays and breaks on the school website. Oh, yeah. I've seen that.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 367.6,
+      "endSeconds": 372.6,
+      "text": "The website is very helpful. Thank you so much for your time. You're welcome, sir.",
+      "evidence": []
+    }
+  ]
+}

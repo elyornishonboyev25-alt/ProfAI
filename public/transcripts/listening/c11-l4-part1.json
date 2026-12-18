@@ -1,0 +1,146 @@
+{
+  "sectionId": "c11-l4-part1",
+  "title": "Part 1",
+  "audioSha256": "eb3b5c2efb08f0438daace5bb5b0c4931564b4f2cd64a2e755c03908800a0c14",
+  "audioUrl": "/audio/cambridge-ielts/11-test-4-part-1.mp3?v=eb3b5c2efb08",
+  "source": {
+    "label": "IvyGoo Listening recording"
+  },
+  "status": "audio-derived",
+  "turns": [
+    {
+      "startSeconds": 168.44,
+      "endSeconds": 190.36,
+      "text": "Good morning, Stratton Festival Box Office. How can I help you? Oh, hello. My family and I are on holiday in the area, and we've seen some posters about the festival this week. Could you tell me about some of the events please? Of course. First of all, are there still tickets available for the Jazz Band on Saturday?",
+      "evidence": []
+    },
+    {
+      "startSeconds": 190.36,
+      "endSeconds": 215.04,
+      "text": "There are, but only £15. The £12 seats have all been sold. Okay, and the venue is the school, isn't it? Yes, that's right. The secondary school. Make sure you don't go to the primary school by mistake. And there's an additional performer who isn't mentioned on the posters. Carolyn Hart is going to play with the band.",
+      "evidence": [
+        {
+          "start": 127,
+          "end": 136,
+          "quote": "secondary",
+          "questionIds": [
+            "c11-l4-q1"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 215.04,
+      "endSeconds": 234.36,
+      "text": "Oh, I think I've heard her on the radio. Doesn't she play the oboe or flutes or something? Yes, the flute. She usually plays with symphony orchestras And apparently this is her first time with a jazz band. Well I'd certainly like to hear her. Then the next thing I want to ask about is the duck races.",
+      "evidence": [
+        {
+          "start": 100,
+          "end": 105,
+          "quote": "flute",
+          "questionIds": [
+            "c11-l4-q2"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 234.36,
+      "endSeconds": 259.46,
+      "text": "I saw a poster beside a river. What are they exactly? Well, you buy a yellow plastic duck, or as many as you like. They're a pound each. And you write your name on each one. There'll be several races, depending on the number of ducks taking part. And John Stevens, a champion swimmer who lives locally, is going to start the races.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 259.46,
+      "endSeconds": 280.3,
+      "text": "All the darks will be launched into the river at the back of the cinema. Then they'll float along the river for 500 metres, as far as the railway bridge. And are there any prizes? Yes, the first duck in each race to arrive at the finishing line, wins its owner free tickets for the concert on the last night of the festival.",
+      "evidence": [
+        {
+          "start": 65,
+          "end": 71,
+          "quote": "cinema",
+          "questionIds": [
+            "c11-l4-q3"
+          ]
+        },
+        {
+          "start": 282,
+          "end": 289,
+          "quote": "concert",
+          "questionIds": [
+            "c11-l4-q4"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 280.3,
+      "endSeconds": 300.3,
+      "text": "You said you can buy a duck. I'm sure my children will both want one. They're on sale at a stall in the market. You can't miss it. It's got an enormous sign showing a couple of ducks. Okay, I'll go there this afternoon. I remember walking past there yesterday. Now, could you tell me something about the flower show please?",
+      "evidence": [
+        {
+          "start": 104,
+          "end": 110,
+          "quote": "market",
+          "questionIds": [
+            "c11-l4-q5"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 300.3,
+      "endSeconds": 330.5,
+      "text": "Well, admission is free and the show is being held in Bythwaite Hall. Sorry, how'd you spell that? B-Y-T-H-W-A-I-T-E. Bightweight. Is it easy to find? I'm not very familiar with the town yet. Oh, you won't have any problem. It's right in the centre of Stratton. It's the only old building in the town, so it's easy to recognise.",
+      "evidence": [
+        {
+          "start": 54,
+          "end": 63,
+          "quote": "Bythwaite",
+          "questionIds": [
+            "c11-l4-q6"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 330.5,
+      "endSeconds": 351.74,
+      "text": "I know it. I presume it's open all day. Yes, but if you'd like to see the prizes being awarded for the best flowers, you'll need to be there at 5 o'clock. The prizes are being given by a famous actor, Kevin Shappless. He lives nearby and gets involved in a lot of community events. Gosh, I've seen him on TV.",
+      "evidence": [
+        {
+          "start": 194,
+          "end": 199,
+          "quote": "actor",
+          "questionIds": [
+            "c11-l4-q7"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 351.74,
+      "endSeconds": 358.54,
+      "text": "I'll definitely go to the prize giving. Right.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 388.3,
+      "endSeconds": 409.3,
+      "text": "I've seen a list of plays that are being performed this week and I'd like to know which are suitable for my children and which ones my husband and I might go to. How old are your children? Five and seven. What about the mystery of Maldon? That's aimed at five to 10 year olds. So if I take my children I can expect them to enjoy it more than I do.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 409.3,
+      "endSeconds": 431.14,
+      "text": "I think so. If you'd like something for yourself and your husband and leave your children with a babysitter, You might like to see fire and flood. It's about events that really happened in Streton 200 years ago, and children might find it rather frightening. Oh, thanks for the warning. And finally, what about Silly Saylor?",
+      "evidence": []
+    },
+    {
+      "startSeconds": 431.14,
+      "endSeconds": 446.1,
+      "text": "That's a comedy. And it's for young and old. In fact, it won an award in the Streton Drama Festival a couple of months ago. OK. Well, goodbye, and thanks for all the information. I'm looking forward to the festival. Goodbye.",
+      "evidence": []
+    }
+  ]
+}

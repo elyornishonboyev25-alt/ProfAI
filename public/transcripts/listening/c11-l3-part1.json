@@ -1,0 +1,110 @@
+{
+  "sectionId": "c11-l3-part1",
+  "title": "Part 1",
+  "audioSha256": "41d7dea5e40b035cc90a557316163143c4fe874fbefdd3d2c66c8b013a1e6460",
+  "audioUrl": "/audio/cambridge-ielts/11-test-3-part-1.mp3?v=41d7dea5e40b",
+  "source": {
+    "label": "IvyGoo Listening recording"
+  },
+  "status": "audio-derived",
+  "turns": [
+    {
+      "startSeconds": 182.7,
+      "endSeconds": 206.5,
+      "text": "Good morning, this is Burnham Tourist Office, Martin speaking. Oh hello! I saw a poster about free things to do in the area and it said people should phone you for information. I'm coming to Burnham with my husband and two children for a few days on June 27th or possibly the 28th and I'd like some ideas for things to do on the 29th.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 206.5,
+      "endSeconds": 228.18,
+      "text": "Yes, of course. Okay. Then let's start with a couple of events, especially for children. The Art Gallery is holding an event called Family Welcome that day, when there are activities and trails to use throughout the gallery. That sounds interesting. What time does it start? The Gallery opens at 10 and the Family Welcome event runs from 10.30 until 2 o'clock.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 228.18,
+      "endSeconds": 249.58,
+      "text": "The Gallery stays open until 5, and several times during the day they're going to show a short film that the Gallery has produced. It demonstrates how ceramics are made, and there'll be equipment and materials for children to have a go themselves. Last time they ran the event there was a film about painting which went down very well with the children and they're now working on one about sculpture.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 249.58,
+      "endSeconds": 269.7,
+      "text": "I like the sound of that and what other events happen in Burnham? Well do you all enjoy listening to music? Oh yes! Well there are several free concerts taking place at different times, one or two in the morning, the majority at lunch time and a couple in the evening and they range from pop music to Latin American.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 269.7,
+      "endSeconds": 289.26,
+      "text": "Latin American could be fun. What time is that? It's being repeated several times in different places. They're performing in the central library at one o'clock, then at four it's in the city museum, and in the evening at seven thirty there's a longer concert in the theatre. Right, I'll suggest that to the rest of the family.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 289.26,
+      "endSeconds": 307.14,
+      "text": "Something else you might be interested in is the boat race along the river. Oh yes, do tell me about that. The race starts at Offord Marina to the north of Burnham and goes as far as Summer Pool. The best place to watch it from is Charlesworth Bridge, though that does get rather crowded. And who's taking part?",
+      "evidence": []
+    },
+    {
+      "startSeconds": 307.14,
+      "endSeconds": 322.42,
+      "text": "Well, local boat clubs, but the standard is very high. One of them came first in the West of England regional championship in May this year. It was the first time a team from Burnham as one. It means that next year they'll be representing the region in the National Championship.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 333.22,
+      "endSeconds": 378.3,
+      "text": "Now, listen and answer questions 7 to 10. Now I've heard something about Paxton Nature Reserve. It's a good place for spotting unusual birds, isn't it? That's right, throughout the year. There is a lake there as well as a river and they provide a very attractive habitat. So it's a good idea to bring binoculars if you have them.",
+      "evidence": [
+        {
+          "start": 135,
+          "end": 140,
+          "quote": "birds",
+          "questionIds": [
+            "c11-l3-q7"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 378.3,
+      "endSeconds": 398.02,
+      "text": "And just at the moment you can see various flowers that are pretty unusual. The soil at Paxton isn't very common. They're looking good right now. Right. My husband will be particularly interested in that. And there's going to be a talk and slide show about mushrooms and you'll be able to go out and pick some afterwards and study the different varieties.",
+      "evidence": [
+        {
+          "start": 43,
+          "end": 50,
+          "quote": "flowers",
+          "questionIds": [
+            "c11-l3-q8"
+          ]
+        },
+        {
+          "start": 257,
+          "end": 266,
+          "quote": "mushrooms",
+          "questionIds": [
+            "c11-l3-q9"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 398.02,
+      "endSeconds": 418.54,
+      "text": "Uh huh. And is it possible for children to swim in the river? Yes, part of it has been fenced off to make it safe for children to swim in. It's very shallow and there's a lifeguard on duty whenever it's open. The lake is too deep, so swimming isn't allowed there. Okay, we must remember to bring their swimming things in case we go to Paxton.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 418.54,
+      "endSeconds": 438.22,
+      "text": "How long does it take to get there by car from Burnham? About 20 minutes, but parking is very limited so it's usually much easier to go by bus and it takes about the same time. Right. Well, I'll discuss the options with the rest of the family. Thanks very much for all your help. You're welcome. Goodbye.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 438.22,
+      "endSeconds": 439.7,
+      "text": "Bye.",
+      "evidence": []
+    }
+  ]
+}

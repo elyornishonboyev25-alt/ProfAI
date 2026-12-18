@@ -1,0 +1,151 @@
+{
+  "sectionId": "c12-l3-part4",
+  "title": "Part 4",
+  "audioSha256": "4eaf1eab0c562e1aa085b581dad662c85ec39e0afecbbd2c9c2099f5bcb4ae44",
+  "audioUrl": "/audio/cambridge-ielts/12-test-3-part-4.mp3?v=4eaf1eab0c56",
+  "source": {
+    "label": "IvyGoo Listening recording"
+  },
+  "status": "audio-derived",
+  "turns": [
+    {
+      "startSeconds": 76.64,
+      "endSeconds": 117.44,
+      "text": "Ok so we have been looking at how man made changes in our environment can affect wildlife. Now I will discuss a particular example. Let's take a look at Mercury. Mercury is one of the 120 or so elements that make up all matter and it has the symbol Hg. It's a shiny, silvery substance. You may have seen it in old-fashioned thermometers, but it's not used much for domestic purposes now because it's highly toxic.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 117.44,
+      "endSeconds": 148.48,
+      "text": "But the problem is that the amount of mercury in the environments increasing. The main reason for this is the power plants use to produce electricity. The main source of energy that most of them use is still coal and when it's burned it releases mercury into the atmosphere. Some of this gets deposited into lakes and rivers, and if it's ingested by a fish, it's not excreted.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 148.48,
+      "endSeconds": 197.84,
+      "text": "It stays in the fish's body, and it enters the food chain. So it's been known for some time that birds which eat fish may be affected. But what wasn't known until quite recently is that those that eat insects can also be affected. So, a woman called Claire Varian Ramos is doing some research on how this is affecting birds. And rather than looking at how many birds are actually killed by Mercury poisoning, she's looking for more subtle sub-effects. And these may be to do with the behavior of the birds, or with the effect of mercury on the way their brain",
+      "evidence": [
+        {
+          "start": 201,
+          "end": 208,
+          "quote": "insects",
+          "questionIds": [
+            "c12-l3-q31"
+          ]
+        },
+        {
+          "start": 484,
+          "end": 492,
+          "quote": "behavior",
+          "questionIds": [
+            "c12-l3-q32"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 197.84,
+      "endSeconds": 231.04,
+      "text": "Works, so whether it leads to problems with memory, for example. And she's particularly focusing on the effects of mercury on birds' song. Now, the process of song learning happens at a particular stage in the birds' development, And what you may not know is that a young bird seems to acquire this skill by listening to the songs produced by its father rather than by any other bird.",
+      "evidence": [
+        {
+          "start": 347,
+          "end": 353,
+          "quote": "father",
+          "questionIds": [
+            "c12-l3-q33"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 231.04,
+      "endSeconds": 268.92,
+      "text": "And Varian Ramos has already found in her research that if young male birds are exposed to mercury, if they eat food contaminated with mercury, then the songs they produce aren't as complex as those produced by other birds. So quite low level exposure to mercury is likely to have an impact on male birds in a natural situation because it can mean that they are less attractive to female birds and so it can affect their chances of reproduction.",
+      "evidence": [
+        {
+          "start": 182,
+          "end": 189,
+          "quote": "complex",
+          "questionIds": [
+            "c12-l3-q34"
+          ]
+        },
+        {
+          "start": 432,
+          "end": 444,
+          "quote": "reproduction",
+          "questionIds": [
+            "c12-l3-q35"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 268.92,
+      "endSeconds": 314.8,
+      "text": "Now, the way she's carrying out this research is worth thinking about. She's using a mixture of studies, using birds kept in laboratories and studies carried out outdoors in the wild. The lab-based studies have the advantage that you don't get all the variables you would in a natural setting. So, the experimenter has a much higher level of control, and that means they can be more confident about their results in some ways. And of course, they don't have to worry about going out and finding the birds in order to observe them.",
+      "evidence": [
+        {
+          "start": 342,
+          "end": 349,
+          "quote": "control",
+          "questionIds": [
+            "c12-l3-q36"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 314.8,
+      "endSeconds": 350.88,
+      "text": "So what are the implications here for humans? Well, because many birds are migratory, they may be transporting mercury far from contaminated sites. For example, it's been found that ducks who'd been feeding at a contaminated site were later shot by hunters over a thousand kilometres away and presumably eaten. But these birds likely had mercury levels high enough to warrant concern for human consumption.",
+      "evidence": [
+        {
+          "start": 182,
+          "end": 187,
+          "quote": "ducks",
+          "questionIds": [
+            "c12-l3-q37"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 350.88,
+      "endSeconds": 377.84,
+      "text": "In addition, going back to song learning by birds, we saw that this may be affected by mercury contamination. Well, we also know that in humans, mercury causes developmental delays in the acquisition of language, and in fact this process is very similar in the brain regions it involves, even the genes that are involved.",
+      "evidence": [
+        {
+          "start": 203,
+          "end": 211,
+          "quote": "language",
+          "questionIds": [
+            "c12-l3-q38"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 377.84,
+      "endSeconds": 407.76,
+      "text": "But mercury contamination has other important implications for humans as well. It's now known that an unborn child can be affected if the food eaten by its mother contains high levels of mercury, and these effects can be quite substantial. In the end, it comes down to whether more value is placed on human economic well-being or environmental well-being.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 407.76,
+      "endSeconds": 436.8,
+      "text": "It's true there are new regulations for mercury emissions from power plants, but these will need billions of dollars to implement and increase costs for everyone. Some argue that's too much to pay to protect wildlife. And as we've seen, the issues go beyond that. And I think it's an issue we need to consider very carefully.",
+      "evidence": [
+        {
+          "start": 143,
+          "end": 148,
+          "quote": "costs",
+          "questionIds": [
+            "c12-l3-q40"
+          ]
+        }
+      ]
+    }
+  ]
+}

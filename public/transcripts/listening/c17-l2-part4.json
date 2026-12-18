@@ -1,0 +1,166 @@
+{
+  "sectionId": "c17-l2-part4",
+  "title": "Part 4",
+  "audioSha256": "8c39da5396f394a17b6b0677c9ac6f0bd1ed8d78ede814c8d52e9e6a85ad5356",
+  "audioUrl": "/audio/cambridge-ielts/17-test-2-part-4.mp3?v=8c39da5396f3",
+  "source": {
+    "label": "IvyGoo Listening recording"
+  },
+  "status": "audio-derived",
+  "turns": [
+    {
+      "startSeconds": 75.24,
+      "endSeconds": 96.6,
+      "text": "Right everyone, let's make a start. Over the past few sessions, we've been considering the reasons why some world languages are in decline and today I'm going to introduce another factor that affects languages and the speakers of those languages and that's technology and in particular digital technology.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 96.6,
+      "endSeconds": 121.88,
+      "text": "In order to illustrate its effect I'm going to focus on the Icelandic language which is spoken by around 321,000 people, most of whom live in Iceland and Ireland in the North Atlantic Ocean. The problem for this language is not the number of speakers even though this number is small, nor is it about losing words to other languages such as English.",
+      "evidence": [
+        {
+          "start": 105,
+          "end": 112,
+          "quote": "321,000",
+          "questionIds": [
+            "c17-l2-q31"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 121.88,
+      "endSeconds": 163.28,
+      "text": "In fact, the vocabulary of Icelandic is continually increasing because when speakers need a new word for something, they tend to create one rather than borrowing from another language. All this makes Icelandic quite a special language. It's changed very little in the past millennium, yet it can handle 21st century concepts related to the use of computers and digital technology. Take for example the word for web browser. This is Vafri in Icelandic which comes from the verb to wander. I can't think of a more appropriate term because that's exactly what you do mentally when you browse the internet. Then there's an Icelandic",
+      "evidence": [
+        {
+          "start": 13,
+          "end": 23,
+          "quote": "vocabulary",
+          "questionIds": [
+            "c17-l2-q32"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 163.28,
+      "endSeconds": 204.42,
+      "text": "Word for, podcast, which is too hard to pronounce, and so on. Icelandic then is alive and growing, but, and it's a big part, young Icelanders spend a great deal of time in the digital world, and this world is predominantly English. Think about smartphones. They didn't even exist until comparatively recently, but today, young people use them all the time to read books, watch TV or films, play games, listen to music and so on. Obviously, this is a good thing in many respects because it promotes their bilingual skills. But the extent of the influence of English in the virtual world",
+      "evidence": [
+        {
+          "start": 10,
+          "end": 17,
+          "quote": "podcast",
+          "questionIds": [
+            "c17-l2-q33"
+          ]
+        },
+        {
+          "start": 244,
+          "end": 255,
+          "quote": "smartphones",
+          "questionIds": [
+            "c17-l2-q34"
+          ]
+        },
+        {
+          "start": 504,
+          "end": 513,
+          "quote": "bilingual",
+          "questionIds": [
+            "c17-l2-q35"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 204.42,
+      "endSeconds": 229.52,
+      "text": "Is staggering and it's all happening really fast. For their parents and grandparents, the change is less concerning because they already have their native speaker skills in Icelandic. But for young speakers, well the outcome is a little troubling. For example, Teachers have found that playground conversations in Icelandic secondary schools can be conducted entirely in English.",
+      "evidence": [
+        {
+          "start": 286,
+          "end": 296,
+          "quote": "playground",
+          "questionIds": [
+            "c17-l2-q36"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 229.52,
+      "endSeconds": 256.18,
+      "text": "While teachers of March younger children have reported situations where their classes find it easier to say what is in a picture using English rather than Icelandic, the very real and worrying consequence of all this is that the young generation in Iceland is at risk of losing its mother tongue. Of course, this is happening to other European languages too.",
+      "evidence": [
+        {
+          "start": 121,
+          "end": 128,
+          "quote": "picture",
+          "questionIds": [
+            "c17-l2-q37"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 256.18,
+      "endSeconds": 277.18,
+      "text": "But while internet companies might be willing to offer, say, French options in their systems, it's much harder for them to justify the expense of doing the same for a language that has a population the size of a French town, such as Nice. The other drawback of Icelandic is the grammar, which is significantly more complex than in most languages.",
+      "evidence": [
+        {
+          "start": 278,
+          "end": 285,
+          "quote": "grammar",
+          "questionIds": [
+            "c17-l2-q38"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 277.18,
+      "endSeconds": 299.46,
+      "text": "At the moment, the tech giants are simply not interested in tackling this. So, what is the Icelandic government doing about this? Well, large sums of money are being allocated to a language technology fund that it is hoped will lead to the development of Icelandic-sourced apps and other social media and digital systems.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 299.46,
+      "endSeconds": 319.58,
+      "text": "But clearly this is going to be an uphill struggle. On the positive side, they know that Icelandic is still the official language of education and government. It has survived for well over a thousand years, and the experts predict that its future in this nation-state is sound and will continue to be so.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 319.58,
+      "endSeconds": 341.04,
+      "text": "However, there is no doubt that it is becoming an inevitable second choice in young people's lives. This raises important questions. Then you consider how much of the past is tied up in a language. Will young Icelanders lose their sense of their own identity? Another issue that concerns the Government of Iceland is this.",
+      "evidence": [
+        {
+          "start": 250,
+          "end": 258,
+          "quote": "identity",
+          "questionIds": [
+            "c17-l2-q39"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 341.04,
+      "endSeconds": 353.62,
+      "text": "If children are learning two languages through different routes, neither of which they are fully fluent in, will they be able to express themselves properly?",
+      "evidence": [
+        {
+          "start": 97,
+          "end": 103,
+          "quote": "fluent",
+          "questionIds": [
+            "c17-l2-q40"
+          ]
+        }
+      ]
+    }
+  ]
+}

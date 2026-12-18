@@ -1,0 +1,133 @@
+{
+  "sectionId": "lt25-part1",
+  "title": "Rented Property",
+  "audioSha256": "a97c9d72035034bb93d048b295b07a88b8c5fbbf3144e72674c9189b55af1b5b",
+  "audioUrl": "/audio/ielts-listening/test25-part1.mp3",
+  "source": {
+    "label": "IvyGoo Listening recording"
+  },
+  "status": "audio-derived",
+  "turns": [
+    {
+      "startSeconds": 93.48,
+      "endSeconds": 114.08,
+      "text": "Hello? Oh hello, I wanted to inquire about the house you're going to let out. Is it still available? Yes, may I ask what you heard about it? Was it in an advert? Right, it was. Okay, what do you want to know? I'm going to share the house with two friends. We've been staying on campus, but we're going to graduate.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 114.08,
+      "endSeconds": 131.82,
+      "text": "So we need to find a house as soon as possible. Anyway, could you tell me the exact date when you can move in? Well, the contract with my current tenant is due next week on May 3, and I need a day to clean and check the things in the house. So I think the house will be ready on the 5th of May? Is that okay?",
+      "evidence": []
+    },
+    {
+      "startSeconds": 131.82,
+      "endSeconds": 154.64,
+      "text": "Yes, that will be fine. And what we're most concerned about is the rent. We'd like something around $500 a month for each of us. But we could go up to $600 if we have to, but we can't go beyond that. You are lucky. The rent will be $1700 in total, which is within your budget. You'll need to pay monthly to me, buy cash or credit card, I don't mind.",
+      "evidence": [
+        {
+          "start": 233,
+          "end": 237,
+          "quote": "1700",
+          "questionIds": [
+            "lt25-q2"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 154.64,
+      "endSeconds": 174.14,
+      "text": "And you'll have to pay me $1500 as a deposit before you move in. The deposit is as insurance in case you break something. Okay, that's reasonable. Oh, I nearly forgot. One important thing is that you'll be required to provide a credit check to guarantee your ability to pay the rent every month. This will charge you $15.",
+      "evidence": [
+        {
+          "start": 228,
+          "end": 240,
+          "quote": "credit check",
+          "questionIds": [
+            "lt25-q3"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 174.14,
+      "endSeconds": 209.14,
+      "text": "No problem. How about the facilities? First, there are three bedrooms, combined with two bathrooms. Then there is a shared kitchen, which was refurbished several months ago. By the way, do you cook yourselves? Yeah, we like cooking. Do we have to buy our own cookers? facilities for cooking are available but if you want a dishwasher I'm sorry it needs to be added later. I think the basic facilities are enough for us is there any place we can park as one of my friends has a private car? Yes there is a garage which not only provides space for your car but also has a special",
+      "evidence": [
+        {
+          "start": 123,
+          "end": 130,
+          "quote": "kitchen",
+          "questionIds": [
+            "lt25-q4"
+          ]
+        },
+        {
+          "start": 323,
+          "end": 333,
+          "quote": "dishwasher",
+          "questionIds": [
+            "lt25-q5"
+          ]
+        },
+        {
+          "start": 505,
+          "end": 511,
+          "quote": "garage",
+          "questionIds": [
+            "lt25-q6"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 209.14,
+      "endSeconds": 221.14,
+      "text": "Section where you can do some of your work it's very quiet for you to concentrate. It sounds so special. Before you hear the rest of the conversation,",
+      "evidence": []
+    },
+    {
+      "startSeconds": 242.54,
+      "endSeconds": 272.38,
+      "text": "Now, listen and answer questions 7-10. There are some other utilities I have to tell you. There is a garden in front of the house, in which you will find some interesting plants and beautiful flowers. Do we have to take care of these plants and flowers? Well, you don't have to worry about that. There will be a professional gardener to do the landscaping in the garden regularly, But you do need to help water the grass once a week.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 272.38,
+      "endSeconds": 294.34,
+      "text": "Is this a problem for you? Of course not, we'd like to do that. Another thing is, in this district every household is arranged with a cleaner responsible for cleaning up the rubbish and recycling. But this service will cost you $15 every month. What other bills do we have to pay? Bills for electricity, water and gas will also be covered by yourselves.",
+      "evidence": [
+        {
+          "start": 186,
+          "end": 195,
+          "quote": "recycling",
+          "questionIds": [
+            "lt25-q8"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 294.34,
+      "endSeconds": 313.18,
+      "text": "Okay, one more question, is air conditioning available in the house? If you mean central air conditioning, I'm afraid there isn't at the moment, but each room has a conditioning unit which is installed on the window. That will be fine. Anyway, I think it's a good place to live in. Can we go and see the house please?",
+      "evidence": [
+        {
+          "start": 209,
+          "end": 215,
+          "quote": "window",
+          "questionIds": [
+            "lt25-q9"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 313.18,
+      "endSeconds": 341.76,
+      "text": "Yes, of course. May I have your name and phone number? Yes, I'm Sam Dresla. That's S-A-M-D-R-E-D-S-L-E-R. Okay, Sam Dresla, I've got that down. And my phone number is 67534571. Thank you very much. I'll contact you after discussing it with my two friends. No problem. Bye.",
+      "evidence": []
+    }
+  ]
+}

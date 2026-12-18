@@ -42,6 +42,8 @@ Parenthesized answer alternatives preserve their surrounding words: `(its/huaran
 
 All 44 Cambridge Listening papers use the shared IvyGoo Listening workspace, including resumed drafts, Full Mocks and direct review links. Notes, forms, tables and flow charts have numbered fields in the question content. Choice and matching questions use the shared Listening controls. Maps and plans render as inline SVG. Resuming a draft or opening a saved review applies the current presentation through the original section and answer IDs, preserving the learner's responses.
 
+Map labels and answer controls share the same workspace, with a sticky map preview for narrow screens. Analyze loads the recording for the displayed part and offers timestamp buttons alongside its transcript. Timed transcripts come from the exact recordings served by IvyGoo. Audio-derived passages are labeled as such. The Cambridge 11 Test 1 Part 1 audioscript uses the checked speaker turns and answer evidence, aligned to the Cambridge recording. `node scripts/validate-listening-transcripts.mjs --require-all` checks coverage, media hashes, timings and answer quote offsets.
+
 Cambridge 12 ordinal Test 2 (printed Test 6, catalogue Test 6) reuses the existing `ielts-listening-33` recording. Its local copy is `/audio/cambridge-ielts/12-test-2.mp3`, lasts 2028.054 seconds and matches the existing verified transcript's SHA-256:
 
 `a7ffb25f004ebcd0d8f2d72d4ec79773a98cc0c78e15bd8556ba2c7e380a2ef6`

@@ -1,0 +1,148 @@
+{
+  "sectionId": "c18-l3-part1",
+  "title": "Part 1",
+  "audioSha256": "db7734781e43877228e9b5e682e2b8f7175ef08221ac5f955441860104d2661e",
+  "audioUrl": "/audio/cambridge-ielts/18-test-3-part-1.mp3?v=db7734781e43",
+  "source": {
+    "label": "IvyGoo Listening recording"
+  },
+  "status": "audio-derived",
+  "turns": [
+    {
+      "startSeconds": 75.92,
+      "endSeconds": 100.12,
+      "text": "Hello Wayside Camera Club, Breda speaking. Oh hello, my name is Dan and I'd like to join your club. Great Dan! We have an application form. Would you like to complete it over the phone? Then you can ask any questions you might have. Oh yes thanks. Okay. So what's your family name? It's Green. Dan Green.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 100.12,
+      "endSeconds": 140.6,
+      "text": "So can I take your email address? Yes, it's Dan1068 at market.com Thanks. And what about your home address? Well, I'm about 10 miles away from your club in Peacetown. I live in a house there. Okay. So what's the house number and street? It's 52 Marofield Street. Is that M-A-D-R-O-W-F-I-E-L-D? That's right.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 141.0,
+      "endSeconds": 164.6,
+      "text": "And that's peace town, you said. Uh-huh. So how did you hear about our club? Did you look on the internet? I usually do that, but this time, well, I was talking to a relative the other day and he suggested it. Oh, is he a member too? He belongs to another club, but he'd heard good things about yours.",
+      "evidence": [
+        {
+          "start": 166,
+          "end": 174,
+          "quote": "relative",
+          "questionIds": [
+            "c18-l3-q2"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 164.8,
+      "endSeconds": 189.4,
+      "text": "Okay. So what do you hope to get from joining? Well, one thing that really interests me is the competitions that you have. I enjoy entering those. Right. Anything else? Well, I also like to socialise with other photographers. That's great. So what type of membership would you like? What are the options?",
+      "evidence": [
+        {
+          "start": 190,
+          "end": 199,
+          "quote": "socialise",
+          "questionIds": [
+            "c18-l3-q3"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 189.4,
+      "endSeconds": 205.6,
+      "text": "It's £30 a year for full membership, or £20 a year if you're an associate. I think I'll go for the full membership then. That's a good idea, because you can't vote in meetings with an associate membership.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 226.24,
+      "endSeconds": 274.36,
+      "text": "Now, listen and answer questions 5 to 10. I could just find out a bit more about you. Oh, okay. So you said you wanted to compete. Have you ever won any photography competitions? Not yet. But I have entered three in the past. Oh, that's interesting. So why don't you tell me something about those? Let's start with the first one.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 274.36,
+      "endSeconds": 300.76,
+      "text": "Well, the theme was entitled, domestic life. I see. So it had to be something related to the home? Yeah. I chose to take a photo of a family sitting around the dinner table having a meal. And, erm, I didn't win, but I did get some feedback. Oh, what did the judges say? That it was too busy as a picture.",
+      "evidence": [
+        {
+          "start": 30,
+          "end": 43,
+          "quote": "domestic life",
+          "questionIds": [
+            "c18-l3-q5"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 300.76,
+      "endSeconds": 328.24,
+      "text": "Aha! So it was the composition of the picture that they criticised. That's right. And once they'd told me that, I could see my mistake. So, what was the theme of their second composition? Well, my university was on the coast, and that area gets a lot of beautiful sunsets. So that was the theme. Oh, sunsets! That's a great theme.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 328.24,
+      "endSeconds": 353.12,
+      "text": "Yes, the instructions were to capture the clouds as well. It couldn't just be blue sky and a setting sun. Sure, because they give you all those amazing pinks and purples. Yeah, and I thought I'd done that well, but the feedback was that I should have waited a bit longer to get the shot. I see. So the timing wasn't right.",
+      "evidence": [
+        {
+          "start": 42,
+          "end": 48,
+          "quote": "clouds",
+          "questionIds": [
+            "c18-l3-q6"
+          ]
+        },
+        {
+          "start": 302,
+          "end": 308,
+          "quote": "timing",
+          "questionIds": [
+            "c18-l3-q7"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 353.12,
+      "endSeconds": 383.52,
+      "text": "Yes, I took it too soon basically. And then the third competition I entered was called Animal Magic. Well, that's a difficult subject. I know. I had to take hundreds of shots. I'm sure, because animals move all the time. That's what we had to show. There had to be some movement in the scene. I got a great shot of a fox in the end, but I took it at nights and...",
+      "evidence": [
+        {
+          "start": 87,
+          "end": 99,
+          "quote": "Animal Magic",
+          "questionIds": [
+            "c18-l3-q8"
+          ]
+        },
+        {
+          "start": 270,
+          "end": 278,
+          "quote": "movement",
+          "questionIds": [
+            "c18-l3-q9"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 383.52,
+      "endSeconds": 401.04,
+      "text": "Well, I suspected that it was a bit dark, which is what I was told. Well Dan, you seem to be really keen and we'd be delighted to have you in our club. I'm sure we can help with all those areas that you've outlined. Thanks, that's great.",
+      "evidence": [
+        {
+          "start": 36,
+          "end": 40,
+          "quote": "dark",
+          "questionIds": [
+            "c18-l3-q10"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,151 @@
+{
+  "sectionId": "c13-l1-part4",
+  "title": "Part 4",
+  "audioSha256": "74ebd84b53a50c345b024553ad443ca01eee7557aa4b32d33277aa55e0f6e846",
+  "audioUrl": "/audio/cambridge-ielts/13-test-1-part-4.mp3?v=74ebd84b53a5",
+  "source": {
+    "label": "IvyGoo Listening recording"
+  },
+  "status": "audio-derived",
+  "turns": [
+    {
+      "startSeconds": 74.0,
+      "endSeconds": 101.32,
+      "text": "Hi. Today we are going to be looking at animals in urban environments. And I am going to be telling you about some research on how they are affected by these environments. Now, in evolutionary terms, urban environments represent huge upheavals. The sorts of massive changes that usually happen over millions of years.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 101.32,
+      "endSeconds": 144.02,
+      "text": "And we used to think that only a few species could adapt to this new environment. One species which is well known as being highly adaptable is the crow, and there have been various studies about how they managed to learn new skills. Another successful species is the pigeon, because they're able to perch on ledges on the walls of city buildings, just like they once perched on cliffs by the sea. But in fact, we're now finding that these early immigrants were just the start of a more general movement of animals into cities, and of adaptation by these animals to city life.",
+      "evidence": [
+        {
+          "start": 147,
+          "end": 151,
+          "quote": "crow",
+          "questionIds": [
+            "c13-l1-q31"
+          ]
+        },
+        {
+          "start": 378,
+          "end": 384,
+          "quote": "cliffs",
+          "questionIds": [
+            "c13-l1-q32"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 144.02,
+      "endSeconds": 183.22,
+      "text": "And one thing that researchers are finding especially interesting is the speed with which they're doing this. We're not talking about gradual evolution here. These animals are changing fast. Let me tell you about some of the studies that have been carried out in this area. So in the University of Minnesota, a biologist called Emily Snellrude and her colleagues looked at specimens of urbanized small mammals such as mice and gophers that had been collected in Minnesota and that are now kept in museums there.",
+      "evidence": [
+        {
+          "start": 73,
+          "end": 78,
+          "quote": "speed",
+          "questionIds": [
+            "c13-l1-q33"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 183.22,
+      "endSeconds": 213.68,
+      "text": "And she looked at specimens that had been collected over the last hundred years, which is a very short time in evolutionary terms. And she found that during that time, these small mammals had experience to jump in brain size when compared to rural mammals. Now we can't be sure this means they're more intelligent, but since the sizes of other parts of the body didn't change, it does suggest that something cognitive was going on.",
+      "evidence": [
+        {
+          "start": 214,
+          "end": 219,
+          "quote": "brain",
+          "questionIds": [
+            "c13-l1-q34"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 213.68,
+      "endSeconds": 247.58,
+      "text": "And Snell Rude thinks that this change might reflect the cognitive demands of adjusting to city life. to look in different places to find food, for example, and coping with a whole new set of dangers. Then over in Germany, at the Max Planck Institute, there's another biologist called Catarina Miranda, who's done some experiments with blackbirds living in urban and rural areas, and she's been looking not at their anatomy, but at their behavior.",
+      "evidence": [
+        {
+          "start": 138,
+          "end": 142,
+          "quote": "food",
+          "questionIds": [
+            "c13-l1-q35"
+          ]
+        },
+        {
+          "start": 438,
+          "end": 446,
+          "quote": "behavior",
+          "questionIds": [
+            "c13-l1-q36"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 247.58,
+      "endSeconds": 270.3,
+      "text": "So as you might expect, she's found that the urban blackbirds tend to be quite bold. They're prepared to face up to a lot of threats that would frighten away their country counterparts. But there's one type of situation that does seem to frighten the urban blackbirds. And that's anything new, anything they haven't experienced before.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 270.3,
+      "endSeconds": 297.46,
+      "text": "And if you think about it, that's quite sensible for a bird living in the city. Jonathan Atwell in Indiana University is looking at how a range of animals respond to urban environments. He's found that when they're under stress, their endocrine systems react by reducing the amount of hormones such as corticosterone into their blood.",
+      "evidence": [
+        {
+          "start": 221,
+          "end": 227,
+          "quote": "stress",
+          "questionIds": [
+            "c13-l1-q38"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 297.46,
+      "endSeconds": 326.34,
+      "text": "It's a sensible seeming adaptation. A rat that gets scared every time a subway train rolls past won't be very successful. There's just one more study I'd like to mention which is by Sarah Parton and her team. And they've been looking at how squirrels communicate in an urban environment and they've found that a routine part of their communication is carried out by waving their tails.",
+      "evidence": [
+        {
+          "start": 379,
+          "end": 384,
+          "quote": "tails",
+          "questionIds": [
+            "c13-l1-q39"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 326.34,
+      "endSeconds": 353.94,
+      "text": "You do also see this in the country, but it's much more prevalent in cities, possibly because it's effective in a noisy environment. So what are the long-term implications of this? One possibility is that we may see completely new species developing in cities, but on the other hand, it's possible that not all of these adaptations will be permanent.",
+      "evidence": [
+        {
+          "start": 340,
+          "end": 349,
+          "quote": "permanent",
+          "questionIds": [
+            "c13-l1-q40"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 353.94,
+      "endSeconds": 363.14,
+      "text": "The animals got accustomed to its new environment, it may no longer need the features it's developed. So now we've had a look at adaptation.",
+      "evidence": []
+    }
+  ]
+}

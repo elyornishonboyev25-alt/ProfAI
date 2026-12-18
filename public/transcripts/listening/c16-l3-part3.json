@@ -1,0 +1,78 @@
+{
+  "sectionId": "c16-l3-part3",
+  "title": "Part 3",
+  "audioSha256": "db826903248846081971bdf836fd64747c9563d82b70b8f40a917c48db9757ed",
+  "audioUrl": "/audio/cambridge-ielts/16-test-3-part-3.mp3?v=db8269032488",
+  "source": {
+    "label": "IvyGoo Listening recording"
+  },
+  "status": "audio-derived",
+  "turns": [
+    {
+      "startSeconds": 40.0,
+      "endSeconds": 79.64,
+      "text": "Okay Rosie, shall we try to get some ideas together for our presentation on diet and obesity? Sure. I can talk about the experiment I did to see if people can tell a difference between real sugar and artificial sweeteners. Where you gave people drinks with either sugar or artificial sweeteners and they had to say which they thought it was. Yeah, it took me ages to decide exactly how I'd organize it, especially how I could make sure that people didn't know which drink I was giving them. It was hard to keep track of it all, especially as I had so many people doing it.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 80.28,
+      "endSeconds": 102.04,
+      "text": "I had to make sure I kept a proper record of what each person had had. So could most people tell the difference? Yeah, I hadn't thought that they would be able to, but most people could. Then there's that experiment I did, measuring the fat content of nuts. To see if the nutritional information given on the packet was accurate.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 102.04,
+      "endSeconds": 123.04,
+      "text": "The one where you ground up the nuts and mixed them with a chemical to absorb the fat. Yes, my results were a bit problematic. The fat content for that type of knot seemed much lower than it said on the package. But I reckon the package information was right. I think I should probably have ground up the knots more than I did.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 123.04,
+      "endSeconds": 132.04,
+      "text": "It's possible that the scales for weighing the fat weren't accurate enough too. I'd really like to try the experiment again sometime.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 194.0,
+      "endSeconds": 223.0,
+      "text": "So what can we say about helping people to lose weight? There's a lot we could say about what restaurants could do to reduce obesity. I read that the items at the start of a menu and the items at the end of a menu are much more likely to be chosen than the items in the middle. So if you put the low calorie items at the beginning and end of the menu, people will probably go for the food with fewer calories without even realising what they're doing.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 223.0,
+      "endSeconds": 250.12,
+      "text": "I think food manufacturers could do more to encourage healthy eating. How? Well, when manufacturers put calorie counts of a food on the label, they're sometimes really confusing. And I suspect they do it on purpose, because food that's high in calories taste better. And so they'll sell more. Yeah, so if you look at the amount of calories in a pizza, they'll give you the calories per quarter pizza.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 250.12,
+      "endSeconds": 277.16,
+      "text": "And you think, oh, that's not too bad. But who's going to eat a quarter pizza? Exactly. I suppose another approach to this problem is to get people to exercise more. Right. In England, the current guidelines offer at least 30 minutes of brisk walking five days a week. Now, when you ask them, about 40% of men and 30% of women say they do this.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 277.16,
+      "endSeconds": 303.32,
+      "text": "But when you objectively measure the amount of walking they do with motion sensors, You find that only 6% of men and 4% of women do the recommended amount of exercise. So you can see why obesity is growing. So how can people be encouraged to take more exercise? Well, for example, think of the location of stairs in a train station.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 303.32,
+      "endSeconds": 323.7,
+      "text": "If people reach the stairs before they reach the escalator when they're leaving the station, more likely to take the stairs. And if you increase the width of the stairs, you'll get more people using them at the same time. It's an unconscious process and influenced by minor modifications in their environment.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 323.7,
+      "endSeconds": 349.22,
+      "text": "Right. And it might not be a big change, but if it happens every day, it all adds up. Yes. But actually, I'm not sure if we should be talking about exercise in our presentation. Well, we've done quite a bit of reading about it. I know, but it's going to mean we have a very wide focus. And our tutor did say that we need to focus on causes and solutions in terms of nutrition.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 349.22,
+      "endSeconds": 370.9,
+      "text": "Oh, I suppose so. And we've got plenty of information about that. OK, well, that will be simpler. So, what shall we do now? We've still got half an hour before our next lecture. Let's think about what we're going to include and what we'll go where. Then we can decide what slides we need. Ok, fine.",
+      "evidence": []
+    }
+  ]
+}

@@ -1,0 +1,159 @@
+{
+  "sectionId": "c11-l4-part4",
+  "title": "Part 4",
+  "audioSha256": "b1678814952590e04e9c1769e64d451120dcc37203d83ca6506facb2c5930bc7",
+  "audioUrl": "/audio/cambridge-ielts/11-test-4-part-4.mp3?v=b16788149525",
+  "source": {
+    "label": "IvyGoo Listening recording"
+  },
+  "status": "audio-derived",
+  "turns": [
+    {
+      "startSeconds": 90.0,
+      "endSeconds": 120.4,
+      "text": "As we saw in the last lecture, a major cause of climate change is the rapid rise in the level of carbon dioxide in the atmosphere over the last century. If we could reduce the amount of CO2, perhaps the rate of climate change could also be slowed down. One potential method involves enhancing the role of the soil that plants grow in with regard to absorbing CO2.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 120.4,
+      "endSeconds": 156.92,
+      "text": "Ratan Lau, a soil scientist from Ohio State University in the USA, claims that the world's agricultural soils could potentially absorb 13% of the carbon dioxide in the atmosphere, the equivalent of the amount released in the last 30 years, and research is going on into how this might be achieved. Now first came to the idea that soil might be valuable in this way, not through an interest in climate change, but rather out of concern for the land itself and the people dependent on it.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 156.92,
+      "endSeconds": 199.6,
+      "text": "Carbon rich soil is dark, crumbly and fertile, and retains some water. But erosion can occur if soil is dry, which is a likely effect if it contains inadequate amounts of carbon. is of course bad for people trying to grow crops or breed animals on that terrain. In the 1970s and 80s, Lao was studying soils in Africa, so devoid of organic matter that the ground had become extremely hard like cement. There he met a pioneer in the study of global warming, who suggested that carbon from the soil had moved into the atmosphere.",
+      "evidence": [
+        {
+          "start": 104,
+          "end": 107,
+          "quote": "dry",
+          "questionIds": [
+            "c11-l4-q31"
+          ]
+        },
+        {
+          "start": 383,
+          "end": 387,
+          "quote": "hard",
+          "questionIds": [
+            "c11-l4-q32"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 199.6,
+      "endSeconds": 226.32,
+      "text": "This is now looking increasingly likely. Let me explain. For millions of years, carbon dioxide levels in the atmosphere have been regulated, in part, by a natural partnership between plants and microbes, tiny organisms in the soil. Plants absorb CO2 from the air and transform it into sugars and other carbon-based substances.",
+      "evidence": [
+        {
+          "start": 285,
+          "end": 291,
+          "quote": "sugars",
+          "questionIds": [
+            "c11-l4-q33"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 226.32,
+      "endSeconds": 249.92,
+      "text": "While a proportion of these carbon products remain in the plant, some transfer from the roots to fungi and soil microbes which store the carbon in the soil. The invention of agriculture some 10,000 years ago disrupted these ancient soil building processes and led to the loss of carbon from the soil.",
+      "evidence": [
+        {
+          "start": 88,
+          "end": 93,
+          "quote": "roots",
+          "questionIds": [
+            "c11-l4-q34"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 249.92,
+      "endSeconds": 294.56,
+      "text": "When humans started draining the natural topsoil and ploughing it up for planting, they exposed the buried carbon to oxygen. This created carbon dioxide and released it into the air and in some places grazing by domesticated animals has removed all vegetation releasing carbon into the air. Tons of carbon have been stripped from the world's soils where it's needed and pumped into the atmosphere. So what can be done? Researchers are now coming are now coming up with evidence that even modest changes to farming can significantly help to reduce the amount of carbon in the atmosphere.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 294.56,
+      "endSeconds": 332.36,
+      "text": "Some growers have already started using an approach known as regenerative agriculture. This aims to boost the fertility of soil and keep it moist through established practices. These include keeping fields planted all year round and increasing the variety of plants being grown. Strategies like these can significantly increase the amount of carbon stored in the soil, so agricultural researchers are now building a case for their use in combating climate change.",
+      "evidence": [
+        {
+          "start": 140,
+          "end": 145,
+          "quote": "moist",
+          "questionIds": [
+            "c11-l4-q35"
+          ]
+        },
+        {
+          "start": 248,
+          "end": 255,
+          "quote": "variety",
+          "questionIds": [
+            "c11-l4-q36"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 332.36,
+      "endSeconds": 369.92,
+      "text": "One American investigation into the potential for storing CO2 on agricultural lands is taking place in California. Soil scientist Wendy Silver of the University of California, Berkeley, is conducting a first-of-its-kind study on a large cattle farm in the state. She and her students are testing the effects on carbon storage of the compost that is created from waste, both agricultural, including manure and cornstalks, and waste produced in gardens such as leaves, branches and lawn trimmings.",
+      "evidence": [
+        {
+          "start": 237,
+          "end": 243,
+          "quote": "cattle",
+          "questionIds": [
+            "c11-l4-q37"
+          ]
+        },
+        {
+          "start": 443,
+          "end": 450,
+          "quote": "gardens",
+          "questionIds": [
+            "c11-l4-q38"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 369.92,
+      "endSeconds": 401.12,
+      "text": "In Australia, soil ecologists Christine Jones is testing another promising soil enrichment strategy. Jones and 12 farmers are working to build up soil carbon by cultivating grasses that stay green all year round. Like composting, the approach has already been proved experimentally. Jones now hopes to show that it can be applied on working farms and that the resulting carbon capture can be accurately measured.",
+      "evidence": [
+        {
+          "start": 173,
+          "end": 180,
+          "quote": "grasses",
+          "questionIds": [
+            "c11-l4-q39"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 401.12,
+      "endSeconds": 442.0,
+      "text": "It is hoped in the future that projects such as these will demonstrate the role that farmers and other land managers can play in reducing the harmful effects of greenhouse gases. For example, in countries like the United States where most farming operations use large applications of fertiliser, changing such long-standing habits will require a change of system. Ratan Lal argues that farmers should receive payment, not just for the corn or beef they produce, but also for the carbon they can store in their soil. Another study being carried out.",
+      "evidence": [
+        {
+          "start": 409,
+          "end": 416,
+          "quote": "payment",
+          "questionIds": [
+            "c11-l4-q40"
+          ]
+        }
+      ]
+    }
+  ]
+}

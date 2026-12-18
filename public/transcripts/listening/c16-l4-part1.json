@@ -1,0 +1,155 @@
+{
+  "sectionId": "c16-l4-part1",
+  "title": "Part 1",
+  "audioSha256": "fb5c5bf9c664f829e167457dfb3335b48090b71b25def2d886b51f518cde6b3e",
+  "audioUrl": "/audio/cambridge-ielts/16-test-4-part-1.mp3?v=fb5c5bf9c664",
+  "source": {
+    "label": "IvyGoo Listening recording"
+  },
+  "status": "audio-derived",
+  "turns": [
+    {
+      "startSeconds": 84.44,
+      "endSeconds": 112.44,
+      "text": "Hello. Oh, hello. I was hoping to speak to Jack Fitzgerald about renting a cottage. I'm his wife Shirley and we own the cottages together so I'm sure I can help you. Great. What date did you have in mind? The week beginning the 14th, if possible. I'll just check. I'm sorry, Tom, it's already booked that week.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 112.44,
+      "endSeconds": 138.24,
+      "text": "It's free the week beginning the 28th, though, for seven nights. In fact, that's the only time we've ever seen. I'm sorry, Tom. It's already booked that week. It's free the week beginning the 28th, though, for seven nights. In fact, that's the only time you could have it in May. Oh, well, we could manage that, I think.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 138.24,
+      "endSeconds": 167.08,
+      "text": "We'd just need to change a couple of things. How much would it cost? That's the beginning of high season, so it would be £550 for the week. Ah, that's a bit more than we wanted to pay, I'm afraid. We've budgeted up to £500 for accommodation. Well, we've just finished converting another building into a cottage, which we're calling Chorville Cottage.",
+      "evidence": [
+        {
+          "start": 122,
+          "end": 125,
+          "quote": "550",
+          "questionIds": [
+            "c16-l4-q2"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 167.08,
+      "endSeconds": 200.08,
+      "text": "Sorry, what was that again? Chorville. C, H, E, R, V for Victor, I, L. Oh, that's a herb, isn't it? That's right. It grows fairly wild around here. You could have that for the week you want for £480. Okay, so could you tell me something about it please? Of course. The building was built as a garage. It's a little smaller than granary cottage.",
+      "evidence": [
+        {
+          "start": 293,
+          "end": 299,
+          "quote": "garage",
+          "questionIds": [
+            "c16-l4-q4"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 200.08,
+      "endSeconds": 221.94,
+      "text": "So that must sleep two people as well? That's right. There's a double bedroom. Does it have a garden? Yes, you get to it from the living room through French doors, and we provide two deck chairs. We hope to build a patio in the near future, but I wouldn't like to guarantee it'll be finished by May. Okay.",
+      "evidence": [
+        {
+          "start": 94,
+          "end": 100,
+          "quote": "garden",
+          "questionIds": [
+            "c16-l4-q5"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 221.94,
+      "endSeconds": 236.9,
+      "text": "The front door opens onto the old farm yard, and parking isn't a problem. There's plenty of room at the front for that. There are some trees and potted plants there.",
+      "evidence": [
+        {
+          "start": 49,
+          "end": 56,
+          "quote": "parking",
+          "questionIds": [
+            "c16-l4-q6"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 241.78,
+      "endSeconds": 262.58,
+      "text": "To 10.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 269.3,
+      "endSeconds": 296.98,
+      "text": "What about facilities in the cottage? It has standard things like a cooker and fridge I presume. In the kitchen area there's a fridge freezer and we've just put in an electric cooker. Is there a washing machine? Yes, there's also a TV in the living room which plays DVDs too. The bathroom is too small for a bath so there's a shower instead.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 296.98,
+      "endSeconds": 318.98,
+      "text": "I think a lot of people prefer that nowadays anyway. It's more environmentally friendly, isn't it? Unless you spend half the day in it. Exactly. What about heating? It sometimes gets quite cool at that time of year. There's central heating and if you want to light a fire, there's a stove. We can provide all the wood you need for it.",
+      "evidence": [
+        {
+          "start": 313,
+          "end": 317,
+          "quote": "wood",
+          "questionIds": [
+            "c16-l4-q7"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 318.98,
+      "endSeconds": 340.98,
+      "text": "It smells so much nicer than coal and it makes the room very cozy. We've got one in our own house. That sounds very pleasant. Perhaps we should come in the winter to make the most of it. Yes, we find we don't want to go out when we've got the fire burning. There are some attractive views from the cottage which I haven't mentioned.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 340.98,
+      "endSeconds": 362.98,
+      "text": "There's a famous stone bridge. It's one of the oldest in the region and you can see it from the living room. It isn't far away. The bedroom window looks in the opposite direction and has a lovely view of the hills and the monument at the top. Well, that all sounds perfect. I'd like to book it please.",
+      "evidence": [
+        {
+          "start": 23,
+          "end": 29,
+          "quote": "bridge",
+          "questionIds": [
+            "c16-l4-q8"
+          ]
+        },
+        {
+          "start": 222,
+          "end": 230,
+          "quote": "monument",
+          "questionIds": [
+            "c16-l4-q9"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 362.98,
+      "endSeconds": 389.94,
+      "text": "Would you want to deposit? Yes. We ask for 30% to secure your booking. So that'll be, uh, 144 pounds. And when would you like the rest of the money? coming in May, so the last day of March please. Fine. Excellent. Could I just take your details so that I can...",
+      "evidence": [
+        {
+          "start": 183,
+          "end": 188,
+          "quote": "March",
+          "questionIds": [
+            "c16-l4-q10"
+          ]
+        }
+      ]
+    }
+  ]
+}

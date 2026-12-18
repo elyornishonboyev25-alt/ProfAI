@@ -1,0 +1,155 @@
+{
+  "sectionId": "c12-l4-part4",
+  "title": "Part 4",
+  "audioSha256": "443d8e9faec341d1fd6baa5a25645bf0056d05b5b143adaa5bc7195ac3fb98cb",
+  "audioUrl": "/audio/cambridge-ielts/12-test-4-part-4.mp3?v=443d8e9faec3",
+  "source": {
+    "label": "IvyGoo Listening recording"
+  },
+  "status": "audio-derived",
+  "turns": [
+    {
+      "startSeconds": 72.4,
+      "endSeconds": 102.44,
+      "text": "This lecture will be about the science of acoustics, the study of sound in relation to urban environments such as cities. As an acoustic engineer myself, I think this is an area where we are likely to see great changes. In the past, researching urban soundscapes was simple. We measured levels of sound in decibels, so I used to take my sound meter and I measured the noise somewhere.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 102.44,
+      "endSeconds": 127.76,
+      "text": "And then I might ask a sample of people to say at what level the sound became annoying. With data like this, acoustic engineers have been able to build up what we call noise maps, maps of the sound environment. But actually, these aren't a lot of use. What they do show is that the highest noise levels are generally on roads.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 127.76,
+      "endSeconds": 154.0,
+      "text": "Well, that's not really very surprising. But there's quite a lot going on that these maps don't show, because they can't capture the complex way that sound varies over time. So they ignore important issues such as the noise someone might hear from the open windows or gardens of their neighbours. And this sort of noise can be quite significant in summer.",
+      "evidence": [
+        {
+          "start": 268,
+          "end": 275,
+          "quote": "gardens",
+          "questionIds": [
+            "c12-l4-q31"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 154.0,
+      "endSeconds": 199.0,
+      "text": "We don't have any databases on this sort of information. As well as that, these records of sound levels take no account of the fact that people vary in their perceptions of noise. So someone like me with years of working in acoustics might be very different from you in that regard. But anyway, even though these noise maps are fairly crude, they've been useful in providing information and raising awareness that noise matters. We need to deal with it, and so it's a political matter. And that's important. We need rules and regulations because noise can cause all sorts of problems. Those of you who are city",
+      "evidence": [
+        {
+          "start": 468,
+          "end": 477,
+          "quote": "political",
+          "questionIds": [
+            "c12-l4-q32"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 199.0,
+      "endSeconds": 226.04,
+      "text": "City dwellers know that things go on 24 hours a day, so city dwellers often suffer from interrupted sleep. It's also known that noise can lead to a rise in levels of stress due to physical changes in the body affecting the composition of the blood. And there are other problems as well. For instance, if school children don't have a quiet place to study, work will suffer.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 226.04,
+      "endSeconds": 251.56,
+      "text": "Now one problem with decibel measurement is that it doesn't differentiate between different types of noise. Some types of sounds that most people would probably think of as nice and relaxing might well score quite highly in decibel levels. Think of the sound made by a fountain in a town square for example. That's not necessarily something that we'd want to control or reduce.",
+      "evidence": [
+        {
+          "start": 269,
+          "end": 277,
+          "quote": "fountain",
+          "questionIds": [
+            "c12-l4-q34"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 251.56,
+      "endSeconds": 278.16,
+      "text": "So maybe researchers should consider these sorts of sounds in urban design. This is going to be tricky, because just measuring decibel levels isn't going to help us here. Instead, many researchers are using social science techniques, studying people's emotional response to sound by using questionnaires and so on.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 278.16,
+      "endSeconds": 300.32,
+      "text": "So what exactly do people want to hear in an urban environment? Some recent interdisciplinary research has come out with results that at first sight seem contradictory. A city needs to have a sense of activity, so it needs to be lively, with sounds like the clack of high heels on a pavement or the hiss of a coffee machine.",
+      "evidence": [
+        {
+          "start": 229,
+          "end": 235,
+          "quote": "lively",
+          "questionIds": [
+            "c12-l4-q36"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 300.32,
+      "endSeconds": 321.7,
+      "text": "But these mustn't be too intrusive, because at the same time we need to be able to relax. One of the major problems in achieving this will be getting architects and town planners to use the research. Apart from studying the basics of acoustics, these people receive very little training in this area.",
+      "evidence": [
+        {
+          "start": 278,
+          "end": 286,
+          "quote": "training",
+          "questionIds": [
+            "c12-l4-q37"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 321.7,
+      "endSeconds": 358.36,
+      "text": "But in fact, they should be regarding sound as an opportunity to add to the experience of urban living. Whereas at present, they tend to see it as something to be avoided or reduced as far as possible, or something that's just a job for engineers like the street drainage system. What's needed is for noisy cities to be regarded as an aesthetic quality, as something that has the qualities of an art form. If we acknowledge this, then we urgently need to know what governs it and how designers can work with it. We need to develop a complex understanding",
+      "evidence": []
+    },
+    {
+      "startSeconds": 358.36,
+      "endSeconds": 395.96,
+      "text": "Of many factors. What is the relationship between sound and culture? What can we learn from disciplines such as psychology about the way that sound interacts with human development and social relationships and the way that sound affects our thoughts and feelings? Can we learn anything from physics about the nature of sound itself? Today's powerful technologies can also help us. To show us their ideas and help us to imagine the effect their buildings will have, architects and town planners already use virtual reality.",
+      "evidence": [
+        {
+          "start": 60,
+          "end": 67,
+          "quote": "culture",
+          "questionIds": [
+            "c12-l4-q38"
+          ]
+        },
+        {
+          "start": 309,
+          "end": 315,
+          "quote": "nature",
+          "questionIds": [
+            "c12-l4-q39"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 395.96,
+      "endSeconds": 420.88,
+      "text": "But these programs are silent. In the future, such programs could use realistic sounds, meaning that soundscapes could be explored before being built. So hopefully, using the best technology we can lay our hands on, the city of the future will be a pleasure to the ears as well as the eyes.",
+      "evidence": [
+        {
+          "start": 23,
+          "end": 29,
+          "quote": "silent",
+          "questionIds": [
+            "c12-l4-q40"
+          ]
+        }
+      ]
+    }
+  ]
+}

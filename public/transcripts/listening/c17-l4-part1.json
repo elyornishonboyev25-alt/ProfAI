@@ -1,0 +1,143 @@
+{
+  "sectionId": "c17-l4-part1",
+  "title": "Part 1",
+  "audioSha256": "78a9b9b6c5d7f053c96ad96f7f9f295200835c8ac6e478526ada2e1dd751c770",
+  "audioUrl": "/audio/cambridge-ielts/17-test-4-part-1.mp3?v=78a9b9b6c5d7",
+  "source": {
+    "label": "IvyGoo Listening recording"
+  },
+  "status": "audio-derived",
+  "turns": [
+    {
+      "startSeconds": 81.5,
+      "endSeconds": 104.02,
+      "text": "Hello, easy life cleaning services, just into speaking. Oh hello, I'm looking for a cleaning service for my apartment. Do you do domestic cleaning? Sure. Well, it's just a one bedroom flat. Do you have a basic cleaning package? Yes, for a one bedroom flat, we're probably looking at about two hours for a clean.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 104.02,
+      "endSeconds": 126.98,
+      "text": "So we do a thorough clean of all surfaces in each room and polish them where necessary. Is your apartment have carpets? No, I don't have any, but the floor would need cleaning. Of course, we do that in every room. And we do a thorough clean of the kitchen and bathroom. Okay. Then we have some additional services which you can request if you want.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 126.98,
+      "endSeconds": 148.78,
+      "text": "So for example, we can clean your oven for you every week. Actually, I hardly ever use that, but can you do the fridge? Sure, would you like that done every week? Yes, definitely. And would iron-in clothes be an additional service you can do? Yes, of course. It wouldn't be much, just my shirts for work that week.",
+      "evidence": [
+        {
+          "start": 112,
+          "end": 118,
+          "quote": "fridge",
+          "questionIds": [
+            "c17-l4-q2"
+          ]
+        },
+        {
+          "start": 288,
+          "end": 294,
+          "quote": "shirts",
+          "questionIds": [
+            "c17-l4-q3"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 148.78,
+      "endSeconds": 189.74,
+      "text": "That's fine. And we could also clean your microwave if you want. No, I wipe that out pretty regularly, so there's no need for that. We also offer additional services that you might want a bit less often, say every month. So for example, if the inside of your windows cleaning we could do that. Yes that'd be good. I'm on the 15th floor so the outside gets done regularly by specialists but the inside does get a bit grubby. And we could arrange for your curtains to get cleaned if necessary. No they're okay but would you be able to do something about the balcony? It's quite small and I don't use it much but it could do with",
+      "evidence": [
+        {
+          "start": 259,
+          "end": 266,
+          "quote": "windows",
+          "questionIds": [
+            "c17-l4-q4"
+          ]
+        },
+        {
+          "start": 556,
+          "end": 563,
+          "quote": "balcony",
+          "questionIds": [
+            "c17-l4-q5"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 189.74,
+      "endSeconds": 194.34,
+      "text": "The wash every month or so? Yes, we can get the pressure washer onto that.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 219.74,
+      "endSeconds": 268.82,
+      "text": "Now, listen and answer questions 6 to 10. Now if you're interested, we do offer some other possibilities to do with general maintenance. For example, if you have a problem with water and you need a plumber in a hurry, we can put you in touch with a reliable one who can come out straight away. And the same thing if you need an electrician. Right, that's good to know. I've only just moved here, so I don't have any of those sorts of contacts. And I don't know if this is of interest to you, but we also offer a special vacuum cleaning system which can improve the indoor air",
+      "evidence": [
+        {
+          "start": 328,
+          "end": 339,
+          "quote": "electrician",
+          "questionIds": [
+            "c17-l4-q6"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 268.82,
+      "endSeconds": 307.7,
+      "text": "Quality of your home by capturing up to 99% of all the dust in the air. So if you're trouble by allergies this can make a big difference. Right, in fact I don't have that sort of problem but I'll bear it in mind. Now can you tell me a bit about your cleaning staff? Of course. So all our cleaners are very carefully selected. When they apply to us they have to undergo a security check with the police to make sure they don't have any sort of criminal background and of course they have to provide references as well. Then if we think they might be suitable for the job, we give them training for it. That lasts",
+      "evidence": [
+        {
+          "start": 55,
+          "end": 59,
+          "quote": "dust",
+          "questionIds": [
+            "c17-l4-q7"
+          ]
+        },
+        {
+          "start": 395,
+          "end": 401,
+          "quote": "police",
+          "questionIds": [
+            "c17-l4-q8"
+          ]
+        },
+        {
+          "start": 584,
+          "end": 592,
+          "quote": "training",
+          "questionIds": [
+            "c17-l4-q9"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 307.7,
+      "endSeconds": 327.58,
+      "text": "For two weeks, so it's very thorough and at the end of it they have a test. If they pass that, we take them on, but we monitor them very carefully. We ask all our clients to complete a review of their performance after every visit and to email it to us. So we can pick up any problems straight away and deal with them.",
+      "evidence": [
+        {
+          "start": 185,
+          "end": 191,
+          "quote": "review",
+          "questionIds": [
+            "c17-l4-q10"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 327.58,
+      "endSeconds": 342.7,
+      "text": "Okay, well, that all sounds good. And will I always have the same cleaner? Yes, we do our best to organise it that way and we usually manage it. Good, that's fine. Right, so I'd like to go ahead and...",
+      "evidence": []
+    }
+  ]
+}

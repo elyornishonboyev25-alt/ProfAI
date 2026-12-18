@@ -1,4 +1,4 @@
-import { useId, useState, type ReactNode } from 'react'
+import { useId, useState, type CSSProperties, type ReactNode } from 'react'
 import type { Question } from '@/types/ieltsTypes'
 import SourceMapDrawing from './SourceMapDrawing'
 import { formatCorrectAnswer } from '@/utils/readingReview'
@@ -112,8 +112,8 @@ export default function SourceListeningMap({ map, alt, questions, answers, onAns
       </button>}{!review && renderFlag?.(question)}</div>)}
     </div>}
     {error && <p className="source-map-help" role="alert" aria-label={error} data-instructions={error} />}
-    <div className="source-map-scroll" tabIndex={0} aria-label={`${alt}. Scroll horizontally on small screens.`}>
-      <div className="source-map-canvas" style={{ minWidth: map.minWidth, maxWidth: map.width, aspectRatio: `${map.width} / ${map.height}` }}>
+    <div className="source-map-scroll" tabIndex={0} aria-label={alt}>
+      <div className="source-map-canvas" style={{ minWidth: map.minWidth, maxWidth: map.width, aspectRatio: `${map.width} / ${map.height}`, '--listening-map-ratio': map.width / map.height } as CSSProperties}>
         {map.id === 'british-library' || map.id === 'community-centre'
           ? <SourceMapDrawing id={map.id} alt={alt} />
           : <div className="source-map-original"><ListeningDiagram src={map.src} alt={alt} /></div>}

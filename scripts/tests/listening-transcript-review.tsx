@@ -80,6 +80,21 @@ export async function run() {
     await act(async () => root.render(<ListeningTranscriptPane section={paired} />))
     await settle()
     assert.match(host.querySelector('.listening-transcript-evidence strong')?.textContent ?? '', /11.12/)
+
+    const timedSection = { ...section, id: 'timed-transcript-part' }
+    const timed = { ...transcript, sectionId: timedSection.id, status: 'audio-derived' as const,
+      turns: [{ ...transcript.turns[0], startSeconds: 74, endSeconds: 86 }] }
+    assert.equal(validListeningTranscript(timed, timedSection), true)
+    assert.equal(validListeningTranscript({ ...timed, turns: [{ ...timed.turns[0], endSeconds: 70 }] }, timedSection), false)
+    globalThis.fetch = (async () => ({ ok: true, json: async () => timed })) as typeof fetch
+    let seek = -1
+    await act(async () => root.render(<ListeningTranscriptPane section={timedSection} playbackSeconds={78} onSeek={time => { seek = time }} />))
+    await settle()
+    const cue = host.querySelector<HTMLButtonElement>('.listening-transcript-time')!
+    assert.equal(cue.textContent, '01:14')
+    assert.equal(cue.closest('section')?.getAttribute('data-playing'), 'true')
+    await act(async () => cue.click())
+    assert.equal(seek, 74)
   } finally {
     await act(async () => root.unmount())
     globalThis.fetch = originalFetch

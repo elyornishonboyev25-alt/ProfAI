@@ -1,0 +1,133 @@
+{
+  "sectionId": "lt27-part1",
+  "title": "Sports Photography Course",
+  "audioSha256": "0e49bdd89e23309610f468d78eb0f6d37fe885cb8d243534e9860fb117d4b164",
+  "audioUrl": "/audio/ielts-listening/test27-part1.mp3",
+  "source": {
+    "label": "IvyGoo Listening recording"
+  },
+  "status": "audio-derived",
+  "turns": [
+    {
+      "startSeconds": 98.24,
+      "endSeconds": 132.46,
+      "text": "Good morning, Community Learning Centre, what can I do for you? Oh hello, I'm calling about the Sports Photography course you offer. I learned about it from an advert somewhere in the newspaper. Okay, may I have your name please? Chris Johnson. Thank you, Mr. Johnson. Is there anything in particular you would like to know? Yes, I'm eager to improve my photography skills. You know, my son has just joined the school football team this semester and I want to keep a visual record of all these precious moments. But when I took shots, they were often too blurry. You see, I'm",
+      "evidence": []
+    },
+    {
+      "startSeconds": 132.46,
+      "endSeconds": 153.44,
+      "text": "No expert, so I'd like to find out about the level of the course to see if it's suitable for me. Well, this course is intended for beginners only. But there will be an advance course for experience photographers next semester. That's good to know. I think this course works for me just fine. Do I have to go for an interview to register?",
+      "evidence": [
+        {
+          "start": 131,
+          "end": 140,
+          "quote": "beginners",
+          "questionIds": [
+            "lt27-q1"
+          ]
+        },
+        {
+          "start": 315,
+          "end": 324,
+          "quote": "interview",
+          "questionIds": [
+            "lt27-q2"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 153.44,
+      "endSeconds": 180.16,
+      "text": "There's no need to do that. We have plenty of vacancies right now. So if you plan to register, I can sign you up over the phone. Great. But before that, how much does it cost? It was $45 last year for a single student. Luckily this year we have more funding so the price has gone down to $38. Oh good. So when will the next course start?",
+      "evidence": []
+    },
+    {
+      "startSeconds": 180.16,
+      "endSeconds": 202.52,
+      "text": "Let me check. Just a minute. It's Monday to day. So there was a course that ended just last weekend. Then there's another one starting from April the 17th. But if you missed this one. The next one is from May the first. That's too late. I'll just register for the next course then. May I take your phone number?",
+      "evidence": []
+    },
+    {
+      "startSeconds": 202.52,
+      "endSeconds": 227.92,
+      "text": "Sure. It's 0713-9587302. Okay. I've made a note of that. When you come to take the first lesson, please bring two photos that you've taken. Is there any special requirements for the photos? You reminded me, the weather of the two shots should be different. Like one on a sunny day and another on a snowy day.",
+      "evidence": [
+        {
+          "start": 211,
+          "end": 218,
+          "quote": "weather",
+          "questionIds": [
+            "lt27-q6"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 227.92,
+      "endSeconds": 229.04,
+      "text": "Yes, exactly.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 249.52,
+      "endSeconds": 282.2,
+      "text": "Now, listen and answer questions 7 to 10. So apart from the photos, do I need to prepare anything else for the course? Nothing more. Do you have a syllabus for the course? Sure, you can download it from our website. Just key in Community Learning Centre of Pinewood. You can also come over to the centre and get a copy.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 282.2,
+      "endSeconds": 308.28,
+      "text": "I'll just download it online, but can you please introduce the course in detail? The course covers two days, right? Yes, on Saturday morning the instructor will explain all the basics of amateur and professional sports photography and the differences between them, followed by instructions on the use of specific equipment for various sports like long lenses and monopods for shooting football matches.",
+      "evidence": [
+        {
+          "start": 313,
+          "end": 322,
+          "quote": "equipment",
+          "questionIds": [
+            "lt27-q7"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 308.28,
+      "endSeconds": 326.8,
+      "text": "That's exactly what I need to know. What about the rest of the course? On Saturday afternoon, there is normally a workshop on the technical side of things. For the photos that your classmates have brought, you'll have to work together to decide the best position to take these shots. Oh, that's interesting.",
+      "evidence": [
+        {
+          "start": 254,
+          "end": 262,
+          "quote": "position",
+          "questionIds": [
+            "lt27-q8"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 326.8,
+      "endSeconds": 347.32,
+      "text": "On Sunday, there's a workshop taking place in a computer equipped room where you'll learn to edit different shots. That sounds challenging. Indeed it is. There is also a section on some tricks to sell them. Two magazines and newspapers you mean? Yes, mostly to the publishing industry. I'm... I'd love to.",
+      "evidence": [
+        {
+          "start": 93,
+          "end": 97,
+          "quote": "edit",
+          "questionIds": [
+            "lt27-q9"
+          ]
+        },
+        {
+          "start": 196,
+          "end": 200,
+          "quote": "sell",
+          "questionIds": [
+            "lt27-q10"
+          ]
+        }
+      ]
+    }
+  ]
+}

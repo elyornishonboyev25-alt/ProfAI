@@ -1,0 +1,152 @@
+{
+  "sectionId": "c18-l4-part1",
+  "title": "Part 1",
+  "audioSha256": "c4ba3cb30b3208acd298cf6a2c31a9fe46414d3fd35472680babd810fdbd5051",
+  "audioUrl": "/audio/cambridge-ielts/18-test-4-part-1.mp3?v=c4ba3cb30b32",
+  "source": {
+    "label": "IvyGoo Listening recording"
+  },
+  "status": "audio-derived",
+  "turns": [
+    {
+      "startSeconds": 78.68,
+      "endSeconds": 106.68,
+      "text": "Hello? Oh, hello. Is that Julie Davison? Yes. This is Greg Preston from the employment agency. We met last week when you came in to inquire about office work. Oh, that's right. Now we've just had some details come in of a job which might interest you. Okay. So this is a position for a receptionist. I believe you've done that sort of thing.",
+      "evidence": [
+        {
+          "start": 286,
+          "end": 298,
+          "quote": "receptionist",
+          "questionIds": [
+            "c18-l4-q1"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 106.68,
+      "endSeconds": 131.16,
+      "text": "I believe you've done that sort of work before? Yes, I have. I worked in a sports centre for a couple of years before I got married and had the children. Right. Well, this job's in Fordham. So not too far away for you. And it's at the medical centre there. Okay. So where exactly is that? It's quite near the station on Chaston's Road.",
+      "evidence": [
+        {
+          "start": 235,
+          "end": 242,
+          "quote": "medical",
+          "questionIds": [
+            "c18-l4-q2"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 131.16,
+      "endSeconds": 168.2,
+      "text": "Sorry? Chaston's Road. That's C-H-A-S-T-O-N-S. Okay, thanks. So what would the work involve? Dealing with inquiries from patients? Yes. And you'd also be involved in making appointments, whether face to face or on the phone, and rescheduling them if necessary. Fine, that shouldn't be a problem. and another of your duties would be keeping the centre's database up to date.",
+      "evidence": [
+        {
+          "start": 173,
+          "end": 185,
+          "quote": "appointments",
+          "questionIds": [
+            "c18-l4-q4"
+          ]
+        },
+        {
+          "start": 353,
+          "end": 361,
+          "quote": "database",
+          "questionIds": [
+            "c18-l4-q5"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 168.2,
+      "endSeconds": 175.2,
+      "text": "Then you might have other general administrative duties as well, but those would be the main ones.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 232.92,
+      "endSeconds": 257.0,
+      "text": "Now when the details came in, I immediately thought of you because one thing they do require is someone with experience and you did mention your work at the Sports Centre when you came in to see us. Yes, in fact I enjoyed that job. Is there anything else they're looking for? Well, they say it's quite a high-pressure environment.",
+      "evidence": [
+        {
+          "start": 109,
+          "end": 119,
+          "quote": "experience",
+          "questionIds": [
+            "c18-l4-q6"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 257.0,
+      "endSeconds": 287.16,
+      "text": "They're always very busy and patients are often under stress. So they want someone who can cope with that and stay calm. And at the same time, be confident when interacting with the public. Well, after dealing with three children all under five, I reckon I can cope with that. I'm sure you can. Then another thing they mention is that they're looking for someone with good IT skills.",
+      "evidence": [
+        {
+          "start": 146,
+          "end": 155,
+          "quote": "confident",
+          "questionIds": [
+            "c18-l4-q7"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 287.16,
+      "endSeconds": 311.82,
+      "text": "Not a problem. So you'd be interested in following this up. Sure. When would it start? Well, they're looking for someone from the beginning of next month. But I should tell you that this isn't a permanent job. It's temporary. So the contract would be just to the end of September. But they do say that there could be further opportunities after that.",
+      "evidence": [
+        {
+          "start": 215,
+          "end": 224,
+          "quote": "temporary",
+          "questionIds": [
+            "c18-l4-q8"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 311.82,
+      "endSeconds": 334.06,
+      "text": "Okay. And what would the hours be? Well, they want someone who can start at a quarter to eight in the morning. Could you manage that? Yes, my husband would have to get the kids up and off to my mothers. She's going to be looking after them while I'm at work. What time would I finish? 1.15. That should work out alright.",
+      "evidence": [
+        {
+          "start": 285,
+          "end": 289,
+          "quote": "1.15",
+          "questionIds": [
+            "c18-l4-q9"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 334.06,
+      "endSeconds": 371.9,
+      "text": "I can pick the kids up on my way home and then I'll have the afternoon with them. Oh, one thing. Is there parking available for staff at the centre? Yes, there is. And it's also on a bus route. Right. Well, I expect I'll have the car, but it's good to know that. Okay, so where do I go from here? Well, if you are happy for me to do so, I'll forward your CV and references, and then the best thing would probably be for you to phone them, them so they can arrange for an interview. Great! Oh thank you very much. You're welcome.",
+      "evidence": [
+        {
+          "start": 106,
+          "end": 113,
+          "quote": "parking",
+          "questionIds": [
+            "c18-l4-q10"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 371.9,
+      "endSeconds": 376.5,
+      "text": "Bye now. Bye.",
+      "evidence": []
+    }
+  ]
+}

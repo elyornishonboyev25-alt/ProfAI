@@ -1,0 +1,114 @@
+{
+  "sectionId": "lt30-part1",
+  "title": "Travel Insurance",
+  "audioSha256": "6393ffa95974ff3ec5dfa75b21a0e6be2133cfa8b4e7be8e60739d68995237bf",
+  "audioUrl": "/audio/ielts-listening/test30-part1.mp3",
+  "source": {
+    "label": "IvyGoo Listening recording"
+  },
+  "status": "audio-derived",
+  "turns": [
+    {
+      "startSeconds": 0.0,
+      "endSeconds": 3.0,
+      "text": "Part 1.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 6.0,
+      "endSeconds": 11.0,
+      "text": "You will hear a woman asking a sales assistant about insurance policies.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 30.0,
+      "endSeconds": 73.28,
+      "text": "Good morning. Take a seat. I see you've picked up some of our brochures. Yes, I've been reading the one on travel. Would the travel insurance be for you or for your family as well? for me. So, individual. That's right. Are you looking for a basic or a comprehensive policy? To be honest, I've had basic in the past, but it didn't pay out very much.",
+      "evidence": [
+        {
+          "start": 193,
+          "end": 203,
+          "quote": "individual",
+          "questionIds": [
+            "lt30-q1"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 73.28,
+      "endSeconds": 103.52,
+      "text": "That's often true. With our company, you can be insured for different amounts. For instance, in section 1, baggage and personal effects, you can be insured for all five subsections or for as few as two. I think I'd like insurance for all five since I'm going to some unsafe places. Wise decision. By the way, can a camera be counted as a single item or must it be included in cameras and portable electronic equipment?",
+      "evidence": [
+        {
+          "start": 408,
+          "end": 417,
+          "quote": "equipment",
+          "questionIds": [
+            "lt30-q3"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 103.52,
+      "endSeconds": 125.44,
+      "text": "If you have an expensive camera, you can nominate it as a single item. Our maximum payout is $1,500. Occasionally people have their camera and computer stolen together. insurance is only taken out on subsection two, this may not cover the replacement of both things. That's what happened with my previous policy.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 125.44,
+      "endSeconds": 153.18,
+      "text": "However, in that one, there was a higher limit for lost or stolen money. Yours is only $700. These days with credit cards, people don't carry much cash, so we've set the limit accordingly. Still, we pay out well for documents. Indeed. In the Disrupted Travel Section, reasonable costs is written for a missed connection or an early return instead of an amount of money.",
+      "evidence": [
+        {
+          "start": 88,
+          "end": 91,
+          "quote": "700",
+          "questionIds": [
+            "lt30-q4"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 153.18,
+      "endSeconds": 177.78,
+      "text": "What exactly are reasonable costs? Put it this way, if you miss your flight due to poor weather that is verifiable, we pay $300 per day of lost time. If you arrive at check-in as the aircraft is leaving because you overslept, we still pay out, but only $100 a day. We rely on information from the airline to determine this.",
+      "evidence": [
+        {
+          "start": 297,
+          "end": 304,
+          "quote": "airline",
+          "questionIds": [
+            "lt30-q6"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 202.98,
+      "endSeconds": 236.22,
+      "text": "Are you also interested in vehicle insurance? Yes, I am. I'm about to buy an nice old car. A vintage Jaguar X-J6. Hey, I used to have one of those, although nowadays I prefer old motorbikes. Did you know you can ensure a vehicle on its own or you can include it in our multi-saver policy along with your house and contents?",
+      "evidence": []
+    },
+    {
+      "startSeconds": 236.22,
+      "endSeconds": 263.3,
+      "text": "Yes, I saw that. It's true I'm buying an expensive car, but I rent my house so I'm not ready for a multi-saver. I understand. Have you decided which level of cover you'd like for your car? Top cover. Are you sure? It is pricey. I know. Last time I had insurance, I wasn't covered for storm damage. Don't tell me that was just before the November hailstorm.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 263.3,
+      "endSeconds": 288.54,
+      "text": "Uh-huh. So, I need storm damage insurance. Also, I'd like my policy to start as soon as I've paid for it. With my old one, there was a stand-down period of two weeks. Would you believe I backed into a wall just three days after I'd taken out the policy? Oh dear. Then, I spent months fighting with the insurance company over the value of my car.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 288.54,
+      "endSeconds": 308.82,
+      "text": "I know it wasn't worth much, but it was relatively new. If you choose top cover, we agree on a value for your car and renegotiate each year to avoid disputes. Again, it's not as cheap as some, but the policy works out better in the long run.",
+      "evidence": []
+    }
+  ]
+}

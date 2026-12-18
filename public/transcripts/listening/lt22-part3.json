@@ -1,0 +1,102 @@
+{
+  "sectionId": "lt22-part3",
+  "title": "Research Analysis Methods",
+  "audioSha256": "9fe36ef61ea84479919218cc9c05943a3bf979b18294a962c562f67de2cc9995",
+  "audioUrl": "/audio/ielts-listening/listening-full-test-22.mp3",
+  "source": {
+    "label": "IvyGoo Listening recording"
+  },
+  "status": "audio-derived",
+  "turns": [
+    {
+      "startSeconds": 537.96,
+      "endSeconds": 564.64,
+      "text": "Hi Francis, Sam. So, how did you go with applying the different theoretical business tools for the report I asked you to write? It was interesting and made us really focus on which tool was best to use when analysing a business. Good. So, tell me what you found out. We liked the theory behind pest analysis. That's political, economic, social and technological.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 564.64,
+      "endSeconds": 590.28,
+      "text": "Although we're not sure if it was very applicable to our case. Some of the other groups had studies for which it worked really well and they said it was easy to use. But I felt it focused too much on the big picture and was unsuitable for our company. I agree. On the other hand, I enjoyed using the drill down method. It was painstaking to do and we seemed to be working on it for ages, but the results were worth waiting for.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 590.28,
+      "endSeconds": 612.08,
+      "text": "Yes, I liked the way it eventually broke down complex problems. Yes, I much preferred doing the PMI analysis. It was so straightforward to break down into its three components, plus, minus, and interesting implications. You just needed to brainstorm these components and then write them up, fast and effective, and it didn't make your brain hurt doing it.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 612.08,
+      "endSeconds": 637.52,
+      "text": "I agree and you don't need any special training at all. Anyone can use it. So was there any tool that you thought was superior to the others? In my opinion the one tool that is critical to business, especially for larger companies, is Pareto Analysis. If they apply Pareto Analysis, they would see that by focusing on the critical 20% of their problems they could generate 80% of the benefits.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 637.52,
+      "endSeconds": 658.44,
+      "text": "This would allow them to work faster and it also reduces their workload. It's all about finding out what their basic problems are. I agree with Francis about Perrito, but my favourite was the SWOT analysis. You know, looking at the company's strengths, weaknesses, opportunities and threats, as it can be used in so many different situations.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 658.44,
+      "endSeconds": 669.68,
+      "text": "It works in large and small companies and even down to departmental level. It was great for our case study. Yes, that's true.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 675.72,
+      "endSeconds": 676.96,
+      "text": "On page 6.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 715.68,
+      "endSeconds": 738.6,
+      "text": "Okay, I've read your draft report, but can you tell me a bit more about that company you focused on? Well, the company we used in our study was a manufacturing company who have relied on distributors to take their product to the end user. We did some analysis examining the possibility of them distributing their own products.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 738.6,
+      "endSeconds": 759.3,
+      "text": "We initially looked at their strengths. The company, although it is small, is well known and has a very good reputation. The management are very committed to increasing the company profits and they are confident this move would be successful. Right. And the company has quite a lot of staff who have previously worked for distribution companies, so the knowledge is already there.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 759.3,
+      "endSeconds": 779.64,
+      "text": "That was something we didn't expect to find and is probably going to help them the most to achieve their goals. I was quite impressed by some of the opportunities you detailed. I did think you missed something quite pertinent to their future growth, however. What was that? You didn't consider the potential for establishing an offshore division.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 779.64,
+      "endSeconds": 800.84,
+      "text": "You talked about the company negotiating better terms with its suppliers. Most of these are based abroad and so if the company had a way of actually distributing the product there, this could be a tremendous opportunity and give them an edge over their competitors. That's a good point. So what did you think about the threats we identified?",
+      "evidence": []
+    },
+    {
+      "startSeconds": 800.84,
+      "endSeconds": 824.68,
+      "text": "I thought you did a good job. I was really pleased to see that you considered how the government's planned environmental policy could really affect the viability of this venture. With this law being introduced next year, they might need to find new ways of using their existing technology. It's easy to identify what your competitors are doing, but it's the bigger picture that often gets ignored.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 824.68,
+      "endSeconds": 843.12,
+      "text": "So, Sam, what did you learn from this assignment? Heaps. I guess I hadn't realised how much time it takes to ensure your company survives and profits. It was great to study the different tools in books, but applying them in the real world was much harder than I thought. It was a great learning experience.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 843.12,
+      "endSeconds": 860.56,
+      "text": "I'm glad I could make your assignment relevant. I'm basically happy with your report. You've got the format correct, with the necessary headings, etc. And you've got sufficient details under the different headings. Just remember to state whether or not you think the company should go ahead with a new venture.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 860.56,
+      "endSeconds": 862.52,
+      "text": "But you've done a good job so far.",
+      "evidence": []
+    }
+  ]
+}

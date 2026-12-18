@@ -4,6 +4,8 @@ The existing Listening catalog and source files contain none of the four parts i
 
 The recording is stored unchanged at `public/audio/ielts-listening/listening-full-test-22.mp3`. Source URL: `https://raw.githubusercontent.com/jasurrkham1dov-blip/audio-test-9/main/audio.mp3`. The local file is 19,727,982 bytes, 30 minutes 19 seconds, SHA-256 `9fe36ef61ea84479919218cc9c05943a3bf979b18294a962c562f67de2cc9995`.
 
+The recording jumps from the opening of A1 Furniture Removals to the Part 2 instructions around 1:48. Analyze labels the Part 1 transcript as an excerpt of this recording. Parts 2–4 have full transcripts with timestamps into the continuous file.
+
 | Questions | Primary answers in order |
 | --- | --- |
 | 1–10 | piano; coffee; mirror; glass; Harrivale; 232.50; insurance; morning; side; garage |

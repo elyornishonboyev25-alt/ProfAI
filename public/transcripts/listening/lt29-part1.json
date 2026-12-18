@@ -1,0 +1,134 @@
+{
+  "sectionId": "lt29-part1",
+  "title": "Medical Consultation",
+  "audioSha256": "d09dbcc303a8abac785056a78632d0f9b6a024d09df2662353d6319ad1214c88",
+  "audioUrl": "/audio/ielts-listening/test29-part1.mp3",
+  "source": {
+    "label": "IvyGoo Listening recording"
+  },
+  "status": "audio-derived",
+  "turns": [
+    {
+      "startSeconds": 37.0,
+      "endSeconds": 62.0,
+      "text": "Good afternoon. Take a seat. Oh, thank you Dr. Jackson. How can I help you? I'm feeling a bit unwell these days. I hope you can give me some advice. Okay, could we start off with some basic details so that I can fill in the patient form? Sure. First of all, what's your full name please? It's Anu Atkinson.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 62.0,
+      "endSeconds": 95.0,
+      "text": "Could you spell your family name? A-T-K-I-N-S-O-N Atkinson. Do you know your postcode? Yes, I think it's E-L-2-14-F-B. Hmm, let me check. Oh, sorry, it's actually E-L-14-2-B-F. Thanks, and where are you living now? At the moment I'm living with my parents on Queen's Avenue. Okay, got that. And your date of birth.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 95.0,
+      "endSeconds": 121.96,
+      "text": "October 1st, 1986. Oh, what a coincidence. It's my birthday too. But I was born in 1984. Do you have a telephone number that I can contact you with? Yes. It's 875-934. But I'm out and about a lot in the afternoon and evening. So would the best time to ring you be in the morning? Yes. Fine. Got that.",
+      "evidence": [
+        {
+          "start": 13,
+          "end": 17,
+          "quote": "1986",
+          "questionIds": [
+            "lt29-q4"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 128.96,
+      "endSeconds": 129.96,
+      "text": "To 10.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 165.56,
+      "endSeconds": 193.16,
+      "text": "Now, what exactly brings you here? Well, my eyes seem to have some problems whenever I spend more than half an hour reading books or working on the computer. Hmm, I see. Is this a new problem or an old one? I mean, has it been happening for a long time? No, it started just three days ago. Oh no, I think it was five days ago in the gym after I played badminton.",
+      "evidence": [
+        {
+          "start": 312,
+          "end": 316,
+          "quote": "five",
+          "questionIds": [
+            "lt29-q5"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 193.16,
+      "endSeconds": 214.04,
+      "text": "So it was after you played badminton? What is the symptom exactly? I see these flashing lights. I can't figure out what happened. Do you know what it is? Erm, I didn't know that either at the moment. What was the condition of the room where you played Badminton? Was it very dark? Oh, it was very bright.",
+      "evidence": [
+        {
+          "start": 79,
+          "end": 87,
+          "quote": "flashing",
+          "questionIds": [
+            "lt29-q6"
+          ]
+        },
+        {
+          "start": 297,
+          "end": 303,
+          "quote": "bright",
+          "questionIds": [
+            "lt29-q7"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 214.04,
+      "endSeconds": 234.5,
+      "text": "Sometimes I couldn't even open my eyes. Since then I haven't been able to see things clearly. Oh, that might be the reason. And have you ever been treated before for anything like dizziness? Well, I went into Central Hospital last month because of severe headache. And they kept me in for observation for a couple of days but they couldn't find anything wrong.",
+      "evidence": [
+        {
+          "start": 209,
+          "end": 216,
+          "quote": "Central",
+          "questionIds": [
+            "lt29-q8"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 234.5,
+      "endSeconds": 260.08,
+      "text": "Okay, I'll make a note of that too. Thank you. I think I've got all the information I need right now, and there are two suggestions for One is that you should take a good rest. If you find yourself looking at a screen for too long, you should look away, focus on a point in the distance for approximately 10 to 20 seconds, and then focus on something closer to you.",
+      "evidence": [
+        {
+          "start": 211,
+          "end": 217,
+          "quote": "screen",
+          "questionIds": [
+            "lt29-q9"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 260.08,
+      "endSeconds": 281.08,
+      "text": "Repeating this a few times should keep your eyes from getting tired. Thanks. And what about the second one? I'll give you some eye drops. You can use it before bed. That should reduce levels of eye strain. Here's the prescription. If the situation doesn't improve in a week, come back and see me again.",
+      "evidence": [
+        {
+          "start": 198,
+          "end": 204,
+          "quote": "strain",
+          "questionIds": [
+            "lt29-q10"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 281.08,
+      "endSeconds": 286.0,
+      "text": "I see. Thank you for your advice. I will give it a try. Goodbye. Bye.",
+      "evidence": []
+    }
+  ]
+}

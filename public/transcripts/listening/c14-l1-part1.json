@@ -1,0 +1,164 @@
+{
+  "sectionId": "c14-l1-part1",
+  "title": "Part 1",
+  "audioSha256": "f8bbb6b49d7cf60554bbd81bfa2c97ec071998431eafc20f9f0e771b6dab3b06",
+  "audioUrl": "/audio/cambridge-ielts/14-test-1-part-1.m4a?v=f8bbb6b49d7c",
+  "source": {
+    "label": "IvyGoo Listening recording"
+  },
+  "status": "audio-derived",
+  "turns": [
+    {
+      "startSeconds": 153.62,
+      "endSeconds": 178.28,
+      "text": "Good morning. What can I do for you? I want to report a theft. I had some things stolen out of my bag yesterday. I'm sorry to hear that. Right, so I'll need to take a few details. Can I start with your name? Louise Taylor. Okay, thank you. And are you resident in the UK? No, I'm actually Canadian, though my mother was British.",
+      "evidence": [
+        {
+          "start": 289,
+          "end": 297,
+          "quote": "Canadian",
+          "questionIds": [
+            "c14-l1-q1"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 178.28,
+      "endSeconds": 200.96,
+      "text": "And your date of birth? December 14th, 1977. So you're just visiting this country. That's right. I come over most summers on business. I'm an interior designer and I come over to buy old furniture and teaks, you know? There are some really lovely things around here, but you need to get out to the small towns.",
+      "evidence": [
+        {
+          "start": 187,
+          "end": 196,
+          "quote": "furniture",
+          "questionIds": [
+            "c14-l1-q2"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 200.96,
+      "endSeconds": 230.72,
+      "text": "I've had a really good trip this year until this happened. Okay. So you've been here quite a while? Yes. I'm here for two months. I go back next week. So may I ask where you're staying now? Well, at present I've got a place at Park Apartments, that's on King Street. I was staying at the Riverside Apartments on the same street, but the apartment there was only available for six weeks, so I had to find another one.",
+      "evidence": [
+        {
+          "start": 227,
+          "end": 231,
+          "quote": "Park",
+          "questionIds": [
+            "c14-l1-q3"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 230.72,
+      "endSeconds": 236.28,
+      "text": "Okay, and the apartment number? Fifteen. Right.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 244.28,
+      "endSeconds": 244.78,
+      "text": "To 10.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 266.28,
+      "endSeconds": 313.44,
+      "text": "Now, listen and answer questions 4 to 10. Now I need to take some details of the theft. So you said you had some things stolen out of your bag? That's right. And were you actually carrying the bag when the theft took place? Yes, I really can't understand it. I had my backpack on, and I went into a supermarket to buy a few things, and when I opened it up, my wallet wasn't there.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 313.44,
+      "endSeconds": 343.24,
+      "text": "And what did your wallet have in it? Well, fortunately, I don't keep my credit cards in that wallet. I keep them with my passport in an inside compartment in my backpack, but there was quite a bit of cash there. About £250 sterling, I should think. I withdrew £300 from my account yesterday, but I did a bit of shopping, so I must have already spent about £50 of that.",
+      "evidence": [
+        {
+          "start": 219,
+          "end": 222,
+          "quote": "250",
+          "questionIds": [
+            "c14-l1-q4"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 343.24,
+      "endSeconds": 365.2,
+      "text": "Okay. At first I thought, oh, I must have left the wallet back in the apartment. But then I realized my phone had gone as well. It was only a week old, and that's when I realized I'd been robbed. Anyway, at least they didn't take the keys to my rental car. Yes. So you say the theft occurred yesterday?",
+      "evidence": [
+        {
+          "start": 104,
+          "end": 109,
+          "quote": "phone",
+          "questionIds": [
+            "c14-l1-q5"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 365.2,
+      "endSeconds": 392.08,
+      "text": "Yes. So that was September the 10th? And do you have any idea at all of where or when the things might possibly have been stolen? Well, at first I couldn't believe it because the bag had been on my back ever since I left the apartment after lunch. It's just a small backpack, but I generally use it when I'm traveling because it seems safer than a handbag.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 392.08,
+      "endSeconds": 418.44,
+      "text": "Anyway I met up with a friend and we spent a couple of hours in the museum. But I do remember that as we were leaving there at about four o'clock, a group of young boys ran up to us and they were really crowding round us and they were asking us what time it was. Then all of a sudden they ran off. Can you remember anything about them?",
+      "evidence": [
+        {
+          "start": 68,
+          "end": 74,
+          "quote": "museum",
+          "questionIds": [
+            "c14-l1-q7"
+          ]
+        },
+        {
+          "start": 250,
+          "end": 254,
+          "quote": "time",
+          "questionIds": [
+            "c14-l1-q8"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 418.44,
+      "endSeconds": 449.8,
+      "text": "The one who did most of the talking was wearing a t-shirt with a picture of something. Let's see. A tiger. Right. Any idea of how old he might have been? around twelve years old? And can you remember anything else about his appearance? Not much. He was quite thin. Color of hair? I do remember that. He was blonde. All the others were dark haired.",
+      "evidence": [
+        {
+          "start": 307,
+          "end": 313,
+          "quote": "blonde",
+          "questionIds": [
+            "c14-l1-q9"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 449.8,
+      "endSeconds": 477.8,
+      "text": "And any details of the others? Not really. They came and went so quickly. Right. So what I'm going to do now is give you a crime reference number, so number, so you can contact your insurance company. So this is 10 digits. 87954 82361. Thank you. So should I contact you.",
+      "evidence": [
+        {
+          "start": 223,
+          "end": 234,
+          "quote": "87954 82361",
+          "questionIds": [
+            "c14-l1-q10"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,190 @@
+{
+  "sectionId": "c17-l2-part1",
+  "title": "Part 1",
+  "audioSha256": "23c3ea2f7d54700d62d5182dd53da85d36ffcc39106f18fa5c19bf143c9a252f",
+  "audioUrl": "/audio/cambridge-ielts/17-test-2-part-1.mp3?v=23c3ea2f7d54",
+  "source": {
+    "label": "IvyGoo Listening recording"
+  },
+  "status": "audio-derived",
+  "turns": [
+    {
+      "startSeconds": 0.0,
+      "endSeconds": 31.04,
+      "text": "Test 2. This is the IELTS listening test. You will hear a number of different recordings and you will have to answer questions on what you hear. There will be time for you to read the instructions and questions and you will have a chance to check your work. All the recordings will be played once only. The test is in four parts. At the end of the test, You will be given ten minutes to transfer your answers to the answer sheet.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 37.92,
+      "endSeconds": 49.0,
+      "text": "Part One. You will hear a man asking about voluntary work in the village that he has just moved to. First, you have some time to look at questions one to seven.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 55.76,
+      "endSeconds": 88.6,
+      "text": "Now, listen carefully. and answer questions one to seven.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 91.6,
+      "endSeconds": 119.2,
+      "text": "Hello, Jane Fairbanks speaking. Oh, good morning. My name's Frank Pritchard. I've just retired and moved to Southo. I'd like to become a volunteer, and I gather you coordinate voluntary work in the village. That's right. What sort of thing could I do? Well, we need help with the village library. We borrow books from the town library and individuals also donate them.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 119.2,
+      "endSeconds": 142.6,
+      "text": "So one thing you could do is get involved in collecting them, if you've got a car that is. Yes, that's no problem. The times are pretty flexible so we can arrange it to suit you. Oh another thing is the records that we keep of the books we're given and those we borrow and need to return to the town library.",
+      "evidence": [
+        {
+          "start": 45,
+          "end": 55,
+          "quote": "collecting",
+          "questionIds": [
+            "c17-l2-q1"
+          ]
+        },
+        {
+          "start": 203,
+          "end": 210,
+          "quote": "records",
+          "questionIds": [
+            "c17-l2-q2"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 142.6,
+      "endSeconds": 168.6,
+      "text": "It would be very useful to have another person to help keep them up to date. Right. I'm used to working on a computer. I presume their computer eyes. Oh yes. Is the library purpose built? I haven't noticed it when I've walked around the village. No. We simply have the use of a room in the village hall. The west room. It's on the left as you go in.",
+      "evidence": [
+        {
+          "start": 308,
+          "end": 312,
+          "quote": "west",
+          "questionIds": [
+            "c17-l2-q3"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 168.6,
+      "endSeconds": 194.3,
+      "text": "I must go and have a look inside the hall. Yes, it's a nice building. Do you run a lunch club in the village for elderly people? I know a lot of places do. Yes, we have a very successful club. I could help with transport, if that's of any use. Oh, definitely. People come to the club from neighbouring villages and we're always in need of more drivers.",
+      "evidence": [
+        {
+          "start": 211,
+          "end": 220,
+          "quote": "transport",
+          "questionIds": [
+            "c17-l2-q4"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 194.3,
+      "endSeconds": 223.08,
+      "text": "And does the club have groups that focus on a particular hobby too? I could get involved in one or two, particularly if there are any art groups. Excellent. I'll find out where we need help and get back to you. Fine. What about help for individual residents? Do you arrange that at all? Yes, we do it as a one-off. Oh, in fact, there's Mrs. Carol.",
+      "evidence": [
+        {
+          "start": 134,
+          "end": 137,
+          "quote": "art",
+          "questionIds": [
+            "c17-l2-q5"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 223.08,
+      "endSeconds": 263.32,
+      "text": "She needs a lift to the hospital next week, and we're struggling to find someone. When's her appointment on Tuesday it would take the whole morning I could do that oh that would be great Thank you, and also next week We're arranging to have some work done to mr Salisbury's house before he moves as he isn't healthy enough to do it himself We've got some people to decorate his kitchen, but if you could do some weeding in his garden that would be wonderful Okay, I'll enjoy that. And presumably the day and time are flexible.",
+      "evidence": [
+        {
+          "start": 24,
+          "end": 32,
+          "quote": "hospital",
+          "questionIds": [
+            "c17-l2-q6"
+          ]
+        },
+        {
+          "start": 427,
+          "end": 433,
+          "quote": "garden",
+          "questionIds": [
+            "c17-l2-q7"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 263.32,
+      "endSeconds": 273.32,
+      "text": "Oh yes, just say when would suit you best and we'll let Mr. Salisbury know. Good.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 300.96,
+      "endSeconds": 326.08,
+      "text": "The volunteers group also organises monthly social events which is a great way to meet other people of course. So next month, on the 19th of October, we're holding a quiz. A couple of residents are great at planning unusual ones, and we always fill the village hall. That sounds like fun. Can I do anything to help?",
+      "evidence": [
+        {
+          "start": 166,
+          "end": 170,
+          "quote": "quiz",
+          "questionIds": [
+            "c17-l2-q8"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 326.08,
+      "endSeconds": 354.68,
+      "text": "Well, because of the number of people, we need plenty of refreshments for halfway through. So if you could provide any, we'd be grateful. I'm sure I could. I'll think about what to make and let you know. Thank you. Then on November the 18th we're holding a dance. Also in the village hall. We've booked a band that specialises in music of the 1930s.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 354.68,
+      "endSeconds": 377.24,
+      "text": "They've been before. And we've had a lot of requests to bring them back. I'm not really a dancer, but I'd like to do something to help. Well, we sell tickets in advance. And having an extra person to check them at the door as people arrive would be good, it can be quite a bottleneck if everyone arrives at once.",
+      "evidence": [
+        {
+          "start": 150,
+          "end": 157,
+          "quote": "tickets",
+          "questionIds": [
+            "c17-l2-q9"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 377.24,
+      "endSeconds": 420.36,
+      "text": "Okay, I'm happy with that. We're also arranging a New Year's Eve party. We're expecting that to be a really big event, so instead of the village hall, it will be held in the Mountfort Hotel. Mountfort. M-O-U-N-T-F-O-R-T Hotel. It isn't in South O itself, but it's only a couple of miles away. The hotel will be providing dinner and we've booked a band. The one thing we haven't got yet is a poster. That isn't something you could do by any chance is it?",
+      "evidence": [
+        {
+          "start": 391,
+          "end": 397,
+          "quote": "poster",
+          "questionIds": [
+            "c17-l2-q10"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 420.36,
+      "endSeconds": 438.24,
+      "text": "Well, actually, yes. Before I retired, I was a graphic designer, so that's right up my street. Oh, perfect. I'll give you the details, and then perhaps you could send me a draft? Of course.",
+      "evidence": []
+    }
+  ]
+}

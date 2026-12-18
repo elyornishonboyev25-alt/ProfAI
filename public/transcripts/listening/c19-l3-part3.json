@@ -1,0 +1,102 @@
+{
+  "sectionId": "c19-l3-part3",
+  "title": "Part 3",
+  "audioSha256": "610dba8eb7608df6c53186f82c50b2db34c744664c9cc82440d2e95c6e034c71",
+  "audioUrl": "/audio/cambridge-ielts/19-test-3-part-3.mp3?v=610dba8eb760",
+  "source": {
+    "label": "IvyGoo Listening recording"
+  },
+  "status": "audio-derived",
+  "turns": [
+    {
+      "startSeconds": 60.0,
+      "endSeconds": 84.0,
+      "text": "Hi Jake. How are you getting on with the practical teaching? It's hard to not expect it, but I've got some great classes. How about you? Not brilliant. I'm really struggling with my year 12 science class. Are they hard to control? Well, I don't have discipline problems as such. It's just that they don't seem to think that science has anything to do with their lives.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 84.0,
+      "endSeconds": 108.0,
+      "text": "It's depressing. They listened to what I say and I gave them a test last week and the results weren't too bad. But there's no real engagement. Right. And as part of my teaching practice, I have to design an experiment for them to do. I was wondering about something on the children's diet, you know, asking them to record what they eat and maybe linking it to their state of health.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 108.0,
+      "endSeconds": 134.64,
+      "text": "Health. Let's think. So your methodology would involve the children recording what they eat, okay, but you'd also need to have access to the children's medical records and I don't think people would be happy about that confidentiality would be an issue. If you could get the right data, the conclusions might be significant but I suspect it's not going to be easy.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 134.64,
+      "endSeconds": 153.96,
+      "text": "Right. Have you thought about doing an experiment using animals? Wouldn't that be upsetting for the children? Well, the animals don't have to be harmed in any way. It could just be an experiment where they're given a certain diet and the effects are observed. Would I have to get permission to use animals?",
+      "evidence": []
+    },
+    {
+      "startSeconds": 153.96,
+      "endSeconds": 176.92,
+      "text": "Yes, you'd have to submit an outline of the experiment and fill in a form, but it's quite straightforward. But if we found out that, say, a particular diet affects the health of animals, the same thing wouldn't necessarily be true for people, would it? No, that's true. But the findings for any experiment are going to be limited, it's inevitable.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 176.92,
+      "endSeconds": 207.24,
+      "text": "I suppose so. So, what animals could I use to investigate the effect of diet? Mice? Yes, you'd need experimental mice. Ones that have been specially bred for experiments. Okay, so what will your experiment be investigating exactly? Well, something to do with nutrition. So maybe we could look at food supplements, things like extra iron and extra protein, and their impact on health.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 207.24,
+      "endSeconds": 228.68,
+      "text": "That might be rather broad. Maybe just look at the effects of one supplement, like sugar on the health of the mice. In fact, maybe the focus could be on whether mice can control their own diet. So, what happens when they have access to more sugar that they don't really need? Exactly. Do they eat it?",
+      "evidence": []
+    },
+    {
+      "startSeconds": 228.68,
+      "endSeconds": 254.48,
+      "text": "Or do they decide to leave it? Great. Then, later on, you could do a follow-up experiment, adding another variable. Like, you could give some of the mice the chance to be more active, running on a wheel or something. And the others just sit around and don't do much. Or I could repeat the experiment but change the type of food I provided or use mice with a different genetic structure.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 254.48,
+      "endSeconds": 264.36,
+      "text": "But I think your idea would be more interesting. I might think about that some more.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 269.88,
+      "endSeconds": 295.88,
+      "text": "To 30.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 303.48,
+      "endSeconds": 328.92,
+      "text": "So can I talk through a possible procedure for the experiment where mice are given a sugar supplement? Sure, I did a similar experiment in college actually. Great. So how many mice would I need? I'd say about 12 and all young ones, not a mixture of old and young. Okay, and I'd need two groups of equal sizes, so six in each group.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 328.92,
+      "endSeconds": 352.24,
+      "text": "And how would I tell them apart? I suppose I could put some sort of tag on one group or just mark them in some way. You could use food colouring, that wouldn't hurt them. Perfect. Then each group would go into a separate cage, and one group, let's call them group A, would be the control group. So they just have ordinary mouse food.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 352.24,
+      "endSeconds": 372.64,
+      "text": "I suppose you can buy that? Yes, it comes in dry pellets. And the other group would have the same as the first group, but they'd also have the extra sugar. Would you just give them straight sugar? It might be better to give them something like cereal with it. Hmm. Then you'd need to weigh the mice, I should think, once a week.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 372.64,
+      "endSeconds": 401.44,
+      "text": "And you'd need an electronic balance. But we can't hold them on the balance, or it'd affect the reading. Exactly. So you need something called a weighing chamber to stop the mice from running away. It sounds complicated, but actually you can just use a plastic box with holes in the top. Okay. So once we've measured the weight gain of each mouse, we can work out the average for each group, as well as the standard deviation.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 401.44,
+      "endSeconds": 410.38,
+      "text": "And then see where we go from there. That sounds cool. I think the students will enjoy it. Yes, one thing you must remember that",
+      "evidence": []
+    }
+  ]
+}

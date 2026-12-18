@@ -1,0 +1,162 @@
+{
+  "sectionId": "c12-l1-part4",
+  "title": "Part 4",
+  "audioSha256": "6813dc4d3951a5ffe5c521dfac132343b5024d5cdb50dfd4eb423ebaec0d745f",
+  "audioUrl": "/audio/cambridge-ielts/12-test-1-part-4.mp3?v=6813dc4d3951",
+  "source": {
+    "label": "IvyGoo Listening recording"
+  },
+  "status": "audio-derived",
+  "turns": [
+    {
+      "startSeconds": 74.24,
+      "endSeconds": 116.08,
+      "text": "In public discussion of business we take certain values for granted. Today I am going to talk about four of them. Collaboration, hard work, creativity and excellence. Most people would say they're all good things, I'm going to suggest that's an over-simple view. The trouble with these values is that their theoretical concepts removed from the reality of day-to-day business. Pursue values by all means, but be prepared for what may happen as a result. They can actually cause damage, which is not at all the intention.",
+      "evidence": [
+        {
+          "start": 478,
+          "end": 484,
+          "quote": "damage",
+          "questionIds": [
+            "c12-l1-q31"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 116.08,
+      "endSeconds": 140.24,
+      "text": "Leaders generally try to do the right thing, but all too often the right thing backfires if those leaders adopt values without understanding and managing the side effects that arise. The values can easily get in the way of what's actually intended. Okay, so the first value I'm going to discuss is collaboration.",
+      "evidence": [
+        {
+          "start": 158,
+          "end": 170,
+          "quote": "side effects",
+          "questionIds": [
+            "c12-l1-q32"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 140.24,
+      "endSeconds": 164.4,
+      "text": "Let me give you an example. On a management training course I once attended, we were put into groups and had to construct a bridge across a stream, using building blocks that we were given. The rule was that everyone in the team had to move at least one building block during the construction. This was intended to encourage teamwork.",
+      "evidence": [
+        {
+          "start": 124,
+          "end": 130,
+          "quote": "bridge",
+          "questionIds": [
+            "c12-l1-q33"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 164.4,
+      "endSeconds": 192.68,
+      "text": "But it was really a job best done by one person. The other teams tried to collaborate on building the structure and descended into confusion with everyone getting in each other's way. Our team leader solved the challenge brilliantly. She simply asked everyone in the team to move a piece a few centimetres to comply with the rule and then let the person in the team with an aptitude for parcels like this build it alone.",
+      "evidence": [
+        {
+          "start": 131,
+          "end": 140,
+          "quote": "confusion",
+          "questionIds": [
+            "c12-l1-q34"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 192.68,
+      "endSeconds": 222.2,
+      "text": "We finished before any other team. My point is that the task wasn't really suited to team working. So, why make it one? Teamwork can also lead to inconsistency, a common cause of poor sales. In the case of a smartphone that a certain company launched, one director wanted to target the business market and another demanded it was aimed at consumers.",
+      "evidence": [
+        {
+          "start": 208,
+          "end": 218,
+          "quote": "smartphone",
+          "questionIds": [
+            "c12-l1-q35"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 222.2,
+      "endSeconds": 255.72,
+      "text": "The company wanted both directors to be involved, so gave the product a consumer-friendly name, but marketed it to companies. The result was that it met the needs of Niza Group. It would have been better to let one director or the other have his way, not both. How? Industriousness. Or hard work. It's easy to mock people who say they work hard.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 255.72,
+      "endSeconds": 285.56,
+      "text": "After all, a hamster running around in a wheel is working hard and getting nowhere. Of course hard work is valuable, but only when properly targeted. Otherwise it wastes the resources that companies value most, time and energy. And that's bad for the organisation. There's a management model that groups people according to four criteria, clever, hardworking, stupid and lazy.",
+      "evidence": [
+        {
+          "start": 174,
+          "end": 183,
+          "quote": "resources",
+          "questionIds": [
+            "c12-l1-q36"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 285.56,
+      "endSeconds": 331.44,
+      "text": "Here, lazy means having a rational determination not to carry out unnecessary tasks. It doesn't mean trying to avoid work altogether. Most people display two of these characteristics and the most valuable people are those who a both clever and lazy. They possess intellectual clarity and they don't rush into making decisions. They come up with solutions to save the time and energy spent by the stupid and hard working group. Instead of throwing more man hours at a problem, the clever and lazy group looks for a more effective solution. Next, we come to creativity. This often works",
+      "evidence": [
+        {
+          "start": 66,
+          "end": 77,
+          "quote": "unnecessary",
+          "questionIds": [
+            "c12-l1-q37"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 331.44,
+      "endSeconds": 361.76,
+      "text": "Well, creating an attention-grabbing TV commercial, for example, might lead to increased sales. But it isn't always a good thing. Some advertising campaigns are remembered for their creativity without having any effect on sales. This happened a few years ago with the launch of a chocolate bath. Subsequent research showed that plenty of consumers remembered the adverts, but had no idea what was being advertised.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 361.76,
+      "endSeconds": 385.64,
+      "text": "The trouble is that the creator derives pleasure from coming up with the idea and wrongly assumes the audience for the campaign will share that feeling. A company that brings out thousands of new products may seem more creative than a company that only has a few, but it may be too creative and make smaller profits.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 385.64,
+      "endSeconds": 416.08,
+      "text": "Creativity needs to be targeted to solve a problem that the company has identified. Just coming up with more and more novel products isn't necessarily a good thing. And finally, excellence. We all know companies that claim they strive for excellence, but it takes a long time to achieve excellence. In business, being first with a product is more profitable than having the best product.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 416.08,
+      "endSeconds": 449.16,
+      "text": "A major study of company performance compared pioneers, that is companies bringing out the first version of a particular product, with followers, the companies that copied and improved on that product. The study found that the pioneers commanded an average market share of 29%, while the followers achieved less than half that, only 13%, even though their product might have been better.",
+      "evidence": [
+        {
+          "start": 257,
+          "end": 269,
+          "quote": "market share",
+          "questionIds": [
+            "c12-l1-q40"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 449.16,
+      "endSeconds": 477.02,
+      "text": "Insisting on excellence in everything we do is time consuming, wastes energy and leads to losing out on opportunities. Sometimes, second rate work is more worthwhile than excellence. sure it's excellent, sounds like a good approach to business, but the just get started approach is likely to be more successful.",
+      "evidence": []
+    }
+  ]
+}

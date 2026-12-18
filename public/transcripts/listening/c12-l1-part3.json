@@ -1,0 +1,145 @@
+{
+  "sectionId": "c12-l1-part3",
+  "title": "Part 3",
+  "audioSha256": "4adfdaaf998eba99914ae6d1516ab2d4f571e6410ef430821c3d5811f88dda37",
+  "audioUrl": "/audio/cambridge-ielts/12-test-1-part-3.mp3?v=4adfdaaf998e",
+  "source": {
+    "label": "IvyGoo Listening recording"
+  },
+  "status": "audio-derived",
+  "turns": [
+    {
+      "startSeconds": 50.64,
+      "endSeconds": 80.52,
+      "text": "Okay Stuart, we need to start planning our paper on public libraries. Have you thought of an angle yet? Well, there's so much we could look into how libraries have changed over the centuries, for instance, or how different countries organise them. What do you think, Trudy? Maybe we should concentrate on this country and try and relate the changes in libraries to external developments, like the fact that far more people can read than a century ago.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 80.52,
+      "endSeconds": 113.76,
+      "text": "And that the local population may speak lots of different languages. We could include something about changes the source of funding too. Yes, but remember we're only supposed to write a short paper, so it's probably best if we don't go into funding in any detail. Right. Well, shall we just brainstorm a few ideas to get started? Okay. We obviously need to look at the impact of new technology, particularly the internet. Now that lots of books have been digitalised, people can access them from their own computers at home. And if everyone did that, libraries",
+      "evidence": []
+    },
+    {
+      "startSeconds": 113.76,
+      "endSeconds": 146.88,
+      "text": "Would be obsolete. Yes. But the digitalised books that are available online for free are mostly out of copyright, aren't they? And copyright in this country lasts for 70 years after the author dies. So you won't find the latest best seller or up-to-date information. That's an important point. Anyway, I find it hard to concentrate when I'm reading a long text on a screen. I'd much rather read a physical book. And it takes longer to read on a screen. Oh, I prefer it. I suppose it's just a personal preference.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 146.88,
+      "endSeconds": 182.36,
+      "text": "I expect the libraries will go on evolving in the next few years. Some have already become centres where community activities take place, like local clubs meeting there. I think that will become even more common. I'd like to think so. And that they'll still be serving their traditional function. But I'm not so sure. There are financial implications after all. What I'm afraid will happen is that books and magazines will all disappear and they'll just be rows and rows of computers. They won't look anything like the libraries we're used to. Wow, we'll see.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 188.12,
+      "endSeconds": 188.84,
+      "text": "To 30.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 196.76,
+      "endSeconds": 248.32,
+      "text": "Now, listen and answer questions. I've just had an idea. Why don't we make an in-depth study of our local public library as background to our paper? Yes, that'd be interesting. And raise all sorts of issues. Let's make a list of possible things we could ask about, then work out some sort of structure.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 248.32,
+      "endSeconds": 266.72,
+      "text": "For instance, we could interview some of the staff and find out whether the library has its own budget or if that's controlled by the local council. And what their policies are. I know they don't allow food, but I'd love to find out what types of noise they ban. There always seems to be a lot of talking, but never music.",
+      "evidence": [
+        {
+          "start": 96,
+          "end": 102,
+          "quote": "budget",
+          "questionIds": [
+            "c12-l1-q24"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 266.72,
+      "endSeconds": 286.68,
+      "text": "I don't know if that's a policy or it just happens. I've often wondered. Then there are things like how the library is affected by employment laws. I suppose there are rules about working hours, facilities for staff and so on. Right. Then there are other issues relating to the design of the building and how customers use it.",
+      "evidence": [
+        {
+          "start": 131,
+          "end": 141,
+          "quote": "employment",
+          "questionIds": [
+            "c12-l1-q25"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 286.68,
+      "endSeconds": 304.52,
+      "text": "Like, what measures does the library take to ensure their safety? They'd need floor coverings that aren't slippery. An emergency exits, for instance. Oh, and another thing, there's the question of the kind of insurance the library needs to have in case anyone gets injured. Yes, that's something else to find out.",
+      "evidence": [
+        {
+          "start": 58,
+          "end": 64,
+          "quote": "safety",
+          "questionIds": [
+            "c12-l1-q26"
+          ]
+        },
+        {
+          "start": 209,
+          "end": 218,
+          "quote": "insurance",
+          "questionIds": [
+            "c12-l1-q27"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 304.52,
+      "endSeconds": 323.56,
+      "text": "You know something I've often wondered? What's that? Do you know they've got an archive of local newspapers going back years? Well, next to it, they've got the diary of a well-known politician from the late 19th century. I wonder why it's there. Do you know what his connection was with this area? No idea.",
+      "evidence": [
+        {
+          "start": 160,
+          "end": 165,
+          "quote": "diary",
+          "questionIds": [
+            "c12-l1-q28"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 323.56,
+      "endSeconds": 346.76,
+      "text": "Let's add it to our list of things to find out. I've just thought, you know people might ask in the library about local organisations like sports clubs? Well, I wonder if they keep a database or whether they just look online. Right. I quite fancy finding out what the differences are between a library that's open to the public and one that's part of a museum, for example. They must be very different.",
+      "evidence": [
+        {
+          "start": 183,
+          "end": 191,
+          "quote": "database",
+          "questionIds": [
+            "c12-l1-q29"
+          ]
+        },
+        {
+          "start": 353,
+          "end": 359,
+          "quote": "museum",
+          "questionIds": [
+            "c12-l1-q30"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 346.76,
+      "endSeconds": 349.76,
+      "text": "Hmm. Then something else I'd like to know is...",
+      "evidence": []
+    }
+  ]
+}

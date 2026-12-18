@@ -1,0 +1,145 @@
+{
+  "sectionId": "lt28-part4",
+  "title": "Learner Persistence",
+  "audioSha256": "655ac3f686034617991e60c4c5672964dec6c12342f4ef839d617e3d2bf5ed93",
+  "audioUrl": "/audio/ielts-listening/test28-part4.mp3",
+  "source": {
+    "label": "IvyGoo Listening recording"
+  },
+  "status": "audio-derived",
+  "turns": [
+    {
+      "startSeconds": 69.36,
+      "endSeconds": 98.4,
+      "text": "Today, I'm going to talk about my research on learner persistence. Let me first introduce why I wanted to carry out such research. As a university teacher, I found learner's responses to certain things vary a lot. For example, some students may completely give up their degree studies because of a temporary illness, while others may overcome all kinds of difficulties and try their best to continue their studies.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 98.4,
+      "endSeconds": 131.88,
+      "text": "The latter are the students with learner persistence, and this is the group that I'm particularly interested in. To do the research, first, I selected my undergraduate students as the research sample, with a total of two hundred people. All the students selected were seniors, and they had already stayed in the course very well. Although the sample was drawn from a range of ages, there were deliberately a large number of mature students, and there was one thing in common. All of those students were living at home in the local region. I wanted to",
+      "evidence": []
+    },
+    {
+      "startSeconds": 131.88,
+      "endSeconds": 168.8,
+      "text": "Maintain this element of consistency, so I didn't include those coming from outside this area. Then I designed a questionnaire that aimed to find out what their concerns had been when they began the course, and then what had made them stick at the three year studies in university. Findings from the first section pointed out that there were different concerns when they started their university studies. For example, some worried about the financial circumstances, while others were concerned about their careers after graduation. However, the research found the biggest concern for mature students",
+      "evidence": []
+    },
+    {
+      "startSeconds": 168.8,
+      "endSeconds": 193.96,
+      "text": "Tended to be the relationship with their children at home. Next, I wanted to find out what had made those students persist with their university studies. So in the second part, I designed my questionnaire and the three main headings, and environmental factors, other factors, and personal characteristics.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 193.96,
+      "endSeconds": 221.36,
+      "text": "And I included three levels of importance for each of these three headings. At the first level, those points identified by the respondents were regarded as the most important in learner persistence. Let's look at them one by one. For the first column, that's the social and environmental factors. A significant number of students said it was crucial to have effective support, whether from their tutors or friends.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 221.36,
+      "endSeconds": 241.96,
+      "text": "For other factors, students were driven not so much by high grades, but by what they regarded as a success in their studies. This was quite different from what I'd expected. Regarding personal characteristics, a sizable percentage of participants said they like to take up a challenge, which was seen as a very important factor.",
+      "evidence": [
+        {
+          "start": 275,
+          "end": 284,
+          "quote": "challenge",
+          "questionIds": [
+            "lt28-q33"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 241.96,
+      "endSeconds": 264.82,
+      "text": "And at the second level of importance, in the first category, many of the respondents regarded the life they enjoyed at school as an important social factor because this gave them good experiences. In the second column, other factors, a lot of people said that the most significant thing was decent health which was also conducive to their persistence in the studies.",
+      "evidence": [
+        {
+          "start": 120,
+          "end": 126,
+          "quote": "school",
+          "questionIds": [
+            "lt28-q34"
+          ]
+        },
+        {
+          "start": 299,
+          "end": 305,
+          "quote": "health",
+          "questionIds": [
+            "lt28-q35"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 264.82,
+      "endSeconds": 301.96,
+      "text": "And then under the third column, quite a number of respondents had the same view that they should have a range of interests in their everyday lives, because this could broaden their minds and give them a sense of perspective which less persistent learners might lack. And then on to the third level of importance, under social factors, several respondents said that they had been keeping close to their tutors in their three year university studies. In the second column, for other factors they mentioned it was very important to live in a family without any problems. And finally, under column 3, they talked",
+      "evidence": [
+        {
+          "start": 114,
+          "end": 123,
+          "quote": "interests",
+          "questionIds": [
+            "lt28-q36"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 301.96,
+      "endSeconds": 327.92,
+      "text": "About the capacity for multitasking, which was the ability to simultaneously deal with different problems. From these findings, I've concluded some recommendations on how to promote students' learner persistence. Primarily, I suggest that we should distribute questionnaires to the freshmen so as to make clear of their maturity when they begin the course. This is really our most important concern.",
+      "evidence": [
+        {
+          "start": 320,
+          "end": 328,
+          "quote": "maturity",
+          "questionIds": [
+            "lt28-q38"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 327.92,
+      "endSeconds": 354.1,
+      "text": "Secondly, I propose that we should find ways to offer some training sessions to the students who are selected to encourage them to play the role of advisors. The purpose of this is to make support much more approachable to other students. Thirdly, in the evening and night when offices are closed, students may have no one to turn to for help. As As a result, I think we should provide online services to those in need.",
+      "evidence": [
+        {
+          "start": 148,
+          "end": 156,
+          "quote": "advisors",
+          "questionIds": [
+            "lt28-q39"
+          ]
+        },
+        {
+          "start": 386,
+          "end": 392,
+          "quote": "online",
+          "questionIds": [
+            "lt28-q40"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 354.1,
+      "endSeconds": 374.94,
+      "text": "Researchers have pointed out that this service is actually more accessible than traditional services. And finally, if students don't submit their assignments before the deadlines, I think we teachers should contact the students first, rather than waiting for the students to come to us. So, this is all I want to share on my research.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 374.94,
+      "endSeconds": 384.58,
+      "text": "Now, let's turn to the next part. Are there any questions about?",
+      "evidence": []
+    }
+  ]
+}

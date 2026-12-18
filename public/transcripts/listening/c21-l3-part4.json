@@ -1,0 +1,165 @@
+{
+  "sectionId": "c21-l3-part4",
+  "title": "Part 4",
+  "audioSha256": "3c2ca30363eecec365d2a182848418133ab5c81978210af94200a859cc213585",
+  "audioUrl": "/audio/cambridge-ielts/21-test-3-part-4.mp3?v=3c2ca30363ee",
+  "source": {
+    "label": "IvyGoo Listening recording"
+  },
+  "status": "audio-derived",
+  "turns": [
+    {
+      "startSeconds": 74.0,
+      "endSeconds": 109.52,
+      "text": "Today I am going to talk about Invasive Species. Let me start by saying what an Invasive Species is and what it is not. Invasive Species are any animal or plant that is introduced into an environment by humans, and which is then harmful to that environment. It's important to be clear that not all introduced species are invasive. Many introduced or non-native species thrive in new areas without posing any threat.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 109.52,
+      "endSeconds": 137.44,
+      "text": "In some cases, invasive species have changed the natural world beyond recognition, so So let's look at the different ways they can be problematic. First of all, invasive species may eat native species, or sometimes they may bring a disease with them, which native species have never faced before and therefore have no defences against.",
+      "evidence": [
+        {
+          "start": 232,
+          "end": 239,
+          "quote": "disease",
+          "questionIds": [
+            "c21-l3-q31"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 137.44,
+      "endSeconds": 166.92,
+      "text": "Often the invasive species breed very quickly, which further adds to the problem of native species losing their sources of food. Species invasions are one of the biggest causes of damage in an ecosystem, actually putting its survival at risk. So how do invasive species spread? Without a doubt, the biggest cause is human activity.",
+      "evidence": [
+        {
+          "start": 193,
+          "end": 202,
+          "quote": "ecosystem",
+          "questionIds": [
+            "c21-l3-q32"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 166.92,
+      "endSeconds": 216.6,
+      "text": "This could be intentional, or it could be accidental, such as when people who've been on holiday day in another country come back with, say, the seeds of plants on their clothes or shoes. Plants and animals, especially insects, arrive in or on the cargo of ships and then escape into their new home. But sometimes humans deliberately move animals and plants around the world. For example, to use them to control pests on farms or to be pets. This can go very wrong if those animals and plants move into wild settings and start breeding or begin growing in ways that weren't predicted.",
+      "evidence": [
+        {
+          "start": 89,
+          "end": 96,
+          "quote": "holiday",
+          "questionIds": [
+            "c21-l3-q33"
+          ]
+        },
+        {
+          "start": 436,
+          "end": 440,
+          "quote": "pets",
+          "questionIds": [
+            "c21-l3-q34"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 216.6,
+      "endSeconds": 247.12,
+      "text": "Let's now look at an example of an invasive species here in Australia. Rinella marina is a species of toad that was deliberately introduced from Hawaii in 1935, as a form of biological control. It was hoped that the toads would eat the grey-backed beetles responsible for destroying crops of sugar on many of the plantations.",
+      "evidence": [
+        {
+          "start": 292,
+          "end": 297,
+          "quote": "sugar",
+          "questionIds": [
+            "c21-l3-q35"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 247.12,
+      "endSeconds": 277.76,
+      "text": "At first, just a handful of toads were released by scientists into Queensland, but this number as soon grew as other states followed suit. Within two years, 62,000 young toads had been released into the wild. The toads did nothing to protect the plantations, but they did reproduce rapidly and could soon be found all over the northern half of the country.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 277.76,
+      "endSeconds": 315.08,
+      "text": "The toads are poisonous at every stage of their life cycle, and anything that eats them will die. My second example regarding invasive species is the United Kingdom. Actually there are more than 3000 invasive species there, including some that are extremely common. Some invasive plants, such as Japanese knotweed, have had a devastating impact on parts of the UK.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 315.08,
+      "endSeconds": 342.2,
+      "text": "Gardeners in the 19th century considered it a beautiful ornamental plant, which it is when it's kept under control. But it's soon spread into the countryside and remains a problem even to this day as it's so hard to eradicate. Another invasive plant is Rhododendrons, which can be found in UK parks and woodlands.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 342.2,
+      "endSeconds": 378.48,
+      "text": "Their introduction dates back to 1763, but they're now seen as harmful because they block out so much light that native wildflowers can't grow beneath them. And then there are grey squirrels, which are one invasive species almost everyone in the UK will have come across. They were brought to the UK from North America and introduced to private estates around the 1870s, but are now found everywhere from forests to city squares.",
+      "evidence": [
+        {
+          "start": 102,
+          "end": 107,
+          "quote": "light",
+          "questionIds": [
+            "c21-l3-q36"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 378.48,
+      "endSeconds": 426.12,
+      "text": "Grey squirrels have outcompeted the smaller native red squirrels. They both eat the same food and the grey squirrels carry a type of virus that is deadly to the red squirrels. And squirrel populations have collapsed, and there are only a handful of sites left in the UK where they're found. An important question for ecologists worldwide is, what can we do to tackle the problem of invasive species? The first step in controlling invasive species is learning about the behaviour of new species coming into the country. Monitoring is an important part of this so that we can know if the new species begins to have a",
+      "evidence": [
+        {
+          "start": 133,
+          "end": 138,
+          "quote": "virus",
+          "questionIds": [
+            "c21-l3-q37"
+          ]
+        },
+        {
+          "start": 469,
+          "end": 478,
+          "quote": "behaviour",
+          "questionIds": [
+            "c21-l3-q38"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 426.12,
+      "endSeconds": 486.32,
+      "text": "Negative impact in its new environment. One effective way to keep track of invasive species is to create a database for the whole country. That way, all relevant authorities and agencies can share important information and take whatever actions needed. But the public also have a vital role to play in this process? They should be encouraged to photograph harmful species, because this helps with identification. And then to report when and where these were observed. But it's important to tell people not to destroy or even touch what that they found.",
+      "evidence": [
+        {
+          "start": 107,
+          "end": 115,
+          "quote": "database",
+          "questionIds": [
+            "c21-l3-q39"
+          ]
+        },
+        {
+          "start": 345,
+          "end": 355,
+          "quote": "photograph",
+          "questionIds": [
+            "c21-l3-q40"
+          ]
+        }
+      ]
+    }
+  ]
+}

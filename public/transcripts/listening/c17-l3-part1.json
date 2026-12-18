@@ -1,0 +1,132 @@
+{
+  "sectionId": "c17-l3-part1",
+  "title": "Part 1",
+  "audioSha256": "a5595095babb920bcd4489f58b1f78e548dbcb97554cd6d5efc574e0005d6bb5",
+  "audioUrl": "/audio/cambridge-ielts/17-test-3-part-1.mp3?v=a5595095babb",
+  "source": {
+    "label": "IvyGoo Listening recording"
+  },
+  "status": "audio-derived",
+  "turns": [
+    {
+      "startSeconds": 82.26,
+      "endSeconds": 110.58,
+      "text": "Jack, I'm thinking of taking the kids to the seaside on a surfing holiday this summer, and I wanted to ask your advice. As I know, you're such an expert. Well, I don't know about that. But yes, I've done a bit of surfing over the years. I'd thoroughly recommend it. I think it's the kind of holiday all the family can enjoy together.",
+      "evidence": [
+        {
+          "start": 307,
+          "end": 313,
+          "quote": "family",
+          "questionIds": [
+            "c17-l3-q1"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 111.46,
+      "endSeconds": 134.22,
+      "text": "The thing about surfing is that it's great for all ages and all abilities. My youngest started when he was only three. Wow. But it's quite physically demanding, isn't it? I've heard you need to be pretty fit. Yes, you'll certainly learn more quickly and won't tire as easily. Well, that should be OK for us.",
+      "evidence": [
+        {
+          "start": 204,
+          "end": 207,
+          "quote": "fit",
+          "questionIds": [
+            "c17-l3-q2"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 134.58,
+      "endSeconds": 156.14,
+      "text": "You've been surfing a few times in Ireland, haven't you? Yes. There's some great surfing there, which people don't always realise. And which locations would you recommend? There seemed to be quite a few. Yes, there are loads. Last year we went to County Donne Gourre. There are several great places to surf there.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 156.14,
+      "endSeconds": 181.88,
+      "text": "What about in County Clare? I read that's also really good for surfing. Yes, it is. I've been there a few times. Most people go to La Hinch. My kids love it there. The waves aren't too challenging and the town is very lively. Are there good hotels there? Yes, some very nice ones. And there are also a few basic hostels and campsites.",
+      "evidence": [
+        {
+          "start": 241,
+          "end": 247,
+          "quote": "hotels",
+          "questionIds": [
+            "c17-l3-q3"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 181.88,
+      "endSeconds": 207.38,
+      "text": "It's great if you need lessons as the surfskills are excellent. Sounds good? Yes, and there's lots to see in the area, like those well-known cliffs. I've forgotten the name of them. Oh, don't worry. I can look them up. I've also been surfing in County Mayo, which is less well-known for surfing, but we had a really good time. That was a few years ago when the kids were younger.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 207.38,
+      "endSeconds": 242.02,
+      "text": "There's a good surf school at Karanniski Beach. How do you spell that? C A double R O W N I S K E Y. Okay. I put the kids into the surf camp they run during the summer for 10 to 16 year olds. Oh right. How long was that for? Three hours every day for a week. It was perfect. They were so tired out after that. I can imagine.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 242.02,
+      "endSeconds": 256.54,
+      "text": "One thing we did while the kids were surfing was to rent some kayaks to have a look around the bay which is nearby. It's really beautiful. Oh, I'd love to do that.",
+      "evidence": [
+        {
+          "start": 95,
+          "end": 98,
+          "quote": "bay",
+          "questionIds": [
+            "c17-l3-q6"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 289.38,
+      "endSeconds": 311.98,
+      "text": "Now the only time I went to Ireland it rained practically every day. Yes that can be a problem but you can surf in the rain you know. It doesn't have the same appeal somehow. Well, the weather's been fine the last couple of years when I've been there. But actually it tends to rain more in August than in the spring or autumn.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 311.98,
+      "endSeconds": 335.7,
+      "text": "September's my favourite month because the water is warmer then. The only problem is that the kids are back to school then. I know. But one good thing about Irish summers is that it doesn't get too hot. The average temperature is about 19 degrees and it usually doesn't go above 25 degrees. That sounds alright.",
+      "evidence": [
+        {
+          "start": 0,
+          "end": 9,
+          "quote": "September",
+          "questionIds": [
+            "c17-l3-q7"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 335.7,
+      "endSeconds": 361.1,
+      "text": "Now what about costs? Surfing is a pretty cheap holiday really. The only cost is the higher of equipment. You can expect to pay a daily rate of about 30 euros for the higher of a wet suit and bought. But you can save about 40 euros if you hire by the week. It's not too bad. No. It's important to make sure you get good quality wetsuits.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 361.1,
+      "endSeconds": 378.98,
+      "text": "You'll all get too cold if you don't. And make sure you also get boots. They keep your feet warm and it's easier to surf with them on too. Okay, well, thanks very much for that.",
+      "evidence": [
+        {
+          "start": 65,
+          "end": 70,
+          "quote": "boots",
+          "questionIds": [
+            "c17-l3-q10"
+          ]
+        }
+      ]
+    }
+  ]
+}

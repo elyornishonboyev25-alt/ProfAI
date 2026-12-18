@@ -1,0 +1,153 @@
+{
+  "sectionId": "lt29-part4",
+  "title": "Study of Fossil Park",
+  "audioSha256": "bf6b7423086efe9bc1c81e2b0cb4c330fd9bea02952ee5e19ce8bac74f228a80",
+  "audioUrl": "/audio/ielts-listening/test29-part4.mp3",
+  "source": {
+    "label": "IvyGoo Listening recording"
+  },
+  "status": "audio-derived",
+  "turns": [
+    {
+      "startSeconds": 67.0,
+      "endSeconds": 104.0,
+      "text": "Welcome students to the daily talk on the fossils found here at Green Mountain Fossil Park. First I will tell you a little about the history of our park. The park is designed to educate you on what the environment was like in this area around 5 million years ago when most of the area was at sea level and near water bodies such as lakes and seas. These bodies of water provided moisture and significant plant and animal variety which has resulted in the fantastic collection of fossils which you will see today.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 104.0,
+      "endSeconds": 136.0,
+      "text": "The fossils here were discovered by mine workers during the 1960s and the and the park itself was open to tourists and students back in 1985. We have three types of fossils here in the park. The first are transitional fossils. These are rare fossils that appear to exhibit traits of the animals, evolutionary ancestors and its descendants, such as an animal showing both dinosaur and bird-like features.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 136.0,
+      "endSeconds": 163.0,
+      "text": "Next, we have preserved fossils, which are more common fossilized remains. These are fossils in which the structure of an animal or plant remains intact, and you can clearly see something like a plant or a fish. Thirdly, we have fossils which indirectly show the activity of animals, such as their tracks and burrows, and we refer to these as trace fossils.",
+      "evidence": [
+        {
+          "start": 14,
+          "end": 23,
+          "quote": "preserved",
+          "questionIds": [
+            "lt29-q31"
+          ]
+        },
+        {
+          "start": 343,
+          "end": 348,
+          "quote": "trace",
+          "questionIds": [
+            "lt29-q32"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 163.0,
+      "endSeconds": 185.88,
+      "text": "You may wonder how fossils are formed. Well, many people think it happens when organisms are caught in a volcanic eruption and are trapped in ash. But in reality, these formations are rare. The most common way a fossil is formed is through petrifaction. An animal dies and becomes buried under mud or silt.",
+      "evidence": [
+        {
+          "start": 281,
+          "end": 287,
+          "quote": "buried",
+          "questionIds": [
+            "lt29-q33"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 185.88,
+      "endSeconds": 224.36,
+      "text": "Over time, the mud hardens around the bones of the animal. eventually the bones also decay and are replaced by minerals which form the shape of the fossil in stone. You will see many of this kind of fossil today. After you finish today's tour you may wish to take home a souvenir. We encourage you to do so. There is a shop outside the park but you can also make purchases from our exhibitions. The money raised helps to fund our work of preserving this wonderful site. Of course you can also buy fossils and take them home. Please don't think that all fossils are expensive to buy. The majority",
+      "evidence": [
+        {
+          "start": 111,
+          "end": 119,
+          "quote": "minerals",
+          "questionIds": [
+            "lt29-q34"
+          ]
+        },
+        {
+          "start": 382,
+          "end": 393,
+          "quote": "exhibitions",
+          "questionIds": [
+            "lt29-q35"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 224.36,
+      "endSeconds": 247.52,
+      "text": "Are small and affordable samples that are as wonderful as the larger ones. Don't forget to check them out. As you can see, you all have some worksheets to go through here today. These will help you to learn as much as you can from your visit. There are also some tools you will find as you go around the site.",
+      "evidence": [
+        {
+          "start": 14,
+          "end": 24,
+          "quote": "affordable",
+          "questionIds": [
+            "lt29-q36"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 247.52,
+      "endSeconds": 273.32,
+      "text": "For example, there are tape measures available beside each fossil so that you can note the dimensions of each fossil. This can help us to identify different species. We also encourage you to use your specially designed notebook to record as many different types of rocks as you can. Geology forms an important part of the study of fossils and so we want you to focus on the types.",
+      "evidence": [
+        {
+          "start": 91,
+          "end": 101,
+          "quote": "dimensions",
+          "questionIds": [
+            "lt29-q37"
+          ]
+        },
+        {
+          "start": 265,
+          "end": 270,
+          "quote": "rocks",
+          "questionIds": [
+            "lt29-q38"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 273.32,
+      "endSeconds": 292.96,
+      "text": "If you brought a camera along with you today, don't hesitate to use it as the images of the fossils will be worth reviewing later. You may wish to experiment with the settings to see what they are like. Here in the Information Center you can pick up an information sheet which contains some useful tips on how to do that.",
+      "evidence": [
+        {
+          "start": 78,
+          "end": 84,
+          "quote": "images",
+          "questionIds": [
+            "lt29-q39"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 292.96,
+      "endSeconds": 334.76,
+      "text": "Last of all, you can practice using a compass. Even though you cannot locate the fossils themselves using the compass, it will help you find the sediments which are the key to the location of the fossils. These are very soft, so to protect the delicate fossils, trials and plastic covers are needed. You will find these throughout the site, please use them. Please feel free to ask any of our staff as you tour around, and enjoy your day. We hope you leave us today with a greater passion to study fossils further.",
+      "evidence": [
+        {
+          "start": 145,
+          "end": 154,
+          "quote": "sediments",
+          "questionIds": [
+            "lt29-q40"
+          ]
+        }
+      ]
+    }
+  ]
+}

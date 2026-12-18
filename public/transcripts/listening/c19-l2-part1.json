@@ -1,0 +1,140 @@
+{
+  "sectionId": "c19-l2-part1",
+  "title": "Part 1",
+  "audioSha256": "4caf748f40cb9e68c00a88883e4163eeb308c0f98df6ca5c850d4a07d753b6fc",
+  "audioUrl": "/audio/cambridge-ielts/19-test-2-part-1.mp3?v=4caf748f40cb",
+  "source": {
+    "label": "IvyGoo Listening recording"
+  },
+  "status": "audio-derived",
+  "turns": [
+    {
+      "startSeconds": 88.12,
+      "endSeconds": 119.12,
+      "text": "Hi Coleman, how are you? Good thanks. I wanted to have a chat with you because our friend Josh told me that you've joined a guitar group and it sounds interesting. I'd really like to learn myself. Why don't you come along? I'm sure there's room for another person. Really? So, who runs the classes? He's called a coordinator.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 119.12,
+      "endSeconds": 160.12,
+      "text": "His name's Gary Matheson. Let me note that down. Gary... How do you spell his surname? It's M-A-T-H-I-E-S-O-N. N. Right, thanks. He's retired, actually. But he's a really nice guy. And he used to play in a lot of bands. Thanks. So, how long have you been going? About a month now. And could you play anything before you started?",
+      "evidence": []
+    },
+    {
+      "startSeconds": 160.12,
+      "endSeconds": 184.84,
+      "text": "I knew a few chords, but that's all. I'm sure everyone will be better than me. That's what I thought too. When I first spoke to Gary on the phone, he said it was a class for beginners. But I was still worried that everyone would be better than me. But we were all equally hopeless. Oh, that's reassuring.",
+      "evidence": [
+        {
+          "start": 174,
+          "end": 183,
+          "quote": "beginners",
+          "questionIds": [
+            "c19-l2-q2"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 184.84,
+      "endSeconds": 217.0,
+      "text": "So where do you meet? Well, when I joined the group, they were meeting in Gary's home. But as the group got bigger, he decided to book a room at the college town. I prefer going there. I know that place. I used to go to tap dance in classes there when I was at secondary school. I haven't been since though and I can't remember what road it's in. Is it Lock Street?",
+      "evidence": [
+        {
+          "start": 149,
+          "end": 156,
+          "quote": "college",
+          "questionIds": [
+            "c19-l2-q3"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 217.0,
+      "endSeconds": 255.28,
+      "text": "It's just beyond there, at the bottom of New Street, near the city roundabout. Yes, of course. The guitar club is on the first floor in room T347. Right. And when do you meet? Is it at the weekend? We meet on Thursdays. It used to be 1030 and that suited me well. But now we meet at 11. The class that's in there before us asked if they could have the room for another 30 minutes.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 255.28,
+      "endSeconds": 277.52,
+      "text": "Oh, I see. Well, I'd love to come, but I don't have a guitar. Well, you can always buy a second-hand one. There's a website called The Perfect Instrument that sells all kinds of guitars, violins, and so on. I'm sure you'll find something there.",
+      "evidence": [
+        {
+          "start": 143,
+          "end": 153,
+          "quote": "Instrument",
+          "questionIds": [
+            "c19-l2-q6"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 314.16,
+      "endSeconds": 342.16,
+      "text": "So, what's a typical lesson like with Gary? Well, he always starts by getting us to tune our guitars. That takes about 5 minutes. Uh-huh. Some people have an app they use, but others do it by ear. Gary goes round and helps them. And while he's doing that, he tells us what he's going to do during the lesson.",
+      "evidence": [
+        {
+          "start": 192,
+          "end": 195,
+          "quote": "ear",
+          "questionIds": [
+            "c19-l2-q7"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 342.16,
+      "endSeconds": 376.48,
+      "text": "Right. First, we usually spend about ten minutes doing some strumming. So, is that using... Oh, what are they called... ...plectrums? No, we just use our thumbs. Oh, much easier. Gary reminds us where to put our fingers for each chord, and then we play them together. Sometimes we all just start laughing, because we're so bad at keeping time.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 376.48,
+      "endSeconds": 414.76,
+      "text": "So Gary starts clapping to help us. Do you learn to play any songs? Yes, we do at least one song with words and chords. I mean, that's harder than you think. Oh, I'm sure it is. That part of the lesson takes about 15 minutes. He often brings a recording of the song and plays it to us first. Then he hands out the song, and if there's a new chord in it, we practice that before we play it together, but really slowly.",
+      "evidence": [
+        {
+          "start": 15,
+          "end": 23,
+          "quote": "clapping",
+          "questionIds": [
+            "c19-l2-q8"
+          ]
+        },
+        {
+          "start": 244,
+          "end": 253,
+          "quote": "recording",
+          "questionIds": [
+            "c19-l2-q9"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 415.64,
+      "endSeconds": 450.0,
+      "text": "Do you do any finger picking? And that's the last ten minutes of the lesson, when we pick out the individual notes from a tune he's made up. It's always quite simple. That must be hard though. It is. But people like it because they can really concentrate. And if we're all playing well, it sounds quite impressive. The only trouble is that he sometimes gets us to play one at a time. You know, alone.",
+      "evidence": [
+        {
+          "start": 394,
+          "end": 399,
+          "quote": "alone",
+          "questionIds": [
+            "c19-l2-q10"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 450.0,
+      "endSeconds": 472.8,
+      "text": "Oh, that's scary. It is. But I've got used to it now. At the end, he spends about five minutes telling us what to practice for the following week. Well, thanks Coleman. I'll go and have a look at that website I think.",
+      "evidence": []
+    }
+  ]
+}

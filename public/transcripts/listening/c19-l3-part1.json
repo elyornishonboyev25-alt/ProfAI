@@ -1,0 +1,143 @@
+{
+  "sectionId": "c19-l3-part1",
+  "title": "Part 1",
+  "audioSha256": "66e983fad9913521d1dfd068ba5555d42deeea93d77d97f94552c974a1481094",
+  "audioUrl": "/audio/cambridge-ielts/19-test-3-part-1.mp3?v=66e983fad991",
+  "source": {
+    "label": "IvyGoo Listening recording"
+  },
+  "status": "audio-derived",
+  "turns": [
+    {
+      "startSeconds": 86.1,
+      "endSeconds": 117.7,
+      "text": "Hi Shannon. How are you settling into your new flat? Really well, thanks. You look like you're going shopping. Yes, I am. My cousins are coming to stay for a couple of days and I have to cook for them. Well, there are plenty of places to buy food in Kite Place. It's the area by the harbour. Oh, OK. I'll find that on the map.",
+      "evidence": [
+        {
+          "start": 283,
+          "end": 290,
+          "quote": "harbour",
+          "questionIds": [
+            "c19-l3-q1"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 118.1,
+      "endSeconds": 142.58,
+      "text": "Thanks. What sort of food do you need to get? Well, neither of them eats meat, but they both like fish. Well, there's a really good fish market there. Oh, great. Where is it exactly? It's at the far end of Kite Place. So you have to go over the bridge and then it's on the right. Okay. Is it open all day?",
+      "evidence": [
+        {
+          "start": 245,
+          "end": 251,
+          "quote": "bridge",
+          "questionIds": [
+            "c19-l3-q2"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 142.58,
+      "endSeconds": 168.58,
+      "text": "It doesn't close until four. But I'd recommend going earlier than that. It does run out of some things. Oh, I don't want that to happen. As long as you get there by three-thirty, you should be fine. It's only eleven now, so plenty of time. Right. Do you need to buy vegetables too? I do, and I want to avoid all the plastic packaging in the supermarket.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 168.58,
+      "endSeconds": 193.14,
+      "text": "Well, there's a really nice organic shop there. Now, what's it called? It's the name of a flower. I know it's Rose. Oh, that's a nice name. Yeah, it sells vegetables and quite a lot of other stuff. And where's that? Well, as you reach the market, you'll see a big grey building on your left. I think it used to be a warehouse.",
+      "evidence": [
+        {
+          "start": 110,
+          "end": 114,
+          "quote": "Rose",
+          "questionIds": [
+            "c19-l3-q4"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 193.14,
+      "endSeconds": 217.1,
+      "text": "Anyway, now it's a restaurant upstairs, but the ground floor has two shops either side of the entrance, and it's the one on the left. Hmm, that's easy enough. You can't miss it. There's also a big sign on the pavement, so you can look for that. Fine. I guess if I need anything else, I'll have to go to the supermarket.",
+      "evidence": [
+        {
+          "start": 197,
+          "end": 201,
+          "quote": "sign",
+          "questionIds": [
+            "c19-l3-q5"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 217.1,
+      "endSeconds": 231.66,
+      "text": "Yeah, you should be able to get everything you need. But there is a mini bus that goes to the supermarket if you need it. It's purple and the number is 2.89. Thanks. That's great.",
+      "evidence": [
+        {
+          "start": 127,
+          "end": 133,
+          "quote": "purple",
+          "questionIds": [
+            "c19-l3-q6"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 268.54,
+      "endSeconds": 292.98,
+      "text": "So what do you need to get at the fish market? The salmon is always very good and the shellfish. I'm going to make a curry, I think. And I need about 12 prawns for that. They'll have plenty of those. Okay. Have you ever tried sand fire? No. What's that? It's a type of seaweed. Oh. I just asked for a handful.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 292.98,
+      "endSeconds": 326.94,
+      "text": "And you fry it in butter. It's delicious. Oh, I might try that. How do you spell it? It's S-A-M-P-H-I-R-E. Great! It's always good to try something different. Yeah. I'll see what beans they have in the organic shop. And I think I'll get something for dessert there. How about a mangal? I'm not sure. They're not always ripe.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 326.94,
+      "endSeconds": 355.64,
+      "text": "I'd prefer a melon. It's bigger too. Good idea. The owner also sells a lot of spices there that you can put in a curry. And things like coconut. Oh, that's very helpful. I'll have a look. No problem. I know bread doesn't really go with curry. But I always like to have some in case. As I said, all the bread is homemade and there's lots of variety.",
+      "evidence": [
+        {
+          "start": 13,
+          "end": 18,
+          "quote": "melon",
+          "questionIds": [
+            "c19-l3-q8"
+          ]
+        },
+        {
+          "start": 136,
+          "end": 143,
+          "quote": "coconut",
+          "questionIds": [
+            "c19-l3-q9"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 355.64,
+      "endSeconds": 379.64,
+      "text": "I like the brown bread myself. Mmm, sounds good. There's whole other things there too. Like cakes? I love chocolate cake. Well, not that. But they have a whole range of tarts. And the best at the strawberry ones. Perfect. Hopefully I won't even have to go to the supermarket.",
+      "evidence": [
+        {
+          "start": 196,
+          "end": 206,
+          "quote": "strawberry",
+          "questionIds": [
+            "c19-l3-q10"
+          ]
+        }
+      ]
+    }
+  ]
+}

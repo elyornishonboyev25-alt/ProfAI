@@ -1,0 +1,72 @@
+{
+  "sectionId": "c13-l1-part2",
+  "title": "Part 2",
+  "audioSha256": "10f6b4a9639ff33fb16aa7251be6298c97c92640e62559e2752fb6b3f650e401",
+  "audioUrl": "/audio/cambridge-ielts/13-test-1-part-2.mp3?v=10f6b4a9639f",
+  "source": {
+    "label": "IvyGoo Listening recording"
+  },
+  "status": "audio-derived",
+  "turns": [
+    {
+      "startSeconds": 51.84,
+      "endSeconds": 74.56,
+      "text": "Good evening everyone. My name is Phil Sutton and I am chairman of the Highways Committee. We've called this meeting to inform members of the public about the new regulations for traffic and parking we're proposing for Grandford. I'll start by summarising these changes before we open the meeting to questions.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 74.56,
+      "endSeconds": 98.88,
+      "text": "So why do we need to make these changes to traffic systems in Grandford? Well, we're very aware that traffic is becoming an increasing problem. been especially noticeable with the increase in heavy traffic while they have been building the new hospital. But it is the overall rise in the volume of traffic of all kinds that is concerning us.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 98.88,
+      "endSeconds": 136.88,
+      "text": "To date there has not been any increase in traffic accidents but that is not something we want to see happen obviously. We recently carried out a survey of local residents and their responses were interesting. People were very concerned about the lack of visibility on some roads due to cars parked along the sides of the roads. We'd expected complaints about the congestion near the school when parents are dropping off their children or picking them up. But this wasn't top of the list and nor were noise and fumes from trucks and lorries, though they were mentioned",
+      "evidence": []
+    },
+    {
+      "startSeconds": 136.88,
+      "endSeconds": 166.28,
+      "text": "By some people. We think these new traffic regulations would make a lot of difference, but we still have a long way to go. We've managed to keep our proposals within budget, just so they can be covered by the Council. But of course it's no good introducing new regulations if we don't have a way of making sure that everyone obeys them. And that's an area we're still working on with the help of representatives from the police force.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 218.36,
+      "endSeconds": 244.8,
+      "text": "Okay, so this slide shows a map of the central area of Granford with the high street in the middle and school road on the right. Now, we already have a set of traffic lights in the high street at the junction with station road, but we're planning to have another set at the other end at the school road junction to regulate the flow of traffic along the high street.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 244.8,
+      "endSeconds": 268.76,
+      "text": "We've decided we definitely need a pedestrian crossing. We considered putting this on-school road just outside the school, but in the end we decided that could lead to a lot of traffic congestion. So we decided to locate it on the high street, crossing the road in front of the supermarket. That's a very busy area so it should help things there.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 268.76,
+      "endSeconds": 294.96,
+      "text": "We're proposing some changes to parking. At present, parking isn't allowed on the high street outside the library, but we're going to change that and allow parking there, but not at the other end of the high street near School Road. There'll be a new no parking sign on School Road just by the entrance to the School for bidding parking for 25 metres.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 294.96,
+      "endSeconds": 319.12,
+      "text": "This should improve visibility for drivers and pedestrians, especially on the bend just to the north of the school. As far as disabled drivers are concerned, at present they have parking outside the supermarket, but lorries also use those spaces, so we've got two new disabled parking spaces on the side road up towards the bank.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 319.12,
+      "endSeconds": 346.4,
+      "text": "It's not ideal, but probably better than the present arrangement. We also plan to widen the pavement on school road. We think we can manage to get an extra half meter on the bend just before we get to the school, on the same side of the road. Finally, we've introduced new restrictions on loading and unloading for the supermarket, so lorries will only be allowed to stop there before 8am.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 346.4,
+      "endSeconds": 358.68,
+      "text": "That's the supermarket on school road. We kept to the existing arrangements with the high street supermarket. Okay, so that's about it.",
+      "evidence": []
+    }
+  ]
+}

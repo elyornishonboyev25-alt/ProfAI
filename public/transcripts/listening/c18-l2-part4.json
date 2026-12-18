@@ -1,0 +1,140 @@
+{
+  "sectionId": "c18-l2-part4",
+  "title": "Part 4",
+  "audioSha256": "9956aada224a2d1e3dd64bdf428aaf4f3da8abda2ac815949574ba571047b1df",
+  "audioUrl": "/audio/cambridge-ielts/18-test-2-part-4.mp3?v=9956aada224a",
+  "source": {
+    "label": "IvyGoo Listening recording"
+  },
+  "status": "audio-derived",
+  "turns": [
+    {
+      "startSeconds": 69.6,
+      "endSeconds": 107.08,
+      "text": "Good morning. Now, we've been asked to choose an aspect of European clothing or fashion and to talk about its development over time. I decided to focus on a rather small area of clothing and that's pockets. I chose pockets for two reasons really. We all have them in jeans, jackets, coats, for example, and even though we often carry bags or briefcases as well, nothing is quite as convenient as being able to pop your phone or credit card into your pocket.",
+      "evidence": [
+        {
+          "start": 382,
+          "end": 392,
+          "quote": "convenient",
+          "questionIds": [
+            "c18-l2-q31"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 107.08,
+      "endSeconds": 149.84,
+      "text": "Yet, I suspect that other than that, people don't really think about pockets too much, and they're rather overlooked as a fashion item. It's certainly very interesting to go back in time and see how pockets developed for men and women. In the 18th century, fashions were quite different from the way they are now, and pockets were too. If we think about male fashion first, that was the time when suits became popular. Trousers were knee-length only, and referred to as breaches. The wastecoats were short, and the jackets were long.",
+      "evidence": [
+        {
+          "start": 397,
+          "end": 402,
+          "quote": "suits",
+          "questionIds": [
+            "c18-l2-q32"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 149.84,
+      "endSeconds": 193.12,
+      "text": "But all three garments were lined with material, and pockets were sewn into this cloth, by whichever tailor the customer used. The wearer could then carry small objects such as pencils or coins on their person, and reach them through a gap in the lining. Code pockets became increasingly decorative on the outside for men who wanted to look stylish. But they were often larger but plainer if the wearer was someone with a profession who needed to carry medical instruments, a doctor or physician for example.",
+      "evidence": [
+        {
+          "start": 101,
+          "end": 107,
+          "quote": "tailor",
+          "questionIds": [
+            "c18-l2-q33"
+          ]
+        },
+        {
+          "start": 422,
+          "end": 432,
+          "quote": "profession",
+          "questionIds": [
+            "c18-l2-q34"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 193.12,
+      "endSeconds": 239.68,
+      "text": "The development of women's pockets was a little different. For one thing, they weren't nearly as visible or as easy to reach as men's. In the eighteenth and nineteenth centuries, women carried numerous possessions on their person, and some of these could be worth a lot of money. Women were more vulnerable to theft, and wealthy women, in particular, worried constantly about pick-pockets. So, what they did was to have a pair of pockets made that were tied together with string. The pockets were made of fabric, which might be recycled cloth if the wearer had little money, or something more expensive, such as",
+      "evidence": [
+        {
+          "start": 97,
+          "end": 104,
+          "quote": "visible",
+          "questionIds": [
+            "c18-l2-q35"
+          ]
+        },
+        {
+          "start": 472,
+          "end": 478,
+          "quote": "string",
+          "questionIds": [
+            "c18-l2-q36"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 239.68,
+      "endSeconds": 270.4,
+      "text": "Linen, sometimes featuring very delicate embroidery. Women tied the pockets around their waist, so that they hung beneath their clothes. Remember, skirts were long then, and there was plenty of room to hide a whole range of small possessions between the layers of petticoats that were commonly worn. They would have an opening in the folds of their skirts, through which they could reach whatever they needed, like their perfume.",
+      "evidence": [
+        {
+          "start": 89,
+          "end": 94,
+          "quote": "waist",
+          "questionIds": [
+            "c18-l2-q37"
+          ]
+        },
+        {
+          "start": 421,
+          "end": 428,
+          "quote": "perfume",
+          "questionIds": [
+            "c18-l2-q38"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 270.4,
+      "endSeconds": 311.84,
+      "text": "Working women of course, also needed to carry around items that they might use for whatever job or trade they were involved in, but their pairs of pockets still remained on the inside of their clothing. They just got bigger or longer, sometimes reaching down to their knees. So, the tie-on pockets went well into the 19th century, and only changed when fashion altered towards the end of that period. That's when dresses became tighter and less bulky, and the pairs of pockets became very noticeable. They stood out too much and detracted from",
+      "evidence": []
+    },
+    {
+      "startSeconds": 311.84,
+      "endSeconds": 350.48,
+      "text": "The woman's image. Women who had been used to carrying around a range of personal possessions and still wanted to needed somewhere to carry these items about their person. That was when small bags or pouches, as they were known, came into fashion, and of course, they inevitably led onto the handbag of more modern times, particularly when fashion removed pockets altogether.",
+      "evidence": [
+        {
+          "start": 12,
+          "end": 17,
+          "quote": "image",
+          "questionIds": [
+            "c18-l2-q39"
+          ]
+        },
+        {
+          "start": 292,
+          "end": 299,
+          "quote": "handbag",
+          "questionIds": [
+            "c18-l2-q40"
+          ]
+        }
+      ]
+    }
+  ]
+}

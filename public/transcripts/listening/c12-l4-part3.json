@@ -1,0 +1,126 @@
+{
+  "sectionId": "c12-l4-part3",
+  "title": "Part 3",
+  "audioSha256": "87d6f93cb04dd48933f94a8d99dcee2367153daa5375992c300e4abcb9c2da00",
+  "audioUrl": "/audio/cambridge-ielts/12-test-4-part-3.mp3?v=87d6f93cb04d",
+  "source": {
+    "label": "IvyGoo Listening recording"
+  },
+  "status": "audio-derived",
+  "turns": [
+    {
+      "startSeconds": 44.0,
+      "endSeconds": 72.36,
+      "text": "Joe, you know I'm giving a presentation in our film studies class next week. Yes. Well, could we discuss it? I could do with getting someone else's opinion. Of course, Katie. What are you going to talk about? It's about film adaptations of Shakespeare's plays. I've got very interested in all the different approaches that film directors take.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 72.36,
+      "endSeconds": 100.08,
+      "text": "So I thought I'd start with Janetti, who's a professor of film and literature. And in one of his books, he came up with a straightforward classification of film adaptations based on how faithful they are to the original plays and novels, right? I've already made some notes on that, so I just need to sort those out before the presentation.",
+      "evidence": [
+        {
+          "start": 138,
+          "end": 152,
+          "quote": "classification",
+          "questionIds": [
+            "c12-l4-q21"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 100.08,
+      "endSeconds": 131.76,
+      "text": "I thought that next I'd ask the class to come up with the worst examples of Shakespeare adaptations that they've seen, and to say why? That should be more fun than having their favourite versions. Yes, I can certainly think of a couple. Right. Next, I want to talk about Rachel Malco. I came across something on the internet about her work on film adaptations.",
+      "evidence": [
+        {
+          "start": 58,
+          "end": 63,
+          "quote": "worst",
+          "questionIds": [
+            "c12-l4-q22"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 131.76,
+      "endSeconds": 159.52,
+      "text": "And I was thinking of showing some film clips to illustrate her ideas. Will you have enough time though, both to prepare and during the presentation? After all, I doubt if you'll be able to find all the clips you want. Perhaps you're right. Okay, well, I'd better do some slides instead. Saying how various films relate to what she says.",
+      "evidence": [
+        {
+          "start": 272,
+          "end": 278,
+          "quote": "slides",
+          "questionIds": [
+            "c12-l4-q23"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 159.52,
+      "endSeconds": 185.56,
+      "text": "That should encourage discussion. Next, I want to say something about how plays may be chosen for adaptation, because they're concerned with issues of the time when the film is made. You mean things like patriotism or the role of government? Exactly. It's quite tricky but I've got a few ideas I'd like to discuss.",
+      "evidence": [
+        {
+          "start": 141,
+          "end": 147,
+          "quote": "issues",
+          "questionIds": [
+            "c12-l4-q24"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 199.96,
+      "endSeconds": 230.44,
+      "text": "Now I'll listen and answer questions 25 to 30.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 233.72,
+      "endSeconds": 268.6,
+      "text": "And finally, I want to talk about a few adaptations that I think illustrate a range of approaches and make some comments on them. Do you know the Japanese film ran? I haven't seen it. It was based on Shakespeare's King Lear, wasn't it? That's right. It was a very loose adaptation, using the same situation and story, but moving it to 16th century Japan instead of 16th century Britain.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 268.6,
+      "endSeconds": 292.44,
+      "text": "So for example, the king's daughters become sons, because in Japanese culture at that time, women couldn't succeed to the throne. Okay, I hope you're going to talk about the 1993 film of Much Ado About Nothing. I think that's one of the best Shakespeare films. It really brings the play to life, doesn't it?",
+      "evidence": []
+    },
+    {
+      "startSeconds": 292.44,
+      "endSeconds": 328.64,
+      "text": "Yes, I agree. And I think filming it in Italy, where the play is set, makes you see what life was like at the time of the play. Absolutely. Right, what's next? Next, I thought Romeo and Juliet, the 1996 film, which moves the action into the present day. Yes, it worked really well, I thought, changing the two feuding families in the original to two competing business empires, even though they're speaking in the English of the original play.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 328.64,
+      "endSeconds": 361.08,
+      "text": "You'd expect it would sound really bizarre, but I found I soon got used to it. Me too! Then I thought I'd include a real Hollywood film, one that's intended to appeal to a mass commercial audience. There must be quite a number of those. Yes, but I've picked the 1996 film of Hamlet. It included every line of the text, but it's more like a typical action hero movie.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 361.08,
+      "endSeconds": 385.64,
+      "text": "There are loads of special effects, but no unifying interpretation of the play. All show and no substance. Exactly. Then there's Prospero's books, based on The Tempest. That was really innovative from a stylistic point of view. Didn't it include dance and singing and animation as well as live actors?",
+      "evidence": []
+    },
+    {
+      "startSeconds": 385.64,
+      "endSeconds": 410.92,
+      "text": "Yes it did. I also want to mention looking for Richard. Did you ever see it? No, but I've read about it. It was a blend of a documentary with a few scenes from Richard III, wasn't it? That's right. It's more a way of looking into how people nowadays connect with the playwright. The play is really just the starting point.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 410.92,
+      "endSeconds": 416.92,
+      "text": "And that'll be where I finish. Well, it sounds as though it'll be very interesting.",
+      "evidence": []
+    }
+  ]
+}

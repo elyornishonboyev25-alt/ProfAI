@@ -1,0 +1,134 @@
+{
+  "sectionId": "lt26-part1",
+  "title": "Washing Machine Warranty",
+  "audioSha256": "827a1e8936b5cca4bdfcdd424025686afe3d0fdc9d3b08f7462ea721fbd1e866",
+  "audioUrl": "/audio/ielts-listening/test26-part1.mp3",
+  "source": {
+    "label": "IvyGoo Listening recording"
+  },
+  "status": "audio-derived",
+  "turns": [
+    {
+      "startSeconds": 77.4,
+      "endSeconds": 95.72,
+      "text": "Good morning. This is the customer service department of King's Well washing machine. Roger speaking, how may I help you? Good morning. I'm calling about the washing machine I bought from the mall several months ago. There's something wrong with it at the moment. So what do I have to do? Okay. First I need to get a few details about this. Could you give me your name please?",
+      "evidence": []
+    },
+    {
+      "startSeconds": 95.72,
+      "endSeconds": 117.96,
+      "text": "Yes, it's Judy Smith. Okay. I need one more thing. There's a reference number. It should be in the top right hand corner of the warranty card we gave you. Let me have a look. Oh, here it is. It's C W X 576 884. Thanks. Well, I need to make sure if your washing machine is still within the warranty period.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 117.96,
+      "endSeconds": 138.0,
+      "text": "So when did you buy it? Oh, sure. I remember I bought it last summer. So it was about nine months ago. And the card here says this washing machine has a two year warranty. So it's definitely within the period. Of course it is, madam. Alright, then I need your address. My old address or my current one?",
+      "evidence": [
+        {
+          "start": 86,
+          "end": 97,
+          "quote": "nine months",
+          "questionIds": [
+            "lt26-q2"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 138.0,
+      "endSeconds": 153.92,
+      "text": "Your current one as we will send in some of the fixed washing machine for you. It's 120 middle street Oxford. And the postcode? It's G O 1 9 4 K E.",
+      "evidence": [
+        {
+          "start": 88,
+          "end": 101,
+          "quote": "middle street",
+          "questionIds": [
+            "lt26-q3"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 159.52,
+      "endSeconds": 212.2,
+      "text": "To 10. Now, listen and answer questions 5 to 10. Now, I need to know the exact problem of the washing machine. Could you describe it in detail? Actually, the washing machine did work very well until last weekend. I put some clothes into it, and it worked normally at first. Then I just got down to doing some gardening. But after about 30 minutes when I came back to the house, I found it was leaking.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 212.2,
+      "endSeconds": 232.0,
+      "text": "The water had soaked the entire floor. I'm sorry to hear that, madam. So did you do anything to make the leaking stop?\" At that moment the washing machine was totally out of control, and the alarm and it all so started to sound. I thought there was not much point in pressing any button on the machine, so I just switched off the machine straight away.",
+      "evidence": [
+        {
+          "start": 313,
+          "end": 325,
+          "quote": "switched off",
+          "questionIds": [
+            "lt26-q6"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 232.0,
+      "endSeconds": 249.12,
+      "text": "Then it stopped leaking at once, thank goodness. Well, I think that was the only thing you could do. Oh, then I found my floor was nearly a disaster. As it is made of wood rather than marble. It could not be soaked in water for a long time, so what I did in the next two hours was wiping up the water on the floor.",
+      "evidence": [
+        {
+          "start": 167,
+          "end": 171,
+          "quote": "wood",
+          "questionIds": [
+            "lt26-q7"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 249.12,
+      "endSeconds": 266.88,
+      "text": "Right. Later I tried the washing machine once more, but the problem still existed. Well, I've taken down all the related information. Later we'll send a client engineer to your house to fix it. Okay, could you arrange the repair work as soon as possible, as I'm too busy at work to do the laundry by hand?",
+      "evidence": [
+        {
+          "start": 153,
+          "end": 168,
+          "quote": "client engineer",
+          "questionIds": [
+            "lt26-q8"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 266.88,
+      "endSeconds": 289.96,
+      "text": "How about this Saturday? Erm, I have to check the schedule of the repair man. Oh, sorry, madam, Saturday has been occupied. The earliest day we can arrange for you is next Tuesday. Is that okay with you? Fine. I can take a leave from work that day. Anyway, thanks. Oh, my house is easy to find. It's near the central market just across from the post office.",
+      "evidence": [
+        {
+          "start": 167,
+          "end": 179,
+          "quote": "next Tuesday",
+          "questionIds": [
+            "lt26-q9"
+          ]
+        },
+        {
+          "start": 345,
+          "end": 356,
+          "quote": "post office",
+          "questionIds": [
+            "lt26-q10"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 289.96,
+      "endSeconds": 306.2,
+      "text": "Alright. And the last thing, could you tell me your phone number please? Sure, it's 3864-7757. Okay, I've got it. The repairman will contact you before he comes. Okay, thank you very much. You're welcome. Bye.",
+      "evidence": []
+    }
+  ]
+}

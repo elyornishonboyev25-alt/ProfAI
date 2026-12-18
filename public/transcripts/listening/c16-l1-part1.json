@@ -1,0 +1,134 @@
+{
+  "sectionId": "c16-l1-part1",
+  "title": "Part 1",
+  "audioSha256": "0e68698b953096b5147f503cb252c5e871dae72323926d7517921d36a4443f4f",
+  "audioUrl": "/audio/cambridge-ielts/16-test-1-part-1.mp3?v=0e68698b9530",
+  "source": {
+    "label": "IvyGoo Listening recording"
+  },
+  "status": "audio-derived",
+  "turns": [
+    {
+      "startSeconds": 87.36,
+      "endSeconds": 110.36,
+      "text": "Hello children's engineering workshops. Oh hello. I wanted some information about the workshops in the school holidays. Sure. I have two daughters who are interested. The younger one's Lydia. She's four. Do you take children as young as that? Yes, our tiny engineer's workshop is for four to five-year-olds.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 110.36,
+      "endSeconds": 133.36,
+      "text": "What sorts of activities do they do? All sorts. For example, they work together to design a special cover that goes round an egg, so that when it's inside, they can drop it from a height and it doesn't break. Well, sometimes it does break, but that's part of the fun. Right. And Lydia loves building things.",
+      "evidence": [
+        {
+          "start": 125,
+          "end": 128,
+          "quote": "egg",
+          "questionIds": [
+            "c16-l1-q1"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 133.36,
+      "endSeconds": 161.56,
+      "text": "Is there any opportunity for her to do that? Well, they have a competition to see who can make the highest tower. You'd be amazed how high they can go! Right. But they're learning all the time as well as having fun. For example, one thing they do is to design and build a car that's attached to a balloon and the force of the air in that actually powers the car and makes it move along.",
+      "evidence": [
+        {
+          "start": 107,
+          "end": 112,
+          "quote": "tower",
+          "questionIds": [
+            "c16-l1-q2"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 161.56,
+      "endSeconds": 167.56,
+      "text": "They go really fast too. Okay, well, all this sounds perfect.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 214.56,
+      "endSeconds": 248.64,
+      "text": "Now Carly, that's my older daughter, has just had her seventh birthday. So presumably she'd be in a different group. Yes, she'd be in the junior engineers. That's for children from six to eight. And do they do the same sorts of activities? Some are the same, but a bit more advanced. So they work out how to build model vehicles, things like cars and trucks, but also how to construct animals using the same sorts of material and technique.",
+      "evidence": [
+        {
+          "start": 385,
+          "end": 392,
+          "quote": "animals",
+          "questionIds": [
+            "c16-l1-q4"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 248.64,
+      "endSeconds": 276.0,
+      "text": "And then they learn how they can program them and make them move. So they learn a bit of coding. They do. They pick it up really quickly. We're there to help if they need it. But they learn from one another too. Right. And do they have competitions too? Yes, with the junior engineers it's to use recycled materials like card and wood to build a bridge.",
+      "evidence": [
+        {
+          "start": 346,
+          "end": 352,
+          "quote": "bridge",
+          "questionIds": [
+            "c16-l1-q5"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 276.0,
+      "endSeconds": 301.16,
+      "text": "And the longest one gets a prize. That sounds fun. I wouldn't mind doing that myself. Then they have something a bit different, which is to think up an idea for a five minute movie and then film it, using special animation software. You'd be amazed what they come up with. And of course that's something they can put on their phone and take home to show all their friends.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 301.16,
+      "endSeconds": 333.52,
+      "text": "Exactly. And then they also build a robot in the shape of a human and they decorate it and program it so that it can move its arms and legs. Perfect. So is it the same price as the tiny engineers? It's just a bit more, £50 for the five weeks. And are the classes on a Monday too? There used to be, but we felt it didn't give our staff enough time to clear up after the first workshop, so we moved them to Wednesdays.",
+      "evidence": [
+        {
+          "start": 75,
+          "end": 83,
+          "quote": "decorate",
+          "questionIds": [
+            "c16-l1-q7"
+          ]
+        },
+        {
+          "start": 405,
+          "end": 415,
+          "quote": "Wednesdays",
+          "questionIds": [
+            "c16-l1-q8"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 333.52,
+      "endSeconds": 365.44,
+      "text": "The classes are held in the morning from 10 to 11. Okay, that's better for me actually. And what about the location? Where exactly are the workshops held? They're in building 10A. There's a big sign on the door, you can't miss it, and that's in Fredston industrial estate. Sorry. Fradston, that's F-R-A-D-S-T-O-N-E.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 365.44,
+      "endSeconds": 382.32,
+      "text": "And that's in grass food, isn't it? Yes, oh, past the station. And will I have any parking problems there? No, there's always plenty available. So would you like to enroll Lydia and Carly now? Okay. So can I have your full name?",
+      "evidence": [
+        {
+          "start": 83,
+          "end": 90,
+          "quote": "parking",
+          "questionIds": [
+            "c16-l1-q10"
+          ]
+        }
+      ]
+    }
+  ]
+}

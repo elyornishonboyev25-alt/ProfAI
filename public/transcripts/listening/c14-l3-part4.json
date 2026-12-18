@@ -1,0 +1,158 @@
+{
+  "sectionId": "c14-l3-part4",
+  "title": "Part 4",
+  "audioSha256": "892ac0d394743b5fc558e6506de5f7c6bdf253c54dcab46b711adb9c656474f2",
+  "audioUrl": "/audio/cambridge-ielts/14-test-3-part-4.m4a?v=892ac0d39474",
+  "source": {
+    "label": "IvyGoo Listening recording"
+  },
+  "status": "audio-derived",
+  "turns": [
+    {
+      "startSeconds": 77.96,
+      "endSeconds": 102.6,
+      "text": "As you will know, the University is planning an arts festival for later this year and here in the music department we have planned three concerts. This will be public performances and the program has just been finalised. The theme of the festival is links between the UK and Australia and this is reflected in the music.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 102.6,
+      "endSeconds": 133.24,
+      "text": "Each concert will feature both British and Australian composers. I'll tell you briefly about the Australian music as you probably won't be familiar with that. The first concert will include music by Liza Lim who was born in Perth, Western Australia in 1966. As a child, Lim originally learned to play the piano, like so many children, and also the violin.",
+      "evidence": [
+        {
+          "start": 348,
+          "end": 354,
+          "quote": "violin",
+          "questionIds": [
+            "c14-l3-q31"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 133.24,
+      "endSeconds": 159.52,
+      "text": "But when she was 11, her teachers encouraged her to start composing. She found this was her real strength, and she studied and later taught composition, both in Australia and in other countries. As a composer, she has received commissions from numerous orchestras, other performers and festivals in several countries.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 159.52,
+      "endSeconds": 209.24,
+      "text": "Liza Lim's compositions are vibrant and full of energy, and she often explores Asian and Australian Aboriginal cultural sources, including the Native instrument, the Digiri doo. This is featured in a work called The Compass. Her music is very expressive, so although it is complex it has the power of connecting with audiences and performers alike. In the festival we're going to give a semi-staged performance of the Orestaya. This is an opera in seven parts, based on the trilogy of ancient Greek tragedies by Iskalus. Lim composed this when she was in her mid-twenties, and she",
+      "evidence": [
+        {
+          "start": 48,
+          "end": 54,
+          "quote": "energy",
+          "questionIds": [
+            "c14-l3-q32"
+          ]
+        },
+        {
+          "start": 273,
+          "end": 280,
+          "quote": "complex",
+          "questionIds": [
+            "c14-l3-q33"
+          ]
+        },
+        {
+          "start": 439,
+          "end": 444,
+          "quote": "opera",
+          "questionIds": [
+            "c14-l3-q34"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 209.24,
+      "endSeconds": 244.16,
+      "text": "Also wrote the text along with Barricoski. It's performed by six singers, a dancer, and orchestra that, as well as standard orchestral instruments, includes electric guitar and a traditional Turkish-stringed instrument. Lim wrote that because the stories in the tragedies are not easy to tell. The sounds she creates are also disturbing and they include breathing, sobbing, laughing and whistling.",
+      "evidence": [
+        {
+          "start": 326,
+          "end": 336,
+          "quote": "disturbing",
+          "questionIds": [
+            "c14-l3-q35"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 244.16,
+      "endSeconds": 280.04,
+      "text": "The work lasts around 75 minutes and the rest of the concert will consist of orchestral works by the British composers, Rafe von Williams and Frederick Dilius. Moving on now to our second concert, this will begin with instrumental music by British composers, Benjamin Britton and Judith Weir. the interval will go to Australia for a piece by Ross Edwards, the Tower of Remoteness.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 280.04,
+      "endSeconds": 313.52,
+      "text": "According to Edwards, the inspiration for this piece came from nature when he was sitting alone in the dry bed of a creek overshadowed by the leaves of palm trees listening to the birds and insects. The Tower of Remoteness is scored for Piano and Clarinet. Edward says he realised years after writing the piece that he had subconsciously modelled its opening phrase on a bird call.",
+      "evidence": [
+        {
+          "start": 247,
+          "end": 255,
+          "quote": "Clarinet",
+          "questionIds": [
+            "c14-l3-q36"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 313.52,
+      "endSeconds": 343.48,
+      "text": "Ross Edwards was born in 1943 in Sydney, Australia and studied at the Sydney Conservatorium of music and the universities of Adelaide and Sydney. He's well known in Australia and in fact he's one of the country's most performed composers. He's written a wide range of music from symphonies and concertos to some composed specifically for children.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 343.48,
+      "endSeconds": 396.98,
+      "text": "Edwards's music has been described as being deeply connected to Australia and it can be regarded as a celebration of the diversity of cultures that Australia can be proud of. The last of the three Australian composers to be represented in our festival is Carl Vine. Born in 1954, Vine, like Liza Lim, comes from Perth, Western Australia. He took up the Cornet at the age of five, switching to the piano five years later. However, he went to university to study physics before changing to composition. After graduating, he moved to Sydney and worked as a freelance pianist and composer. Before long, he had",
+      "evidence": [
+        {
+          "start": 121,
+          "end": 130,
+          "quote": "diversity",
+          "questionIds": [
+            "c14-l3-q37"
+          ]
+        },
+        {
+          "start": 461,
+          "end": 468,
+          "quote": "physics",
+          "questionIds": [
+            "c14-l3-q38"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 396.98,
+      "endSeconds": 437.08,
+      "text": "Become prominent in Australia as a composer for dance, and in fact has written 25 scores of that type. In our third concert, Vine will be represented by his music for the flag hand over ceremony of the Olympics held in 1996. This seven-minute orchestral piece was of course heard by millions of people worldwide, and will hear it alongside works written by British composers Edward Elgar and more recently Thomas Addes.",
+      "evidence": [
+        {
+          "start": 48,
+          "end": 53,
+          "quote": "dance",
+          "questionIds": [
+            "c14-l3-q39"
+          ]
+        },
+        {
+          "start": 202,
+          "end": 210,
+          "quote": "Olympics",
+          "questionIds": [
+            "c14-l3-q40"
+          ]
+        }
+      ]
+    }
+  ]
+}

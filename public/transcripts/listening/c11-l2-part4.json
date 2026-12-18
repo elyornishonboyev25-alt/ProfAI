@@ -1,0 +1,166 @@
+{
+  "sectionId": "c11-l2-part4",
+  "title": "Part 4",
+  "audioSha256": "a9d2d62e8973b5ace212d6b56816eea909b43e8d42e30f74987a5a7f7b11c104",
+  "audioUrl": "/audio/cambridge-ielts/11-test-2-part-4.mp3?v=a9d2d62e8973",
+  "source": {
+    "label": "IvyGoo Listening recording"
+  },
+  "status": "audio-derived",
+  "turns": [
+    {
+      "startSeconds": 89.84,
+      "endSeconds": 123.68,
+      "text": "We've been discussing the factors the architect has to consider when designing domestic buildings. I'm going to move on now to consider the design of public buildings, and I'll illustrate this by referring to the new Taylor concert hall that's recently been completed here in the city. So, as with a domestic building, when designing a public building, an architect needs to consider the function of the building.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 123.68,
+      "endSeconds": 149.8,
+      "text": "For example, is it to be used primarily for entertainment or for education or for administration? The second thing the architect needs to think about is the context of the building. includes its physical location obviously, but it also includes the social meaning of the building, how it relates to the people it's built for.",
+      "evidence": [
+        {
+          "start": 249,
+          "end": 255,
+          "quote": "social",
+          "questionIds": [
+            "c11-l2-q31"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 149.8,
+      "endSeconds": 178.04,
+      "text": "And finally, for important public buildings, the architect may also be looking for a central, symbolic idea on which to base the design, a sort of metaphor for the building and the way in which it is used. Let's look at the new Taylor concert hall in relation to these ideas. The location chosen was a site in a rundown district that has been ignored in previous redevelopment plans.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 178.04,
+      "endSeconds": 205.2,
+      "text": "It was occupied by a factory that has been empty for some years. The whole area was some distance from the high-rise office blocks of the central business district and shopping centre, but it was only one kilometre from the Ring Road. The site itself was bordered to the north by a canal, which had once been used by boats bringing in raw materials when the area was used for manufacturing.",
+      "evidence": [
+        {
+          "start": 21,
+          "end": 28,
+          "quote": "factory",
+          "questionIds": [
+            "c11-l2-q32"
+          ]
+        },
+        {
+          "start": 282,
+          "end": 287,
+          "quote": "canal",
+          "questionIds": [
+            "c11-l2-q33"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 205.2,
+      "endSeconds": 235.52,
+      "text": "The architect chosen for the project was Tom Harrison. He found the main design challenge was the location of the site in an area that had no neighbouring buildings of any importance. To reflect the fact that the significance of the building in this quite rundown location was as yet unknown, he decided to create a building centered around the idea of a mystery, something whose meaning still has to be discovered.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 235.52,
+      "endSeconds": 261.96,
+      "text": "So how was this reflected in the design of the building? Well, Harrison decided to create pedestrian access to the building and to make use of the presence of water on the site. As people approached the entrance, they therefore have to cross over a bridge. He wanted to give people a feeling of suspense as they see the building first from a distance and then close up.",
+      "evidence": [
+        {
+          "start": 249,
+          "end": 255,
+          "quote": "bridge",
+          "questionIds": [
+            "c11-l2-q34"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 261.96,
+      "endSeconds": 288.2,
+      "text": "And the initial impression he wanted to create from the shape of the building as a whole was that of a box. The first side that people see, the southern wall, is just a high, flat wall uninterrupted by any windows. This might sound off-putting, but it supports Harrison's concept of the building, that the person approaching is intrigued and wonders what will be inside.",
+      "evidence": [
+        {
+          "start": 103,
+          "end": 106,
+          "quote": "box",
+          "questionIds": [
+            "c11-l2-q35"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 288.2,
+      "endSeconds": 321.28,
+      "text": "And this flat wall also has another purpose. At night-time, projectors are switched on and it functions as a huge screen onto which images are projected. The auditorium itself seats 1,500 people. The floors supported by ten massive pads. These are constructed from rubber and so are able to absorb any vibrations from outside and prevent them from affecting the auditorium.",
+      "evidence": [
+        {
+          "start": 114,
+          "end": 120,
+          "quote": "screen",
+          "questionIds": [
+            "c11-l2-q36"
+          ]
+        },
+        {
+          "start": 265,
+          "end": 271,
+          "quote": "rubber",
+          "questionIds": [
+            "c11-l2-q37"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 321.28,
+      "endSeconds": 344.34,
+      "text": "The walls are made of several layers of honey-coloured wood, all sourced from local beach trees. In order to improve the acoustic properties of the auditorium and to amplify the sound, They are not straight, they are curved. The acoustics are also adjustable, according to the size of orchestra and the type of music being played.",
+      "evidence": [
+        {
+          "start": 217,
+          "end": 223,
+          "quote": "curved",
+          "questionIds": [
+            "c11-l2-q38"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 344.34,
+      "endSeconds": 370.8,
+      "text": "In order to achieve this, there are nine movable panels in the ceiling above the orchestra, which are all individually motorized. And the walls also have curtains, which can be opened or closed to change the acoustics. The reaction of the public to the new building has generally been positive. However, the evaluation of some critics has been less enthusiastic.",
+      "evidence": [
+        {
+          "start": 154,
+          "end": 162,
+          "quote": "curtains",
+          "questionIds": [
+            "c11-l2-q39"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 370.8,
+      "endSeconds": 395.96,
+      "text": "In spite of Harrison's efforts to use local materials, they criticize the style of the design as being international rather than local, and say it doesn't reflect features of the landscape or society for which it is built. is the end of section 4. You now have half a minute to check your answers.",
+      "evidence": [
+        {
+          "start": 103,
+          "end": 116,
+          "quote": "international",
+          "questionIds": [
+            "c11-l2-q40"
+          ]
+        }
+      ]
+    }
+  ]
+}

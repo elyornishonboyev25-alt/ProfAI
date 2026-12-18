@@ -1,0 +1,155 @@
+{
+  "sectionId": "c21-l3-part1",
+  "title": "Part 1",
+  "audioSha256": "416f786615d82791775e771123a378883ccfb039802f83e00f72d661487a5a79",
+  "audioUrl": "/audio/cambridge-ielts/21-test-3-part-1.mp3?v=416f786615d8",
+  "source": {
+    "label": "IvyGoo Listening recording"
+  },
+  "status": "audio-derived",
+  "turns": [
+    {
+      "startSeconds": 92.36,
+      "endSeconds": 115.48,
+      "text": "You know when you went to the Shetland Islands last year, Paul. Did you go by ferry or did you fly? We went by ferry, Tammy. I prefer driving to flying. The journey feels like part of the holiday. Which ferry company did you use? There's only one. It's called Northern Fairies. The fairies all leave from Aberdeen.",
+      "evidence": [
+        {
+          "start": 260,
+          "end": 268,
+          "quote": "Northern",
+          "questionIds": [
+            "c21-l3-q1"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 115.48,
+      "endSeconds": 140.72,
+      "text": "How frequent are they? The service is pretty limited. There's only one ferry leaving every evening in summer anyway. Seven days a week. I'm not sure about the winter months. They may only run on four or five days then. Okay, so it's an overnight trip. I quite like that idea, leaving at night and waking up as you arrive on the island.",
+      "evidence": [
+        {
+          "start": 130,
+          "end": 134,
+          "quote": "week",
+          "questionIds": [
+            "c21-l3-q2"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 140.72,
+      "endSeconds": 165.06,
+      "text": "Can you remember how much you paid for your tickets? They were really cheap, and four people and a car worked out at just under £250. Really? I was expecting it to be more like £400 during the peak season. So is I, it's great value. It's a good idea to book in advance, because I think they get booked up quite quickly, Especially during the school holidays.",
+      "evidence": [
+        {
+          "start": 129,
+          "end": 132,
+          "quote": "250",
+          "questionIds": [
+            "c21-l3-q3"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 165.06,
+      "endSeconds": 190.68,
+      "text": "Yes, I suppose so. I'm just not 100% sure of our plans yet. What if I had to cancel? That could be a problem. I don't think it's their policy to give refunds. Just a voucher. Which you can use at a later date. But you have to cancel a month in advance to get that. Right. Well, we need to make up our minds quickly then.",
+      "evidence": [
+        {
+          "start": 166,
+          "end": 173,
+          "quote": "voucher",
+          "questionIds": [
+            "c21-l3-q4"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 248.88,
+      "endSeconds": 276.88,
+      "text": "Want to book a cabin too. We booked too late to get a cabin with a window. They're more expensive, but much nicer than the inner cabins. You don't have to book a cabin at all, but I think it's worth paying for. They also have luxury cabins, which are only for two people and have a TV, but I wouldn't bother with those. No, I agree. The only other thing I can think of is to make sure you bring snacks for the kids.",
+      "evidence": [
+        {
+          "start": 67,
+          "end": 73,
+          "quote": "window",
+          "questionIds": [
+            "c21-l3-q5"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 276.88,
+      "endSeconds": 300.0,
+      "text": "The selection on board is quite limited and not that healthy either. Mm. What about Wi-Fi on board? Is that any good? Not really. So it's best to bring some books for them. Okay. We may need to bring the dog if I can't get anyone to look after him. We brought ours and it was fine. The kennels on board are okay.",
+      "evidence": [
+        {
+          "start": 157,
+          "end": 162,
+          "quote": "books",
+          "questionIds": [
+            "c21-l3-q6"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 300.0,
+      "endSeconds": 320.56,
+      "text": "They're quite big. You just need to provide a blanket. Uh-huh. Sounds good. It was all very easy, really. And it was quite an adventure for the kids. They loved being on the sea at night, and in the morning, keeping a lookout for dolphins. We saw loads. Oh, the kids would love that. One other thing.",
+      "evidence": [
+        {
+          "start": 46,
+          "end": 53,
+          "quote": "blanket",
+          "questionIds": [
+            "c21-l3-q7"
+          ]
+        },
+        {
+          "start": 230,
+          "end": 238,
+          "quote": "dolphins",
+          "questionIds": [
+            "c21-l3-q8"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 321.0,
+      "endSeconds": 349.24,
+      "text": "We arrived in Aberdeen hours before the ferry was due to leave. So we decided to go somewhere else rather than hang around at the port for so long. Where did you go? Drum castle. I've never heard of it. Is that spelt like the instrument? Yeah, it's really worth visiting. It's got an impressive tower and beautiful gardens and ancient woodland. Sounds lovely. It does it to have a restaurant.",
+      "evidence": [
+        {
+          "start": 166,
+          "end": 170,
+          "quote": "Drum",
+          "questionIds": [
+            "c21-l3-q9"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 349.24,
+      "endSeconds": 363.04,
+      "text": "It's only got a coffee shop, no restaurant. We looked up restaurants in the area and found an Italian one in a village nearby. I can check the name of it for you if you're interested. Oh, thanks, Paul. That would be great.",
+      "evidence": [
+        {
+          "start": 94,
+          "end": 101,
+          "quote": "Italian",
+          "questionIds": [
+            "c21-l3-q10"
+          ]
+        }
+      ]
+    }
+  ]
+}

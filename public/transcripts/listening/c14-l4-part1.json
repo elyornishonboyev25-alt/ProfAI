@@ -1,0 +1,155 @@
+{
+  "sectionId": "c14-l4-part1",
+  "title": "Part 1",
+  "audioSha256": "b1f255690b01dd26ffa0326dd0e1fa6acfcde415dac60e20ba3477b7d01d50b6",
+  "audioUrl": "/audio/cambridge-ielts/14-test-4-part-1.m4a?v=b1f255690b01",
+  "source": {
+    "label": "IvyGoo Listening recording"
+  },
+  "status": "audio-derived",
+  "turns": [
+    {
+      "startSeconds": 0.0,
+      "endSeconds": 40.52,
+      "text": "Test 4. You will hear a number of different recordings and you will have to answer questions on what you hear. There will be time for you to read the instructions and questions and you will have a chance to check your work. All the recordings will be played once only. The test is in 4 sections. At the end of the test, you will be given 10 minutes to transfer your answers to an answer sheet.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 48.2,
+      "endSeconds": 61.8,
+      "text": "Section 1. You will hear a woman phoning a hotel about holding a party there. First, you have some time to look at questions 1-7.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 86.52,
+      "endSeconds": 131.28,
+      "text": "You will see that there is an example that has been done for you. On this occasion only, the conversation relating to this will be played first. Good morning, Clear House Hotel, Andrew speaking, I'm the Events Manager. Andrew is the Events Manager, so events has been written in the space. Now we shall begin.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 131.28,
+      "endSeconds": 143.48,
+      "text": "You should answer the questions as you listen, because you will not hear the recording a second time. and carefully and answer questions one to seven.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 146.76,
+      "endSeconds": 171.0,
+      "text": "Good morning, Clear House Hotel. Andrew speaking. I'm the events manager. Good morning, Andrew. My name's Samantha. I'm arranging a party for my parents' 50th wedding anniversary and I'm ringing to ask about hiring a room sometime next September. Also, my parents and several of the guests will need accommodation.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 171.0,
+      "endSeconds": 199.16,
+      "text": "Okay, I'm sure we can help you with that. Will you be having a sit down meal or a buffet? Probably a sit down. And do you know how many people they'll be? Around 80, I think. Well we have two rooms that can hold that number. One is the Adelphi room that can seat 85 or hold over 100 if people are standing for a buffet.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 199.16,
+      "endSeconds": 230.72,
+      "text": "Right. If you have live music, there's room for 4 or 5 musicians in the gallery overlooking the room. Our guests usually appreciate the fact that the music can be loud enough for dancing, but not too loud for conversation. Yes, I really don't like it when you can't talk. Exactly. Now, the Adelphi Room is at the back of the hotel, and there are French windows leading out onto the terrace.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 230.72,
+      "endSeconds": 267.64,
+      "text": "This has a beautiful display of pots of roses at that time of the year. Which direction does it face? South West. So, that side of the hotel gets the sun in the afternoon and early evening. nice. From the terrace you can see the area of trees within the grounds of the hotel or you can stroll through there to the river. That's on the far side so it isn't visible from the hotel. Okay. Then another option is the Carlton Room. This is a bit bigger.",
+      "evidence": [
+        {
+          "start": 40,
+          "end": 45,
+          "quote": "roses",
+          "questionIds": [
+            "c14-l4-q2"
+          ]
+        },
+        {
+          "start": 237,
+          "end": 242,
+          "quote": "trees",
+          "questionIds": [
+            "c14-l4-q3"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 267.64,
+      "endSeconds": 295.92,
+      "text": "It can hold up to 110 people and it has the advantage of a stage which is useful if you have any entertainment or indeed a small band can fit onto it. And can you go outside from the room? No, the Carlton room is on the first floor. But on one side the windows look out onto the lake. Lovely. I think either of those rooms would be suitable.",
+      "evidence": [
+        {
+          "start": 59,
+          "end": 64,
+          "quote": "stage",
+          "questionIds": [
+            "c14-l4-q4"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 295.92,
+      "endSeconds": 325.08,
+      "text": "Can I tell you about some of the options we offer in addition? Please do. As well as a meal, you can have an MC, a master of ceremonies, who will be with you throughout the party. What exactly is the MC's function? I suppose they make a speech during the meal if we need one, do they? That's right. All our MC's are trained as public speakers, so they can easily get people's attention.",
+      "evidence": [
+        {
+          "start": 237,
+          "end": 243,
+          "quote": "speech",
+          "questionIds": [
+            "c14-l4-q5"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 325.08,
+      "endSeconds": 351.84,
+      "text": "Many guests are glad to have someone who can make themselves heard above the chatter. and they're also your support. If anything goes wrong, the NC will deal with it, so you can relax. Great! I'll need to ask you about food, but something else that's important is accommodation. You obviously have rooms in the hotel, but do you also have any other accommodation?",
+      "evidence": [
+        {
+          "start": 108,
+          "end": 115,
+          "quote": "support",
+          "questionIds": [
+            "c14-l4-q6"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 351.84,
+      "endSeconds": 371.64,
+      "text": "Like cabins, for example. Yes, there are five in the grounds, all self-contained. They each sleep two to four people and have their own living room, bathroom and small kitchen. That sounds perfect for what we'll need.",
+      "evidence": [
+        {
+          "start": 5,
+          "end": 11,
+          "quote": "cabins",
+          "questionIds": [
+            "c14-l4-q7"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 377.04,
+      "endSeconds": 377.88,
+      "text": "To 10.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 397.28,
+      "endSeconds": 424.44,
+      "text": "No, you have various facilities, don't you? Are they all included in the price of hiring the room? The pool, for instance. Normally, you'd be able to use it, but it'll be closed throughout September for refurbishment, I'm afraid. The gym will be available though, at no extra charge. That's open all day from 6 in the morning until midnight.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 424.44,
+      "endSeconds": 449.32,
+      "text": "Right. And the tennis courts, but there is a small additional payment for those. We have four courts and it's worth booking in advance, if you possibly can, as there can be quite a long waiting list for them. Right, now could we discuss the food. This would be dinner around 7 o'clock.",
+      "evidence": []
+    }
+  ]
+}

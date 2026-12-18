@@ -1,0 +1,160 @@
+{
+  "sectionId": "c15-l2-part4",
+  "title": "Part 4",
+  "audioSha256": "0b26a5057b476b2c9fd8fcfe79bdd9319d2c0fd042da539a82a539f39b59680e",
+  "audioUrl": "/audio/cambridge-ielts/15-test-2-part-4.mp3?v=0b26a5057b47",
+  "source": {
+    "label": "IvyGoo Listening recording"
+  },
+  "status": "audio-derived",
+  "turns": [
+    {
+      "startSeconds": 72.92,
+      "endSeconds": 102.48,
+      "text": "I'm going to report on a case study of a program which has been set up to help rural populations in Mozambique, a largely agricultural country in South-East Africa. The program worked with three communities in Chickwala-quala district near the Limpopo River. This is a dry and arid region with unpredictable rainfall.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 102.48,
+      "endSeconds": 157.72,
+      "text": "Because of this, people in the area were unable to support themselves through agriculture and instead they used the forest as a means of providing themselves with an income, mainly by selling charcoal. However, this was not a sustainable way of living in the long term, as they were rapidly using up this resource. To support agriculture in this dry region, the program focused primarily on making use of existing water resources from the Limpopo river by setting up systems of irrigation, which would provide a dependable water supply for crops and animals. The program worked closely with the district",
+      "evidence": [
+        {
+          "start": 478,
+          "end": 488,
+          "quote": "irrigation",
+          "questionIds": [
+            "c15-l2-q31"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 157.72,
+      "endSeconds": 193.6,
+      "text": "Government in order to find the best way of implementing this. The region already had One Farmers Association and it was decided to set up two more of these. These associations planned and carried out activities including water management, livestock breeding and agriculture and it was notable that in general women formed the majority of the workforce.",
+      "evidence": [
+        {
+          "start": 310,
+          "end": 315,
+          "quote": "women",
+          "questionIds": [
+            "c15-l2-q32"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 193.6,
+      "endSeconds": 244.64,
+      "text": "It was decided that in order to keep the crops safe from animals, both wild and domestic, special areas should be fenced off where the crops could be grown. The community was responsible for creating these fences, but the program provided the necessary wire for making them. the area had been fenced off, it could be cultivated. The land was dug so that vegetables and cereals appropriate to the climate could be grown, and the program provided the necessary seeds for this. The program also provided pumps so that water could be brought from",
+      "evidence": [
+        {
+          "start": 253,
+          "end": 257,
+          "quote": "wire",
+          "questionIds": [
+            "c15-l2-q33"
+          ]
+        },
+        {
+          "start": 459,
+          "end": 464,
+          "quote": "seeds",
+          "questionIds": [
+            "c15-l2-q34"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 244.64,
+      "endSeconds": 282.72,
+      "text": "The river in pipes to the fields. However, the labour was all provided by local people and they also provided and put up the posts that supported the fences around the fields. Once the program had been set up, its development was monitored carefully. The farmers were able to grow enough produce not just for their own needs but also to sell.",
+      "evidence": [
+        {
+          "start": 125,
+          "end": 130,
+          "quote": "posts",
+          "questionIds": [
+            "c15-l2-q35"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 282.72,
+      "endSeconds": 321.6,
+      "text": "However, getting the produce to places where it could be marketed was sometimes a problem, the farmers did not have access to transport and this resulted in large amounts of produce, especially vegetables being spoiled. This problem was discussed with the farmers' associations and it was decided that in order to prevent food from being spoiled the farmers needed to learn techniques for its preservation.",
+      "evidence": [
+        {
+          "start": 126,
+          "end": 135,
+          "quote": "transport",
+          "questionIds": [
+            "c15-l2-q36"
+          ]
+        },
+        {
+          "start": 393,
+          "end": 405,
+          "quote": "preservation",
+          "questionIds": [
+            "c15-l2-q37"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 321.6,
+      "endSeconds": 350.24,
+      "text": "There was also an additional initiative that had not been originally planned, but which became a central feature of the program. This was when farmers started to dig holes for tanks in the fenced off areas and to fill fill these with water and use them for breeding fish, an important source of protein.",
+      "evidence": [
+        {
+          "start": 266,
+          "end": 270,
+          "quote": "fish",
+          "questionIds": [
+            "c15-l2-q38"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 350.24,
+      "endSeconds": 382.98,
+      "text": "After a time another suggestion was made by local people which hadn't been part of the program's original proposal but which was also adopted later on. They decided to try setting up colonies of bees, which would provide honey, both for their own consumption and to sell. So what lessons can be learned from this program?",
+      "evidence": [
+        {
+          "start": 195,
+          "end": 199,
+          "quote": "bees",
+          "questionIds": [
+            "c15-l2-q39"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 382.98,
+      "endSeconds": 414.7,
+      "text": "First of all, it tells us that in dry, arid regions, if there is access to a reliable source of water, there is great potential for the development of agriculture. In Chiquala Quala there was a marked improvement in agricultural production, which improved food security and benefited local people by providing them with both food and income.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 414.7,
+      "endSeconds": 441.5,
+      "text": "However, it's important to set realistic timelines for each phase of the program, especially for its design, as mistakes made at this stage may be hard to correct later on. The program demonstrates that sustainable development is possible in areas where there is...",
+      "evidence": [
+        {
+          "start": 101,
+          "end": 107,
+          "quote": "design",
+          "questionIds": [
+            "c15-l2-q40"
+          ]
+        }
+      ]
+    }
+  ]
+}

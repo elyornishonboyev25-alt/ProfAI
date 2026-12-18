@@ -1,0 +1,90 @@
+{
+  "sectionId": "lt27-part2",
+  "title": "State Museum",
+  "audioSha256": "cab0a3a142c7670520015875e30507a45c6e4c5506bfebc59cdf9e6ceb79f92d",
+  "audioUrl": "/audio/ielts-listening/test27-part2.mp3",
+  "source": {
+    "label": "IvyGoo Listening recording"
+  },
+  "status": "audio-derived",
+  "turns": [
+    {
+      "startSeconds": 59.6,
+      "endSeconds": 89.28,
+      "text": "Welcome to the State Museum, situated in the centre of this truly multicultural metropolis which is home to more than 30 different nationalities. The Museum has a number of exciting displays and exhibitions, and this audio guide is designed to help you fully enjoy your visit. There are 15 galleries in total, and this season sees the opening of three new exhibitions. We suggest that you start your tour with these highlights of the season.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 89.28,
+      "endSeconds": 110.58,
+      "text": "The Heritage Clothes Exhibitions is located in Gallery 3 of the Museum. People who live in the area have spent two years preparing this exhibition, which brings together some of the fascinating garments traditionally worn in their own communities. They looked into the history of their communities clothing traditions, and the customs and rituals related to them.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 110.58,
+      "endSeconds": 136.62,
+      "text": "Overall there are sixteen countries from five continents being represented. The photos that accompany each exhibit were taken by some of the city's college students, who are studying design and show the clothes being modeled by the real people who wear them in the course of their everyday lives. Another remarkable highlight of the season is the exhibition known as Toys from the Past, which can be visited in Gallery 9.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 136.62,
+      "endSeconds": 171.96,
+      "text": "This exhibition, appealing to people of all ages, is on tour throughout the country and will be here for ten weeks only. on display, included dolls produced over a century ago with beautiful porcelain faces, and in some cases, real hair. The whole collection covers antique toys such as wooden train sets from many different generations, and offers plenty of fun to children and adults. The gigantic board games laid out on the gallery floor, are among the most popular activities in the exhibition and should not be missed.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 171.96,
+      "endSeconds": 199.32,
+      "text": "A special display of miniature toys brings this exhibition to an end. These small objects are on loan from countries all over the world, some of which measure no more than a few centimetres. There is a tiny car made from matchsticks, a toy aeroplane with the pilot and passengers made out of seashells and some delicate mini houses no higher than four centimetres.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 229.32,
+      "endSeconds": 264.7,
+      "text": "Now, listen and answer questions 16 to 20. The final highlight of the season is the Biscuit Gallery number 15. About two decades ago, this city was renowned for its Biscuits, although today the factory no longer exists. Did you know, for example, that before biscuits were wrapped in paper or cardboard boxes, biscuit tins were fashion items?",
+      "evidence": []
+    },
+    {
+      "startSeconds": 264.7,
+      "endSeconds": 292.48,
+      "text": "The factory manufactured round, square, triangular and hexagonal tins for a whole range of different occasions to celebrate national events, festivals, famous faces, etc. One fascinating exhibition displays people's favourite biscuits. There are sweet biscuits and savoury ones, biscuits filled with jam, and biscuits filled with currants, biscuits with coloured toppings from sugar icing to chocolate sprinkles.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 292.48,
+      "endSeconds": 327.38,
+      "text": "When the factory finally closed, it announced that people's favourite biscuit was not as you might expect a chocolate biscuit or one filled with jam and cream, but a plain savoury one which was eaten with cheese. When you get to the end of the exhibition, there is an entertaining hands-on activity to fill your own biscuit tin. All the biscuits ever produced by the company are piled up on the table, along with various tins. These biscuit replicas are made out of thin pieces of wood, but the weight, colours and shapes highly resemble the original biscuits. Your",
+      "evidence": []
+    },
+    {
+      "startSeconds": 327.38,
+      "endSeconds": 350.5,
+      "text": "Job is to fill the tin with biscuits, and when the lid is taken off, the biscuits are neatly placed as if the job were performed by a machine. It may not be as easy as it If you would like to buy a memento of your visit, there is a museum gift shop, which sells postcards, souvenirs, and handmade pottery next to the information desk on the ground floor.",
+      "evidence": [
+        {
+          "start": 317,
+          "end": 333,
+          "quote": "information desk",
+          "questionIds": [
+            "lt27-q19"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 350.5,
+      "endSeconds": 364.58,
+      "text": "And finally, if you don't want to carry your coats and bags around with you during your visit, please make use of the complimentary lockers provided by the museum. Enjoy your visit.",
+      "evidence": [
+        {
+          "start": 132,
+          "end": 139,
+          "quote": "lockers",
+          "questionIds": [
+            "lt27-q20"
+          ]
+        }
+      ]
+    }
+  ]
+}

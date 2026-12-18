@@ -1,0 +1,119 @@
+{
+  "sectionId": "c15-l1-part2",
+  "title": "Part 2",
+  "audioSha256": "02d6be66d31ed2405b34e2f40623b7c4577177267799c289cd653f777017eee5",
+  "audioUrl": "/audio/cambridge-ielts/15-test-1-part-2.mp3?v=02d6be66d31e",
+  "source": {
+    "label": "IvyGoo Listening recording"
+  },
+  "status": "audio-derived",
+  "turns": [
+    {
+      "startSeconds": 53.28,
+      "endSeconds": 97.8,
+      "text": "Good morning. My name's Erica Matthews and I'm the owner of Matthews Island Holidays, a company set up by my parents. Thank you for coming to this presentation, in which I hope to interest you in what we have to offer. We're a small family run company and we believe in the importance of the personal touch. So we don't aim to compete with other companies on the number of customers. What we do is build on our many years experience, more than almost any other rail holiday company, to ensure we provide perfect holidays in a small number of destinations which we've got to know extremely well.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 97.8,
+      "endSeconds": 142.56,
+      "text": "I'll start with our six day Isle of Man holiday. This is a fascinating island in the Irish Sea, with Wales to the south, England to the east, Scotland to the north and Northern Island to the west. Our holiday starts in Heisham, where your tour manager will meet you, then you'll travel by ferry to the Isle of Man. Some people prefer to fly from Luton instead, and another popular option is to go by train deliver pool and take a ferry from there. You have five nights in the hotel and the price covers five breakfast and dinners and lunch on the three days when there are organised trips. Day four is free",
+      "evidence": []
+    },
+    {
+      "startSeconds": 142.56,
+      "endSeconds": 173.04,
+      "text": "And most people have lunch in a cafe or restaurant in Douglas. The price of a holiday includes the ferry to the Isle of Man, all travel on the island, the hotel and the meals I've mentioned. Incidentally, we try to make booking our holidays as simple and fair as possible. So unlike with many companies, the price is the same whether you book six months in advance or at the last minute and there's no supplement for single rooms in hotels.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 174.08,
+      "endSeconds": 184.88,
+      "text": "If you make a booking then need to change the start date, for example because of illness, you're welcome to change to an alternative date or a different tour for a small administrative fee.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 232.2,
+      "endSeconds": 261.92,
+      "text": "Okay, so what does the holiday consist of? Well, on day 1 you'll arrive in time for a short introduction by your tour manager followed by dinner in the hotel. The dining room looks out at the river, close to where it flows into the harbour, and there's usually plenty of activity going on. On day two, you'll take the coach to the small town of Peel, on the way, calling in at the Tinwald exhibition.",
+      "evidence": [
+        {
+          "start": 192,
+          "end": 197,
+          "quote": "river",
+          "questionIds": [
+            "c15-l1-q15"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 261.92,
+      "endSeconds": 286.92,
+      "text": "The Isle of Man isn't part of the United Kingdom, and it has its own parliament called Tinwald. It's claimed that this is the world's oldest parliament that's still functioning, and it dates back to 979. However, the earliest surviving reference to it is from 1422, so perhaps it isn't quite as old as it claims.",
+      "evidence": [
+        {
+          "start": 260,
+          "end": 264,
+          "quote": "1422",
+          "questionIds": [
+            "c15-l1-q16"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 288.2,
+      "endSeconds": 318.52,
+      "text": "Day 3, we have a trip to the mountain Snafel. This begins with a legally ride along the promenade and Douglas in a horse-drawn tram. Then you board an electric train which takes you to the fishing village of Laxi. From there, it's an 8km ride in the Snafell Mountain Railway to the top. Lunch will be in the cafe, giving you spectacular views of the island.",
+      "evidence": [
+        {
+          "start": 282,
+          "end": 285,
+          "quote": "top",
+          "questionIds": [
+            "c15-l1-q17"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 318.52,
+      "endSeconds": 348.64,
+      "text": "Day 4 is free for you to explore, using the pass which will give you. So you won't have to pay for travel on local transport or for entrance to the island's heritage sites. Oh, you might just want to take it easy and Douglas and perhaps do a little light-shopping. The last full day, day five, is for some people the highlight of the holiday, with a ride on the steam railway from Douglas to Port Eren.",
+      "evidence": [
+        {
+          "start": 44,
+          "end": 48,
+          "quote": "pass",
+          "questionIds": [
+            "c15-l1-q18"
+          ]
+        },
+        {
+          "start": 362,
+          "end": 367,
+          "quote": "steam",
+          "questionIds": [
+            "c15-l1-q19"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 348.64,
+      "endSeconds": 381.0,
+      "text": "After some time to explore, a coach will take you to the headland that overlooks the the Calf of Man, a small island just off the coast. From there you continue to Castle Town, which used to be the capital of the Isle of Man and its medieval castle. And on day six it's back to the ferry or the airport if you flew to the island and time to go home. Now I'd like to tell you a bit more.",
+      "evidence": [
+        {
+          "start": 198,
+          "end": 205,
+          "quote": "capital",
+          "questionIds": [
+            "c15-l1-q20"
+          ]
+        }
+      ]
+    }
+  ]
+}

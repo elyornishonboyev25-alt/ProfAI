@@ -1,0 +1,108 @@
+{
+  "sectionId": "lt18-part3",
+  "title": "JustCoffee assignment",
+  "audioSha256": "4c0b9a0439c23e812ae0b4322cdcf359d19834997244320673b853b650b41c1b",
+  "audioUrl": "/audio/ielts-listening/listening-full-test-18.mp3",
+  "source": {
+    "label": "IvyGoo Listening recording"
+  },
+  "status": "audio-derived",
+  "turns": [
+    {
+      "startSeconds": 980.1,
+      "endSeconds": 1001.66,
+      "text": "Right, Lena, on the whole, your essay on Just Coffee was well researched and made a much better impression on me than your last assignment. Several of you chose to write about Just Coffee, in fact. So I feel I've learned a lot about the company too. Good. But I was a bit disappointed with the grade I was given.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 1001.66,
+      "endSeconds": 1028.4,
+      "text": "Where did I go wrong? Well, it was an interesting choice of company and it gave you a lot to say. But you could have expressed it better in places. It sounded a bit informal at times. Oh dear. But I have to say, you obviously put more time into the planning stage this time. Yes I did. In my last essay, I didn't really think about how the essay should develop, which meant I ended up repeating a lot of details.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 1028.4,
+      "endSeconds": 1050.4,
+      "text": "Well, you can see how helpful planning is now. However, a couple of other points also let you down. Although your profile covered the five main areas we asked you to research, operation, products, shareholders, objectives and mission statement, you should have spent more time on layout, just making sure that it looks professional.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 1050.4,
+      "endSeconds": 1073.16,
+      "text": "Sorry about that. I'm still not 100% confident with the graphic software. Okay. It was also handed in after the deadline. That automatically means you're penalized. However, it was very satisfactory on the whole. Read my notes at the end, but I'd like to run through a few minor points with you too. Fine.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 1073.16,
+      "endSeconds": 1098.8,
+      "text": "So, just coffee. You cover the company's operation well, but I think you could have added more about how the company supports the communities where the coffee is produced. They focus on this a lot in their advertising. You mean in practical terms? Yes. I was thinking specifically of the fact that it offers producers up to sixty percent of the value of the coffee in advance of delivery.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 1098.8,
+      "endSeconds": 1119.04,
+      "text": "Which makes it possible for them to cover startup equipment and employment costs in the field. Precisely. And you mentioned that just coffee pays its growers more than the standard global rate, but you didn't quote any precise figures. It's double, isn't it? I know it's very generous. Triple, in fact.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 1119.04,
+      "endSeconds": 1139.16,
+      "text": "And apparently it pays a premium to growers who produce organic crops too. I didn't know that. Well it's too late to include that now, but you really ought to have done a bit more research on the impact of the company on its local growers. I did mention how some coffee producers in Haiti are producing enough coffee to sell to other markets too.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 1139.16,
+      "endSeconds": 1165.24,
+      "text": "Yes, I remember that. But in Peru, the company suggested that farmers experiment with different kinds of coffee at different altitudes. That's an interesting development, and it would have been good to mention it. I didn't know about that. Can you give me some information about it? Yes, we've got a collection of articles on Just Coffee and a folder here, which I'll give you in a minute.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 1170.16,
+      "endSeconds": 1197.76,
+      "text": "30 on page 7.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 1204.76,
+      "endSeconds": 1225.76,
+      "text": "Now, talking of reference materials. Yes. I think just coffee is a very interesting company. So I'd like you to compile a reference document to add to the department's library file. Oh, okay. What should it include? Well, it would be useful to say something about their range of products. How many are there on the market at the moment?",
+      "evidence": []
+    },
+    {
+      "startSeconds": 1225.76,
+      "endSeconds": 1246.6,
+      "text": "Eight in total. Okay, a quick description of each one. And what about a section on the local profit and how it's used to help the local community? I thought that was interesting. It's a bit of a diversion, but why not? If I remember correctly, it's used to purchase computers, among other things. Yes, that's right.",
+      "evidence": [
+        {
+          "start": 266,
+          "end": 275,
+          "quote": "computers",
+          "questionIds": [
+            "lt18-q29"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 1246.6,
+      "endSeconds": 1270.8,
+      "text": "It's great that the profit is plowed back like that. Lots of customers buy their products for that reason alone. You're right. Okay, and say something about the most important advantage for producers who work with just coffee. Would you say that it's the trading partnership? In all the literature, the term they use is knowledge sharing, so perhaps I should quote that.",
+      "evidence": [
+        {
+          "start": 320,
+          "end": 337,
+          "quote": "knowledge sharing",
+          "questionIds": [
+            "lt18-q30"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 1270.8,
+      "endSeconds": 1288.14,
+      "text": "It's called that because the company doesn't only buy the coffee from the suppliers, it also gives them advice on market conditions and export strategies. Good. I'll give this some more thought and drop a brief for you to work with. There's no rush for this, so don't worry. Okay, thanks.",
+      "evidence": []
+    }
+  ]
+}

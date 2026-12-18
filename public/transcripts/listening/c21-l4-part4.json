@@ -1,0 +1,152 @@
+{
+  "sectionId": "c21-l4-part4",
+  "title": "Part 4",
+  "audioSha256": "2c3077e251447dfa6a8bd8b3b79f9872f41780b7773dfcb77e9164a2f10078bc",
+  "audioUrl": "/audio/cambridge-ielts/21-test-4-part-4.mp3?v=2c3077e25144",
+  "source": {
+    "label": "IvyGoo Listening recording"
+  },
+  "status": "audio-derived",
+  "turns": [
+    {
+      "startSeconds": 72.0,
+      "endSeconds": 99.26,
+      "text": "Today's lecture is about studies that look at how music therapy can be used to help patients who undergo surgery. Now most people undergo a surgical procedure at some point in their lives and more than 51 million operations are performed annually in the USA. But there's no escaping the fact that most patients feel uncomfortable following surgery.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 99.26,
+      "endSeconds": 119.54,
+      "text": "They may have difficulty mobilizing, and even sitting up in bed can feel too much. They may also be negatively affected by having their routine disturbed, you know, like if they can't do the things they normally do, or have to devote a lot of time to appointments, such as physiotherapy to aid their recovery.",
+      "evidence": [
+        {
+          "start": 136,
+          "end": 143,
+          "quote": "routine",
+          "questionIds": [
+            "c21-l4-q31"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 119.54,
+      "endSeconds": 142.54,
+      "text": "Currently, the main strategy for improving recovery is medication to control pain. And this can be administered to patients in the short, medium, or longer term, depending on the extent of their surgery. But music is still not an everyday part of the post-surgical phase, despite a wealth of relevant studies supporting its potential in recovery.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 142.54,
+      "endSeconds": 179.32,
+      "text": "Earlier this year, a research team set out assess all the available evidence so that they could highlight the potential for music in surgical recovery. They identified nearly a hundred trials involving a total of 7,000 patients who were played recorded music as part of their post-operative care. The researchers then looked at what impact the music had on the patients. They discovered that patients who had been played music reported feeling happier and more satisfied in the post-operative phase, and the length of their stay was shorter than for patients who had",
+      "evidence": [
+        {
+          "start": 185,
+          "end": 191,
+          "quote": "trials",
+          "questionIds": [
+            "c21-l4-q32"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 179.32,
+      "endSeconds": 206.8,
+      "text": "Not listened to any music. The researchers also explored the patients' choice of music, and their findings showed that a wide variety of music styles was evident. However, a common factor was that the chosen music had a calming quality. Some of the patients listened to music with headphones, but it was quiet enough not to prevent them from being able to communicate with nurses and other staff.",
+      "evidence": [
+        {
+          "start": 220,
+          "end": 227,
+          "quote": "calming",
+          "questionIds": [
+            "c21-l4-q33"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 206.8,
+      "endSeconds": 236.22,
+      "text": "More often though, the mode of delivery was by what are known as music pillows. These broadcasts sound that is only audible to the person lying on them. The research involved testing music before, during, or after operations, or a combination. Some patients listened to the music just once a day, while others had several episodes day.",
+      "evidence": [
+        {
+          "start": 71,
+          "end": 78,
+          "quote": "pillows",
+          "questionIds": [
+            "c21-l4-q34"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 236.22,
+      "endSeconds": 271.74,
+      "text": "When asked to report their experience of listening to music, surgical patients said that either they had no feelings of anxiety at any point, or those feelings were only slight. Patients who hadn't listened to music, on the other hand, reported higher levels of dissatisfaction. This feedback from all of the patients was then cross-checked against their medical notes, and in every case, those who were given music to listen to didn't need as much medication to ease their pain as those patients who weren't played music.",
+      "evidence": [
+        {
+          "start": 120,
+          "end": 127,
+          "quote": "anxiety",
+          "questionIds": [
+            "c21-l4-q35"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 271.74,
+      "endSeconds": 310.78,
+      "text": "The type of music, patient choice and timing before, during or after the surgery didn't make much difference, and it even worked when patients were played music under general anesthetic, although the positive effects were greater when patients were awake. All the evidence suggests that music has a positive effect on post-operative patients, but it's not entirely clear how or why this is the case. A lot of people listen to music in daily life as a way to relax and forget their problems, but the researchers came to the conclusion that it worked on patients by distraction. I suppose it was something",
+      "evidence": [
+        {
+          "start": 249,
+          "end": 254,
+          "quote": "awake",
+          "questionIds": [
+            "c21-l4-q37"
+          ]
+        },
+        {
+          "start": 564,
+          "end": 575,
+          "quote": "distraction",
+          "questionIds": [
+            "c21-l4-q38"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 310.78,
+      "endSeconds": 335.46,
+      "text": "Familiar and gave them something they could control. The researchers say there is now sufficient research to demonstrate that music should be available to all patients undergoing operations. They say patients should be able to choose what they'd like to listen to, and if they prefer recordings taken from nature can be just as good as music.",
+      "evidence": [
+        {
+          "start": 306,
+          "end": 312,
+          "quote": "nature",
+          "questionIds": [
+            "c21-l4-q39"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 335.46,
+      "endSeconds": 362.78,
+      "text": "Surgical teams may prefer patients to listen to music before the procedure or as soon as they arrive back onto the ward. Clearly, there's more to learn about this area, and the team now plan to focus their next research on the most appropriate volume to play the music at, and I look forward to reading the results of their study. It will be interesting to see that if it's...",
+      "evidence": [
+        {
+          "start": 244,
+          "end": 250,
+          "quote": "volume",
+          "questionIds": [
+            "c21-l4-q40"
+          ]
+        }
+      ]
+    }
+  ]
+}

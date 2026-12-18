@@ -1,0 +1,122 @@
+{
+  "sectionId": "c15-l3-part3",
+  "title": "Part 3",
+  "audioSha256": "1f551b6d729f698fbef5037781d9e25ba1eb838700fd4e77a1671ab064826b5d",
+  "audioUrl": "/audio/cambridge-ielts/15-test-3-part-3.mp3?v=1f551b6d729f",
+  "source": {
+    "label": "IvyGoo Listening recording"
+  },
+  "status": "audio-derived",
+  "turns": [
+    {
+      "startSeconds": 50.36,
+      "endSeconds": 76.04,
+      "text": "Tom, can I ask you for some advice please? Yes, of course. If you think I can help, what's it about? It's my first media studies assignment and I'm not sure how to go about it. You must have done it last year. Is that the one comparing the coverage of a particular story in a range of newspapers? That's right.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 76.04,
+      "endSeconds": 98.46,
+      "text": "Oh yes. I really enjoyed writing it. So what sort of things do I need to compare? Well, there are several things. For example, there's the question of which page of the newspaper the item appears on. You mean, because there's a big difference between having it on the front page and the bottom of page 10, for instance.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 98.46,
+      "endSeconds": 122.82,
+      "text": "Exactly. And that shows how important the editor thinks the story is. Then there's the size. How many column inches the story is given. How many columns it spreads over. And I suppose that includes the headline. It certainly does. It's all part of attracting the reader's attention. What about graphics?",
+      "evidence": [
+        {
+          "start": 87,
+          "end": 91,
+          "quote": "size",
+          "questionIds": [
+            "c15-l3-q22"
+          ]
+        },
+        {
+          "start": 294,
+          "end": 302,
+          "quote": "graphics",
+          "questionIds": [
+            "c15-l3-q23"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 122.82,
+      "endSeconds": 143.62,
+      "text": "Whether there's anything visual in addition to the text? Yes, you need to consider those too. Because they can have a big effect on the reader's understanding of the story. Sometimes a bigger effect than the text itself. Then you'll need to look at how the item is put together. What structure is it given?",
+      "evidence": [
+        {
+          "start": 284,
+          "end": 293,
+          "quote": "structure",
+          "questionIds": [
+            "c15-l3-q24"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 143.62,
+      "endSeconds": 171.7,
+      "text": "In mind that not many people read beyond the first paragraph. So what has the journalist put at the beginning? And if say there are conflicting opinions about something, does one appear near the end where people probably won't read it? And newspapers sometimes give wrong or misleading information, don't they? Either deliberately or by accident. Should I be looking at that too?",
+      "evidence": []
+    },
+    {
+      "startSeconds": 171.7,
+      "endSeconds": 202.9,
+      "text": "Yes, if you can. Compare what's in different versions. And as far as possible, try and work out what's true and what isn't. And that relates to a very important point. What's the writer's purpose? Or at least the most important one, if they have several. It may They seem to be to inform the public, but often it's that they want to create fear or controversy or to make somebody look ridiculous.",
+      "evidence": [
+        {
+          "start": 188,
+          "end": 195,
+          "quote": "purpose",
+          "questionIds": [
+            "c15-l3-q25"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 202.9,
+      "endSeconds": 235.66,
+      "text": "Gosh, I see what you mean. And I suppose the writer may make assumptions about the reader. That's right. About their knowledge of the subject, their attitudes and a level of education, which means writing so that the readers understand without feeling patronised. All of that will make a difference to how the story is presented.",
+      "evidence": [
+        {
+          "start": 61,
+          "end": 72,
+          "quote": "assumptions",
+          "questionIds": [
+            "c15-l3-q26"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 260.22,
+      "endSeconds": 296.02,
+      "text": "Does it matter what type of story I write about? No. National or international politics. The arts. Anything. As long as it's covered in two or three newspapers. Though of course it'll be easier and more fun if it's something you're interested in and know something about. And on that basis, a national news item would be worth analysing and quite keen on politics, so I'll try and find a suitable topic. What did you choose for your analysis, Tom?",
+      "evidence": []
+    },
+    {
+      "startSeconds": 296.02,
+      "endSeconds": 341.26,
+      "text": "I was interested in how newspapers expressed their opinions explicitly. So I wanted to compare editorials in different papers. But when I started looking, I couldn't find two on the same topic that I felt like analysing. In that case, I weren't even bothered to look. So in the end, I chose a human interest story, a terribly emotional story about a young girl who was very ill, and lots of other people. Mostly strangers raised money so she could go abroad for treatment. Actually, I was surprised. Some papers just wrote about how wonderful everyone was, but others considered the broader picture. Like, why treatment",
+      "evidence": []
+    },
+    {
+      "startSeconds": 341.26,
+      "endSeconds": 365.94,
+      "text": "Wasn't available here. Hmm. I usually find stories like that raise quite strong feelings in me. I'll avoid that. Perhaps I'll choose an arts topic, like different reviews of a film or something about funding for the arts. I'll think about that. Yes, that might be interesting. Okay, well, thanks a lot for your help, Tom. It's been really useful.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 365.94,
+      "endSeconds": 368.74,
+      "text": "You're welcome. Good luck with the assignment, Hazel.",
+      "evidence": []
+    }
+  ]
+}

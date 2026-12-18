@@ -1,0 +1,128 @@
+{
+  "sectionId": "c18-l1-part1",
+  "title": "Part 1",
+  "audioSha256": "c97e1b3aec47a05b54da77db01941e3b5064fbf4480d905c0a625310e1c92056",
+  "audioUrl": "/audio/cambridge-ielts/18-test-1-part-1.mp3?v=c97e1b3aec47",
+  "source": {
+    "label": "IvyGoo Listening recording"
+  },
+  "status": "audio-derived",
+  "turns": [
+    {
+      "startSeconds": 87.8,
+      "endSeconds": 121.56,
+      "text": "Excuse me. Would you mind if I asked you some questions? We're doing a survey on transport. Yes, that's okay. First of all, can I take your name? Yes, it's Sadie Jones. Thanks very much. And could I have your date of birth? Just a year will do actually. Is that alright? Yes, that's fine. It's 1991. So, next, your postcode please?",
+      "evidence": []
+    },
+    {
+      "startSeconds": 121.56,
+      "endSeconds": 152.56,
+      "text": "It's D-W-30. 7-Y-Z. Great, thanks. Is that in Wells? No, it's actually in Harbourn. Wells isn't far from there though. I really like that area. My grandmother lived there when I was a kid. Yes, it is nice. Right, so now I want to ask you some questions about how you travelled here today. Did you use public transport?",
+      "evidence": []
+    },
+    {
+      "startSeconds": 152.56,
+      "endSeconds": 180.72,
+      "text": "Yes, I came by bus. Ok, and that was today. It's the 24th of April, isn't it? Isn't it the 25th? Er, no, actually you're right. And what was the reason for your trip today? I can see you've got some shopping with you. Yes, I did some shopping. But the main reason I came here was to go to the dentist.",
+      "evidence": [
+        {
+          "start": 293,
+          "end": 300,
+          "quote": "dentist",
+          "questionIds": [
+            "c18-l1-q3"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 180.72,
+      "endSeconds": 207.24,
+      "text": "That's not much fun. Hope it was nothing serious. No, it was just a checkup. It's fine. Good. Do you normally travel by bus into the city centre? Yes, I stopped driving in ages ago because parking was so difficult to find. And it costs so much. I see. The bus is much more convenient too. It only takes about 30 minutes.",
+      "evidence": [
+        {
+          "start": 189,
+          "end": 196,
+          "quote": "parking",
+          "questionIds": [
+            "c18-l1-q4"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 207.24,
+      "endSeconds": 221.24,
+      "text": "That's good. So where did you start your journey? At the bus stop on Clack's B Street. Is that C-L-A-X-B-Y? That's right.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 260.24,
+      "endSeconds": 285.2,
+      "text": "And how satisfied with the service are you? Do you have any complaints? Well, as I said, it's very convenient and quick when it's on time, but this morning it was late. Only about ten minutes, but still. Yes, I understand that's annoying. And what about the timetable? Do you have any comments about that?",
+      "evidence": [
+        {
+          "start": 163,
+          "end": 167,
+          "quote": "late",
+          "questionIds": [
+            "c18-l1-q6"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 285.2,
+      "endSeconds": 316.48,
+      "text": "Hmm, I suppose I mainly use the bus during the day, but any time I've been in town in the evening, for dinner or at the cinema, I've noticed you have to wait a long time for a bus. There aren't that many. Ok, thanks. So now I'd like to ask you about your car use. Well, I have got a car, but I don't use it that often, mainly just to go to the supermarket.",
+      "evidence": [
+        {
+          "start": 90,
+          "end": 97,
+          "quote": "evening",
+          "questionIds": [
+            "c18-l1-q7"
+          ]
+        },
+        {
+          "start": 344,
+          "end": 355,
+          "quote": "supermarket",
+          "questionIds": [
+            "c18-l1-q8"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 316.48,
+      "endSeconds": 343.32,
+      "text": "But that's about it, really. My husband uses it at the weekends to go to the golf club. And what about a bicycle? I don't actually have one at the moment. What about the city bikes you can rent? Do you ever use those? No, I'm not keen on cycling there because of all the pollution. But I would like to get a bike. It would be good to use it to get to work.",
+      "evidence": [
+        {
+          "start": 271,
+          "end": 280,
+          "quote": "pollution",
+          "questionIds": [
+            "c18-l1-q9"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 343.32,
+      "endSeconds": 364.88,
+      "text": "So why haven't you got one now? Well, I live in a flat on the second floor and it doesn't have any storage. So we'd have to leave it in the hall outside the flat. I see. Okay, well I think that's all we need for me today.",
+      "evidence": [
+        {
+          "start": 99,
+          "end": 106,
+          "quote": "storage",
+          "questionIds": [
+            "c18-l1-q10"
+          ]
+        }
+      ]
+    }
+  ]
+}

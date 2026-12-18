@@ -1,0 +1,164 @@
+{
+  "sectionId": "c20-l4-part1",
+  "title": "Part 1",
+  "audioSha256": "da967d49985c292856fd0e94ee6b2062955afd70ca1846e74c8a64465d5e3e00",
+  "audioUrl": "/audio/cambridge-ielts/20-test-4-part-1.m4a?v=da967d49985c",
+  "source": {
+    "label": "IvyGoo Listening recording"
+  },
+  "status": "audio-derived",
+  "turns": [
+    {
+      "startSeconds": 102.56,
+      "endSeconds": 125.04,
+      "text": "Sandra, I seem to remember you had some family visitors staying with you recently. Yeah, that's right. My brother and his family were here a couple of months ago. Okay, good. Well, I wanted to ask your advice. I've got my cousin and her family visiting next month and, as I don't have kids, I've no idea where to take them.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 125.04,
+      "endSeconds": 147.88,
+      "text": "Right. What about accommodation? Are they going to stay with you in your flat? No, thankfully. There wouldn't be room. My cousin wants me to recommend a hotel. Do you know anywhere? Yes, I do actually. I always recommend people stay at the King's Hotel. Where's that near? It's about five minutes walk from Murray station, so nice and central.",
+      "evidence": [
+        {
+          "start": 240,
+          "end": 246,
+          "quote": "King's",
+          "questionIds": [
+            "c20-l4-q1"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 147.88,
+      "endSeconds": 171.56,
+      "text": "It's actually on George Street. Oh, yes I know. I think they're on quite a tight budget. So how much roughly is it to stay there? If you book a family room, it's about 125 pounds per night. My brother paid for two double rooms in the end, and I think that was around 95 pounds for each room. Oh, that's not too bad.",
+      "evidence": [
+        {
+          "start": 168,
+          "end": 171,
+          "quote": "125",
+          "questionIds": [
+            "c20-l4-q2"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 171.56,
+      "endSeconds": 193.48,
+      "text": "So how old are your cousins kids? 12 and 9. So I want to organise some trips while they're here. I was thinking of doing a bus tour of the city centre, as none of them have been here before. Those bus tours are quite expensive. I think it's better to do a walking tour. It gives you a much better feel for the city.",
+      "evidence": [
+        {
+          "start": 256,
+          "end": 263,
+          "quote": "walking",
+          "questionIds": [
+            "c20-l4-q3"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 193.48,
+      "endSeconds": 213.08,
+      "text": "There's one that starts from Colton Square. It takes a couple of hours and doesn't cost that much. Sounds good. I'll look that up. Thanks. If the weather's nice, one thing you could do is visit the old fort. You could get there by boat. The whole trip takes half a day. That's a really good idea. I'd like to do that myself.",
+      "evidence": [
+        {
+          "start": 231,
+          "end": 235,
+          "quote": "boat",
+          "questionIds": [
+            "c20-l4-q4"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 213.08,
+      "endSeconds": 234.08,
+      "text": "And if the weather's bad, I was thinking they could go to the science museum. But maybe they could do that when I'm at work. Yeah, don't forget, it's closed on Mondays. They're here from Saturday for four nights. So Tuesday would be best, I think. Hmm, and it won't be so crowded then. Saturday's are terrible.",
+      "evidence": [
+        {
+          "start": 216,
+          "end": 223,
+          "quote": "Tuesday",
+          "questionIds": [
+            "c20-l4-q5"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 234.08,
+      "endSeconds": 252.0,
+      "text": "I took my kids to the exhibition on old computers there, and it was far too crowded. I wanted to go back, but it's finished now. That's a shame. My cousin's kids would have enjoyed that. There's another one starting soon on space, which looks really good too. OK, well, I'll mention that to my cousin.",
+      "evidence": [
+        {
+          "start": 224,
+          "end": 229,
+          "quote": "space",
+          "questionIds": [
+            "c20-l4-q6"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 287.92,
+      "endSeconds": 310.92,
+      "text": "Have you thought about where to take them to eat? Well, I really like all the food stalls at Clackton Market. My cousin's vegetarian, I know it's one of the best places for that kind of food. Definitely, and there'll be loads of choice for the kids too. You need to get there quite early though, but the weekend most of the stores stop serving lunch at 2.30.",
+      "evidence": [
+        {
+          "start": 122,
+          "end": 132,
+          "quote": "vegetarian",
+          "questionIds": [
+            "c20-l4-q7"
+          ]
+        },
+        {
+          "start": 353,
+          "end": 357,
+          "quote": "2.30",
+          "questionIds": [
+            "c20-l4-q8"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 310.92,
+      "endSeconds": 333.2,
+      "text": "Good point. It's all going to need careful planning. My cousin said she'd love to take the kids to a show at the theatre, but tickets are so expensive. I know. But you can get some good deals if you book online with bargaintickets.com for the following day. On some seats there's a 75% discount. Really?",
+      "evidence": []
+    },
+    {
+      "startSeconds": 333.2,
+      "endSeconds": 357.92,
+      "text": "I must try and get some. Yeah. There are lots of things you can do for free as well. No need to spend a fortune. Like what? They're coming next month, right? Well, check and see if it's the same weekend as the Roots Music Festival in Blakewell Gardens. R-O-O-T-S. Yeah, check it out online. It's always a family-friendly event and there's no entry charge.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 357.92,
+      "endSeconds": 377.32,
+      "text": "That sounds perfect. And if you're in Blakewell Gardens, climb Telegraph Hill. You'll be able to look right down on the port. Everyone's always really impressed because it's so huge. Oh yeah, I've been meaning to do that for ages. I've heard the views amazing. Yeah, it's really worth the effort. Hmm.",
+      "evidence": [
+        {
+          "start": 120,
+          "end": 124,
+          "quote": "port",
+          "questionIds": [
+            "c20-l4-q10"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 377.32,
+      "endSeconds": 380.72,
+      "text": "Well, that's given me loads of ideas. Thanks so much.",
+      "evidence": []
+    }
+  ]
+}

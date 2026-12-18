@@ -1,0 +1,161 @@
+{
+  "sectionId": "c12-l3-part1",
+  "title": "Part 1",
+  "audioSha256": "0c00318f314d80f20ea466824d2883b91241f3e86b10c00eb8c416132e3e612d",
+  "audioUrl": "/audio/cambridge-ielts/12-test-3-part-1.mp3?v=0c00318f314d",
+  "source": {
+    "label": "IvyGoo Listening recording"
+  },
+  "status": "audio-derived",
+  "turns": [
+    {
+      "startSeconds": 168.12,
+      "endSeconds": 194.12,
+      "text": "Hello? Hi, Susie. It's Paul here. How are you? Enjoying your new job? You're working at the library, aren't you? Yes. I started when the library reopened a month ago. It's great. Actually, Carol and I have been meaning to join for a while. Oh, you should! It doesn't cost anything, and the new library has all sorts of facilities.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 194.12,
+      "endSeconds": 215.12,
+      "text": "It's not just a place where you borrow books. For instance, there's an area with comfortable seats where you can sit and read the magazines they have there. Some people spend the whole morning there. Hmm. Wish I had that amount of time to spend. Yes, you must be pretty busy at present, with the children and everything.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 215.12,
+      "endSeconds": 241.12,
+      "text": "We are, yes. But we're hoping to get away this summer. We're thinking of going to Greece. Well, we've got a much larger section of the library devoted to travel books now, so you should come and have a look. I can't remember if there's anything specifically on Greece, but I should think so. Okay. Now Carol's organising a project for the history class she teaches at school.",
+      "evidence": [
+        {
+          "start": 154,
+          "end": 160,
+          "quote": "travel",
+          "questionIds": [
+            "c12-l3-q1"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 241.12,
+      "endSeconds": 268.12,
+      "text": "It's about life in the town a hundred years ago. Do you have anything that might be useful? Yes. Actually, we've now got a new section with materials on the history of the town and surrounding region. Right. I'll tell her. You can't always find that sort of thing on the internet. Now, in the old library there used to be a separate room with reference books.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 268.12,
+      "endSeconds": 302.42,
+      "text": "It was a really nice quiet room. Yes, we've put those books in the main part of the library now, but we do have a room called the community room. It can be hired out for meetings, but at other times people can use it to study. I might use that. It's hard to find anywhere quiet at home sometimes. I can't remember how old your son and daughter are. We've introduced a special section of fiction written specially for teenagers. But they might be a bit young for that.",
+      "evidence": [
+        {
+          "start": 220,
+          "end": 225,
+          "quote": "study",
+          "questionIds": [
+            "c12-l3-q3"
+          ]
+        },
+        {
+          "start": 417,
+          "end": 426,
+          "quote": "teenagers",
+          "questionIds": [
+            "c12-l3-q4"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 302.42,
+      "endSeconds": 305.82,
+      "text": "Yes, they would be.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 311.1,
+      "endSeconds": 312.38,
+      "text": "Five to ten.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 350.42,
+      "endSeconds": 375.02,
+      "text": "Well, we do have lots of activities for younger children. Yes. For example, we have a science club. At the next meeting, they're going to be doing experiments with stuff that everyone has in the kitchen, sugar and flour and so on. They might be interested, yes. And we have a competition for children called reading challenge.",
+      "evidence": [
+        {
+          "start": 195,
+          "end": 202,
+          "quote": "kitchen",
+          "questionIds": [
+            "c12-l3-q5"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 375.02,
+      "endSeconds": 401.82,
+      "text": "That doesn't begin until after the end of term. They have to read six books and they get a certificate if they manage it. So that gives them something to do while they're on holiday instead of getting bored. That's the idea. And their special activities for adults too. On Friday we have a local author called Tanya Streep, who's going to be talking about her new novel.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 401.82,
+      "endSeconds": 428.62,
+      "text": "It's called Catch the Mouse. And she based the story on a crime that actually took place here years ago. Right. We're not free on Friday, but I'll look out for the book. Now this probably isn't for you, but we do have IT support available for members. We get quite a few older people coming along who are wanting to get up to speed with computer technology.",
+      "evidence": [
+        {
+          "start": 58,
+          "end": 63,
+          "quote": "crime",
+          "questionIds": [
+            "c12-l3-q6"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 428.62,
+      "endSeconds": 456.46,
+      "text": "It's on Tuesday mornings. They don't need to make an appointment or anything. They just turn up. Well, my mother might be interested. I'll let her know. OK. And there's another service which you wouldn't expect from a library, which is a free medical checkup. The hospital arranges for someone to come along and measure the level of sugar in your blood and they check cholesterol levels at the same time.",
+      "evidence": [
+        {
+          "start": 53,
+          "end": 64,
+          "quote": "appointment",
+          "questionIds": [
+            "c12-l3-q7"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 456.46,
+      "endSeconds": 481.74,
+      "text": "Really? Yes. But that's only for the over 60s, so you wouldn't qualify. Okay, well, I'll tell my mother. She might be interested. What other information? Well, we do have a little shop with things like wall charts and greetings cards, and also stamps so you can post the cards straight away, which is really useful.",
+      "evidence": [
+        {
+          "start": 244,
+          "end": 250,
+          "quote": "stamps",
+          "questionIds": [
+            "c12-l3-q9"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 481.74,
+      "endSeconds": 498.84,
+      "text": "Yeah, well, I'll bring the children round at the weekend and we'll join. Oh, one more thing. I'll be bringing the car. Is there parking available? Yes, and it's free in the evening and at weekends. Perfect. Well, thanks, Susie. See you soon.",
+      "evidence": [
+        {
+          "start": 128,
+          "end": 135,
+          "quote": "parking",
+          "questionIds": [
+            "c12-l3-q10"
+          ]
+        }
+      ]
+    }
+  ]
+}

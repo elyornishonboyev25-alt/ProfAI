@@ -1,0 +1,142 @@
+{
+  "sectionId": "c19-l1-part4",
+  "title": "Part 4",
+  "audioSha256": "2955e035d61f397e65dbde97a2f94cccff73f54a13a9211eedd2140dd46540c7",
+  "audioUrl": "/audio/cambridge-ielts/19-test-1-part-4.mp3?v=2955e035d61f",
+  "source": {
+    "label": "IvyGoo Listening recording"
+  },
+  "status": "audio-derived",
+  "turns": [
+    {
+      "startSeconds": 88.52,
+      "endSeconds": 123.58,
+      "text": "For my presentation today, I'm going to talk about the KG Fields in the north west of Ireland, one of the largest, Neolithic sites in the world. I recently visited this site and observed the work that is currently being done by a team of archaeologists there. The site was first discovered in the 1930s by a local teacher, Patrick Corfield. He He noticed that when local people were digging in the bog, they were constantly hitting against what seemed to be rows of stones.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 123.58,
+      "endSeconds": 151.26,
+      "text": "He realized that these must be walls, and that there must be thousands of years old for them to predate the bog which subsequently grew over them. He wrote to the National Museum in Dublin to ask them to investigate, but no one took him seriously. It wasn't until forty years later when Patrick Colfield's son, Seamus, who would become an archaeologist by then, began to explore further.",
+      "evidence": [
+        {
+          "start": 31,
+          "end": 36,
+          "quote": "walls",
+          "questionIds": [
+            "c19-l1-q31"
+          ]
+        },
+        {
+          "start": 306,
+          "end": 309,
+          "quote": "son",
+          "questionIds": [
+            "c19-l1-q32"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 151.26,
+      "endSeconds": 186.38,
+      "text": "He inserted iron probes into the bog to map the formation of the stones, a traditional method which local people had always used for finding fuel buried in the bog for thousands of years. Endating later proved that the site was over 5,000 years old and was the largest Neolithic site in Ireland. Thanks to the bog which covers the area, the remains of the settlement at Keiji Fields, which is over 5,000 years old, are extremely well preserved.",
+      "evidence": [
+        {
+          "start": 141,
+          "end": 145,
+          "quote": "fuel",
+          "questionIds": [
+            "c19-l1-q33"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 186.38,
+      "endSeconds": 224.34,
+      "text": "A bog is 90% water, its soil so saturated that when the grasses and heathers that grow on its surface die, they don't fully decay but accumulate in the layers. Objects remain so well preserved in these conditions because of the acidity of the peat and the deficiency of oxygen. At least 175 days of rain a year are required for this to happen. This part of Ireland gets an average of 225 days.",
+      "evidence": [
+        {
+          "start": 270,
+          "end": 276,
+          "quote": "oxygen",
+          "questionIds": [
+            "c19-l1-q34"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 224.34,
+      "endSeconds": 246.66,
+      "text": "The Neolithic farmers at KG would have enjoyed several centuries of relative peace and stability. Neolithic farmers generally lived in larger communities than their predecessors, with a number of houses built around a community building. As they lived in permanent settlements, Neolithic farmers were able to build bigger houses.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 246.66,
+      "endSeconds": 269.58,
+      "text": "These weren't round, as people often assume, but rectangular, with a small hole in the roof that allowed smoke to escape. This is one of many innovations and indicates that the Neolithic farmers were the first people to cook indoors. Another new technology that Neolithic settlers brought to Ireland was pottery.",
+      "evidence": [
+        {
+          "start": 49,
+          "end": 60,
+          "quote": "rectangular",
+          "questionIds": [
+            "c19-l1-q35"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 269.58,
+      "endSeconds": 294.1,
+      "text": "The fragments of Neolithic pots have been found in KG and elsewhere in Ireland. The pots were used for many things, as well as for storing food. Pots were filled with a small amount of fat, and when this was set alight they served as lamps. It's thought that the KG fields were mainly used as paddocks for animals to graze in.",
+      "evidence": [
+        {
+          "start": 234,
+          "end": 239,
+          "quote": "lamps",
+          "questionIds": [
+            "c19-l1-q36"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 294.1,
+      "endSeconds": 326.54,
+      "text": "Evidence from the KG fields suggests that each plot of land was of a suitable size to sustain an extended family. They may have used a system of rotational grazing in order to prevent overgrazing and to allow for plant recovery and regrowth. This must have been a year-round activity as no structures have been found which would have been used to shelter animals in the winter. However, archaeologists believe that this way of life at KG ceased abruptly.",
+      "evidence": [
+        {
+          "start": 106,
+          "end": 112,
+          "quote": "family",
+          "questionIds": [
+            "c19-l1-q37"
+          ]
+        },
+        {
+          "start": 370,
+          "end": 376,
+          "quote": "winter",
+          "questionIds": [
+            "c19-l1-q38"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 326.54,
+      "endSeconds": 348.98,
+      "text": "Why was this? Well, several factors may have contributed to the changing circumstances. The soil would have become less productive and led to the abandonment of farming. The crop rotation system was partly responsible for this as it would have been very intensive and was not sustainable. But there were also climatic pressures too.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 348.98,
+      "endSeconds": 371.78,
+      "text": "The farmers at Keiji would have enjoyed a relatively dry period, but this began to change and the conditions became wetter as there was a lot more rain. It was these conditions that encouraged the bog to form over the area which survives today. So now I'd like to show you some...",
+      "evidence": []
+    }
+  ]
+}

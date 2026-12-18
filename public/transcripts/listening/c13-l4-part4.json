@@ -1,0 +1,160 @@
+{
+  "sectionId": "c13-l4-part4",
+  "title": "Part 4",
+  "audioSha256": "0b27b357e7fda9ddb388f9457e536a1a8c34f4bc48667410f52bbba5b3cbf642",
+  "audioUrl": "/audio/cambridge-ielts/13-test-4-part-4.mp3?v=0b27b357e7fd",
+  "source": {
+    "label": "IvyGoo Listening recording"
+  },
+  "status": "audio-derived",
+  "turns": [
+    {
+      "startSeconds": 72.36,
+      "endSeconds": 104.62,
+      "text": "In my presentation I am going to talk about coffee and its importance both in economic and social terms. We think it was first drunk in the Arab world but there is hardly any documentary evidence of it before the 1500s, although of course that doesn't mean that people didn't know about it before then. However, there is evidence that coffee was originally gathered from bushes growing wild in Ethiopia in the northeast of Africa.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 104.62,
+      "endSeconds": 153.7,
+      "text": "In the early 16th century it was being bought by traders, and gradually its use as a drink spread throughout the Middle East. It is also known that in 1522 in the Turkish city of Constantinople which was the centre of the Ottoman Empire, the court physician approved its use as a medicine. By the mid-1500s coffee bushes were being cultivated in the Yemen and for the next hundred years this region produced most of the coffee drunk in Africa and the Arab world. What's particularly interesting about coffee is its effect on social life. It was rarely drunk at home, but instead people went to coffee houses to drink",
+      "evidence": []
+    },
+    {
+      "startSeconds": 153.7,
+      "endSeconds": 202.1,
+      "text": "It. These people, usually men, would meet to drink coffee and chat about issues of the day. But at the time, this chance to share ideas and opinions was seen as something that was potentially dangerous. And in 1623 the ruler of Constantinople demanded the destruction of all the coffee houses in the city, although after his death many new ones opened and coffee consumption continued. In the 17th century coffee drinking spread to Europe and here too coffee shops became places where ordinary people, nearly always men could meet to exchange ideas. Because of this, some people said that these",
+      "evidence": [
+        {
+          "start": 256,
+          "end": 267,
+          "quote": "destruction",
+          "questionIds": [
+            "c13-l4-q31"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 202.1,
+      "endSeconds": 224.38,
+      "text": "Places performed a similar function to universities. The opportunity they provided for people to meet together outside their own homes and to discuss the topics of the day had an enormous impact on social life and many social movements and political developments had their origins in coffee house discussions.",
+      "evidence": [
+        {
+          "start": 39,
+          "end": 51,
+          "quote": "universities",
+          "questionIds": [
+            "c13-l4-q32"
+          ]
+        },
+        {
+          "start": 240,
+          "end": 249,
+          "quote": "political",
+          "questionIds": [
+            "c13-l4-q33"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 229.66,
+      "endSeconds": 266.08,
+      "text": "In the late 1600s, the Yemeni monopoly on coffee production broke down, and coffee production started to spread around the world, helped by European colonisation. Europeans set up coffee plantations in Indonesia and the Caribbean, and production of coffee in the colonies skyrocketed. Different types of coffee were produced in different areas and it's interesting that the names given to these different types like mocha or Java coffee were often taken from the port they were shipped to Europe from.",
+      "evidence": [
+        {
+          "start": 463,
+          "end": 467,
+          "quote": "port",
+          "questionIds": [
+            "c13-l4-q34"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 266.08,
+      "endSeconds": 298.38,
+      "text": "But if you look at the labour system in the different colonies there were some significant differences. In Brazil and the various Caribbean colonies coffee was grown in huge plantations and the workers there were almost all slaves. But this wasn't the same in all colonies. For example in Java, which had been colonized by the Dutch, the peasants grew coffee and passed a proportion of this on to the Dutch, so it was used as a means of taxation.",
+      "evidence": [
+        {
+          "start": 224,
+          "end": 230,
+          "quote": "slaves",
+          "questionIds": [
+            "c13-l4-q35"
+          ]
+        },
+        {
+          "start": 437,
+          "end": 445,
+          "quote": "taxation",
+          "questionIds": [
+            "c13-l4-q36"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 298.38,
+      "endSeconds": 322.66,
+      "text": "But whatever system was used, under the European powers of the 18th century, coffee production was very closely linked to colonisation. Coffee was grown in every increasing quantities to satisfy the growing demand from Europe and it became nearly as important as sugar production which was grown under very similar conditions.",
+      "evidence": [
+        {
+          "start": 263,
+          "end": 268,
+          "quote": "sugar",
+          "questionIds": [
+            "c13-l4-q37"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 322.66,
+      "endSeconds": 367.74,
+      "text": "However, coffee prices were not yet low enough for people to drink it regularly at home so most coffee consumption still took place in public coffee houses and it's still remained something of a luxury item. In Britain, however, a new drink was introduced from China and started to become popular, gradually taking over from coffee, although at first it was so expensive that only the upper classes could afford it. This was tea, and by the late 1700s it was being widely drunk. However, when the USA gained independence from Britain in 1776, they identified this drink with Britain and coffee remained the",
+      "evidence": [
+        {
+          "start": 425,
+          "end": 428,
+          "quote": "tea",
+          "questionIds": [
+            "c13-l4-q38"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 367.74,
+      "endSeconds": 408.82,
+      "text": "Preferred drink in the USA as it still is today. So by the early 19th century, coffee was already being widely produced and consumed. But during this century production boomed and coffee prices started to fall. This was partly because new types of transportation had been developed which were cheaper and more efficient. So now working people could afford to buy coffee. It wasn't just a drink for the middle classes. And this was at a time when large parts of Europe were starting to work in industries. And sometimes this meant their work didn't stop when it got",
+      "evidence": [
+        {
+          "start": 248,
+          "end": 262,
+          "quote": "transportation",
+          "questionIds": [
+            "c13-l4-q39"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 408.82,
+      "endSeconds": 428.52,
+      "text": "Dark. They might have to continue throughout the night. So the use of coffee as a stimulant became important. It wasn't just a drink people drank in the morning for breakfast. There were also changes in cultivation.",
+      "evidence": [
+        {
+          "start": 49,
+          "end": 54,
+          "quote": "night",
+          "questionIds": [
+            "c13-l4-q40"
+          ]
+        }
+      ]
+    }
+  ]
+}

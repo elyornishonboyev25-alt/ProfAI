@@ -10442,6 +10442,18 @@
     "uz": "Belgilangan parchalar to‘g‘ri javoblarni asoslaydi.",
     "ru": "Выделенные фрагменты обосновывают правильные ответы."
   },
+  "Transcribed from the recording. Select a timestamp to listen from there.": {
+    "uz": "Matn audiodan avtomatik olindi. O‘sha joydan tinglash uchun vaqtga bosing.",
+    "ru": "Текст автоматически получен из записи. Нажмите на отметку времени, чтобы прослушать этот фрагмент."
+  },
+  "Play from {{value1}}": {
+    "uz": "{{value1}} dan tinglash",
+    "ru": "Воспроизвести с {{value1}}"
+  },
+  "The source recording cuts off during this part. This transcript covers the available audio.": {
+    "uz": "Asl audio ushbu qismda uzilib qolgan. Transkript mavjud audio parchasini qamrab oladi.",
+    "ru": "Исходная запись обрывается в этой части. Транскрипт охватывает доступный отрывок."
+  },
   "Loading transcript…": {
     "uz": "Transkript yuklanmoqda…",
     "ru": "Загрузка транскрипта…"

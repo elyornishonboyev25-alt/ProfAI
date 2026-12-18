@@ -1,0 +1,136 @@
+{
+  "sectionId": "c13-l1-part1",
+  "title": "Part 1",
+  "audioSha256": "5c931d71026f8eb24fd4058a252e6098bef3e65e8df5e739716d6d9319d2a109",
+  "audioUrl": "/audio/cambridge-ielts/13-test-1-part-1.mp3?v=5c931d71026f",
+  "source": {
+    "label": "IvyGoo Listening recording"
+  },
+  "status": "audio-derived",
+  "turns": [
+    {
+      "startSeconds": 177.98,
+      "endSeconds": 200.98,
+      "text": "Hello, tourist information centre. Mike speaking. How can I help you? Oh, hi. I wanted to find out about cookery classes. I believe there are some one day classes for tourists. Well they're open to everyone, but tourists are always welcome. Okay, let me give you some details of what's available. There are several classes.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 200.98,
+      "endSeconds": 220.86,
+      "text": "One very popular one is at the Food Studio. Okay. They focus on seasonal products and as well as teaching you how to cook them, they also show you how to choose them. Right, that sounds good. How big are the classes? I'm not sure exactly, but they'll be quite small. And could I get a private lesson there?",
+      "evidence": [
+        {
+          "start": 154,
+          "end": 160,
+          "quote": "choose",
+          "questionIds": [
+            "c13-l1-q1"
+          ]
+        },
+        {
+          "start": 285,
+          "end": 292,
+          "quote": "private",
+          "questionIds": [
+            "c13-l1-q2"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 220.86,
+      "endSeconds": 239.86,
+      "text": "I think so. Let me check. Yes, they do offer those. Though in fact most of the people who attend the classes find it's a nice way of getting to know one another. I suppose it must be, yes. And this company has a special deal for clients where they offer a discount of 20% if you return for a further class.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 239.86,
+      "endSeconds": 259.86,
+      "text": "Okay, but you said there were several classes. That's right. Another one you might be interested in is Bond's cookery school. They're quite new. They just opened six months ago, but I've heard good things about them. They concentrate on teaching you to prepare healthy food. And they have quite a lot of specialist staff.",
+      "evidence": [
+        {
+          "start": 261,
+          "end": 268,
+          "quote": "healthy",
+          "questionIds": [
+            "c13-l1-q4"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 259.86,
+      "endSeconds": 295.86,
+      "text": "So is that food for people on a diet and things like that? I don't know if I'd be interested in that. Well, I don't think they particularly focus on low-calorie diets or weight loss. It's more to do with recipes that look at specific needs, including ingredients that will help build up your bones and make them stronger that sort of thing. I say well I might be interested I'm not sure. Do they have a website I could check? Yes just key in the name of the school it'll come up and if you want to know more about them every Thursday evening they",
+      "evidence": [
+        {
+          "start": 292,
+          "end": 297,
+          "quote": "bones",
+          "questionIds": [
+            "c13-l1-q5"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 295.86,
+      "endSeconds": 311.1,
+      "text": "Have a lecture at the school it's free and you don't need to book or anything just turn up at 7 30 and that might give you an idea of whether you want to go to an actual class.",
+      "evidence": [
+        {
+          "start": 7,
+          "end": 14,
+          "quote": "lecture",
+          "questionIds": [
+            "c13-l1-q6"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 334.1,
+      "endSeconds": 365.82,
+      "text": "Now, listen and answer questions 7 to 10. Okay, there's one more place you might be interested in. That's got a rather strange name. It's called the Aretsa Centre. That's spelled A-D-R-E-T-S-A. Okay. They've got a very good reputation. They do a bit of meat and fish cookery, but they mostly specialize in vegetarian dishes.",
+      "evidence": [
+        {
+          "start": 306,
+          "end": 316,
+          "quote": "vegetarian",
+          "questionIds": [
+            "c13-l1-q8"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 365.82,
+      "endSeconds": 389.06,
+      "text": "Right. That's certainly an area I'd like to learn more about. I've got lots of friends who don't eat meat. In fact, I think I might have seen that school today. Is it just by the market? That's right. So they don't have any problem getting their ingredients. They're right next door. And they also offer a special two hour course in how to use a knife.",
+      "evidence": [
+        {
+          "start": 179,
+          "end": 185,
+          "quote": "market",
+          "questionIds": [
+            "c13-l1-q9"
+          ]
+        },
+        {
+          "start": 346,
+          "end": 351,
+          "quote": "knife",
+          "questionIds": [
+            "c13-l1-q10"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 389.06,
+      "endSeconds": 404.98,
+      "text": "Cover all the different skills, buying them, sharpening, chopping techniques. It gets booked up quickly though, so you'd need to check it was available.",
+      "evidence": []
+    }
+  ]
+}

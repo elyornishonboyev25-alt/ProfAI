@@ -1,0 +1,164 @@
+{
+  "sectionId": "c20-l1-part1",
+  "title": "Part 1",
+  "audioSha256": "0484ec69e944bed9be4e7ca9dcf3dbb3a7ef5c28b54246268e92c2bf5cff56ee",
+  "audioUrl": "/audio/cambridge-ielts/20-test-1-part-1.m4a?v=0484ec69e944",
+  "source": {
+    "label": "IvyGoo Listening recording"
+  },
+  "status": "audio-derived",
+  "turns": [
+    {
+      "startSeconds": 86.24,
+      "endSeconds": 129.2,
+      "text": "I've been meaning to ask you for some advice about restaurants. I need to book somewhere to celebrate my sister's thirtieth birthday, and I liked the sound of that place you went to for your mum's fifth-eighth. The junction? sister's 30th birthday and I liked the sound of that place you went to for your mum's 50th. The junction? Yeah I'd definitely recommend that for a special occasion. We had a great time there. Everyone really enjoyed it. Where is it again? I can't remember. It's on Grayson Street. Only about a two-minute walk from the station. Oh that's good. I'd prefer not to have to drive anywhere but",
+      "evidence": []
+    },
+    {
+      "startSeconds": 129.2,
+      "endSeconds": 154.32,
+      "text": "But I don't want to have to walk too far either. Yes, the location's perfect, but that's not necessarily why I'd recommend it. The food's amazing. If you like fish, it's probably the best restaurant in town for that. It's always really fresh and there are lots of interesting dishes to choose from. But all the food is good there.",
+      "evidence": [
+        {
+          "start": 159,
+          "end": 163,
+          "quote": "fish",
+          "questionIds": [
+            "c20-l1-q1"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 154.32,
+      "endSeconds": 178.88,
+      "text": "Is it really expensive? It's certainly not cheap, but for a special occasion I think it's fine. It's got a great atmosphere and before dinner you can go up on the roof and have a drink. It's really nice up there, but you need to book. It's very popular as the views are spectacular. Hmm, sounds good.",
+      "evidence": [
+        {
+          "start": 163,
+          "end": 167,
+          "quote": "roof",
+          "questionIds": [
+            "c20-l1-q2"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 178.88,
+      "endSeconds": 203.28,
+      "text": "So that's definitely a possibility then. Is there anywhere else you can think of? If you want somewhere a bit less formal, then you could try Paloma. Where's that? I haven't heard of it. No, it's quite new. It's only been open a few months, but it's got a great reputation already. It's in a really beautiful old building on Bowstreet.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 203.28,
+      "endSeconds": 231.08,
+      "text": "Oh, I think I know where you mean. Right beside the cinema. Yes, that's it. I've only been there a couple of times, but I was really impressed. The The chef used to work at Don Felipe's apparently. I was really sorry when that closed down. So is all the food they serve Spanish then? Yeah. You can get lots of small dishes to share. Which always works really well if you're in a group.",
+      "evidence": [
+        {
+          "start": 270,
+          "end": 277,
+          "quote": "Spanish",
+          "questionIds": [
+            "c20-l1-q3"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 231.08,
+      "endSeconds": 262.92,
+      "text": "Mmm. We're thinking about. Yeah. There's a lively atmosphere and the waiters are really friendly. The only thing is that you need to pay a £50 deposit to Booker table. A lot of restaurants are doing that these days. I should have a look at the menu to check there's a good choice of vegetarian dishes. A couple of my friends have stopped eating meat. Not sure. I'd say the selection of those would be quite limited.",
+      "evidence": [
+        {
+          "start": 283,
+          "end": 293,
+          "quote": "vegetarian",
+          "questionIds": [
+            "c20-l1-q4"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 268.64,
+      "endSeconds": 269.28,
+      "text": "To 10.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 303.64,
+      "endSeconds": 335.52,
+      "text": "I've just thought of another idea. Have you been to the Audley? No, don't think I've heard of it. How's it spelt? A, U, D, L, E, Y. You must have heard of it. There's been a lot about it in the press. I don't tend to pay much attention to that kind of thing. So where is it exactly? It's in that hotel near Baxter Bridge on the top floor.",
+      "evidence": [
+        {
+          "start": 56,
+          "end": 62,
+          "quote": "Audley",
+          "questionIds": [
+            "c20-l1-q5"
+          ]
+        },
+        {
+          "start": 296,
+          "end": 301,
+          "quote": "hotel",
+          "questionIds": [
+            "c20-l1-q6"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 335.52,
+      "endSeconds": 362.8,
+      "text": "Oh, the views would be incredible from up there. Yeah, I'd love to go. I can't think of the chef's name, but she was a judge on that TV cookery show recently. And she's written a couple of cookery books. Oh, Angela Frane. That's the one. Anyway, it's had excellent reviews from all the newspapers. That would be a memorable place for a celebration.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 362.8,
+      "endSeconds": 387.12,
+      "text": "Definitely. Obviously it's worth going there just for the view, but the food is supposed to be really special. She only likes cooking with local products, doesn't she? Yes. Everything at the restaurant has to be sourced within a short distance, and absolutely nothing flown in from abroad. I imagine it's really expensive though.",
+      "evidence": [
+        {
+          "start": 139,
+          "end": 144,
+          "quote": "local",
+          "questionIds": [
+            "c20-l1-q8"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 387.12,
+      "endSeconds": 409.32,
+      "text": "Well, you could go for the set lunch. That's quite reasonable for a top-class restaurant. Thirty pounds ahead. In the evening, I think it'd be more like fifty pounds. At least that I should think. But I'm sure everyone would enjoy it. It's not the kind of place you leave feeling hungry though, is it?",
+      "evidence": [
+        {
+          "start": 90,
+          "end": 96,
+          "quote": "Thirty",
+          "questionIds": [
+            "c20-l1-q9"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 409.32,
+      "endSeconds": 419.32,
+      "text": "With tiny portions. No, the reviews I've read didn't mention that. I imagine they'd be average. Well, that's all great.",
+      "evidence": [
+        {
+          "start": 87,
+          "end": 94,
+          "quote": "average",
+          "questionIds": [
+            "c20-l1-q10"
+          ]
+        }
+      ]
+    }
+  ]
+}

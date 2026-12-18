@@ -1,0 +1,145 @@
+{
+  "sectionId": "c18-l3-part4",
+  "title": "Part 4",
+  "audioSha256": "c92a622f8c8988f5a7d45d466dbecb9ff7bf9960db4b0083b9a09bf0a287bb34",
+  "audioUrl": "/audio/cambridge-ielts/18-test-3-part-4.mp3?v=c92a622f8c89",
+  "source": {
+    "label": "IvyGoo Listening recording"
+  },
+  "status": "audio-derived",
+  "turns": [
+    {
+      "startSeconds": 74.44,
+      "endSeconds": 100.08,
+      "text": "In today's astronomy lecture I am going to talk about the need for a system to manage the movement of satellites and other objects in orbit around the earth. In other words, a space traffic management system. We already have effective air traffic control systems that are used internationally to ensure that planes navigate our skies safely.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 100.08,
+      "endSeconds": 129.48,
+      "text": "Well space traffic management is a similar concept, but focusing on the control of satellites. The aim of such a system would be to prevent the danger of collisions in space between the object in orbit around the Earth. In order to do this, we'd need to have a set of legal measures and we'd also have to develop the technical systems to enable us to prevent such accidents.",
+      "evidence": [
+        {
+          "start": 317,
+          "end": 326,
+          "quote": "technical",
+          "questionIds": [
+            "c18-l3-q31"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 129.48,
+      "endSeconds": 175.96,
+      "text": "But unfortunately, at present, we don't actually have a space traffic management system that works. So why not? What are the problems in developing such a system? Well for one thing, satellites are relatively cheap these days compared with how they were in the past, meaning that more people can afford to put them into space. So there's a lot more of them out there, and people aren't just launching single satellites, but whole constellations, consisting of thousands of them designed to work together. So space is getting more crowded every day. But in spite of this, one thing you may be surprised",
+      "evidence": [
+        {
+          "start": 209,
+          "end": 214,
+          "quote": "cheap",
+          "questionIds": [
+            "c18-l3-q32"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 175.96,
+      "endSeconds": 205.6,
+      "text": "To learn is that you can launch a satellite into space and once it's out there, it doesn't have to send back any information to Earth to allow its identification. So while we have international systems for ensuring we know where the planes in our skies are, to prevent them from colliding with one another, when it comes to the safety of satellites, at present we don't have anything like enough proper ways of tracking them.",
+      "evidence": [
+        {
+          "start": 147,
+          "end": 161,
+          "quote": "identification",
+          "questionIds": [
+            "c18-l3-q34"
+          ]
+        },
+        {
+          "start": 411,
+          "end": 419,
+          "quote": "tracking",
+          "questionIds": [
+            "c18-l3-q35"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 206.72,
+      "endSeconds": 250.96,
+      "text": "And it isn't just entire satellites that we need to consider. A greater threat is the huge amount of space debris in orbit around the Earth, broken bits of satellite and junk from space stations and so on. And some of these are so small that they can be very hard to identify, but they can still be very dangerous. In addition, some operators may be unwilling to share information about the satellites they've launched. For example, a satellite may be designed for military purposes, or it may have been launched for commercial reasons, and the operators don't want competitors to have information about it.",
+      "evidence": [
+        {
+          "start": 465,
+          "end": 473,
+          "quote": "military",
+          "questionIds": [
+            "c18-l3-q36"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 250.96,
+      "endSeconds": 290.28,
+      "text": "And even if the operators are willing to provide it, the information isn't easy to collect. Details are needed about the object itself as well as about its location at a particular time. And remember that a satellite isn't very big and it's likely to be moving at thousands of kilometres an hour. We don't have any sensors that can constantly follow something moving so fast, so all that the scientists can do is to put forward a prediction concerning where the satellite is heading next.",
+      "evidence": [
+        {
+          "start": 156,
+          "end": 164,
+          "quote": "location",
+          "questionIds": [
+            "c18-l3-q37"
+          ]
+        },
+        {
+          "start": 430,
+          "end": 440,
+          "quote": "prediction",
+          "questionIds": [
+            "c18-l3-q38"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 290.28,
+      "endSeconds": 323.2,
+      "text": "So, those are some of the problems that we're facing. Let's consider now some of the solutions that have been suggested. One key issue is the way in which information is dealt with. We need more information, but it also needs to be accessible at a global level, so we need to establish shared standards that we can all agree on for the way in which this information is presented.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 323.2,
+      "endSeconds": 352.92,
+      "text": "We already do this in other areas of science, so although this is a challenge, it's not an impossible task. And as all this information is collected, it needs to be put together so it can be used and that will involve creating a single database on which it can be entered. As we continue to push forward new developments, congestion of the space environment is only going to increase.",
+      "evidence": [
+        {
+          "start": 236,
+          "end": 244,
+          "quote": "database",
+          "questionIds": [
+            "c18-l3-q39"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 352.92,
+      "endSeconds": 378.52,
+      "text": "To cope with this, we need to develop a system like the one I've described to coordinate the work of the numerous spacecraft operators. But it's also essential that this system is one that establishes trust in the people that use it, both nationally and at a global level. One interesting development that I'll mention at this point.",
+      "evidence": [
+        {
+          "start": 201,
+          "end": 206,
+          "quote": "trust",
+          "questionIds": [
+            "c18-l3-q40"
+          ]
+        }
+      ]
+    }
+  ]
+}

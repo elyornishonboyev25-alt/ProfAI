@@ -1,0 +1,149 @@
+{
+  "sectionId": "c13-l2-part1",
+  "title": "Part 1",
+  "audioSha256": "b44f7c3eb2e0048e509e1789e56d9181910fcb7fd776c0aa52f3e8c1e722a6b0",
+  "audioUrl": "/audio/cambridge-ielts/13-test-2-part-1.mp3?v=b44f7c3eb2e0",
+  "source": {
+    "label": "IvyGoo Listening recording"
+  },
+  "status": "audio-derived",
+  "turns": [
+    {
+      "startSeconds": 142.52,
+      "endSeconds": 176.84,
+      "text": "Hello South City Cycling Club. Oh hi. I want to find out about joining the club. Right. I can help you there. I'm the club secretary and my name's Jim Hunter. Oh hi Jim. So are you interested in membership for yourself? Let's write. Okay, well there are basically two types of adult membership. If you're pretty serious about cycling, there's the full membership.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 176.84,
+      "endSeconds": 214.08,
+      "text": "That costs $260 and that covers you not just for ordinary cycling, but also for races both here in the city and also in other parts of Australia. Right. Well, I'm not really up to that standard. interested in just joining a group to do some cycling in my free time. Sure, that's why most people join. So in that case, you'd be better with the recreational membership. That's $108 if you're over $19 and $95 if you're under.",
+      "evidence": [
+        {
+          "start": 80,
+          "end": 85,
+          "quote": "races",
+          "questionIds": [
+            "c13-l2-q1"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 214.08,
+      "endSeconds": 245.48,
+      "text": "I'm 25. Okay, it's paid quarterly and you can upgrade it later to the full membership if you want to, of course. Now, both types of membership include the club fee of $20. They also provide insurance in case you have an accident, though we hope you won't need that, of course. No. Okay. Well, I'll go with the recreational membership, I think. And that allows me to join in the club activities and so on?",
+      "evidence": [
+        {
+          "start": 190,
+          "end": 199,
+          "quote": "insurance",
+          "questionIds": [
+            "c13-l2-q2"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 245.48,
+      "endSeconds": 282.88,
+      "text": "That's right. And once you're a member of the club, you're also permitted to wear our kit when you're out cycling. It's green and white. Yes, I've seen cyclists wearing it. So can I buy that at the club? No, it's made to order by a company in Brisbane. You can find them online, they're called juries. That's J-E-R-R-I-Z. You can use your membership number to put in an order on their website. Okay, now can you tell me a bit about the rides I can do?",
+      "evidence": []
+    },
+    {
+      "startSeconds": 282.88,
+      "endSeconds": 310.98,
+      "text": "Sure. So we have training rides pretty well every morning and they're a really good way of improving your cycling skills as well as your general level of fitness but they're different levels. Level A is pretty fast, you're looking at about 30 or 35 kilometres an hour. If you can do about 25 kilometres an hour, you'd probably be level B.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 310.98,
+      "endSeconds": 338.32,
+      "text": "And then level C are the novices who stay at about 15 kilometres per hour. Right, well I reckon I'd be level B. So when are the sessions for that level? There are a couple each week. They're both early morning sessions. There's one on Tuesdays, and for that one you meet at 5.30am, and the meeting points the stadium. Do you know where that is?",
+      "evidence": [
+        {
+          "start": 309,
+          "end": 316,
+          "quote": "stadium",
+          "questionIds": [
+            "c13-l2-q5"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 338.32,
+      "endSeconds": 354.92,
+      "text": "Yes, it's quite near my home, in fact. Okay, and how about the other one? That's on Thursdays. It starts at the same time, but they meet at the main gate to the park. Is that the one just past the shopping mall? That's it.",
+      "evidence": [
+        {
+          "start": 161,
+          "end": 165,
+          "quote": "park",
+          "questionIds": [
+            "c13-l2-q6"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 391.92,
+      "endSeconds": 414.76,
+      "text": "So how long are the rides? They're about an hour and a half, so if you have a job it's easy to fit in before you go to work. And the members often go somewhere for coffee afterwards, so it's quite a social event. Okay, that sounds good. I've only just moved to the city so I don't actually know many people yet.",
+      "evidence": [
+        {
+          "start": 164,
+          "end": 170,
+          "quote": "coffee",
+          "questionIds": [
+            "c13-l2-q7"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 414.76,
+      "endSeconds": 437.0,
+      "text": "Well, it's a great way to meet people. And does each ride have a leader? Sometimes, but not always. But you don't really need one. The group members on the ride support one another anyway. How would we know where to go? If you check the club website, you'll see that the route for each ride is clearly marked.",
+      "evidence": [
+        {
+          "start": 65,
+          "end": 71,
+          "quote": "leader",
+          "questionIds": [
+            "c13-l2-q8"
+          ]
+        },
+        {
+          "start": 271,
+          "end": 276,
+          "quote": "route",
+          "questionIds": [
+            "c13-l2-q9"
+          ]
+        }
+      ]
+    },
+    {
+      "startSeconds": 437.0,
+      "endSeconds": 462.0,
+      "text": "So you can just print that out and take it along with you. It's similar from one week to another, but it's not always exactly the same. And what do I need to bring? Hmm, well, bring a bottle of water and your phone. You shouldn't use it while you're cycling, but have it with you. Right. And in winter, it's well before sunrise when we set out.",
+      "evidence": []
+    },
+    {
+      "startSeconds": 462.0,
+      "endSeconds": 472.56,
+      "text": "So you need to make sure your bikes got lights. Okay, well, thanks, Jim. I definitely like to join. So what's the best way of going about it?",
+      "evidence": [
+        {
+          "start": 40,
+          "end": 46,
+          "quote": "lights",
+          "questionIds": [
+            "c13-l2-q10"
+          ]
+        }
+      ]
+    }
+  ]
+}

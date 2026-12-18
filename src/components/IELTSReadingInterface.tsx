@@ -7,6 +7,7 @@ import { getQuestionSlotCount } from '@/utils/ieltsQuestionSlots'
 import { createPortal } from 'react-dom'
 import { useReadingAnnotations } from '@/hooks/useReadingAnnotations'
 import { useActiveTest } from '@/hooks/useActiveTest'
+import { useFullscreen } from '@/hooks/useFullscreen'
 import { saveActiveTestPaper, clearActiveTestPaper } from '@/utils/activeTestPaper'
 import { useIeltsAttemptResume } from '@/hooks/useIeltsAttemptResume'
 import { textOffsets, textRange } from '@/utils/textRanges'
@@ -279,7 +280,8 @@ export default function IELTSReadingInterface({
   const [aiLookup, setAiLookup] = useState<{ word: string; sentence: string } | null>(null)
   const [lastActiveQuestionIndex, setLastActiveQuestionIndex, questionCheckpoint] = useCheckpointState(0)
   const [showReviewModal, setShowReviewModal] = useState(false)
-  const [isFullscreen, setIsFullscreen] = useState(false)
+  const { isFullscreen, supported: fullscreenSupported, enter: enterFullscreen, exit: exitFullscreen } = useFullscreen()
+  const ownsFullscreen = useRef(false)
   const [showOptionsModal, setShowOptionsModal] = useState(false)
   const [contrastMode, setContrastMode] = useState<'normal' | 'high' | 'yellow-black' | 'sepia'>('normal')
   const [textSizeMode, setTextSizeMode] = useState<'regular' | 'large' | 'xlarge'>('regular')
@@ -357,13 +359,13 @@ export default function IELTSReadingInterface({
   }
 
   useEffect(() => {
-    if (!showModeModal && !showOptionsModal && !showReviewModal && !noteComposer.open) return
+    if (!showModeModal && !showOptionsModal && !showReviewModal && !showSubmitConfirmModal && !noteComposer.open) return
     const before = document.activeElement as HTMLElement | null
     const dialog = testShellRef.current?.querySelector<HTMLElement>('[data-ielts-dialog]')
     const controls = () => Array.from(dialog?.querySelectorAll<HTMLElement>('button:not(:disabled), input:not(:disabled), select:not(:disabled), textarea:not(:disabled), [tabindex="0"]') ?? []).filter(node => node.getClientRects().length > 0)
     const frame = window.requestAnimationFrame(() => (dialog?.querySelector<HTMLElement>('[data-dialog-autofocus]') ?? controls()[0])?.focus())
     const keyboard = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') { setShowModeModal(false); setShowOptionsModal(false); setShowReviewModal(false); closeNoteComposer() }
+      if (event.key === 'Escape') { setShowModeModal(false); setShowOptionsModal(false); setShowReviewModal(false); setShowSubmitConfirmModal(false); closeNoteComposer() }
       if (event.key !== 'Tab') return
       const items = controls()
       const first = items[0], last = items[items.length - 1]
@@ -376,7 +378,7 @@ export default function IELTSReadingInterface({
       document.removeEventListener('keydown', keyboard)
       if (before?.isConnected) before.focus()
     }
-  }, [showModeModal, showOptionsModal, showReviewModal, noteComposer.open])
+  }, [showModeModal, showOptionsModal, showReviewModal, showSubmitConfirmModal, noteComposer.open])
 
   useEffect(() => {
     if (!isReviewMode || !reviewPayload?.result) return
@@ -479,14 +481,7 @@ export default function IELTSReadingInterface({
     return () => document.documentElement.classList.remove('test-active')
   }, [isTestActive])
 
-  useEffect(() => {
-    const syncFullscreenState = () => {
-      setIsFullscreen(Boolean(document.fullscreenElement))
-    }
-
-    document.addEventListener('fullscreenchange', syncFullscreenState)
-    return () => document.removeEventListener('fullscreenchange', syncFullscreenState)
-  }, [])
+  useEffect(() => () => { if (ownsFullscreen.current) void exitFullscreen() }, [exitFullscreen])
 
   useActiveTest(isTestActive && !isReviewMode)
 
@@ -636,6 +631,7 @@ export default function IELTSReadingInterface({
     () => (isListening ? (test.continuousAudioUrl ? [test.continuousAudioUrl] : activeSections.map((section) => section.audioUrl ?? '')) : []),
     [isListening, activeSections, test.continuousAudioUrl],
   )
+  const listeningAudioUrl = isReviewMode ? test.continuousAudioUrl ?? currentSection.audioUrl : listeningAudioSources[currentAudioIndex]
   const listeningQuestionByNumber = useMemo(() => {
     const map = new Map<number, Question>()
     if (isListening) {
@@ -654,12 +650,24 @@ export default function IELTSReadingInterface({
   }, [isTestActive, isReviewMode, testMode])
 
   useEffect(() => {
-    if (!isListening || !audioStarted || audioDone) return
+    if (!isListening || isReviewMode || !audioStarted || audioDone) return
     const audio = audioRef.current
     if (!audio) return
     shouldPlayRef.current = true
     audio.play().then(() => setIsAudioPlaying(true)).catch(() => setIsAudioPlaying(false))
-  }, [isListening, audioStarted, currentAudioIndex, audioDone])
+  }, [isListening, isReviewMode, audioStarted, currentAudioIndex, audioDone])
+
+  useEffect(() => {
+    if (!isListening || !isReviewMode) return
+    shouldPlayRef.current = false
+    pendingAudioSeekRef.current = null
+    setIsAudioPlaying(false)
+    setAudioStarted(false)
+    setAudioDone(false)
+    setAudioDuration(0)
+    setAudioCurrentTime(0)
+    setAudioError(null)
+  }, [isListening, isReviewMode, listeningAudioUrl])
 
   // Fully stop the listening audio and prevent any auto-resume.
   const stopListeningAudio = useCallback(() => {
@@ -711,6 +719,16 @@ export default function IELTSReadingInterface({
     startListeningAudio()
   }, [fullMockId, isListening, isReviewMode, isTestActive])
 
+  const playControllableAudio = (audio: HTMLAudioElement) => {
+    shouldPlayRef.current = true
+    setAudioStarted(true)
+    setAudioError(null)
+    audio.play().then(() => setIsAudioPlaying(true)).catch(() => {
+      setIsAudioPlaying(false)
+      setAudioError('Audio could not start. Please check your connection and try again.')
+    })
+  }
+
   const toggleListeningAudio = () => {
     if (!isReviewMode && testMode !== 'practice') return
     const audio = audioRef.current
@@ -729,13 +747,7 @@ export default function IELTSReadingInterface({
       setAudioDone(false)
     }
 
-    shouldPlayRef.current = true
-    setAudioStarted(true)
-    setAudioError(null)
-    audio.play().then(() => setIsAudioPlaying(true)).catch(() => {
-      setIsAudioPlaying(false)
-      setAudioError('Audio could not start. Please check your connection and try again.')
-    })
+    playControllableAudio(audio)
   }
 
   const skipPracticeAudio = (seconds: number) => {
@@ -747,15 +759,22 @@ export default function IELTSReadingInterface({
     setAudioCurrentTime(nextTime)
   }
 
-  const handleReviewAudioSeek = (event: React.ChangeEvent<HTMLInputElement>) => {
+  const seekReviewAudio = (seconds: number) => {
     if (!isReviewMode) return
     const audio = audioRef.current
-    if (!audio) return
-    const nextTime = Number(event.target.value)
-    if (!Number.isFinite(nextTime)) return
-    audio.currentTime = nextTime
+    if (!audio || !Number.isFinite(seconds)) return
+    const nextTime = Math.max(0, Math.min(seconds, Number.isFinite(audio.duration) ? audio.duration : seconds))
+    if (audio.readyState === 0 && !Number.isFinite(audio.duration)) pendingAudioSeekRef.current = nextTime
+    else audio.currentTime = nextTime
     setAudioCurrentTime(nextTime)
     if (audioDone && nextTime < audio.duration) setAudioDone(false)
+  }
+
+  const playFromTranscript = (seconds: number) => {
+    const audio = audioRef.current
+    if (!isReviewMode || !audio) return
+    seekReviewAudio(seconds)
+    if (audio.paused) playControllableAudio(audio)
   }
 
   const handleAudioLoadedMetadata = () => {
@@ -814,6 +833,12 @@ export default function IELTSReadingInterface({
   }
 
   const handleListeningAudioEnded = () => {
+    if (isReviewMode) {
+      shouldPlayRef.current = false
+      setIsAudioPlaying(false)
+      setAudioDone(true)
+      return
+    }
     const next = currentAudioIndex + 1
     if (next < listeningAudioSources.length) {
       if (!listeningAudioSources[next]) {
@@ -1819,16 +1844,14 @@ export default function IELTSReadingInterface({
   }
 
   const toggleFullscreen = async () => {
-    try {
-      if (!document.fullscreenElement) {
-        const target = testShellRef.current ?? document.documentElement
-        await target.requestFullscreen()
-        return
-      }
-      await document.exitFullscreen()
-    } catch (error) {
-      console.error('Fullscreen toggle failed', error)
+    if (isFullscreen) {
+      ownsFullscreen.current = false
+      await exitFullscreen()
+      return
     }
+    ownsFullscreen.current = true
+    // The document contains the test plus its portalled confirmation dialogs.
+    await enterFullscreen()
   }
 
   const proceedExitTest = () => {
@@ -3705,6 +3728,34 @@ export default function IELTSReadingInterface({
       )
     }
 
+    const renderMapAnswers = (block: Extract<ListeningBlock, { kind: 'grid' }>) => (
+      <div className="listening-map-answers">
+        {block.options?.map(option => (
+          <p key={option.letter}><strong>{option.letter}</strong> {option.text}</p>
+        ))}
+        {block.rows.map(row => {
+          const question = listeningQuestionByNumber.get(row.blank)
+          if (!question) return null
+          const index = getCurrentSectionGlobalIndex(question.id)
+          const flagged = flaggedQuestions.includes(index)
+          return <div key={question.id} className="listening-map-answer" id={`question-card-${question.id}`}>
+            {!isReviewMode && <button type="button" className="rounded-md p-1 text-slate-500 hover:bg-ivy-50"
+              aria-label={uiCopy("Flag question {{value1}}", { value1: String(row.blank) })} aria-pressed={flagged}
+              onClick={() => handleFlagQuestion(index)}><BookmarkIcon className={`h-4 w-4 ${flagged ? 'fill-current' : ''}`} /></button>}
+            <label htmlFor={`map-answer-${question.id}`}><QuestionNumber>{row.blank}</QuestionNumber>{row.label}</label>
+            <select id={`map-answer-${question.id}`} value={getSelectedChoiceTokens(question)[0] ?? ''} disabled={isReviewMode}
+              className="ielts-answer-select"
+              onFocus={() => setLastActiveQuestionIndex(index)}
+              onChange={event => handleAnswerChange(question.id, event.target.value)}>
+              <option value="">—</option>
+              {block.columns.map(letter => <option key={letter} value={letter}>{letter}</option>)}
+            </select>
+            {reviewHint(question, 'listening-map-answer-review')}
+          </div>
+        })}
+      </div>
+    )
+
     const renderMcq = (block: Extract<ListeningBlock, { kind: 'mcq' }>) => {
       const question = listeningQuestionByNumber.get(block.blank)
       if (!question) return null
@@ -3972,14 +4023,25 @@ export default function IELTSReadingInterface({
         <h4 className="text-xl font-black text-slate-900">{group.range}</h4>
         <p className="mt-1 text-sm text-slate-700"><ExamInstruction text={group.instruction} /></p>
         <div className="mt-2 rounded-xl border border-ivy-100 bg-white px-3 py-3">
-          {blocks.map((block, index) => renderBlock(block, index))}
+          {blocks.map((block, index) => {
+            const next = blocks[index + 1]
+            if ((block.kind === 'drawing' || (block.kind === 'image' && block !== mapImage)) && next?.kind === 'grid') {
+              return <div key={index} className="listening-map-workspace">
+                <div className="listening-map-preview">{renderBlock(block, index)}</div>
+                {next.inputMode ? renderGrid(next) : renderMapAnswers(next)}
+              </div>
+            }
+            const previous = blocks[index - 1]
+            if (block.kind === 'grid' && (previous?.kind === 'drawing' || (previous?.kind === 'image' && previous !== mapImage))) return null
+            return renderBlock(block, index)
+          })}
         </div>
       </section>
     )
   }
 
   const renderListeningAudioPanel = () => {
-    const hasAudioSource = listeningAudioSources.some(Boolean)
+    const hasAudioSource = Boolean(listeningAudioUrl)
     const practiceControls = !isReviewMode && testMode === 'practice'
     const canControlPracticeAudio = practiceControls && audioStarted && !audioDone && !audioError && hasAudioSource
     const safeDuration = audioDuration > 0 ? audioDuration : 0
@@ -4072,13 +4134,30 @@ export default function IELTSReadingInterface({
             <input
               type="range"
               min="0"
-              max={Math.max(1, safeDuration)}
-              step="0.1"
+              max={safeDuration || 1}
+              step="0.01"
               value={safeCurrentTime}
-              onChange={handleReviewAudioSeek}
+              onChange={event => seekReviewAudio(event.currentTarget.valueAsNumber)}
+              onPointerDown={event => {
+                if (event.button !== 0) return
+                event.preventDefault()
+                const slider = event.currentTarget
+                slider.focus({ preventScroll: true })
+                slider.setPointerCapture?.(event.pointerId)
+                const bounds = slider.getBoundingClientRect()
+                seekReviewAudio((event.clientX - bounds.left) / bounds.width * safeDuration)
+              }}
+              onPointerMove={event => {
+                const slider = event.currentTarget
+                if (!slider.hasPointerCapture?.(event.pointerId)) return
+                const bounds = slider.getBoundingClientRect()
+                seekReviewAudio((event.clientX - bounds.left) / bounds.width * safeDuration)
+              }}
               disabled={!hasAudioSource || safeDuration <= 0 || Boolean(audioError)}
-              className="h-2 w-full cursor-pointer appearance-none rounded-full bg-ivy-100 accent-ivy-600 disabled:cursor-not-allowed disabled:opacity-50"
+              className="listening-seek w-full cursor-pointer disabled:cursor-not-allowed disabled:opacity-50"
+              style={{ '--listening-progress': `${progress}%` } as React.CSSProperties}
               aria-label={uiCopy("Seek Listening audio")}
+              aria-valuetext={`${formatAudioTimestamp(safeCurrentTime)} / ${formatAudioTimestamp(safeDuration)}`}
             />
           ) : (
             <div className="h-2 overflow-hidden rounded-full bg-ivy-100" aria-label={uiCopy("Audio progress {{value1}} percent", { value1: String(Math.round(progress)) })}>
@@ -4111,7 +4190,7 @@ export default function IELTSReadingInterface({
     const totalNum = sectionMeta[currentSectionIndex]?.questionCount ?? 0
     return (
       <div
-        className="reading-pane reading-content reading-question-typography h-full overflow-y-auto bg-gradient-to-b from-white via-ivy-50/20 to-white font-sans scrollbar-thin scrollbar-thumb-ivy-200"
+        className="listening-questions-pane reading-pane reading-content reading-question-typography h-full overflow-y-auto bg-gradient-to-b from-white via-ivy-50/20 to-white font-sans scrollbar-thin scrollbar-thumb-ivy-200"
       >
         <div className="mx-auto w-full max-w-7xl px-4 py-5 sm:px-6 lg:px-10">
           {renderListeningAudioPanel()}
@@ -6616,9 +6695,9 @@ export default function IELTSReadingInterface({
             ) : null}
 
             <div className="flex items-center gap-2 shrink-0">
-              <button type="button" onClick={toggleFullscreen} aria-label={isFullscreen ? uiCopy("Exit full screen") : uiCopy("Full screen")} className="p-2.5 rounded-xl text-slate-600 hover:bg-ivy-50 transition-colors" title={uiCopy("Full screen")}>
+              {fullscreenSupported && <button type="button" onClick={toggleFullscreen} aria-label={isFullscreen ? uiCopy("Exit full screen") : uiCopy("Full screen")} className="p-2.5 rounded-xl text-slate-600 hover:bg-ivy-50 transition-colors" title={uiCopy("Full screen")}>
                 {isFullscreen ? <ArrowsPointingInIcon className="h-5 w-5" /> : <ArrowsPointingOutIcon className="h-5 w-5" />}
-              </button>
+              </button>}
               <button type="button" onClick={() => { setOptionsPage('menu'); setShowOptionsModal(true) }} aria-label={uiCopy("Display settings")} className="p-2.5 rounded-xl text-slate-600 hover:bg-ivy-50 transition-colors" title={uiCopy("Menu")}>
                 <Bars3Icon className="h-5 w-5" />
               </button>
@@ -6682,7 +6761,8 @@ export default function IELTSReadingInterface({
             {isReviewMode && !isListening && currentSection ? (
               <SplitScreen left={<AnswerEvidencePane section={currentSection} question={reviewFocusedQuestion} showAnswers={reviewShowCorrectAnswers} showParagraphLabels={sectionHasLabeledParagraphs(currentSection)} />} right={renderRightPanel()} fillHeight className="h-full" />
             ) : isListening && isReviewMode && reviewShowCorrectAnswers && currentSection ? (
-              <SplitScreen left={<ListeningTranscriptPane section={currentSection} audioUrl={test.continuousAudioUrl} focusedQuestionId={reviewFocusedQuestion?.id} onQuestionFocus={id => {
+              <SplitScreen left={<ListeningTranscriptPane section={currentSection} audioUrl={test.continuousAudioUrl} focusedQuestionId={reviewFocusedQuestion?.id}
+                playbackSeconds={audioCurrentTime} onSeek={playFromTranscript} onQuestionFocus={id => {
                 setLastActiveQuestionIndex(getCurrentSectionGlobalIndex(id))
                 document.getElementById(`question-card-${id}`)?.scrollIntoView({ block: 'center', behavior: 'smooth' })
               }} />} right={renderRightPanel()} fillHeight className="h-full" />
@@ -6714,7 +6794,7 @@ export default function IELTSReadingInterface({
       {isListening && isTestActive ? (
         <audio
           ref={audioRef}
-          src={listeningAudioSources[currentAudioIndex] || undefined}
+          src={listeningAudioUrl || undefined}
           preload="auto"
           onEnded={handleListeningAudioEnded}
           onPlay={() => setIsAudioPlaying(true)}
@@ -7072,6 +7152,7 @@ export default function IELTSReadingInterface({
             />
             <motion.div
               initial={{ opacity: 0, y: 12, scale: 0.96 }}
+              data-ielts-dialog role="dialog" aria-modal="true" aria-label={uiCopy("Submit this test?")}
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: 10, scale: 0.96 }}
               className="relative w-full max-w-lg rounded-2xl border border-ivy-100 bg-white p-6 text-center shadow-[0_30px_70px_rgb(var(--ivy-primary-600-rgb)/0.25)]"

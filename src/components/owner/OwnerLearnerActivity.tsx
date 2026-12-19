@@ -43,7 +43,12 @@ function Learners({ language, reload }: { language: OwnerLanguage; reload: numbe
   const [historyPage, setHistoryPage] = useState(1), [category, setCategory] = useState('all'), [days, setDays] = useState('all')
   const [list, setList] = useState<List | null>(null), [detail, setDetail] = useState<Detail | null>(null)
   const [error, setError] = useState(false), [loading, setLoading] = useState(true), [tick, setTick] = useState(0)
-  useEffect(() => { const timer = window.setTimeout(() => { setPage(1); setQuery(search.trim()) }, 300); return () => window.clearTimeout(timer) }, [search])
+  useEffect(() => {
+    const next = search.trim()
+    if (next === query) return
+    const timer = window.setTimeout(() => { setPage(1); setQuery(next) }, 300)
+    return () => window.clearTimeout(timer)
+  }, [search, query])
   useEffect(() => {
     const refresh = () => { if (!document.hidden) setTick(value => value + 1) }
     const timer = window.setInterval(refresh, 30_000)

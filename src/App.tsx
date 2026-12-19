@@ -286,30 +286,6 @@ function App() {
   const isCommunityPeopleMode = pathname === '/community'
   const isLiveCommunityMode = pathname === '/community'
 
-  // Warm the next route while the learner is reading the current screen. This
-  // keeps Back from IELTS/SAT and sidebar navigation from waiting on a large
-  // dashboard/chart chunk after the click.
-  useEffect(() => {
-    const isReturningFromTrack = pathname.startsWith('/ielts') || pathname.startsWith('/sat') || pathname.startsWith('/mock')
-    const isDashboard = pathname === '/dashboard' || (pathname === '/' && Boolean(user))
-    if (!isReturningFromTrack && !isDashboard) return
-
-    const preloadTimer = window.setTimeout(() => {
-      if (isReturningFromTrack) {
-        void import('@/pages/Dashboard')
-      }
-
-      if (isDashboard) {
-        void Promise.all([
-          import('@/pages/Profile'),
-          import('@/pages/AITutor'),
-        ])
-      }
-    }, isReturningFromTrack ? 180 : 1400)
-
-    return () => window.clearTimeout(preloadTimer)
-  }, [pathname, user])
-
   const pathParts = pathname.split('/').filter(Boolean)
   const isSatLibrary = /^\/sat(?:\/(?:mocks|math|reading-writing|question-bank|hard-questions|in-process))?\/?$/.test(pathname)
   const preserveSelectionPage = isSatLibrary || /^\/mock\/sat(?:\/\d+)?$/.test(pathname) || /^\/ielts\/(?:tests|(?:listening|reading|writing|speaking)\/tests)$/.test(pathname)
@@ -864,6 +840,20 @@ function App() {
 
 export default function VerifiedApp() {
   const { pathname } = useLocation()
+  const user = useAuthStore(state => state.user)
+  useEffect(() => {
+    const page = pathname === '/dashboard' || (pathname === '/' && user) ? Dashboard
+      : /^\/ielts\/(?:tests|(?:listening|reading|writing|speaking)\/tests)$/.test(pathname) ? IELTSTestLibrary
+      : pathname === '/ielts' ? IELTS
+      : /^\/sat\/(?:mocks|math|reading-writing)$/.test(pathname) ? SATSection
+      : pathname.startsWith('/ielts/writing/test/') ? IELTSWritingTest
+      : pathname.startsWith('/ielts/speaking/test/') ? IELTSSpeakingTest
+      : /^\/test\/(reading|listening)\//.test(pathname) ? TestInterface
+      : pathname === '/login' ? Login : pathname === '/register' ? Register
+      : pathname === '/' ? Landing : null
+    if (page) void page.preload().catch(() => { /* Route rendering handles import failures. */ })
+  }, [pathname, user])
+
   // Old bookmarks go straight to the single results workspace, including nested URLs.
   if (/^\/(?:analyze-mistakes|sat\/mistakes)(?:\/|$)/i.test(pathname)) return <Navigate to="/profile" replace />
   // Retired pages stay 404 even before sign-in or device-access verification.

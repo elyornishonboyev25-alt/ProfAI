@@ -1,3 +1,5 @@
+import { prepareIeltsRetake } from '@/utils/ieltsRetake'
+import { useAuthStore } from '@/store/authStore'
 import ProgressiveCatalog from './ProgressiveCatalog'
 import { useCopy } from '@/i18n/interface'
 import { useStudyAccessPrompt } from '@/features/billing/useStudyAccessPrompt'
@@ -204,7 +206,7 @@ export default function CompactIeltsCatalog({
                   key={row.id}
                   type="button"
                   disabled={!row.available}
-                  onClick={() => { if (studyAccess.open(`test:${section}:${row.id}`)) onLaunch(row) }}
+                  onClick={() => { if (studyAccess.open(`test:${section}:${row.id}`)) { prepareIeltsRetake(section, row.id, useAuthStore.getState().user?.id ?? 'guest'); onLaunch(row) } }}
                   className="test-card ielts-catalog-card"
                 >
                   <div className="test-card-heading">

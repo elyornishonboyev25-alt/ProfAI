@@ -33,12 +33,8 @@ import { useAccountDataRevision } from '@/hooks/useAccountDataRevision'
 import { apiClient } from '@/lib/apiClient'
 import { useAuthStore, type AuthState } from '@/store/authStore'
 import type { DashboardOverview } from '@/types/platform'
-import {
-  getDashboardExamScores,
-  getDashboardLearningMetrics,
-  getNextDashboardAchievement,
-  type DashboardLearningKey,
-} from '@/utils/dashboardMetrics'
+import { getNextDashboardAchievement } from '@/utils/dashboardAchievement'
+import type { DashboardLearningKey } from '@/utils/dashboardMetrics'
 import { loadOnboardingProfile } from '@/utils/weeklyPlanner'
 import { loadSiteTime, recentSiteTimeSeconds, SITE_TIME_UPDATED_EVENT, siteTimeStorageKey } from '@/utils/siteTime'
 
@@ -130,6 +126,12 @@ export default function Dashboard() {
   const navigate = useNavigate()
   const user = useAuthStore((state: AuthState) => state.user)
   const accountRevision = useAccountDataRevision()
+  const [metrics, setMetrics] = useState<typeof import('@/utils/dashboardMetrics')>()
+  useEffect(() => {
+    let active = true
+    void import('@/utils/dashboardMetrics').then(module => { if (active) setMetrics(module) }).catch(() => { /* Server metrics and navigation remain available. */ })
+    return () => { active = false }
+  }, [])
   const [siteTimeRevision, setSiteTimeRevision] = useState(0)
   useEffect(() => {
     const refreshSiteTime = () => setSiteTimeRevision((revision) => revision + 1)
@@ -175,12 +177,12 @@ export default function Dashboard() {
     }
   }, [refetch])
   const localMetrics = useMemo(
-    () => user ? getDashboardLearningMetrics(user.id) : null,
-    [overview, user, accountRevision],
+    () => user && metrics ? metrics.getDashboardLearningMetrics(user.id) : null,
+    [overview, user, accountRevision, metrics],
   )
   const measuredScores = useMemo(
-    () => user ? getDashboardExamScores(user.id) : { ielts: null, sat: null },
-    [overview, user, accountRevision],
+    () => user && metrics ? metrics.getDashboardExamScores(user.id) : { ielts: null, sat: null },
+    [overview, user, accountRevision, metrics],
   )
   const nextAchievement = useMemo(() => getNextDashboardAchievement(overview), [overview])
   const ieltsCurrent = bestAvailableScore(
@@ -502,11 +504,11 @@ export default function Dashboard() {
                 <button key={card.title} type="button" onClick={() => navigate(card.path)} className="dashboard-learning-card group">
                   <div className="flex items-start justify-between">
                     <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-ivy-100 bg-ivy-50 text-ivy-700"><Icon className="h-4 w-4" /></span>
-                    <span className="text-[10px] font-black text-ivy-600">{metric.progress}%</span>
+                    <span className="text-[10px] font-black text-ivy-600">{metrics ? `${metric.progress}%` : <>&hellip;</>}</span>
                   </div>
                   <h3 id={`learning-${card.key}`} className="mt-3 text-sm font-black text-slate-900"><UiText text={card.title} /></h3>
-                  <p className="mt-0.5 text-[11px] font-medium text-slate-500"><UiText text={metric.detail} /></p>
-                  <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-slate-200/75" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={metric.progress} aria-labelledby={`learning-${card.key}`}>
+                  <p className="mt-0.5 text-[11px] font-medium text-slate-500"><UiText text={metrics ? metric.detail : 'Loading...'} /></p>
+                  <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-slate-200/75" role="progressbar" aria-busy={!metrics} aria-valuemin={0} aria-valuemax={100} aria-valuenow={metrics ? metric.progress : undefined} aria-labelledby={`learning-${card.key}`}>
                     <div className="h-full rounded-full bg-gradient-to-r from-ivy-900 via-ivy-600 to-ivy-300" style={{ width: `${metric.progress}%` }} />
                   </div>
                   <span className="mt-3 inline-flex items-center gap-1 text-[11px] font-black text-slate-700 transition group-hover:text-ivy-700">

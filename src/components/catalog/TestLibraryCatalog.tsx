@@ -1,11 +1,13 @@
-import DraftActions from '@/components/tests/DraftActions'
+import { lazy, Suspense } from 'react'
+const DraftActions = lazy(() => import('@/components/tests/DraftActions'))
 import ProgressiveCatalog from './ProgressiveCatalog'
 import CambridgeBookFilter from './CambridgeBookFilter'
+import { prepareIeltsRetake } from '@/utils/ieltsRetake'
 import CatalogPracticeResults from './CatalogPracticeResults'
 import '@/styles/full-mock-catalog.css'
 import { useContext, useMemo, useState, type ComponentProps } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
-import { ArrowRight, BarChart3, BookOpenText, Bookmark, Check, CheckCircle2, Clock3, FileText, Headphones, Layers3, Lock, Mic2, PenLine, Play, RotateCcw, Search, SlidersHorizontal, Sparkles, Trophy } from 'lucide-react'
+import { ArrowRight, BarChart3, BookOpenText, Bookmark, Check, CheckCircle2, Clock3, FileText, Headphones, Layers3, Lock, Mic2, PenLine, Play, RotateCcw, Search, SlidersHorizontal, Trophy } from 'lucide-react'
 import CompactIeltsCatalog, { type CompactIeltsTestRow } from './CompactIeltsCatalog'
 import { TestLibraryContext } from './TestLibraryContext'
 import { useStudyAccessPrompt } from '@/features/billing/useStudyAccessPrompt'
@@ -13,7 +15,7 @@ import { isFreeStudyResource } from '@/features/billing/studyResources'
 import StudyAccessChip from '@/features/billing/StudyAccessChip'
 import { useAuthStore } from '@/store/authStore'
 import { accountStorageFor } from '@/utils/accountStorage'
-import { getInProcessAttempts } from '@/utils/inProcessAttempts'
+import { getIeltsInProcessAttempts } from '@/utils/ieltsInProcessAttempts'
 import { useAccountDataRevision } from '@/hooks/useAccountDataRevision'
 import { useCopy } from '@/i18n/interface'
 import UiText from '@/components/common/UiText'
@@ -30,7 +32,6 @@ const meta = {
 const statuses = [
   { id: 'all', label: 'All Practices', icon: Layers3 },
   { id: 'cambridge', label: 'Cambridge', icon: BookOpenText },
-  { id: 'new', label: 'New', icon: Sparkles },
   { id: 'free', label: 'Free', icon: BookOpenText },
   { id: 'active', label: 'In Progress', icon: Clock3 },
   { id: 'completed', label: 'Completed', icon: Trophy },
@@ -73,7 +74,7 @@ function PremiumCatalog({ search, resetSearch, ...props }: Props & { search: str
   const revision = useAccountDataRevision('catalog')
   const [bookmarkRevision, setBookmarkRevision] = useState(0)
   const bookmarks = useMemo(() => readBookmarks(owner), [owner, revision, bookmarkRevision])
-  const savedAttempts = useMemo(() => getInProcessAttempts('IELTS', owner), [owner, revision])
+  const savedAttempts = useMemo(() => getIeltsInProcessAttempts(owner), [owner, revision])
   const [sort, setSort] = useState('catalog')
   const [status, setStatus] = useState<Status>('all')
   const [cambridgeBook, setCambridgeBook] = useState(0)
@@ -91,8 +92,6 @@ function PremiumCatalog({ search, resetSearch, ...props }: Props & { search: str
     if (filter === 'completed') return Boolean(row.completed || row.practiceResults?.length)
     if (filter === 'active') return Boolean(resumeFor(row))
     if (filter === 'free') return row.available && isFreeStudyResource(`test:${section}:${row.id}`)
-    // New means new to the learner, rather than an invented publication date.
-    if (filter === 'new') return row.available && !row.completed && !row.progressLabel && !resumeFor(row)
     return true
   }
   const matchingRows = rows.filter(row => (!query || `${row.title} ${row.subtitle} ${row.badge} ${section}`.toLowerCase().includes(query))
@@ -112,7 +111,7 @@ function PremiumCatalog({ search, resetSearch, ...props }: Props & { search: str
       navigate({ pathname: saved.pathname, search: saved.search }, {
         state: { ...(saved.state as object ?? {}), resumeIntent: true, returnTo: `${location.pathname}${location.search}${location.hash}` },
       })
-    } else onLaunch(row)
+    } else { prepareIeltsRetake(section, row.id, owner); onLaunch(row) }
   }
 
   return <section className="tl-panel" aria-labelledby={`tl-${section}-heading`}>
@@ -132,7 +131,7 @@ function PremiumCatalog({ search, resetSearch, ...props }: Props & { search: str
     <div className="tl-toolbar">
       <div className="tl-status-bar" role="group" aria-label={uiCopy('Test status')}>
         {statuses.map(({ id, label, icon: StatusIcon }) => <button key={id} type="button" aria-pressed={status === id} data-status={id}
-          title={id === 'new' ? 'New to you: no saved progress or completed work.' : undefined} onClick={() => setStatus(id)}>
+          onClick={() => setStatus(id)}>
           <StatusIcon size={19} aria-hidden="true" /><span><UiText text={label} /></span><b>{matchingRows.filter(row => matchesStatus(row, id)).length}</b>
         </button>)}
       </div>
@@ -186,7 +185,7 @@ function PremiumCatalog({ search, resetSearch, ...props }: Props & { search: str
               <UiText text={!row.available ? 'Coming soon' : resume ? 'Continue' : row.completed ? 'Retake' : 'Open'} /><ArrowRight size={20} aria-hidden="true" />
             </button>
             <button type="button" className="tl-card-secondary" disabled={!row.completed && !row.progressLabel && !row.practiceResults?.length} aria-label={`${uiCopy('Analyze')} ${row.title}`} title={uiCopy(row.completed || row.progressLabel || row.practiceResults?.length ? 'Analyze' : 'No completed attempt yet.')} onClick={() => navigate(`/ielts/analysis/${section}/${encodeURIComponent(row.id)}`, { state: { returnTo: location.pathname + location.search + location.hash, testTitle: row.title } })}><BarChart3 size={19} aria-hidden="true" /></button>
-            {resume && <DraftActions attempt={resume} />}
+            {resume && <Suspense fallback={null}><DraftActions attempt={resume} /></Suspense>}
           </div>
         </article>
       })}

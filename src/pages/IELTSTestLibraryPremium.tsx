@@ -3,7 +3,7 @@ import UiText from '@/components/common/UiText'
 import { lazy, Suspense, useEffect, useRef, useState, type KeyboardEvent } from 'react'
 import { useLocation, useNavigate, useParams } from 'react-router-dom'
 import { ArrowUpRight, BookOpenText, ChartNoAxesCombined, Headphones, Layers3, Mic, PenLine, Search } from 'lucide-react'
-import InProcessPanel from '@/components/tests/InProcessPanel'
+const InProcessPanel = lazy(() => import('@/components/tests/InProcessPanel'))
 import BrandPageLoader from '@/components/common/BrandPageLoader'
 import { Link } from 'react-router-dom'
 import { TestLibraryContext } from '@/components/catalog/TestLibraryContext'

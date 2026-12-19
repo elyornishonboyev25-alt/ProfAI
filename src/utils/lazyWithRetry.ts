@@ -4,7 +4,9 @@ import { recoverFromStaleBuild } from '@/utils/staleBuildRecovery'
 type LazyModule<T extends ComponentType<any>> = { default: T }
 
 export function lazyWithRetry<T extends ComponentType<any>>(importer: () => Promise<LazyModule<T>>) {
-  return lazy(async () => {
+  let pending: Promise<LazyModule<T>> | undefined
+  const load = () => pending ??= loadModule()
+  const loadModule = async () => {
     try {
       const loaded = await importer()
       if (!loaded?.default) throw new TypeError('Loaded module has no default export')
@@ -14,5 +16,6 @@ export function lazyWithRetry<T extends ComponentType<any>>(importer: () => Prom
       if (isRecovering) return new Promise<LazyModule<T>>(() => undefined)
       throw error
     }
-  })
+  }
+  return Object.assign(lazy(load), { preload: load })
 }

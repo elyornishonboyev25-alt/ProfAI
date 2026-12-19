@@ -1,13 +1,11 @@
 import { useAuthStore } from '@/store/authStore'
 import { useSpeakingStore } from '@/store/speakingStore'
-import { accountStorageFor } from './accountStorage'
+import { accountStorageFor, belongsToAccount, getAccountMutations } from './accountStorage'
 import { getReadingAnalysisHistory } from './readingAnalysisStorage'
 import { getWritingAnalysisHistory } from './writingAnalysisStorage'
-import { resolveIeltsTestById } from './ieltsTestCatalog'
 import { learningCenterApi } from '@/features/learningCenter/api'
 import { ieltsDetailsSyncKey, ieltsResultDetails } from '@/features/learningCenter/ieltsResultDetails'
 import { syncIeltsClassResult } from '@/features/learningCenter/ieltsResultSync'
-import { syncSavedSATAttemptResults } from '@/features/sat/resultSync'
 
 const running = new Map<string, Promise<void>>()
 
@@ -24,6 +22,8 @@ export function syncSavedPerformance(userId: string): Promise<void> {
     for (const entry of getReadingAnalysisHistory(userId)) {
       if (!current()) return
       if (entry.resultPayload.leaderboardEligible === false) continue
+      const { resolveIeltsTestById } = await import('./ieltsTestCatalog')
+      if (!current()) return
       const test = resolveIeltsTestById(entry.testId, entry.resultPayload)
       if (!test) continue
       const type = test.module === 'Listening' ? 'listening' : 'reading'
@@ -68,7 +68,19 @@ export function syncSavedPerformance(userId: string): Promise<void> {
         if (current()) storage.setItem(key, signature)
       } catch { /* Retain the history and retry on the next account sync. */ }
     }
-    if (current()) await syncSavedSATAttemptResults(userId)
+    // New and IELTS-only accounts must not download the SAT question bank to sync.
+    const isSatAttempt = (key: string) => /profai:sat:.*(?:attempt:v1|attempt-history:v1)$/.test(key)
+    let hasSat = [...getAccountMutations(userId).keys()].some(isSatAttempt)
+    try {
+      for (let index = 0; !hasSat && index < localStorage.length; index++) {
+        const key = localStorage.key(index)!
+        hasSat = belongsToAccount(key, userId) && isSatAttempt(key)
+      }
+    } catch { hasSat = true /* Preserve recovery when storage cannot be inspected. */ }
+    if (current() && hasSat) {
+      const { syncSavedSATAttemptResults } = await import('@/features/sat/resultSync')
+      if (current()) await syncSavedSATAttemptResults(userId)
+    }
   }
   const request = sync().finally(() => running.delete(userId))
   running.set(userId, request)

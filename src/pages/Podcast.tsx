@@ -315,6 +315,9 @@ export default function Podcast() {
   useEffect(() => {
     playingRef.current = playing
   }, [playing])
+  useEffect(() => () => {
+    window.dispatchEvent(new CustomEvent('profai:podcast-playback', { detail: { playing: false, id: episode.id, title: episode.title } }))
+  }, [episode.id, episode.title])
   useEffect(() => {
     startedRef.current = started
   }, [started])
@@ -440,12 +443,16 @@ export default function Podcast() {
               flash(`Resumed from ${formatTime(resumeAt)}`)
             }
           },
-          onError: () => { if (!cancelled) { window.clearTimeout(loadingTimeout); setPlaybackError(true) } },
+          onError: () => { if (!cancelled) {
+            window.clearTimeout(loadingTimeout); setPlaybackError(true)
+            window.dispatchEvent(new CustomEvent('profai:podcast-playback', { detail: { playing: false, id: episode.id, title: episode.title } }))
+          } },
           onStateChange: (event) => {
             if (cancelled) return
             const YTState = window.YT?.PlayerState
             if (!YTState) return
             const state = event.data
+            window.dispatchEvent(new CustomEvent('profai:podcast-playback', { detail: { playing: state === YTState.PLAYING, id: episode.id, title: episode.title } }))
             if (state === YTState.PLAYING) {
               setPlaying(true)
               setStarted(true)

@@ -33,6 +33,7 @@ import speakingAudioRoutes from './routes/speakingAudio.routes.js'
 import guestDiagnosticRoutes from './routes/guestDiagnostic.routes.js'
 import learningCentersRoutes from './routes/learningCenters.routes.js'
 import supportRoutes from './routes/support.routes.js'
+import ownerLearningRoutes from './routes/ownerLearning.routes.js'
 import billingRoutes from './routes/billing.routes.js'
 import launchGiftRoutes from './routes/launchGift.routes.js'
 import productReleaseRoutes from './routes/productRelease.routes.js'
@@ -113,6 +114,7 @@ app.use('/api/v1/ai-workspace', aiWorkspaceRoutes)
 app.use('/api/v1/guest-diagnostic', guestDiagnosticRoutes)
 app.use('/api/v1/learning-centers', learningCentersRoutes)
 app.use('/api/v1/support', supportRoutes)
+app.use('/api/v1/owner/learners', ownerLearningRoutes)
 app.use('/api/v1/billing', billingRoutes)
 app.use('/api/v1/launch-gift', launchGiftRoutes)
 app.use('/api/v1/releases', productReleaseRoutes)

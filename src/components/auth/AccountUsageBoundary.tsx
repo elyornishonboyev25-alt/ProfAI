@@ -8,6 +8,7 @@ import { startDeviceActivity } from '@/lib/deviceActivity'
 import { useAuthStore } from '@/store/authStore'
 import { useAccountUsageStore } from '@/store/accountUsageStore'
 import { accountUsageText } from '@/i18n/accountUsage'
+import LearningActivityTracker from '@/components/owner/LearningActivityTracker'
 
 export default function AccountUsageBoundary({ children }: { children: ReactNode }) {
   const owner = useAuthStore(state => state.user?.id)
@@ -118,7 +119,7 @@ export default function AccountUsageBoundary({ children }: { children: ReactNode
   const retained = allowed || verifiedOwner.current === owner
   return (
     <>
-    {retained && <div key={owner} data-account-workspace aria-hidden={!allowed || undefined} hidden={!allowed} ref={node => { if (node) node.inert = !allowed }} style={{ display: allowed ? 'contents' : 'none' }}>{children}</div>}
+    {retained && <div key={owner} data-account-workspace aria-hidden={!allowed || undefined} hidden={!allowed} ref={node => { if (node) node.inert = !allowed }} style={{ display: allowed ? 'contents' : 'none' }}>{children}<LearningActivityTracker enabled={allowed} /></div>}
     {!allowed && (status === 'checking' || status === 'active' ? <BrandPageLoader compact label={text.checking} /> : (
     <main className="device-access-page">
       <DeviceAccessPanel variant={status === 'blocked' ? 'in-use' : 'unavailable'} activeDevice={usage.details?.activeDevice}

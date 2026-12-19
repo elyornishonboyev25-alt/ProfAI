@@ -3,6 +3,9 @@ import { Activity, ChevronDown, ChevronUp, History, Monitor, Search, Smartphone,
 import { apiClient } from '@/lib/apiClient'
 import { activityText } from '@/i18n/ownerActivity'
 import type { OwnerLanguage } from '@/i18n/owner'
+import { useAuthStore } from '@/store/authStore'
+import { hasLearnerActivityAccess } from '@/utils/learnerActivity'
+import OwnerLearnerActivity from './OwnerLearnerActivity'
 
 type Device = { deviceId: string; deviceType: string; browser: string; os: string; ipAddress: string | null; online: boolean; firstSeenAt: string; lastSeenAt: string; loginAt: string }
 type Account = { id: string; fullName: string; email: string; deviceCount: number; onlineDevices: number; lastSeenAt: string }
@@ -15,6 +18,18 @@ function DeviceIcon({ type }: { type: string }) {
 }
 
 export default function OwnerAccountActivity({ language, reload }: { language: OwnerLanguage; reload: number }) {
+  const personal = useAuthStore(state => hasLearnerActivityAccess(state.user?.email))
+  const [learning, setLearning] = useState(personal)
+  return <>
+    {personal && <div className="learner-view-switch" role="group" aria-label={language === 'uz' ? 'Faoliyat bo‘limlari' : language === 'ru' ? 'Разделы активности' : 'Activity sections'}>
+      <button type="button" aria-pressed={learning} onClick={() => setLearning(true)}>{language === 'uz' ? 'O‘quv faoliyati' : language === 'ru' ? 'Учебная активность' : 'Learning activity'}</button>
+      <button type="button" aria-pressed={!learning} onClick={() => setLearning(false)}>{activityText('Devices', language)}</button>
+    </div>}
+    {personal && learning ? <OwnerLearnerActivity language={language} reload={reload} /> : <DeviceAccountActivity language={language} reload={reload} />}
+  </>
+}
+
+function DeviceAccountActivity({ language, reload }: { language: OwnerLanguage; reload: number }) {
   const t = (text: string, params?: Record<string, string | number>) => activityText(text, language, params)
   const locale = language === 'uz' ? 'uz-UZ' : language === 'ru' ? 'ru-RU' : 'en-US'
   const date = (value: string) => new Intl.DateTimeFormat(locale, { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit', hourCycle: 'h23', timeZone: 'Asia/Tashkent' }).format(new Date(value))

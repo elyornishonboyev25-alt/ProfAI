@@ -38,15 +38,21 @@
 .program-receipt-title>svg { box-sizing: content-box; padding: 11px; border: 1px solid #fff; border-radius: 14px; background: linear-gradient(145deg,#fff,#cfdcef99); box-shadow: inset 0 1px #fff,0 5px 9px #314f7721; flex-shrink: 0; }
 .program-receipt-title h3 { font-size: 16px; font-weight: 750; line-height: 1.4; letter-spacing: -.025em; }
 .program-receipt label { font-size: 12px; color: var(--partner-muted); }
+.program-buyer-control { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.program-buyer-control label { font-size: 13px; font-weight: 650; }
+.program-buyer-control input[type=number] { width: 100px; min-height: 48px; padding: 10px 12px; border: 1px solid #fff; border-bottom-color: #a3b4cc80; border-radius: 13px; background: #ffffff9c; box-shadow: inset 0 2px 5px #30486712,0 3px 7px #3048670d; color: var(--partner-ink); font-size: 22px; font-weight: 750; font-variant-numeric: tabular-nums; text-align: center; }
 .program-receipt input[type=range] { display: block; width: 100%; margin: 18px 0 21px; accent-color: #263b53; cursor: pointer; }
+.program-receipt .program-buyer-range { display: flex; justify-content: space-between; margin: -12px 0 14px; color: var(--partner-muted); font-size: 10px; }
 .program-receipt dl>div { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 11px 0; font-size: 13px; }
 .program-receipt dt { color: var(--partner-muted); line-height: 1.6; }
+.program-receipt dt small { display: block; margin: 3px 0 0; font-size: 11px; font-weight: 500; line-height: 1.5; }
 .program-receipt dd { font-weight: 750; font-variant-numeric: tabular-nums; white-space: nowrap; letter-spacing: -.025em; }
 .program-receipt dt span { display: inline-block; margin-left: 5px; font-size: 10px; font-weight: 700; color: #263b53; }
 .program-receipt .program-receipt-total { border-top: 1px solid var(--partner-line); padding: 18px 0; margin-top: 6px; }
 .program-receipt-total dd { font-size: 26px; }
 .program-receipt dl>.program-receipt-earning { padding: 16px; margin: 6px -7px; border: 1px solid #ffffff6b; border-radius: 16px; background: var(--partner-action); box-shadow: var(--partner-action-depth); color: #fff; }
 .program-receipt-earning dt, .program-receipt-earning dt span { color: #e2ebf9; }
+.program-receipt-earning dt small { color: #e2ebf9; }
 .program-receipt-earning dd { font-size: 20px; }
 .program-receipt dl>.program-receipt-bonus { padding: 13px 9px 8px; }
 .program-receipt p { margin-top: 16px; font-size: 11px!important; line-height: 1.85!important; color: var(--partner-muted); }

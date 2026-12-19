@@ -10,7 +10,9 @@ import { apiClient, ApiError } from '@/lib/apiClient'
 import { useAuthStore } from '@/store/authStore'
 import { useBillingStore, type WalletOverview } from '@/features/billing/store'
 import i18n from '@/i18n'
-import PartnerProgram from '@/features/affiliates/ProgramPublic'
+import PartnerProgram, { ProgramExample } from '@/features/affiliates/ProgramPublic'
+import PartnerDashboardCard from '@/features/affiliates/PartnerDashboardCard'
+import { partnerEarningsExample } from '@/features/affiliates/programExample'
 import AboutIvyGoo from '@/pages/AboutIvyGoo'
 import { isPublicAccountRoute } from '@/utils/accountAccess'
 
@@ -24,11 +26,12 @@ export async function run() {
   const summary = [{ currency: 'UZS', earned: 1600000, paid: 0, pending: 1600000, sales: 1 }, { currency: 'USD', earned: 0, paid: 0, pending: 0, sales: 0 }]
   const page = <T,>(items: T[]) => ({ items, total: items.length, page: 1, pageSize: 20 })
   const posts: Array<{ path: string; body: unknown }> = []
-  let invited = false, rejectInvite = false, hasPartner = true, restoredCode: string | null = partner.code, qualifiedBuyers = 4
+  let invited = false, rejectInvite = false, hasPartner = true, restoredCode: string | null = partner.code, qualifiedBuyers = 4, failAccount = false
   const wallet: WalletOverview = { canCreateClass: false, canJoinClass: false, subscriptions: [], orders: [], access: { kind: 'FREE', tier: 'FREE', active: false, startsAt: null, expiresAt: null, trialDays: null, daysRemaining: null } }
   useAuthStore.setState({ user: { id: 'affiliate-ui', email: partner.email, fullName: 'Partner', role: 'USER', access: wallet.access } as NonNullable<typeof previousUser> })
   useBillingStore.setState({ userId: 'affiliate-ui', wallet })
   apiClient.get = async <T,>(path: string) => {
+    if (path === '/billing/affiliates/me' && failAccount) throw new Error('Account check interrupted')
     if (path === '/billing/affiliates/me') return { partner: hasPartner ? { ...partner } : null, summary, referrals: 1, payoutReady: false, eligibility: { qualifiedBuyers, requiredBuyers: 5, unlocked: qualifiedBuyers >= 5, payoutReady: false, canWithdraw: false } } as T
     if (path.includes('/partners?')) return page([]) as T
     if (path === '/billing/affiliates/referral') return { code: restoredCode } as T
@@ -74,6 +77,47 @@ export async function run() {
   const submit = async (selector: string) => { await act(async () => element.querySelector(selector)!.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }))); await settle() }
   try {
     await i18n.changeLanguage('en')
+    await mount(<><ProgramExample /><ProgramExample compact /></>)
+    assert.equal(element.querySelector('.program-receipt-earning dd')?.textContent, '$9.60')
+    await input('#program-example-count', '25')
+    assert.equal(element.querySelector<HTMLInputElement>('#program-example')?.value, '25')
+    assert.equal(element.querySelector('.program-receipt-total dd')?.textContent, '$120.00')
+    assert.equal(element.querySelector('.program-receipt-earning dd')?.textContent, '$24.00')
+    assert.equal(element.querySelector('.program-receipt-bonus dd')?.textContent, '$2.25', 'sum individually rounded bonuses, not 10% of the total')
+    await input('#program-example', '1')
+    assert.equal(element.querySelector<HTMLInputElement>('#program-example-count')?.value, '1')
+    assert.equal(element.querySelector('.program-receipt-earning dd')?.textContent, '$0.96')
+    await input('#program-example-count', '0')
+    assert.equal(element.querySelector('.program-receipt-earning dd')?.textContent, '$0.00')
+    await input('#program-example-count', '10000')
+    assert.equal(element.querySelector<HTMLInputElement>('#program-example-count')?.value, '1000')
+    assert.equal(element.querySelector<HTMLInputElement>('#program-example-compact-count')?.value, '10', 'landing and public calculators have independent controls')
+    assert.equal(partnerEarningsExample(-4).earnedTotal, 0)
+    assert.equal(partnerEarningsExample(NaN).earnedTotal, 0)
+    await mount(<PartnerDashboardCard />)
+    assert.match(element.textContent ?? '', /K7M4Q9/)
+    assert.equal(element.querySelector('a')?.getAttribute('href'), '/partner')
+    assert.equal(element.querySelector('progress')?.value, 4)
+    partner.active = false; await mount(<PartnerDashboardCard />)
+    assert.match(element.textContent ?? '', /Code paused/)
+    assert.equal(element.querySelector('a')?.getAttribute('href'), '/partner', 'paused invitations still have a visible dashboard entry')
+    partner.active = true; hasPartner = false; await mount(<PartnerDashboardCard />)
+    assert.equal(element.querySelector('.dashboard-partner-card'), null)
+    hasPartner = true
+    await act(async () => window.dispatchEvent(new Event('focus'))); await settle()
+    assert.ok(element.querySelector('.dashboard-partner-card'), 'an invitation added while signed in appears on returning to the dashboard')
+    failAccount = true; await mount(<PartnerDashboardCard />)
+    assert.match(element.textContent ?? '', /could not load/)
+    failAccount = false; await click('Retry')
+    assert.ok(element.querySelector('.dashboard-partner-card'))
+    const partnerUser = useAuthStore.getState().user
+    hasPartner = false
+    await act(async () => useAuthStore.setState({ user: { ...partnerUser!, id: 'uninvited-account', email: 'other@gmail.com' } }))
+    assert.equal(element.querySelector('.dashboard-partner-card'), null, 'switching accounts never shows the previous partner’s code or balance')
+    await settle()
+    assert.equal(element.querySelector('.dashboard-partner-card'), null)
+    hasPartner = true
+    await act(async () => useAuthStore.setState({ user: partnerUser })); await settle()
     await mount(<OwnerAffiliates />)
     assert.match(element.textContent ?? '', /No partners yet/)
     await input('#affiliate-email', '  Partner@Gmail.com  '); await submit('.affiliate-invite')

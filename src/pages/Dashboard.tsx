@@ -24,6 +24,7 @@ import {
 } from 'lucide-react'
 import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
 import NotificationsBell from '@/components/layout/NotificationsBell'
+import PartnerDashboardCard from '@/features/affiliates/PartnerDashboardCard'
 import { hasOwnerAccess } from '@/utils/ownerAccess'
 import { Skeleton } from '@/components/common/Skeleton'
 import { ProfileAvatar } from '@/components/profile/ProfileAvatar'
@@ -263,6 +264,8 @@ export default function Dashboard() {
             </button>
           </div>
         </header>
+
+        <PartnerDashboardCard />
 
         <section className="dashboard-entrance-grid grid gap-4">
           <article className="dashboard-target-card dashboard-card-sheen">

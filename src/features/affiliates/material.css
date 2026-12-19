@@ -1,5 +1,5 @@
 /* Same Arctic glass and navy action materials as the learning dashboard. */
-:where(.program-public, .program-landing, .affiliate-panel, .partner-workspace) {
+:where(.program-public, .program-landing, .affiliate-panel, .partner-workspace, .dashboard-partner-card) {
   --partner-ink: #152236;
   --partner-muted: #52647d;
   --partner-line: #8297b333;

@@ -2,6 +2,8 @@
 
 The landing page links to `/partners`, with an interactive calculation, program rules and explicit enrollment consent. Joining is free and does not require an invitation or a subscription. Visitors verify Gmail through the existing signup flow, return to the program and accept rules version `2026-12-17`. The server records `joinedAt` and `termsVersion`; the learning account is retained.
 
+The calculator on both the landing and program pages uses a $6 monthly Premium example and 0–1,000 buyers. A number input and keyboard-accessible slider stay synchronized. It applies the 20% buyer discount, then calculates commission and inviter bonus per purchase in cents before multiplying by the number of buyers. Actual checkout prices remain catalog-driven.
+
 Owners can still add a Gmail before an account exists in Owner dashboard > Partners. That Gmail opens Account > Partner dashboard at `/partner`. Owner invitations retain their attribution and financial history. `/about` explains actual AI providers, submitted data, payments and support; `/privacy` and `/terms` provide focused views of the same maintained information.
 
 ## Three sharing actions
@@ -27,6 +29,8 @@ If A invites B and B invites C, A receives a bonus only from B's own sales, neve
 Commission and bonus are created in the same transaction that confirms payment and activates access. Pending, failed and canceled invoices earn nothing. A unique payment commission and unique bonus-to-commission link prevent duplicate callback credits. Orders created before the inviter connection do not generate retroactive bonuses.
 
 ## Dashboard and withdrawal qualification
+
+The learner dashboard shows an invited partner's code, separate UZS/USD balances, buyer qualification progress and an Open partner dashboard link above the learning cards. A paused code keeps this entry and previous earnings visible. Partner status is resolved from the signed-in account's Gmail, refreshed on focus/online/visibility and every 30 seconds while visible, and cleared from view immediately when switching accounts. Ordinary accounts receive no partner card; failed checks offer a retry.
 
 The private dashboard shows own-sales earnings, bonus earnings, transferred amounts, balances, buyer signup/application dates, purchases and bonus history. The direct partner table shows names, join dates, buyer counts, paid purchases, own-sales earnings and the viewer's bonus. Bonus history shows the source partner, plan, actual payment, source commission, bonus and timestamp. Buyer contact details are private. Tables are paginated; dates use Tashkent time.
 

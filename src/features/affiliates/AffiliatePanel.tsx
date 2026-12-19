@@ -1,17 +1,14 @@
 import { useEffect, useState, type FormEvent } from 'react'
 import { Copy, RefreshCw, TicketPercent, Users } from 'lucide-react'
 import { apiClient, ApiError } from '@/lib/apiClient'
-import { useAuthStore } from '@/store/authStore'
 import { useBillingText } from '@/features/billing/copy'
 import { productLabel, orderStatusLabel } from '@/features/billing/labels'
 import { PARTNER_MIN_BUYERS } from './program'
 import './affiliates.css'
 
-type Summary = { currency: string; earned: number; paid: number; pending: number; sales: number; ownEarned?: number; bonusEarned?: number }
-type Partner = { id: string; email: string; code: string; active: boolean }
+import { useAffiliateAccount, type PartnerSummary as Summary, type AffiliatePartner as Partner, type PartnerEligibility as Eligibility } from './useAffiliateAccount'
+export { useAffiliateAccount } from './useAffiliateAccount'
 type PartnerRow = Partner & { summary: Summary[]; _count: { referrals: number }; eligibility?: Eligibility }
-type Eligibility = { qualifiedBuyers: number; requiredBuyers: number; unlocked: boolean; payoutReady: boolean; canWithdraw: boolean }
-type Account = { partner: Partner | null; summary?: Summary[]; referrals?: number; payoutReady?: boolean; eligibility?: Eligibility; invitedPartners?: number }
 type Page<T> = { items: T[]; total: number; page: number; pageSize: number }
 type Referral = { createdAt: string; user: { id: string; fullName: string; createdAt: string } }
 type Sale = { sourceCommissionMinor?: number; id: string; paymentId?: string | null; plan: string; currency: string; amountMinor: number; status: string; createdAt: string; performedAt: string | null;
@@ -22,29 +19,6 @@ const date = (value: string) => new Intl.DateTimeFormat('uz-UZ', { dateStyle: 'm
 function usePartnerText() {
   const text = useBillingText()
   return { text, retry: text('Retry', 'Qayta urinish', 'Повторить'), loading: text('Loading…', 'Yuklanmoqda…', 'Загрузка…') }
-}
-
-export function useAffiliateAccount() {
-  const userId = useAuthStore(state => state.user?.id)
-  const [state, setState] = useState<{ userId?: string; data: Account | null; failed: boolean; fetchedAt?: number }>({ data: null, failed: false })
-  const [revision, setRevision] = useState(0)
-  useEffect(() => {
-    if (!userId) return
-    let alive = true, pending = false
-    const refresh = async () => {
-      if (pending) return
-      pending = true
-      try {
-        const data = await apiClient.get<Account>('/billing/affiliates/me')
-        if (alive) setState({ userId, data, failed: false, fetchedAt: Date.now() })
-      } catch { if (alive) setState({ userId, data: null, failed: true }) }
-      finally { pending = false }
-    }
-    void refresh()
-    const timer = window.setInterval(() => { if (!document.hidden) void refresh() }, 30000)
-    return () => { alive = false; window.clearInterval(timer) }
-  }, [userId, revision])
-  return { revision: state.fetchedAt ?? 0, data: state.userId === userId ? state.data : null, failed: state.userId === userId && state.failed, refresh: () => setRevision(value => value + 1) }
 }
 
 function PayoutNotice() {

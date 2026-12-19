@@ -11,6 +11,7 @@ import React from 'react'; import {createRoot} from 'react-dom/client'; import {
 import i18n from './src/i18n';
 import OwnerAffiliates from './src/features/affiliates/AffiliatePanel';
 import PartnerDashboard from './src/pages/PartnerDashboard';
+import Dashboard from './src/pages/Dashboard';
 import PartnerProgram, {ProgramLandingSection} from './src/features/affiliates/ProgramPublic';
 import AboutIvyGoo from './src/pages/AboutIvyGoo';
 import Membership from './src/features/billing/Membership';
@@ -26,6 +27,7 @@ useBillingStore.setState({userId:'affiliate-browser',wallet});
 const page=items=>({items,total:items.length,page:1,pageSize:20});
 let invited=false; window.calls=[];
 apiClient.get=async path=>{
+ if(path==='/dashboard/overview')return {metrics:{totalTests:0,averageScore:0,weeklyStudySeconds:0,currentRank:null,currentStreak:0},weeklyProgress:[],recommendedTests:[],activityTimeline:[],miniLeaderboard:[]};
  if(path==='/billing/affiliates/me')return {partner,summary,referrals:1,payoutReady:false,eligibility:{qualifiedBuyers:window.qualified,requiredBuyers:5,unlocked:window.qualified>=5,payoutReady:false,canWithdraw:false}};
  if(path==='/billing/affiliates/referral')return {code:partner.code};
  if(path.startsWith('/billing/affiliates/owner?'))return page(invited?[{...partner,summary,_count:{referrals:1}}]:[]);
@@ -45,11 +47,12 @@ const root=createRoot(document.getElementById('root'));
 let scene=0;
 function Destination(){const location=useLocation();return <pre id="fixture-register">{JSON.stringify(location.state)}</pre>}
 window.show=mode=>{
+ if(mode==='home'||mode==='homePaused')partner.active=mode==='home';
  const guest=['program','about','landing','guestCheckout'].includes(mode);
  const stored=fixtureUser||{id:'affiliate-browser',email:partner.email,fullName:'Partner',role:'USER',access:wallet.access};
  useAuthStore.setState({user:guest?null:stored});
- const path=mode==='owner'?'/owner':mode==='partner'?'/partner':mode==='about'?'/about':mode==='landing'?'/':mode==='program'||mode==='join'?'/partners?via='+partner.code:'/premium?promo='+partner.code;
- root.render(<MemoryRouter key={mode+(scene++)} initialEntries={[path]}><div style={{maxWidth:1180,margin:'24px auto',padding:16}}><Routes><Route path="/owner" element={<OwnerAffiliates/>}/><Route path="/partner" element={<PartnerDashboard/>}/><Route path="/partners" element={<PartnerProgram/>}/><Route path="/about" element={<AboutIvyGoo/>}/><Route path="/" element={<ProgramLandingSection/>}/><Route path="/register" element={<Destination/>}/><Route path="/premium" element={<Membership/>}/></Routes></div></MemoryRouter>);
+ const path=mode==='home'||mode==='homePaused'?'/dashboard':mode==='owner'?'/owner':mode==='partner'?'/partner':mode==='about'?'/about':mode==='landing'?'/':mode==='program'||mode==='join'?'/partners?via='+partner.code:'/premium?promo='+partner.code;
+ root.render(<MemoryRouter key={mode+(scene++)} initialEntries={[path]}><div style={{maxWidth:1180,margin:'24px auto',padding:16}}><Routes><Route path="/dashboard" element={<Dashboard/>}/><Route path="/owner" element={<OwnerAffiliates/>}/><Route path="/partner" element={<PartnerDashboard/>}/><Route path="/partners" element={<PartnerProgram/>}/><Route path="/about" element={<AboutIvyGoo/>}/><Route path="/" element={<ProgramLandingSection/>}/><Route path="/register" element={<Destination/>}/><Route path="/premium" element={<Membership/>}/></Routes></div></MemoryRouter>);
 };
 i18n.changeLanguage('uz').then(()=>window.show('owner'));
 `

@@ -42,6 +42,22 @@ with sync_playwright() as p:
             assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1')
             if width == 390:
                 page.screenshot(path=str(output / 'owner-mobile.png'), full_page=True)
+        for width, height in [(1440, 1000), (390, 844), (320, 740)]:
+            page.set_viewport_size({'width': width, 'height': height})
+            for mode in ['home', 'homePaused']:
+                page.evaluate(f"window.show('{mode}')")
+                expect(page.locator('.dashboard-partner-card')).to_be_visible()
+                expect(page.locator('.dashboard-partner-card code')).to_have_text('K7M4Q9')
+                expect(page.locator('.dashboard-partner-balance')).to_contain_text('$0.95')
+                assert page.locator('.dashboard-partner-open').get_attribute('href') == '/partner'
+                assert page.locator('.dashboard-partner-card').bounding_box()['y'] < page.locator('.dashboard-entrance-grid').bounding_box()['y']
+                if mode == 'homePaused':
+                    expect(page.locator('.dashboard-partner-paused')).to_be_visible()
+                assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1'), f'{mode} overflows at {width}'
+                page.screenshot(path=str(output / f'{mode}-{width}.png'), full_page=True)
+            page.locator('.dashboard-partner-open').click()
+            expect(page.get_by_role('heading', name='Hamkor kabineti', exact=True)).to_be_visible()
+        page.evaluate("window.show('home')")
         page.evaluate("window.show('checkout')")
         page.locator('.billing-plan-featured button').click()
         expect(page.locator('#checkout-promo-code')).to_have_value('K7M4Q9')
@@ -58,8 +74,17 @@ with sync_playwright() as p:
                 expect(page.locator('.program-main' if mode != 'landing' else '.program-landing')).to_be_visible()
                 if mode == 'program':
                     slider = page.locator('#program-example')
-                    slider.fill('200000')
-                    expect(page.locator('.program-receipt-total dd')).to_contain_text('160')
+                    slider.fill('25')
+                    expect(page.locator('#program-example-count')).to_have_value('25')
+                    expect(page.locator('.program-receipt-total dd')).to_have_text('$120.00')
+                    expect(page.locator('.program-receipt-earning dd')).to_have_text('$24.00')
+                    expect(page.locator('.program-receipt-bonus dd')).to_have_text('$2.25')
+                    page.locator('#program-example-count').fill('5')
+                    expect(slider).to_have_value('5')
+                    slider.focus()
+                    slider.press('ArrowRight')
+                    expect(page.locator('#program-example-count')).to_have_value('6')
+                    expect(page.locator('.program-receipt-earning dd')).to_have_text('$5.76')
                     expect(page.locator('.program-consent input')).not_to_be_checked()
                 if mode == 'about':
                     expect(page.locator('#ai')).to_contain_text('Google Gemini')
@@ -83,7 +108,7 @@ with sync_playwright() as p:
         expect(page.locator('#fixture-register')).to_contain_text('product=')
         expect(page.locator('#fixture-register')).to_contain_text('promo=K7M4Q9')
         assert not errors, errors
-        print(json.dumps({'result': 'passed', 'viewports': [1440, 390], 'checks': ['Gmail invitation', 'code', 'pause/reactivate', 'partner sales and team', 'five-buyer withdrawal gate', '20% checkout', 'public enrollment and consent', 'one-level invitation', 'guest checkout return', 'AI and data information', 'no page overflow'], 'screenshots': str(output)}, ensure_ascii=True), flush=True)
+        print(json.dumps({'result': 'passed', 'viewports': [1440, 390, 320], 'checks': ['buyer-count calculator and keyboard control', 'dashboard entry including paused codes', 'Gmail invitation', 'code', 'pause/reactivate', 'partner sales and team', 'five-buyer withdrawal gate', '20% checkout', 'public enrollment and consent', 'one-level invitation', 'guest checkout return', 'AI and data information', 'no page overflow'], 'screenshots': str(output)}, ensure_ascii=True), flush=True)
     finally:
         context.close()
         browser.close()

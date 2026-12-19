@@ -7,6 +7,7 @@ import { useBillingText } from '@/features/billing/copy'
 import { useAuthStore } from '@/store/authStore'
 import { ApiError, apiClient } from '@/lib/apiClient'
 import { PARTNER_TERMS_VERSION, clearPartnerInvitation, partnerInvitation } from './program'
+import { EXAMPLE_PREMIUM_PRICE_MINOR, MAX_EXAMPLE_BUYERS, partnerEarningsExample } from './programExample'
 import './program.css'
 
 export function PublicFrame({ children }: { children: ReactNode }) {
@@ -22,15 +23,29 @@ export function PublicFrame({ children }: { children: ReactNode }) {
 
 export function ProgramExample({ compact = false }: { compact?: boolean }) {
   const t = useBillingText()
-  const [amount, setAmount] = useState(100000)
-  const paid = Math.round(amount * .8), earned = Math.floor(paid * .2), bonus = Math.floor(earned * .1)
-  const money = (n: number) => `${new Intl.NumberFormat('uz-UZ').format(n)} UZS`
+  const [countInput, setCountInput] = useState('10')
+  const calculation = partnerEarningsExample(Number(countInput))
+  const { buyers, paidPerBuyer, earnedPerBuyer, bonusPerBuyer, paidTotal, earnedTotal, bonusTotal } = calculation
+  const money = (cents: number) => new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(cents / 100)
+  const sliderId = compact ? 'program-example-compact' : 'program-example'
+  const countId = `${sliderId}-count`
   return <div className={`program-receipt ${compact ? 'is-compact' : ''}`}>
-    <div className="program-receipt-title"><Wallet size={20} /><h3>{t('One purchase, clearly calculated', 'Bitta xaridning aniq hisobi', 'Понятный расчёт одной покупки')}</h3></div>
-    <label htmlFor={compact ? 'program-example-compact' : 'program-example'}>{t('Example plan price', 'Misol uchun tarif narxi', 'Пример стоимости тарифа')}</label>
-    <input id={compact ? 'program-example-compact' : 'program-example'} type="range" min={10000} max={500000} step={10000} value={amount} onChange={e => setAmount(Number(e.target.value))} />
-    <dl><div><dt>{t('Plan price', 'Tarif narxi', 'Стоимость тарифа')}</dt><dd>{money(amount)}</dd></div><div><dt>{t('Buyer discount', 'Xaridor chegirmasi', 'Скидка покупателю')}</dt><dd>−20%</dd></div><div className="program-receipt-total"><dt>{t('Buyer pays', 'Xaridor to‘laydi', 'Покупатель платит')}</dt><dd>{money(paid)}</dd></div><div className="program-receipt-earning"><dt>{t('Code owner earns', 'Kod egasi oladi', 'Владелец кода получает')} <span>20%</span></dt><dd>{money(earned)}</dd></div><div className="program-receipt-bonus"><dt>{t('Their inviter receives', 'Uni taklif qilgan hamkor oladi', 'Пригласивший партнёр получает')} <span>10%</span></dt><dd>{money(bonus)}</dd></div></dl>
-    <p>{t('Illustration, not a plan price or an earnings promise. The inviter bonus is paid by IvyGoo in addition to the code owner’s commission.', 'Bu hisoblash misoli. Haqiqiy narx to‘lov oynasida ko‘rsatiladi. Taklif bonusi kod egasining ulushidan ushlanmaydi, uni IvyGoo qo‘shimcha hisoblaydi.', 'Это пример расчёта. Актуальная цена указана при оплате. Бонус выплачивает IvyGoo дополнительно к комиссии владельца кода.')}</p>
+    <div className="program-receipt-title"><Wallet size={20} /><h3>{t('Calculate your Premium earnings', 'Premium daromadingizni hisoblang', 'Рассчитайте доход от Premium')}</h3></div>
+    <div className="program-buyer-control"><label htmlFor={countId}>{t('Premium buyers', 'Premium xaridorlari soni', 'Количество покупателей Premium')}</label>
+      <input id={countId} type="number" inputMode="numeric" min={0} max={MAX_EXAMPLE_BUYERS} step={1} value={countInput}
+        onChange={event => setCountInput(event.target.value === '' ? '' : String(partnerEarningsExample(Number(event.target.value)).buyers))}
+        onBlur={() => setCountInput(String(buyers))} />
+    </div>
+    <input id={sliderId} aria-label={t('Adjust the number of Premium buyers', 'Premium xaridorlari sonini surib tanlash', 'Выберите количество покупателей Premium')} type="range" min={0} max={MAX_EXAMPLE_BUYERS} step={1} value={buyers} onChange={event => setCountInput(event.target.value)} />
+    <div className="program-buyer-range" aria-hidden="true"><span>0</span><span>{MAX_EXAMPLE_BUYERS.toLocaleString('en-US')}</span></div>
+    <dl><div><dt>{t('Premium per buyer (example)', 'Bir xaridor uchun Premium (misol)', 'Premium на покупателя (пример)')}</dt><dd>{money(EXAMPLE_PREMIUM_PRICE_MINOR)}</dd></div>
+      <div><dt>{t('Buyer discount', 'Xaridor chegirmasi', 'Скидка покупателю')}</dt><dd>−20%</dd></div>
+      <div><dt>{t('Each buyer pays', 'Har bir xaridor to‘laydi', 'Каждый покупатель платит')}</dt><dd>{money(paidPerBuyer)}</dd></div>
+      <div className="program-receipt-total"><dt>{t('Total paid by buyers', 'Xaridorlarning jami to‘lovi', 'Общая сумма покупок')}<small>{buyers} × {money(paidPerBuyer)}</small></dt><dd>{money(paidTotal)}</dd></div>
+      <div className="program-receipt-earning"><dt>{t('You earn in total', 'Sizga jami hisoblanadi', 'Ваш общий доход')} <span>20%</span><small>{buyers} × {money(earnedPerBuyer)}</small></dt><dd aria-live="polite" aria-atomic="true">{money(earnedTotal)}</dd></div>
+      <div className="program-receipt-bonus"><dt>{t('Your inviter receives', 'Sizni taklif qilgan hamkor oladi', 'Ваш пригласивший получает')} <span>10%</span><small>{buyers} × {money(bonusPerBuyer)}</small></dt><dd>{money(bonusTotal)}</dd></div>
+    </dl>
+    <p>{t('Example based on a $6 monthly Premium plan. The actual price is shown at checkout. Only confirmed payments earn commission; each purchase is rounded down to cents. IvyGoo pays the inviter bonus separately.', 'Misol uchun oylik Premium narxi $6 deb olingan. Haqiqiy narx to‘lov oynasida ko‘rsatiladi. Faqat tasdiqlangan to‘lovlar daromad beradi; har bir xarid ulushi sentgacha pastga yaxlitlanadi. Taklif bonusini IvyGoo qo‘shimcha hisoblaydi.', 'Пример для месячного Premium за $6. Актуальная цена указана при оплате. Доход начисляется за подтверждённые платежи с округлением каждого начисления вниз до цента. Бонус пригласившему IvyGoo выплачивает отдельно.')}</p>
   </div>
 }
 

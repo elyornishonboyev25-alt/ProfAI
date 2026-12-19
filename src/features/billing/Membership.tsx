@@ -287,8 +287,8 @@ export default function Membership() {
 
     <PlanComparison />
     <details className="billing-glass membership-offers">
-      <summary><span>{text('Discounts & promo codes', 'Chegirmalar va promokodlar', 'Скидки и промокоды')}{wheelPercent > 0 && <small>−{wheelPercent}%</small>}</span><ChevronDown size={18} /></summary>
-      <div className="membership-offers-content"><PromoCode wheel={wheel} onRedeemed={() => void refresh()} onDiscount={(code, partner) => { promoInteraction.current++; restoreReferral.current = false; setPromoNotice(null); setPromoResolving(false); setPromoInput(code); setAppliedPromo(code); setAppliedPartner(!!partner); setQuote(null); setPromoError(null); setQuoteVersion(value => value + 1) }} /></div>
+      <summary><span>{text('Discounts & promo codes', 'Chegirmalar va promokodlar', 'Скидки и промокоды')}{cardDiscountPercent > 0 && <small>−{cardDiscountPercent}%</small>}</span><ChevronDown size={18} /></summary>
+      <div className="membership-offers-content"><PromoCode wheel={wheel} partnerApplied={partnerPricing} onRedeemed={() => void refresh()} onDiscount={(code, partner) => { promoInteraction.current++; restoreReferral.current = false; setPromoNotice(null); setPromoResolving(false); setPromoInput(code); setAppliedPromo(code); setAppliedPartner(!!partner); setQuote(null); setPromoError(null); setQuoteVersion(value => value + 1) }} /></div>
     </details>
     {!!wallet?.orders.length && <section className="billing-glass billing-history"><details><summary><CreditCard size={19} />{text('Your payments', 'To‘lovlaringiz', 'Ваши платежи')}<ChevronDown size={17} /></summary><div className="billing-payment-list">{wallet.orders.length ? wallet.orders.map(order => <div className="billing-history-row" key={order.id}><span><strong>{productLabel(order.plan, text)}</strong><small>{new Date(order.createdAt).toLocaleDateString()} · {order.method}</small></span><b>{orderStatusLabel(order.status, text)}</b></div>) : <p>{text('Your payments will appear here.', 'To‘lovlaringiz shu yerda ko‘rinadi.', 'Здесь появятся ваши платежи.')}</p>}</div></details></section>}
   </div></main>

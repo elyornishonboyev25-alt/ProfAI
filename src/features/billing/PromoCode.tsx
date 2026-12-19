@@ -19,7 +19,7 @@ type RedeemResponse =
   | { kind: 'CAMPAIGN'; months: number; startsAt: string; expiresAt: string; deferred: boolean; afterLaunchGift: boolean }
 
 /** Ways to pay less: the Telegram wheel, group buying and a friend's invitation code. */
-export default function PromoCode({ wheel, onRedeemed, onDiscount }: { wheel: WheelDiscountState & { refresh: () => Promise<void> }; onRedeemed: () => void; onDiscount?: (code: string, partner?: boolean) => void }) {
+export default function PromoCode({ wheel, onRedeemed, onDiscount, partnerApplied = false }: { wheel: WheelDiscountState & { refresh: () => Promise<void> }; onRedeemed: () => void; onDiscount?: (code: string, partner?: boolean) => void; partnerApplied?: boolean }) {
   const text = useBillingText()
   const navigate = useNavigate()
   const [params] = useSearchParams()
@@ -132,7 +132,7 @@ export default function PromoCode({ wheel, onRedeemed, onDiscount }: { wheel: Wh
       <h2 id="promo-center-title">{text('Discounts and promo codes', 'Chegirmalar va promokodlar', 'Скидки и промокоды')}</h2>
     </div>
 
-    {discount && countdown && countdown.left > 0 && <div className={`promo-live ${discount.percent === 50 ? 'is-jackpot' : ''}`} role="status">
+    {!partnerApplied && discount && countdown && countdown.left > 0 && <div className={`promo-live ${discount.percent === 50 ? 'is-jackpot' : ''}`} role="status">
       <span className="promo-live-badge">−{discount.percent}%</span>
       <div><strong>{text('Your wheel discount is applied to every plan', 'Baraban chegirmangiz barcha tariflarga qo‘llandi', 'Скидка с колеса применена ко всем тарифам')}</strong>
         <small>{text('Pay before the timer ends — after that the discount is gone.', 'Taymer tugashidan oldin to‘lang — keyin chegirma yo‘qoladi.', 'Оплатите до конца таймера — потом скидка сгорит.')}</small></div>

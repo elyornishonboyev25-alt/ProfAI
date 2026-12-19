@@ -173,6 +173,8 @@ export async function run() {
     assert.equal(element.querySelector('.billing-plan-featured .plans-old-price')?.textContent, '$5.99')
     assert.equal(element.querySelector('.billing-plan-featured .plans-discount-chip')?.getAttribute('data-discount-source'), 'promo')
     assert.doesNotMatch(element.querySelector('.billing-plan-featured .plans-discount-chip')?.textContent ?? '', /🎡/)
+    assert.equal(element.querySelector('.promo-live'), null, 'the wheel must not claim to be applied while partner pricing is active')
+    assert.match(element.querySelector('.membership-offers summary')?.textContent ?? '', /20%/)
     await act(async () => element.querySelector<HTMLButtonElement>('.billing-segment button:nth-child(2)')!.click()); await settle()
     assert.equal(element.querySelector('.billing-plan-featured .billing-plan-price strong')?.textContent, '$12.79')
     await act(async () => element.querySelector<HTMLButtonElement>('.billing-segment button:nth-child(3)')!.click()); await settle()

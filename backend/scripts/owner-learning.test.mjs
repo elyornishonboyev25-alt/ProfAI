@@ -34,6 +34,7 @@ before(async () => {
   replace(prisma.testAttempt, 'findMany', async () => [{ id: 'reading', testId: 'reading-1', percentage: 75, totalQuestions: 40, correctAnswers: 30, timeSpentSec: 2400, completedAt: now, test: { title: 'Reading 1', category: 'IELTS', subjects: ['Reading'] } }])
   replace(prisma.speakingSession, 'findMany', async () => [speaking])
   replace(prisma.xpEvent, 'findMany', async () => [{ earnedAt: now, eventKey: 'SPEAKING:local-1' }])
+  replace(prisma.xpEvent, 'createMany', async () => ({ count: 0 }))
   replace(prisma.aiConversationThread, 'findMany', async () => [{ id: 'chat', title: 'Practice conversation', contextMode: 'general', createdAt: now, updatedAt: now, _count: { messages: 8 } }])
   replace(prisma.voiceAllowanceSession, 'findMany', async () => [
     { id: 'voice', startedAt: new Date(now.getTime() - 120000), endedAt: now, expiresAt: new Date(now.getTime() + 600000), leaseExpiresAt: now, reservedSeconds: 1000, providerCallId: 'connected' },

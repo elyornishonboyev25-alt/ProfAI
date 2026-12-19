@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { ArrowLeft, BookOpen, Clock3, Headphones, MessageCircle, Mic, Search, ShieldCheck } from 'lucide-react'
+import { ArrowLeft, ArrowUpRight, BookOpen, CalendarDays, CheckCheck, ChevronRight, Clock3, Flame, Headphones, Info, Layers3, MessageCircle, Mic, Search, ShieldCheck, Sparkles, Users, Volume2 } from 'lucide-react'
 import { apiClient } from '@/lib/apiClient'
 import type { OwnerLanguage } from '@/i18n/owner'
 import { useAuthStore } from '@/store/authStore'
@@ -16,6 +16,12 @@ type Entry = { id: string; category: string; kind: string; title: string; at: st
 type List = { items: Person[]; total: number; pageSize: number }
 type Detail = { user: Person & { xp: number; level: number; currentStreak: number }; items: Entry[]; total: number; pageSize: number; summary: { tests: number; speaking: number; aiChats: number; aiVoice: number; durationSec: number; categories: Record<string, { events: number; durationSec: number }> }; aiUsage: { purpose: string; status: string; count: number }[] }
 const categoryKeys = ['tests', 'speaking', 'ai', 'articles', 'podcast', 'vocabulary', 'shadowing', 'other'] as const
+const categoryIcons = { tests: BookOpen, speaking: Mic, ai: MessageCircle, articles: BookOpen, podcast: Headphones, vocabulary: Layers3, shadowing: Volume2, other: Sparkles }
+const designCopy = {
+  en: { open: 'View activity', timing: 'How study time is calculated', level: 'Level', streak: 'Day streak', historyIntro: 'Results and learning sessions, in one timeline.', directory: 'Account directory' },
+  uz: { open: 'Faoliyatni ko‘rish', timing: 'O‘qish vaqti qanday hisoblanadi?', level: 'Daraja', streak: 'Kunlik seriya', historyIntro: 'Natijalar va mashg‘ulotlar bir tarixda.', directory: 'Foydalanuvchilar' },
+  ru: { open: 'Смотреть активность', timing: 'Как считается время обучения', level: 'Уровень', streak: 'Дней подряд', historyIntro: 'Результаты и занятия в одной истории.', directory: 'Пользователи' },
+}
 
 export default function OwnerLearnerActivity({ language, reload }: { language: OwnerLanguage; reload: number }) {
   const email = useAuthStore(state => state.user?.email)
@@ -24,6 +30,7 @@ export default function OwnerLearnerActivity({ language, reload }: { language: O
 
 function Learners({ language, reload }: { language: OwnerLanguage; reload: number }) {
   const c = copy[language]
+  const d = designCopy[language]
   const locale = language === 'uz' ? 'uz-UZ' : language === 'ru' ? 'ru-RU' : 'en-US'
   const date = (at?: string | null) => at ? new Intl.DateTimeFormat(locale, { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit', hourCycle: 'h23', timeZone: 'Asia/Tashkent' }).format(new Date(at)) : c.unknown
   const duration = (seconds: number | null) => {
@@ -57,23 +64,44 @@ function Learners({ language, reload }: { language: OwnerLanguage; reload: numbe
     return () => controller.abort()
   }, [query, page, selected, historyPage, category, days, reload, tick])
   const label = (key: string) => c[key as keyof typeof c] ?? key
-  const pager = (current: number, total: number, size: number, change: (page: number) => void) => <div className="learner-pager"><span>{total.toLocaleString(locale)} {selected ? c.total : c.accounts.toLowerCase()}</span><div><button type="button" disabled={loading || current <= 1} onClick={() => change(current - 1)}>{c.previous}</button><span>{current} / {Math.max(1, Math.ceil(total / size))}</span><button type="button" disabled={loading || current * size >= total} onClick={() => change(current + 1)}>{c.next}</button></div></div>
-  return <section className="learner-panel" aria-labelledby="learner-panel-title">
-    <header className="learner-heading"><div><h2 id="learner-panel-title">{c.title}</h2><p>{c.intro}</p></div><span className="learner-private"><ShieldCheck size={16} />{c.private}</span></header>
-    {selected ? <button className="learner-back" type="button" onClick={() => { setSelected(null); setDetail(null) }}><ArrowLeft size={17} />{c.back}</button> : <label className="learner-search"><Search size={18} /><input aria-label={c.search} placeholder={c.search} value={search} onChange={event => setSearch(event.target.value)} /></label>}
-    {selected && <div className="learner-filters"><select aria-label={c.all} value={category} onChange={event => { setCategory(event.target.value); setHistoryPage(1) }}><option value="all">{c.all}</option>{categoryKeys.map(key => <option key={key} value={key}>{c[key]}</option>)}</select><select aria-label={c.period} value={days} onChange={event => { setDays(event.target.value); setHistoryPage(1) }}><option value="all">{c.allTime}</option><option value="1">{c.day}</option><option value="7">{c.week}</option><option value="30">{c.month}</option></select></div>}
+  const pager = (current: number, total: number, size: number, change: (page: number) => void) => (
+    <div className="learner-pager">
+      <span><strong>{total.toLocaleString(locale)}</strong> {selected ? c.total : c.accounts.toLowerCase()}</span>
+      <div>
+        <button type="button" disabled={loading || current <= 1} onClick={() => change(current - 1)}><ArrowLeft size={15} />{c.previous}</button>
+        <span>{current} / {Math.max(1, Math.ceil(total / size))}</span>
+        <button type="button" disabled={loading || current * size >= total} onClick={() => change(current + 1)}>{c.next}<ChevronRight size={15} /></button>
+      </div>
+    </div>
+  )
+  return <section className={`learner-panel ${selected ? 'is-detail' : 'is-directory'}`} aria-labelledby="learner-panel-title">
+    <header className="learner-heading">
+      <div className="learner-heading-content"><span className="learner-heading-icon"><Users size={25} strokeWidth={1.6} /></span><div><h2 id="learner-panel-title">{c.title}</h2><p>{c.intro}</p></div></div>
+      <span className="learner-private"><ShieldCheck size={16} />{c.private}</span>
+    </header>
+    <div className="learner-toolbar">
+      {selected ? <button className="learner-back" type="button" onClick={() => { setSelected(null); setDetail(null) }}><ArrowLeft size={16} />{c.back}</button> : <div className="learner-directory-title"><h3>{d.directory}</h3>{list && <span>{list.total.toLocaleString(locale)}</span>}</div>}
+      {selected ? <div className="learner-filters">
+        <label><Layers3 size={16} /><select aria-label={c.all} value={category} onChange={event => { setCategory(event.target.value); setHistoryPage(1) }}><option value="all">{c.all}</option>{categoryKeys.map(key => <option key={key} value={key}>{c[key]}</option>)}</select></label>
+        <label><CalendarDays size={16} /><select aria-label={c.period} value={days} onChange={event => { setDays(event.target.value); setHistoryPage(1) }}><option value="all">{c.allTime}</option><option value="1">{c.day}</option><option value="7">{c.week}</option><option value="30">{c.month}</option></select></label>
+      </div> : <label className="learner-search"><Search size={18} /><input aria-label={c.search} placeholder={c.search} value={search} onChange={event => setSearch(event.target.value)} /></label>}
+    </div>
     {error && <div className="learner-error" role="alert">{c.error} <button type="button" onClick={() => setTick(value => value + 1)}>{c.retry}</button></div>}
-    {loading && <p className="learner-empty" role="status">{c.loading}</p>}
+    {loading && <div className="learner-loading" role="status"><span className="learner-loading-mark"><Users size={25} strokeWidth={1.6} /></span><p>{c.loading}</p><div className="learner-skeletons" aria-hidden="true"><i /><i /><i /></div></div>}
     {list && <><div className="learner-accounts">{list.items.map(person => <button type="button" key={person.id} className="learner-account" onClick={() => { setSelected(person.id); setHistoryPage(1); setCategory('all'); setDays('all'); setList(null) }}>
-      <span className="learner-initial">{person.fullName.slice(0, 1).toUpperCase()}</span><span className="learner-identity"><strong>{person.fullName}</strong><span>{person.email}</span>{person.nickname && <small>@{person.nickname}</small>}</span><span className="learner-dates"><span>{c.joined}: {date(person.createdAt)}</span><span>{c.last}: {date(person.lastSeenAt)}</span></span><BookOpen size={19} aria-hidden="true" />
-    </button>)}</div>{list.total === 0 && <p className="learner-empty">{c.noUsers}</p>}{pager(page, list.total, list.pageSize, setPage)}</>}
-    {detail && <><div className="learner-profile"><span className="learner-initial">{detail.user.fullName.slice(0, 1).toUpperCase()}</span><div><h3>{detail.user.fullName}</h3><p>{detail.user.email}{detail.user.nickname && ` · @${detail.user.nickname}`}</p><small>{c.joined}: {date(detail.user.createdAt)} · XP {detail.user.xp} · Level {detail.user.level}</small></div></div>
-      <div className="learner-stats">{[{ name: c.tests, value: detail.summary.tests, Icon: BookOpen }, { name: c.speaking, value: detail.summary.speaking, Icon: Mic }, { name: c.chats, value: `${detail.summary.aiChats} / ${detail.summary.aiVoice}`, Icon: MessageCircle }, { name: c.duration, value: duration(detail.summary.durationSec || null), Icon: Clock3 }].map(stat => <div key={stat.name}><stat.Icon size={19} /><span>{stat.name}</span><strong>{stat.value}</strong></div>)}</div>
-      <div className="learner-category-times">{categoryKeys.map(key => <button type="button" key={key} aria-pressed={category === key} onClick={() => { setCategory(category === key ? 'all' : key); setHistoryPage(1) }}><span>{key === 'podcast' ? <Headphones size={15} /> : key === 'articles' ? <BookOpen size={15} /> : null}{c[key]}</span><strong>{duration(detail.summary.categories[key]?.durationSec || null)}</strong></button>)}</div>
-      <p className="learner-note">{c.note}</p><h3 className="learner-history-heading">{c.history}</h3>
-      <div className="learner-history">{detail.items.map(entry => <article className="learner-entry" key={entry.id}><div className="learner-entry-main"><span className={`learner-category learner-category-${entry.category}`}>{label(entry.category)}</span><h4>{entry.kind === 'daily-time' ? `${label(entry.category)} · ${c.daily}` : entry.title}</h4><time dateTime={entry.at}>{date(entry.at)}</time></div><dl><div><dt>{c.result}</dt><dd>{entry.score !== null ? <strong className="learner-score">{entry.score.toLocaleString(locale, { maximumFractionDigits: 2 })}{entry.maxScore ? ` / ${entry.maxScore}` : ''}</strong> : entry.kind === 'chat' ? `${entry.details.messages} ${c.messages}` : entry.details.partial ? c.partial : '—'}</dd></div><div><dt>{c.time}</dt><dd>{duration(entry.durationSec)}{['visit', 'playback', 'daily-time'].includes(entry.kind) && <small>{entry.kind === 'playback' ? c.playback : c.visit}</small>}{entry.details.estimated && <small>{c.estimated}</small>}</dd></div></dl>
+      <span className="learner-account-top"><span className="learner-initial">{person.fullName.slice(0, 1).toUpperCase()}</span>{person.nickname && <span className="learner-handle">@{person.nickname}</span>}<ArrowUpRight size={18} aria-hidden="true" /></span>
+      <span className="learner-identity"><strong>{person.fullName}</strong><span>{person.email}</span></span>
+      <span className="learner-dates"><span><CalendarDays size={14} /><span>{c.joined}<strong>{date(person.createdAt)}</strong></span></span><span><Clock3 size={14} /><span>{c.last}<strong>{date(person.lastSeenAt)}</strong></span></span></span>
+      <span className="learner-account-action">{d.open}<ChevronRight size={16} aria-hidden="true" /></span>
+    </button>)}</div>{list.total === 0 && <div className="learner-empty"><Users size={29} /><p>{c.noUsers}</p></div>}{pager(page, list.total, list.pageSize, setPage)}</>}
+    {detail && <><div className="learner-profile"><span className="learner-initial">{detail.user.fullName.slice(0, 1).toUpperCase()}</span><div className="learner-profile-name"><h3>{detail.user.fullName}</h3><p>{detail.user.email}{detail.user.nickname && <span className="learner-handle">@{detail.user.nickname}</span>}</p><small><CalendarDays size={13} />{c.joined}: {date(detail.user.createdAt)}</small></div><div className="learner-profile-badges"><span><Sparkles size={15} /><strong>{detail.user.xp.toLocaleString(locale)}</strong> XP</span><span><Layers3 size={15} />{d.level} <strong>{detail.user.level}</strong></span><span><Flame size={15} /><strong>{detail.user.currentStreak}</strong> {d.streak}</span></div></div>
+      <div className="learner-stats">{[{ name: c.tests, value: detail.summary.tests, Icon: BookOpen }, { name: c.speaking, value: detail.summary.speaking, Icon: Mic }, { name: c.chats, value: `${detail.summary.aiChats} / ${detail.summary.aiVoice}`, Icon: MessageCircle }, { name: c.duration, value: duration(detail.summary.durationSec || null), Icon: Clock3 }].map((stat, index) => <div className={`learner-stat ${index === 3 ? 'is-highlight' : ''}`} key={stat.name}><span className="learner-stat-icon"><stat.Icon size={20} strokeWidth={1.7} /></span><span className="learner-stat-label">{stat.name}</span><strong>{stat.value}</strong></div>)}</div>
+      <div className="learner-category-times">{categoryKeys.map(key => { const Icon = categoryIcons[key]; return <button type="button" key={key} aria-pressed={category === key} onClick={() => { setCategory(category === key ? 'all' : key); setHistoryPage(1) }}><span className="learner-time-icon"><Icon size={18} strokeWidth={1.7} /></span><span className="learner-time-copy"><span>{c[key]}</span><strong>{duration(detail.summary.categories[key]?.durationSec || null)}</strong></span><ChevronRight size={14} className="learner-time-chevron" /></button> })}</div>
+      <details className="learner-note"><summary><Info size={15} />{d.timing}<ChevronRight size={14} /></summary><p>{c.note}</p></details>
+      <div className="learner-history-header"><div><h3 className="learner-history-heading">{c.history}</h3><p>{d.historyIntro}</p></div><span><CheckCheck size={16} />{detail.total.toLocaleString(locale)} {c.total}</span></div>
+      <div className="learner-history">{detail.items.map(entry => { const Icon = categoryIcons[entry.category as keyof typeof categoryIcons] ?? Sparkles; return <article className="learner-entry" key={entry.id}><div className="learner-entry-main"><span className="learner-entry-icon"><Icon size={21} strokeWidth={1.6} /></span><span className={`learner-category learner-category-${entry.category}`}>{label(entry.category)}</span><h4>{entry.kind === 'daily-time' ? `${label(entry.category)} · ${c.daily}` : entry.title}</h4><time dateTime={entry.at}><CalendarDays size={12} />{date(entry.at)}</time></div><dl><div className={entry.score !== null ? 'has-score' : ''}><dt>{c.result}</dt><dd>{entry.score !== null ? <strong className="learner-score">{entry.score.toLocaleString(locale, { maximumFractionDigits: 2 })}{entry.maxScore ? <small> / {entry.maxScore}</small> : ''}</strong> : entry.kind === 'chat' ? `${entry.details.messages} ${c.messages}` : entry.details.partial ? c.partial : '—'}</dd></div><div><dt><Clock3 size={12} />{c.time}</dt><dd>{duration(entry.durationSec)}{['visit', 'playback', 'daily-time'].includes(entry.kind) && <small>{entry.kind === 'playback' ? c.playback : c.visit}</small>}{entry.details.estimated && <small>{c.estimated}</small>}</dd></div></dl>
         <div className="learner-entry-details">{typeof entry.details.skill === 'string' && <span>{entry.details.skill}</span>}{typeof entry.details.correct === 'number' && <span>{c.correct}: {entry.details.correct}/{entry.details.total}</span>}{['fluency', 'lexical', 'grammar', 'pronunciation', 'words'].map(key => typeof entry.details[key] === 'number' && <span key={key}>{label(key)}: {entry.details[key]}</span>)}{entry.details.partial && <span>{c.partial}</span>}</div>
-      </article>)}</div>{detail.items.length === 0 && <p className="learner-empty">{c.empty}</p>}{pager(historyPage, detail.total, detail.pageSize, setHistoryPage)}
+      </article> })}</div>{detail.items.length === 0 && <div className="learner-empty"><BookOpen size={29} /><p>{c.empty}</p></div>}{pager(historyPage, detail.total, detail.pageSize, setHistoryPage)}
       {detail.aiUsage.length > 0 && <details className="learner-ai-usage"><summary>{c.usage}</summary>{detail.aiUsage.map(row => <p key={`${row.purpose}:${row.status}`}><span>{row.purpose}</span><span>{c.success}: {row.status}</span><strong>{row.count}</strong></p>)}</details>}
     </>}
   </section>

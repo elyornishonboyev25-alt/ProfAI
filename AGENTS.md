@@ -2,6 +2,12 @@
 
 - The user's personal ProfAI account is `elyornishonboyev000` (`elyornishonboyev000@gmail.com`). Use this account when the user asks to open their own account.
 
+## Design preference
+
+- Build new features and redesigns to the same professional visual standard as the site's IELTS and SAT catalogs. Match the surrounding site rather than introducing a plain, disconnected interface.
+- Follow the current live palette and shared theme tokens: midnight navy actions, arctic/icy blue and silver glass surfaces, translucent cards, and subtle white highlights. Verify the live site and the final theme overrides before choosing colors; legacy variable names containing `red` or `crimson` can resolve to navy. Carry the treatment through headings, cards, navigation, filters, buttons, loading and empty states, and mobile layouts.
+- Inspect the existing IELTS/SAT styles before making design decisions, and visually verify desktop and mobile layouts before delivery. Preserve readability, keyboard focus, and reduced-motion support.
+
 # Repository workflow
 
 - After completing a user-requested code change, commit only the files changed for that task and push the current branch to its configured upstream.

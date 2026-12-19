@@ -182,6 +182,8 @@ test('claims survive reload, are idempotent and reject self-referral, replacemen
   assert.equal(pausedAccount.body.partner.code, codeA)
   assert.equal(pausedAccount.body.partner.active, false, 'pausing a code does not hide the Gmail owner’s dashboard')
   assert.equal((await claim(codeA, 'outsider')).status, 400)
+  assert.equal((await claim(codeA, 'outsider')).body.code, 'PARTNER_CODE_INACTIVE')
+  assert.equal((await call(`/billing/quote?product=PRO_1&currency=USD&promoCode=${codeA}`, { user: 'outsider' })).body.code, 'PARTNER_CODE_INACTIVE')
   assert.equal((await call('/billing/affiliates/referral', { user: 'customer' })).body.code, null)
 })
 

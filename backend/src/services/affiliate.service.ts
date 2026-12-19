@@ -59,7 +59,7 @@ export async function affiliatePromotion(raw: string | undefined, product: Billi
   if (!affiliateCode(code)) return resolveCheckoutPromotion(raw, product)
   const partner = await findAffiliateByCode(code, tx)
   if (!partner) return resolveCheckoutPromotion(raw, product)
-  if (!partner?.active) throw new BillingError('INVALID_PROMO_CODE', 'This partner code is inactive or invalid.', 400)
+  if (!partner.active) throw new BillingError('PARTNER_CODE_INACTIVE', 'This partner code has been paused by its owner.', 400)
   const user = await tx.user.findUniqueOrThrow({ where: { id: userId }, select: { email: true } })
   if (partner.email === user.email.trim().toLowerCase()) throw new BillingError('SELF_REFERRAL', 'You cannot use your own partner code.', 400)
   const referral = await tx.affiliateReferral.findUnique({ where: { userId } })
@@ -71,7 +71,8 @@ export async function claimAffiliate(tx: Tx, userId: string, partnerId: string) 
   // Serialize with owner activation changes and concurrent claims for the same user.
   await tx.$queryRaw`SELECT "id" FROM "AffiliatePartner" WHERE "id" = ${partnerId} FOR UPDATE`
   const partner = await tx.affiliatePartner.findUnique({ where: { id: partnerId } })
-  if (!partner?.active) throw new BillingError('INVALID_PROMO_CODE', 'This partner code is inactive or invalid.', 400)
+  if (!partner) throw new BillingError('INVALID_PROMO_CODE', 'This partner code is invalid.', 400)
+  if (!partner.active) throw new BillingError('PARTNER_CODE_INACTIVE', 'This partner code has been paused by its owner.', 400)
   const user = await tx.user.findUniqueOrThrow({ where: { id: userId }, select: { email: true } })
   if (partner.email === user.email.trim().toLowerCase()) throw new BillingError('SELF_REFERRAL', 'You cannot use your own partner code.', 400)
   const referral = await tx.affiliateReferral.upsert({ where: { userId }, create: { userId, partnerId }, update: {} })

@@ -16,6 +16,8 @@ Partner codes contain six uppercase letters/digits, for example `K7M4Q9`. Genera
 
 Buyer attribution and partner invitations are separate. Pending partner invitations survive signup in session storage. A buyer can have one code owner; reapplying the same code is idempotent. Self-referrals and switching code owners are rejected. A partner's inviter is fixed on first enrollment. Self-invitations, cycles, inactive invitations and retroactive bonuses are rejected. Pausing a code stops new claims and invitations while preserving confirmed earnings and reports.
 
+Checkout distinguishes own codes, paused partner codes (`PARTNER_CODE_INACTIVE`), missing/expired codes and temporary connection failures. An already-linked account restores its saved active partner code and keeps the original attribution; it never switches partners. Failures also appear next to the checkout code field; payment waits for successful correction or an explicit choice to continue without a code. Removing an unsuccessful code clears the URL and notice, refreshes the full-price quote and ignores late responses. Ordinary URL promotions retain underscores and do not claim a partner. Both checkout and the general promo box offer the same recovery for an existing partner.
+
 ## Confirmed purchases and one-level bonuses
 
 A partner code gives the buyer 20% off the full invoice, without stacking a wheel discount. The signed account-bound quote must match at checkout. The selected product and promo survive signup; returning to checkout does not automatically charge a card. Card details are entered on the payment provider's page.

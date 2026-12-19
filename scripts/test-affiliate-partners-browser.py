@@ -64,6 +64,26 @@ with sync_playwright() as p:
         expect(page.locator('.billing-checkout-promo-applied')).to_contain_text('Qo‘llandi')
         expect(page.locator('.billing-checkout-amount > strong')).to_contain_text('62 270')
         page.screenshot(path=str(output / 'checkout-mobile.png'), full_page=True)
+        for width, height in [(1440, 1000), (390, 844)]:
+            page.set_viewport_size({'width': width, 'height': height})
+            for mode, reason in [('ownCode', 'SELF_REFERRAL'), ('pausedCode', 'PARTNER_CODE_INACTIVE'), ('savedCode', 'RESTORED'), ('networkCode', 'UNAVAILABLE')]:
+                page.evaluate(f"window.show('{mode}')")
+                expect(page.locator('.billing-promo-notice')).to_have_attribute('data-reason', reason)
+                page.locator('.billing-plan-featured button').click()
+                if mode == 'savedCode':
+                    expect(page.locator('#checkout-promo-code')).to_have_value('K7M4Q9')
+                    expect(page.locator('.billing-checkout-pay')).to_be_enabled()
+                elif mode == 'networkCode':
+                    page.evaluate('window.claimFailure=null')
+                    page.locator('.billing-promo-notice button').first.click()
+                    expect(page.locator('.billing-promo-notice')).to_have_count(0)
+                    expect(page.locator('.billing-checkout-pay')).to_be_enabled()
+                else:
+                    page.screenshot(path=str(output / f'{mode}-{width}.png'), full_page=True)
+                    page.locator('.billing-promo-notice button').click()
+                    expect(page.locator('.billing-promo-notice')).to_have_count(0)
+                    expect(page.locator('#checkout-promo-code')).to_have_value('')
+                    expect(page.locator('.billing-checkout-pay')).to_be_enabled()
         page.evaluate("window.qualified=5; window.show('partner')")
         expect(page.locator('.affiliate-withdraw-button')).to_be_disabled()
         page.evaluate('window.qualified=3')
@@ -108,7 +128,7 @@ with sync_playwright() as p:
         expect(page.locator('#fixture-register')).to_contain_text('product=')
         expect(page.locator('#fixture-register')).to_contain_text('promo=K7M4Q9')
         assert not errors, errors
-        print(json.dumps({'result': 'passed', 'viewports': [1440, 390, 320], 'checks': ['buyer-count calculator and keyboard control', 'dashboard entry including paused codes', 'Gmail invitation', 'code', 'pause/reactivate', 'partner sales and team', 'five-buyer withdrawal gate', '20% checkout', 'public enrollment and consent', 'one-level invitation', 'guest checkout return', 'AI and data information', 'no page overflow'], 'screenshots': str(output)}, ensure_ascii=True), flush=True)
+        print(json.dumps({'result': 'passed', 'viewports': [1440, 390, 320], 'checks': ['promo failure recovery and retry', 'buyer-count calculator and keyboard control', 'dashboard entry including paused codes', 'Gmail invitation', 'code', 'pause/reactivate', 'partner sales and team', 'five-buyer withdrawal gate', '20% checkout', 'public enrollment and consent', 'one-level invitation', 'guest checkout return', 'AI and data information', 'no page overflow'], 'screenshots': str(output)}, ensure_ascii=True), flush=True)
     finally:
         context.close()
         browser.close()

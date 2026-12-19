@@ -9,13 +9,20 @@ import tailwindcss from 'tailwindcss'
 const source = `
 import React from 'react'; import {createRoot} from 'react-dom/client'; import {MemoryRouter, Routes, Route, useLocation} from 'react-router-dom';
 import i18n from './src/i18n';
+import './src/styles/premium-identity.css';
+import './src/styles/workspace-refinement.css';
+import './src/styles/ielts-exam-workspace.css';
+import './src/styles/ivygoo-glass.css';
+import './src/styles/midnight-navy.css';
+import './src/styles/catalog-glass-finish.css';
+import './src/styles/responsive-workspace.css';
 import OwnerAffiliates from './src/features/affiliates/AffiliatePanel';
 import PartnerDashboard from './src/pages/PartnerDashboard';
 import Dashboard from './src/pages/Dashboard';
 import PartnerProgram, {ProgramLandingSection} from './src/features/affiliates/ProgramPublic';
 import AboutIvyGoo from './src/pages/AboutIvyGoo';
 import Membership from './src/features/billing/Membership';
-import {apiClient} from './src/lib/apiClient'; import {useAuthStore} from './src/store/authStore';
+import {apiClient,ApiError} from './src/lib/apiClient'; import {useAuthStore} from './src/store/authStore';
 import {useBillingStore} from './src/features/billing/store'; import {BILLING_PRODUCTS} from './src/features/billing/catalog';
 const partner={id:'partner-a',email:'partner@gmail.com',code:'K7M4Q9',active:true};
 window.qualified=3;
@@ -38,15 +45,16 @@ apiClient.get=async path=>{
  if(path==='/billing/plans')return {products:BILLING_PRODUCTS,providers:[{code:'PAYME',currency:'UZS',enabled:true}]};
  if(path==='/billing/discount')return {spun:false,discount:null};
  if(path==='/promo/status')return {telegramEnabled:true,botUsername:'IvyGoo_bot'};
- if(path.startsWith('/billing/quote?')){const q=new URL(path,'http://localhost').searchParams;const p=BILLING_PRODUCTS.find(p=>p.code===q.get('product')); const cents=Math.round(p.amountUsd*.8);return {partnerPromo:true,product:p.code,currency:'UZS',promoCode:partner.code,amountUsd:cents,amountUzs:cents*130,subtotalUsd:p.amountUsd,subtotalUzs:p.amountUsd*130,promoDiscountUsd:p.amountUsd-cents,promoDiscountUzs:(p.amountUsd-cents)*130,rate:13000,date:'2026-12-16',expiresAt:Date.now()+900000,token:'fixture-quote'};}
+ if(path.startsWith('/billing/quote?')){const q=new URL(path,'http://localhost').searchParams;const p=BILLING_PRODUCTS.find(p=>p.code===q.get('product')); const promoCode=q.get('promoCode')||'';const cents=Math.round(p.amountUsd*(promoCode ? .8 : 1));return {partnerPromo:!!promoCode,product:p.code,currency:'UZS',promoCode,amountUsd:cents,amountUzs:cents*130,subtotalUsd:p.amountUsd,subtotalUzs:p.amountUsd*130,promoDiscountUsd:p.amountUsd-cents,promoDiscountUzs:(p.amountUsd-cents)*130,rate:13000,date:'2026-12-16',expiresAt:Date.now()+900000,token:'fixture-quote'};}
  return wallet;
 };
-apiClient.post=async(path,body)=>{window.calls.push({path,body});if(path.endsWith('/owner')){invited=true;partner.email=body.email;return partner;}if(path.endsWith('/claim'))return {code:partner.code};if(path.endsWith('/join'))return {partner};throw Error('Fixture stops before payment');};
+apiClient.post=async(path,body)=>{window.calls.push({path,body});if(path.endsWith('/owner')){invited=true;partner.email=body.email;return partner;}if(path.endsWith('/claim')){if(window.claimFailure==='NETWORK')throw Error('Network unavailable');if(window.claimFailure)throw new ApiError('Fixture code rejection',400,window.claimFailure);return {code:partner.code};}if(path.endsWith('/join'))return {partner};throw Error('Fixture stops before payment');};
 apiClient.patch=async(path,body)=>{partner.active=body.active;return body;};
 const root=createRoot(document.getElementById('root'));
 let scene=0;
 function Destination(){const location=useLocation();return <pre id="fixture-register">{JSON.stringify(location.state)}</pre>}
 window.show=mode=>{
+ window.claimFailure=({ownCode:'SELF_REFERRAL',pausedCode:'PARTNER_CODE_INACTIVE',savedCode:'ALREADY_CLAIMED',networkCode:'NETWORK'})[mode];
  if(mode==='home'||mode==='homePaused')partner.active=mode==='home';
  const guest=['program','about','landing','guestCheckout'].includes(mode);
  const stored=fixtureUser||{id:'affiliate-browser',email:partner.email,fullName:'Partner',role:'USER',access:wallet.access};

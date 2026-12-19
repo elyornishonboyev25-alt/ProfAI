@@ -15,7 +15,7 @@ import { useBillingStore } from './store'
 import { useBillingText } from './copy'
 import { orderStatusLabel, productLabel } from './labels'
 import { useAccountAccess } from './useAccountAccess'
-import { isPartnerCodeFormat } from '../affiliates/program'
+import { normalizePromoInput, promoFailure, promoMessage, resolvePromoInput, type PromoFailure, type PromoNotice } from './checkoutPromo'
 import './billing.css'
 import './membership.css'
 
@@ -41,21 +41,25 @@ export default function Membership() {
   const [quote, setQuote] = useState<Quote | null>(null)
   const [quoteError, setQuoteError] = useState(false)
   const [quoteVersion, setQuoteVersion] = useState(0)
-  const [promoInput, setPromoInput] = useState((params.get('promo') ?? '').toUpperCase().replace(/[^A-Z0-9_]/g, '').slice(0, 40))
+  const [promoInput, setPromoInput] = useState(normalizePromoInput(params.get('promo') ?? ''))
   const [appliedPromo, setAppliedPromo] = useState('')
-  const [promoError, setPromoError] = useState<'INVALID_PROMO_CODE' | 'PROMO_EXPIRED' | null>(null)
+  const [promoError, setPromoError] = useState<PromoFailure | null>(null)
+  const [promoNotice, setPromoNotice] = useState<PromoNotice | null>(null)
+  const [promoResolving, setPromoResolving] = useState(false)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
   const checkoutRef = useRef<HTMLElement>(null)
   const paymentRequestRef = useRef(false)
   const promoInteraction = useRef(0)
+  const restoreReferral = useRef(true)
   const currency = provider === 'STRIPE' ? 'USD' : 'UZS'
   const products = catalog?.products ?? BILLING_PRODUCTS
   const providers = catalog?.providers ?? []
   const providerReady = providers.some(p => p.code === provider && p.enabled)
   const needsQuote = currency === 'UZS' || !!appliedPromo
   const quoteMatches = quote !== null && quote.product === selected?.code && quote.currency === currency && quote.promoCode === appliedPromo && quote.expiresAt > Date.now()
-  const quoteReady = !needsQuote || quoteMatches
+  const activePromoError = promoError ?? (promoNotice && promoNotice.reason !== 'RESTORED' ? promoNotice.reason : null)
+  const quoteReady = !promoResolving && !activePromoError && (!needsQuote || quoteMatches)
   const finalUsd = quoteMatches ? quote.amountUsd : selected ? discountedAmount(selected.amountUsd, wheelPercent) : 0
   const free = quoteReady && finalUsd === 0 && (currency === 'USD' || quote?.amountUzs === 0)
   const openOrder = wallet?.orders.find(order => ['PENDING', 'SUBMITTED', 'PROCESSING'].includes(order.status))
@@ -65,9 +69,16 @@ export default function Membership() {
   const watchedOrderStatus = watchedOrder?.status
   const watchClickPayment = watchedOrder?.method === 'CLICK'
   const partnerPromo = quote?.partnerPromo ?? /^PARTNER[A-Z0-9]{12}$/.test(appliedPromo)
-  const [partnerCodeError, setPartnerCodeError] = useState(false)
   const promoParam = params.get('promo') ?? ''
   const affiliateAccountId = user?.id
+  const promoAccount = useRef(affiliateAccountId)
+  useEffect(() => {
+    if (promoAccount.current === affiliateAccountId) return
+    promoAccount.current = affiliateAccountId
+    promoInteraction.current++; restoreReferral.current = true
+    setPromoNotice(null); setAppliedPromo(''); setPromoError(null); setQuote(null)
+    setPromoInput(normalizePromoInput(promoParam))
+  }, [affiliateAccountId, promoParam])
   const requestedProduct = params.get('product') ?? ''
   useEffect(() => {
     if (!affiliateAccountId || !catalog || !requestedProduct) return
@@ -82,16 +93,22 @@ export default function Membership() {
     if (!affiliateAccountId) return
     let alive = true
     const initialInteraction = promoInteraction.current
-    const raw = promoParam.toUpperCase().replace(/[^A-Z0-9]/g, '')
-    if (isPartnerCodeFormat(raw)) {
-      setPartnerCodeError(false)
-      void apiClient.post<{ code: string | null }>('/billing/affiliates/claim', { code: raw, optional: raw.length === 6 }).then(result => {
-        if (alive && promoInteraction.current === initialInteraction) { const code = result.code ?? raw; setPromoInput(code); setAppliedPromo(code); setQuoteVersion(value => value + 1) }
-      }).catch(() => { if (alive) setPartnerCodeError(true) })
-    } else {
+    const current = () => alive && useAuthStore.getState().user?.id === affiliateAccountId && promoInteraction.current === initialInteraction
+    const raw = normalizePromoInput(promoParam)
+    if (raw) {
+      setPromoNotice(null); setPromoInput(raw); setAppliedPromo(''); setQuote(null); setPromoResolving(true)
+      void resolvePromoInput(raw).then(result => {
+        if (current()) {
+          setPromoInput(result.code); setAppliedPromo(result.code); setQuoteVersion(value => value + 1)
+          setPromoNotice(result.restored ? { reason: 'RESTORED', code: result.code } : null)
+        }
+      }).catch(error => { if (current()) setPromoNotice({ reason: promoFailure(error), attemptedCode: raw }) })
+        .finally(() => { if (alive) setPromoResolving(false) })
+    } else if (restoreReferral.current) {
+      setPromoResolving(true)
       void apiClient.get<{ code: string | null }>('/billing/affiliates/referral').then(result => {
-        if (alive && promoInteraction.current === initialInteraction && result.code && !raw) { setPromoInput(result.code); setAppliedPromo(result.code) }
-      }).catch(() => undefined)
+        if (current() && result.code) { setPromoInput(result.code); setAppliedPromo(result.code) }
+      }).catch(() => undefined).finally(() => { if (alive) setPromoResolving(false) })
     }
     return () => { alive = false }
   }, [affiliateAccountId, promoParam])
@@ -132,7 +149,7 @@ export default function Membership() {
       timer = window.setTimeout(() => { setQuote(null); setQuoteVersion(v => v + 1) }, Math.max(0, value.expiresAt - Date.now()))
     }).catch(error => {
       if (!alive) return
-      if (error instanceof ApiError && (error.code === 'INVALID_PROMO_CODE' || error.code === 'PROMO_EXPIRED')) setPromoError(error.code)
+      if (error instanceof ApiError && ['INVALID_PROMO_CODE', 'PROMO_EXPIRED', 'SELF_REFERRAL', 'PARTNER_CODE_INACTIVE', 'ALREADY_CLAIMED'].includes(error.code ?? '')) setPromoError(promoFailure(error))
       else setQuoteError(true)
     })
     return () => { alive = false; window.clearTimeout(timer) }
@@ -140,25 +157,31 @@ export default function Membership() {
 
   async function applyPromo(event: FormEvent) {
     event.preventDefault()
-    if (busy || promoInput.length < 3) return
-    promoInteraction.current++
-    setPartnerCodeError(false)
-    let code = promoInput
-    if (isPartnerCodeFormat(promoInput)) {
-      setBusy(true)
-      try {
-        const result = await apiClient.post<{ code: string | null }>('/billing/affiliates/claim', { code: promoInput, optional: promoInput.length === 6 })
-        code = result.code ?? promoInput
-      }
-      catch { setPartnerCodeError(true); return }
-      finally { setBusy(false) }
+    await applyCode(promoInput)
+  }
+  async function applyCode(raw: string) {
+    if (busy || promoResolving || raw.length < 3) return
+    const interaction = ++promoInteraction.current, accountId = user?.id
+    restoreReferral.current = false
+    setBusy(true); setPromoNotice(null)
+    try {
+      const result = await resolvePromoInput(raw)
+      if (interaction !== promoInteraction.current || useAuthStore.getState().user?.id !== accountId) return
+      setPromoInput(result.code); setAppliedPromo(result.code); setQuote(null); setQuoteError(false); setPromoError(null); setError('')
+      setPromoNotice(result.restored ? { reason: 'RESTORED', code: result.code } : null)
+      setQuoteVersion(value => value + 1)
+    } catch (error) {
+      if (interaction === promoInteraction.current && useAuthStore.getState().user?.id === accountId) setPromoNotice({ reason: promoFailure(error), attemptedCode: raw })
+    } finally {
+      setBusy(false)
     }
-    setPromoInput(code); setAppliedPromo(code); setQuote(null); setQuoteError(false); setPromoError(null); setError('')
-    setQuoteVersion(v => v + 1)
   }
   function removePromo() {
-    promoInteraction.current++
+    promoInteraction.current++; restoreReferral.current = false
+    setPromoNotice(null); setPromoResolving(false)
     setAppliedPromo(''); setPromoInput(''); setQuote(null); setPromoError(null); setQuoteError(false); setError('')
+    setQuoteVersion(value => value + 1)
+    setParams(previous => { const next = new URLSearchParams(previous); next.delete('promo'); return next }, { replace: true })
   }
 
   function choose(product: BillingProduct) {
@@ -198,7 +221,20 @@ export default function Membership() {
   }
   return <main className="workspace-page billing-page billing-simple-page"><div className="billing-content">
     <ol className="billing-purchase-steps" aria-label={text('Purchase steps', 'Xarid bosqichlari', 'Шаги покупки')}><li data-complete={!!user}><span>1</span>{text('Verify Gmail', 'Gmail’ni tasdiqlash', 'Подтвердить Gmail')}</li><li data-complete={!!selected}><span>2</span>{text('Plan and promo code', 'Tarif va promokod', 'Тариф и промокод')}</li><li data-complete={returnedOrder?.status === 'APPROVED'}><span>3</span>{text('Pay and activate', 'To‘lash va faollashtirish', 'Оплатить и активировать')}</li></ol>
-    {partnerCodeError && <p role="alert" className="billing-error">{text('This partner code could not be applied. Check the code or use your existing partner code.', 'Hamkor kodi qo‘llanmadi. Kodni tekshiring yoki avvalgi hamkor kodingizni ishlating.', 'Не удалось применить код. Проверьте код или используйте ранее применённый код партнёра.')}</p>}
+    {promoResolving && <p className="billing-promo-checking" role="status">{text('Checking your promo code…', 'Promokod tekshirilmoqda…', 'Проверяем промокод…')}<button type="button" onClick={removePromo}>{text('Continue without a code', 'Kodsiz davom etish', 'Продолжить без кода')}</button></p>}
+    {promoNotice && <div className={`billing-promo-notice ${promoNotice.reason === 'RESTORED' ? 'is-success' : ''}`} role={promoNotice.reason === 'RESTORED' ? 'status' : 'alert'} data-reason={promoNotice.reason}>
+      <span className="billing-promo-notice-icon" aria-hidden="true">{promoNotice.reason === 'RESTORED' ? <CheckCircle2 size={20} /> : <TicketPercent size={20} />}</span>
+      <p>{promoNotice.reason === 'RESTORED' ? text(`Your account already has a partner. Your saved code ${promoNotice.code} was applied with 20% off.`, `Hisobingiz avval hamkorga biriktirilgan. Saqlangan ${promoNotice.code} kodingiz bilan 20% chegirma qo‘llandi.`, `Ваш аккаунт уже связан с партнёром. Сохранённый код ${promoNotice.code} применён со скидкой 20%.`) : promoMessage(promoNotice.reason, text)}</p>
+      <div className="billing-promo-notice-actions">{promoNotice.reason === 'SELF_REFERRAL' && <Link to="/partner">{text('Open my partner dashboard', 'Hamkor kabinetimni ochish', 'Открыть мой кабинет')}</Link>}
+        {promoNotice.reason === 'LOGIN_REQUIRED' && <button type="button" onClick={() => {
+          const next = new URLSearchParams(params); next.set('promo', promoNotice.attemptedCode)
+          if (selected) next.set('product', selected.code)
+          navigate('/login', { state: { from: { pathname: '/premium', search: `?${next}` } } })
+        }}>{text('Sign in again', 'Qayta kirish', 'Войти снова')}</button>}
+        {promoNotice.reason === 'UNAVAILABLE' && <button type="button" disabled={busy || promoResolving} onClick={() => void applyCode(promoNotice.attemptedCode)}>{text('Retry code', 'Kodni qayta tekshirish', 'Проверить код снова')}</button>}
+        {promoNotice.reason !== 'RESTORED' && <button type="button" onClick={removePromo}>{text('Continue without a code', 'Kodsiz davom etish', 'Продолжить без кода')}</button>}
+      </div>
+    </div>}
     <div className="billing-page-nav"><Link to="/dashboard" className="billing-text-button"><ArrowLeft size={17} />{text('Dashboard', 'Bosh sahifa', 'Главная')}</Link><span><ShieldCheck size={15} />{text('No auto-renewal', 'Avtomatik uzaytirilmaydi', 'Без автопродления')}</span></div>
     {user && access?.active && <div className="billing-status is-success" role="status"><CheckCircle2 size={20} />{text(`${access.tier === 'MAX' ? 'IvyGoo Elite' : 'IvyGoo Pro'} is active${access.expiresAt ? ` until ${new Date(access.expiresAt).toLocaleDateString()}` : ''}.`, `${access.tier === 'MAX' ? 'IvyGoo Elite' : 'IvyGoo Pro'} faol${access.expiresAt ? ` — ${new Date(access.expiresAt).toLocaleDateString()} gacha` : ''}.`, `${access.tier === 'MAX' ? 'IvyGoo Elite' : 'IvyGoo Pro'} активен${access.expiresAt ? ` до ${new Date(access.expiresAt).toLocaleDateString()}` : ''}.`)}</div>}
     {walletError && <div className="billing-error" role="alert">{walletError}<button onClick={() => void refresh()}>{text('Retry', 'Qayta urinish', 'Повторить')}</button></div>}
@@ -218,17 +254,20 @@ export default function Membership() {
         <div className="billing-checkout-summary"><ShieldCheck size={24} /><div><strong>{productLabel(selected.code, text)}</strong><span>{text(`${selected.months} months of Premium access`, `${selected.months} oy Premium`, `${selected.months} мес. Premium`)}</span></div><strong>{(wheelPercent > 0 || (quoteMatches && quote.promoDiscountUsd > 0)) && <s className="plans-old-price">{formatBillingMoney(selected.amountUsd, 'USD')}</s>}{appliedPromo && !quoteReady ? '—' : formatBillingMoney(finalUsd, 'USD')}</strong></div>
         {wheelPercent > 0 && !partnerPromo && <p className="billing-checkout-discount">🎡 {text(`Wheel discount −${wheelPercent}% applied`, `Baraban chegirmasi −${wheelPercent}% qo‘llandi`, `Скидка с колеса −${wheelPercent}% применена`)}</p>}
         <p>{text('One payment for the full period. No automatic charges.', 'Butun muddat uchun bir martalik to‘lov. Avtomatik pul yechilmaydi.', 'Один платёж за весь срок. Без автоматических списаний.')}</p>
-        <form className="billing-checkout-promo" onSubmit={applyPromo} aria-busy={!!appliedPromo && !quoteReady && !quoteError && !promoError}>
+        <form className="billing-checkout-promo" onSubmit={applyPromo} aria-busy={!!appliedPromo && !quoteReady && !quoteError && !activePromoError}>
           <label htmlFor="checkout-promo-code"><TicketPercent size={16} />{text('Promo code', 'Promokod', 'Промокод')}</label>
-          <div className="billing-checkout-promo-input"><input id="checkout-promo-code" value={promoInput} onChange={event => { promoInteraction.current++; setPromoInput(event.target.value.toUpperCase().replace(/[^A-Z0-9_]/g, '').slice(0, 40)) }} placeholder={text('Enter promo code', 'Promokodni kiriting', 'Введите промокод')} autoComplete="off" autoCapitalize="characters" spellCheck={false} maxLength={40} disabled={busy} aria-describedby={promoError ? 'checkout-promo-error' : undefined} aria-invalid={!!promoError} />
-            <button type="submit" className="billing-secondary" disabled={busy || promoInput.length < 3 || (!!appliedPromo && !quoteReady && !quoteError && !promoError)}>{!!appliedPromo && !quoteReady && !quoteError && !promoError ? <Loader2 size={15} className="animate-spin" /> : text('Apply', 'Qo‘llash', 'Применить')}</button>
+          <div className="billing-checkout-promo-input"><input id="checkout-promo-code" value={promoInput} onChange={event => { promoInteraction.current++; setPromoInput(normalizePromoInput(event.target.value)) }} placeholder={text('Enter promo code', 'Promokodni kiriting', 'Введите промокод')} autoComplete="off" autoCapitalize="characters" spellCheck={false} maxLength={40} disabled={busy} aria-describedby={activePromoError ? 'checkout-promo-error' : undefined} aria-invalid={!!activePromoError} />
+            <button type="submit" className="billing-secondary" disabled={busy || promoResolving || promoInput.length < 3 || (!!appliedPromo && !quoteReady && !quoteError && !activePromoError)}>{!!appliedPromo && !quoteReady && !quoteError && !activePromoError ? <Loader2 size={15} className="animate-spin" /> : text('Apply', 'Qo‘llash', 'Применить')}</button>
           </div>
           {appliedPromo && <div className="billing-checkout-promo-applied">{quoteReady && <CheckCircle2 size={15} />}<span>{appliedPromo}{quoteReady ? ` · ${text('Applied', 'Qo‘llandi', 'Применён')}` : ''}</span><button type="button" className="billing-text-button" onClick={removePromo} disabled={busy}>{text('Remove', 'Olib tashlash', 'Удалить')}</button></div>}
-          {promoError && <p id="checkout-promo-error" className="billing-checkout-promo-error" role="alert">{promoError === 'PROMO_EXPIRED' ? text('This promo code has expired.', 'Bu promokodning muddati tugagan.', 'Срок действия промокода истёк.') : text('This promo code is not valid for the selected plan.', 'Bu promokod tanlangan tarif uchun yaroqsiz.', 'Этот промокод не подходит для выбранного тарифа.')}</p>}
+          {activePromoError && <div className="billing-checkout-promo-help"><p id="checkout-promo-error" className="billing-checkout-promo-error" role="alert">{promoMessage(activePromoError, text)}</p>
+            {activePromoError === 'UNAVAILABLE' && <button type="button" disabled={busy || promoResolving} onClick={() => void applyCode(promoInput)}>{text('Retry code', 'Kodni qayta tekshirish', 'Проверить код снова')}</button>}
+            <button type="button" disabled={busy} onClick={removePromo}>{text('Continue without a code', 'Kodsiz davom etish', 'Продолжить без кода')}</button>
+          </div>}
         </form>
-        <div className="billing-checkout-amount" aria-live="polite" aria-busy={!quoteReady && !quoteError && !promoError}>
+        <div className="billing-checkout-amount" aria-live="polite" aria-busy={!quoteReady && !quoteError && !activePromoError}>
           {quoteMatches && quote.promoCode && <div className="billing-checkout-breakdown"><div><span>{text('Subtotal', 'Jami narx', 'Стоимость')}</span><b>{formatBillingMoney(currency === 'USD' ? quote.subtotalUsd : quote.subtotalUzs, currency)}</b></div><div className="billing-checkout-promo-saving"><span>{text('Promo discount', 'Promokod chegirmasi', 'Скидка по промокоду')}</span><b>−{formatBillingMoney(currency === 'USD' ? quote.promoDiscountUsd : quote.promoDiscountUzs, currency)}</b></div></div>}
-          <span>{text('Amount to pay', 'To‘lanadigan summa', 'К оплате')}</span><strong>{quoteReady ? formatBillingMoney(currency === 'USD' ? finalUsd : quote!.amountUzs, currency) : quoteError || promoError ? '—' : text('Calculating…', 'Hisoblanmoqda…', 'Рассчитываем…')}</strong>
+          <span>{text('Amount to pay', 'To‘lanadigan summa', 'К оплате')}</span><strong>{quoteReady ? formatBillingMoney(currency === 'USD' ? finalUsd : quote!.amountUzs, currency) : quoteError || activePromoError ? '—' : text('Calculating…', 'Hisoblanmoqda…', 'Рассчитываем…')}</strong>
           {currency === 'UZS' && quoteReady && quote && <small>{text('Central Bank rate', 'Markaziy bank kursi', 'Курс Центрального банка')} · {quote.date}<br />$1 = {formatBillingMoney(quote.rate, 'UZS')}</small>}
           {quoteError && <p className="billing-error">{currency === 'USD' ? text('Could not calculate the total. Please retry.', 'Yakuniy narxni hisoblab bo‘lmadi. Qayta urinib ko‘ring.', 'Не удалось рассчитать сумму. Попробуйте снова.') : text('Rate unavailable. Retry or choose USD payment.', 'Kursni olish imkoni bo‘lmadi. Qayta urining yoki USD to‘lovini tanlang.', 'Курс недоступен. Повторите или выберите оплату в USD.')}<button type="button" onClick={() => setQuoteVersion(v => v + 1)}>{text('Retry', 'Qayta urinish', 'Повторить')}</button></p>}
         </div>
@@ -246,7 +285,7 @@ export default function Membership() {
     <PlanComparison />
     <details className="billing-glass membership-offers">
       <summary><span>{text('Discounts & promo codes', 'Chegirmalar va promokodlar', 'Скидки и промокоды')}{wheelPercent > 0 && <small>−{wheelPercent}%</small>}</span><ChevronDown size={18} /></summary>
-      <div className="membership-offers-content"><PromoCode wheel={wheel} onRedeemed={() => void refresh()} onDiscount={code => { setPromoInput(code); setAppliedPromo(code); setPromoError(null); setQuoteVersion(value => value + 1) }} /></div>
+      <div className="membership-offers-content"><PromoCode wheel={wheel} onRedeemed={() => void refresh()} onDiscount={code => { promoInteraction.current++; restoreReferral.current = false; setPromoNotice(null); setPromoResolving(false); setPromoInput(code); setAppliedPromo(code); setQuote(null); setPromoError(null); setQuoteVersion(value => value + 1) }} /></div>
     </details>
     {!!wallet?.orders.length && <section className="billing-glass billing-history"><details><summary><CreditCard size={19} />{text('Your payments', 'To‘lovlaringiz', 'Ваши платежи')}<ChevronDown size={17} /></summary><div className="billing-payment-list">{wallet.orders.length ? wallet.orders.map(order => <div className="billing-history-row" key={order.id}><span><strong>{productLabel(order.plan, text)}</strong><small>{new Date(order.createdAt).toLocaleDateString()} · {order.method}</small></span><b>{orderStatusLabel(order.status, text)}</b></div>) : <p>{text('Your payments will appear here.', 'To‘lovlaringiz shu yerda ko‘rinadi.', 'Здесь появятся ваши платежи.')}</p>}</div></details></section>}
   </div></main>

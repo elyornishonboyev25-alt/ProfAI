@@ -7,6 +7,7 @@ import { GROUP_MIN_SIZE, GROUP_MONTHLY_USD } from './catalog'
 import { formatBillingMoney } from './PricingCards'
 import { useBillingText } from './copy'
 import { useCountdown, type WheelDiscountState } from './useWheelDiscount'
+import { promoMessage, savedPartnerForConflict } from './checkoutPromo'
 import './promo.css'
 
 type PromoStatus = { telegramEnabled: boolean; botUsername: string; channelUrl: string }
@@ -40,7 +41,9 @@ export default function PromoCode({ wheel, onRedeemed, onDiscount }: { wheel: Wh
   const botUrl = `https://t.me/${status?.botUsername ?? 'IvyGoo_bot'}`
 
   const errorMessage = (error: unknown) => {
+    if (!(error instanceof ApiError) || error.status >= 500) return promoMessage('UNAVAILABLE', text)
     switch (error instanceof ApiError ? error.code : undefined) {
+      case 'PARTNER_CODE_INACTIVE': return promoMessage('PARTNER_CODE_INACTIVE', text)
       case 'ALREADY_USED': return text('This code has already been used.', 'Bu kod avval ishlatilgan.', 'Этот код уже использован.')
       case 'SELF_REFERRAL': return text('You cannot use your own invitation code.', 'O‘zingizning taklif kodingizdan foydalana olmaysiz.', 'Нельзя использовать собственный код приглашения.')
       case 'ALREADY_CLAIMED': return text('An invitation code was already applied to your account.', 'Hisobingizga taklif kodi allaqachon qo‘llangan.', 'Код приглашения уже применён к вашему аккаунту.')
@@ -98,7 +101,16 @@ export default function PromoCode({ wheel, onRedeemed, onDiscount }: { wheel: Wh
       setCode('')
       onRedeemed()
     } catch (error) {
-      setOutcome({ tone: 'error', message: errorMessage(error) })
+      try {
+        const saved = await savedPartnerForConflict(error)
+        if (saved) {
+          navigate(`/premium?promo=${encodeURIComponent(saved)}`)
+          onDiscount?.(saved)
+          setOutcome({ tone: 'success', message: text('Your saved partner code was restored with 20% off.', 'Avvalgi hamkor kodingiz tiklandi va 20% chegirma qo‘llandi.', 'Ваш сохранённый код партнёра восстановлен со скидкой 20%.') })
+          return
+        }
+        setOutcome({ tone: 'error', message: errorMessage(error) })
+      } catch (recoveryError) { setOutcome({ tone: 'error', message: errorMessage(recoveryError) }) }
     } finally { setBusy(null) }
   }
 

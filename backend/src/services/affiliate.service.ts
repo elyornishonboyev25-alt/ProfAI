@@ -12,6 +12,7 @@ export { affiliateCommission, affiliateCode } from '../utils/affiliate.js'
 
 type Tx = Prisma.TransactionClient
 const CODE_ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'
+const legacyGeneratedCode = (code: string) => /^PARTNER[A-F0-9]{12}$/.test(code)
 
 export async function findAffiliateByCode(code: string, tx: Tx = prisma) {
   if (!affiliateCode(code)) return null
@@ -40,13 +41,14 @@ async function allocateCode(tx: Tx) {
 
 async function shortenCode(tx: Tx, id: string) {
   const current = await tx.affiliatePartner.findUniqueOrThrow({ where: { id } })
-  if (current.code.length <= 6) return current
+  // Manual codes, including legacy-shaped ones, must keep their chosen spelling.
+  if (!legacyGeneratedCode(current.code) || current.legacyCode || await tx.affiliateCodeAlias.count({ where: { partnerId: id } })) return current
   return tx.affiliatePartner.update({ where: { id }, data: { code: await allocateCode(tx), legacyCode: current.code } })
 }
 
 /** Recheck after locking: concurrent page loads must allocate the same stable code. */
 export async function shortAffiliateCode<T extends { id: string; code: string }>(partner: T): Promise<T> {
-  if (partner.code.length <= 6) return partner
+  if (!legacyGeneratedCode(partner.code)) return partner
   const current = await prisma.$transaction(async tx => {
     await tx.$queryRaw`SELECT 1::int FROM pg_advisory_xact_lock(hashtextextended('owner-promo-registry', 0))`
     return shortenCode(tx, partner.id)
@@ -55,7 +57,7 @@ export async function shortAffiliateCode<T extends { id: string; code: string }>
 }
 
 const changeCodeSchema = z.object({
-  code: z.string().trim().toUpperCase().regex(/^[A-Z0-9]{5,6}$/),
+  code: z.string().trim().toUpperCase().regex(/^[A-Z0-9]{5,20}$/),
   expectedCode: z.string().trim().toUpperCase().refine(affiliateCode),
 }).strict()
 

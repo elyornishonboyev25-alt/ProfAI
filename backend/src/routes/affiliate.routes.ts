@@ -85,7 +85,7 @@ router.post('/claim', asyncHandler(async (req, res) => {
   const code = normalizeCheckoutCode(raw)
   if (!affiliateCode(code)) throw new BillingError('INVALID_PROMO_CODE', 'Invalid partner code.', 400)
   const partner = await findAffiliateByCode(code)
-  // A six-character checkout code can also belong to an ordinary promotion.
+  // A checkout code can also belong to an ordinary promotion.
   if (!partner && optional) return res.json({ code: null })
   if (!partner) throw new BillingError('INVALID_PROMO_CODE', 'Invalid partner code.', 400)
   await prisma.$transaction(async tx => { await lockBilling(tx, req.user!.id); await claimAffiliate(tx, req.user!.id, partner.id) })

@@ -74,6 +74,7 @@ before(async () => {
     const alias = aliases.find(row => row.code === where.code)
     return alias ? project(include?.partner ? { ...alias, partner: partners.find(row => row.id === alias.partnerId) } : alias, select) : null
   })
+  replace(prisma.affiliateCodeAlias, 'count', async ({ where }) => aliases.filter(row => row.partnerId === where.partnerId).length)
   replace(prisma.affiliateCodeAlias, 'upsert', async ({ where, create }) => {
     let alias = aliases.find(row => row.code === where.code)
     if (!alias) { alias = { ...create, createdAt: new Date() }; aliases.push(alias) }
@@ -195,7 +196,7 @@ test('only the saved Elyor000 account can edit codes, including when another own
   await call('/billing/affiliates/owner/pa', { user: 'other-owner', method: 'PATCH', body: { active: true, code: 'ELYOR' } })
   assert.equal(partners[0].code, codeA, 'the activation endpoint cannot be used to smuggle a code change')
   const rename = body => call('/billing/affiliates/owner/pa/code', { method: 'PATCH', body })
-  for (const code of ['FOUR', 'SEVEN77', 'ABC_D', 'A B C', '<CODE>']) assert.equal((await rename({ code, expectedCode: codeA })).status, 400)
+  for (const code of ['FOUR', 'A'.repeat(21), 'ABC_D', 'A B C', '<CODE>']) assert.equal((await rename({ code, expectedCode: codeA })).status, 400)
   assert.equal((await rename({ code: 'ELYOR', expectedCode: codeA, active: true })).status, 400)
   assert.equal((await rename({ code: ' elyor ', expectedCode: codeA })).status, 200)
   assert.equal(partners[0].code, 'ELYOR')
@@ -203,6 +204,25 @@ test('only the saved Elyor000 account can edit codes, including when another own
   assert.equal((await rename({ code: 'ELYOR', expectedCode: codeA })).status, 200, 'retry after a lost response is idempotent')
   assert.equal((await rename({ code: 'NEXT55', expectedCode: codeA })).body.code, 'CODE_CHANGED')
   assert.equal(aliases.length, 1)
+})
+
+test('manual codes support up to twenty characters and remain stable through account loads, links and legacy shortening', async () => {
+  const rename = (code, expectedCode) => call('/billing/affiliates/owner/pa/code', { method: 'PATCH', body: { code, expectedCode } })
+  const long = 'IELTS2026PREMIUMCODE'
+  assert.equal(long.length, 20)
+  assert.equal((await rename('satpremium', codeA)).status, 200)
+  assert.equal((await call('/billing/affiliates/me', { user: 'a' })).body.partner.code, 'SATPREMIUM')
+  assert.equal((await rename(long, 'SATPREMIUM')).status, 200)
+  assert.equal((await call('/billing/affiliates/me', { user: 'a' })).body.partner.code, long)
+  const owner = await call('/billing/affiliates/owner')
+  assert.equal(owner.body.items.find(row => row.id === 'pa').code, long)
+  assert.equal((await affiliatePromotion(long, billingProduct('PRO_1'), 'customer')).percent, 20)
+  assert.equal((await affiliatePromotion('SATPREMIUM', billingProduct('PRO_1'), 'customer')).partnerId, 'pa')
+  assert.equal((await join('outsider', long)).status, 201)
+  assert.equal(partners.find(row => row.email === 'outsider@gmail.com').sponsorId, 'pa')
+  assert.equal((await rename(legacyA, long)).status, 200)
+  assert.equal((await call('/billing/affiliates/me', { user: 'a' })).body.partner.code, legacyA, 'a manually selected legacy-shaped code is not regenerated')
+  assert.equal((await affiliatePromotion(long, billingProduct('PRO_1'), 'customer')).partnerId, 'pa')
 })
 
 test('renaming repeatedly preserves old buyer links, partner invitations and short and legacy codes without changing attribution', async () => {

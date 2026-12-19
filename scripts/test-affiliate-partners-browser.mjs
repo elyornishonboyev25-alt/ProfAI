@@ -37,7 +37,7 @@ apiClient.get=async path=>{
  if(path==='/dashboard/overview')return {metrics:{totalTests:0,averageScore:0,weeklyStudySeconds:0,currentRank:null,currentStreak:0},weeklyProgress:[],recommendedTests:[],activityTimeline:[],miniLeaderboard:[]};
  if(path==='/billing/affiliates/me')return {partner,summary,referrals:1,payoutReady:false,eligibility:{qualifiedBuyers:window.qualified,requiredBuyers:5,unlocked:window.qualified>=5,payoutReady:false,canWithdraw:false}};
  if(path==='/billing/affiliates/referral')return {code:partner.code};
- if(path.startsWith('/billing/affiliates/owner?'))return page(invited?[{...partner,summary,_count:{referrals:1}}]:[]);
+ if(path.startsWith('/billing/affiliates/owner?'))return page(window.directoryMode?[{...partner,summary,_count:{referrals:1}},{id:'partner-b',email:'dilshod.hamkor@gmail.com',code:'IELTS2026PREMIUMCODE',active:false,summary:summary.map(row=>({...row,earned:0,ownEarned:0,bonusEarned:0,pending:0,sales:0})),_count:{referrals:0}}]:invited?[{...partner,summary,_count:{referrals:1}}]:[]);
  if(path.includes('/partners?'))return page([{id:'teammate',name:'Dilshod',active:true,joinedAt:'2026-12-15T10:00:00Z',referrals:2,sales:1,directEarned:[{currency:'UZS',amountMinor:1600000}],bonus:[{currency:'UZS',amountMinor:160000}]}]);
  if(path.includes('/activity?'))return page([{createdAt:'2026-12-15T10:00:00Z',user:{id:'customer',fullName:'Aziza Karimova',createdAt:'2026-12-14T08:00:00Z'}}]);
  if(path.includes('/bonuses?'))return page([{id:'bonus',plan:'PRO_1',currency:'UZS',amountMinor:8000000,sourceCommissionMinor:1600000,affiliateCommissionMinor:160000,status:'APPROVED',createdAt:'2026-12-15T10:02:00Z',performedAt:'2026-12-15T10:02:00Z',affiliatePaidAt:null,user:{fullName:'Dilshod'}}]);

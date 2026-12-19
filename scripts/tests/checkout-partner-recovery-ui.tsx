@@ -132,6 +132,19 @@ export async function run() {
     assert.equal(codeValue(), 'SAVE_20'); assert.equal(quotes.at(-1), 'SAVE_20')
     assert.equal(claims.length, 0, 'ordinary underscore promos are not mistaken for partner codes')
 
+    claimBehavior = async code => ({ code })
+    for (const code of ['SATPREMIUM', 'IELTS2026PREMIUMCODE']) {
+      await mount(code); await choose()
+      assert.equal(claims[0], code, 'long custom codes are checked with the partner service')
+      assert.equal(codeValue(), code)
+      assert.equal(quotes.at(-1), code)
+      assert.equal(element.querySelector('.billing-plan-featured .billing-plan-price strong')?.textContent, '$4.79')
+    }
+    claimBehavior = async () => ({ code: null })
+    await mount('ORDINARYPROMO2026'); await choose()
+    assert.equal(codeValue(), 'ORDINARYPROMO2026', 'long ordinary promos continue to the quote without claiming a partner')
+    assert.equal(notice(), null)
+
     savedCode = null
     claimBehavior = async () => { throw new ApiError('Already linked', 409, 'ALREADY_CLAIMED') }
     await mount('OTHER6'); await choose()

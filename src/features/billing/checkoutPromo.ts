@@ -29,7 +29,7 @@ export async function resolvePromoInput(raw: string): Promise<{ code: string; re
   const code = normalizePromoInput(raw)
   if (!isPartnerCodeFormat(code)) return { code, restored: false, partner: false }
   try {
-    const result = await apiClient.post<{ code: string | null }>('/billing/affiliates/claim', { code, optional: code.length <= 6 })
+    const result = await apiClient.post<{ code: string | null }>('/billing/affiliates/claim', { code, optional: true })
     return { code: result.code ?? code, restored: false, partner: !!result.code }
   } catch (error) {
     const saved = await savedPartnerForConflict(error)

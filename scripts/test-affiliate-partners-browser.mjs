@@ -16,7 +16,7 @@ import AboutIvyGoo from './src/pages/AboutIvyGoo';
 import Membership from './src/features/billing/Membership';
 import {apiClient} from './src/lib/apiClient'; import {useAuthStore} from './src/store/authStore';
 import {useBillingStore} from './src/features/billing/store'; import {BILLING_PRODUCTS} from './src/features/billing/catalog';
-const partner={id:'partner-a',email:'partner@gmail.com',code:'PARTNERABCDEF123456',active:true};
+const partner={id:'partner-a',email:'partner@gmail.com',code:'K7M4Q9',active:true};
 window.qualified=3;
 const fixtureUser=useAuthStore.getState().user;
 const summary=[{currency:'UZS',earned:1760000,ownEarned:1600000,bonusEarned:160000,paid:0,pending:1760000,sales:1},{currency:'USD',earned:95,ownEarned:95,bonusEarned:0,paid:0,pending:95,sales:1}];
@@ -36,7 +36,7 @@ apiClient.get=async path=>{
  if(path==='/billing/plans')return {products:BILLING_PRODUCTS,providers:[{code:'PAYME',currency:'UZS',enabled:true}]};
  if(path==='/billing/discount')return {spun:false,discount:null};
  if(path==='/promo/status')return {telegramEnabled:true,botUsername:'IvyGoo_bot'};
- if(path.startsWith('/billing/quote?')){const q=new URL(path,'http://localhost').searchParams;const p=BILLING_PRODUCTS.find(p=>p.code===q.get('product')); const cents=Math.round(p.amountUsd*.8);return {product:p.code,currency:'UZS',promoCode:partner.code,amountUsd:cents,amountUzs:cents*130,subtotalUsd:p.amountUsd,subtotalUzs:p.amountUsd*130,promoDiscountUsd:p.amountUsd-cents,promoDiscountUzs:(p.amountUsd-cents)*130,rate:13000,date:'2026-12-16',expiresAt:Date.now()+900000,token:'fixture-quote'};}
+ if(path.startsWith('/billing/quote?')){const q=new URL(path,'http://localhost').searchParams;const p=BILLING_PRODUCTS.find(p=>p.code===q.get('product')); const cents=Math.round(p.amountUsd*.8);return {partnerPromo:true,product:p.code,currency:'UZS',promoCode:partner.code,amountUsd:cents,amountUzs:cents*130,subtotalUsd:p.amountUsd,subtotalUzs:p.amountUsd*130,promoDiscountUsd:p.amountUsd-cents,promoDiscountUzs:(p.amountUsd-cents)*130,rate:13000,date:'2026-12-16',expiresAt:Date.now()+900000,token:'fixture-quote'};}
  return wallet;
 };
 apiClient.post=async(path,body)=>{window.calls.push({path,body});if(path.endsWith('/owner')){invited=true;partner.email=body.email;return partner;}if(path.endsWith('/claim'))return {code:partner.code};if(path.endsWith('/join'))return {partner};throw Error('Fixture stops before payment');};

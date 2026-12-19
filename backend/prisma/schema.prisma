@@ -306,6 +306,7 @@ model AffiliatePartner {
   id        String @id @default(cuid())
   email     String @unique
   code      String @unique
+  legacyCode String? @unique
   active    Boolean @default(true)
   userId    String? @unique
   createdAt DateTime @default(now())

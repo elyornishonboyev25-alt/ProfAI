@@ -15,12 +15,13 @@ import { useBillingStore } from './store'
 import { useBillingText } from './copy'
 import { orderStatusLabel, productLabel } from './labels'
 import { useAccountAccess } from './useAccountAccess'
+import { isPartnerCodeFormat } from '../affiliates/program'
 import './billing.css'
 import './membership.css'
 
 type Provider = { code: 'CLICK' | 'PAYME' | 'STRIPE'; currency: 'UZS' | 'USD'; enabled: boolean }
 type Catalog = { products: BillingProduct[]; providers: Provider[] }
-type Quote = { product: string; currency: 'USD' | 'UZS'; promoCode: string; amountUsd: number; amountUzs: number; subtotalUsd: number; subtotalUzs: number; promoDiscountUsd: number; promoDiscountUzs: number; rate: number; date: string; expiresAt: number; token: string }
+type Quote = { partnerPromo?: boolean; product: string; currency: 'USD' | 'UZS'; promoCode: string; amountUsd: number; amountUzs: number; subtotalUsd: number; subtotalUzs: number; promoDiscountUsd: number; promoDiscountUzs: number; rate: number; date: string; expiresAt: number; token: string }
 
 export default function Membership() {
   const text = useBillingText()
@@ -63,7 +64,7 @@ export default function Membership() {
   const watchedOrderId = watchedOrder?.id ?? params.get('order')
   const watchedOrderStatus = watchedOrder?.status
   const watchClickPayment = watchedOrder?.method === 'CLICK'
-  const partnerPromo = /^PARTNER[A-Z0-9]{12}$/.test(appliedPromo)
+  const partnerPromo = quote?.partnerPromo ?? /^PARTNER[A-Z0-9]{12}$/.test(appliedPromo)
   const [partnerCodeError, setPartnerCodeError] = useState(false)
   const promoParam = params.get('promo') ?? ''
   const affiliateAccountId = user?.id
@@ -82,10 +83,10 @@ export default function Membership() {
     let alive = true
     const initialInteraction = promoInteraction.current
     const raw = promoParam.toUpperCase().replace(/[^A-Z0-9]/g, '')
-    if (/^PARTNER[A-Z0-9]{12}$/.test(raw)) {
+    if (isPartnerCodeFormat(raw)) {
       setPartnerCodeError(false)
-      void apiClient.post<{ code: string }>('/billing/affiliates/claim', { code: raw }).then(result => {
-        if (alive && promoInteraction.current === initialInteraction) { setPromoInput(result.code); setAppliedPromo(result.code); setQuoteVersion(value => value + 1) }
+      void apiClient.post<{ code: string | null }>('/billing/affiliates/claim', { code: raw, optional: raw.length === 6 }).then(result => {
+        if (alive && promoInteraction.current === initialInteraction) { const code = result.code ?? raw; setPromoInput(code); setAppliedPromo(code); setQuoteVersion(value => value + 1) }
       }).catch(() => { if (alive) setPartnerCodeError(true) })
     } else {
       void apiClient.get<{ code: string | null }>('/billing/affiliates/referral').then(result => {
@@ -141,13 +142,18 @@ export default function Membership() {
     event.preventDefault()
     if (busy || promoInput.length < 3) return
     promoInteraction.current++
-    if (/^PARTNER[A-Z0-9]{12}$/.test(promoInput)) {
-      setBusy(true); setPartnerCodeError(false)
-      try { await apiClient.post('/billing/affiliates/claim', { code: promoInput }) }
+    setPartnerCodeError(false)
+    let code = promoInput
+    if (isPartnerCodeFormat(promoInput)) {
+      setBusy(true)
+      try {
+        const result = await apiClient.post<{ code: string | null }>('/billing/affiliates/claim', { code: promoInput, optional: promoInput.length === 6 })
+        code = result.code ?? promoInput
+      }
       catch { setPartnerCodeError(true); return }
       finally { setBusy(false) }
     }
-    setAppliedPromo(promoInput); setQuote(null); setQuoteError(false); setPromoError(null); setError('')
+    setPromoInput(code); setAppliedPromo(code); setQuote(null); setQuoteError(false); setPromoError(null); setError('')
     setQuoteVersion(v => v + 1)
   }
   function removePromo() {

@@ -53,7 +53,7 @@ router.get('/quote', requireAuth, asyncHandler(async (req, res) => {
   const amounts = checkoutAmounts(product, partnerId ? 0 : discount?.percent ?? 0, promo, rate.rate)
   return res.json({ ...createPaymentQuote({ ...product, amountUsd: amounts.amountUsd }, rate, Date.now(), {
     currency: payload.currency, userId: req.user!.id, promoCode: promo?.code ?? '', amountUzs: amounts.amountUzs,
-  }), ...amounts, discountPercent: partnerId ? 20 : discount?.percent ?? 0, listAmountUsd: product.amountUsd })
+  }), ...amounts, partnerPromo: !!partnerId, discountPercent: partnerId ? 20 : discount?.percent ?? 0, listAmountUsd: product.amountUsd })
 }))
 
 router.get('/account', requireAuth, asyncHandler(async (req, res) => {

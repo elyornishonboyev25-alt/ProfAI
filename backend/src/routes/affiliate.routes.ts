@@ -4,7 +4,7 @@ import { prisma } from '../lib/prisma.js'
 import { requireAuth } from '../middleware/auth.js'
 import { requireOwner } from '../middleware/owner.js'
 import { asyncHandler } from '../utils/asyncHandler.js'
-import { affiliateCode, claimAffiliate, createAffiliate, partnerForUser } from '../services/affiliate.service.js'
+import { affiliateCode, claimAffiliate, createAffiliate, findAffiliateByCode, partnerForUser, shortAffiliateCode } from '../services/affiliate.service.js'
 import { normalizeCheckoutCode } from '../services/checkoutPromo.service.js'
 import { BillingError, lockBilling } from '../services/billing.service.js'
 import { PARTNER_TERMS_VERSION, WITHDRAWAL_BUYERS, programBalances, reverseAffiliateSale } from '../services/affiliateProgram.service.js'
@@ -28,7 +28,7 @@ router.get('/me', asyncHandler(async (req, res) => {
 
 router.post('/join', asyncHandler(async (req, res) => {
   const payload = z.object({ accepted: z.literal(true), termsVersion: z.literal(PARTNER_TERMS_VERSION),
-    sponsorCode: z.string().regex(/^PARTNER[A-Z0-9]{12}$/).optional() }).parse(req.body)
+    sponsorCode: z.string().trim().toUpperCase().refine(affiliateCode).optional() }).parse(req.body)
   const user = await prisma.user.findUniqueOrThrow({ where: { id: req.user!.id }, select: { email: true } })
   const partner = await createAffiliate(user.email.trim().toLowerCase(), payload)
   return res.status(201).json({ partner: { id: partner.id, email: partner.email, code: partner.code, active: partner.active } })
@@ -74,18 +74,21 @@ router.post('/owner/commissions/:paymentId/reverse', requireOwner, asyncHandler(
 }))
 
 router.get('/referral', asyncHandler(async (req, res) => {
-  const referral = await prisma.affiliateReferral.findUnique({ where: { userId: req.user!.id }, select: { partner: { select: { code: true, active: true } } } })
-  return res.json({ code: referral?.partner.active ? referral.partner.code : null })
+  const referral = await prisma.affiliateReferral.findUnique({ where: { userId: req.user!.id }, select: { partner: { select: { id: true, code: true, active: true } } } })
+  const partner = referral?.partner.active ? await shortAffiliateCode(referral.partner) : null
+  return res.json({ code: partner?.code ?? null })
 }))
 
 router.post('/claim', asyncHandler(async (req, res) => {
-  const { code: raw } = z.object({ code: z.string().min(3).max(40) }).parse(req.body)
+  const { code: raw, optional } = z.object({ code: z.string().min(3).max(40), optional: z.boolean().default(false) }).parse(req.body)
   const code = normalizeCheckoutCode(raw)
   if (!affiliateCode(code)) throw new BillingError('INVALID_PROMO_CODE', 'Invalid partner code.', 400)
-  const partner = await prisma.affiliatePartner.findUnique({ where: { code } })
+  const partner = await findAffiliateByCode(code)
+  // A six-character checkout code can also belong to an ordinary promotion.
+  if (!partner && optional) return res.json({ code: null })
   if (!partner) throw new BillingError('INVALID_PROMO_CODE', 'Invalid partner code.', 400)
   await prisma.$transaction(async tx => { await lockBilling(tx, req.user!.id); await claimAffiliate(tx, req.user!.id, partner.id) })
-  return res.json({ code, percent: 20 })
+  return res.json({ code: (await shortAffiliateCode(partner)).code, percent: 20 })
 }))
 
 async function activity(partnerId: string, page: number) {
@@ -143,7 +146,7 @@ router.get('/owner', requireOwner, asyncHandler(async (req, res) => {
     prisma.affiliatePartner.findMany({ orderBy: [{ createdAt: 'desc' }, { id: 'desc' }], skip: (page - 1) * pageSize, take: pageSize,
       select: { ...partnerFields, _count: { select: { referrals: true } } } }),
   ])
-  const items = await Promise.all(partners.map(async partner => ({ ...partner, ...await programBalances(partner.id) })))
+  const items = await Promise.all(partners.map(async partner => ({ ...await shortAffiliateCode(partner), ...await programBalances(partner.id) })))
   return res.json({ items, total, page, pageSize, payoutReady: false })
 }))
 

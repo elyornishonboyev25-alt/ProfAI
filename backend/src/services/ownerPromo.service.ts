@@ -22,12 +22,13 @@ export async function createOwnerPromo(actorId: string, input: unknown) {
   return prisma.$transaction(async tx => {
     // Serialize registry changes, including simultaneous creates by two owners.
     await tx.$queryRaw`SELECT 1::int FROM pg_advisory_xact_lock(hashtextextended('owner-promo-registry', 0))`
-    const [existing, personal, referral] = await Promise.all([
+    const [existing, personal, referral, partner] = await Promise.all([
       tx.ownerPromoCode.findUnique({ where: { key } }),
       tx.promoCode.findUnique({ where: { code: key } }),
       tx.user.findUnique({ where: { referralCode: key }, select: { id: true } }),
+      tx.affiliatePartner.findUnique({ where: { code: key }, select: { id: true } }),
     ])
-    if (existing || personal || referral || isConfiguredCheckoutCode(key) || CAMPAIGN_PROMOS.some(promo => ownerPromoKey(promo.code) === key)) {
+    if (existing || personal || referral || partner || isConfiguredCheckoutCode(key) || CAMPAIGN_PROMOS.some(promo => ownerPromoKey(promo.code) === key)) {
       throw new BillingError('PROMO_EXISTS', 'This code already exists. Choose another code.', 409)
     }
     return tx.ownerPromoCode.create({ data: { ...value, key, createdBy: actorId } })
@@ -48,7 +49,7 @@ export async function deleteOwnerPromo(rawCode: string) {
 }
 
 export type OwnerPromoResult =
-  | { ok: true; kind: 'DISCOUNT'; code: string; percent: number }
+  | { ok: true; kind: 'DISCOUNT'; code: string; percent: number; partner?: boolean }
   | { ok: true; kind: 'OWNER_PREMIUM'; duration: string; startsAt: string; expiresAt: string | null; deferred: boolean }
   | { ok: false; code: 'INVALID_CODE' | 'ALREADY_USED' }
 

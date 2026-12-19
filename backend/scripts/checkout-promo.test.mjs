@@ -21,6 +21,7 @@ const { billingProduct } = await import('../dist/utils/billingCatalog.js')
 const { default: router } = await import('../dist/routes/billing.routes.js')
 let spin = null, orders = [], subscriptions = []
 let ownerPromo = null
+prisma.affiliatePartner.findUnique = async () => null
 prisma.ownerPromoCode.findUnique = async ({ where }) => ownerPromo?.key === where.key ? ownerPromo : null
 const matchesOrder = (order, where) => Object.entries(where).every(([key, value]) => {
   if (value && typeof value === 'object' && 'in' in value) return value.in.includes(order[key])

@@ -12,7 +12,7 @@ import './promo.css'
 type PromoStatus = { telegramEnabled: boolean; botUsername: string; channelUrl: string }
 type Outcome = { tone: 'success' | 'error'; message: string }
 type RedeemResponse =
-  | { kind: 'DISCOUNT'; code: string; percent: number }
+  | { kind: 'DISCOUNT'; code: string; percent: number; partner?: boolean }
   | { kind: 'OWNER_PREMIUM'; duration: string; startsAt: string; expiresAt: string | null; deferred: boolean }
   | { kind: 'PROMO' | 'REFERRAL'; days: number }
   | { kind: 'CAMPAIGN'; months: number; startsAt: string; expiresAt: string; deferred: boolean; afterLaunchGift: boolean }
@@ -63,6 +63,7 @@ export default function PromoCode({ wheel, onRedeemed, onDiscount }: { wheel: Wh
       }
       const result = await apiClient.post<RedeemResponse>('/promo/redeem', { code })
       if (result.kind === 'DISCOUNT') {
+        if (result.partner) navigate(`/premium?promo=${encodeURIComponent(result.code)}`)
         onDiscount?.(result.code)
         setOutcome({ tone: 'success', message: text(`Code applied — ${result.percent}% off. Choose a plan to use your discount.`, `Kod qo‘llandi — ${result.percent}% chegirma. Foydalanish uchun tarif tanlang.`, `Код применён — скидка ${result.percent}%. Выберите тариф для оплаты.`) })
         setCode('')

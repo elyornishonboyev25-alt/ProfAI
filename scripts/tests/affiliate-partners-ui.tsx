@@ -20,7 +20,7 @@ export async function run() {
   const element = document.getElementById('root')!, root = createRoot(element)
   const savedGet = apiClient.get, savedPost = apiClient.post, savedPatch = apiClient.patch
   const previousUser = useAuthStore.getState().user
-  const partner = { id: 'partner-a', email: 'partner@gmail.com', code: 'PARTNERABCDEF123456', active: true }
+  const partner = { id: 'partner-a', email: 'partner@gmail.com', code: 'K7M4Q9', active: true }
   const summary = [{ currency: 'UZS', earned: 1600000, paid: 0, pending: 1600000, sales: 1 }, { currency: 'USD', earned: 0, paid: 0, pending: 0, sales: 0 }]
   const page = <T,>(items: T[]) => ({ items, total: items.length, page: 1, pageSize: 20 })
   const posts: Array<{ path: string; body: unknown }> = []
@@ -43,7 +43,7 @@ export async function run() {
       const product = BILLING_PRODUCTS.find(value => value.code === query.get('product'))!
       const promoCode = query.get('promoCode') ?? ''
       const amountUsd = Math.round(product.amountUsd * (promoCode ? .8 : .5))
-      return { product: product.code, currency: 'UZS', promoCode, amountUsd, amountUzs: amountUsd * 130, subtotalUsd: product.amountUsd, subtotalUzs: product.amountUsd * 130, promoDiscountUsd: product.amountUsd - amountUsd, promoDiscountUzs: (product.amountUsd - amountUsd) * 130, rate: 13000, date: '2026-12-16', expiresAt: Date.now() + 900000, token: 'signed-affiliate-quote' } as T
+      return { partnerPromo: !!promoCode, product: product.code, currency: 'UZS', promoCode, amountUsd, amountUzs: amountUsd * 130, subtotalUsd: product.amountUsd, subtotalUzs: product.amountUsd * 130, promoDiscountUsd: product.amountUsd - amountUsd, promoDiscountUzs: (product.amountUsd - amountUsd) * 130, rate: 13000, date: '2026-12-16', expiresAt: Date.now() + 900000, token: 'signed-affiliate-quote' } as T
     }
     if (path === '/promo/status') return { telegramEnabled: true, botUsername: 'IvyGoo_bot' } as T
     return wallet as T
@@ -78,7 +78,7 @@ export async function run() {
     assert.match(element.textContent ?? '', /No partners yet/)
     await input('#affiliate-email', '  Partner@Gmail.com  '); await submit('.affiliate-invite')
     assert.deepEqual(posts[0], { path: '/billing/affiliates/owner', body: { email: 'partner@gmail.com' } })
-    assert.match(element.textContent ?? '', /PARTNERABCDEF123456/)
+    assert.match(element.textContent ?? '', /K7M4Q9/)
     assert.match(element.textContent ?? '', /no bank transfer has been made yet/)
     await click('Pause code'); assert.equal(partner.active, false); assert.match(element.textContent ?? '', /Paused/)
     await click('Activate code'); assert.equal(partner.active, true)
@@ -106,7 +106,7 @@ export async function run() {
     await act(async () => element.querySelector<HTMLInputElement>('.program-consent input')!.click())
     await submit('.program-join form')
     assert.match(element.querySelector('[data-testid="destination"]')?.textContent ?? '', /\/partners/)
-    assert.match(element.querySelector('[data-testid="destination"]')?.textContent ?? '', /via=PARTNERABCDEF123456/)
+    assert.match(element.querySelector('[data-testid="destination"]')?.textContent ?? '', /via=K7M4Q9/)
     await act(async () => useAuthStore.setState({ user: { id: 'affiliate-ui', email: partner.email, fullName: 'Partner', role: 'USER', access: wallet.access } as NonNullable<typeof previousUser> }))
     await mount(<Routes><Route path="/partners" element={<PartnerProgram />} /><Route path="/partner" element={<PartnerDashboard />} /></Routes>, `/partners?via=${partner.code}`)
     await act(async () => element.querySelector<HTMLInputElement>('.program-consent input')!.click()); await submit('.program-join form')

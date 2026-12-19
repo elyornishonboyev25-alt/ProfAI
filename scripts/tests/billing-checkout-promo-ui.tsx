@@ -45,6 +45,7 @@ export async function run() {
     return wallet as T
   }
   apiClient.post = async <T,>(path: string, body?: unknown) => {
+    if (path === '/billing/affiliates/claim') { assert.equal((body as { optional: boolean }).optional, true); return { code: null } as T }
     assert.equal(path, '/billing/checkout', 'price codes do not redeem extra access days')
     purchases.push(body as Record<string, unknown>)
     if ((body as Record<string, unknown>).promoCode === 'FREE100') return { id: 'free-order', status: 'APPROVED' } as T

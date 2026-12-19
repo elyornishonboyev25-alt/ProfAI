@@ -18,9 +18,12 @@ const { fixtureAccessToken, installSessionFixtures } = await import('./helpers/a
 const { fulfillPayment } = await import('../dist/services/billing.service.js')
 const { affiliateCommission } = await import('../dist/services/affiliate.service.js')
 const { redeemCode } = await import('../dist/services/promo.service.js')
-const { ownerPromoSchema } = await import('../dist/services/ownerPromo.service.js')
+const { ownerPromoSchema, createOwnerPromo } = await import('../dist/services/ownerPromo.service.js')
+const { affiliatePromotion, shortAffiliateCode } = await import('../dist/services/affiliate.service.js')
+const { billingProduct } = await import('../dist/utils/billingCatalog.js')
 
-const codeA = 'PARTNERABCDEF123456', codeB = 'PARTNER123456ABCDEF'
+const codeA = 'K7M4Q9', codeB = 'R8T2W6'
+const legacyA = 'PARTNERABCDEF123456'
 const users = [
   { id: 'owner', email: 'elyornishonboyev000@gmail.com' },
   { id: 'a', email: 'partner-a@gmail.com' }, { id: 'b', email: 'partner-b@gmail.com' },
@@ -61,8 +64,10 @@ before(async () => {
   replace(prisma.user, 'findUnique', lookup(() => users))
   replace(prisma.user, 'findUniqueOrThrow', async args => { const user = await prisma.user.findUnique(args); assert.ok(user); return user })
   replace(prisma.ownerPromoCode, 'findUnique', async () => null)
+  replace(prisma.promoCode, 'findUnique', async () => null)
   replace(prisma.premiumEvent, 'create', async ({ data }) => data)
   replace(prisma.affiliatePartner, 'findUnique', lookup(() => partners))
+  replace(prisma.affiliatePartner, 'findUniqueOrThrow', async args => { const partner = await prisma.affiliatePartner.findUnique(args); assert.ok(partner); return partner })
   replace(prisma.affiliatePartner, 'findMany', async args => list(() => partners.map(row => ({ ...row, user: users.find(user => user.id === row.userId) ?? null })))(args))
   replace(prisma.affiliatePartner, 'count', count(() => partners))
   replace(prisma.affiliatePartner, 'create', async ({ data }) => {
@@ -155,7 +160,7 @@ test('only owners invite, list and pause partners; Gmail invitations work before
   }
   const invited = await call('/billing/affiliates/owner', { method: 'POST', body: { email: '  New.Partner@Gmail.com  ' } })
   assert.equal(invited.status, 201); assert.equal(invited.body.email, 'new.partner@gmail.com')
-  assert.match(invited.body.code, /^PARTNER[A-F0-9]{12}$/)
+  assert.match(invited.body.code, /^[A-HJ-NP-Z2-9]{6}$/)
   assert.equal((await call('/billing/affiliates/owner', { method: 'POST', body: { email: 'new.partner@gmail.com' } })).status, 409)
   assert.equal((await call('/billing/affiliates/owner', { method: 'POST', body: { email: 'someone@example.com' } })).status, 400)
   users.push({ id: 'new', email: 'new.partner@gmail.com', role: 'USER' })
@@ -177,11 +182,78 @@ test('claims survive reload, are idempotent and reject self-referral, replacemen
 })
 
 test('signup invitation capture uses the same partner attribution and discount; general owner codes cannot shadow partner codes', async () => {
-  assert.deepEqual(await redeemCode('customer', codeA), { ok: true, kind: 'DISCOUNT', code: codeA, percent: 20 })
+  assert.deepEqual(await redeemCode('customer', codeA), { ok: true, kind: 'DISCOUNT', code: codeA, percent: 20, partner: true })
   assert.equal(referrals.length, 1)
   await redeemCode('customer', codeA); assert.equal(referrals.length, 1)
   assert.equal((await call('/billing/affiliates/referral', { user: 'customer' })).body.code, codeA)
-  assert.equal(ownerPromoSchema.safeParse({ code: codeA, kind: 'DISCOUNT', percent: 20 }).success, false)
+  assert.equal(ownerPromoSchema.safeParse({ code: legacyA, kind: 'DISCOUNT', percent: 20 }).success, false)
+  await assert.rejects(createOwnerPromo('owner', { code: codeA, kind: 'DISCOUNT', percent: 20 }), error => error.code === 'PROMO_EXISTS')
+})
+
+test('existing partner codes become six characters once, while old buyer and sponsor links keep working', async () => {
+  partners[0].code = legacyA
+  const result = await call('/billing/affiliates/me', { user: 'a' })
+  const short = result.body.partner.code
+  assert.match(short, /^[A-HJ-NP-Z2-9]{6}$/)
+  assert.equal(partners[0].legacyCode, legacyA)
+  assert.equal((await shortAffiliateCode({ id: 'pa', code: legacyA })).code, short, 'a stale concurrent reader does not allocate another code')
+  assert.equal((await call('/billing/affiliates/me', { user: 'a' })).body.partner.code, short)
+  assert.equal((await call('/billing/affiliates/owner')).body.items.find(row => row.id === 'pa').code, short)
+  const claim = await call('/billing/affiliates/claim', { user: 'customer', method: 'POST', body: { code: legacyA.toLowerCase() } })
+  assert.equal(claim.body.code, short)
+  assert.equal((await call('/billing/affiliates/referral', { user: 'customer' })).body.code, short)
+  const oldQuote = await call(`/billing/quote?product=PRO_1&currency=USD&promoCode=${legacyA}`, { user: 'customer' })
+  const newQuote = await call(`/billing/quote?product=PRO_1&currency=USD&promoCode=${short.toLowerCase()}`, { user: 'customer' })
+  assert.equal(oldQuote.status, 200); assert.equal(newQuote.status, 200)
+  assert.equal(newQuote.body.amountUsd, oldQuote.body.amountUsd)
+  assert.equal(newQuote.body.partnerPromo, true)
+  const enrolled = await join('outsider', legacyA.toLowerCase())
+  assert.equal(enrolled.status, 201)
+  assert.equal(partners.find(row => row.email === 'outsider@gmail.com').sponsorId, 'pa')
+  assert.equal((await redeemCode('buyer0', legacyA)).code, short)
+})
+
+test('ordinary six-character checkout promotions retain their meaning and do not claim a partner', async () => {
+  const saved = prisma.ownerPromoCode.findUnique
+  prisma.ownerPromoCode.findUnique = async ({ where }) => where.key === 'SAVE20' ? { key: 'SAVE20', kind: 'DISCOUNT', active: true, percent: 10 } : null
+  try {
+    const result = await call('/billing/affiliates/claim', { user: 'customer', method: 'POST', body: { code: 'save20', optional: true } })
+    assert.deepEqual(result.body, { code: null }); assert.equal(referrals.length, 0)
+    assert.equal((await affiliatePromotion('save20', billingProduct('PRO_1'), 'customer')).percent, 10)
+    assert.equal((await call('/billing/affiliates/claim', { user: 'customer', method: 'POST', body: { code: 'SAVE20' } })).status, 400)
+    assert.equal((await affiliatePromotion('save10', billingProduct('PRO_1'), 'customer')).percent, 10)
+  } finally { prisma.ownerPromoCode.findUnique = saved }
+})
+
+test('short-code allocation retries occupied owner, personal, referral and partner codes', async () => {
+  const owner = prisma.ownerPromoCode.findUnique, personal = prisma.promoCode.findUnique
+  const user = prisma.user.findUnique, partner = prisma.affiliatePartner.findUnique
+  const blocked = []
+  let ownerBlocked = false, personalBlocked = false, referralBlocked = false, partnerBlocked = false
+  prisma.ownerPromoCode.findUnique = async ({ where }) => {
+    if (ownerBlocked) return null
+    ownerBlocked = true; blocked.push(where.key); return { key: where.key }
+  }
+  prisma.promoCode.findUnique = async ({ where }) => {
+    if (personalBlocked) return null
+    personalBlocked = true; blocked.push(where.code); return { code: where.code }
+  }
+  prisma.user.findUnique = async args => {
+    if (!args.where.referralCode || referralBlocked) return user(args)
+    referralBlocked = true; blocked.push(args.where.referralCode); return { id: 'referral-owner' }
+  }
+  prisma.affiliatePartner.findUnique = async args => {
+    if (!args.where.code || partnerBlocked) return partner(args)
+    partnerBlocked = true; blocked.push(args.where.code); return { id: 'occupied' }
+  }
+  try {
+    const result = await call('/billing/affiliates/owner', { method: 'POST', body: { email: 'new@gmail.com' } })
+    assert.equal(result.status, 201); assert.match(result.body.code, /^[A-HJ-NP-Z2-9]{6}$/)
+    assert.equal(blocked.length, 4); assert.equal(blocked.includes(result.body.code), false)
+  } finally {
+    prisma.ownerPromoCode.findUnique = owner; prisma.promoCode.findUnique = personal
+    prisma.user.findUnique = user; prisma.affiliatePartner.findUnique = partner
+  }
 })
 
 test('20% off ignores wheel stacking; signed quotes prevent changing partner or amount', async t => {

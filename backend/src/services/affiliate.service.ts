@@ -6,20 +6,59 @@ import { resolveCheckoutPromotion, normalizeCheckoutCode, isConfiguredCheckoutCo
 import type { BillingProduct } from '../utils/billingCatalog.js'
 import { AFFILIATE_PERCENT, affiliateCode } from '../utils/affiliate.js'
 import { PARTNER_TERMS_VERSION } from './affiliateProgram.service.js'
+import { CAMPAIGN_PROMOS } from './campaignPromo.service.js'
 export { affiliateCommission, affiliateCode } from '../utils/affiliate.js'
 
 type Tx = Prisma.TransactionClient
+const CODE_ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'
+
+export async function findAffiliateByCode(code: string, tx: Tx = prisma) {
+  if (!affiliateCode(code)) return null
+  return await tx.affiliatePartner.findUnique({ where: { code } }) ??
+    (code.startsWith('PARTNER') ? await tx.affiliatePartner.findUnique({ where: { legacyCode: code } }) : null)
+}
+
+async function allocateCode(tx: Tx) {
+  for (let attempt = 0; attempt < 20; attempt++) {
+    const code = Array.from(randomBytes(6), byte => CODE_ALPHABET[byte % CODE_ALPHABET.length]).join('')
+    if (isConfiguredCheckoutCode(code) || CAMPAIGN_PROMOS.some(promo => normalizeCheckoutCode(promo.code).replace(/_/g, '') === code) ||
+        await tx.ownerPromoCode.findUnique({ where: { key: code } }) ||
+        await tx.promoCode.findUnique({ where: { code } }) ||
+        await tx.user.findUnique({ where: { referralCode: code }, select: { id: true } }) ||
+        await tx.affiliatePartner.findUnique({ where: { code } })) continue
+    return code
+  }
+  throw new BillingError('CODE_UNAVAILABLE', 'Could not generate a partner code. Please retry.', 503)
+}
+
+async function shortenCode(tx: Tx, id: string) {
+  const current = await tx.affiliatePartner.findUniqueOrThrow({ where: { id } })
+  if (current.code.length === 6) return current
+  return tx.affiliatePartner.update({ where: { id }, data: { code: await allocateCode(tx), legacyCode: current.code } })
+}
+
+/** Recheck after locking: concurrent page loads must allocate the same stable code. */
+export async function shortAffiliateCode<T extends { id: string; code: string }>(partner: T): Promise<T> {
+  if (partner.code.length === 6) return partner
+  const current = await prisma.$transaction(async tx => {
+    await tx.$queryRaw`SELECT 1::int FROM pg_advisory_xact_lock(hashtextextended('owner-promo-registry', 0))`
+    return shortenCode(tx, partner.id)
+  })
+  return { ...partner, code: current.code }
+}
 
 export async function partnerForUser(userId: string) {
   const user = await prisma.user.findUniqueOrThrow({ where: { id: userId }, select: { email: true } })
   // The authenticated account's verified Gmail is the invitation identity.
-  return prisma.affiliatePartner.findUnique({ where: { email: user.email.trim().toLowerCase() } })
+  const partner = await prisma.affiliatePartner.findUnique({ where: { email: user.email.trim().toLowerCase() } })
+  return partner ? shortAffiliateCode(partner) : null
 }
 
 export async function affiliatePromotion(raw: string | undefined, product: BillingProduct, userId: string, tx: Tx = prisma): Promise<(CheckoutPromotion & { code: string; partnerId?: string; ownerPromoKey?: string }) | null> {
   const code = normalizeCheckoutCode(raw ?? '')
   if (!affiliateCode(code)) return resolveCheckoutPromotion(raw, product)
-  const partner = await tx.affiliatePartner.findUnique({ where: { code } })
+  const partner = await findAffiliateByCode(code, tx)
+  if (!partner) return resolveCheckoutPromotion(raw, product)
   if (!partner?.active) throw new BillingError('INVALID_PROMO_CODE', 'This partner code is inactive or invalid.', 400)
   const user = await tx.user.findUniqueOrThrow({ where: { id: userId }, select: { email: true } })
   if (partner.email === user.email.trim().toLowerCase()) throw new BillingError('SELF_REFERRAL', 'You cannot use your own partner code.', 400)
@@ -41,17 +80,17 @@ export async function claimAffiliate(tx: Tx, userId: string, partnerId: string) 
 }
 
 export async function createAffiliate(email: string, enrollment?: { sponsorCode?: string; accepted: true }) {
-  // Reserved namespace keeps partner codes distinct from reward and campaign codes.
+  // All promo issuers that can allocate six-character codes share this lock.
   try {
     return await prisma.$transaction(async tx => {
       await tx.$queryRaw`SELECT 1::int FROM pg_advisory_xact_lock(hashtextextended('owner-promo-registry', 0))`
       const user = await tx.user.findUnique({ where: { email }, select: { id: true } })
       const existing = await tx.affiliatePartner.findUnique({ where: { email } })
-      if (existing?.joinedAt && enrollment) return existing
+      if (existing?.joinedAt && enrollment) return shortenCode(tx, existing.id)
       if (existing && !enrollment) throw new BillingError('PARTNER_EXISTS', 'This Gmail already has a partner invitation.', 409)
       let sponsorId: string | null = null
       if (enrollment?.sponsorCode) {
-        const sponsor = await tx.affiliatePartner.findUnique({ where: { code: enrollment.sponsorCode } })
+        const sponsor = await findAffiliateByCode(enrollment.sponsorCode, tx)
         if (!sponsor?.active) throw new BillingError('INVALID_SPONSOR', 'This partner invitation is inactive or invalid.', 400)
         if (sponsor.email === email) throw new BillingError('SELF_REFERRAL', 'You cannot invite yourself.', 400)
         const visited = new Set<string>(existing ? [existing.id] : [])
@@ -65,14 +104,11 @@ export async function createAffiliate(email: string, enrollment?: { sponsorCode?
       }
       const enrollmentData = enrollment ? { joinedAt: new Date(), termsVersion: PARTNER_TERMS_VERSION, sponsorId,
         sponsorLinkedAt: sponsorId ? new Date() : null, userId: user?.id } : {}
-      if (existing) return tx.affiliatePartner.update({ where: { id: existing.id }, data: enrollmentData })
-      for (let attempt = 0; attempt < 5; attempt++) {
-        const code = `PARTNER${randomBytes(6).toString('hex').toUpperCase()}`
-        if (isConfiguredCheckoutCode(code) || await tx.ownerPromoCode.findUnique({ where: { key: code } }) ||
-            await tx.affiliatePartner.findUnique({ where: { code } })) continue
-        return tx.affiliatePartner.create({ data: { email, userId: user?.id, code, ...enrollmentData } })
+      if (existing) {
+        await tx.affiliatePartner.update({ where: { id: existing.id }, data: enrollmentData })
+        return shortenCode(tx, existing.id)
       }
-      throw new BillingError('CODE_UNAVAILABLE', 'Could not generate a partner code. Please retry.', 503)
+      return tx.affiliatePartner.create({ data: { email, userId: user?.id, code: await allocateCode(tx), ...enrollmentData } })
     })
   } catch (error) {
     if (error && typeof error === 'object' && 'code' in error && error.code === 'P2002') {

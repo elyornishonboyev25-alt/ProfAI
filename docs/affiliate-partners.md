@@ -2,9 +2,11 @@
 
 The landing page links to `/partners`, with an interactive calculation, program rules and explicit enrollment consent. Joining is free and does not require an invitation or a subscription. Visitors verify Gmail through the existing signup flow, return to the program and accept rules version `2026-12-17`. The server records `joinedAt` and `termsVersion`; the learning account is retained.
 
-Owners can still add a Gmail before an account exists in Owner dashboard > Partners. That Gmail opens Account > Partner dashboard at `/partner`. Owner invitations retain their code and financial history. `/about` explains actual AI providers, submitted data, payments and support; `/privacy` and `/terms` provide focused views of the same maintained information.
+Owners can still add a Gmail before an account exists in Owner dashboard > Partners. That Gmail opens Account > Partner dashboard at `/partner`. Owner invitations retain their attribution and financial history. `/about` explains actual AI providers, submitted data, payments and support; `/privacy` and `/terms` provide focused views of the same maintained information.
 
 ## Three sharing actions
+
+Partner codes contain six uppercase letters/digits, for example `K7M4Q9`. Generation excludes ambiguous `I`, `O`, `0` and `1`, retries collisions and shares the owner-promo registry lock. Existing long codes receive a stable short replacement on first dashboard display, enrollment, claim or referral restoration; `legacyCode` keeps previously shared buyer/sponsor links and pending signed checkouts valid. Allocation checks partner, owner, configured, campaign, personal reward and referral codes. Six-character ordinary promotions remain ordinary promotions: format alone never assigns partner attribution. Input accepts lowercase too.
 
 - Copy code shares text to enter at checkout.
 - Copy buyer link shares `/premium?promo=CODE`, applying the discount and recording buyer attribution.
@@ -46,6 +48,6 @@ Activation requires the bank/payout provider's business account, outgoing-transf
 
 ## Deployment and checks
 
-Backend startup runs `prisma migrate deploy`. Migration `20261216090000_affiliate_partners` introduces the original ledger. Migration `20261217120000_public_partner_program` adds consent, sponsor connections, one-level bonus snapshots, reversals and buyer grouping backfill. Apply both before serving the API. IELTS content and exam timers are unaffected.
+Backend startup runs `prisma migrate deploy`. Migration `20261216090000_affiliate_partners` introduces the original ledger. Migration `20261217120000_public_partner_program` adds consent, sponsor connections, one-level bonus snapshots, reversals and buyer grouping backfill. Migration `20261219090000_short_partner_codes` adds the unique legacy alias; short replacements are allocated by the API so server-configured codes are excluded too. Apply these before serving the API. IELTS content and exam timers are unaffected.
 
 `npm run test:affiliates` covers backend build, API rules, PGlite migrations, components and desktop/mobile browser scenarios. Billing, owner-promo and account-deletion regressions provide additional coverage. Browser fixtures never create live accounts, make payments or transfer funds.

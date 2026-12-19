@@ -3,6 +3,22 @@ import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
 import { PGlite } from '@electric-sql/pglite'
 
+test('short-code migration preserves existing invitations and enforces unique legacy aliases', async () => {
+  const db = new PGlite()
+  try {
+    await db.exec(`CREATE TABLE "User" ("id" TEXT PRIMARY KEY);
+      CREATE TABLE "PaymentRequest" ("id" TEXT PRIMARY KEY, "status" TEXT, "createdAt" TIMESTAMP(3));`)
+    await db.exec(await readFile(new URL('../prisma/migrations/20261216090000_affiliate_partners/migration.sql', import.meta.url), 'utf8'))
+    await db.exec(`INSERT INTO "AffiliatePartner" ("id", "email", "code") VALUES ('a', 'a@gmail.com', 'PARTNERABCDEF123456'), ('b', 'b@gmail.com', 'PARTNER123456ABCDEF');`)
+    await db.exec(await readFile(new URL('../prisma/migrations/20261219090000_short_partner_codes/migration.sql', import.meta.url), 'utf8'))
+    assert.deepEqual((await db.query(`SELECT "code", "legacyCode" FROM "AffiliatePartner" WHERE "id" = 'a'`)).rows,
+      [{ code: 'PARTNERABCDEF123456', legacyCode: null }])
+    await db.exec(`UPDATE "AffiliatePartner" SET "code" = 'K7M4Q9', "legacyCode" = 'PARTNERABCDEF123456' WHERE "id" = 'a';`)
+    await assert.rejects(db.exec(`UPDATE "AffiliatePartner" SET "legacyCode" = 'PARTNERABCDEF123456' WHERE "id" = 'b'`), /unique/i)
+    await assert.rejects(db.exec(`UPDATE "AffiliatePartner" SET "code" = 'K7M4Q9' WHERE "id" = 'b'`), /unique/i)
+  } finally { await db.close() }
+})
+
 test('partner migration enforces invoice uniqueness, money bounds and deletion-safe financial history in Postgres', async () => {
   const db = new PGlite()
   try {

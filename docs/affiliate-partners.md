@@ -8,7 +8,9 @@ Owners can still add a Gmail before an account exists in Owner dashboard > Partn
 
 ## Three sharing actions
 
-Partner codes contain six uppercase letters/digits, for example `K7M4Q9`. Generation excludes ambiguous `I`, `O`, `0` and `1`, retries collisions and shares the owner-promo registry lock. Existing long codes receive a stable short replacement on first dashboard display, enrollment, claim or referral restoration; `legacyCode` keeps previously shared buyer/sponsor links and pending signed checkouts valid. Allocation checks partner, owner, configured, campaign, personal reward and referral codes. Six-character ordinary promotions remain ordinary promotions: format alone never assigns partner attribution. Input accepts lowercase too.
+Automatically issued partner codes contain six uppercase letters/digits, for example `K7M4Q9`. Generation excludes ambiguous `I`, `O`, `0` and `1`, retries collisions and shares the owner-promo registry lock. Existing long codes receive a stable short replacement on first dashboard display, enrollment, claim or referral restoration; `legacyCode` keeps the original long links valid. Allocation checks partner codes and aliases, owner, configured, campaign, personal reward and referral codes. Ordinary five/six-character promotions remain ordinary promotions: format alone never assigns partner attribution. Input accepts lowercase too.
+
+Only the saved account `elyornishonboyev000@gmail.com` can manually change partner codes in Owner dashboard > Partners > Edit promo code. Other owner emails, owner nicknames, roles and ordinary partners cannot use the edit endpoint. Custom codes accept 5–6 letters/digits. Changes check the previously displayed code to prevent overwriting another editor; retries of an already-saved change are idempotent. `AffiliateCodeAlias` reserves every earlier spelling for the same partner, so old purchases, invitations and pending signed checkout quotes keep working after repeated renames. Changing a code preserves its active/paused status and financial history.
 
 - Copy code shares text to enter at checkout.
 - Copy buyer link shares `/premium?promo=CODE`, applying the discount and recording buyer attribution.
@@ -21,6 +23,8 @@ Checkout distinguishes own codes, paused partner codes (`PARTNER_CODE_INACTIVE`)
 ## Confirmed purchases and one-level bonuses
 
 A partner code gives the buyer 20% off the full invoice, without stacking a wheel discount. The signed account-bound quote must match at checkout. The selected product and promo survive signup; returning to checkout does not automatically charge a card. Card details are entered on the payment provider's page.
+
+Once a partner code is confirmed or its saved referral is restored, the Pro and Elite cards show the original price crossed out, the discounted price and a promo-specific −20% badge for every billing period. This uses the same integer-cent rounding as checkout and replaces the wheel preview. Unknown, paused, self-referral and rejected codes do not display the partner discount.
 
 The code owner earns 20% of the actual payment. Their direct inviter receives a platform-funded bonus equal to 10% of this sales commission, additional to the code owner's earnings. Amounts round down to the smallest currency unit. UZS and USD remain separate.
 
@@ -55,5 +59,7 @@ Activation requires the bank/payout provider's business account, outgoing-transf
 ## Deployment and checks
 
 Backend startup runs `prisma migrate deploy`. Migration `20261216090000_affiliate_partners` introduces the original ledger. Migration `20261217120000_public_partner_program` adds consent, sponsor connections, one-level bonus snapshots, reversals and buyer grouping backfill. Migration `20261219090000_short_partner_codes` adds the unique legacy alias; short replacements are allocated by the API so server-configured codes are excluded too. Apply these before serving the API. IELTS content and exam timers are unaffected.
+
+Migration `20261219120000_partner_code_aliases` adds the unique alias registry for manual edits; it must be applied before serving code changes or resolving renamed codes.
 
 `npm run test:affiliates` covers backend build, API rules, PGlite migrations, components and desktop/mobile browser scenarios. Billing, owner-promo and account-deletion regressions provide additional coverage. Browser fixtures never create live accounts, make payments or transfer funds.

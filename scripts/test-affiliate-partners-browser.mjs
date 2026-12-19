@@ -49,7 +49,7 @@ apiClient.get=async path=>{
  return wallet;
 };
 apiClient.post=async(path,body)=>{window.calls.push({path,body});if(path.endsWith('/owner')){invited=true;partner.email=body.email;return partner;}if(path.endsWith('/claim')){if(window.claimFailure==='NETWORK')throw Error('Network unavailable');if(window.claimFailure)throw new ApiError('Fixture code rejection',400,window.claimFailure);return {code:partner.code};}if(path.endsWith('/join'))return {partner};throw Error('Fixture stops before payment');};
-apiClient.patch=async(path,body)=>{partner.active=body.active;return body;};
+apiClient.patch=async(path,body)=>{window.calls.push({path,body});if(path.endsWith('/code')){if(window.codeConflict)throw new ApiError('Occupied',409,'PROMO_EXISTS');partner.code=body.code;return {code:partner.code};}partner.active=body.active;return body;};
 const root=createRoot(document.getElementById('root'));
 let scene=0;
 function Destination(){const location=useLocation();return <pre id="fixture-register">{JSON.stringify(location.state)}</pre>}
@@ -58,8 +58,8 @@ window.show=mode=>{
  if(mode==='home'||mode==='homePaused')partner.active=mode==='home';
  const guest=['program','about','landing','guestCheckout'].includes(mode);
  const stored=fixtureUser||{id:'affiliate-browser',email:partner.email,fullName:'Partner',role:'USER',access:wallet.access};
- useAuthStore.setState({user:guest?null:stored});
- const path=mode==='home'||mode==='homePaused'?'/dashboard':mode==='owner'?'/owner':mode==='partner'?'/partner':mode==='about'?'/about':mode==='landing'?'/':mode==='program'||mode==='join'?'/partners?via='+partner.code:'/premium?promo='+partner.code;
+ useAuthStore.setState({user:guest?null:mode==='codeOwner'?{...stored,email:'elyornishonboyev000@gmail.com'}:mode==='otherCodeOwner'?{...stored,email:'firdavsalimqulov998@gmail.com',nickname:'erkinov'}:stored});
+ const path=mode==='home'||mode==='homePaused'?'/dashboard':['owner','codeOwner','otherCodeOwner'].includes(mode)?'/owner':mode==='partner'?'/partner':mode==='about'?'/about':mode==='landing'?'/':mode==='program'||mode==='join'?'/partners?via='+partner.code:'/premium?promo='+partner.code;
  root.render(<MemoryRouter key={mode+(scene++)} initialEntries={[path]}><div style={{maxWidth:1180,margin:'24px auto',padding:16}}><Routes><Route path="/dashboard" element={<Dashboard/>}/><Route path="/owner" element={<OwnerAffiliates/>}/><Route path="/partner" element={<PartnerDashboard/>}/><Route path="/partners" element={<PartnerProgram/>}/><Route path="/about" element={<AboutIvyGoo/>}/><Route path="/" element={<ProgramLandingSection/>}/><Route path="/register" element={<Destination/>}/><Route path="/premium" element={<Membership/>}/></Routes></div></MemoryRouter>);
 };
 i18n.changeLanguage('uz').then(()=>window.show('owner'));

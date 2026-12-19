@@ -19,7 +19,7 @@ type RedeemResponse =
   | { kind: 'CAMPAIGN'; months: number; startsAt: string; expiresAt: string; deferred: boolean; afterLaunchGift: boolean }
 
 /** Ways to pay less: the Telegram wheel, group buying and a friend's invitation code. */
-export default function PromoCode({ wheel, onRedeemed, onDiscount }: { wheel: WheelDiscountState & { refresh: () => Promise<void> }; onRedeemed: () => void; onDiscount?: (code: string) => void }) {
+export default function PromoCode({ wheel, onRedeemed, onDiscount }: { wheel: WheelDiscountState & { refresh: () => Promise<void> }; onRedeemed: () => void; onDiscount?: (code: string, partner?: boolean) => void }) {
   const text = useBillingText()
   const navigate = useNavigate()
   const [params] = useSearchParams()
@@ -67,7 +67,7 @@ export default function PromoCode({ wheel, onRedeemed, onDiscount }: { wheel: Wh
       const result = await apiClient.post<RedeemResponse>('/promo/redeem', { code })
       if (result.kind === 'DISCOUNT') {
         if (result.partner) navigate(`/premium?promo=${encodeURIComponent(result.code)}`)
-        onDiscount?.(result.code)
+        onDiscount?.(result.code, !!result.partner)
         setOutcome({ tone: 'success', message: text(`Code applied — ${result.percent}% off. Choose a plan to use your discount.`, `Kod qo‘llandi — ${result.percent}% chegirma. Foydalanish uchun tarif tanlang.`, `Код применён — скидка ${result.percent}%. Выберите тариф для оплаты.`) })
         setCode('')
         return
@@ -105,7 +105,7 @@ export default function PromoCode({ wheel, onRedeemed, onDiscount }: { wheel: Wh
         const saved = await savedPartnerForConflict(error)
         if (saved) {
           navigate(`/premium?promo=${encodeURIComponent(saved)}`)
-          onDiscount?.(saved)
+          onDiscount?.(saved, true)
           setOutcome({ tone: 'success', message: text('Your saved partner code was restored with 20% off.', 'Avvalgi hamkor kodingiz tiklandi va 20% chegirma qo‘llandi.', 'Ваш сохранённый код партнёра восстановлен со скидкой 20%.') })
           return
         }

@@ -23,6 +23,7 @@ function reset(t) {
   state = { codes: [], redemptions: [], subscriptions: [], grants: [], events: [], failSave: false }
 }
 const tx = {
+  affiliateCodeAlias: { findUnique: async ({ where }) => where.code === 'OLD123' ? { code: 'OLD123' } : null },
   affiliatePartner: { findUnique: async ({ where }) => where.code === 'K7M4Q9' ? { id: 'partner' } : null },
   $queryRaw: async () => [],
   ownerPromoCode: {
@@ -138,7 +139,7 @@ test('rewards extend existing access and unlimited survives later rewards and de
 test('invalid, conflicting and normalized duplicate codes fail; failed grants roll back', async t => {
   reset(t)
   await assert.rejects(createOwnerPromo('owner', { code: 'K7_M4Q9', kind: 'DISCOUNT', percent: 20 }), error => error.code === 'PROMO_EXISTS')
-  for (const code of ['Firdavss7', 'tutor_juraev', 'save20', 'PERSONAL', 'FRIEND']) {
+  for (const code of ['Firdavss7', 'tutor_juraev', 'save20', 'PERSONAL', 'FRIEND', 'OLD123']) {
     await assert.rejects(create(code, 'MONTH'), error => error.code === 'PROMO_EXISTS')
   }
   for (const input of [{ code: '__', kind: 'PREMIUM', duration: 'MONTH' }, { code: 'TEST', kind: 'DISCOUNT', percent: 100 },

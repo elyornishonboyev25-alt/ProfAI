@@ -26,11 +26,14 @@ const codeA = 'K7M4Q9', codeB = 'R8T2W6'
 const legacyA = 'PARTNERABCDEF123456'
 const users = [
   { id: 'owner', email: 'elyornishonboyev000@gmail.com' },
+  { id: 'other-owner', email: 'firdavsalimqulov998@gmail.com' },
+  { id: 'handle-owner', email: 'another@gmail.com', nickname: 'erkinov' },
   { id: 'a', email: 'partner-a@gmail.com' }, { id: 'b', email: 'partner-b@gmail.com' },
   { id: 'customer', email: 'customer@gmail.com' }, { id: 'outsider', email: 'outsider@gmail.com' },
   ...Array.from({ length: 6 }, (_, i) => ({ id: `buyer${i}`, email: `buyer${i}@gmail.com` })),
 ].map(user => ({ ...user, role: 'USER', fullName: user.id, createdAt: new Date('2026-01-01') }))
-let partners, referrals, orders, commissions, bonuses, subscriptions, server, base, restoreSessions
+let partners, aliases, referrals, orders, commissions, bonuses, subscriptions, server, base, restoreSessions
+let transactionQueue = Promise.resolve()
 const original = []
 function replace(target, key, value) { original.push(() => { target[key] = value }); target[key] = value }
 function matches(row, where = {}) {
@@ -67,6 +70,15 @@ before(async () => {
   replace(prisma.promoCode, 'findUnique', async () => null)
   replace(prisma.premiumEvent, 'create', async ({ data }) => data)
   replace(prisma.affiliatePartner, 'findUnique', lookup(() => partners))
+  replace(prisma.affiliateCodeAlias, 'findUnique', async ({ where, select, include }) => {
+    const alias = aliases.find(row => row.code === where.code)
+    return alias ? project(include?.partner ? { ...alias, partner: partners.find(row => row.id === alias.partnerId) } : alias, select) : null
+  })
+  replace(prisma.affiliateCodeAlias, 'upsert', async ({ where, create }) => {
+    let alias = aliases.find(row => row.code === where.code)
+    if (!alias) { alias = { ...create, createdAt: new Date() }; aliases.push(alias) }
+    return alias
+  })
   replace(prisma.affiliatePartner, 'findUniqueOrThrow', async args => { const partner = await prisma.affiliatePartner.findUnique(args); assert.ok(partner); return partner })
   replace(prisma.affiliatePartner, 'findMany', async args => list(() => partners.map(row => ({ ...row, user: users.find(user => user.id === row.userId) ?? null })))(args))
   replace(prisma.affiliatePartner, 'count', count(() => partners))
@@ -133,9 +145,13 @@ before(async () => {
   replace(prisma.billingSubscription, 'upsert', async ({ create, update }) => { if (subscriptions.length) Object.assign(subscriptions[0], update); else subscriptions.push(create) })
   replace(prisma.telegramLink, 'findUnique', async () => null)
   replace(prisma.wheelSpin, 'findFirst', async () => ({ id: 'wheel', percent: 50, usedAt: null, expiresAt: new Date(Date.now() + 600000) }))
-  replace(prisma, '$transaction', async work => {
-    const saved = structuredClone({ partners, referrals, orders, commissions, bonuses, subscriptions })
-    try { return await work(prisma) } catch (error) { ({ partners, referrals, orders, commissions, bonuses, subscriptions } = saved); throw error }
+  replace(prisma, '$transaction', work => {
+    const result = transactionQueue.then(async () => {
+      const saved = structuredClone({ partners, aliases, referrals, orders, commissions, bonuses, subscriptions })
+      try { return await work(prisma) } catch (error) { ({ partners, aliases, referrals, orders, commissions, bonuses, subscriptions } = saved); throw error }
+    })
+    transactionQueue = result.catch(() => {})
+    return result
   })
   restoreSessions = installSessionFixtures(prisma)
   const app = express(); app.use(express.json()); app.use('/billing', billing); app.use(errorHandler)
@@ -147,7 +163,7 @@ beforeEach(() => {
     { id: 'pa', email: 'partner-a@gmail.com', code: codeA, active: true, userId: 'a', createdAt: new Date(), _count: { referrals: 0 } },
     { id: 'pb', email: 'partner-b@gmail.com', code: codeB, active: true, userId: 'b', createdAt: new Date(), _count: { referrals: 0 } },
   ]
-  referrals = []; orders = []; commissions = []; bonuses = []; subscriptions = []
+  aliases = []; referrals = []; orders = []; commissions = []; bonuses = []; subscriptions = []
 })
 after(async () => { await new Promise(resolve => server.close(resolve)); restoreSessions(); original.reverse().forEach(restore => restore()); await prisma.$disconnect() })
 
@@ -167,6 +183,75 @@ test('only owners invite, list and pause partners; Gmail invitations work before
   try { assert.equal((await call('/billing/affiliates/me', { user: 'new' })).body.partner.code, invited.body.code) }
   finally { users.pop() }
   assert.equal((await call('/billing/affiliates/owner', { user: 'owner' })).cache, 'no-store')
+})
+
+test('only the saved Elyor000 account can edit codes, including when another owner or owner handle is authorised elsewhere', async () => {
+  for (const user of [null, 'a', 'customer', 'other-owner', 'handle-owner']) {
+    const result = await call('/billing/affiliates/owner/pa/code', { user, method: 'PATCH', body: { code: 'ELYOR', expectedCode: codeA } })
+    assert.equal(result.status, user ? 403 : 401)
+  }
+  assert.equal((await call('/billing/affiliates/owner', { user: 'other-owner' })).status, 200)
+  assert.equal((await call('/billing/affiliates/owner', { user: 'handle-owner' })).status, 200)
+  await call('/billing/affiliates/owner/pa', { user: 'other-owner', method: 'PATCH', body: { active: true, code: 'ELYOR' } })
+  assert.equal(partners[0].code, codeA, 'the activation endpoint cannot be used to smuggle a code change')
+  const rename = body => call('/billing/affiliates/owner/pa/code', { method: 'PATCH', body })
+  for (const code of ['FOUR', 'SEVEN77', 'ABC_D', 'A B C', '<CODE>']) assert.equal((await rename({ code, expectedCode: codeA })).status, 400)
+  assert.equal((await rename({ code: 'ELYOR', expectedCode: codeA, active: true })).status, 400)
+  assert.equal((await rename({ code: ' elyor ', expectedCode: codeA })).status, 200)
+  assert.equal(partners[0].code, 'ELYOR')
+  assert.equal((await call('/billing/affiliates/me', { user: 'a' })).body.partner.code, 'ELYOR', 'a five-letter custom code is not automatically regenerated')
+  assert.equal((await rename({ code: 'ELYOR', expectedCode: codeA })).status, 200, 'retry after a lost response is idempotent')
+  assert.equal((await rename({ code: 'NEXT55', expectedCode: codeA })).body.code, 'CODE_CHANGED')
+  assert.equal(aliases.length, 1)
+})
+
+test('renaming repeatedly preserves old buyer links, partner invitations and short and legacy codes without changing attribution', async () => {
+  partners[0].legacyCode = legacyA
+  await call('/billing/affiliates/claim', { user: 'customer', method: 'POST', body: { code: codeA } })
+  const rename = (code, expectedCode) => call('/billing/affiliates/owner/pa/code', { method: 'PATCH', body: { code, expectedCode } })
+  assert.equal((await rename('ELYOR', codeA)).status, 200)
+  assert.equal((await rename('STUDY6', 'ELYOR')).status, 200)
+  for (const code of [codeA, 'ELYOR', 'STUDY6', legacyA]) {
+    const result = await call('/billing/affiliates/claim', { user: 'customer', method: 'POST', body: { code } })
+    assert.equal(result.status, 200); assert.equal(result.body.code, 'STUDY6')
+    assert.equal((await affiliatePromotion(code, billingProduct('PRO_1'), 'customer')).partnerId, 'pa')
+  }
+  assert.equal(referrals.length, 1)
+  const enrolled = await join('outsider', 'ELYOR')
+  assert.equal(enrolled.status, 201)
+  assert.equal(partners.find(row => row.email === 'outsider@gmail.com').sponsorId, 'pa')
+  await assert.rejects(createOwnerPromo('owner', { code: codeA, kind: 'DISCOUNT', percent: 20 }), error => error.code === 'PROMO_EXISTS')
+  assert.equal((await call('/billing/affiliates/owner/pb/code', { method: 'PATCH', body: { code: 'ELYOR', expectedCode: codeB } })).body.code, 'PROMO_EXISTS')
+  assert.equal((await rename(codeA, 'STUDY6')).status, 200, 'the same partner can return to one of its own aliases')
+  assert.equal((await affiliatePromotion('STUDY6', billingProduct('PRO_1'), 'customer')).partnerId, 'pa')
+})
+
+test('conflicting or concurrent edits cannot take another code, and renaming does not activate a paused partner', async () => {
+  const edit = (id, code, expectedCode) => call(`/billing/affiliates/owner/${id}/code`, { method: 'PATCH', body: { code, expectedCode } })
+  assert.equal((await edit('pa', 'SAVE10', codeA)).body.code, 'PROMO_EXISTS')
+  assert.equal((await edit('pa', codeB, codeA)).body.code, 'PROMO_EXISTS')
+  assert.equal((await edit('missing', 'ELYOR', codeA)).status, 404)
+  const attempts = await Promise.all([edit('pa', 'GROUP5', codeA), edit('pb', 'GROUP5', codeB)])
+  assert.deepEqual(attempts.map(result => result.status).sort(), [200, 409])
+  const selected = partners.find(row => row.code === 'GROUP5')
+  selected.active = false
+  assert.equal((await edit(selected.id, 'NEXT55', 'GROUP5')).status, 200)
+  assert.equal(selected.active, false)
+  assert.equal((await call('/billing/affiliates/claim', { user: 'customer', method: 'POST', body: { code: 'GROUP5' } })).body.code, 'PARTNER_CODE_INACTIVE')
+})
+
+test('manual codes cannot shadow an owner discount, personal reward or referral code', async () => {
+  const owner = prisma.ownerPromoCode.findUnique, personal = prisma.promoCode.findUnique, user = prisma.user.findUnique
+  prisma.ownerPromoCode.findUnique = async args => args.where.key === 'OWN123' ? { key: 'OWN123' } : owner(args)
+  prisma.promoCode.findUnique = async args => args.where.code === 'PRIV55' ? { code: 'PRIV55' } : personal(args)
+  prisma.user.findUnique = async args => args.where.referralCode === 'REF123' ? { id: 'referrer' } : user(args)
+  try {
+    for (const code of ['OWN123', 'PRIV55', 'REF123']) {
+      const result = await call('/billing/affiliates/owner/pa/code', { method: 'PATCH', body: { code, expectedCode: codeA } })
+      assert.equal(result.body.code, 'PROMO_EXISTS')
+    }
+    assert.equal(partners[0].code, codeA); assert.equal(aliases.length, 0)
+  } finally { prisma.ownerPromoCode.findUnique = owner; prisma.promoCode.findUnique = personal; prisma.user.findUnique = user }
 })
 
 test('claims survive reload, are idempotent and reject self-referral, replacement and paused codes', async () => {
@@ -269,6 +354,7 @@ test('20% off ignores wheel stacking; signed quotes prevent changing partner or 
   })
   const quote = await call(`/billing/quote?product=PRO_1&currency=UZS&promoCode=${codeA}`, { user: 'customer' })
   assert.equal(quote.status, 200); assert.equal(quote.body.amountUsd, 479); assert.equal(quote.body.amountUzs, 62270)
+  assert.equal((await call('/billing/affiliates/owner/pa/code', { method: 'PATCH', body: { code: 'MANUA5', expectedCode: codeA } })).status, 200)
   const purchase = promoCode => call('/billing/checkout', { user: 'customer', method: 'POST', body: { product: 'PRO_1', currency: 'UZS', provider: 'PAYME', quote: quote.body.token, promoCode } })
   assert.equal((await purchase(codeB)).status, 409); assert.equal(orders.length, 0)
   assert.equal((await purchase(codeA)).status, 201)

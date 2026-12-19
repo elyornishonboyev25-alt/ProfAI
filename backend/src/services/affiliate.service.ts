@@ -1,4 +1,5 @@
 import { randomBytes } from 'node:crypto'
+import { z } from 'zod'
 import type { Prisma } from '@prisma/client'
 import { prisma } from '../lib/prisma.js'
 import { BillingError } from './billing.service.js'
@@ -14,18 +15,24 @@ const CODE_ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'
 
 export async function findAffiliateByCode(code: string, tx: Tx = prisma) {
   if (!affiliateCode(code)) return null
-  return await tx.affiliatePartner.findUnique({ where: { code } }) ??
+  const partner = await tx.affiliatePartner.findUnique({ where: { code } }) ??
     (code.startsWith('PARTNER') ? await tx.affiliatePartner.findUnique({ where: { legacyCode: code } }) : null)
+  if (partner) return partner
+  const alias = await tx.affiliateCodeAlias.findUnique({ where: { code }, include: { partner: true } })
+  return alias?.partner ?? null
+}
+
+async function occupiedCode(tx: Tx, code: string) {
+  return isConfiguredCheckoutCode(code) || CAMPAIGN_PROMOS.some(promo => normalizeCheckoutCode(promo.code).replace(/_/g, '') === code) ||
+    !!await tx.ownerPromoCode.findUnique({ where: { key: code } }) ||
+    !!await tx.promoCode.findUnique({ where: { code } }) ||
+    !!await tx.user.findUnique({ where: { referralCode: code }, select: { id: true } })
 }
 
 async function allocateCode(tx: Tx) {
   for (let attempt = 0; attempt < 20; attempt++) {
     const code = Array.from(randomBytes(6), byte => CODE_ALPHABET[byte % CODE_ALPHABET.length]).join('')
-    if (isConfiguredCheckoutCode(code) || CAMPAIGN_PROMOS.some(promo => normalizeCheckoutCode(promo.code).replace(/_/g, '') === code) ||
-        await tx.ownerPromoCode.findUnique({ where: { key: code } }) ||
-        await tx.promoCode.findUnique({ where: { code } }) ||
-        await tx.user.findUnique({ where: { referralCode: code }, select: { id: true } }) ||
-        await tx.affiliatePartner.findUnique({ where: { code } })) continue
+    if (await occupiedCode(tx, code) || await findAffiliateByCode(code, tx)) continue
     return code
   }
   throw new BillingError('CODE_UNAVAILABLE', 'Could not generate a partner code. Please retry.', 503)
@@ -33,18 +40,42 @@ async function allocateCode(tx: Tx) {
 
 async function shortenCode(tx: Tx, id: string) {
   const current = await tx.affiliatePartner.findUniqueOrThrow({ where: { id } })
-  if (current.code.length === 6) return current
+  if (current.code.length <= 6) return current
   return tx.affiliatePartner.update({ where: { id }, data: { code: await allocateCode(tx), legacyCode: current.code } })
 }
 
 /** Recheck after locking: concurrent page loads must allocate the same stable code. */
 export async function shortAffiliateCode<T extends { id: string; code: string }>(partner: T): Promise<T> {
-  if (partner.code.length === 6) return partner
+  if (partner.code.length <= 6) return partner
   const current = await prisma.$transaction(async tx => {
     await tx.$queryRaw`SELECT 1::int FROM pg_advisory_xact_lock(hashtextextended('owner-promo-registry', 0))`
     return shortenCode(tx, partner.id)
   })
   return { ...partner, code: current.code }
+}
+
+const changeCodeSchema = z.object({
+  code: z.string().trim().toUpperCase().regex(/^[A-Z0-9]{5,6}$/),
+  expectedCode: z.string().trim().toUpperCase().refine(affiliateCode),
+}).strict()
+
+export async function changeAffiliateCode(partnerId: string, input: unknown) {
+  const { code, expectedCode } = changeCodeSchema.parse(input)
+  return prisma.$transaction(async tx => {
+    await tx.$queryRaw`SELECT 1::int FROM pg_advisory_xact_lock(hashtextextended('owner-promo-registry', 0))`
+    await tx.$queryRaw`SELECT "id" FROM "AffiliatePartner" WHERE "id" = ${partnerId} FOR UPDATE`
+    const partner = await tx.affiliatePartner.findUnique({ where: { id: partnerId } })
+    if (!partner) throw new BillingError('PARTNER_NOT_FOUND', 'Partner not found.', 404)
+    // Retrying a successful request after a lost response is harmless.
+    if (partner.code === code) return partner
+    if (partner.code !== expectedCode) throw new BillingError('CODE_CHANGED', 'This code was changed elsewhere. Refresh before editing.', 409)
+    const existing = await findAffiliateByCode(code, tx)
+    if (await occupiedCode(tx, code) || (existing && existing.id !== partnerId)) {
+      throw new BillingError('PROMO_EXISTS', 'This code is already in use. Choose another code.', 409)
+    }
+    await tx.affiliateCodeAlias.upsert({ where: { code: partner.code }, create: { code: partner.code, partnerId }, update: {} })
+    return tx.affiliatePartner.update({ where: { id: partnerId }, data: { code } })
+  })
 }
 
 export async function partnerForUser(userId: string) {

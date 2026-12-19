@@ -1,9 +1,11 @@
 import { useEffect, useState, type FormEvent } from 'react'
-import { Copy, RefreshCw, TicketPercent, Users } from 'lucide-react'
+import { Copy, PencilLine, RefreshCw, TicketPercent, Users } from 'lucide-react'
 import { apiClient, ApiError } from '@/lib/apiClient'
 import { useBillingText } from '@/features/billing/copy'
 import { productLabel, orderStatusLabel } from '@/features/billing/labels'
 import { PARTNER_MIN_BUYERS } from './program'
+import { useAuthStore } from '@/store/authStore'
+import { canEditPartnerCode } from '@/utils/ownerAccess'
 import './affiliates.css'
 
 import { useAffiliateAccount, type PartnerSummary as Summary, type AffiliatePartner as Partner, type PartnerEligibility as Eligibility } from './useAffiliateAccount'
@@ -152,8 +154,48 @@ function PartnerTeam({ partnerId, owner = false, revision = 0 }: { partnerId: st
   </section>
 }
 
+function PartnerCodeEditor({ partner, onChanged }: { partner: Partner; onChanged: (code: string) => void }) {
+  const { text } = usePartnerText()
+  const [open, setOpen] = useState(false), [draft, setDraft] = useState(partner.code)
+  const [busy, setBusy] = useState(false), [error, setError] = useState(''), [saved, setSaved] = useState(false)
+  const valid = /^[A-Z0-9]{5,6}$/.test(draft.trim())
+  async function save(event: FormEvent) {
+    event.preventDefault()
+    if (!valid || busy || draft.trim() === partner.code) return
+    setBusy(true); setError('')
+    try {
+      const result = await apiClient.patch<{ code: string }>(`/billing/affiliates/owner/${encodeURIComponent(partner.id)}/code`, { code: draft.trim(), expectedCode: partner.code })
+      onChanged(result.code); setOpen(false); setSaved(true)
+    } catch (cause) {
+      setError(cause instanceof ApiError && cause.code === 'PROMO_EXISTS'
+        ? text('This code is already in use. Choose another code.', 'Bu kod band. Boshqa kod kiriting.', 'Этот код уже занят. Введите другой.')
+        : cause instanceof ApiError && cause.code === 'CODE_CHANGED'
+        ? text('This code was changed in another window. Refresh the partner list before editing.', 'Kod boshqa oynada o‘zgartirilgan. Hamkorlar ro‘yxatini yangilab, qayta tahrirlang.', 'Код изменён в другом окне. Обновите список партнёров перед редактированием.')
+        : cause instanceof ApiError && cause.status === 403
+        ? text('Only Elyor000 can change partner codes.', 'Hamkor kodini faqat Elyor000 o‘zgartira oladi.', 'Менять код партнёра может только Elyor000.')
+        : text('Could not save the code. Your entry is kept; please retry.', 'Kod saqlanmadi. Kiritgan kodingiz saqlangan, qayta urinib ko‘ring.', 'Не удалось сохранить код. Введённый код сохранён в форме; повторите попытку.'))
+    } finally { setBusy(false) }
+  }
+  return <div className="affiliate-code-editor">
+    {!open ? <><button type="button" className="affiliate-edit-code" onClick={() => { setDraft(partner.code); setError(''); setSaved(false); setOpen(true) }}><PencilLine size={15} />{text('Edit promo code', 'Promokodni o‘zgartirish', 'Изменить промокод')}</button>
+      {saved && <p role="status" className="affiliate-code-saved">{text('Promo code updated. Previously shared links still work.', 'Promokod yangilandi. Avval ulashilgan havolalar ham ishlaydi.', 'Промокод обновлён. Ранее отправленные ссылки продолжают работать.')}</p>}</>
+    : <form onSubmit={event => void save(event)} onKeyDown={event => { if (event.key === 'Escape' && !busy) setOpen(false) }}>
+      <label htmlFor={`partner-code-${partner.id}`}>{text('New promo code', 'Yangi promokod', 'Новый промокод')}</label>
+      <span className="affiliate-code-current">{text('Current code', 'Joriy kod', 'Текущий код')}: <code>{partner.code}</code></span>
+      <div className="affiliate-code-editor-controls"><input id={`partner-code-${partner.id}`} value={draft} onChange={event => { setDraft(event.target.value.toUpperCase()); setError('') }} minLength={5} maxLength={6} pattern="[A-Za-z0-9]{5,6}" autoComplete="off" autoCapitalize="characters" spellCheck={false} disabled={busy} aria-describedby={`partner-code-help-${partner.id}`} autoFocus required />
+        <button type="submit" className="affiliate-code-save" disabled={busy || !valid || draft.trim() === partner.code}>{busy ? text('Saving…', 'Saqlanmoqda…', 'Сохранение…') : text('Save code', 'Kodni saqlash', 'Сохранить код')}</button>
+        <button type="button" onClick={() => setOpen(false)} disabled={busy}>{text('Cancel', 'Bekor qilish', 'Отмена')}</button>
+      </div>
+      <small id={`partner-code-help-${partner.id}`}>{text('Use 5–6 letters or numbers. Older links remain valid.', '5–6 ta harf yoki raqam kiriting. Eski havolalar ishlashda davom etadi.', 'Введите 5–6 букв или цифр. Старые ссылки останутся рабочими.')}</small>
+      {!partner.active && <small>{text('This code is paused. Activate it to enable the discount.', 'Kod to‘xtatilgan. Chegirma ishlashi uchun uni ham faollashtiring.', 'Код приостановлен. Активируйте его, чтобы включить скидку.')}</small>}
+      {error && <p className="affiliate-error" role="alert">{error}</p>}
+    </form>}
+  </div>
+}
+
 export default function OwnerAffiliates({ revision = 0 }: { revision?: number }) {
   const { text, loading, retry } = usePartnerText()
+  const canEditCodes = useAuthStore(state => canEditPartnerCode(state.user?.email))
   const [email, setEmail] = useState('')
   const [data, setData] = useState<Page<PartnerRow> | null>(null)
   const [page, setPage] = useState(1)
@@ -193,7 +235,9 @@ export default function OwnerAffiliates({ revision = 0 }: { revision?: number })
     {error && <p role="alert" className="affiliate-error">{error}</p>}
     {failed ? <p role="alert">{text('Could not load partners.', 'Hamkorlar yuklanmadi.', 'Не удалось загрузить партнёров.')} <button type="button" onClick={() => setReload(value => value + 1)}>{retry}</button></p> : !data ? <p role="status">{loading}</p> : <div className="affiliate-partners">{data.items.map(partner => <article key={partner.id}>
       <div className="affiliate-heading"><h3>{partner.email}</h3><span className={partner.active ? 'affiliate-active' : ''}>{partner.active ? text('Active', 'Faol', 'Активен') : text('Paused', 'To‘xtatilgan', 'Приостановлен')}</span></div>
-      <CodeShare code={partner.code} /><p>{text('People', 'Foydalanuvchilar', 'Пользователи')}: {partner._count.referrals}</p><Balances summary={partner.summary} />
+      <CodeShare code={partner.code} />
+      {canEditCodes && <PartnerCodeEditor partner={partner} onChanged={code => setData(value => value && ({ ...value, items: value.items.map(row => row.id === partner.id ? { ...row, code } : row) }))} />}
+      <p>{text('People', 'Foydalanuvchilar', 'Пользователи')}: {partner._count.referrals}</p><Balances summary={partner.summary} />
       <div className="affiliate-actions"><button type="button" disabled={busy} onClick={() => void toggle(partner)}>{partner.active ? text('Pause code', 'Kodni to‘xtatish', 'Приостановить код') : text('Activate code', 'Kodni faollashtirish', 'Активировать код')}</button><button type="button" aria-expanded={selected === partner.id} onClick={() => setSelected(value => value === partner.id ? null : partner.id)}>{text('View people and purchases', 'Foydalanuvchi va xaridlarni ko‘rish', 'Посмотреть пользователей и покупки')}</button></div>
       {selected === partner.id && <><WithdrawalProgress eligibility={partner.eligibility} /><PartnerTeam partnerId={partner.id} owner revision={reload + revision} /><AffiliateActivity key={partner.id} partnerId={partner.id} owner revision={reload + revision} onChanged={() => setReload(value => value + 1)} /></>}
     </article>)}{!data.items.length && <p className="affiliate-empty">{text('No partners yet. Add the first Gmail above.', 'Hali hamkorlar yo‘q. Yuqoridan birinchi Gmail manzilini qo‘shing.', 'Партнёров пока нет. Добавьте первый Gmail выше.')}</p>}</div>}

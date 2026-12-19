@@ -25,15 +25,15 @@ export function promoMessage(reason: PromoFailure, text: ReturnType<typeof useBi
   }
 }
 
-export async function resolvePromoInput(raw: string): Promise<{ code: string; restored: boolean }> {
+export async function resolvePromoInput(raw: string): Promise<{ code: string; restored: boolean; partner: boolean }> {
   const code = normalizePromoInput(raw)
-  if (!isPartnerCodeFormat(code)) return { code, restored: false }
+  if (!isPartnerCodeFormat(code)) return { code, restored: false, partner: false }
   try {
-    const result = await apiClient.post<{ code: string | null }>('/billing/affiliates/claim', { code, optional: code.length === 6 })
-    return { code: result.code ?? code, restored: false }
+    const result = await apiClient.post<{ code: string | null }>('/billing/affiliates/claim', { code, optional: code.length <= 6 })
+    return { code: result.code ?? code, restored: false, partner: !!result.code }
   } catch (error) {
     const saved = await savedPartnerForConflict(error)
-    if (saved) return { code: saved, restored: true }
+    if (saved) return { code: saved, restored: true, partner: true }
     throw error
   }
 }

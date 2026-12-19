@@ -98,3 +98,15 @@
   .affiliate-reversal-form { min-width: 0; }
 }
 @media(max-width:360px) { .affiliate-panel { padding: 14px; }.affiliate-code { padding: 15px 12px; }.affiliate-code code { font-size: 15px; }.affiliate-team,.affiliate-activity { padding: 12px; }.affiliate-heading h2 { font-size: 19px; } }
+.affiliate-code-editor { margin: 16px 0; }
+.affiliate-code-editor form { padding: 22px; border: 1px solid var(--ivy-glass-border,#ffffffd9); border-radius: 18px; background: var(--ivy-frost,var(--partner-glass)); box-shadow: var(--ivy-shadow,var(--partner-depth)); }
+.affiliate-code-editor label { display: block; font-size: 14px; font-weight: 700; }
+.affiliate-code-current { display: block; margin: 8px 0 15px; font-size: 12px; color: var(--partner-muted); }
+.affiliate-code-editor-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.affiliate-code-editor input { flex: 1 1 130px; width: 130px; min-width: 0; min-height: 45px; padding: 10px 14px; border: 1px solid var(--ivy-input-line,#7c8fa9); border-radius: 12px; background: var(--ivy-control,#ffffff9c); color: var(--partner-ink); font-size: 18px; font-weight: 750; letter-spacing: .08em; }
+.affiliate-code-editor small { display: block; margin-top: 12px; font-size: 11px; color: var(--partner-muted); line-height: 1.7; }
+.affiliate-code-editor .affiliate-code-save { background: var(--ivy-study-action,var(--partner-action)); box-shadow: var(--ivy-study-action-shadow,var(--partner-action-depth)); color: #fff; }
+.affiliate-code-editor .affiliate-code-save:hover:not(:disabled) { background: var(--ivy-study-action,var(--partner-action)); box-shadow: var(--ivy-study-action-shadow,var(--partner-action-depth)); filter: brightness(1.08); }
+.affiliate-code-editor .affiliate-code-saved { color: var(--ivy-success,#16835d); font-size: 12px; }
+.affiliate-code-editor :is(input,button):focus-visible { outline: 3px solid var(--ivy-arctic-500,#527eb5); outline-offset: 4px; }
+@media(max-width:500px) { .affiliate-code-editor form { padding: 17px; }.affiliate-code-editor input { flex-basis: 100%; width: 100%; }.affiliate-code-editor-controls button { flex: 1; }.affiliate-balances dl { grid-template-columns: minmax(0,1fr); } }

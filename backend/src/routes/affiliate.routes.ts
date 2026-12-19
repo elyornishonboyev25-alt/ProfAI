@@ -3,8 +3,9 @@ import { z } from 'zod'
 import { prisma } from '../lib/prisma.js'
 import { requireAuth } from '../middleware/auth.js'
 import { requireOwner } from '../middleware/owner.js'
+import { requirePartnerCodeOwner } from '../middleware/partnerCodeOwner.js'
 import { asyncHandler } from '../utils/asyncHandler.js'
-import { affiliateCode, claimAffiliate, createAffiliate, findAffiliateByCode, partnerForUser, shortAffiliateCode } from '../services/affiliate.service.js'
+import { affiliateCode, changeAffiliateCode, claimAffiliate, createAffiliate, findAffiliateByCode, partnerForUser, shortAffiliateCode } from '../services/affiliate.service.js'
 import { normalizeCheckoutCode } from '../services/checkoutPromo.service.js'
 import { BillingError, lockBilling } from '../services/billing.service.js'
 import { PARTNER_TERMS_VERSION, WITHDRAWAL_BUYERS, programBalances, reverseAffiliateSale } from '../services/affiliateProgram.service.js'
@@ -154,6 +155,11 @@ router.post('/owner', requireOwner, asyncHandler(async (req, res) => {
   const { email } = z.object({ email: z.string().trim().toLowerCase().email().max(254).refine(value => value.endsWith('@gmail.com'), 'Enter a Gmail address.') }).parse(req.body)
   const partner = await createAffiliate(email)
   return res.status(201).json({ id: partner.id, email: partner.email, code: partner.code, active: partner.active, createdAt: partner.createdAt })
+}))
+
+router.patch('/owner/:id/code', requirePartnerCodeOwner, asyncHandler(async (req, res) => {
+  const partner = await changeAffiliateCode(req.params.id, req.body)
+  return res.json({ id: partner.id, code: partner.code })
 }))
 
 router.patch('/owner/:id', requireOwner, asyncHandler(async (req, res) => {

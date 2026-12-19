@@ -13,3 +13,7 @@ export function hasOwnerAccess(email?: string | null, nickname?: string | null):
     (nickname && OWNER_NICKNAMES.has(nickname.trim().toLowerCase())),
   )
 }
+
+export function canEditPartnerCode(email?: string | null): boolean {
+  return email?.trim().toLowerCase() === 'elyornishonboyev000@gmail.com'
+}

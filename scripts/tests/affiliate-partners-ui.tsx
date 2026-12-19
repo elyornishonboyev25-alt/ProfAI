@@ -26,6 +26,8 @@ export async function run() {
   const summary = [{ currency: 'UZS', earned: 1600000, paid: 0, pending: 1600000, sales: 1 }, { currency: 'USD', earned: 0, paid: 0, pending: 0, sales: 0 }]
   const page = <T,>(items: T[]) => ({ items, total: items.length, page: 1, pageSize: 20 })
   const posts: Array<{ path: string; body: unknown }> = []
+  const patches: Array<{ path: string; body: unknown }> = []
+  let codeConflict = false
   let invited = false, rejectInvite = false, hasPartner = true, restoredCode: string | null = partner.code, qualifiedBuyers = 4, failAccount = false
   const wallet: WalletOverview = { canCreateClass: false, canJoinClass: false, subscriptions: [], orders: [], access: { kind: 'FREE', tier: 'FREE', active: false, startsAt: null, expiresAt: null, trialDays: null, daysRemaining: null } }
   useAuthStore.setState({ user: { id: 'affiliate-ui', email: partner.email, fullName: 'Partner', role: 'USER', access: wallet.access } as NonNullable<typeof previousUser> })
@@ -62,7 +64,15 @@ export async function run() {
     if (path === '/billing/checkout') throw new Error('Payment intercepted')
     throw new Error(`Unexpected POST ${path}`)
   }
-  apiClient.patch = async <T,>(_path: string, body?: unknown) => { partner.active = (body as { active: boolean }).active; return { active: partner.active } as T }
+  apiClient.patch = async <T,>(path: string, body?: unknown) => {
+    patches.push({ path, body })
+    if (path.endsWith('/code')) {
+      if (codeConflict) throw new ApiError('occupied', 409, 'PROMO_EXISTS')
+      partner.code = (body as { code: string }).code
+      return { code: partner.code } as T
+    }
+    partner.active = (body as { active: boolean }).active; return { active: partner.active } as T
+  }
   const settle = async () => { await act(async () => { await new Promise(resolve => setTimeout(resolve, 20)) }) }
   const mount = async (node: React.ReactNode, path = '/') => { await act(async () => root.render(<MemoryRouter key={path + Math.random()} initialEntries={[path]}>{node}</MemoryRouter>)); await settle() }
   const click = async (label: string) => {
@@ -158,6 +168,16 @@ export async function run() {
     await mount(<AboutIvyGoo />)
     assert.ok(element.querySelector('#ai')); assert.ok(element.querySelector('#data')); assert.match(element.textContent ?? '', /Google Gemini/)
     await mount(<Membership />, '/premium')
+    assert.equal(element.querySelector('.billing-plan-featured .billing-plan-price strong')?.textContent, '$4.79', 'a verified partner code discounts the plan cards before opening checkout')
+    assert.equal(element.querySelector('.plans-card-max .billing-plan-price strong')?.textContent, '$9.59')
+    assert.equal(element.querySelector('.billing-plan-featured .plans-old-price')?.textContent, '$5.99')
+    assert.equal(element.querySelector('.billing-plan-featured .plans-discount-chip')?.getAttribute('data-discount-source'), 'promo')
+    assert.doesNotMatch(element.querySelector('.billing-plan-featured .plans-discount-chip')?.textContent ?? '', /🎡/)
+    await act(async () => element.querySelector<HTMLButtonElement>('.billing-segment button:nth-child(2)')!.click()); await settle()
+    assert.equal(element.querySelector('.billing-plan-featured .billing-plan-price strong')?.textContent, '$12.79')
+    await act(async () => element.querySelector<HTMLButtonElement>('.billing-segment button:nth-child(3)')!.click()); await settle()
+    assert.equal(element.querySelector('.billing-plan-featured .billing-plan-price strong')?.textContent, '$43.99')
+    await act(async () => element.querySelector<HTMLButtonElement>('.billing-segment button:first-child')!.click()); await settle()
     await act(async () => element.querySelector<HTMLButtonElement>('.billing-plan-featured button')!.click()); await settle()
     assert.equal(element.querySelector<HTMLInputElement>('#checkout-promo-code')?.value, partner.code, 'saved attribution restores the checkout code')
     assert.equal(element.querySelector('.billing-checkout-discount'), null, 'wheel copy must not imply a stacked partner discount')
@@ -168,6 +188,23 @@ export async function run() {
     assert.ok(posts.some(value => value.path.endsWith('/claim')), 'invitation links record attribution before a purchase')
     await act(async () => i18n.changeLanguage('uz')); await mount(<OwnerAffiliates />)
     assert.match(element.textContent ?? '', /Hamkorlar/); assert.match(element.textContent ?? '', /pul o‘tkazish xizmati ulanishi kutilmoqda/)
+    await act(async () => { i18n.changeLanguage('en'); useAuthStore.setState({ user: { ...useAuthStore.getState().user!, email: 'elyornishonboyev000@gmail.com' } }) })
+    await mount(<OwnerAffiliates />)
+    await click('Edit promo code')
+    assert.equal(element.querySelector<HTMLButtonElement>('.affiliate-code-save')?.disabled, true)
+    await input('#partner-code-partner-a', 'ABCD')
+    assert.equal(element.querySelector<HTMLButtonElement>('.affiliate-code-save')?.disabled, true)
+    await input('#partner-code-partner-a', 'elyor')
+    codeConflict = true; await click('Save code')
+    assert.equal(element.querySelector<HTMLInputElement>('#partner-code-partner-a')?.value, 'ELYOR')
+    assert.match(element.querySelector('.affiliate-code-editor')?.textContent ?? '', /already in use/)
+    codeConflict = false; await click('Save code')
+    assert.equal(element.querySelector('.affiliate-code code')?.textContent, 'ELYOR')
+    assert.deepEqual(patches.at(-1)?.body, { code: 'ELYOR', expectedCode: 'K7M4Q9' })
+    assert.match(element.querySelector('.affiliate-code-saved')?.textContent ?? '', /Previously shared links still work/)
+    await act(async () => useAuthStore.setState({ user: { ...useAuthStore.getState().user!, email: 'firdavsalimqulov998@gmail.com', nickname: 'erkinov' } }))
+    await mount(<OwnerAffiliates />)
+    assert.equal(element.querySelector('.affiliate-code-editor'), null, 'other authorised owners and owner handles cannot edit partner codes')
   } finally {
     await act(async () => root.unmount())
     apiClient.get = savedGet; apiClient.post = savedPost; apiClient.patch = savedPatch

@@ -43,6 +43,7 @@ export default function Membership() {
   const [quoteVersion, setQuoteVersion] = useState(0)
   const [promoInput, setPromoInput] = useState(normalizePromoInput(params.get('promo') ?? ''))
   const [appliedPromo, setAppliedPromo] = useState('')
+  const [appliedPartner, setAppliedPartner] = useState(false)
   const [promoError, setPromoError] = useState<PromoFailure | null>(null)
   const [promoNotice, setPromoNotice] = useState<PromoNotice | null>(null)
   const [promoResolving, setPromoResolving] = useState(false)
@@ -68,7 +69,9 @@ export default function Membership() {
   const watchedOrderId = watchedOrder?.id ?? params.get('order')
   const watchedOrderStatus = watchedOrder?.status
   const watchClickPayment = watchedOrder?.method === 'CLICK'
-  const partnerPromo = quote?.partnerPromo ?? /^PARTNER[A-Z0-9]{12}$/.test(appliedPromo)
+  const partnerPromo = appliedPartner || (quoteMatches && quote?.partnerPromo === true)
+  const partnerPricing = !!appliedPromo && partnerPromo && !activePromoError && !promoResolving
+  const cardDiscountPercent = partnerPricing ? 20 : wheelPercent
   const promoParam = params.get('promo') ?? ''
   const affiliateAccountId = user?.id
   const promoAccount = useRef(affiliateAccountId)
@@ -76,7 +79,7 @@ export default function Membership() {
     if (promoAccount.current === affiliateAccountId) return
     promoAccount.current = affiliateAccountId
     promoInteraction.current++; restoreReferral.current = true
-    setPromoNotice(null); setAppliedPromo(''); setPromoError(null); setQuote(null)
+    setPromoNotice(null); setAppliedPromo(''); setAppliedPartner(false); setPromoError(null); setQuote(null)
     setPromoInput(normalizePromoInput(promoParam))
   }, [affiliateAccountId, promoParam])
   const requestedProduct = params.get('product') ?? ''
@@ -96,10 +99,10 @@ export default function Membership() {
     const current = () => alive && useAuthStore.getState().user?.id === affiliateAccountId && promoInteraction.current === initialInteraction
     const raw = normalizePromoInput(promoParam)
     if (raw) {
-      setPromoNotice(null); setPromoInput(raw); setAppliedPromo(''); setQuote(null); setPromoResolving(true)
+      setPromoNotice(null); setPromoInput(raw); setAppliedPromo(''); setAppliedPartner(false); setQuote(null); setPromoResolving(true)
       void resolvePromoInput(raw).then(result => {
         if (current()) {
-          setPromoInput(result.code); setAppliedPromo(result.code); setQuoteVersion(value => value + 1)
+          setPromoInput(result.code); setAppliedPromo(result.code); setAppliedPartner(result.partner); setQuoteVersion(value => value + 1)
           setPromoNotice(result.restored ? { reason: 'RESTORED', code: result.code } : null)
         }
       }).catch(error => { if (current()) setPromoNotice({ reason: promoFailure(error), attemptedCode: raw }) })
@@ -107,7 +110,7 @@ export default function Membership() {
     } else if (restoreReferral.current) {
       setPromoResolving(true)
       void apiClient.get<{ code: string | null }>('/billing/affiliates/referral').then(result => {
-        if (current() && result.code) { setPromoInput(result.code); setAppliedPromo(result.code) }
+        if (current() && result.code) { setPromoInput(result.code); setAppliedPromo(result.code); setAppliedPartner(true) }
       }).catch(() => undefined).finally(() => { if (alive) setPromoResolving(false) })
     }
     return () => { alive = false }
@@ -167,7 +170,7 @@ export default function Membership() {
     try {
       const result = await resolvePromoInput(raw)
       if (interaction !== promoInteraction.current || useAuthStore.getState().user?.id !== accountId) return
-      setPromoInput(result.code); setAppliedPromo(result.code); setQuote(null); setQuoteError(false); setPromoError(null); setError('')
+      setPromoInput(result.code); setAppliedPromo(result.code); setAppliedPartner(result.partner); setQuote(null); setQuoteError(false); setPromoError(null); setError('')
       setPromoNotice(result.restored ? { reason: 'RESTORED', code: result.code } : null)
       setQuoteVersion(value => value + 1)
     } catch (error) {
@@ -179,7 +182,7 @@ export default function Membership() {
   function removePromo() {
     promoInteraction.current++; restoreReferral.current = false
     setPromoNotice(null); setPromoResolving(false)
-    setAppliedPromo(''); setPromoInput(''); setQuote(null); setPromoError(null); setQuoteError(false); setError('')
+    setAppliedPromo(''); setAppliedPartner(false); setPromoInput(''); setQuote(null); setPromoError(null); setQuoteError(false); setError('')
     setQuoteVersion(value => value + 1)
     setParams(previous => { const next = new URLSearchParams(previous); next.delete('promo'); return next }, { replace: true })
   }
@@ -244,7 +247,7 @@ export default function Membership() {
     <section className="membership-plans" aria-labelledby="billing-plans-title">
       <div className="billing-section-heading"><h1 id="billing-plans-title">{text('Choose a plan', 'Tarifni tanlang', 'Выберите тариф')}</h1><PlanDuration products={products} months={months} onChange={value => { setMonths(value); setSelected(null) }} /></div>
       {catalogError && <div role="alert" className="billing-error">{catalogError}<button onClick={() => void loadCatalog()}>{text('Reload plans', 'Qayta yuklash', 'Обновить тарифы')}</button></div>}
-      <PricingCards products={products} months={months} onChoose={choose} disabled={busy || !catalog} discountPercent={wheelPercent} />
+      <PricingCards products={products} months={months} onChoose={choose} disabled={busy || !catalog} discountPercent={cardDiscountPercent} discountSource={partnerPricing ? 'promo' : 'wheel'} />
       <div className="membership-included"><CheckCircle2 size={17} /><p>{text('On every plan: free articles, podcasts, shadowing and personal vocabulary. AI scoring is included in your available tests.', 'Barcha tariflarda: maqola, podcast, shadowing va shaxsiy lug‘at bepul. Ochiq testlaringizda AI baholashi ham mavjud.', 'На любом тарифе: бесплатные статьи, подкасты, шэдоуинг и личный словарь. AI-оценка входит в доступные вам тесты.')}</p></div>
     </section>
 
@@ -285,7 +288,7 @@ export default function Membership() {
     <PlanComparison />
     <details className="billing-glass membership-offers">
       <summary><span>{text('Discounts & promo codes', 'Chegirmalar va promokodlar', 'Скидки и промокоды')}{wheelPercent > 0 && <small>−{wheelPercent}%</small>}</span><ChevronDown size={18} /></summary>
-      <div className="membership-offers-content"><PromoCode wheel={wheel} onRedeemed={() => void refresh()} onDiscount={code => { promoInteraction.current++; restoreReferral.current = false; setPromoNotice(null); setPromoResolving(false); setPromoInput(code); setAppliedPromo(code); setQuote(null); setPromoError(null); setQuoteVersion(value => value + 1) }} /></div>
+      <div className="membership-offers-content"><PromoCode wheel={wheel} onRedeemed={() => void refresh()} onDiscount={(code, partner) => { promoInteraction.current++; restoreReferral.current = false; setPromoNotice(null); setPromoResolving(false); setPromoInput(code); setAppliedPromo(code); setAppliedPartner(!!partner); setQuote(null); setPromoError(null); setQuoteVersion(value => value + 1) }} /></div>
     </details>
     {!!wallet?.orders.length && <section className="billing-glass billing-history"><details><summary><CreditCard size={19} />{text('Your payments', 'To‘lovlaringiz', 'Ваши платежи')}<ChevronDown size={17} /></summary><div className="billing-payment-list">{wallet.orders.length ? wallet.orders.map(order => <div className="billing-history-row" key={order.id}><span><strong>{productLabel(order.plan, text)}</strong><small>{new Date(order.createdAt).toLocaleDateString()} · {order.method}</small></span><b>{orderStatusLabel(order.status, text)}</b></div>) : <p>{text('Your payments will appear here.', 'To‘lovlaringiz shu yerda ko‘rinadi.', 'Здесь появятся ваши платежи.')}</p>}</div></details></section>}
   </div></main>

@@ -3,6 +3,23 @@ import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
 import { PGlite } from '@electric-sql/pglite'
 
+test('code aliases remain unique, refer to their original partner and are cleaned up with the partner', async () => {
+  const db = new PGlite()
+  try {
+    await db.exec(`CREATE TABLE "User" ("id" TEXT PRIMARY KEY); CREATE TABLE "PaymentRequest" ("id" TEXT PRIMARY KEY, "status" TEXT, "createdAt" TIMESTAMP(3));`)
+    await db.exec(await readFile(new URL('../prisma/migrations/20261216090000_affiliate_partners/migration.sql', import.meta.url), 'utf8'))
+    await db.exec(await readFile(new URL('../prisma/migrations/20261219090000_short_partner_codes/migration.sql', import.meta.url), 'utf8'))
+    await db.exec(await readFile(new URL('../prisma/migrations/20261219120000_partner_code_aliases/migration.sql', import.meta.url), 'utf8'))
+    await db.exec(`INSERT INTO "AffiliatePartner" ("id", "email", "code") VALUES ('a', 'a@gmail.com', 'ELYOR'), ('b', 'b@gmail.com', 'SECOND');
+      INSERT INTO "AffiliateCodeAlias" ("code", "partnerId") VALUES ('FIRST6', 'a'), ('OLD123', 'a');`)
+    await assert.rejects(db.exec(`INSERT INTO "AffiliateCodeAlias" ("code", "partnerId") VALUES ('FIRST6', 'b')`), /unique/i)
+    await assert.rejects(db.exec(`INSERT INTO "AffiliateCodeAlias" ("code", "partnerId") VALUES ('MISSING', 'unknown')`), /foreign key/i)
+    assert.equal((await db.query(`SELECT "partnerId" FROM "AffiliateCodeAlias" WHERE "code" = 'FIRST6'`)).rows[0].partnerId, 'a')
+    await db.exec(`DELETE FROM "AffiliatePartner" WHERE "id" = 'a'`)
+    assert.equal((await db.query(`SELECT * FROM "AffiliateCodeAlias"`)).rows.length, 0)
+  } finally { await db.close() }
+})
+
 test('short-code migration preserves existing invitations and enforces unique legacy aliases', async () => {
   const db = new PGlite()
   try {

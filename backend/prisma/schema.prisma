@@ -307,6 +307,7 @@ model AffiliatePartner {
   email     String @unique
   code      String @unique
   legacyCode String? @unique
+  codeAliases AffiliateCodeAlias[]
   active    Boolean @default(true)
   userId    String? @unique
   createdAt DateTime @default(now())
@@ -323,6 +324,14 @@ model AffiliatePartner {
   orders    PaymentRequest[]
   commissions AffiliateCommission[]
   @@index([sponsorId, createdAt])
+}
+
+model AffiliateCodeAlias {
+  code String @id
+  partnerId String
+  createdAt DateTime @default(now())
+  partner AffiliatePartner @relation(fields: [partnerId], references: [id], onDelete: Cascade)
+  @@index([partnerId])
 }
 
 // Confirmed financial obligations survive a customer's account deletion.

@@ -1,6 +1,6 @@
 import UiText from '@/components/common/UiText'
 import { useNavigate } from 'react-router-dom'
-import { ArrowUpRight, Check, Crown, Rocket, Sparkles } from 'lucide-react'
+import { ArrowUpRight, Check, Crown, Rocket, Sparkles, TicketPercent } from 'lucide-react'
 import { useAuthStore } from '@/store/authStore'
 import { useAccountAccess } from './useAccountAccess'
 import { BILLING_PRODUCTS, discountedAmount, type BillingCurrency, type BillingProduct, type PlanTier } from './catalog'
@@ -29,8 +29,8 @@ export function planHighlights(tier: PlanTier, text: Text) {
   ]
 }
 
-export default function PricingCards({ months, onChoose, disabled = false, products = BILLING_PRODUCTS, discountPercent = 0 }: {
-  months: number; onChoose: (product: BillingProduct) => void; disabled?: boolean; products?: BillingProduct[]; discountPercent?: number
+export default function PricingCards({ months, onChoose, disabled = false, products = BILLING_PRODUCTS, discountPercent = 0, discountSource = 'wheel' }: {
+  months: number; onChoose: (product: BillingProduct) => void; disabled?: boolean; products?: BillingProduct[]; discountPercent?: number; discountSource?: 'wheel' | 'promo'
 }) {
   const text = useBillingText()
   const navigate = useNavigate()
@@ -65,7 +65,9 @@ export default function PricingCards({ months, onChoose, disabled = false, produ
       return <article key={card.audience} className={`billing-glass billing-plan ${card.featured ? 'billing-plan-featured' : 'plans-card-max'} ${current ? 'is-current' : ''}`}>
         {card.featured && <span className="billing-plan-recommendation"><Sparkles size={13} aria-hidden="true" />{text('Most popular', 'Eng ko‘p tanlanadi', 'Самый популярный')}</span>}
         <div className="billing-plan-top"><span className="billing-icon"><Icon size={24} /></span>
-          {discountPercent > 0 ? <span className="plans-discount-chip">−{discountPercent}% 🎡</span> : saving > 0 && <span className="billing-saving">{text(`Save ${saving}%`, `${saving}% tejang`, `Экономия ${saving}%`)}</span>}
+          {discountPercent > 0 ? <span className="plans-discount-chip" data-discount-source={discountSource}>
+            {discountSource === 'promo' && <TicketPercent size={13} aria-hidden="true" />}−{discountPercent}%{discountSource === 'wheel' ? ' 🎡' : ''}
+          </span> : saving > 0 && <span className="billing-saving">{text(`Save ${saving}%`, `${saving}% tejang`, `Экономия ${saving}%`)}</span>}
         </div>
         <h3>{card.title}</h3><p className="billing-plan-description">{card.description}</p>
         <div className="billing-plan-price">

@@ -51,7 +51,8 @@ export default function ListeningPartDownloads({ testId, sections }: { testId: s
         signal: controller.signal, expectedUserId: account.user.id,
       })
       const mime = response.headers.get('content-type')?.split(';')[0]
-      if (mime !== 'audio/mpeg' && mime !== 'audio/aac') throw new Error('Invalid audio response')
+      const extension = mime === 'audio/mpeg' ? 'mp3' : mime === 'audio/aac' ? 'aac' : mime === 'audio/mp4' ? 'm4a' : null
+      if (!extension) throw new Error('Invalid audio response')
       const blob = await response.blob()
       const current = useAuthStore.getState()
       if (controller.signal.aborted || current.user?.id !== account.user.id || current.user?.email.toLowerCase() !== ownerEmail || !current.accessToken) return
@@ -60,7 +61,7 @@ export default function ListeningPartDownloads({ testId, sections }: { testId: s
       const link = document.createElement('a')
       link.href = url
       const part = sections[index].partLabel?.match(/\d+/)?.[0] ?? String(index + 1)
-      link.download = `${testId}-part-${part}.${mime === 'audio/aac' ? 'aac' : 'mp3'}`
+      link.download = `${testId}-part-${part}.${extension}`
       document.body.appendChild(link)
       link.click()
       link.remove()

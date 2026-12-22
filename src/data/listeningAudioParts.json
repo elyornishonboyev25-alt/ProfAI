@@ -223,5 +223,14 @@
       810.433,
       1237.742
     ]
+  },
+  "cambridge-12-test-2-listening": {
+    "audioUrl": "/audio/cambridge-ielts/12-test-2.mp3",
+    "starts": [
+      0,
+      531.386,
+      1000.63,
+      1431.225
+    ]
   }
 }

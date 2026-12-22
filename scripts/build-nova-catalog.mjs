@@ -17,6 +17,8 @@ try {
   const tests = source.buildNovaCatalog()
   if (!tests.length || tests.some(test => !test.id || !test.questions.length)) throw new Error('Empty or invalid Nova source catalog')
   await writeFile(resolve(out, 'nova-catalog.json'), JSON.stringify({ version: 1, tests }))
-  await writeFile(resolve(out, 'listening-downloads.json'), JSON.stringify(source.buildListeningDownloads()))
+  const downloads = source.buildListeningDownloads()
+  await writeFile(resolve(out, 'listening-downloads.json'), JSON.stringify(downloads))
+  console.log(`Listening downloads: ${downloads.length} papers, ${downloads.reduce((count, paper) => count + paper.parts.length, 0)} separate parts`)
   console.log(`Nova: ${tests.length} catalog entries built from repository sources`)
 } finally { await rm(bundle, { force: true }) }

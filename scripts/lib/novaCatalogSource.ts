@@ -1,5 +1,4 @@
 import { listKnownIeltsTests, resolveIeltsTestById } from '../../src/utils/ieltsTestCatalog'
-import { mockListeningTests } from '../../src/data/listeningPassages'
 import listeningAudioParts from '../../src/data/listeningAudioParts.json'
 import { getIeltsFullTestCatalog, getIeltsPassageCatalog, isAvailableIeltsTrackTest } from '../../src/utils/ieltsTrackCatalog'
 import { getIeltsSpeakingDayCatalog, getIeltsSpeakingFullMockCatalog } from '../../src/utils/ieltsSpeakingCatalog'
@@ -10,7 +9,8 @@ import type { Section } from '../../src/types/ieltsTypes'
 
 export function buildListeningDownloads() {
   const ranges = listeningAudioParts as Record<string, { audioUrl: string; starts: number[] }>
-  return mockListeningTests.map(test => ({ id: test.id, parts: test.sections.map((section, index) => {
+  const tests = new Map(listKnownIeltsTests().filter(test => test.module === 'Listening').map(test => [test.id, test]))
+  return [...tests.values()].map(test => ({ id: test.id, parts: test.sections.map((section, index) => {
     if (!test.continuousAudioUrl) {
       if (!section.audioUrl) throw new Error(`Missing Listening source: ${section.id}`)
       return { sectionId: section.id, part: index + 1, url: section.audioUrl }

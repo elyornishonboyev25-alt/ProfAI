@@ -21,10 +21,11 @@ async function sourceAudio(url: string): Promise<Buffer> {
   const cached = cache.get(url)
   if (cached) return cached
   let bytes: Buffer | undefined
-  if (/^\/audio\/ielts-listening\/[a-zA-Z0-9_-]+\.mp3$/.test(url)) {
+  const pathname = new URL(url, 'https://ivygoo.com').pathname
+  if (url.startsWith('/') && /^\/audio\/(?:ielts-listening|cambridge-ielts)\/[a-zA-Z0-9_-]+\.(?:mp3|m4a)$/.test(pathname)) {
     // Combined web/API installations can read the original without a round trip.
     for (const base of [resolve('public'), resolve('../public')]) {
-      try { bytes = await readFile(resolve(base, url.slice(1))); break } catch { /* API-only deploys fetch the web asset. */ }
+      try { bytes = await readFile(resolve(base, pathname.slice(1))); break } catch { /* API-only deploys fetch the web asset. */ }
     }
   }
   if (!bytes) {
@@ -48,9 +49,12 @@ async function sourceAudio(url: string): Promise<Buffer> {
   return bytes
 }
 
-export async function exportListeningPart(part: Part): Promise<{ bytes: Buffer; extension: 'mp3' | 'aac'; mime: string }> {
+export async function exportListeningPart(part: Part): Promise<{ bytes: Buffer; extension: 'mp3' | 'aac' | 'm4a'; mime: string }> {
   const bytes = await sourceAudio(part.url)
   // Parse even standalone files, so an upstream HTML/error page is never downloaded as audio.
-  if (bytes.toString('ascii', 4, 8) === 'ftyp') return { bytes: extractListeningAac(bytes, part.start ?? 0, part.end), extension: 'aac', mime: 'audio/aac' }
+  if (bytes.toString('ascii', 4, 8) === 'ftyp') {
+    if (part.start === undefined && part.end === undefined) return { bytes, extension: 'm4a', mime: 'audio/mp4' }
+    return { bytes: extractListeningAac(bytes, part.start ?? 0, part.end), extension: 'aac', mime: 'audio/aac' }
+  }
   return { bytes: extractListeningMp3(bytes, part.start ?? 0, part.end), extension: 'mp3', mime: 'audio/mpeg' }
 }

@@ -53,6 +53,8 @@ const realFetch = globalThis.fetch
 const findUnique = prisma.user.findUnique
 const transaction = prisma.$transaction
 const xpCreateMany = prisma.xpEvent.createMany
+const requestedSources = []
+const m4a = Buffer.from('00000018667479704d344120000002004d34412069736f6d', 'hex')
 let sourceRequests = 0
 const originalDirectory = process.cwd()
 let fixtureDirectory
@@ -68,7 +70,12 @@ before(async () => {
   prisma.xpEvent.createMany = async () => ({ count: 0 })
   restoreSessions = installSessionFixtures(prisma)
   globalThis.fetch = (input, init) => {
-    if (String(input).startsWith('https://ivygoo.com/')) { sourceRequests++; return Promise.resolve(new Response(mp3(), { headers: { 'Content-Type': 'audio/mpeg' } })) }
+    if (String(input).startsWith('https://ivygoo.com/')) {
+      sourceRequests++
+      requestedSources.push(String(input))
+      const aacContainer = new URL(String(input)).pathname.endsWith('.m4a')
+      return Promise.resolve(new Response(aacContainer ? m4a : mp3(), { headers: { 'Content-Type': aacContainer ? 'audio/mp4' : 'audio/mpeg' } }))
+    }
     return realFetch(input, init)
   }
   const app = express()
@@ -127,7 +134,8 @@ test('the owner receives one named MP3 attachment with private caching', async (
 
 test('every live Listening test has four separate, ordered exports', async () => {
   const papers = await listeningDownloadCatalog()
-  assert.ok(papers.length >= 34)
+  assert.equal(papers.filter(paper => paper.id.startsWith('cambridge-')).length, 44, 'Include the current Cambridge catalog, not just the legacy bank')
+  assert.equal(new Set(papers.map(paper => paper.id)).size, papers.length)
   for (const paper of papers) {
     assert.equal(paper.parts.length, 4, paper.id)
     assert.equal(new Set(paper.parts.map(part => part.sectionId)).size, 4)
@@ -139,4 +147,35 @@ test('every live Listening test has four separate, ordered exports', async () =>
       }
     }
   }
+})
+
+test('the reported Cambridge 11 Test 2 exports all four versioned part sources', async () => {
+  const paper = (await listeningDownloadCatalog()).find(test => test.id === 'cambridge-11-test-2-listening')
+  assert.ok(paper, 'The exact paper from the live 404 must be in the API catalog')
+  for (const part of paper.parts) {
+    const response = await request('owner', { ...body, testId: paper.id, sectionId: part.sectionId })
+    assert.equal(response.status, 200, await response.clone().text())
+    assert.equal(response.headers.get('content-disposition'), `attachment; filename="${paper.id}-part-${part.part}.mp3"`)
+    assert.equal((await response.arrayBuffer()).byteLength, mp3().length)
+    assert.ok(requestedSources.includes(`https://ivygoo.com${part.url}`), 'Retain each source cache version')
+  }
+})
+
+test('standalone Cambridge M4A parts retain their original container and filename', async () => {
+  for (const book of [14, 20]) {
+    const paper = (await listeningDownloadCatalog()).find(test => test.id === `cambridge-${book}-test-1-listening`)
+    const part = paper.parts[0]
+    const response = await request('owner', { ...body, testId: paper.id, sectionId: part.sectionId })
+    assert.equal(response.status, 200)
+    assert.match(response.headers.get('content-type'), /^audio\/mp4/)
+    assert.equal(response.headers.get('content-disposition'), `attachment; filename="${paper.id}-part-1.m4a"`)
+    assert.deepEqual(Buffer.from(await response.arrayBuffer()), m4a)
+  }
+})
+
+test('the continuous Cambridge 12 Test 2 has the boundaries of its identical legacy source', async () => {
+  const catalog = await listeningDownloadCatalog()
+  const cambridge = catalog.find(test => test.id === 'cambridge-12-test-2-listening')
+  const legacy = catalog.find(test => test.id === 'ielts-listening-33')
+  assert.deepEqual(cambridge.parts.map(({ start, end }) => [start, end]), legacy.parts.map(({ start, end }) => [start, end]))
 })

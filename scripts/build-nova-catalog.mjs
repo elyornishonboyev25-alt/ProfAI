@@ -13,8 +13,10 @@ try {
     builder.onResolve({ filter: /(?:^|\/)accountStorage$/ }, () => ({ path: 'accountStorage', namespace: 'nova-build' }))
     builder.onLoad({ filter: /.*/, namespace: 'nova-build' }, () => ({ contents: 'export const accountStorageFor=()=>({getItem:()=>null,setItem:()=>{},removeItem:()=>{}});export const accountStorage=accountStorageFor();', loader: 'js' }))
   } }] })
-  const tests = createRequire(import.meta.url)(bundle).buildNovaCatalog()
+  const source = createRequire(import.meta.url)(bundle)
+  const tests = source.buildNovaCatalog()
   if (!tests.length || tests.some(test => !test.id || !test.questions.length)) throw new Error('Empty or invalid Nova source catalog')
   await writeFile(resolve(out, 'nova-catalog.json'), JSON.stringify({ version: 1, tests }))
+  await writeFile(resolve(out, 'listening-downloads.json'), JSON.stringify(source.buildListeningDownloads()))
   console.log(`Nova: ${tests.length} catalog entries built from repository sources`)
 } finally { await rm(bundle, { force: true }) }

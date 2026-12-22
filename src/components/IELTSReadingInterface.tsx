@@ -48,6 +48,7 @@ import SplitScreen from './SplitScreen'
 import AnswerEvidencePane from './ielts/AnswerEvidencePane'
 import IELTSPracticeSetup from './ielts/IELTSPracticeSetup'
 import ListeningTranscriptPane from './ielts/ListeningTranscriptPane'
+import ListeningPartDownloads from './ielts/ListeningPartDownloads'
 import SourceQuestionLayout, { sanitizeSourcePaper } from './ielts/SourceQuestionLayout'
 import Timer from './Timer'
 import { useListeningAutoSubmit } from '../hooks/useListeningAutoSubmit'
@@ -4169,6 +4170,8 @@ export default function IELTSReadingInterface({
             <span>{safeDuration > 0 ? formatAudioTimestamp(safeDuration) : '--:--'}</span>
           </div>
         </div>
+
+        {practiceControls && isTestActive && !fullMockId && <ListeningPartDownloads key={test.id} testId={test.id} sections={activeSections} />}
 
         {audioError ? (
           <p className="mt-2 rounded-xl border border-red-200 bg-red-50 px-3 py-2 text-xs font-semibold text-red-700" role="alert">

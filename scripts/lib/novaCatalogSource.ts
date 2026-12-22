@@ -1,10 +1,28 @@
 import { listKnownIeltsTests, resolveIeltsTestById } from '../../src/utils/ieltsTestCatalog'
+import { mockListeningTests } from '../../src/data/listeningPassages'
+import listeningAudioParts from '../../src/data/listeningAudioParts.json'
 import { getIeltsFullTestCatalog, getIeltsPassageCatalog, isAvailableIeltsTrackTest } from '../../src/utils/ieltsTrackCatalog'
 import { getIeltsSpeakingDayCatalog, getIeltsSpeakingFullMockCatalog } from '../../src/utils/ieltsSpeakingCatalog'
 import { getWritingDayCatalog, getWritingFullTestCatalog } from '../../src/data/writingTestData'
 import { getSATReviewTests, satSourceModules } from '../../src/features/sat/catalog'
 import type { StudyTest, StudyQuestion } from '../../backend/src/services/novaStudy'
 import type { Section } from '../../src/types/ieltsTypes'
+
+export function buildListeningDownloads() {
+  const ranges = listeningAudioParts as Record<string, { audioUrl: string; starts: number[] }>
+  return mockListeningTests.map(test => ({ id: test.id, parts: test.sections.map((section, index) => {
+    if (!test.continuousAudioUrl) {
+      if (!section.audioUrl) throw new Error(`Missing Listening source: ${section.id}`)
+      return { sectionId: section.id, part: index + 1, url: section.audioUrl }
+    }
+    const range = ranges[test.id]
+    if (!range || range.audioUrl !== test.continuousAudioUrl || range.starts.length !== test.sections.length
+      || range.starts[0] !== 0 || range.starts.some((time, i) => !Number.isFinite(time) || time < 0 || (i > 0 && time <= range.starts[i - 1]))) {
+      throw new Error(`Missing or mismatched Listening part boundaries: ${test.id}`)
+    }
+    return { sectionId: section.id, part: index + 1, url: range.audioUrl, start: range.starts[index], end: range.starts[index + 1] }
+  }) }))
+}
 
 function listeningPresentation(section: Section, number: number) {
   const group = section.groups?.find(group => { const range = group.range.match(/(\d+)\D+(\d+)/); return range && number >= Number(range[1]) && number <= Number(range[2]) })

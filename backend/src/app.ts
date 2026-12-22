@@ -16,6 +16,7 @@ import healthRoutes from './routes/health.routes.js'
 import authRoutes from './routes/auth.routes.js'
 import accountDataRoutes from './routes/accountData.routes.js'
 import testsRoutes from './routes/tests.routes.js'
+import listeningDownloadsRoutes from './routes/listeningDownloads.routes.js'
 import dashboardRoutes from './routes/dashboard.routes.js'
 import profileRoutes from './routes/profile.routes.js'
 import leaderboardRoutes from './routes/leaderboard.routes.js'
@@ -101,6 +102,7 @@ app.use(apiRateLimit)
 app.use('/api/v1/health', healthRoutes)
 app.use('/api/v1/auth', authRoutes)
 app.use('/api/v1/tests', testsRoutes)
+app.use('/api/v1/listening-downloads', listeningDownloadsRoutes)
 app.use('/api/v1/dashboard', dashboardRoutes)
 app.use('/api/v1/profile', profileRoutes)
 app.use('/api/v1/leaderboard', leaderboardRoutes)

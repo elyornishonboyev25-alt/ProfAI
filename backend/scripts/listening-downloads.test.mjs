@@ -1,5 +1,8 @@
 import test, { before, after } from 'node:test'
 import assert from 'node:assert/strict'
+import { mkdtemp, rmdir } from 'node:fs/promises'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
 
 process.env.NODE_ENV = 'test'
 process.env.DATABASE_URL = 'postgresql://test:test@localhost:5432/listening_download_test'
@@ -51,7 +54,12 @@ const findUnique = prisma.user.findUnique
 const transaction = prisma.$transaction
 const xpCreateMany = prisma.xpEvent.createMany
 let sourceRequests = 0
+const originalDirectory = process.cwd()
+let fixtureDirectory
 before(async () => {
+  // Force the same API-only asset path regardless of a checkout's public files.
+  fixtureDirectory = await mkdtemp(join(tmpdir(), 'ivygoo-listening-download-test-'))
+  process.chdir(fixtureDirectory)
   prisma.user.findUnique = async ({ where }) => where.id === 'deleted' ? null : ({
     id: where.id, role: where.id === 'admin' ? 'ADMIN' : 'USER',
     email: where.id === 'owner' ? 'ElyorNishonboyev000@gmail.com' : 'elyornishonboyev000+other@gmail.com',
@@ -77,6 +85,8 @@ after(async () => {
   prisma.$transaction = transaction
   prisma.xpEvent.createMany = xpCreateMany
   await new Promise(resolve => server.close(resolve))
+  process.chdir(originalDirectory)
+  await rmdir(fixtureDirectory)
 })
 const body = { mode: 'practice', testId: 'ielts-listening-2', sectionId: 'lt2-part1' }
 function request(user, payload = body) {

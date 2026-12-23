@@ -40,12 +40,13 @@ export async function run() {
     attempt(listeningId, '2026-10-03', [summary(2, 7)]),
     attempt(readingId, '2026-10-04', [summary(1, 10, 13), summary(2, 11, 13), summary(3, 11, 14)], false, 7.5),
   ]
+  let routeRevision = 0
   const render = async (page: React.ReactNode) => {
-    await act(async () => root.render(<MemoryRouter>{page}</MemoryRouter>))
+    await act(async () => root.render(<MemoryRouter key={++routeRevision}>{page}</MemoryRouter>))
   }
   const firstCard = () => element.querySelector<HTMLElement>('.ielts-catalog-card')!
   const clickFilter = async (label: string) => {
-    const button = [...element.querySelectorAll<HTMLButtonElement>('[aria-pressed]')].find(item => item.textContent?.trim() === label)!
+    const button = [...element.querySelectorAll<HTMLButtonElement>('[aria-pressed]')].find(item => item.textContent?.trim() === label || item.querySelector('strong')?.textContent === label)!
     assert.ok(button, `Filter ${label} exists`)
     await act(async () => button.click())
   }

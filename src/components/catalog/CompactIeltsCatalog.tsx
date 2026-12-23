@@ -48,6 +48,8 @@ type CompactIeltsCatalogProps = {
   onBack: () => void
   onLaunch: (row: CompactIeltsTestRow) => void
   headerExtra?: ReactNode
+  contentFilters?: ReactNode
+  onResetFilters?: () => void
   embedded?: boolean
   filters?: readonly { value: string; label: string }[]
   activeFilter?: string
@@ -89,6 +91,8 @@ export default function CompactIeltsCatalog({
   onBack,
   onLaunch,
   headerExtra,
+  contentFilters,
+  onResetFilters,
   embedded = false,
   filters,
   activeFilter,
@@ -172,8 +176,9 @@ export default function CompactIeltsCatalog({
           </div>
         </div>
 
+        {contentFilters}
         <div className="exam-catalog-toolbar">
-          {filters && activeFilter && onFilterChange ? (
+          {!contentFilters && filters && activeFilter && onFilterChange ? (
           <div className="exam-catalog-filters" role="group" aria-label={uiCopy("{{value1}} test type", { value1: String(meta.label) })}>
             {filters.map((filter) => (
               <button
@@ -193,6 +198,7 @@ export default function CompactIeltsCatalog({
         {rows.length === 0 ? (
           <div className="relative mt-5 rounded-[1.75rem] border border-dashed border-blue-200 bg-white/64 px-4 py-12 text-center text-sm font-semibold text-slate-500">
             <UiText text={"No tests found."} />
+            {onResetFilters && <button type="button" className="writing-filter-clear" onClick={() => { onSearchChange(''); onResetFilters() }}><UiText text="Reset filters" /></button>}
           </div>
         ) : (
           <ProgressiveCatalog items={rows} resetKey={JSON.stringify([section, searchTerm, activeFilter, rows.map(row => row.id)])}>{shown => <div className="test-card-grid mt-5">

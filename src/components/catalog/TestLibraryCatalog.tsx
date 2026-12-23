@@ -128,6 +128,7 @@ function PremiumCatalog({ search, resetSearch, ...props }: Props & { search: str
         </div>
       </div>
     </header>
+    {props.contentFilters}
     <div className="tl-toolbar">
       <div className="tl-status-bar" role="group" aria-label={uiCopy('Test status')}>
         {statuses.map(({ id, label, icon: StatusIcon }) => <button key={id} type="button" aria-pressed={status === id} data-status={id}
@@ -138,10 +139,10 @@ function PremiumCatalog({ search, resetSearch, ...props }: Props & { search: str
       <details className="tl-filter">
         <summary aria-label={uiCopy('Filter tests')} title={uiCopy('Filter tests')}><SlidersHorizontal size={22} aria-hidden="true" />{(savedOnly || sort !== 'catalog') && <span className="tl-filter-dot" />}</summary>
         <div className="tl-filter-popover">
-          {(section === 'writing' || section === 'speaking') && props.filters && props.onFilterChange && <label><UiText text="Practice content" /><select aria-label={uiCopy('Practice content')} value={props.activeFilter} onChange={event => props.onFilterChange?.(event.target.value)}>{props.filters.map(filter => <option key={filter.value} value={filter.value}>{uiCopy(filter.label)}</option>)}</select></label>}
+          {!props.contentFilters && (section === 'writing' || section === 'speaking') && props.filters && props.onFilterChange && <label><UiText text="Practice content" /><select aria-label={uiCopy('Practice content')} value={props.activeFilter} onChange={event => props.onFilterChange?.(event.target.value)}>{props.filters.map(filter => <option key={filter.value} value={filter.value}>{uiCopy(filter.label)}</option>)}</select></label>}
           <label><UiText text="Sort tests" /><select aria-label={uiCopy('Sort tests')} value={sort} onChange={event => setSort(event.target.value)}><option value="catalog">{uiCopy('Test number')}</option><option value="newest">{uiCopy('Newest')}</option><option value="title">{uiCopy('Title')}</option></select></label>
           <label className="tl-checkbox"><input type="checkbox" checked={savedOnly} onChange={event => setSavedOnly(event.target.checked)} /><UiText text="Bookmarked only" /></label>
-          <button type="button" onClick={() => { setStatus('all'); setSavedOnly(false); setSort('catalog') }}><UiText text="Reset filters" /></button>
+          <button type="button" onClick={() => { setStatus('all'); setCambridgeBook(0); setSavedOnly(false); setSort('catalog'); props.onSearchChange(''); resetSearch(); props.onResetFilters?.() }}><UiText text="Reset filters" /></button>
         </div>
       </details>
     </div>
@@ -160,7 +161,7 @@ function PremiumCatalog({ search, resetSearch, ...props }: Props & { search: str
             <button className="tl-bookmark" type="button" aria-label={uiCopy(saved ? 'Remove bookmark' : 'Bookmark test')} aria-pressed={saved} onClick={() => toggleBookmark(`${section}:${row.id}`)}><Bookmark size={19} fill={saved ? 'currentColor' : 'none'} aria-hidden="true" /></button>
           </div>
           <h3><Icon size={24} strokeWidth={1.7} aria-hidden="true" />{row.title}</h3>
-          {row.cambridge && <p className="tl-card-subtitle">{row.subtitle}</p>}
+          {row.cambridge && <p className="tl-card-subtitle">{section === 'writing' && props.activeFilter !== 'full' ? `Cambridge IELTS ${row.cambridge.book} · Test ${row.cambridge.test}` : row.subtitle}</p>}
           <div className="tl-card-access">
             <StudyAccessChip resource={`test:${section}:${row.id}`} />
             {row.badge && <><i aria-hidden="true" /><span><UiText text={row.badge} /></span></>}
@@ -178,7 +179,7 @@ function PremiumCatalog({ search, resetSearch, ...props }: Props & { search: str
               {(row.completed || row.progressLabel || row.scoreLabel) ? <Performance row={row} /> : <p className="tl-no-result"><UiText text="No completed attempt yet." /></p>}
               {!row.completed && <CatalogPracticeResults results={row.practiceResults} />}
             </>}
-          {section === 'writing' && !/^(Complete academic|New full test)/.test(row.subtitle) && <p className="tl-card-subtitle">{row.subtitle}</p>}
+          {section === 'writing' && !/^(Complete academic|New full test|Cambridge IELTS \d+ · Test \d+$)/.test(row.subtitle) && <p className="tl-card-subtitle">{row.cambridge ? row.subtitle.replace(/^Cambridge IELTS \d+ · Test \d+ · /, '') : row.subtitle}</p>}
           <div className="tl-card-actions">
             <button type="button" className={`tl-launch${row.completed || resume ? ' tl-dark' : ''}`} disabled={!row.available} onClick={() => launch(row)}>
               {!row.available ? <Lock size={17} aria-hidden="true" /> : row.completed && !resume ? <RotateCcw size={18} aria-hidden="true" /> : <Play size={19} aria-hidden="true" />}
@@ -190,7 +191,7 @@ function PremiumCatalog({ search, resetSearch, ...props }: Props & { search: str
         </article>
       })}
     </div>}</ProgressiveCatalog>
-    {!visible.length && <div className="tl-empty" role="status"><Search size={26} aria-hidden="true" /><p><UiText text={status === 'cambridge' && !rows.some(row => row.cambridge) ? 'Cambridge tests are being prepared.' : 'No tests found.'} /></p><button type="button" onClick={() => { setStatus('all'); setCambridgeBook(0); setSavedOnly(false); props.onSearchChange(''); resetSearch() }}><UiText text="Reset filters" /></button></div>}
+    {!visible.length && <div className="tl-empty" role="status"><Search size={26} aria-hidden="true" /><p><UiText text={status === 'cambridge' && !rows.some(row => row.cambridge) ? 'Cambridge tests are being prepared.' : 'No tests found.'} /></p><button type="button" onClick={() => { setStatus('all'); setCambridgeBook(0); setSavedOnly(false); setSort('catalog'); props.onSearchChange(''); resetSearch(); props.onResetFilters?.() }}><UiText text="Reset filters" /></button></div>}
   </section>
 }
 

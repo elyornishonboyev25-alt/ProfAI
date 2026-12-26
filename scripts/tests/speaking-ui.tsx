@@ -481,7 +481,8 @@ export async function run() {
     }
   }
 
-  const mocks = getIeltsSpeakingFullMockCatalog()
+  // This suite exercises the numbered/Telegram mock voice profiles independently of added Cambridge papers.
+  const mocks = getIeltsSpeakingFullMockCatalog().filter(mock => !mock.id.startsWith('cambridge-'))
   assert.equal(mocks.length, 35)
   for (const mock of mocks) {
     saved = null

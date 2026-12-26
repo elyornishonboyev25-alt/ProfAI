@@ -150,7 +150,7 @@ export async function run() {
     await unmount()
     for (const automatic of [false, true]) {
       localStorage.clear()
-      await mount(<ExaminerSession config={{ mode: 'full_mock' }} modeLabel="IELTS Speaking fixture" autoStart={automatic} sessionId="ready-fixture" onExit={() => {}} />, automatic)
+      await mount(<ExaminerSession config={{ mode: 'full_mock' }} modeLabel="IELTS Speaking fixture" autoStart={automatic} sessionId="ready-fixture" onSaved={() => {}} onExit={() => {}} />, automatic)
       const before = microphoneRequests
       await advance(120)
       assert.ok(host.querySelector('[data-ielts-ready="Speaking"]'))

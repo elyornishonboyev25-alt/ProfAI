@@ -9,6 +9,8 @@ Opening a test prepares its workspace. It does not start a new attempt's timer, 
 - Writing: both single tasks and full papers prepare the writing workspace with `awaitingStart: true`. Start begins the selected timer. Untimed practice remains untimed. Full mocks always use their official duration. Drafts and existing deadlines survive reloads.
 - Speaking: individual parts wait for Start before preparation time decreases. The examiner runner requests microphone access and starts examiner audio only after Start, including full mocks. Permission failures remain retryable from the ready overlay.
 
+Microphone connection can be cancelled without losing completed sections. The full-mock ready screen preserves access to saved results, and foreground exit confirmations retain their own keyboard focus.
+
 Legacy active sessions retain their existing resume behavior and deadlines. Submitted results and Analyze do not acquire a new start gate. Listening's final-track two-minute answer review, automatic submission and persisted finish deadline are unchanged. Pre-start media events and audio failures cannot begin answer review.
 
 `listening-exam-typography.css` strengthens Listening question text, prompts, answer fields and headings within the paper only. Player controls, Reading typography, diagrams, answer keys and grading remain independent.

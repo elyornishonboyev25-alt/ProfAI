@@ -75,18 +75,26 @@ export async function run() {
     const speaking = mock.sections.find(section => section.key === 'speaking')!
     request = () => new Promise(resolve => { late = resolve })
     await mount(speaking.launchPath!, fullMockLaunchState(mock.id, 'speaking'))
-    assert.ok(element.querySelector('.speaking-connection'))
+    assert.ok(element.querySelector('[data-ielts-ready="Speaking"]'))
+    const beforeStart = requests
+    await click('Back to tests')
+    const exitDialog = document.querySelector<HTMLElement>('[role="alertdialog"]')!
+    assert.ok(exitDialog, 'Exit confirmation can open above the ready overlay')
+    await act(async () => exitDialog.dispatchEvent(new window.KeyboardEvent('keydown', { key: 'Escape', bubbles: true })))
+    assert.equal(document.querySelector('[role="alertdialog"]'), null, 'The foreground confirmation owns Escape')
+    assert.equal(requests, beforeStart, 'Cancelling an exit never starts Speaking')
+    await click('Start')
     await click('Cancel connection')
     assert.equal(element.querySelector('[aria-busy="true"]'), null)
-    assert.ok(element.textContent?.includes('Connect microphone'))
+    assert.ok(element.querySelector('.ielts-ready__start'))
     late(stream); await Promise.resolve()
     assert.equal(released, 3)
 
     globalThis.setTimeout = ((handler: TimerHandler, delay?: number, ...args: unknown[]) => originalTimeout(handler as (...args: unknown[]) => void, delay === MICROPHONE_CONNECTION_TIMEOUT_MS ? 5 : delay, ...args)) as typeof setTimeout
-    await click('Connect microphone')
+    await click('Start')
     assert.ok(element.querySelector('[role="alert"]')?.textContent?.includes('browser has not connected'))
     request = async () => { throw new DOMException('Denied', 'NotAllowedError') }
-    await click('Connect microphone')
+    await click('Start')
     assert.ok(element.querySelector('[role="alert"]')?.textContent?.includes('blocked'))
     await click('View saved results')
     assert.equal(location, `/mock/ielts/${mock.id}?results=saved`, 'Saved report opens directly through the real exit guard')
@@ -104,7 +112,7 @@ export async function run() {
     assert.ok(element.querySelector('.full-mock-results'), 'Saved reports survive URL reload without history state')
     await click('Continue test')
     assert.ok(location.startsWith(speaking.launchPath!))
-    assert.ok(element.querySelector('.speaking-connection'))
+    assert.ok(element.querySelector('[data-ielts-ready="Speaking"]'))
     assert.equal(JSON.stringify(getFullMockResults(mock.id)), before)
 
     await mount('/device-check')

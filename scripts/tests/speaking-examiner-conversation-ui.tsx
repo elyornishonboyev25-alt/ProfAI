@@ -80,6 +80,7 @@ export async function run() {
     const mount = async () => {
       root = createRoot(element)
       await act(async () => root!.render(<MemoryRouter><ExaminerSession config={{ mode: 'full_mock', mockSeed: { sourceQuestionsOnly: true, part1: ['Do you like reading? [Why/Why not?]'], part2: { title: 'Describe a book', bullets: [], followUp: '' }, part3: ['How can libraries help communities?'] } }} modeLabel="Examiner delivery QA" sessionId="delivery-qa" autoStart onSaved={() => {}} onExit={() => {}} /></MemoryRouter>))
+      await act(async () => element.querySelector<HTMLButtonElement>('.ielts-ready__start')!.click())
       await act(async () => { await new Promise(resolve => setTimeout(resolve, 30)) })
     }
     await mount()

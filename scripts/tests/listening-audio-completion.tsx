@@ -129,20 +129,20 @@ export async function run() {
     const audio = container.querySelector('audio')!
     Object.defineProperty(audio, 'duration', { configurable: true, value: 100 })
     await act(async () => audio.dispatchEvent(new window.Event('loadedmetadata')))
-    const back = practiceControls.querySelector<HTMLButtonElement>('[aria-label="Back 10 seconds"]')!
-    const forward = practiceControls.querySelector<HTMLButtonElement>('[aria-label="Forward 10 seconds"]')!
+    const back = practiceControls.querySelector<HTMLButtonElement>('[aria-label="Back 5 seconds"]')!
+    const forward = practiceControls.querySelector<HTMLButtonElement>('[aria-label="Forward 5 seconds"]')!
     assert.equal(back.disabled, true, 'Back is disabled at the start')
     await act(async () => forward.click())
-    assert.equal(audio.currentTime, 10, 'Forward skips ten seconds')
+    assert.equal(audio.currentTime, 5, 'Forward skips five seconds')
     await act(async () => back.click())
-    assert.equal(audio.currentTime, 0, 'Back skips ten seconds')
+    assert.equal(audio.currentTime, 0, 'Back skips five seconds')
     await click('Pause')
     assert.ok(practiceControls.textContent?.includes('Resume'), 'Practice can pause')
     await click('Resume')
     assert.ok(practiceControls.textContent?.includes('Pause'), 'Practice can resume')
     await ended()
     assert.equal(deadlines.size, 1)
-    assert.equal(practiceControls.querySelector<HTMLButtonElement>('[aria-label="Forward 10 seconds"]')!.disabled, true, 'Controls stop after the final audio')
+    assert.equal(practiceControls.querySelector<HTMLButtonElement>('[aria-label="Forward 5 seconds"]')!.disabled, true, 'Controls stop after the final audio')
     await click('Submit')
     await click('Submit test')
     assert.equal(document.querySelector('[role=alertdialog]'), null, 'Short attempts submit without an eligibility interruption')

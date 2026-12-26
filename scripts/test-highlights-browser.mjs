@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import { spawn } from 'node:child_process'
 import { createServer } from 'node:http'
 import { createRequire } from 'node:module'
-import { mkdtemp, readFile, rm } from 'node:fs/promises'
+import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
 import { tmpdir, homedir } from 'node:os'
 import { existsSync, readdirSync } from 'node:fs'
 import { join, resolve, sep } from 'node:path'
@@ -15,7 +15,7 @@ const WebSocket = requireBackend('ws')
 
 async function main() {
   const directory = await mkdtemp(join(tmpdir(), 'profai-highlights-browser-'))
-  const source = `import { run, runSATGeometry } from './scripts/tests/highlights-browser'; window.runHighlights = run; window.runSATGeometry = runSATGeometry;`
+  const source = `import i18n from './src/i18n'; import { run, runSATGeometry } from './scripts/tests/highlights-browser'; import { mountExamHighlights, exerciseExamHighlights, disposeExamHighlights, checkHighlightScrollPerformance } from './scripts/tests/exam-highlight-interactions-browser'; Object.assign(window, { runHighlights: async () => { await i18n.changeLanguage('en'); return run() }, runSATGeometry, mountExamHighlights, exerciseExamHighlights, disposeExamHighlights, checkHighlightScrollPerformance });`
   const bundle = await build({ stdin: { contents: source, loader: 'tsx', resolveDir: process.cwd() }, bundle: true, write: false, outdir: directory, format: 'iife', tsconfig: 'tsconfig.json', define: { 'import.meta.env': '{}', 'process.env.NODE_ENV': '"production"' }, loader: { '.jpg': 'dataurl', '.png': 'dataurl' } })
   const styles = await Promise.all(['src/index.css', 'src/styles/ielts-exam-workspace.css'].map((file) => readFile(file, 'utf8')))
   const css = (await postcss([tailwindcss()]).process(styles[0], { from: 'src/index.css' })).css + '\n' + styles[1] + '\n' + (bundle.outputFiles.find(file => file.path.endsWith('.css'))?.text ?? '')
@@ -51,7 +51,7 @@ async function main() {
     return
   }
   const cache = join(homedir(), 'Library/Caches/ms-playwright')
-  const candidates = ['/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', ...(existsSync(cache) ? readdirSync(cache).filter(name => name.startsWith('chromium_headless_shell-')).map(name => join(cache, name, 'chrome-headless-shell-mac-arm64/chrome-headless-shell')) : [])]
+  const candidates = ['C:/Program Files/Google/Chrome/Application/chrome.exe', 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe', '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', ...(existsSync(cache) ? readdirSync(cache).filter(name => name.startsWith('chromium_headless_shell-')).map(name => join(cache, name, 'chrome-headless-shell-mac-arm64/chrome-headless-shell')) : [])]
   const browserPath = process.env.HIGHLIGHTS_TEST_BROWSER || candidates.find(path => existsSync(path))
   assert.ok(browserPath, 'Set HIGHLIGHTS_TEST_BROWSER to an installed Chromium browser')
   const browser = spawn(browserPath, [
@@ -103,9 +103,46 @@ async function main() {
     await send('Page.navigate', { url: `http://127.0.0.1:${server.address().port}/` })
     await until('typeof window.runHighlights === "function"')
     assert.equal(await evaluate('window.runSATGeometry()'), 'PASS')
+    assert.equal(await evaluate(`(async () => {
+      const registry = CSS.highlights;
+      Object.defineProperty(CSS, 'highlights', { configurable: true, value: undefined });
+      try { return await window.runSATGeometry(false) }
+      finally { Object.defineProperty(CSS, 'highlights', { configurable: true, value: registry }) }
+    })()`), 'PASS')
     const result = await evaluate('window.runHighlights()')
     assert.equal(result, 'PASS')
     console.log('PASS: real browser SAT multiline geometry, recoloring, selection through highlights, responsive layout, review; Articles offsets/overlaps/reopen; IELTS overlapping marks and notes')
+    const screenshots = resolve('tmp/exam-highlight-browser')
+    await mkdir(screenshots, { recursive: true })
+    for (const width of [1366, 390]) for (const kind of ['sat', 'ielts']) for (const fullscreen of [false, true]) {
+      await send('Emulation.setDeviceMetricsOverride', { width, height: 844, deviceScaleFactor: 1, mobile: false })
+      await evaluate(`window.mountExamHighlights('${kind}')`)
+      if (fullscreen) {
+        await send('Page.bringToFront')
+        await evaluate(`(() => {
+          const button = document.createElement('button');
+          button.style.cssText = 'position:fixed;left:0;top:0;width:40px;height:40px;z-index:2147483647';
+          button.textContent = 'Full screen';
+          button.onclick = () => {
+            window.fullscreenCheck = document.querySelector('${kind === 'sat' ? '#highlight-workspace' : '.reading-shell'}').requestFullscreen();
+            window.fullscreenCheck.then(() => button.remove());
+          };
+          document.body.appendChild(button);
+        })()`)
+        await send('Input.dispatchMouseEvent', { type: 'mousePressed', x: 20, y: 20, button: 'left', clickCount: 1 })
+        await send('Input.dispatchMouseEvent', { type: 'mouseReleased', x: 20, y: 20, button: 'left', clickCount: 1 })
+        await evaluate('window.fullscreenCheck')
+        await until('Boolean(document.fullscreenElement)')
+      }
+      assert.equal(await evaluate(`window.exerciseExamHighlights('${kind}')`), 'PASS')
+      const screenshot = await send('Page.captureScreenshot', { format: 'png' })
+      await writeFile(join(screenshots, `${kind}-${width}-${fullscreen ? 'fullscreen' : 'window'}.png`), Buffer.from(screenshot.data, 'base64'))
+      if (fullscreen) await evaluate('document.exitFullscreen()')
+      await evaluate('window.disposeExamHighlights()')
+      console.log(`PASS: ${kind} ${width}px ${fullscreen ? 'fullscreen' : 'window'} — drag, selection handles, keyboard, touch target size, overlap, removal and viewport bounds`)
+    }
+    await send('Emulation.setDeviceMetricsOverride', { width: 1366, height: 844, deviceScaleFactor: 1, mobile: false })
+    console.log('PASS: scroll performance', await evaluate('window.checkHighlightScrollPerformance()'))
     await send('Browser.close').catch(() => {})
   } finally {
     socket?.close(); browser.kill(); await exited

@@ -27,7 +27,7 @@ async function select(range: Range) {
 }
 function click(selector: string) {
   const button = document.querySelector<HTMLElement>(selector)
-  check(button, `Missing ${selector}`)
+  check(button, `Missing ${selector}; selection=${window.getSelection()?.toString()}; tools=${document.querySelector('[data-sat-highlight-menu]')?.outerHTML}`)
   button.click()
 }
 
@@ -118,7 +118,7 @@ export async function run() {
 
   const source = resolveIeltsTestById('ielts-reading-full-vol26')!
   const test = { ...source, sections: [source.sections[0]] }
-  flushSync(() => root.render(<MemoryRouter><IELTSReadingInterface test={test} reviewPayload={{ result: { testId: test.id, date: '2026-10-11', score: 0, correctAnswers: 0, totalQuestions: test.totalQuestions, timeSpent: 0, answers: {} } }} onComplete={() => { throw new Error('Highlighting cannot submit') }} onExit={() => {}} /></MemoryRouter>))
+  flushSync(() => root.render(<MemoryRouter><IELTSReadingInterface test={test} launchPreset={{ mode: 'simulation' }} onComplete={() => { throw new Error('Highlighting cannot submit') }} onExit={() => {}} /></MemoryRouter>))
   await pause()
   const pane = container.querySelector<HTMLElement>('#reading-passage-pane')!
   const prose = pane.querySelector<HTMLElement>('.ielts-reading-prose')!

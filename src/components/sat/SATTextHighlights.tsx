@@ -1,7 +1,7 @@
 import { useCopy } from '@/i18n/interface'
 import UiText from '@/components/common/UiText'
 import { useId, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
-import { createPortal } from 'react-dom'
+import AnnotationToolbar from '@/components/common/AnnotationToolbar'
 import { Highlighter, Trash2 } from 'lucide-react'
 import { textRange, textClientRects, clipTextRange, textOffsets } from '@/utils/textRanges'
 import type { HighlightStroke } from '@/features/sat/practiceTest4'
@@ -10,7 +10,7 @@ const COLORS = [
   { name: 'amber', color: 'rgba(251,191,36,0.45)', ink: '#f59e0b' },
   { name: 'emerald', color: 'rgba(52,211,153,0.40)', ink: '#10b981' },
   { name: 'sky', color: 'rgba(56,189,248,0.40)', ink: '#0ea5e9' },
-  { name: 'pink', color: 'rgb(var(--ivy-primary-400-rgb)/0.4)', ink: 'rgb(var(--ivy-primary-500-rgb)/1)' },
+  { name: 'pink', color: 'rgba(244,114,182,0.40)', ink: '#9d174d' },
 ]
 type Segment = NonNullable<HighlightStroke['textRange']>
 type Menu = { x: number; y: number; segments?: Segment[]; id?: string }
@@ -31,6 +31,10 @@ export default function SATTextHighlights({ children, strokes, onChange, enabled
   const nativePaint = typeof window !== 'undefined' && typeof window.CSS?.highlights !== 'undefined' && typeof window.Highlight === 'function'
   const [menu, setMenu] = useState<Menu | null>(null)
   const [rectangles, setRectangles] = useState<Rectangle[]>([])
+  const pointerSelecting = useRef(false)
+  const callbacks = useRef({ strokes, onChange })
+  callbacks.current = { strokes, onChange }
+  const canEdit = enabled && typeof onChange === 'function'
 
   useLayoutEffect(() => {
     const root = rootRef.current
@@ -44,63 +48,86 @@ export default function SATTextHighlights({ children, strokes, onChange, enabled
       for (const name of registeredNames) window.CSS.highlights.delete(name)
       registeredNames.clear()
     }
+    // Resolve each saved range once. Scrolling only updates hit areas, never
+    // deletes/recreates browser highlights or reparses the stylesheet.
+    const blocks = new Map(Array.from(root.querySelectorAll<HTMLElement>('[data-sat-highlight-block]'))
+      .map(block => [block.dataset.satHighlightBlock!, block]))
+    const resolved = strokes.flatMap((stroke, index) => {
+      const block = stroke.textRange && blocks.get(stroke.textRange.block)
+      return block && stroke.textRange && rangeForHighlight(block, stroke.textRange)
+        ? [{ stroke, block, segment: stroke.textRange, index }] : []
+    })
+    const visible = resolved.map(({ stroke, block, segment, index }) => {
+      let intervals = [{ start: segment.start, end: segment.end }]
+      for (const later of resolved) {
+        if (later.index <= index || later.block !== block) continue
+        intervals = intervals.flatMap(part => {
+          if (later.segment.end <= part.start || later.segment.start >= part.end) return [part]
+          return [
+            ...(later.segment.start > part.start ? [{ start: part.start, end: later.segment.start }] : []),
+            ...(later.segment.end < part.end ? [{ start: later.segment.end, end: part.end }] : []),
+          ]
+        })
+        if (!intervals.length) break
+      }
+      return { stroke, block, index, ranges: intervals.flatMap(part => {
+        const range = textRange(block, part.start, part.end)
+        return range ? [range] : []
+      }) }
+    })
+    const rules: string[] = []
+    for (const { stroke, index, ranges } of visible) {
+      if (!nativePaint || !ranges.length || !window.CSS.supports('color', stroke.color)) continue
+      const name = `${highlightNamespace}-${index}`
+      window.CSS.highlights.set(name, new window.Highlight(...ranges))
+      registeredNames.add(name)
+      rules.push(`::highlight(${name}) { background-color: ${stroke.color}; }`)
+    }
+    if (stylesheet) stylesheet.textContent = rules.join('\n')
+    let frame = 0
+    let disposed = false
     const measure = () => {
-      clearNativeHighlights()
-      const rules: string[] = []
+      frame = 0
+      if (disposed) return
       const bounds = root.getBoundingClientRect()
       const scaleX = bounds.width / root.offsetWidth || 1
       const scaleY = bounds.height / root.offsetHeight || 1
       const next: Rectangle[] = []
-      for (const [strokeIndex, stroke] of strokes.entries()) {
-        if (!stroke.textRange) continue
-        const block = Array.from(root.querySelectorAll<HTMLElement>('[data-sat-highlight-block]'))
-          .find(el => el.dataset.satHighlightBlock === stroke.textRange?.block)
-        const range = block && rangeForHighlight(block, stroke.textRange)
-        if (!range) continue
-        const segment = stroke.textRange
-        const later = strokes.slice(strokeIndex + 1).flatMap(entry => entry.textRange?.block === segment.block && rangeForHighlight(block!, entry.textRange) ? [entry.textRange] : [])
-        const edges = [...new Set([segment.start, segment.end, ...later.flatMap(entry => [Math.max(segment.start, Math.min(segment.end, entry.start)), Math.max(segment.start, Math.min(segment.end, entry.end))])])].sort((a, b) => a - b)
-        const visibleRanges = edges.slice(0, -1).flatMap((start, index) => {
-          const end = edges[index + 1]
-          if (later.some(entry => entry.start <= start && entry.end >= end)) return []
-          const visible = textRange(block!, start, end)
-          return visible ? [visible] : []
-        })
-        if (nativePaint && visibleRanges.length && window.CSS.supports('color', stroke.color)) {
-          const name = `${highlightNamespace}-${strokeIndex}`
-          window.CSS.highlights.set(name, new window.Highlight(...visibleRanges))
-          registeredNames.add(name)
-          rules.push(`::highlight(${name}) { background-color: ${stroke.color}; }`)
-        }
-        const rects = visibleRanges.flatMap(visible => textClientRects(block!, visible, !nativePaint))
+      const seen = new Set<string>()
+      for (const { stroke, block, ranges } of visible) {
+        const rects = ranges.flatMap(range => textClientRects(block, range, !nativePaint))
         for (const rect of rects) {
           if (!rect.width || !rect.height) continue
           const box = { id: stroke.id, color: stroke.color,
             left: (rect.left - bounds.left) / scaleX, top: (rect.top - bounds.top) / scaleY,
             width: rect.width / scaleX, height: rect.height / scaleY }
           // Ranges across inline formatting can report both an element and its text.
-          if (!next.some(existing => existing.id === box.id && existing.left === box.left &&
-            existing.top === box.top && existing.width === box.width && existing.height === box.height)) next.push(box)
+          const key = `${box.id}:${box.left}:${box.top}:${box.width}:${box.height}`
+          if (!seen.has(key)) { seen.add(key); next.push(box) }
         }
       }
-      if (stylesheet) stylesheet.textContent = rules.join('\n')
-      setRectangles(next)
+      setRectangles(previous => previous.length === next.length && previous.every((rect, index) =>
+        Object.keys(rect).every(key => rect[key as keyof Rectangle] === next[index][key as keyof Rectangle])) ? previous : next)
     }
+    const scheduleMeasure = () => { if (!frame) frame = window.requestAnimationFrame(measure) }
     measure()
-    const observer = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(measure) : null
+    const observer = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(scheduleMeasure) : null
     observer?.observe(root)
-    root.addEventListener('load', measure, true)
-    window.addEventListener('resize', measure)
-    root.addEventListener('scroll', measure, true)
-    let disposed = false
-    document.fonts?.ready.then(() => { if (!disposed) measure() })
-    return () => { disposed = true; clearNativeHighlights(); stylesheet?.remove(); root.removeEventListener('scroll', measure, true); observer?.disconnect(); root.removeEventListener('load', measure, true); window.removeEventListener('resize', measure) }
-  }, [children, strokes, highlightNamespace, nativePaint])
+    for (const block of blocks.values()) observer?.observe(block)
+    root.addEventListener('load', scheduleMeasure, true)
+    window.addEventListener('resize', scheduleMeasure)
+    root.addEventListener('scroll', scheduleMeasure, { capture: true, passive: true })
+    document.fonts?.ready.then(() => { if (!disposed) scheduleMeasure() })
+    return () => { disposed = true; window.cancelAnimationFrame(frame); clearNativeHighlights(); stylesheet?.remove(); root.removeEventListener('scroll', scheduleMeasure, true); observer?.disconnect(); root.removeEventListener('load', scheduleMeasure, true); window.removeEventListener('resize', scheduleMeasure) }
+  }, [strokes, highlightNamespace, nativePaint])
 
   useLayoutEffect(() => {
-    if (!enabled || !onChange) return
+    if (!canEdit) return
     let timeout = 0
     const capture = () => {
+      timeout = 0
+      if (pointerSelecting.current) return
+      if (document.activeElement?.closest('[data-sat-highlight-menu]')) return
       const selection = window.getSelection()
       const root = rootRef.current
       if (!root || !selection?.rangeCount || selection.isCollapsed) { setMenu(current => current?.id ? current : null); return }
@@ -116,37 +143,47 @@ export default function SATTextHighlights({ children, strokes, onChange, enabled
         segments.push({ block: block.dataset.satHighlightBlock!, ...textOffsets(block, clip), text })
       }
       if (!segments.length) { setMenu(null); return }
-      const rect = range.getBoundingClientRect()
-      setMenu({ segments, x: Math.min(window.innerWidth - 110, Math.max(110, rect.left + rect.width / 2)), y: Math.max(48, rect.top - 8) })
+      const rect = Array.from(range.getClientRects()).find(rect => rect.width > 0 && rect.height > 0 && rect.bottom > 0 && rect.top < window.innerHeight) ?? range.getBoundingClientRect()
+      setMenu({ segments, x: rect.left + rect.width / 2, y: rect.top })
     }
     const onUp = (event: Event) => {
       if ((event.target instanceof Element ? event.target : null)?.closest('[data-sat-highlight-menu], [data-sat-highlight-id]')) return
+      pointerSelecting.current = false
       window.clearTimeout(timeout)
-      timeout = window.setTimeout(capture, 10)
+      timeout = window.setTimeout(capture, 0)
     }
     const onDown = (event: Event) => {
-      if (!(event.target instanceof Element ? event.target : null)?.closest('[data-sat-highlight-menu], [data-sat-highlight-id]')) setMenu(null)
+      if ((event.target instanceof Element ? event.target : null)?.closest('[data-sat-highlight-menu], [data-sat-highlight-id]')) return
+      pointerSelecting.current = Boolean(event.target instanceof Node && rootRef.current?.contains(event.target))
+      window.clearTimeout(timeout)
+      timeout = 0
+      setMenu(null)
     }
-    const close = () => setMenu(null)
+    const close = () => { window.clearTimeout(timeout); timeout = 0; setMenu(null) }
     const onKey = (event: KeyboardEvent) => { if (event.key === 'Escape') close() }
+    const onSelection = () => { if (!pointerSelecting.current && !timeout) timeout = window.setTimeout(capture, 60) }
+    const cancelPointer = () => { pointerSelecting.current = false }
     document.addEventListener('mouseup', onUp)
     document.addEventListener('touchend', onUp)
     document.addEventListener('mousedown', onDown)
     document.addEventListener('touchstart', onDown)
-    document.addEventListener('selectionchange', onUp)
+    document.addEventListener('selectionchange', onSelection)
+    document.addEventListener('pointercancel', cancelPointer)
     document.addEventListener('scroll', close, true)
+    window.addEventListener('resize', close)
     document.addEventListener('keydown', onKey)
     return () => {
       window.clearTimeout(timeout)
       document.removeEventListener('mouseup', onUp); document.removeEventListener('touchend', onUp)
       document.removeEventListener('mousedown', onDown); document.removeEventListener('touchstart', onDown)
-      document.removeEventListener('selectionchange', onUp); document.removeEventListener('scroll', close, true)
+      document.removeEventListener('selectionchange', onSelection); document.removeEventListener('pointercancel', cancelPointer); document.removeEventListener('scroll', close, true)
       document.removeEventListener('keydown', onKey)
+      window.removeEventListener('resize', close)
     }
-  }, [enabled, onChange])
+  }, [canEdit])
 
   return <div ref={rootRef} className="sat-text-highlight-surface relative min-h-full min-w-0" onClickCapture={event => {
-    if ((event.target as Element).closest('[data-sat-highlight-id], [data-sat-highlight-tools]')) return
+    if (!(event.target instanceof Element) || event.target.closest('[data-sat-highlight-id], [data-sat-highlight-tools], [data-sat-highlight-menu]')) return
     if (!enabled || !onChange || window.getSelection()?.toString()) return
     const bounds = event.currentTarget.getBoundingClientRect()
     const scaleX = bounds.width / event.currentTarget.offsetWidth || 1
@@ -165,18 +202,19 @@ export default function SATTextHighlights({ children, strokes, onChange, enabled
         onClick={event => { event.stopPropagation(); if (enabled && onChange) { const bounds = event.currentTarget.getBoundingClientRect(); setMenu({ id: rect.id, x: Math.min(window.innerWidth - 110, Math.max(110, bounds.left + bounds.width / 2)), y: Math.max(48, bounds.top - 8) }) } }}
         onKeyDown={event => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); event.currentTarget.click() } }} />)}
     </div>
-    {menu && createPortal(<div data-sat-highlight-menu role="toolbar" aria-label={uiCopy("Text highlight tools")}
-      onMouseDown={event => event.preventDefault()}
-      style={{ position: 'fixed', left: menu.x, top: menu.y, transform: 'translate(-50%, -100%)' }}
-      className="z-[110] flex items-center gap-1 rounded-2xl border border-slate-200 bg-white p-1.5 shadow-[0_16px_36px_rgba(15,23,42,0.22)]">
+    {canEdit && menu && <AnnotationToolbar data-sat-highlight-menu aria-label={uiCopy("Text highlight tools")}
+      anchor={{ left: menu.x, right: menu.x, top: menu.y, bottom: menu.y + 20 }} onClose={() => setMenu(null)}
+      className="flex items-center gap-1">
       {menu.segments ? COLORS.map(color => <button type="button" key={color.name} aria-label={uiCopy("Highlight {{value1}}", { value1: String(color.name) })}
-        className="grid h-10 w-10 place-items-center rounded-lg transition hover:scale-110" style={{ background: color.color }}
+        title={uiCopy("Highlight {{value1}}", { value1: String(color.name) })}
+        className="annotation-color" style={{ background: color.color }}
         onClick={() => {
-          onChange?.([...strokes.filter(stroke => !menu.segments!.some(segment => stroke.textRange?.block === segment.block && stroke.textRange.start === segment.start && stroke.textRange.end === segment.end)), ...menu.segments!.map(textRange => ({ id: crypto.randomUUID(), color: color.color, width: 0, points: [], textRange }))])
+          const current = callbacks.current
+          current.onChange?.([...current.strokes.filter(stroke => !menu.segments!.some(segment => stroke.textRange?.block === segment.block && stroke.textRange.start === segment.start && stroke.textRange.end === segment.end)), ...menu.segments!.map(textRange => ({ id: crypto.randomUUID(), color: color.color, width: 0, points: [], textRange }))])
           setMenu(null); window.getSelection()?.removeAllRanges()
         }}><Highlighter className="h-3.5 w-3.5" style={{ color: color.ink }} /></button>) :
-        <button type="button" className="inline-flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-red-50 hover:text-red-700"
-          onClick={() => { onChange?.(strokes.filter(stroke => stroke.id !== menu.id)); setMenu(null) }}><Trash2 className="h-4 w-4" /> <UiText text={"Remove highlight"} /></button>}
-    </div>, document.body)}
+        <button type="button" className="annotation-remove"
+          onClick={() => { const current = callbacks.current; current.onChange?.(current.strokes.filter(stroke => stroke.id !== menu.id)); setMenu(null) }}><Trash2 className="h-4 w-4" /> <UiText text={"Remove highlight"} /></button>}
+    </AnnotationToolbar>}
   </div>
 }

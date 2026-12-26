@@ -1,0 +1,54 @@
+.exam-annotation-layer .exam-annotation-toolbar {
+  position: fixed;
+  z-index: 2147483000;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 5px;
+  overflow: auto;
+  border: 1px solid #c1d0e3;
+  border-radius: 14px;
+  background: linear-gradient(145deg, #fffffff7, #edf3fcfa);
+  color: var(--ivy-navy-850, #152236);
+  box-shadow: inset 0 1px 0 #fff, 0 8px 24px #15223624;
+  font: 600 13px/1.4 Arial, sans-serif;
+  pointer-events: auto;
+  isolation: isolate;
+  animation: none;
+  transform: none;
+}
+.exam-annotation-layer .exam-annotation-toolbar button {
+  min-width: 44px;
+  min-height: 44px;
+  height: auto;
+  margin: 0;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: background-color 100ms, color 100ms;
+}
+.exam-annotation-layer .exam-annotation-toolbar button:focus-visible {
+  outline: 2px solid var(--ivy-arctic-600, #37659c);
+  outline-offset: -3px;
+}
+.exam-annotation-toolbar .annotation-color {
+  display: grid;
+  place-items: center;
+  flex: 0 0 44px;
+  border: 1px solid #1522361a;
+  border-radius: 9px;
+}
+.exam-annotation-toolbar .annotation-color:hover { outline: 2px solid var(--ivy-navy-850, #152236); outline-offset: -2px; }
+.exam-annotation-toolbar .annotation-remove {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 9px;
+  white-space: nowrap;
+  color: var(--ivy-navy-850, #152236);
+}
+.exam-annotation-toolbar .annotation-remove:hover { background: #dce7f6; }
+.sat-text-highlight-surface [data-sat-highlight-id]:focus-visible { outline: 2px solid #37659c; outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) {
+  .exam-annotation-layer .exam-annotation-toolbar button { transition: none; }
+}

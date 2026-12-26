@@ -4,7 +4,7 @@ import { presentCambridgeReadingSection } from '@/data/cambridgeReadingPresentat
 import '@/styles/cambridge-reading-presentation.css'
 import { useCopy } from '@/i18n/interface'
 import { getQuestionSlotCount } from '@/utils/ieltsQuestionSlots'
-import { createPortal } from 'react-dom'
+import AnnotationToolbar from './common/AnnotationToolbar'
 import { useReadingAnnotations } from '@/hooks/useReadingAnnotations'
 import { useActiveTest } from '@/hooks/useActiveTest'
 import { useFullscreen } from '@/hooks/useFullscreen'
@@ -1260,6 +1260,7 @@ export default function IELTSReadingInterface({
     }
 
     const publishSelection = () => {
+      if (document.activeElement?.closest('[data-reading-selection-toolbar="1"], [data-reading-mark-toolbar="1"]')) return
       const selection = window.getSelection()
       if (!selection || selection.rangeCount === 0 || selection.isCollapsed) {
         clearSelectionTools()
@@ -1272,7 +1273,7 @@ export default function IELTSReadingInterface({
         (line) => line.width > 0 && line.height > 0 && line.bottom > 0 && line.top < window.innerHeight,
       ) ?? range.getBoundingClientRect()
       const selected = selection.toString().trim()
-      if (!container || !isRangeInsideContainer(range, container) || !selected || rect.width <= 0 || rect.height <= 0) {
+      if (!container || !testShellRef.current?.contains(container) || !isRangeInsideContainer(range, container) || !selected || rect.width <= 0 || rect.height <= 0) {
         clearSelectionTools()
         return
       }
@@ -1284,7 +1285,7 @@ export default function IELTSReadingInterface({
     }
 
     const handlePointerDown = (event: PointerEvent) => {
-      if (!event.isPrimary) return
+      if (!event.isPrimary || event.button !== 0) return
       const target = event.target instanceof Element ? event.target : null
       if (target?.closest('[data-reading-selection-toolbar="1"], [data-reading-mark-toolbar="1"]')) return
       if (!target?.closest('[data-reading-mark="1"]')) setHighlightPopover(null)
@@ -1322,8 +1323,8 @@ export default function IELTSReadingInterface({
         }
         return
       }
-      // Keyboard selection has no pointer release; wait until its range settles.
-      selectionTimerRef.current = setTimeout(publishSelection, 120)
+      // Keyboard and mobile selection handles publish only after the range settles.
+      selectionTimerRef.current = setTimeout(publishSelection, 60)
     }
 
     const closeFloatingTools = () => {
@@ -1340,6 +1341,7 @@ export default function IELTSReadingInterface({
     document.addEventListener('pointercancel', handlePointerUp)
     document.addEventListener('selectionchange', handleSelectionChange)
     document.addEventListener('scroll', closeFloatingTools, true)
+    window.addEventListener('resize', closeFloatingTools)
     document.addEventListener('keydown', handleKeyDown)
     return () => {
       document.removeEventListener('pointerdown', handlePointerDown, true)
@@ -1347,6 +1349,7 @@ export default function IELTSReadingInterface({
       document.removeEventListener('pointercancel', handlePointerUp)
       document.removeEventListener('selectionchange', handleSelectionChange)
       document.removeEventListener('scroll', closeFloatingTools, true)
+      window.removeEventListener('resize', closeFloatingTools)
       document.removeEventListener('keydown', handleKeyDown)
       if (selectionTimerRef.current) {
         clearTimeout(selectionTimerRef.current)
@@ -3344,24 +3347,17 @@ export default function IELTSReadingInterface({
 
   const selectionToolbarWidth = testMode === 'practice' && !isReviewMode && askAiEnabled ? 272 : 190
 
-  const renderMarkTools = () => createPortal(
+  const renderMarkTools = () => (
     <div className="ielts-annotation-layer">
-      <AnimatePresence>
         {selectionRect && (
-          <motion.div
-            initial={{ opacity: 0, scale: 0.9, y: 10 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.9 }}
-            transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+          <AnnotationToolbar
+            anchor={selectionRect}
+            width={selectionToolbarWidth}
+            onClose={() => { setSelectionRect(null); setSelectedText(''); selectedRangeRef.current = null }}
             data-reading-selection-toolbar="1"
             role="toolbar"
             aria-label={uiCopy("Text tools")}
             className="ielts-text-tools fixed z-[100] flex max-w-[calc(100vw-16px)] items-center justify-between gap-1 rounded-xl border border-slate-200 bg-white p-1 shadow-lg"
-            style={{
-              width: selectionToolbarWidth,
-              top: Math.min(window.innerHeight - 56, selectionRect.top >= 64 ? selectionRect.top - 48 : selectionRect.bottom + 8),
-              left: Math.max(8, Math.min(window.innerWidth - Math.min(selectionToolbarWidth, window.innerWidth - 16) - 8, selectionRect.left + selectionRect.width / 2 - Math.min(selectionToolbarWidth, window.innerWidth - 16) / 2)),
-            }}
           >
             <button
               type="button"
@@ -3405,19 +3401,16 @@ export default function IELTSReadingInterface({
                 <UiText text={"Ask AI"} />
               </button>
             )}
-          </motion.div>
+          </AnnotationToolbar>
         )}
-      </AnimatePresence>
-      <AnimatePresence>
         {highlightPopover && (
-          <motion.div
-            initial={{ opacity: 0, y: -6 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -6 }}
+          <AnnotationToolbar
+            anchor={{ left: highlightPopover.left, right: highlightPopover.left, top: highlightPopover.top - 7, bottom: highlightPopover.top }}
+            width={highlightPopover.markType === 'note' ? 276 : 180}
+            onClose={() => setHighlightPopover(null)}
             data-reading-mark-toolbar="1"
             role="toolbar"
             aria-label={uiCopy("Edit annotation")}
-            style={{ top: Math.max(8, Math.min(window.innerHeight - (highlightPopover.markType === 'note' ? 150 : 50), highlightPopover.top)), left: Math.max(8, Math.min(window.innerWidth - (highlightPopover.markType === 'note' ? 276 : 180) - 8, highlightPopover.left - (highlightPopover.markType === 'note' ? 138 : 90))), width: highlightPopover.markType === 'note' ? 276 : 180, maxWidth: 'calc(100vw - 16px)' }}
             className="ielts-text-tools fixed z-[105] rounded-xl border border-slate-200 bg-white p-1.5 shadow-lg"
           >
             {highlightPopover.markType === 'note' && highlightPopover.noteText ? (
@@ -3443,10 +3436,9 @@ export default function IELTSReadingInterface({
               <XMarkIcon className="h-4 w-4" />
               {highlightPopover.markType === 'note' ? <UiText text={"Delete note"} /> : <UiText text={"Remove highlight"} />}
             </button>
-          </motion.div>
+          </AnnotationToolbar>
         )}
-      </AnimatePresence>
-    </div>, document.body
+    </div>
   )
 
   const renderLeftPanel = () => (

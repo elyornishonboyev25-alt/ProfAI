@@ -3,6 +3,7 @@ import { act, useCallback } from 'react'
 import { createRoot } from 'react-dom/client'
 import { MemoryRouter, Route, Routes, useNavigate } from 'react-router-dom'
 import IeltsTestExitGuard from '@/components/ielts/IeltsTestExitGuard'
+import MockIELTSRun from '@/pages/MockIELTSRun'
 import { useActiveTest } from '@/hooks/useActiveTest'
 import { useIeltsAttemptResume } from '@/hooks/useIeltsAttemptResume'
 import { useSessionCheckpoint } from '@/hooks/useSessionCheckpoint'
@@ -25,6 +26,7 @@ export async function run() {
   let key = 'ielts_test_session_discard-reading'
   let audioKey = 'discard-test-audio:standalone'
   let flushes = 0
+  let exitPath = '/ielts/tests'
   function Runner() {
     const navigate = useNavigate()
     useActiveTest(true)
@@ -33,12 +35,12 @@ export async function run() {
       flushes++
       storage.setItem(key, JSON.stringify({ isTestActive: true, answers: { q1: 'Latest answer' }, audioKey }))
     }, []))
-    return <button onClick={() => navigate('/ielts/tests')}>Leave test</button>
+    return <button onClick={() => navigate(exitPath)}>Leave test</button>
   }
   const mount = async (pathname: string, mockId?: string) => {
     if (root) await act(async () => root!.unmount())
     root = createRoot(element)
-    await act(async () => root!.render(<MemoryRouter initialEntries={[{ pathname, state: mockId ? fullMockLaunchState(mockId, 'reading') : null }]} future={{ v7_startTransition: true, v7_relativeSplatPath: true }}><Routes><Route path="/test/reading/:id" element={<IeltsTestExitGuard mockId={mockId}><Runner /></IeltsTestExitGuard>} /><Route path="/ielts/tests" element={<h1>Test catalog</h1>} /></Routes></MemoryRouter>))
+    await act(async () => root!.render(<MemoryRouter initialEntries={[{ pathname, state: mockId ? fullMockLaunchState(mockId, 'reading') : null }]} future={{ v7_startTransition: true, v7_relativeSplatPath: true }}><Routes><Route path="/test/reading/:id" element={<IeltsTestExitGuard mockId={mockId}><Runner /></IeltsTestExitGuard>} /><Route path="/ielts/tests" element={<h1>Test catalog</h1>} /><Route path="/mock/ielts/:mockId" element={<MockIELTSRun />} /></Routes></MemoryRouter>))
   }
   const click = async (label: string) => {
     const button = [...document.querySelectorAll<HTMLButtonElement>('button')].find(node => node.textContent?.trim() === label)
@@ -90,10 +92,13 @@ export async function run() {
     audioKey = 'discard-test-audio:mock'
     saveFullMockSectionResult(mock.id, 'listening', { band: 7, testId: 'submitted-listening', completedAt: '2026-12-26' })
     const submitted = JSON.stringify(getFullMockResults(mock.id).listening)
+    exitPath = `/mock/ielts/${mock.id}`
     await mount(reading.launchPath!, mock.id)
     await click('Leave test')
     await click('Discard & exit')
     assert.equal(storage.getItem(key), null)
+    assert.ok(element.querySelector('.mrp-header'), 'Discard returns directly to the mock overview')
+    assert.equal(element.querySelector('.attempt-entry-card'), null, 'Exiting never asks to replace the same saved attempt again')
     assert.equal(JSON.stringify(getFullMockResults(mock.id).listening), submitted, 'Discarding the current section retains completed mock results')
     console.log('PASS: continue/save/discard exit; cleanup ordering; notes/highlights/audio removal; late chunk protection; other drafts/accounts and submitted mock scores retained')
   } finally {

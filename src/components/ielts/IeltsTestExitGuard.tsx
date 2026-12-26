@@ -56,13 +56,20 @@ export default function IeltsTestExitGuard({ children, mockId, active }: {
       return !!id && target.pathname === `/mock/ielts/${id}` && getFullMockCompletedSections(id).length === 4
     }
     const block = (leave: () => void) => { pending.current = leave; show() }
+    const exitState = (to: To, state: unknown) => {
+      const target = typeof to === 'string' ? parsePath(to) : to
+      // Returning to this attempt's overview does not start/replace a draft.
+      return current.current.mockId && target.pathname === `/mock/ielts/${current.current.mockId}`
+        ? { ...(state && typeof state === 'object' ? state : {}), resumeIntent: true }
+        : state
+    }
     navigator.push = (to, state, options) => {
       if (allowed(to, state)) push(to, state, options)
-      else block(() => push(to, state, options))
+      else block(() => push(to, exitState(to, state), options))
     }
     navigator.replace = (to, state, options) => {
       if (allowed(to, state)) replace(to, state, options)
-      else block(() => replace(to, state, options))
+      else block(() => replace(to, exitState(to, state), options))
     }
     navigator.go = delta => { if (isActive()) block(() => go(delta)); else go(delta) }
     return () => { navigator.push = push; navigator.replace = replace; navigator.go = go }

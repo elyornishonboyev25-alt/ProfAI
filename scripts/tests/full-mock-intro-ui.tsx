@@ -36,7 +36,8 @@ export async function run() {
   }
   try {
     localStorage.clear()
-    useAuthStore.setState({ user: { id: 'intro-mock-qa', fullName: 'QA', email: 'qa@example.test', role: 'USER', premium: true, xp: 0, level: 1, currentStreak: 0, onboardingCompleted: true } })
+    useAuthStore.setState({ user: { id: 'intro-mock-qa', fullName: 'QA', email: 'qa@example.test', role: 'USER', premium: true, xp: 0, level: 1, currentStreak: 0, onboardingCompleted: true,
+      access: { kind: 'UNLIMITED', tier: 'MAX', active: true, startsAt: null, expiresAt: null, trialDays: null, daysRemaining: null } } })
     for (const section of mock.sections) {
       mounts = 0
       await mount(section.launchPath!, fullMockLaunchState(mock.id, section.key), true)

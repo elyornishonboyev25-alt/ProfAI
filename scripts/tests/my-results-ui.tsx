@@ -169,7 +169,7 @@ export async function run() {
     assert.deepEqual(remote.map(record => record.satSection), ['math', 'reading-writing', 'full'], 'Synced results use their assessment subject, even without a subject in the title')
     console.log('PASS: nine visible result categories, separate SAT Math, English and Full mocks, and synced subject metadata')
 
-    const mock = getFullMockCatalog()[0]
+    const mock = getFullMockCatalog().find(mock => mock.fullyReady)!
     await act(async () => {
       for (const section of mock.sections) saveFullMockSectionResult(mock.id, section.key, { band: 7, testId: section.key, completedAt: '2026-10-24T10:00:00Z' })
       assert.equal(retakeFullMock(mock.id), true)

@@ -63,24 +63,30 @@ export async function run() {
     </MemoryRouter>))
   }
   const click = async (selector: string) => {
-    const button = element.querySelector<HTMLButtonElement>(selector)
+    const button = document.querySelector<HTMLButtonElement>(selector)
     assert.ok(button, selector)
     await act(async () => button.click())
   }
-  const cards = () => [...element.querySelectorAll('.ielts-catalog-card')]
+  const chooseType = async (value: string) => {
+    const select = document.querySelector<HTMLSelectElement>('.writing-type-field select')!
+    await act(async () => { select.value = value; select.dispatchEvent(new Event('change', { bubbles: true })) })
+  }
+  const cards = () => [...document.querySelectorAll('.ielts-catalog-card')]
   try {
     for (const premium of [false, true]) {
       await render(premium, '/ielts/tests?keep=1#writing')
-      assert.equal(element.querySelectorAll('.writing-mode-switch button').length, 3)
-      assert.equal(element.querySelector('.writing-mode-switch button[aria-pressed="true"] strong')?.textContent, 'Full Test')
+      assert.equal(document.querySelector('.catalog-filter-popover'), null, 'filters start collapsed')
+      await click('.catalog-filter-trigger')
+      assert.equal(document.querySelectorAll('.writing-mode-switch button').length, 3)
+      assert.equal(document.querySelector('.writing-mode-switch button[aria-pressed="true"] strong')?.textContent, 'Full Test')
       assert.match(cards()[0].textContent!, /Writing Full Test 1/)
       await click('.writing-mode-switch button:nth-child(2)')
-      assert.equal(element.querySelectorAll('.writing-type-grid button').length, 5)
-      assert.match(element.querySelector('[data-location]')!.textContent!, /keep=1&writingTask=task1#writing/)
-      for (const [index, category] of writingCategories('task1').entries()) {
-        await click(`.writing-type-grid button:nth-child(${index + 1})`)
+      assert.equal(document.querySelectorAll('.writing-type-field option').length, 6)
+      assert.match(document.querySelector('[data-location]')!.textContent!, /keep=1&writingTask=task1#writing/)
+      for (const category of writingCategories('task1')) {
+        await chooseType(category.id)
         const matches = categoryRows(category.id, 'task1')
-        assert.equal(element.querySelector('.writing-type-grid button[aria-pressed="true"] b')?.textContent, String(matches.length))
+        assert.equal(document.querySelector<HTMLSelectElement>('.writing-type-field select')?.selectedOptions[0].textContent, `${category.label} (${matches.length})`)
         assert.ok(cards().length > 0 && cards().length <= matches.length)
         for (const card of cards()) {
           const testNumber = Number(card.querySelector('h3')!.textContent!.match(/Test (\d+)/)![1])
@@ -88,17 +94,19 @@ export async function run() {
         }
       }
       await click('.writing-mode-switch button:nth-child(3)')
-      assert.equal(element.querySelectorAll('.writing-type-grid button').length, 7)
-      assert.equal(element.querySelector('.writing-all-types')?.getAttribute('aria-pressed'), 'true', 'switching task clears incompatible category')
-      for (const [index, category] of writingCategories('task2').entries()) {
-        await click(`.writing-type-grid button:nth-child(${index + 1})`)
+      assert.equal(document.querySelectorAll('.writing-type-field option').length, 8)
+      assert.equal(document.querySelector<HTMLSelectElement>('.writing-type-field select')?.value, 'all', 'switching task clears incompatible category')
+      for (const category of writingCategories('task2')) {
+        await chooseType(category.id)
         assert.match(cards()[0].querySelector('h3')!.textContent!, new RegExp(`Test ${categoryRows(category.id, 'task2')[0].number}$`))
       }
-      await click('.writing-filters-heading .writing-filter-clear')
+      await click('.catalog-filter-reset')
       assert.match(cards()[0].textContent!, /Writing Full Test 1/)
       await render(premium, '/ielts/tests?writingTask=task1&writingType=map#writing')
       assert.match(cards()[0].querySelector('h3')!.textContent!, /Test 6$/)
-      assert.equal(element.querySelector('.writing-type-name')?.textContent, 'Change chart')
+      assert.equal(document.querySelector('.catalog-filter-trigger b')?.textContent, '2')
+      await click('.catalog-filter-trigger')
+      assert.equal(document.querySelector<HTMLSelectElement>('.writing-type-field select')?.value, 'map')
       if (premium) {
         await click('[data-status="cambridge"]')
         await click('.tl-cambridge-book:nth-child(2)')
@@ -109,11 +117,18 @@ export async function run() {
         assert.equal(cards().length, 0)
         await click('.tl-empty button')
         assert.match(cards()[0].textContent!, /Writing Full Test 1/)
-        assert.equal(element.querySelector('.writing-type-grid'), null, 'empty state clears content filters too')
+        assert.equal(document.querySelector('.writing-type-field'), null, 'empty state clears content filters too')
       }
     }
     await act(async () => { await i18n.changeLanguage('uz') })
-    assert.equal(element.querySelector('.writing-filters-heading h3')?.textContent, 'Writing mashqini tanlang')
+    if (!document.querySelector('.catalog-filter-popover')) await click('.catalog-filter-trigger')
+    assert.equal(document.querySelector('.catalog-filter-footer button')?.textContent, 'Tayyor')
+    await act(async () => document.dispatchEvent(new window.KeyboardEvent('keydown', { key: 'Escape', bubbles: true })))
+    assert.equal(document.querySelector('.catalog-filter-popover'), null)
+    assert.equal(document.activeElement, document.querySelector('.catalog-filter-trigger'))
+    await click('.catalog-filter-trigger')
+    await act(async () => document.body.dispatchEvent(new Event('pointerdown', { bubbles: true })))
+    assert.equal(document.querySelector('.catalog-filter-popover'), null, 'outside pointer closes the popover')
     console.log(`PASS: all ${tasks.length} tasks classified; Cambridge order; 12 category filters; both layouts; URL restoration; reset and Uzbek copy`)
   } finally {
     await act(async () => root.unmount())

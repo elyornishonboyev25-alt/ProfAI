@@ -107,6 +107,7 @@ export default function IELTSWritingTests({ embedded = false }: { embedded?: boo
       searchTerm={searchTerm}
       onSearchChange={setSearchTerm}
       activeFilter={activeFilter}
+      contentFilterCount={Number(activeFilter !== 'full') + Number(activeCategory !== 'all')}
       contentFilters={<WritingCatalogFilters mode={activeFilter} category={activeCategory} counts={counts} modeCounts={modeCounts} onChange={selectFilters} />}
       onResetFilters={() => selectFilters('full', 'all')}
       onBack={() => navigate(fromMock ? '/ielts/tests#mocks' : '/ielts', fromMock ? { state: { from: navigationState?.from } } : undefined)}

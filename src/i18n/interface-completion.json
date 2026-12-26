@@ -1,4 +1,7 @@
 {
+  "Filter": { "uz": "Filter", "ru": "Фильтр" },
+  "Close filters": { "uz": "Filtrlarni yopish", "ru": "Закрыть фильтры" },
+  "Done": { "uz": "Tayyor", "ru": "Готово" },
   "Choose your writing practice": { "uz": "Writing mashqini tanlang", "ru": "Выберите практику Writing" },
   "Choose a task, then focus on a question type.": { "uz": "Task tanlang, so‘ng savol turi bo‘yicha mashq qiling.", "ru": "Выберите задание, затем тип вопроса." },
   "Clear selection": { "uz": "Tanlovni tozalash", "ru": "Сбросить выбор" },

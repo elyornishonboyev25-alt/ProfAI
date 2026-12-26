@@ -2,6 +2,7 @@ import { lazy, Suspense } from 'react'
 const DraftActions = lazy(() => import('@/components/tests/DraftActions'))
 import ProgressiveCatalog from './ProgressiveCatalog'
 import CambridgeBookFilter from './CambridgeBookFilter'
+import CatalogFilterMenu from './CatalogFilterMenu'
 import { prepareIeltsRetake } from '@/utils/ieltsRetake'
 import CatalogPracticeResults from './CatalogPracticeResults'
 import '@/styles/full-mock-catalog.css'
@@ -128,7 +129,6 @@ function PremiumCatalog({ search, resetSearch, ...props }: Props & { search: str
         </div>
       </div>
     </header>
-    {props.contentFilters}
     <div className="tl-toolbar">
       <div className="tl-status-bar" role="group" aria-label={uiCopy('Test status')}>
         {statuses.map(({ id, label, icon: StatusIcon }) => <button key={id} type="button" aria-pressed={status === id} data-status={id}
@@ -136,7 +136,14 @@ function PremiumCatalog({ search, resetSearch, ...props }: Props & { search: str
           <StatusIcon size={19} aria-hidden="true" /><span><UiText text={label} /></span><b>{matchingRows.filter(row => matchesStatus(row, id)).length}</b>
         </button>)}
       </div>
-      <details className="tl-filter">
+      {props.contentFilters ? <CatalogFilterMenu activeCount={(props.contentFilterCount ?? 0) + Number(savedOnly) + Number(sort !== 'catalog')} resultCount={visible.length}
+        onReset={() => { setStatus('all'); setCambridgeBook(0); setSavedOnly(false); setSort('catalog'); props.onSearchChange(''); resetSearch(); props.onResetFilters?.() }}>
+        {props.contentFilters}
+        <div className="catalog-filter-options">
+          <label><UiText text="Sort tests" /><select aria-label={uiCopy('Sort tests')} value={sort} onChange={event => setSort(event.target.value)}><option value="catalog">{uiCopy('Test number')}</option><option value="newest">{uiCopy('Newest')}</option><option value="title">{uiCopy('Title')}</option></select></label>
+          <label className="catalog-filter-checkbox"><input type="checkbox" checked={savedOnly} onChange={event => setSavedOnly(event.target.checked)} /><UiText text="Bookmarked only" /></label>
+        </div>
+      </CatalogFilterMenu> : <details className="tl-filter">
         <summary aria-label={uiCopy('Filter tests')} title={uiCopy('Filter tests')}><SlidersHorizontal size={22} aria-hidden="true" />{(savedOnly || sort !== 'catalog') && <span className="tl-filter-dot" />}</summary>
         <div className="tl-filter-popover">
           {!props.contentFilters && (section === 'writing' || section === 'speaking') && props.filters && props.onFilterChange && <label><UiText text="Practice content" /><select aria-label={uiCopy('Practice content')} value={props.activeFilter} onChange={event => props.onFilterChange?.(event.target.value)}>{props.filters.map(filter => <option key={filter.value} value={filter.value}>{uiCopy(filter.label)}</option>)}</select></label>}
@@ -144,7 +151,7 @@ function PremiumCatalog({ search, resetSearch, ...props }: Props & { search: str
           <label className="tl-checkbox"><input type="checkbox" checked={savedOnly} onChange={event => setSavedOnly(event.target.checked)} /><UiText text="Bookmarked only" /></label>
           <button type="button" onClick={() => { setStatus('all'); setCambridgeBook(0); setSavedOnly(false); setSort('catalog'); props.onSearchChange(''); resetSearch(); props.onResetFilters?.() }}><UiText text="Reset filters" /></button>
         </div>
-      </details>
+      </details>}
     </div>
     {status === 'cambridge' && <CambridgeBookFilter rows={matchingRows} selectedBook={cambridgeBook} onSelect={setCambridgeBook} />}
     {headerExtra && <div className="tl-access-note">{headerExtra}</div>}

@@ -4,7 +4,7 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import ListeningInterface from '../../src/components/IELTSReadingInterface'
 import { MemoryRouter } from 'react-router-dom'
-import { listeningFullTest3 } from '../../src/data/listeningFullTest3'
+import { archivedListeningFullTest3 as listeningFullTest3 } from '../../src/data/listeningFullTest1'
 import { mockListeningTests } from '../../src/data/listeningPassages'
 import { evaluateReadingAnswers } from '../../src/utils/ieltsUtils'
 import type { TestResult } from '../../src/types/ieltsTypes'
@@ -27,9 +27,13 @@ async function part3() {
 async function selectText() {
   const area = container.querySelector('[data-reading-markable="1"]')!
   const range = document.createRange()
-  const paragraph = [...area.querySelectorAll('p')].find(element => !element.closest('[data-annotation-ignore], .listening-studio') && element.textContent?.trim())
-  assert.ok(paragraph, 'Select question text outside the audio player')
-  range.selectNodeContents(paragraph)
+  const walker = document.createTreeWalker(area, window.NodeFilter.SHOW_TEXT)
+  let text: Node | null = null
+  while ((text = walker.nextNode())) {
+    if ((text.textContent?.trim().length ?? 0) > 12 && !text.parentElement?.closest('[data-annotation-ignore], .listening-studio, button, input, select')) break
+  }
+  assert.ok(text, 'Select question text outside the audio player')
+  range.selectNodeContents(text)
   const selection = window.getSelection()!
   selection.removeAllRanges(); selection.addRange(range)
   await act(async () => document.dispatchEvent(new window.Event('selectionchange')))
@@ -50,6 +54,8 @@ export async function run() {
   await i18n.changeLanguage('en')
   useAuthStore.setState({ user: null, accessToken: null })
   const personalStorage = accountStorageFor('guest')
+  const roots: ReturnType<typeof createRoot>[] = []
+  const createTestRoot = () => { const root = createRoot(container); roots.push(root); return root }
   const timeout = globalThis.setTimeout
   // Skip the launch animation, while preserving real audio completion deadlines.
   globalThis.setTimeout = ((fn: (...args: unknown[]) => void, ms?: number, ...args: unknown[]) => timeout(fn, ms === 2200 ? 0 : ms, ...args)) as typeof setTimeout
@@ -69,7 +75,7 @@ export async function run() {
             testMode: 'practice', selectedParts: [0], partsSelectionVersion: 2,
           }))
         }
-        const root = createRoot(container)
+        const root = createTestRoot()
         await act(async () => root.render(<IELTSReadingInterface test={test} launchPreset={savedPractice ? undefined : { mode }} onComplete={() => {}} onExit={() => {}} />))
         if (savedPractice) {
           const launch = [...container.querySelectorAll('button')].find(el => el.textContent?.trim() === 'Launch Final Simulation')
@@ -113,7 +119,7 @@ export async function run() {
     console.log('PASS: all 30 Listening tests hide Ask AI, pause and seek in Simulation, including launches after saved Practice; Practice retains AI, pause and +/-5s; external seeking and speed changes are blocked only in Simulation')
 
     localStorage.clear()
-    const root = createRoot(container)
+    const root = createTestRoot()
     await act(async () => root.render(<IELTSReadingInterface test={listeningFullTest3} launchPreset={{ mode: 'practice' }} onComplete={() => {}} onExit={() => {}} />))
     await delay(); await click('Play'); await part3(); map()
     for (const [number, letter] of [[27, 'b'], [28, 'a'], [29, 'e'], [30, 'g']] as const) {
@@ -129,7 +135,7 @@ export async function run() {
     assert.equal(evaluateReadingAnswers(listeningFullTest3.sections, saved).summary.correctAnswers, 4)
     await act(async () => root.unmount())
 
-    const source = JSON.parse(readFileSync('scripts/fixtures/listening-audit-source-keys.json', 'utf8'))['3'].answers as string[]
+    const source = JSON.parse(readFileSync('scripts/fixtures/listening-audit-source-keys.json', 'utf8'))['1'].answers as string[]
     const perfect = Object.fromEntries(source.map((answer, i) => [`lt3-q${i + 1}`, answer]))
     assert.equal(evaluateReadingAnswers(listeningFullTest3.sections, perfect).summary.correctAnswers, 40)
     const result = { testId: listeningFullTest3.id, answers: saved, correctAnswers: 4, totalQuestions: 40, score: 2, date: new Date().toISOString(), timeSpent: 100 } as TestResult
@@ -138,7 +144,7 @@ export async function run() {
       { kind: 'image', src: 'https://ivygoo.com/images/ielts-listening/test3-old-water-mill.svg?v=old', caption: 'Old water-mill' },
       { kind: 'grid', columns: ['A', 'B', 'C', 'D', 'E', 'F', 'G'], rows: [27, 28, 29, 30].map(blank => ({ blank, label: `Location ${blank}` })) },
     ]
-    const review = createRoot(container)
+    const review = createTestRoot()
     await act(async () => review.render(<IELTSReadingInterface test={legacy} reviewPayload={{ result: JSON.parse(JSON.stringify(result)), showCorrectAnswers: true }} onComplete={() => assert.fail('Review submitted')} onExit={() => {}} />))
     await part3(); map()
     for (const number of [27, 28, 29, 30]) {
@@ -149,6 +155,7 @@ export async function run() {
     await act(async () => review.unmount())
     console.log('PASS: original Full Test 3 plan, four unique letter fields, persistence, unchanged 40/40 key and legacy saved Analyze')
   } finally {
+    await act(async () => { for (const root of roots) root.unmount() })
     globalThis.setTimeout = timeout
   }
 }

@@ -1,3 +1,4 @@
+import IeltsReadyOverlay from '@/components/ielts/IeltsReadyOverlay'
 import { useCopy } from '@/i18n/interface'
 import AttemptEntryBoundary from '@/components/tests/AttemptEntryBoundary'
 import { testReturnPath } from '@/utils/testNavigation'
@@ -51,7 +52,6 @@ import { examinerQuestionDelivery } from '@/lib/examinerConversation'
 import { useAuthStore, type AuthState } from '@/store/authStore'
 import { useSpeakingStore } from '@/store/speakingStore'
 import { useBadgeStore } from '@/store/badgeStore'
-import TestLaunchOverlay from '@/components/common/TestLaunchOverlay'
 import { fullMockAfterSection, fullMockLaunchState, getFullMockPendingSection, getFullMockSectionRedirect, saveFullMockSectionResult } from '@/utils/ieltsMockCatalog'
 import { saveSpeakingSession } from '@/lib/speakingApi'
 import { learningCenterApi } from '@/features/learningCenter/api'
@@ -147,17 +147,6 @@ function SpeakingTestContent() {
     return null
   }, [id])
 
-  // Brief "your test will begin shortly" loader when entering a Speaking test.
-  const [booting, setBooting] = useState(!mockContext?.id)
-  useEffect(() => {
-    if (!mode || mockContext?.id) {
-      setBooting(false)
-      return
-    }
-    const t = setTimeout(() => setBooting(false), 1900)
-    return () => clearTimeout(t)
-  }, [mode, mockContext?.id])
-
   const mockRedirect = mockContext?.id ? getFullMockSectionRedirect(mockContext.id, 'speaking', location.pathname) : null
   if (mockRedirect && mockContext) {
     const pending = getFullMockPendingSection(mockContext.id)
@@ -178,7 +167,6 @@ function SpeakingTestContent() {
     content = (
       <FullMockRunner
         mock={mode.mock}
-        landingReady={!booting}
         inFullMock={Boolean(mockContext?.id)}
         onExit={exitTest}
         onViewSavedResults={mockContext?.id ? () => navigate(`/mock/ielts/${mockContext.id}?results=saved`, { state: { from: mockFrom, savedResults: true } }) : undefined}
@@ -277,16 +265,7 @@ function SpeakingTestContent() {
     )
   }
 
-  return (
-    <>
-      <AnimatePresence>
-        {booting && mode ? (
-          <TestLaunchOverlay title={uiCopy("Your test will begin shortly")} subtitle="Preparing your Speaking test" />
-        ) : null}
-      </AnimatePresence>
-      {content}
-    </>
-  )
+  return <>{content}</>
 }
 
 // ── Day runner (one Part with N questions; AI analysis per question) ────────
@@ -297,7 +276,7 @@ function DayRunner({ day, onExit, onComplete }: { day: SpeakingDayEntry; onExit:
   const owner = useAuthStore(state => state.user?.id ?? 'guest')
   const sessionKey = `profai:speaking:day:${day.id}`
   const [saved] = useState(() => {
-    try { return JSON.parse(accountStorageFor(owner).getItem(sessionKey) ?? 'null') as { index: number; answers: AnswerState[]; drafts: string[]; typingMode: boolean; prepLeft: number; speakLeft: number; finished: boolean; day?: SpeakingDayEntry; audioKey?: string; evaluation?: SpeakingEvaluation } | null } catch { return null }
+    try { return JSON.parse(accountStorageFor(owner).getItem(sessionKey) ?? 'null') as { index: number; answers: AnswerState[]; drafts: string[]; typingMode: boolean; prepLeft: number; speakLeft: number; finished: boolean; attemptStarted?: boolean; day?: SpeakingDayEntry; audioKey?: string; evaluation?: SpeakingEvaluation } | null } catch { return null }
   })
   const audioKey = useRef(saved?.audioKey ?? `${sessionKey}:${Date.now()}`).current
   const items = useMemo(() => questionsForDay(saved?.day ?? day), [saved, day])
@@ -310,10 +289,11 @@ function DayRunner({ day, onExit, onComplete }: { day: SpeakingDayEntry; onExit:
   const [prepLeft, setPrepLeft] = useState(saved?.prepLeft ?? 0)
   const [speakLeft, setSpeakLeft] = useState(saved?.speakLeft ?? 0)
   const [finished, setFinished] = useState(saved?.finished ?? false)
+  const [attemptStarted, setAttemptStarted] = useState(Boolean(saved && saved.attemptStarted !== false))
   const [evaluation, setEvaluation] = useState<SpeakingEvaluation | null>(saved?.evaluation ?? null)
   const [evaluating, setEvaluating] = useState(false)
-  useActiveTest(!finished)
-  useIeltsAttemptResume(!finished, sessionKey, day.title)
+  useActiveTest(!finished && attemptStarted)
+  useIeltsAttemptResume(!finished && attemptStarted, sessionKey, day.title)
 
   const audioRecorderRef = useRef<AnswerRecording | null>(null)
   const audioBlobsRef = useRef(new Map<number, Blob>())
@@ -334,9 +314,9 @@ function DayRunner({ day, onExit, onComplete }: { day: SpeakingDayEntry; onExit:
   }, [recognition.finalTranscript, recognition.interimTranscript])
 
   useLayoutEffect(() => {
-    const data = { day: saved?.day ?? day, audioKey, index, answers: answers.map(answer => ({ ...answer, audioUrl: null, loading: false })), drafts, typingMode, prepLeft, speakLeft, finished, evaluation }
+    const data = { day: saved?.day ?? day, audioKey, index, answers: answers.map(answer => ({ ...answer, audioUrl: null, loading: false })), drafts, typingMode, prepLeft, speakLeft, finished, attemptStarted, evaluation }
     try { accountStorageFor(owner).setItem(sessionKey, JSON.stringify(data)) } catch { /* In-memory answers remain usable. */ }
-  }, [index, answers, drafts, typingMode, prepLeft, speakLeft, finished, evaluation, owner, sessionKey])
+  }, [index, answers, drafts, typingMode, prepLeft, speakLeft, finished, attemptStarted, evaluation, owner, sessionKey])
 
   useEffect(() => {
     let cancelled = false
@@ -359,10 +339,10 @@ function DayRunner({ day, onExit, onComplete }: { day: SpeakingDayEntry; onExit:
     setSpeakLeft(120)
   }, [isPart2])
   useEffect(() => {
-    if (!isPart2 || prepLeft <= 0) return
+    if (!attemptStarted || !isPart2 || prepLeft <= 0) return
     const id = window.setInterval(() => setPrepLeft((v) => Math.max(0, v - 1)), 1000)
     return () => window.clearInterval(id)
-  }, [isPart2, prepLeft])
+  }, [attemptStarted, isPart2, prepLeft])
   useEffect(() => {
     if (!isPart2 || !recording || speakLeft <= 0) return
     const id = window.setInterval(() => setSpeakLeft((v) => Math.max(0, v - 1)), 1000)
@@ -553,6 +533,7 @@ function DayRunner({ day, onExit, onComplete }: { day: SpeakingDayEntry; onExit:
 
   return (
     <div className="ielts-speaking-workspace mx-auto max-w-5xl px-4 py-6 sm:px-6">
+      {!attemptStarted && <IeltsReadyOverlay module="Speaking" title={day.title} practice onStart={() => setAttemptStarted(true)} onExit={onExit} />}
       <header className="speaking-exam-header mb-4">
         <button onClick={onExit} disabled={recording || stoppingRecording} className="speaking-icon-button disabled:opacity-50" aria-label={uiCopy("Back to roadmap")}><ArrowLeft className="h-5 w-5" /></button>
         <div className="min-w-0 flex-1"><p className="speaking-eyebrow"><UiText text={"IELTS Speaking · Part"} /> {day.part}</p><h1 className="truncate text-lg font-black text-slate-900">{day.title}</h1><p className="text-xs text-slate-500">{day.subtitle}</p></div>

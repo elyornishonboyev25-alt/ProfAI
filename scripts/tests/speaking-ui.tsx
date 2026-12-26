@@ -261,7 +261,9 @@ export async function run() {
   } }} modeLabel="Speaking Mock 1" onExit={() => {}} onSaved={(result, transcript) => { saved = { result, transcript } }} /></StrictMode>))
   try {
     blockPlayback = true
-    await until(() => button('Play examiner'), 'Full mock automatically connects microphone and begins examiner audio')
+    assert.ok(container.querySelector('[data-ielts-ready="Speaking"]'), 'Full mock waits for an explicit Start gesture')
+    await click('Start')
+    await until(() => button('Play examiner'), 'Start connects the microphone and begins examiner audio')
     assert.equal(button('Begin speaking test'), undefined, 'No second start gate after full mock instructions')
     assert.ok(button('Play examiner'), 'Autoplay block has a user gesture recovery')
     assert.equal(recorderStarts, 1, 'Only the earlier helper test recorded, never the unheard examiner question')
@@ -334,7 +336,7 @@ export async function run() {
   requestedVoices = []
   const femaleRoot = createRoot(container)
   await act(async () => femaleRoot.render(<ExaminerSession config={{ mode: 'part1' }} modeLabel="Speaking Mock 2" onExit={() => {}} onSaved={() => {}} />))
-  await click('Begin speaking test')
+  await click('Start')
   assert.deepEqual(requestedVoices, ['marin'])
   assert.match(container.textContent!, /Maya/)
   await act(async () => femaleRoot.unmount())
@@ -346,7 +348,7 @@ export async function run() {
   await act(async () => resumeRoot.render(<StrictMode><ExaminerSession config={{ mode: 'part1' }} modeLabel="Speaking Mock 2" onExit={() => {}} onSaved={() => {}} /></StrictMode>))
   try {
     assert.ok(button('Resume speaking test'), 'Interrupted Speaking presents the saved session')
-    await click('Resume speaking test')
+    await click('Start')
     const resumed = JSON.parse(accountStorageFor('guest').getItem(resumeKey)!)
     assert.deepEqual(resumed.stages, savedSession.stages, 'Resume must not generate a different question sequence')
     assert.deepEqual(resumed.history, savedSession.history)
@@ -365,7 +367,7 @@ export async function run() {
     try {
       const before = recorderStarts
       const spokenBefore = utterances.length
-      await click('Begin speaking test')
+      await click('Start')
       await wait(40)
       assert.match(container.textContent!, new RegExp(name))
       assert.ok(button('Play examiner'), 'An unavailable AI voice leaves a retry action')
@@ -447,7 +449,7 @@ export async function run() {
     const desktopRoot = createRoot(container)
     await act(async () => desktopRoot.render(<ExaminerSession config={{ mode: 'part1' }} modeLabel="Speaking Mock 1" onExit={() => {}} onSaved={() => {}} />))
     try {
-      await click('Begin speaking test')
+      await click('Start')
       await endAudio() // greeting
       await endAudio() // first part instructions
       await endAudio() // first question
@@ -495,7 +497,7 @@ export async function run() {
     } }} modeLabel={mock.title} onExit={() => {}} onSaved={(result, transcript) => { saved = { result, transcript } }} /></StrictMode>))
     try {
       if (mock.index === 30) evaluationPayload = {}
-      await click('Begin speaking test')
+      await click('Start')
       for (let step = 0; step < 80 && !saved; step++) {
         if (button('Retry AI feedback')) {
           const before = recorderStarts

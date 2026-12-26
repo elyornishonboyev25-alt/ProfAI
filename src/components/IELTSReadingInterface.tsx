@@ -47,6 +47,8 @@ import IELTSPracticeSetup from './ielts/IELTSPracticeSetup'
 import ListeningTranscriptPane from './ielts/ListeningTranscriptPane'
 import ListeningPartDownloads from './ielts/ListeningPartDownloads'
 import ListeningWaveformPlayer from './ielts/ListeningWaveformPlayer'
+import IeltsReadyOverlay from './ielts/IeltsReadyOverlay'
+import '@/styles/listening-exam-typography.css'
 import { useListeningPlaybackControls } from '@/hooks/useListeningPlaybackControls'
 import SourceQuestionLayout, { sanitizeSourcePaper } from './ielts/SourceQuestionLayout'
 import Timer from './Timer'
@@ -268,6 +270,8 @@ export default function IELTSReadingInterface({
   const [answers, setAnswers, answersCheckpoint] = useCheckpointState<Record<string, string | number | string[]>>({})
   const [timeRemaining, setTimeRemaining] = useState(test.duration * 60)
   const [isTestActive, setIsTestActive] = useState(isReviewMode)
+  const [attemptStarted, setAttemptStarted] = useState(isReviewMode)
+  const attemptStartedRef = useRef(isReviewMode)
   const [showModeModal, setShowModeModal] = useState(false)
   const [testMode, setTestMode] = useState<'practice' | 'simulation'>('simulation')
   const [selectedParts, setSelectedParts] = useState<number[]>(() => sanitizeSelectedParts(undefined, test.sections.length))
@@ -333,7 +337,6 @@ export default function IELTSReadingInterface({
   const readActiveSeconds = () => submissionSecondsRef.current ?? Math.max(0, activeSecondsRef.current + (activeSegmentRef.current === null ? 0 : (Date.now() - activeSegmentRef.current) / 1000))
   const deadlineRef = useRef<number | null>(null)
   const launchPresetAppliedRef = useRef(false)
-  const autoListeningStartRef = useRef(false)
   const contrastClass =
     contrastMode === 'high'
       ? 'reading-contrast-high'
@@ -346,7 +349,7 @@ export default function IELTSReadingInterface({
   // --- Session Persistence ---
   const personalStorage = accountStorageFor(badgeUserId ?? 'guest')
   const sessionKey = `ielts_test_session_${test.id}${fullMockId ? `:mock:${fullMockId}` : ''}`
-  useIeltsAttemptResume(isTestActive && !isReviewMode, sessionKey, test.title)
+  useIeltsAttemptResume(isTestActive && attemptStarted && !isReviewMode, sessionKey, test.title)
   const focusedPart = !fullMockId && typeof launchPreset?.partIndex === 'number'
     ? clamp(Math.round(launchPreset.partIndex), 1, test.sections.length) - 1 : null
   const examDurationMinutes = (simulationPart ?? focusedPart) !== null && !isListening ? launchPreset?.durationMinutes ?? 20 : test.duration
@@ -424,7 +427,10 @@ export default function IELTSReadingInterface({
         setCurrentSectionIndex(data.currentSectionIndex ?? 0)
         setAnswers(data.answers ?? {})
         const savedTime = typeof data.timeRemaining === 'number' ? data.timeRemaining : test.duration * 60
-        deadlineRef.current = isListening || savedTime === -1 ? null
+        const started = data.attemptStarted !== false && data.isTestActive === true
+        attemptStartedRef.current = started
+        setAttemptStarted(started)
+        deadlineRef.current = !started || isListening || savedTime === -1 ? null
           : typeof data.deadline === 'number' ? data.deadline : (data.timestamp ?? Date.now()) + savedTime * 1000
         setTimeRemaining(deadlineRef.current === null ? savedTime : Math.max(0, Math.ceil((deadlineRef.current - Date.now()) / 1000)))
         const active = data.isTestActive === true
@@ -483,7 +489,7 @@ export default function IELTSReadingInterface({
 
   useEffect(() => () => { if (ownsFullscreen.current) void exitFullscreen() }, [exitFullscreen])
 
-  useActiveTest(isTestActive && !isReviewMode)
+  useActiveTest(isTestActive && attemptStarted && !isReviewMode)
 
   // The paper is immutable during an attempt; serialize it once, not on each keypress/audio tick.
   useLayoutEffect(() => {
@@ -494,14 +500,14 @@ export default function IELTSReadingInterface({
   const latestSessionRef = useRef<(() => void) | null>(null)
   const sessionSaveTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
   useEffect(() => {
-    if (!isTestActive || isReviewMode) return
+    if (!isTestActive || !attemptStarted || isReviewMode || (isListening && !audioStarted && !audioDone)) return
     const pause = () => { activeSecondsRef.current = readActiveSeconds(); activeSegmentRef.current = null }
     const update = () => { if (document.hidden) pause(); else if (activeSegmentRef.current === null) activeSegmentRef.current = Date.now() }
     update()
     document.addEventListener('visibilitychange', update)
     window.addEventListener('pagehide', pause)
     return () => { pause(); document.removeEventListener('visibilitychange', update); window.removeEventListener('pagehide', pause) }
-  }, [isTestActive, isReviewMode, sessionKey])
+  }, [isTestActive, attemptStarted, isReviewMode, isListening, audioStarted, audioDone, sessionKey])
   const flushSession = useCallback(() => {
     if (sessionSaveTimerRef.current) clearTimeout(sessionSaveTimerRef.current)
     sessionSaveTimerRef.current = null
@@ -537,6 +543,7 @@ export default function IELTSReadingInterface({
       answers,
       timeRemaining,
       isTestActive,
+      attemptStarted,
       testMode,
       selectedParts,
       customTime,
@@ -563,6 +570,7 @@ export default function IELTSReadingInterface({
     answers,
     timeRemaining,
     isTestActive,
+    attemptStarted,
     testMode,
     selectedParts,
     customTime,
@@ -710,27 +718,36 @@ export default function IELTSReadingInterface({
     }
   }, [])
 
-  const startListeningAudio = () => {
-    shouldPlayRef.current = true
-    setAudioStarted(true)
-    setAudioDone(false)
-    setAudioFinishedAt(null)
-    setAudioError(null)
-    const audio = audioRef.current
-    if (audio) {
-      if (!isReviewMode && testMode === 'simulation') audio.playbackRate = 1
-      audio.play().then(() => setIsAudioPlaying(true)).catch(() => {
-        setIsAudioPlaying(false)
-        setAudioError('Audio could not start. Please check your connection and try again.')
-      })
-    }
+  const beginAttempt = () => {
+    if (attemptStartedRef.current) return
+    attemptStartedRef.current = true
+    setAttemptStarted(true)
+    startedAtRef.current = Date.now()
+    activeSecondsRef.current = 0
+    activeSegmentRef.current = Date.now()
+    deadlineRef.current = isListening || timeRemaining === -1 ? null : Date.now() + timeRemaining * 1000
   }
 
-  useEffect(() => {
-    if (!fullMockId || !isListening || isReviewMode || !isTestActive || !autoListeningStartRef.current) return
-    autoListeningStartRef.current = false
-    startListeningAudio()
-  }, [fullMockId, isListening, isReviewMode, isTestActive])
+  const startListeningAudio = async () => {
+    const audio = audioRef.current
+    if (!audio) throw new Error('Audio is not ready')
+    shouldPlayRef.current = true
+    setAudioError(null)
+    try {
+      if (audio.error) audio.load()
+      if (!isReviewMode && testMode === 'simulation') audio.playbackRate = 1
+      await audio.play()
+      beginAttempt()
+      setAudioStarted(true)
+      setAudioDone(false)
+      setAudioFinishedAt(null)
+      setIsAudioPlaying(true)
+    } catch {
+      shouldPlayRef.current = false
+      setIsAudioPlaying(false)
+      setAudioError('Audio could not start. Please check your connection and try again.')
+    }
+  }
 
   const playControllableAudio = (audio: HTMLAudioElement) => {
     shouldPlayRef.current = true
@@ -837,6 +854,7 @@ export default function IELTSReadingInterface({
   }
 
   const handleListeningAudioEnded = () => {
+    if (!isReviewMode && (!audioStarted || audioError)) return
     if (playbackControls.restartLoop()) return
     if (isReviewMode) {
       shouldPlayRef.current = false
@@ -1646,13 +1664,13 @@ export default function IELTSReadingInterface({
     setLastActiveQuestionIndex(0)
     setShowModeModal(false)
 
-    autoListeningStartRef.current = Boolean(fullMockId && isListening)
     const activate = () => {
-      startedAtRef.current = Date.now()
+      attemptStartedRef.current = false
+      setAttemptStarted(false)
+      startedAtRef.current = null
       activeSecondsRef.current = 0
-      activeSegmentRef.current = Date.now()
-      const duration = effectiveMode === 'practice' ? effectiveCustomTime : examDurationMinutes
-      deadlineRef.current = isListening || duration === -1 ? null : Date.now() + duration * 60_000
+      activeSegmentRef.current = null
+      deadlineRef.current = null
       setIsTestActive(true)
     }
     activate()
@@ -4085,7 +4103,7 @@ export default function IELTSReadingInterface({
 
           {/* Questions (single column) — highlight/note enabled like the Reading panel */}
           <div
-            className="space-y-6 pb-28"
+            className="listening-exam-paper space-y-6 pb-28"
             data-reading-markable="1"
         key={currentSection.id}
             onClick={handleMarkPaneClick}
@@ -6540,7 +6558,7 @@ export default function IELTSReadingInterface({
                     timeLeft={timeRemaining}
                     setTimeLeft={setTimeRemaining}
                     onTimeUp={handleTimeUp}
-                    isActive={isTestActive}
+                    isActive={isTestActive && attemptStarted}
                     variant="readingCompact"
                     syncIntervalSeconds={5}
                     deadline={deadlineRef.current}
@@ -6668,42 +6686,13 @@ export default function IELTSReadingInterface({
         />
       ) : null}
 
-      {/* LISTENING PLAY OVERLAY */}
-      <AnimatePresence>
-        {isListening && isTestActive && !audioStarted && !isReviewMode ? (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            className="fixed inset-0 z-[95] flex items-center justify-center bg-slate-900/55 px-4 backdrop-blur-[1px]"
-          >
-            <motion.div
-              initial={{ scale: 0.94, y: 10 }}
-              animate={{ scale: 1, y: 0 }}
-              exit={{ scale: 0.94, y: 10 }}
-              className="w-full max-w-md rounded-2xl bg-white p-8 text-center shadow-2xl"
-            >
-              <div className="mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-slate-900 text-white">
-                <SpeakerWaveIcon className="h-10 w-10" />
-              </div>
-              <p className="mt-5 text-[15px] leading-relaxed text-slate-700">
-                {testMode === 'practice'
-                  ? <UiText text={"You will be listening to an audio clip during this practice test. You can pause it or skip 10 seconds backward or forward while answering."} />
-                  : <UiText text={"You will be listening to an audio clip during this test. You will not be permitted to pause or rewind the audio while answering the questions."} />}
-              </p>
-              <p className="mt-4 text-[15px] font-semibold text-slate-900"><UiText text={"To continue, click Play."} /></p>
-              <button
-                type="button"
-                onClick={startListeningAudio}
-                className="mt-5 inline-flex items-center gap-2 rounded-xl bg-slate-900 px-6 py-3 text-base font-bold text-white shadow-lg transition hover:bg-slate-800"
-              >
-                <PlayIcon className="h-5 w-5" />
-                <UiText text={"Play"} />
-              </button>
-            </motion.div>
-          </motion.div>
-        ) : null}
-      </AnimatePresence>
+      {isTestActive && !isReviewMode && (isListening ? !audioStarted : !attemptStarted) && <IeltsReadyOverlay
+        module={isListening ? 'Listening' : 'Reading'} title={test.title}
+        practice={testMode === 'practice' && !fullMockId} onExit={onExit}
+        timed={timeRemaining !== -1}
+        error={isListening ? audioError : undefined}
+        onStart={isListening ? startListeningAudio : beginAttempt}
+      />}
 
       {/* REVIEW MODAL */}
       <AnimatePresence>

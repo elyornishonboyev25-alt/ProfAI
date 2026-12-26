@@ -20,7 +20,7 @@ import { saveWritingAnalysis } from '@/utils/writingAnalysisStorage'
 import { useAuthStore, type AuthState } from '@/store/authStore'
 import { useFeatureTrial } from '@/hooks/useFeatureTrial'
 import type { WritingTask, LineChartData, ChartSeries } from '@/data/writingTestData'
-import TestLaunchOverlay from '@/components/common/TestLaunchOverlay'
+import IeltsReadyOverlay from '@/components/ielts/IeltsReadyOverlay'
 import WritingTaskDiagram from '@/components/writing/WritingTaskDiagram'
 import WritingDataVisual from '@/components/writing/WritingDataVisual'
 import WritingTaskImage from '@/components/writing/WritingTaskImage'
@@ -203,8 +203,7 @@ export default function IELTSWritingTestInterface({
   const [evalError, setEvalError] = useState<string | null>(null)
   const autoStartHandled = useRef(false)
   const textareaRef = useRef<HTMLTextAreaElement>(null)
-  const [isLaunching, setIsLaunching] = useState(false)
-  const launchTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
+  const [awaitingStart, setAwaitingStart] = useState(false)
   const submittingRef = useRef(false)
   const autoSubmittedRef = useRef(false)
   const deadlineRef = useRef<number | null>(null)
@@ -214,8 +213,8 @@ export default function IELTSWritingTestInterface({
   const draftKey = `profai:writing:draft:${user?.id ?? 'guest'}:${task.id}`
   const sessionKey = `${draftKey}:session`
   const submittedTimeRemaining = phase === 'submitted' ? timeRemaining : undefined
-  useIeltsAttemptResume(phase === 'writing' || evaluating, sessionKey, task.title)
-  useActiveTest(phase === 'writing' || (evaluating && !submissionProgress.saved))
+  useIeltsAttemptResume((phase === 'writing' && !awaitingStart) || evaluating, sessionKey, task.title)
+  useActiveTest((phase === 'writing' && !awaitingStart) || (evaluating && !submissionProgress.saved))
   const updateUserProgress = useAuthStore((state: AuthState) => state.updateUserProgress)
   const writingTrial = useFeatureTrial('writing')
   const [showWritingGate, setShowWritingGate] = useState(false)
@@ -231,14 +230,16 @@ export default function IELTSWritingTestInterface({
     try {
       const session = accountStorageFor(user?.id ?? 'guest').getItem(sessionKey)
       if (session) {
-        const parsed = JSON.parse(session) as { phase?: string; evaluation?: WritingEvaluation | null; timeRemaining?: number; answer?: string; timerEnabled?: boolean; deadline?: number | null; bookmarked?: boolean; activeTaskIndex?: number; bookmarks?: Record<string, boolean> }
+        const parsed = JSON.parse(session) as { phase?: string; evaluation?: WritingEvaluation | null; timeRemaining?: number; answer?: string; timerEnabled?: boolean; deadline?: number | null; awaitingStart?: boolean; bookmarked?: boolean; activeTaskIndex?: number; bookmarks?: Record<string, boolean> }
         if (typeof parsed.answer === 'string') setAnswer(parsed.answer)
         autoStartHandled.current = true
-        const timed = parsed.timerEnabled === true && typeof parsed.deadline === 'number'
-        deadlineRef.current = timed ? parsed.deadline! : null
+        const waiting = parsed.awaitingStart === true
+        setAwaitingStart(waiting)
+        const timed = parsed.timerEnabled === true && (waiting || typeof parsed.deadline === 'number')
+        deadlineRef.current = timed && !waiting ? parsed.deadline! : null
         setTimerEnabled(timed)
-        setTimeRemaining(timed ? Math.max(0, Math.ceil((parsed.deadline! - Date.now()) / 1000)) : effectiveDuration * 60)
-        setIsTimerRunning(timed && parsed.deadline! > Date.now())
+        setTimeRemaining(timed && !waiting ? Math.max(0, Math.ceil((parsed.deadline! - Date.now()) / 1000)) : effectiveDuration * 60)
+        setIsTimerRunning(timed && !waiting && parsed.deadline! > Date.now())
         setBookmarked(parsed.bookmarked === true)
         if (parsed.phase === 'submitted') {
           setAiEvaluation(parsed.evaluation ?? null)
@@ -258,9 +259,9 @@ export default function IELTSWritingTestInterface({
 
   useSessionCheckpoint(useCallback(() => {
     if (phase === 'landing') return
-    try { accountStorageFor(user?.id ?? 'guest').setItem(sessionKey, JSON.stringify({ phase, evaluation: phase === 'submitted' ? evaluationCheckpoint.current : null, timeRemaining: submittedTimeRemaining, answer: answerCheckpoint.current, timerEnabled, deadline: deadlineRef.current, bookmarked })) } catch { /* Keep the current session. */ }
+    try { accountStorageFor(user?.id ?? 'guest').setItem(sessionKey, JSON.stringify({ phase, evaluation: phase === 'submitted' ? evaluationCheckpoint.current : null, timeRemaining: submittedTimeRemaining, answer: answerCheckpoint.current, timerEnabled, deadline: deadlineRef.current, awaitingStart, bookmarked })) } catch { /* Keep the current session. */ }
     accountStorageFor(user?.id ?? 'guest').setItem(draftKey, answerCheckpoint.current)
-  }, [answer, phase, sessionKey, draftKey, timerEnabled, bookmarked, user?.id, aiEvaluation, submittedTimeRemaining]))
+  }, [answer, phase, sessionKey, draftKey, timerEnabled, awaitingStart, bookmarked, user?.id, aiEvaluation, submittedTimeRemaining]))
 
   useEffect(() => {
     if (!isTimerRunning || !timerEnabled) return
@@ -274,32 +275,26 @@ export default function IELTSWritingTestInterface({
     return () => window.clearInterval(interval)
   }, [isTimerRunning, timerEnabled])
 
-  const handleStart = useCallback(
-    (withTimer: boolean) => {
-      // Brief "your test will begin shortly" loader before the writing workspace.
-      setIsLaunching(true)
-      if (launchTimerRef.current) clearTimeout(launchTimerRef.current)
-      launchTimerRef.current = setTimeout(() => {
-        setTimerEnabled(withTimer)
-        setTimeRemaining(effectiveDuration * 60)
-        deadlineRef.current = withTimer ? Date.now() + effectiveDuration * 60_000 : null
-        try { accountStorageFor(user?.id ?? 'guest').setItem(sessionKey, JSON.stringify({ timerEnabled: withTimer, deadline: deadlineRef.current })) } catch { /* In-memory session remains active. */ }
-        autoSubmittedRef.current = false
-        setIsTimerRunning(withTimer)
-        setPhase('writing')
-        setIsLaunching(false)
-        launchTimerRef.current = null
-        setTimeout(() => textareaRef.current?.focus(), 100)
-      }, 2000)
-    },
-    [effectiveDuration, sessionKey],
-  )
+  const handleStart = useCallback((withTimer: boolean) => {
+    setTimerEnabled(withTimer)
+    setTimeRemaining(effectiveDuration * 60)
+    deadlineRef.current = null
+    autoSubmittedRef.current = false
+    setIsTimerRunning(false)
+    setAwaitingStart(true)
+    setPhase('writing')
+  }, [effectiveDuration])
 
-  useEffect(() => () => {
-    if (launchTimerRef.current) clearTimeout(launchTimerRef.current)
-  }, [])
+  useEffect(() => {
+    if (phase === 'writing' && !awaitingStart) textareaRef.current?.focus()
+  }, [phase, awaitingStart])
 
-  // Auto-start when the AI assistant opens a test with specific settings.
+  const beginWriting = () => {
+    deadlineRef.current = timerEnabled ? Date.now() + timeRemaining * 1000 : null
+    setAwaitingStart(false)
+    setIsTimerRunning(timerEnabled)
+  }
+
   useEffect(() => {
     if (autoStartHandled.current || !autoStart) return
     autoStartHandled.current = true
@@ -406,20 +401,16 @@ export default function IELTSWritingTestInterface({
   }, [phase, handleSubmit])
 
   useEffect(() => {
-    if (phase === 'writing' && timerEnabled && timeRemaining === 0 && !autoSubmittedRef.current) {
+    if (phase === 'writing' && !awaitingStart && timerEnabled && timeRemaining === 0 && !autoSubmittedRef.current) {
       autoSubmittedRef.current = true
       void handleSubmit()
     }
-  }, [handleSubmit, phase, timeRemaining, timerEnabled])
+  }, [handleSubmit, phase, timeRemaining, timerEnabled, awaitingStart])
 
   if (phase === 'landing') {
     return (
       <div className="min-h-screen bg-[linear-gradient(160deg,#fff7f7_0%,#fee2e2_52%,#fff_100%)] flex items-center justify-center p-6 relative overflow-hidden">
-        <AnimatePresence>
-          {isLaunching ? (
-            <TestLaunchOverlay title={uiCopy("Your test will begin shortly")} subtitle="Preparing your Writing task" />
-          ) : null}
-        </AnimatePresence>
+
         <div className="pointer-events-none absolute inset-0">
           <div className="absolute -left-32 -top-32 h-96 w-96 rounded-full bg-ivy-200/40 blur-3xl" />
           <div className="absolute -bottom-32 -right-32 h-96 w-96 rounded-full bg-orange-200/30 blur-3xl" />
@@ -565,6 +556,7 @@ export default function IELTSWritingTestInterface({
 
   return (
     <div className="ielts-writing-workspace flex h-dvh min-h-0 flex-col bg-white">
+      {awaitingStart && <IeltsReadyOverlay module="Writing" title={task.title} practice timed={timerEnabled} onStart={beginWriting} onExit={onExit} />}
       <AnimatePresence>
         {showSubmitConfirm && (
           <div className="fixed inset-0 z-[200] flex items-center justify-center p-4">

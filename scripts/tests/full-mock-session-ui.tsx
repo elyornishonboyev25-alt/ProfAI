@@ -65,8 +65,8 @@ export async function run() {
         const mockId = strict ? 'full-mock-30' : 'full-mock-15'
         const key = `ielts_test_session_${test.id}:mock:${mockId}`
         await mount(test, mockId, strict)
-        assert.ok(element.querySelector('[aria-label="Listening audio player"]')?.textContent?.includes('Playing'), 'Fresh full mock starts its recording without a second Play step')
-        assert.equal(element.textContent?.includes('To continue, click Play.'), false)
+        assert.ok(element.querySelector('[data-ielts-ready="Listening"]'), 'Fresh full mocks wait for the learner to press Play')
+        await click('Play')
         await enterAnswer()
         if (playlist) {
           await act(async () => element.querySelector('audio')!.dispatchEvent(new window.Event('ended')))
@@ -99,6 +99,7 @@ export async function run() {
       localStorage.clear()
       const key = `ielts_test_session_${fullReadingTest.id}:mock:full-mock-1`
       await mount(fullReadingTest, 'full-mock-1', strict)
+      await click('Start')
       await enterAnswer()
       await unmount()
       const saved = JSON.parse(storage.getItem(key)!)
@@ -117,7 +118,8 @@ export async function run() {
     localStorage.clear()
     results.length = 0
     await mount(listeningFullTest15, 'full-mock-15')
-    assert.equal(element.textContent?.includes('To continue, click Play.'), false)
+    assert.ok(element.querySelector('[data-ielts-ready="Listening"]'))
+    await click('Play')
     await enterAnswer()
     captureGrace = true
     await act(async () => element.querySelector('audio')!.dispatchEvent(new window.Event('ended')))

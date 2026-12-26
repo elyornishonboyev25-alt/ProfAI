@@ -1,0 +1,13 @@
+/* The question paper has a stronger exam type hierarchy in Practice, Exam and Analyze. */
+.reading-shell .listening-exam-paper {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 17px; font-weight: 500; line-height: 1.75;
+}
+.reading-shell .listening-exam-paper .ielts-source-paper { font-size: inherit; font-weight: 500; }
+.reading-shell .listening-exam-paper :is(.source-line, .mc-opts label, .q-instructions, td, section > p) { font-weight: 500; }
+.reading-shell .listening-exam-paper :is(.qtext, .prompt, .mc-question, [id^="question-card-"]) { font-weight: 600; }
+.reading-shell .listening-exam-paper :is(h3, h4, .section-title, .cambridge-context-title, .q-instructions > b:first-child) { font-weight: 750; }
+.reading-shell .listening-exam-paper :is(strong, b, th) { font-weight: 750; }
+.reading-shell .listening-exam-paper :is(input, select, textarea) { font-weight: 600; }
+.reading-shell .listening-exam-paper .mc-opts label :is(span, p) { font-weight: inherit; }
+@media (max-width: 540px) { .reading-shell .listening-exam-paper { font-size: 16px; } }

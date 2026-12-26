@@ -1,3 +1,4 @@
+import IeltsReadyOverlay from '@/components/ielts/IeltsReadyOverlay'
 import { useCheckpointState } from '@/hooks/useCheckpointState'
 import { useSessionCheckpoint } from '@/hooks/useSessionCheckpoint'
 import { useCopy } from '@/i18n/interface'
@@ -35,7 +36,6 @@ import { AnswerRecording, canRecordAudio, canRecognizeWhileRecording, createAudi
 import { getIeltsSpeakingFullMockCatalog } from '@/utils/ieltsSpeakingCatalog'
 import MicVisualizer from './MicVisualizer'
 import SpeakingResult from './SpeakingResult'
-import SpeakingConnectionGate from './SpeakingConnectionGate'
 import { examinerQuestionDelivery } from '@/lib/examinerConversation'
 import { needsEnglishReminder } from '@/lib/speakingLanguage'
 
@@ -336,7 +336,6 @@ export default function ExaminerSession({
   const microphoneInterruptedRef = useRef(false)
   const beginPendingRef = useRef(false)
   const microphoneConnectionRef = useRef<AbortController | null>(null)
-  const autoStartRequestedRef = useRef(false)
   const savedEvaluationRef = useRef(Boolean(completedEvaluation))
   const restoredCompletionRef = useRef(false)
   const disposedRef = useRef(false)
@@ -694,16 +693,6 @@ export default function ExaminerSession({
     })
   }, [config, advance, speakExaminer, attachMicrophone, examiner, saved, owner, audioKey, runEvaluation])
 
-  useEffect(() => {
-    if (!autoStart || autoStartRequestedRef.current) return
-    // Defer until after mount so StrictMode can cancel its trial mount cleanly.
-    const timer = window.setTimeout(() => {
-      autoStartRequestedRef.current = true
-      void beginSession()
-    }, 0)
-    return () => window.clearTimeout(timer)
-  }, [autoStart, beginSession])
-
   const submitAnswer = useCallback(
     (text: string, durationSec: number) => {
       pushTurn('candidate', text.trim(), durationSec)
@@ -1016,14 +1005,9 @@ export default function ExaminerSession({
 
   // ── Render: pre-start gate ───────────────────────────────────────────────
   if (!started) {
-    if (autoStart) return (
-      <SpeakingConnectionGate starting={starting} error={answerError}
-        onRetry={() => void beginSession()}
-        onCancel={() => microphoneConnectionRef.current?.abort()}
-        onExit={onExit} onViewResults={onViewSavedResults} />
-    )
     return (
       <div className="speaking-exam speaking-exam-v2 mx-auto max-w-6xl px-4 py-6 sm:px-6">
+        <IeltsReadyOverlay module="Speaking" title={modeLabel} practice={!autoStart} onStart={beginSession} onExit={onExit} error={answerError} pending={starting} onCancel={() => microphoneConnectionRef.current?.abort()} onViewResults={onViewSavedResults} />
         <header className="speaking-session-header mb-5">
           <button onClick={onExit} className="speaking-icon-button" aria-label={uiCopy("Back to Speaking tests")}><ArrowLeft className="h-5 w-5" /></button>
           <span className="speaking-session-mark"><Mic className="h-6 w-6" /></span>

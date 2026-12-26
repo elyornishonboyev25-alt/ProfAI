@@ -17,7 +17,7 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { AlertCircle, ArrowLeft, ArrowRight, CheckCircle2, Crown, Lightbulb, Maximize2, Monitor, RotateCcw, Send } from 'lucide-react'
 
 import { AnimatedBackground } from '@/components/AnimatedBackground'
-import TestLaunchOverlay from '@/components/common/TestLaunchOverlay'
+import IeltsReadyOverlay from '@/components/ielts/IeltsReadyOverlay'
 import { useMotionPreferences } from '@/hooks/useMotionPreferences'
 import WritingTaskDiagram from '@/components/writing/WritingTaskDiagram'
 import WritingDataVisual from '@/components/writing/WritingDataVisual'
@@ -89,7 +89,7 @@ export default function IELTSWritingFullTestInterface({
   const [showSubmitConfirm, setShowSubmitConfirm] = useState(false)
   const [showImagePreview, setShowImagePreview] = useState(false)
   const [showWritingGate, setShowWritingGate] = useState(false)
-  const [isLaunching, setIsLaunching] = useState(false)
+  const [awaitingStart, setAwaitingStart] = useState(false)
   const [evaluating, setEvaluating] = useState(false)
   const [submissionProgress, setSubmissionProgress] = useState<WritingProgress>({ stage: 'saving', saved: false })
   const submissionController = useRef<AbortController | null>(null)
@@ -102,7 +102,6 @@ export default function IELTSWritingFullTestInterface({
   const submittingRef = useRef(false)
   const autoSubmittedRef = useRef(false)
   const deadlineRef = useRef<number | null>(null)
-  const launchTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
   const autoStartHandled = useRef(false)
 
   const activeTask = tasks[activeTaskIndex]
@@ -117,8 +116,8 @@ export default function IELTSWritingFullTestInterface({
   const draftKey = `profai:writing:draft:${user?.id ?? 'guest'}:${fullTest.id}${fullMockId ? `:mock:${fullMockId}` : ''}`
   const sessionKey = `${draftKey}:session`
   const submittedTimeRemaining = phase === 'submitted' ? timeRemaining : undefined
-  useIeltsAttemptResume(phase === 'writing' || evaluating, sessionKey, fullTest.title)
-  useActiveTest(phase === 'writing' || (evaluating && !submissionProgress.saved))
+  useIeltsAttemptResume((phase === 'writing' && !awaitingStart) || evaluating, sessionKey, fullTest.title)
+  useActiveTest((phase === 'writing' && !awaitingStart) || (evaluating && !submissionProgress.saved))
   const updateUserProgress = useAuthStore((state: AuthState) => state.updateUserProgress)
   const awardBadge = useBadgeStore((state) => state.awardIfEligible)
   const writingTrial = useFeatureTrial('writing')
@@ -150,14 +149,16 @@ export default function IELTSWritingFullTestInterface({
     try {
       const session = accountStorageFor(user?.id ?? 'guest').getItem(sessionKey)
       if (session) {
-        const parsed = JSON.parse(session) as { phase?: Phase; evaluations?: Record<string, WritingEvaluation>; timeRemaining?: number; answers?: Record<string, string>; timerEnabled?: boolean; deadline?: number | null; bookmarked?: boolean; activeTaskIndex?: number; bookmarks?: Record<string, boolean> }
+        const parsed = JSON.parse(session) as { phase?: Phase; evaluations?: Record<string, WritingEvaluation>; timeRemaining?: number; answers?: Record<string, string>; timerEnabled?: boolean; deadline?: number | null; awaitingStart?: boolean; bookmarked?: boolean; activeTaskIndex?: number; bookmarks?: Record<string, boolean> }
         if (parsed.answers) setAnswers(Object.fromEntries(tasks.map(task => [task.id, typeof parsed.answers?.[task.id] === 'string' ? parsed.answers[task.id] : ''])))
         autoStartHandled.current = true
-        const timed = parsed.timerEnabled === true && typeof parsed.deadline === 'number'
-        deadlineRef.current = timed ? parsed.deadline! : null
+        const waiting = parsed.awaitingStart === true
+        setAwaitingStart(waiting)
+        const timed = parsed.timerEnabled === true && (waiting || typeof parsed.deadline === 'number')
+        deadlineRef.current = timed && !waiting ? parsed.deadline! : null
         setTimerEnabled(timed)
-        setTimeRemaining(timed ? Math.max(0, Math.ceil((parsed.deadline! - Date.now()) / 1000)) : effectiveDuration * 60)
-        setIsTimerRunning(timed && parsed.deadline! > Date.now())
+        setTimeRemaining(timed && !waiting ? Math.max(0, Math.ceil((parsed.deadline! - Date.now()) / 1000)) : effectiveDuration * 60)
+        setIsTimerRunning(timed && !waiting && parsed.deadline! > Date.now())
         setActiveTaskIndex(Math.max(0, Math.min(tasks.length - 1, parsed.activeTaskIndex ?? 0)))
         setBookmarks(parsed.bookmarks ?? {})
         if (parsed.phase === 'submitted') {
@@ -180,9 +181,9 @@ export default function IELTSWritingFullTestInterface({
 
   useSessionCheckpoint(useCallback(() => {
     if (phase === 'landing' || checkpointClosed.current) return
-    try { accountStorageFor(user?.id ?? 'guest').setItem(sessionKey, JSON.stringify({ phase, evaluations: phase === 'submitted' ? evaluationsCheckpoint.current : {}, timeRemaining: submittedTimeRemaining, answers: answersCheckpoint.current, timerEnabled, deadline: deadlineRef.current, activeTaskIndex: taskCheckpoint.current, bookmarks: bookmarksCheckpoint.current })) } catch { /* Keep the current session. */ }
+    try { accountStorageFor(user?.id ?? 'guest').setItem(sessionKey, JSON.stringify({ phase, evaluations: phase === 'submitted' ? evaluationsCheckpoint.current : {}, timeRemaining: submittedTimeRemaining, answers: answersCheckpoint.current, timerEnabled, deadline: deadlineRef.current, awaitingStart, activeTaskIndex: taskCheckpoint.current, bookmarks: bookmarksCheckpoint.current })) } catch { /* Keep the current session. */ }
     accountStorageFor(user?.id ?? 'guest').setItem(draftKey, JSON.stringify(answersCheckpoint.current))
-  }, [answers, phase, sessionKey, draftKey, timerEnabled, activeTaskIndex, bookmarks, user?.id, evaluations, submittedTimeRemaining]))
+  }, [answers, phase, sessionKey, draftKey, timerEnabled, awaitingStart, activeTaskIndex, bookmarks, user?.id, evaluations, submittedTimeRemaining]))
 
   useEffect(() => {
     if (!isTimerRunning || !timerEnabled) return
@@ -196,36 +197,26 @@ export default function IELTSWritingFullTestInterface({
     return () => window.clearInterval(interval)
   }, [isTimerRunning, timerEnabled])
 
-  useEffect(
-    () => () => {
-      if (launchTimerRef.current) clearTimeout(launchTimerRef.current)
-    },
-    [],
-  )
+  const handleStart = useCallback((withTimer: boolean) => {
+    checkpointClosed.current = false
+    setTimerEnabled(inFullMock || withTimer)
+    setTimeRemaining(effectiveDuration * 60)
+    deadlineRef.current = null
+    autoSubmittedRef.current = false
+    setIsTimerRunning(false)
+    setAwaitingStart(true)
+    setPhase('writing')
+  }, [effectiveDuration, inFullMock])
 
-  const handleStart = useCallback(
-    (withTimer: boolean) => {
-      setIsLaunching(true)
-      if (launchTimerRef.current) clearTimeout(launchTimerRef.current)
-      const activate = () => {
-        checkpointClosed.current = false
-        const timed = inFullMock || withTimer
-        setTimerEnabled(timed)
-        setTimeRemaining(effectiveDuration * 60)
-        deadlineRef.current = timed ? Date.now() + effectiveDuration * 60_000 : null
-        try { accountStorageFor(user?.id ?? 'guest').setItem(sessionKey, JSON.stringify({ timerEnabled: timed, deadline: deadlineRef.current })) } catch { /* In-memory session remains active. */ }
-        autoSubmittedRef.current = false
-        setIsTimerRunning(timed)
-        setPhase('writing')
-        setIsLaunching(false)
-        launchTimerRef.current = null
-        setTimeout(() => textareaRef.current?.focus(), 100)
-      }
-      if (inFullMock) activate()
-      else launchTimerRef.current = setTimeout(activate, 1200)
-    },
-    [effectiveDuration, sessionKey, inFullMock, user?.id],
-  )
+  useEffect(() => {
+    if (phase === 'writing' && !awaitingStart) textareaRef.current?.focus()
+  }, [phase, awaitingStart])
+
+  const beginWriting = () => {
+    deadlineRef.current = timerEnabled ? Date.now() + timeRemaining * 1000 : null
+    setAwaitingStart(false)
+    setIsTimerRunning(timerEnabled)
+  }
 
   useEffect(() => {
     if (autoStartHandled.current || (!autoStart && !inFullMock)) return
@@ -420,25 +411,18 @@ export default function IELTSWritingFullTestInterface({
   }, [phase, handleSubmit])
 
   useEffect(() => {
-    if (phase === 'writing' && timerEnabled && timeRemaining === 0 && !autoSubmittedRef.current) {
+    if (phase === 'writing' && !awaitingStart && timerEnabled && timeRemaining === 0 && !autoSubmittedRef.current) {
       autoSubmittedRef.current = true
       void handleSubmit()
     }
-  }, [handleSubmit, phase, timeRemaining, timerEnabled])
+  }, [handleSubmit, phase, timeRemaining, timerEnabled, awaitingStart])
 
   if (phase === 'landing') {
     if (inFullMock) return <div className="flex min-h-dvh items-center justify-center bg-white p-6 text-center" role="status"><h1 className="text-2xl font-black text-slate-900"><UiText text={"Preparing your"} /> <span className="text-ivy-600"><UiText text={"Writing test"} /></span></h1></div>
     return (
       <div className="relative flex min-h-screen w-full items-center justify-center overflow-hidden bg-[linear-gradient(160deg,#fff7f7_0%,#fee2e2_52%,#fff_100%)] p-6">
         <AnimatedBackground />
-        <AnimatePresence>
-          {isLaunching ? (
-            <TestLaunchOverlay
-              title={uiCopy("Your full test will begin shortly")}
-              subtitle="Preparing Task 1 and Task 2"
-            />
-          ) : null}
-        </AnimatePresence>
+
         <div className="relative z-10 w-full max-w-5xl">
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="mb-16 text-center">
             <h1 className="mb-6 bg-gradient-to-r from-ivy-600 via-ivy-500 to-orange-400 bg-clip-text text-5xl font-black tracking-tight text-transparent lg:text-6xl">
@@ -493,6 +477,7 @@ export default function IELTSWritingFullTestInterface({
 
   return (
     <div className="ielts-writing-workspace flex h-dvh min-h-0 flex-col overflow-hidden bg-white">
+      {awaitingStart && <IeltsReadyOverlay module="Writing" title={fullTest.title} practice={!inFullMock} timed={timerEnabled} onStart={beginWriting} onExit={onExit} />}
       <ConfirmModal
         open={showSubmitConfirm}
         icon={<Send className="h-7 w-7" />}

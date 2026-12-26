@@ -34,9 +34,6 @@ import {
   PaperAirplaneIcon,
   SpeakerWaveIcon,
   PlayIcon,
-  PauseIcon,
-  BackwardIcon,
-  ForwardIcon,
   SparklesIcon,
 } from '@heroicons/react/24/outline'
 
@@ -49,6 +46,8 @@ import AnswerEvidencePane from './ielts/AnswerEvidencePane'
 import IELTSPracticeSetup from './ielts/IELTSPracticeSetup'
 import ListeningTranscriptPane from './ielts/ListeningTranscriptPane'
 import ListeningPartDownloads from './ielts/ListeningPartDownloads'
+import ListeningWaveformPlayer from './ielts/ListeningWaveformPlayer'
+import { useListeningPlaybackControls } from '@/hooks/useListeningPlaybackControls'
 import SourceQuestionLayout, { sanitizeSourcePaper } from './ielts/SourceQuestionLayout'
 import Timer from './Timer'
 import { useListeningAutoSubmit } from '../hooks/useListeningAutoSubmit'
@@ -633,6 +632,19 @@ export default function IELTSReadingInterface({
     [isListening, activeSections, test.continuousAudioUrl],
   )
   const listeningAudioUrl = isReviewMode ? test.continuousAudioUrl ?? currentSection.audioUrl : listeningAudioSources[currentAudioIndex]
+  const seekListeningAudio = useCallback((seconds: number) => {
+    if ((!isReviewMode && (testMode !== 'practice' || fullMockId || audioDone)) || !Number.isFinite(seconds)) return
+    const audio = audioRef.current
+    if (!audio) return
+    const next = Math.max(0, Math.min(seconds, Number.isFinite(audio.duration) ? audio.duration : seconds))
+    if (audio.readyState === 0 && !Number.isFinite(audio.duration)) pendingAudioSeekRef.current = next
+    else audio.currentTime = next
+    setAudioCurrentTime(next)
+    if (isReviewMode && audioDone && next < audio.duration) setAudioDone(false)
+  }, [isReviewMode, testMode, fullMockId, audioDone])
+  const playbackControls = useListeningPlaybackControls(audioRef, listeningAudioUrl,
+    isListening && isTestActive && (isReviewMode || (testMode === 'practice' && !fullMockId && audioStarted && !audioDone)) && !audioError,
+    seekListeningAudio)
   const listeningQuestionByNumber = useMemo(() => {
     const map = new Map<number, Question>()
     if (isListening) {
@@ -751,24 +763,10 @@ export default function IELTSReadingInterface({
     playControllableAudio(audio)
   }
 
-  const skipPracticeAudio = (seconds: number) => {
-    if (isReviewMode || testMode !== 'practice' || !audioStarted || audioDone || audioError) return
-    const audio = audioRef.current
-    if (!audio || !Number.isFinite(audio.duration) || audio.duration <= 0) return
-    const nextTime = Math.min(audio.duration, Math.max(0, audio.currentTime + seconds))
-    audio.currentTime = nextTime
-    setAudioCurrentTime(nextTime)
-  }
-
   const seekReviewAudio = (seconds: number) => {
     if (!isReviewMode) return
-    const audio = audioRef.current
-    if (!audio || !Number.isFinite(seconds)) return
-    const nextTime = Math.max(0, Math.min(seconds, Number.isFinite(audio.duration) ? audio.duration : seconds))
-    if (audio.readyState === 0 && !Number.isFinite(audio.duration)) pendingAudioSeekRef.current = nextTime
-    else audio.currentTime = nextTime
-    setAudioCurrentTime(nextTime)
-    if (audioDone && nextTime < audio.duration) setAudioDone(false)
+    playbackControls.clearLoop()
+    seekListeningAudio(seconds)
   }
 
   const playFromTranscript = (seconds: number) => {
@@ -795,6 +793,7 @@ export default function IELTSReadingInterface({
   const handleAudioTimeUpdate = () => {
     const audio = audioRef.current
     if (!audio) return
+    if (playbackControls.handleTimeUpdate()) return
     // A seeking event must not replace the last permitted playback position.
     if (!audio.seeking) lastAudioTimeRef.current = Number.isFinite(audio.currentTime) ? audio.currentTime : 0
     const position = Number.isFinite(audio.currentTime) ? audio.currentTime : 0
@@ -803,7 +802,11 @@ export default function IELTSReadingInterface({
 
   const handleAudioSeeking = () => {
     const audio = audioRef.current
-    if (!audio || isReviewMode || testMode !== 'simulation' || !shouldPlayRef.current) return
+    if (!audio) return
+    if (isReviewMode || testMode !== 'simulation') {
+      if (Number.isFinite(audio.currentTime)) setAudioCurrentTime(audio.currentTime)
+      return
+    }
     if (Math.abs(audio.currentTime - lastAudioTimeRef.current) > 0.1) {
       audio.currentTime = lastAudioTimeRef.current
       setAudioCurrentTime(lastAudioTimeRef.current)
@@ -834,6 +837,7 @@ export default function IELTSReadingInterface({
   }
 
   const handleListeningAudioEnded = () => {
+    if (playbackControls.restartLoop()) return
     if (isReviewMode) {
       shouldPlayRef.current = false
       setIsAudioPlaying(false)
@@ -859,13 +863,6 @@ export default function IELTSReadingInterface({
       const audio = audioRef.current
       if (audio && Number.isFinite(audio.duration)) setAudioCurrentTime(audio.duration)
     }
-  }
-
-  const formatAudioTimestamp = (seconds: number) => {
-    if (!Number.isFinite(seconds) || seconds < 0) return '00:00'
-    const minutes = Math.floor(seconds / 60)
-    const remainder = Math.floor(seconds % 60)
-    return `${String(minutes).padStart(2, '0')}:${String(remainder).padStart(2, '0')}`
   }
 
   const activeQuestionCount = useMemo(
@@ -4042,148 +4039,16 @@ export default function IELTSReadingInterface({
   }
 
   const renderListeningAudioPanel = () => {
-    const hasAudioSource = Boolean(listeningAudioUrl)
-    const practiceControls = !isReviewMode && testMode === 'practice'
-    const canControlPracticeAudio = practiceControls && audioStarted && !audioDone && !audioError && hasAudioSource
-    const safeDuration = audioDuration > 0 ? audioDuration : 0
-    const safeCurrentTime = safeDuration > 0 ? Math.min(audioCurrentTime, safeDuration) : 0
-    const progress = safeDuration > 0 ? Math.min(100, Math.max(0, (safeCurrentTime / safeDuration) * 100)) : 0
-    const statusLabel = audioError
-      ? 'Audio unavailable'
-      : isAudioPlaying
-        ? 'Playing'
-        : audioDone
-          ? 'Finished'
-          : audioStarted
-            ? 'Paused'
-            : 'Ready'
-
-    return (
-      <section className="mb-5 rounded-2xl border border-ivy-100 bg-white p-4 shadow-[0_10px_26px_rgb(var(--ivy-primary-600-rgb)/0.1)]" aria-label={uiCopy("Listening audio player")}>
-        <div className="flex flex-wrap items-center gap-3">
-          <div className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl ${audioError ? 'bg-red-100 text-red-600' : 'bg-ivy-600 text-white'}`}>
-            <SpeakerWaveIcon className={`h-5 w-5 ${isAudioPlaying ? 'animate-pulse' : ''}`} />
-          </div>
-          <div className="min-w-0 flex-1">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <div>
-                <p className="text-sm font-black text-slate-900"><UiText text={"Listening audio"} /></p>
-                <p className="text-xs text-slate-500">
-                  {isReviewMode
-                    ? <UiText text={"Review mode — playback and seeking are available."} />
-                    : practiceControls
-                      ? <UiText text={"Practice mode — pause or skip 10 seconds at a time."} />
-                      : fullMockId ? <UiText text={"Full mock — the recording plays once, continuously."} /> : <UiText text={"Simulation mode — the recording plays continuously."} />}
-                </p>
-              </div>
-              <span className={`rounded-full border px-2.5 py-1 text-[10px] font-black uppercase tracking-[0.1em] ${
-                audioError
-                  ? 'border-ivy-200 bg-ivy-50 text-ivy-700'
-                  : isAudioPlaying
-                    ? 'border-emerald-200 bg-emerald-50 text-emerald-700'
-                    : 'border-slate-200 bg-slate-50 text-slate-600'
-              }`}>
-                <UiText text={statusLabel} />
-              </span>
-            </div>
-          </div>
-          {practiceControls ? (
-            <div className="flex w-full items-center justify-end gap-2 sm:w-auto" aria-label={uiCopy("Practice audio controls")}>
-              <button
-                type="button"
-                onClick={() => skipPracticeAudio(-10)}
-                disabled={!canControlPracticeAudio || audioCurrentTime <= 0}
-                aria-label={uiCopy("Back 10 seconds")}
-                className="inline-flex h-10 items-center justify-center gap-1 rounded-xl border border-ivy-200 bg-ivy-50 px-3 text-xs font-bold text-ivy-700 transition hover:bg-ivy-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ivy-600 disabled:cursor-not-allowed disabled:opacity-50"
-              >
-                <BackwardIcon className="h-4 w-4" /> 10s
-              </button>
-              <button
-                type="button"
-                onClick={toggleListeningAudio}
-                disabled={!canControlPracticeAudio}
-                className="inline-flex h-10 min-w-[92px] items-center justify-center gap-2 rounded-xl bg-ivy-600 px-3 text-sm font-bold text-white shadow-[0_10px_20px_rgb(var(--ivy-primary-600-rgb)/0.24)] transition hover:bg-ivy-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ivy-600 disabled:cursor-not-allowed disabled:bg-slate-300 disabled:shadow-none"
-              >
-                {isAudioPlaying ? <PauseIcon className="h-4 w-4" /> : <PlayIcon className="h-4 w-4" />}
-                {isAudioPlaying ? <UiText text={"Pause"} /> : <UiText text={"Resume"} />}
-              </button>
-              <button
-                type="button"
-                onClick={() => skipPracticeAudio(10)}
-                disabled={!canControlPracticeAudio || audioDuration <= 0 || audioCurrentTime >= audioDuration}
-                aria-label={uiCopy("Forward 10 seconds")}
-                className="inline-flex h-10 items-center justify-center gap-1 rounded-xl border border-ivy-200 bg-ivy-50 px-3 text-xs font-bold text-ivy-700 transition hover:bg-ivy-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ivy-600 disabled:cursor-not-allowed disabled:opacity-50"
-              >
-                10s <ForwardIcon className="h-4 w-4" />
-              </button>
-            </div>
-          ) : isReviewMode ? (
-            <button
-              type="button"
-              onClick={toggleListeningAudio}
-              disabled={!hasAudioSource}
-              className="inline-flex h-10 min-w-[104px] items-center justify-center gap-2 rounded-xl bg-ivy-600 px-4 text-sm font-bold text-white shadow-[0_10px_20px_rgb(var(--ivy-primary-600-rgb)/0.24)] transition hover:bg-ivy-500 disabled:cursor-not-allowed disabled:bg-slate-300 disabled:shadow-none"
-            >
-              {isAudioPlaying ? <PauseIcon className="h-4 w-4" /> : <PlayIcon className="h-4 w-4" />}
-              {isAudioPlaying ? <UiText text={"Pause"} /> : audioDone ? <UiText text={"Replay"} /> : <UiText text={"Play"} />}
-            </button>
-          ) : null}
-        </div>
-
-        <div className="mt-3">
-          {isReviewMode ? (
-            <input
-              type="range"
-              min="0"
-              max={safeDuration || 1}
-              step="0.01"
-              value={safeCurrentTime}
-              onChange={event => seekReviewAudio(event.currentTarget.valueAsNumber)}
-              onPointerDown={event => {
-                if (event.button !== 0) return
-                event.preventDefault()
-                const slider = event.currentTarget
-                slider.focus({ preventScroll: true })
-                slider.setPointerCapture?.(event.pointerId)
-                const bounds = slider.getBoundingClientRect()
-                seekReviewAudio((event.clientX - bounds.left) / bounds.width * safeDuration)
-              }}
-              onPointerMove={event => {
-                const slider = event.currentTarget
-                if (!slider.hasPointerCapture?.(event.pointerId)) return
-                const bounds = slider.getBoundingClientRect()
-                seekReviewAudio((event.clientX - bounds.left) / bounds.width * safeDuration)
-              }}
-              disabled={!hasAudioSource || safeDuration <= 0 || Boolean(audioError)}
-              className="listening-seek w-full cursor-pointer disabled:cursor-not-allowed disabled:opacity-50"
-              style={{ '--listening-progress': `${progress}%` } as React.CSSProperties}
-              aria-label={uiCopy("Seek Listening audio")}
-              aria-valuetext={`${formatAudioTimestamp(safeCurrentTime)} / ${formatAudioTimestamp(safeDuration)}`}
-            />
-          ) : (
-            <div className="h-2 overflow-hidden rounded-full bg-ivy-100" aria-label={uiCopy("Audio progress {{value1}} percent", { value1: String(Math.round(progress)) })}>
-              <div className="h-full rounded-full bg-gradient-to-r from-ivy-600 to-ivy-500 transition-[width] duration-300" style={{ width: `${progress}%` }} />
-            </div>
-          )}
-          <div className="mt-1 flex items-center justify-between text-[11px] font-semibold text-slate-500">
-            <span>{formatAudioTimestamp(safeCurrentTime)}</span>
-            <span>{safeDuration > 0 ? formatAudioTimestamp(safeDuration) : '--:--'}</span>
-          </div>
-        </div>
-
-        {practiceControls && isTestActive && !fullMockId && <ListeningPartDownloads key={test.id} testId={test.id} sections={activeSections} />}
-
-        {audioError ? (
-          <p className="mt-2 rounded-xl border border-red-200 bg-red-50 px-3 py-2 text-xs font-semibold text-red-700" role="alert">
-            {audioError}
-          </p>
-        ) : !hasAudioSource ? (
-          <p className="mt-2 rounded-xl border border-amber-200 bg-amber-50 px-3 py-2 text-xs font-semibold text-amber-800" role="alert">
-            <UiText text={"No audio source is configured for this test."} />
-          </p>
-        ) : null}
-      </section>
-    )
+    const practice = !isReviewMode && testMode === 'practice' && !fullMockId
+    const playingSection = isReviewMode ? currentSection : activeSections[currentAudioIndex] ?? currentSection
+    return <ListeningWaveformPlayer audioRef={audioRef} source={listeningAudioUrl} title={test.title}
+      part={test.continuousAudioUrl ? undefined : playingSection?.partLabel}
+      mode={isReviewMode ? 'review' : practice ? 'practice' : 'exam'}
+      currentTime={audioCurrentTime} duration={audioDuration} playing={isAudioPlaying}
+      started={audioStarted} finished={audioDone} error={audioError}
+      controls={playbackControls} onToggle={toggleListeningAudio}>
+      {practice && isTestActive && <ListeningPartDownloads key={test.id} testId={test.id} sections={activeSections} />}
+    </ListeningWaveformPlayer>
   }
 
   const renderListeningRightPanel = () => {

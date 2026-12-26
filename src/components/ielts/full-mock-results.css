@@ -33,6 +33,9 @@
 .full-mock-assessment-notice { display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap; margin: 24px 0; padding: 20px; border: 1px solid #f5d899; border-radius: 16px; background: #fffbf1; }
 .full-mock-assessment-notice h3 { font-size: 15px; font-weight: 800; color: #835718; }
 .full-mock-assessment-notice p { margin-top: 6px; font-size: 13px; line-height: 1.7; color: #776345; }
+.full-mock-assessment-notice.is-incomplete { border-color: var(--ivy-arctic-200, #ceddf1); background: linear-gradient(135deg, #ffffffb3, #e4ebf880); }
+.full-mock-assessment-notice.is-incomplete h3 { color: var(--ivy-navy-800, #1b2b43); }
+.full-mock-assessment-notice.is-incomplete p { color: var(--ivy-text-secondary, #344968); }
 .full-mock-assessment-error { margin: 16px 0; color: #b4233a; font-size: 13px; line-height: 1.7; }
 .full-mock-assessment-notice button:disabled { opacity: .6; cursor: wait; }
 .speaking-result-embedded { min-width: 0; }
@@ -61,3 +64,5 @@
 @media (prefers-reduced-motion: reduce) { .full-mock-results-skills .full-mock-result-card { transition: none; } }
 @media(max-width: 800px) { .full-mock-results-hero { grid-template-columns: minmax(0, 1fr) 250px; padding: 26px; gap: 24px; }.full-mock-results-skills { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media(max-width: 600px) { .full-mock-results { padding: 18px 14px 36px; }.full-mock-results nav { flex-wrap: wrap; gap: 10px; }.full-mock-results nav > span:nth-child(2) { order: 3; width: 100%; }.full-mock-results-hero { grid-template-columns: minmax(0, 1fr); padding: 22px; }.full-mock-results-heading { display: block; }.full-mock-results-heading p { margin-top: 4px; }.full-mock-results-skills { gap: 10px; }.full-mock-results-skills .full-mock-result-card { padding: 16px; }.full-mock-result-card > span:first-child { gap: 6px; font-size: 12px; }.full-mock-result-card > span:first-child > svg:last-child { display: none; }.full-mock-result-detail { padding: 20px; }.full-mock-result-detail > header { flex-wrap: wrap; }.full-mock-result-stats { gap: 22px; flex-wrap: wrap; } }
+.full-mock-result-card:disabled { opacity: .7; cursor: default; }
+.full-mock-result-card:disabled:hover { transform: none; }

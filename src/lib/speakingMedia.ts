@@ -2,10 +2,30 @@ export function canRecordAudio(): boolean {
   return typeof navigator.mediaDevices?.getUserMedia === 'function' && typeof MediaRecorder !== 'undefined'
 }
 
-export function requestSpeakingMicrophone(): Promise<MediaStream> {
-  return navigator.mediaDevices.getUserMedia({
-    audio: { channelCount: { ideal: 1 }, sampleRate: { ideal: 48_000 }, echoCancellation: true, noiseSuppression: true, autoGainControl: true },
-    video: false,
+export const MICROPHONE_CONNECTION_TIMEOUT_MS = 15_000
+
+/** Permission prompts may never settle. Release late streams after cancel/timeout. */
+export function requestSpeakingMicrophone({ signal, timeoutMs = MICROPHONE_CONNECTION_TIMEOUT_MS }: { signal?: AbortSignal; timeoutMs?: number } = {}): Promise<MediaStream> {
+  return new Promise((resolve, reject) => {
+    if (signal?.aborted) { reject(new DOMException('Microphone connection cancelled.', 'AbortError')); return }
+    let settled = false
+    const finish = (error?: unknown, stream?: MediaStream) => {
+      if (settled) { stream?.getTracks().forEach(track => track.stop()); return }
+      settled = true
+      clearTimeout(timer)
+      signal?.removeEventListener('abort', cancel)
+      if (stream) resolve(stream)
+      else reject(error)
+    }
+    const cancel = () => finish(new DOMException('Microphone connection cancelled.', 'AbortError'))
+    const timer = setTimeout(() => finish(new DOMException('Microphone permission was not answered.', 'TimeoutError')), timeoutMs)
+    signal?.addEventListener('abort', cancel, { once: true })
+    try {
+      navigator.mediaDevices.getUserMedia({
+        audio: { channelCount: { ideal: 1 }, sampleRate: { ideal: 48_000 }, echoCancellation: true, noiseSuppression: true, autoGainControl: true },
+        video: false,
+      }).then(stream => finish(undefined, stream), error => finish(error))
+    } catch (error) { finish(error) }
   })
 }
 
@@ -19,6 +39,7 @@ export function canRecognizeWhileRecording(): boolean {
 
 export function microphoneError(error: unknown): string {
   const name = error instanceof Error ? error.name : ''
+  if (name === 'TimeoutError') return 'Your browser has not connected the microphone. Open the microphone permission near the address bar and choose Allow, then try again. Your saved answers are safe.'
   if (name === 'NotAllowedError' || name === 'SecurityError') return 'Microphone access is blocked. Allow microphone access in your browser settings, then retry.'
   if (name === 'NotFoundError') return 'No microphone was found. Connect a microphone, then retry.'
   if (name === 'NotReadableError' || name === 'AbortError') return 'The microphone is busy or unavailable. Close other apps using it, then retry.'

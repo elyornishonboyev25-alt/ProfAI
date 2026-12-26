@@ -1,6 +1,7 @@
 import WritingMockResponse from '@/components/writing/WritingMockResponse'
 import FullMockResults from '@/components/ielts/FullMockResults'
 import FullMockDialog from '@/components/ielts/FullMockDialog'
+import FullMockDeviceCheck from '@/components/ielts/FullMockDeviceCheck'
 import UiText from '@/components/common/UiText'
 import AttemptEntryBoundary from '@/components/tests/AttemptEntryBoundary'
 import { getInProcessAttempts } from '@/utils/inProcessAttempts'
@@ -47,6 +48,7 @@ import {
   getFullMockChosenMode,
   getFullMockCompletedSections,
   getFullMockOverallBand,
+  getFullMockPendingSection,
   getFullMockResults,
   saveFullMockSectionResult,
   setFullMockMode,
@@ -211,8 +213,15 @@ function MockIELTSRunContent() {
     })
   }
 
-  if (allSectionsDone) return <FullMockResults key={`${userId}:${mock.id}`} mock={mock} results={sectionResults} overall={overallBand}
-    onBack={() => navigate('/ielts/tests#mocks', { state: { from: from ?? 'mock' } })} onReview={reviewSection}
+  const viewingSavedResults = liveDone > 0 && new URLSearchParams(location.search).get('results') === 'saved'
+  if (allSectionsDone || viewingSavedResults) return <FullMockResults key={`${userId}:${mock.id}`} mock={mock} results={sectionResults} overall={overallBand}
+    onBack={() => allSectionsDone ? navigate('/ielts/tests#mocks', { state: { from: from ?? 'mock' } }) : navigate(`/mock/ielts/${mock.id}`, { replace: true, state: { from } })} onReview={reviewSection}
+    onResume={!allSectionsDone ? () => {
+      const next = getFullMockPendingSection(mock.id)
+      if (!next?.launchPath) return
+      void enter()
+      navigate(next.launchPath, { state: { ...fullMockLaunchState(mock.id, next.key, from), resumeIntent: true } })
+    } : undefined}
     onRegrade={async () => {
       const saved = sectionResults.speaking
       if (!saved?.speaking) throw new Error('No saved Speaking answers were found.')
@@ -319,6 +328,7 @@ function MockIELTSRunContent() {
               </ul>
             </div>
             <div className="mrp-header-actions">
+              {liveDone > 0 && <button type="button" className="mrp-secondary" onClick={() => navigate(`/mock/ielts/${mock.id}?results=saved`, { state: { from, savedResults: true } })}><BookOpen size={17} />{text('View saved results', 'Saqlangan natijalar', 'Сохранённые результаты')}</button>}
               {primaryAction && <button type="button" className="mrp-primary mock-run-start" onClick={primaryAction.run}><PlayCircle size={18} />{primaryAction.label}</button>}
               {canChangeMode && <button type="button" className="mrp-link" onClick={() => { setPickedMode(mode ?? 'exam'); setPicker(true) }}>{text('Change mode', 'Rejimni o‘zgartirish', 'Сменить режим')}</button>}
             </div>
@@ -411,9 +421,9 @@ function MockIELTSRunContent() {
                   'Режим практики: разделы в любом порядке. Балл раздела виден сразу, общий балл — после всех четырёх.',
                 )
               : text(
-                  'Exam mode: sections run in the official order. Scores and review stay hidden until Speaking is finished.',
-                  'Imtihon rejimi: bo‘limlar rasmiy tartibda. Natijalar va tahlil Speaking tugagach ochiladi.',
-                  'Режим экзамена: разделы идут в официальном порядке. Результаты откроются после Speaking.',
+                  'Exam mode: Listening, Reading and Writing run in order, followed by Speaking practice. You can open saved results at any time; the overall band needs all four scores.',
+                  'Imtihon rejimi: Listening, Reading va Writing ketma-ket, so‘ng Speaking mashqi. Saqlangan natijalarni istalgan payt oching; umumiy band uchun to‘rtta ball kerak.',
+                  'Режим экзамена: Listening, Reading и Writing по порядку, затем практика Speaking. Сохранённые результаты доступны в любое время; для общего балла нужны все четыре оценки.',
                 )}
         </p>
       </div>
@@ -427,9 +437,9 @@ function MockIELTSRunContent() {
             const exam = value === 'exam'
             const points = exam
               ? [
-                  text('Official order: Listening → Reading → Writing → Speaking', 'Rasmiy tartib: Listening → Reading → Writing → Speaking', 'Официальный порядок: Listening → Reading → Writing → Speaking'),
+                  text('Listening → Reading → Writing, then Speaking practice', 'Listening → Reading → Writing, so‘ng Speaking mashqi', 'Listening → Reading → Writing, затем практика Speaking'),
                   text('You confirm before each new section starts', 'Har bir yangi bo‘lim oldidan tasdiqlaysiz', 'Перед каждым разделом вы подтверждаете старт'),
-                  text('All scores are revealed after Speaking', 'Barcha natijalar Speakingdan keyin ochiladi', 'Все баллы откроются после Speaking'),
+                  text('Saved results stay accessible; overall after all four scores', 'Saqlangan natijalar ochiq; umumiy band to‘rtta balldan keyin', 'Сохранённые результаты доступны; общий балл после четырёх оценок'),
                 ]
               : [
                   text('Take the four sections in any order', 'To‘rtta bo‘limni istalgan tartibda ishlang', 'Разделы в любом порядке'),
@@ -450,6 +460,7 @@ function MockIELTSRunContent() {
             )
           })}
         </div>
+        <FullMockDeviceCheck />
         <div className="mrp-dialog-actions">
           <button type="button" className="mrp-secondary" onClick={() => setPicker(false)}>{text('Cancel', 'Bekor qilish', 'Отмена')}</button>
           <button type="button" className="mrp-primary" onClick={() => {

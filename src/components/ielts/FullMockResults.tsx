@@ -1,6 +1,7 @@
 import WritingMockResponse from '@/components/writing/WritingMockResponse'
 import { useCopy } from '@/i18n/interface'
 import UiText from '@/components/common/UiText'
+import { useBillingText } from '@/features/billing/copy'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { ArrowLeft, ArrowUpRight, BookOpen, CheckCircle2, Headphones, Mic2, PenSquare, Trophy, X } from 'lucide-react'
 import ImprovedResponse from './ImprovedResponse'
@@ -11,16 +12,19 @@ import './full-mock-results.css'
 
 const icons = { listening: Headphones, reading: BookOpen, writing: PenSquare, speaking: Mic2 }
 
-export default function FullMockResults({ mock, results, onBack, onReview, onRegrade, readOnly = false }: {
+export default function FullMockResults({ mock, results, onBack, onReview, onRegrade, onResume, readOnly = false }: {
   mock: FullMockEntry
   results: Partial<Record<MockSectionKey, FullMockSectionResult>>
   overall: number | null
   onRegrade?: () => Promise<void>
+  onResume?: () => void
   onBack: () => void
   onReview: (section: MockSection) => void
   readOnly?: boolean
 }) {
   const { c: uiCopy } = useCopy()
+  const text = useBillingText()
+  const complete = mock.sections.every(section => !!results[section.key])
   const [selected, setSelected] = useState<MockSectionKey | null>(null)
   const [regrading, setRegrading] = useState(false)
   const [error, setError] = useState('')
@@ -69,24 +73,25 @@ export default function FullMockResults({ mock, results, onBack, onReview, onReg
   const average = mock.sections.reduce((sum, item) => sum + (results[item.key]?.band ?? 0), 0) / 4
   return <main className="full-mock-results workspace-page">
     <div className="full-mock-results-content">
-      <nav><button type="button" onClick={onBack}><ArrowLeft size={16} /> <UiText text={"All mocks"} /></button><span><UiText text={"IELTS ACADEMIC · FULL MOCK"} /> {String(mock.index).padStart(2, '0')}</span><span className="full-mock-results-complete"><CheckCircle2 size={15} /> <UiText text={"Completed"} /></span></nav>
+      <nav><button type="button" onClick={onBack}><ArrowLeft size={16} /> {complete ? <UiText text={"All mocks"} /> : text('Exam overview', 'Imtihon sahifasi', 'Обзор экзамена')}</button><span><UiText text={"IELTS ACADEMIC · FULL MOCK"} /> {String(mock.index).padStart(2, '0')}</span><span className="full-mock-results-complete"><CheckCircle2 size={15} /> {complete ? <UiText text={"Completed"} /> : text('In progress', 'Davom etmoqda', 'В процессе')}</span></nav>
       <header className="full-mock-results-hero">
-        <div><p className="full-mock-results-eyebrow"><UiText text={"IELTS ACADEMIC · PRACTICE TEST REPORT"} /></p><h1><UiText text={"Full Mock"} /> {mock.index}<br /><span><UiText text={"Your overall result."} /></span></h1><p><UiText text={"Your complete test result in one place. Select a skill card below to review that section."} /></p><div className="full-mock-results-calculation" aria-label={uiCopy("Overall band calculation")}>{overall === null ? <span><UiText text={"Overall will appear when all four section scores are ready."} /></span> : <><span>({mock.sections.map(item => results[item.key]!.band.toFixed(1)).join(' + ')}) ÷ 4</span><strong>= {Number(average.toFixed(3))}</strong><span>→</span><strong><UiText text={"Band"} /> {overall.toFixed(1)}</strong></>}</div></div>
-        <aside aria-label={uiCopy("Overall band")} className="mock-run-overall is-complete"><div><Trophy size={18} /> <UiText text={"OVERALL BAND"} /></div><p className="mock-run-band">{overall === null ? '—' : overall.toFixed(1)}<span>/ 9.0</span></p><small>{overall === null ? <UiText text={"Test complete · Speaking assessment pending"} /> : <UiText text={"IELTS overall rounding · Practice result"} />}</small></aside>
+        <div><p className="full-mock-results-eyebrow"><UiText text={"IELTS ACADEMIC · PRACTICE TEST REPORT"} /></p><h1><UiText text={"Full Mock"} /> {mock.index}<br /><span>{complete ? <UiText text={"Your overall result."} /> : text('Your saved results.', 'Saqlangan natijalaringiz.', 'Ваши сохранённые результаты.')}</span></h1><p>{complete ? <UiText text={"Your complete test result in one place. Select a skill card below to review that section."} /> : text('Your completed sections are saved. Review them now and return to finish your test.', 'Tugallangan bo‘limlar saqlangan. Natijalarni ko‘ring va testni yakunlash uchun qayting.', 'Завершённые разделы сохранены. Посмотрите результаты и вернитесь, чтобы закончить тест.')}</p><div className="full-mock-results-calculation" aria-label={uiCopy("Overall band calculation")}>{overall === null ? <span><UiText text={"Overall will appear when all four section scores are ready."} /></span> : <><span>({mock.sections.map(item => results[item.key]!.band.toFixed(1)).join(' + ')}) ÷ 4</span><strong>= {Number(average.toFixed(3))}</strong><span>→</span><strong><UiText text={"Band"} /> {overall.toFixed(1)}</strong></>}</div></div>
+        <aside aria-label={uiCopy("Overall band")} className="mock-run-overall is-complete"><div><Trophy size={18} /> <UiText text={"OVERALL BAND"} /></div><p className="mock-run-band">{overall === null ? '—' : overall.toFixed(1)}<span>/ 9.0</span></p><small>{overall === null ? complete ? <UiText text={"Test complete · Speaking assessment pending"} /> : text('Complete all four sections for an overall band', 'Umumiy band uchun to‘rtta bo‘limni tugating', 'Завершите четыре раздела для общего балла') : <UiText text={"IELTS overall rounding · Practice result"} />}</small></aside>
       </header>
       <div className="full-mock-results-heading"><h2><UiText text={"Your four skills"} /></h2><p><UiText text={"Select a card to see the section result"} /></p></div>
       <div className="full-mock-results-skills" role="group" aria-label={uiCopy("Section results")}>
         {mock.sections.map(item => {
-          const result = results[item.key] ?? { band: 0, assessmentStatus: 'pending', testId: '', completedAt: '' }
+          const result = results[item.key]
           const Icon = icons[item.key]
-          return <button type="button" id={`result-card-${item.key}`} aria-expanded={selected === item.key} aria-controls={selected === item.key ? 'full-mock-result-detail' : undefined}
+          return <button type="button" disabled={!result} id={`result-card-${item.key}`} aria-expanded={selected === item.key} aria-controls={selected === item.key ? 'full-mock-result-detail' : undefined}
             key={item.key} className={`mock-run-section full-mock-result-card ${selected === item.key ? 'is-selected' : ''}`} onClick={() => setSelected(current => current === item.key ? null : item.key)}>
-            <span><Icon size={21} /><span>{item.title}</span><CheckCircle2 size={15} /></span><strong className="mock-run-skill-band">{result.assessmentStatus === 'pending' ? '—' : result.band.toFixed(1)}<small>{result.assessmentStatus === 'pending' ? <UiText text={"Assessment pending"} /> : <UiText text={"band score"} />}</small></strong>
-            <span className="full-mock-result-meta">{result.result ? <UiText text={"{{value1}} / {{value2}} correct"} values={{ value1: String(result.result.correctAnswers), value2: String(result.result.totalQuestions) }} /> : item.key === 'writing' ? 'Task 1 + Task 2' : 'Parts 1–3'}</span>
-            <span className="full-mock-result-review"><UiText text={"Review"} /> {item.title.toLowerCase()} <ArrowUpRight size={14} /></span>
+            <span><Icon size={21} /><span>{item.title}</span>{result && <CheckCircle2 size={15} />}</span><strong className="mock-run-skill-band">{!result || result.assessmentStatus === 'pending' ? '—' : result.band.toFixed(1)}<small>{!result ? text('Not completed', 'Tugallanmagan', 'Не завершён') : result.assessmentStatus === 'pending' ? <UiText text={"Assessment pending"} /> : <UiText text={"band score"} />}</small></strong>
+            <span className="full-mock-result-meta">{!result ? text('Finish this section to receive a score', 'Ball olish uchun bo‘limni tugating', 'Завершите раздел, чтобы получить оценку') : result.result ? <UiText text={"{{value1}} / {{value2}} correct"} values={{ value1: String(result.result.correctAnswers), value2: String(result.result.totalQuestions) }} /> : item.key === 'writing' ? 'Task 1 + Task 2' : 'Parts 1–3'}</span>
+            <span className="full-mock-result-review">{result ? <><UiText text={"Review"} /> {item.title.toLowerCase()} <ArrowUpRight size={14} /></> : text('Awaiting your session', 'Sessiya kutilmoqda', 'Ожидает прохождения')}</span>
           </button>
         })}
       </div>
+      {!complete && <div className="full-mock-assessment-notice is-incomplete" role="status"><div><h3>{text('Your progress is safe', 'Natijalaringiz saqlangan', 'Ваш прогресс сохранён')}</h3><p>{text('Unfinished sections have no band yet. Your overall band appears only after all four scores are ready.', 'Tugallanmagan bo‘limlarga hali ball berilmagan. Umumiy band to‘rtta ball tayyor bo‘lgach chiqadi.', 'Незавершённые разделы пока без оценки. Общий балл появится после всех четырёх оценок.')}</p></div>{onResume && <button type="button" className="mock-run-review" onClick={onResume}>{text('Continue test', 'Testni davom ettirish', 'Продолжить тест')} <ArrowUpRight size={16} /></button>}</div>}
       {speakingPending && <div className="full-mock-assessment-notice" role="status"><div><h3><UiText text={"Your answers are saved"} /></h3><p><UiText text={"All four sections are complete. Your overall band will appear after Speaking is assessed."} /></p></div>{onRegrade && !readOnly && <button type="button" disabled={regrading} className="mock-run-review" onClick={() => void regrade()}>{regrading ? <UiText text={"Assessing your saved recordings..."} /> : <UiText text={"Retry Speaking assessment"} />}</button>}</div>}
       {error && <p role="alert" className="full-mock-assessment-error">{error}</p>}
       {selected && section && saved && <section ref={detailRef} tabIndex={-1} aria-labelledby="full-mock-section-title" id="full-mock-result-detail" className="full-mock-result-detail" key={selected}>

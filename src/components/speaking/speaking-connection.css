@@ -1,0 +1,32 @@
+.speaking-connection { width: min(1080px, 100%); margin: 0 auto; padding: clamp(16px, 4vw, 48px) 20px; color: var(--ivy-navy-950, #0b1424); }
+.speaking-connection > header { display: flex; align-items: center; flex-wrap: wrap; gap: 16px; margin-bottom: 24px; font-size: 13px; font-weight: 650; color: var(--ivy-text-secondary, #344968); }
+.speaking-connection > header button, .speaking-connection > header > span:last-child { display: inline-flex; align-items: center; gap: 7px; }
+.speaking-connection > header > span:last-child { margin-left: auto; }
+.speaking-connection-card { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); overflow: hidden; border: 1px solid var(--ivy-arctic-200, #ceddf1); border-radius: 28px; background: linear-gradient(135deg, #ffffffed, #edf3fbd9); box-shadow: inset 0 1px 0 #fff, 0 24px 64px #263b5312; }
+.speaking-connection-main { padding: clamp(24px, 4vw, 48px); }
+.speaking-connection-icon { display: grid; place-items: center; width: 66px; height: 66px; margin-bottom: 25px; border: 1px solid #ffffffd9; border-radius: 20px; background: var(--ivy-study-action, #1b2b43); box-shadow: var(--ivy-study-action-shadow); color: #fff; }
+.speaking-connection-label { margin: 0 0 9px; font-size: 13px; font-weight: 650; color: var(--ivy-text-muted, #586d89); }
+.speaking-connection h1 { margin: 0; max-width: 18ch; font-size: clamp(26px, 3vw, 37px); line-height: 1.16; letter-spacing: -.035em; font-weight: 800; }
+.speaking-connection-main > p[role] { min-height: 72px; margin: 19px 0 24px; font-size: 14px; line-height: 1.8; color: var(--ivy-text-secondary, #344968); overflow-wrap: anywhere; }
+.speaking-connection-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.speaking-connection-actions button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; padding: 12px 16px; border: 1px solid #bacce1; border-radius: 12px; font-size: 13px; font-weight: 700; }
+.speaking-connection-primary { background: var(--ivy-study-action, #1b2b43); color: #fff; box-shadow: var(--ivy-study-action-shadow); }
+.speaking-connection-secondary { background: #ffffffb3; color: var(--ivy-navy-800, #1b2b43); }
+.speaking-connection button:focus-visible { outline: 3px solid var(--ivy-arctic-600, #37659c); outline-offset: 4px; }
+.speaking-connection button:hover { filter: brightness(.96); }
+.speaking-connection-safety { display: flex; align-items: flex-start; gap: 10px; margin-top: 26px; padding-top: 22px; border-top: 1px solid #ceddf1; color: var(--ivy-text-muted, #586d89); }
+.speaking-connection-safety svg { flex-shrink: 0; margin-top: 2px; }
+.speaking-connection-safety p { margin: 0; font-size: 12px; line-height: 1.8; }
+.speaking-connection aside { padding: clamp(24px, 3vw, 36px); border-left: 1px solid #ceddf1; background: linear-gradient(150deg, #e4ebf899, #d3e1f073); }
+.speaking-connection h2 { margin: 6px 0 28px; font-size: 17px; font-weight: 750; }
+.speaking-connection ol { display: grid; gap: 27px; padding: 0; margin: 0; list-style: none; }
+.speaking-connection li { display: flex; align-items: flex-start; gap: 13px; }
+.speaking-connection li > span { display: grid; place-items: center; flex: 0 0 30px; height: 30px; border: 1px solid #b3c9e0; border-radius: 50%; background: #ffffffb3; font-size: 13px; font-weight: 700; }
+.speaking-connection li strong { font-size: 14px; }
+.speaking-connection li p { margin: 5px 0 0; font-size: 12px; line-height: 1.7; color: var(--ivy-text-muted, #586d89); }
+.speaking-connection-note { display: flex; align-items: center; gap: 8px; margin: 32px 0 0; padding-top: 22px; border-top: 1px solid #b3c9e080; font-size: 12px; line-height: 1.7; color: var(--ivy-text-secondary, #344968); }
+.speaking-connection-note svg { flex-shrink: 0; }
+.speaking-connection-spinner { animation: speaking-connection-spin 1.2s linear infinite; }
+@keyframes speaking-connection-spin { to { transform: rotate(360deg); } }
+@media (max-width: 680px) { .speaking-connection-card { grid-template-columns: minmax(0, 1fr); border-radius: 22px; } .speaking-connection aside { border-left: 0; border-top: 1px solid #ceddf1; } .speaking-connection-actions button { flex: 1 1 180px; } .speaking-connection > header { gap: 12px; font-size: 12px; } .speaking-connection > header > span:last-child { margin-left: 0; } }
+@media (prefers-reduced-motion: reduce) { .speaking-connection-spinner { animation: none; } }

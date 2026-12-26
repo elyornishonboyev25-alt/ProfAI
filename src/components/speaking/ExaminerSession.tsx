@@ -35,6 +35,7 @@ import { AnswerRecording, canRecordAudio, canRecognizeWhileRecording, createAudi
 import { getIeltsSpeakingFullMockCatalog } from '@/utils/ieltsSpeakingCatalog'
 import MicVisualizer from './MicVisualizer'
 import SpeakingResult from './SpeakingResult'
+import SpeakingConnectionGate from './SpeakingConnectionGate'
 import { needsEnglishReminder } from '@/lib/speakingLanguage'
 
 export type SessionConfig = {
@@ -227,6 +228,7 @@ export default function ExaminerSession({
   sessionScope,
   sessionId,
   onCompleted,
+  onViewSavedResults,
 }: {
   config: SessionConfig
   modeLabel: string
@@ -235,6 +237,7 @@ export default function ExaminerSession({
   sessionScope?: string
   sessionId?: string
   onCompleted?: (evaluation: SpeakingEvaluation, transcript: ExaminerTurn[], sessionKey: string) => void
+  onViewSavedResults?: () => void
   onExit: () => void
   onSaved: (evaluation: SpeakingEvaluation, transcript: ExaminerTurn[]) => void
 }) {
@@ -331,6 +334,7 @@ export default function ExaminerSession({
   const stopPendingRef = useRef(false)
   const microphoneInterruptedRef = useRef(false)
   const beginPendingRef = useRef(false)
+  const microphoneConnectionRef = useRef<AbortController | null>(null)
   const autoStartRequestedRef = useRef(false)
   const savedEvaluationRef = useRef(Boolean(completedEvaluation))
   const restoredCompletionRef = useRef(false)
@@ -359,6 +363,7 @@ export default function ExaminerSession({
     disposedRef.current = false
     return () => {
       disposedRef.current = true
+      microphoneConnectionRef.current?.abort()
       sessionVersionRef.current++
       cancelSpeech()
       playbackRef.current?.cancel()
@@ -588,14 +593,17 @@ export default function ExaminerSession({
         return
       }
       try {
-        const stream = await requestSpeakingMicrophone()
+        const controller = new AbortController()
+        microphoneConnectionRef.current = controller
+        const stream = await requestSpeakingMicrophone({ signal: controller.signal })
         if (disposedRef.current) {
           stream.getTracks().forEach((track) => track.stop())
           return
         }
         attachMicrophone(stream)
       } catch (error) {
-        setAnswerError(microphoneError(error))
+        if (disposedRef.current) return
+        if (!microphoneConnectionRef.current?.signal.aborted) setAnswerError(microphoneError(error))
         beginPendingRef.current = false
         setStarting(false)
         return
@@ -1006,15 +1014,10 @@ export default function ExaminerSession({
   // ── Render: pre-start gate ───────────────────────────────────────────────
   if (!started) {
     if (autoStart) return (
-      <div className="speaking-exam speaking-exam-v2 mx-auto max-w-xl px-4 py-12">
-        <div className="speaking-start-guide text-center" role="status">
-          <p className="speaking-eyebrow">IELTS Speaking</p>
-          <h1 className="mt-3 text-2xl font-black text-slate-900">{answerError ? <UiText text={"Microphone access needed"} /> : <UiText text={"Connecting your microphone"} />}</h1>
-          <p className="mt-3 text-sm text-slate-600">{answerError || <UiText text={"Allow microphone access to begin your Speaking test automatically."} />}</p>
-          {answerError && <button onClick={() => void beginSession()} disabled={starting} className="speaking-record-button mt-6 disabled:opacity-60">{starting ? <UiText text={"Connecting microphone…"} /> : <UiText text={"Try again"} />}</button>}
-          <button onClick={onExit} className="speaking-text-switch mt-4"><UiText text={"Exam overview"} /></button>
-        </div>
-      </div>
+      <SpeakingConnectionGate starting={starting} error={answerError}
+        onRetry={() => void beginSession()}
+        onCancel={() => microphoneConnectionRef.current?.abort()}
+        onExit={onExit} onViewResults={onViewSavedResults} />
     )
     return (
       <div className="speaking-exam speaking-exam-v2 mx-auto max-w-6xl px-4 py-6 sm:px-6">

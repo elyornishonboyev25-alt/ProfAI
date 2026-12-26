@@ -1,0 +1,7 @@
+.full-mock-device-check { margin: 20px 0; padding: 18px 20px; border: 1px solid var(--ivy-arctic-200, #ceddf1); border-radius: 16px; background: linear-gradient(135deg, #ffffffc9, #e4ebf873); text-align: left; }
+.full-mock-device-check > div { display: flex; align-items: center; gap: 9px; color: var(--ivy-navy-800, #1b2b43); }
+.full-mock-device-check h3 { margin: 0; font-size: 14px; font-weight: 750; }
+.full-mock-device-check > p { margin: 9px 0 13px; max-width: 75ch; font-size: 12px; line-height: 1.8; color: var(--ivy-text-muted, #586d89); }
+.full-mock-device-check button { max-width: 100%; white-space: normal; }
+.full-mock-device-check button:focus-visible { outline: 3px solid var(--ivy-arctic-600, #37659c); outline-offset: 3px; }
+.full-mock-device-check > p[role] { margin-bottom: 0; }

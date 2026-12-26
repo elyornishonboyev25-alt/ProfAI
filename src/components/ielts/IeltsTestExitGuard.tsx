@@ -38,12 +38,14 @@ export default function IeltsTestExitGuard({ children, mockId, active }: {
       // Canonical URL changes, section transitions and a submitted result keep
       // the same attempt; they must work even when an exam timer submits it.
       if (!target.pathname || target.pathname === route.pathname) return true
-      const payload = state as { mock?: { id?: string; section?: MockSectionKey }; result?: { testId?: string }; completedSection?: MockSectionKey } | null
+      const payload = state as { mock?: { id?: string; section?: MockSectionKey }; result?: { testId?: string }; completedSection?: MockSectionKey; savedResults?: boolean } | null
       if (payload?.result?.testId && target.pathname === `/results/${payload.result.testId}`) return true
       if (id && payload?.mock?.id === id && payload.mock.section && getFullMockSectionRedirect(id, payload.mock.section, target.pathname) === null) return true
       if (id && payload?.mock?.id === id && target.pathname === getFullMockPendingSection(id)?.launchPath) return true
       // A submitted section hands off to the mock page, which asks before the next one.
       if (id && target.pathname === `/mock/ielts/${id}` && payload?.completedSection) return true
+      // Reading the current attempt's saved report preserves its unfinished Speaking session.
+      if (id && target.pathname === `/mock/ielts/${id}` && payload?.savedResults && getFullMockCompletedSections(id).length > 0) return true
       return !!id && target.pathname === `/mock/ielts/${id}` && getFullMockCompletedSections(id).length === 4
     }
     const block = (leave: () => void) => { pending.current = leave; show() }

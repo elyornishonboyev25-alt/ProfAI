@@ -180,6 +180,7 @@ function SpeakingTestContent() {
         landingReady={!booting}
         inFullMock={Boolean(mockContext?.id)}
         onExit={exitTest}
+        onViewSavedResults={mockContext?.id ? () => navigate(`/mock/ielts/${mockContext.id}?results=saved`, { state: { from: mockFrom, savedResults: true } }) : undefined}
         sessionScope={mockContext?.id}
         onCompleted={mockContext?.id ? (analysis, transcript, sessionKey) => {
           const graded = analysis.source === 'ai' && analysis.assessmentMode === 'audio'
@@ -877,6 +878,7 @@ function FullMockRunner({
   landingReady = true,
   sessionScope,
   onCompleted,
+  onViewSavedResults,
 }: {
   mock: SpeakingFullMockEntry
   onExit: () => void
@@ -884,6 +886,7 @@ function FullMockRunner({
   landingReady?: boolean
   sessionScope?: string
   onCompleted?: (evaluation: SpeakingEvaluation, transcript: ExaminerTurn[], sessionKey: string) => void
+  onViewSavedResults?: () => void
   onSaved: (analysis: import('@/services/speakingAI').SpeakingEvaluation, transcript: import('@/services/speakingAI').ExaminerTurn[], launchMode: 'practice' | 'simulation') => void
 }) {
   const owner = useAuthStore(state => state.user?.id ?? 'guest')
@@ -941,6 +944,7 @@ function FullMockRunner({
         hideVocabularyReview={inFullMock}
         sessionScope={sessionScope}
         onCompleted={onCompleted}
+        onViewSavedResults={onViewSavedResults}
       />
     </div>
   )

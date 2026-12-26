@@ -5,6 +5,7 @@ import { useAuthStore } from '@/store/authStore'
 import { getInProcessAttempts, discardInProcessAttempt } from '@/utils/inProcessAttempts'
 import { getIeltsAttemptResumes, discardIeltsAttempt } from '@/utils/ieltsAttemptResume'
 import { resolveFullMockRouteState } from '@/utils/fullMockRouteState'
+import { getFullMockCompletedSections } from '@/utils/ieltsMockCatalog'
 import ConfirmDialog from '@/components/common/ConfirmDialog'
 import { useBillingText } from '@/features/billing/copy'
 
@@ -28,6 +29,8 @@ function EntryDecision({ exam, owner, children }: { exam: 'IELTS' | 'SAT'; owner
     try { if (window.sessionStorage.getItem(entryKey) === entryValue) return null } catch { /* The saved-choice screen remains available. */ }
     if (exam === 'IELTS') {
       const mockId = location.pathname.match(/^\/mock\/ielts\/([^/]+)$/)?.[1]
+      // A saved report reads this attempt; it must never ask to replace its draft.
+      if (mockId && new URLSearchParams(location.search).get('results') === 'saved' && getFullMockCompletedSections(mockId).length > 0) return null
       if (mockId) return getInProcessAttempts('IELTS', owner).find(attempt => attempt.mockId === mockId) ?? null
       return getIeltsAttemptResumes(owner).find(attempt => attempt.pathname === location.pathname &&
         ((attempt.state as { mock?: { id?: string } } | null)?.mock?.id ?? new URLSearchParams(attempt.search).get('mock') ?? undefined) === route?.mock?.id) ?? null

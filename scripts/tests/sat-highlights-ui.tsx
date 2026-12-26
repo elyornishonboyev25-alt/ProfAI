@@ -1,4 +1,5 @@
 import React, { act, useState } from 'react'
+import i18n from '../../src/i18n'
 import { createRoot } from 'react-dom/client'
 import assert from 'node:assert/strict'
 import SATTextHighlights, { rangeForHighlight } from '../../src/components/sat/SATTextHighlights'
@@ -7,6 +8,7 @@ import { saveSATAttemptToHistory, loadSATAttemptHistory } from '../../src/featur
 import { createSATPracticeTest4Attempt } from '../../src/features/sat/practiceTest4'
 
 export async function run() {
+  await i18n.changeLanguage('en')
   const rect = { left: 100, top: 100, width: 80, height: 20, right: 180, bottom: 120, x: 100, y: 100, toJSON() {} }
   window.Range.prototype.getBoundingClientRect = () => rect
   window.Range.prototype.getClientRects = () => [rect] as unknown as DOMRectList

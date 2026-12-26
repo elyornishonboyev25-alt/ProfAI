@@ -1,6 +1,7 @@
 import { prepareIeltsRetake } from '@/utils/ieltsRetake'
 import { useAuthStore } from '@/store/authStore'
 import ProgressiveCatalog from './ProgressiveCatalog'
+import CatalogFilterMenu from './CatalogFilterMenu'
 import { useCopy } from '@/i18n/interface'
 import { useStudyAccessPrompt } from '@/features/billing/useStudyAccessPrompt'
 import StudyAccessChip from '@/features/billing/StudyAccessChip'
@@ -49,6 +50,7 @@ type CompactIeltsCatalogProps = {
   onLaunch: (row: CompactIeltsTestRow) => void
   headerExtra?: ReactNode
   contentFilters?: ReactNode
+  contentFilterCount?: number
   onResetFilters?: () => void
   embedded?: boolean
   filters?: readonly { value: string; label: string }[]
@@ -92,6 +94,7 @@ export default function CompactIeltsCatalog({
   onLaunch,
   headerExtra,
   contentFilters,
+  contentFilterCount,
   onResetFilters,
   embedded = false,
   filters,
@@ -176,8 +179,8 @@ export default function CompactIeltsCatalog({
           </div>
         </div>
 
-        {contentFilters}
         <div className="exam-catalog-toolbar">
+          {contentFilters && <CatalogFilterMenu activeCount={contentFilterCount} resultCount={rows.length} onReset={() => { onSearchChange(''); onResetFilters?.() }}>{contentFilters}</CatalogFilterMenu>}
           {!contentFilters && filters && activeFilter && onFilterChange ? (
           <div className="exam-catalog-filters" role="group" aria-label={uiCopy("{{value1}} test type", { value1: String(meta.label) })}>
             {filters.map((filter) => (

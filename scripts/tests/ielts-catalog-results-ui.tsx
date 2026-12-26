@@ -46,7 +46,10 @@ export async function run() {
   }
   const firstCard = () => element.querySelector<HTMLElement>('.ielts-catalog-card')!
   const clickFilter = async (label: string) => {
-    const button = [...element.querySelectorAll<HTMLButtonElement>('[aria-pressed]')].find(item => item.textContent?.trim() === label || item.querySelector('strong')?.textContent === label)!
+    if (['Task 1', 'Task 2', 'Full Test'].includes(label) && !document.querySelector('.catalog-filter-popover')) {
+      await act(async () => element.querySelector<HTMLButtonElement>('.catalog-filter-trigger')?.click())
+    }
+    const button = [...document.querySelectorAll<HTMLButtonElement>('[aria-pressed]')].find(item => item.textContent?.trim() === label || item.querySelector('strong')?.textContent === label)!
     assert.ok(button, `Filter ${label} exists`)
     await act(async () => button.click())
   }

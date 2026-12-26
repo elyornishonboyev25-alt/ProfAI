@@ -1,4 +1,5 @@
 const deletedOwners = new Set<string>()
+const discardedPrefixes = new Map<string, Set<string>>()
 const writes = new Map<string, Promise<void>>()
 const recordings = new Map<string, Blob>()
 const storageKey = (owner: string, key: string) => JSON.stringify([owner, key])
@@ -36,7 +37,7 @@ async function writeTestAudio(owner: string, key: string, blob: Blob) {
 
 /** Serialize snapshots: a slower earlier open must never overwrite the final clip. */
 export function saveTestAudio(owner: string, key: string, blob: Blob): Promise<void> {
-  if (deletedOwners.has(owner)) return Promise.resolve()
+  if (deletedOwners.has(owner) || [...(discardedPrefixes.get(owner) ?? [])].some(prefix => key.startsWith(prefix))) return Promise.resolve()
   const id = storageKey(owner, key)
   recordings.set(id, blob)
   const previous = writes.get(id) ?? Promise.resolve()
@@ -65,6 +66,8 @@ export async function readTestAudio(owner: string, key: string): Promise<Blob | 
 
 /** Remove just one discarded attempt, including in-flight recorder checkpoints. */
 export async function deleteTestAudioPrefix(owner: string, keyPrefix: string) {
+  if (!discardedPrefixes.has(owner)) discardedPrefixes.set(owner, new Set())
+  discardedPrefixes.get(owner)!.add(keyPrefix)
   const matches = (id: string) => {
     const [account, key] = JSON.parse(id) as [string, string]
     return account === owner && key.startsWith(keyPrefix)

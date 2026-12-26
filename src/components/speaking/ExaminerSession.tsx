@@ -36,6 +36,7 @@ import { getIeltsSpeakingFullMockCatalog } from '@/utils/ieltsSpeakingCatalog'
 import MicVisualizer from './MicVisualizer'
 import SpeakingResult from './SpeakingResult'
 import SpeakingConnectionGate from './SpeakingConnectionGate'
+import { examinerQuestionDelivery } from '@/lib/examinerConversation'
 import { needsEnglishReminder } from '@/lib/speakingLanguage'
 
 export type SessionConfig = {
@@ -403,14 +404,15 @@ export default function ExaminerSession({
   const speakExaminer = useCallback(
     (text: string, next: () => void, replay = false) => {
       if (disposedRef.current) return
+      text = examinerQuestionDelivery(text)
       const playback = playbackRef.current ?? new ExaminerPlayback()
       playbackRef.current = playback
       cancelSpeech()
       setPhase('examiner_speaking')
       setCurrentPrompt(text)
       const lastTurn = historyRef.current[historyRef.current.length - 1]
-      const examinerIndex = historyRef.current.filter(turn => turn.role === 'examiner').length - (replay && lastTurn?.role === 'examiner' && lastTurn.text === text ? 1 : 0)
-      let shown = replay && lastTurn?.role === 'examiner' && lastTurn.text === text
+      const examinerIndex = historyRef.current.filter(turn => turn.role === 'examiner').length - (replay && lastTurn?.role === 'examiner' && examinerQuestionDelivery(lastTurn.text) === text ? 1 : 0)
+      let shown = replay && lastTurn?.role === 'examiner' && examinerQuestionDelivery(lastTurn.text) === text
       const reveal = () => {
         if (shown) return
         shown = true
@@ -525,6 +527,7 @@ export default function ExaminerSession({
         style: stage.conversational ? 'friend' : 'examiner',
       }).then((reply) => {
         if (disposedRef.current || version !== sessionVersionRef.current) return
+        if (!reply.trim()) { moveIdxRef.current += 1; advance(); return }
         speakExaminer(reply, () => setPhase('awaiting_answer'))
       })
     } else if (move.type === 'cuecard') {
@@ -653,7 +656,7 @@ export default function ExaminerSession({
       } else {
         const move = saved.stages[saved.stageIndex]?.moves[saved.moveIndex]
         speakExaminer(saved.prompt, () => {
-          if (saved.phase === 'examiner_speaking' && move?.type === 'seed' && move.text !== saved.prompt) advance()
+          if (saved.phase === 'examiner_speaking' && move?.type === 'seed' && examinerQuestionDelivery(move.text) !== examinerQuestionDelivery(saved.prompt)) advance()
           else if (saved.phase === 'examiner_speaking' && move?.type === 'cuecard' && !saved.cueCard) advance()
           else if (saved.phase === 'examiner_speaking' && move?.type === 'cuecard') {
             if (saved.prepFinished) {

@@ -6,7 +6,7 @@ import MockIELTS from '@/pages/MockIELTS'
 import MockIELTSRun from '@/pages/MockIELTSRun'
 import i18n from '@/i18n'
 import FullMockSectionGate from '@/components/ielts/FullMockSectionGate'
-import { getFullMockById, getFullMockCompletedSections, getFullMockResults, saveFullMockSectionResult } from '@/utils/ieltsMockCatalog'
+import { getFullMockCatalog, getFullMockCompletedSections, getFullMockResults, retakeFullMock, saveFullMockSectionResult } from '@/utils/ieltsMockCatalog'
 import { accountStorageFor } from '@/utils/accountStorage'
 import { useAuthStore } from '@/store/authStore'
 
@@ -15,7 +15,7 @@ export async function run() {
   await i18n.changeLanguage('en')
   const element = document.getElementById('root')!
   const root = createRoot(element)
-  const mock = getFullMockById('full-mock-1')!
+  const mock = getFullMockCatalog().find(mock => mock.fullyReady)!
   const storage = accountStorageFor('guest')
   let state: unknown
   function Runner() { state = useLocation().state; return <div data-runner>Fresh test</div> }
@@ -39,14 +39,21 @@ export async function run() {
       <Route path="/mock/ielts/:mockId" element={<MockIELTSRun />} />
       <Route path="/test/:type/:id" element={<FullMockSectionGate><Runner /></FullMockSectionGate>} />
     </Routes></MemoryRouter>))
+    const search = element.querySelector<HTMLInputElement>('[aria-label="Search full mocks"]')!
+    await act(async () => {
+      Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, 'value')!.set!.call(search, mock.title)
+      search.dispatchEvent(new window.Event('input', { bubbles: true }))
+    })
     const completedCard = element.querySelector('.tl-fullmock-card')!
     assert.equal(completedCard.tagName, 'ARTICLE', 'No invalid nested interactive buttons')
     assert.ok(completedCard.textContent?.includes('View results'), 'Completed results remain accessible without resetting the attempt')
     assert.ok(completedCard.textContent?.includes('Overall band'))
     assert.equal(completedCard.textContent?.includes('4/4 completed'), false, 'Catalog rows show section chips, not a completion counter')
-    const retake = completedCard.querySelector<HTMLButtonElement>('[aria-label="Retake Full Mock 1"]')!
-    assert.ok(retake)
-    await act(async () => retake.click())
+    assert.equal(completedCard.querySelector(`[aria-label="Retake Full Mock ${mock.index}"]`), null, 'Catalog actions preserve completed attempts')
+    await act(async () => completedCard.querySelector<HTMLButtonElement>(`[aria-label="Review Full Mock ${mock.index}"]`)!.click())
+    assert.ok(element.querySelector('.full-mock-results'))
+    assert.equal(getFullMockCompletedSections(mock.id).length, 4, 'Opening results cannot reset a completed attempt')
+    await act(async () => { assert.equal(retakeFullMock(mock.id), true) })
     assert.equal(element.querySelector('video'), null, 'Retake has no video gate')
     assert.equal(element.querySelector('[data-runner]'), null, 'Retake waits for readiness confirmation')
     assert.ok(element.querySelector('.mrp-header .mock-run-start'), 'Retake starts with the mode choice')

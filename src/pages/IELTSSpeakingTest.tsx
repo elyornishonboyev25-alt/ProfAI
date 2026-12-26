@@ -47,6 +47,7 @@ import { analyzeSpeakingResponse, evaluateSpeaking, type SpeakingResponseAnalysi
 import { analyseTranscript } from '@/lib/speakingScoring'
 import SpeakingResult from '@/components/speaking/SpeakingResult'
 import ExaminerSession from '@/components/speaking/ExaminerSession'
+import { examinerQuestionDelivery } from '@/lib/examinerConversation'
 import { useAuthStore, type AuthState } from '@/store/authStore'
 import { useSpeakingStore } from '@/store/speakingStore'
 import { useBadgeStore } from '@/store/badgeStore'
@@ -98,7 +99,7 @@ function blankAnswer(question: QuestionItem): AnswerState {
 
 function questionsForDay(day: SpeakingDayEntry): QuestionItem[] {
   if (day.content.kind === 'part1') {
-    return day.content.topic.questions.map((qa) => ({ prompt: qa.q, sample: qa.sample }))
+    return day.content.topic.questions.map((qa) => ({ prompt: examinerQuestionDelivery(qa.q), sample: qa.sample }))
   }
   if (day.content.kind === 'part2') {
     const c = day.content.card
@@ -109,7 +110,7 @@ function questionsForDay(day: SpeakingDayEntry): QuestionItem[] {
       },
     ]
   }
-  return day.content.theme.questions.map((qa) => ({ prompt: qa.q, sample: qa.sample }))
+  return day.content.theme.questions.map((qa) => ({ prompt: examinerQuestionDelivery(qa.q), sample: qa.sample }))
 }
 
 export default function IELTSSpeakingTest() {

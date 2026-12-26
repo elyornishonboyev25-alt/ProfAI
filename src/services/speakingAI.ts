@@ -13,6 +13,7 @@ import { waitForSpeakingAssessmentRetry } from '@/lib/speakingRateLimit'
 import { collectSpeakingRewrites, validateSpeakingRewrites } from '../../backend/src/services/speakingRewrites'
 import { FAIR_ASSESSMENT_POLICY, SPEAKING_CALIBRATION } from '../../backend/src/services/ieltsAssessmentPolicy'
 import { useAuthStore } from '@/store/authStore'
+import { appropriateExaminerTurn, examinerFallbackQuestion, examinerQuestionDelivery } from '@/lib/examinerConversation'
 
 async function speakingGeneration(system: string, message: string, tokens: number, purpose: 'speaking_examiner' | 'speaking_evaluation'): Promise<string> {
   const controller = new AbortController()
@@ -47,10 +48,13 @@ function buildExaminerSystemPrompt(persona: string): string {
 
 VOICE & MANNER:
 - Warm, calm, professional. British English. Speak naturally, as if face to face.
-- Ask ONE question at a time. Keep each turn SHORT (1–2 sentences, max ~35 words) because it will be read aloud.
+- Ask ONE clear question at a time. Keep each turn SHORT (1–2 sentences, max ~35 words) because it will be read aloud.
+- Do not append stock prompts such as "Why or why not?", "Why/why not?", or a second reason question. Ask for a reason only when it adds something the candidate has not already explained.
 - Never repeat or paraphrase a question that already appears in the conversation history.
 - NEVER give feedback, scores, corrections, or praise about their English during the test. Stay in role as the examiner.
-- Use the candidate's own words to ask genuine, adaptive follow-ups (e.g. they say "I play football" → "What position do you play, and why?").
+- Use the candidate's own words for specific follow-ups (e.g. "I play football" → "What position do you usually play?"). Vary the focus between an example, a detail, an experience or a comparison; do not repeatedly ask why.
+- Part 1: brief questions about the candidate's own life and familiar topics. Part 2: allow the uninterrupted long turn; follow-ups are brief rounding-off questions. Part 3: explore broader ideas, consequences and comparisons linked to the topic.
+- If an answer already gives a reason, develop a different aspect instead of asking the candidate to explain the same reason again. Avoid empty praise such as "That's interesting" before each question.
 - Remember everything said earlier in the conversation and occasionally refer back to it ("You mentioned earlier that…").
 - Do not number your questions or say "Question 1". Just ask, like a person.
 - No markdown, no emojis, no stage directions. Output ONLY the words you would say aloud.
@@ -89,17 +93,6 @@ function historyToText(history: ExaminerTurn[], candidateName?: string): string 
     .join('\n')
 }
 
-function normalizeExaminerQuestion(value: string): string {
-  return value.trim().toLowerCase().replace(/\s+/g, ' ')
-}
-
-function wasAlreadyAsked(reply: string, history: ExaminerTurn[]): boolean {
-  const normalizedReply = normalizeExaminerQuestion(reply)
-  return history.some(
-    (turn) => turn.role === 'examiner' && normalizeExaminerQuestion(turn.text) === normalizedReply,
-  )
-}
-
 /** Generate the examiner's next spoken line. Falls back to a scripted line on error. */
 export async function getExaminerReply(params: ExaminerReplyParams): Promise<string> {
   const persona = params.persona ?? DEFAULT_PERSONA
@@ -129,8 +122,8 @@ Respond with JSON only: { "reply": "<what you say next>" }`
   try {
     const raw = await speakingGeneration(system, userMessage, 256, 'speaking_examiner')
     const parsed = JSON.parse(extractJSON(raw)) as { reply?: string }
-    const reply = (parsed.reply ?? '').trim()
-    if (reply && !wasAlreadyAsked(reply, params.history)) return reply
+    const reply = examinerQuestionDelivery(typeof parsed.reply === 'string' ? parsed.reply : '')
+    if (appropriateExaminerTurn(reply, params.history, params.directive, params.style === 'friend')) return reply
   } catch {
     // fall through to scripted fallback
   }
@@ -140,30 +133,7 @@ Respond with JSON only: { "reply": "<what you say next>" }`
 function fallbackExaminerLine(params: ExaminerReplyParams): string {
   if (params.directive === 'closing') return 'Thank you. That brings us to the end of this part.'
   if (params.directive === 'transition' && params.seedQuestion) return params.seedQuestion
-  const generic = params.part === 3 ? [
-    'Why do you think this has changed in recent years?',
-    'What effect could this have on society in the future?',
-    'Do you think the same is true for younger and older people?',
-    'How might this be different in other countries?',
-  ] : params.part === 0 ? [
-    'Could you tell me a little more about that?',
-    'Why do you think that is?',
-    'Can you give me an example?',
-    'What led you to that view?',
-  ] : [
-    'That’s interesting — could you tell me a little more about that?',
-    'Is that something you do often?',
-    'What do you like about it?',
-    'Has that changed for you over time?',
-  ]
-  const asked = new Set(
-    params.history
-      .filter((turn) => turn.role === 'examiner')
-      .map((turn) => normalizeExaminerQuestion(turn.text)),
-  )
-  const unused = generic.filter((question) => !asked.has(normalizeExaminerQuestion(question)))
-  const choices = unused.length > 0 ? unused : generic
-  return choices[Math.floor(Math.random() * choices.length)]
+  return examinerFallbackQuestion(params.part, params.history)
 }
 
 // ── Band scoring ────────────────────────────────────────────────────────────

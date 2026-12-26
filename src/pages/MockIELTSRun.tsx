@@ -159,6 +159,7 @@ function MockIELTSRunContent() {
   const overallBand = mockId ? getFullMockOverallBand(mockId) : null
   // Attempts started before modes existed followed exam rules.
   const mode: FullMockMode | null = chosenMode ?? (completedKeys.length ? 'exam' : null)
+  const canRunExam = !!mock && mock.sections.every(section => section.available || completedSet.has(section.key))
 
   useEffect(() => {
     if (!mock?.fullyReady || completedKeys.length !== MOCK_SECTION_COUNT || overallBand === null) return
@@ -183,12 +184,13 @@ function MockIELTSRunContent() {
   const launchSection = useCallback(
     (section: MockSection) => {
       if (!section.launchPath || !mock) return
+      if (!canRunExam && mode !== 'practice') { setPickedMode('practice'); setPicker(true); return }
       void enter()
       navigate(section.launchPath, {
         state: fullMockLaunchState(mock.id, section.key, from),
       })
     },
-    [enter, from, mock, navigate],
+    [enter, from, mock, navigate, canRunExam, mode],
   )
 
   if (!mock) {
@@ -216,7 +218,7 @@ function MockIELTSRunContent() {
   const viewingSavedResults = liveDone > 0 && new URLSearchParams(location.search).get('results') === 'saved'
   if (allSectionsDone || viewingSavedResults) return <FullMockResults key={`${userId}:${mock.id}`} mock={mock} results={sectionResults} overall={overallBand}
     onBack={() => allSectionsDone ? navigate('/ielts/tests#mocks', { state: { from: from ?? 'mock' } }) : navigate(`/mock/ielts/${mock.id}`, { replace: true, state: { from } })} onReview={reviewSection}
-    onResume={!allSectionsDone ? () => {
+    onResume={!allSectionsDone && (canRunExam || mode === 'practice') && getFullMockPendingSection(mock.id) ? () => {
       const next = getFullMockPendingSection(mock.id)
       if (!next?.launchPath) return
       void enter()
@@ -291,7 +293,9 @@ function MockIELTSRunContent() {
     }
   }
 
-  const primaryAction = mode === null
+  const primaryAction = !canRunExam && mode !== 'practice'
+    ? { label: text('Practise available sections', 'Mavjud bo‘limlarni mashq qilish', 'Практиковать доступные разделы'), run: () => { setPickedMode('practice'); setPicker(true) } }
+    : mode === null
     ? { label: text('Start mock', 'Mockni boshlash', 'Начать тест'), run: () => { setPickedMode('exam'); setPicker(true) } }
     : nextSection
       ? {
@@ -304,7 +308,7 @@ function MockIELTSRunContent() {
 
   const handoffSection = handoff ? mock.sections.find(section => section.key === handoff) ?? null : null
   const handoffScore = handoff && practice ? scoreLabel(handoff) : null
-  const handoffNext = handoff ? nextSection : null
+  const handoffNext = handoff && (canRunExam || practice) ? nextSection : null
 
   return (
     <main className="workspace-page mock-run-page">
@@ -330,11 +334,12 @@ function MockIELTSRunContent() {
             <div className="mrp-header-actions">
               {liveDone > 0 && <button type="button" className="mrp-secondary" onClick={() => navigate(`/mock/ielts/${mock.id}?results=saved`, { state: { from, savedResults: true } })}><BookOpen size={17} />{text('View saved results', 'Saqlangan natijalar', 'Сохранённые результаты')}</button>}
               {primaryAction && <button type="button" className="mrp-primary mock-run-start" onClick={primaryAction.run}><PlayCircle size={18} />{primaryAction.label}</button>}
-              {canChangeMode && <button type="button" className="mrp-link" onClick={() => { setPickedMode(mode ?? 'exam'); setPicker(true) }}>{text('Change mode', 'Rejimni o‘zgartirish', 'Сменить режим')}</button>}
+              {canChangeMode && <button type="button" className="mrp-link" onClick={() => { setPickedMode(canRunExam ? mode ?? 'exam' : 'practice'); setPicker(true) }}>{text('Change mode', 'Rejimni o‘zgartirish', 'Сменить режим')}</button>}
             </div>
           </div>
         </header>
 
+        {!canRunExam && <aside className="mrp-availability-notice" role="status"><BookOpen size={20} /><div><strong>{text('This mock has an unavailable section', 'Bu mockning bir bo‘limi mavjud emas', 'В этом тесте есть недоступный раздел')}</strong><p>{text('Practise the available sections or choose a complete mock for an overall band. Your saved answers and results remain available.', 'Mavjud bo‘limlarni mashq qiling yoki umumiy band uchun to‘liq mock tanlang. Saqlangan javoblar va natijalar ochiq qoladi.', 'Практикуйте доступные разделы или выберите полный тест для общего балла. Сохранённые ответы и результаты остаются доступны.')}</p><button type="button" className="mrp-secondary" onClick={backToCatalog}>{text('Choose another mock', 'Boshqa mock tanlash', 'Выбрать другой тест')}</button></div></aside>}
         <ol className="mrp-sections" aria-label={text('Mock sections', 'Mock bo‘limlari', 'Разделы теста')}>
           {mock.sections.map((section, index) => {
             const Icon = SECTION_ICONS[section.key]
@@ -448,6 +453,7 @@ function MockIELTSRunContent() {
                 ]
             return (
               <button key={value} type="button" role="radio" aria-checked={pickedMode === value} data-autofocus={pickedMode === value ? '' : undefined}
+                disabled={exam && !canRunExam}
                 className={`mrp-mode${pickedMode === value ? ' is-selected' : ''}`} onClick={() => setPickedMode(value)}>
                 <span className="mrp-mode-top">
                   <span className="mrp-mode-icon">{exam ? <ShieldCheck size={20} /> : <Shuffle size={20} />}</span>
@@ -455,6 +461,7 @@ function MockIELTSRunContent() {
                   <span className="mrp-mode-radio" aria-hidden="true" />
                 </span>
                 <strong>{modeLabel(value)}</strong>
+                {exam && !canRunExam && <p className="mrp-mode-unavailable">{text('All four sections are required for Exam mode.', 'Imtihon rejimi uchun to‘rtta bo‘lim kerak.', 'Для режима экзамена нужны все четыре раздела.')}</p>}
                 <ul>{points.map(point => <li key={point}><CheckCircle2 size={14} />{point}</li>)}</ul>
               </button>
             )
@@ -464,6 +471,7 @@ function MockIELTSRunContent() {
         <div className="mrp-dialog-actions">
           <button type="button" className="mrp-secondary" onClick={() => setPicker(false)}>{text('Cancel', 'Bekor qilish', 'Отмена')}</button>
           <button type="button" className="mrp-primary" onClick={() => {
+            if (pickedMode === 'exam' && !canRunExam) return
             setFullMockMode(mock.id, pickedMode)
             setChosenMode(pickedMode)
             setPicker(false)

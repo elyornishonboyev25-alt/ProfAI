@@ -25,6 +25,7 @@ export default function FullMockResults({ mock, results, onBack, onReview, onReg
   const { c: uiCopy } = useCopy()
   const text = useBillingText()
   const complete = mock.sections.every(section => !!results[section.key])
+  const missingUnavailable = mock.sections.some(section => !section.available && !results[section.key])
   const [selected, setSelected] = useState<MockSectionKey | null>(null)
   const [regrading, setRegrading] = useState(false)
   const [error, setError] = useState('')
@@ -91,7 +92,7 @@ export default function FullMockResults({ mock, results, onBack, onReview, onReg
           </button>
         })}
       </div>
-      {!complete && <div className="full-mock-assessment-notice is-incomplete" role="status"><div><h3>{text('Your progress is safe', 'Natijalaringiz saqlangan', 'Ваш прогресс сохранён')}</h3><p>{text('Unfinished sections have no band yet. Your overall band appears only after all four scores are ready.', 'Tugallanmagan bo‘limlarga hali ball berilmagan. Umumiy band to‘rtta ball tayyor bo‘lgach chiqadi.', 'Незавершённые разделы пока без оценки. Общий балл появится после всех четырёх оценок.')}</p></div>{onResume && <button type="button" className="mock-run-review" onClick={onResume}>{text('Continue test', 'Testni davom ettirish', 'Продолжить тест')} <ArrowUpRight size={16} /></button>}</div>}
+      {!complete && <div className="full-mock-assessment-notice is-incomplete" role="status"><div><h3>{text('Your progress is safe', 'Natijalaringiz saqlangan', 'Ваш прогресс сохранён')}</h3><p>{missingUnavailable ? text('A remaining section is unavailable. Your completed results are saved; choose a complete mock for an overall band.', 'Qolgan bo‘limlardan biri mavjud emas. Natijalaringiz saqlangan; umumiy band uchun to‘liq mock tanlang.', 'Один из оставшихся разделов недоступен. Результаты сохранены; выберите полный тест для общего балла.') : text('Unfinished sections have no band yet. Your overall band appears only after all four scores are ready.', 'Tugallanmagan bo‘limlarga hali ball berilmagan. Umumiy band to‘rtta ball tayyor bo‘lgach chiqadi.', 'Незавершённые разделы пока без оценки. Общий балл появится после всех четырёх оценок.')}</p></div>{onResume && <button type="button" className="mock-run-review" onClick={onResume}>{text('Continue test', 'Testni davom ettirish', 'Продолжить тест')} <ArrowUpRight size={16} /></button>}</div>}
       {speakingPending && <div className="full-mock-assessment-notice" role="status"><div><h3><UiText text={"Your answers are saved"} /></h3><p><UiText text={"All four sections are complete. Your overall band will appear after Speaking is assessed."} /></p></div>{onRegrade && !readOnly && <button type="button" disabled={regrading} className="mock-run-review" onClick={() => void regrade()}>{regrading ? <UiText text={"Assessing your saved recordings..."} /> : <UiText text={"Retry Speaking assessment"} />}</button>}</div>}
       {error && <p role="alert" className="full-mock-assessment-error">{error}</p>}
       {selected && section && saved && <section ref={detailRef} tabIndex={-1} aria-labelledby="full-mock-section-title" id="full-mock-result-detail" className="full-mock-result-detail" key={selected}>

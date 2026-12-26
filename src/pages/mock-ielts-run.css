@@ -193,3 +193,10 @@
   .mrp-glass, .mrp-dialog, .mrp-mode { border: 1px solid CanvasText; }
   .mrp-mode.is-selected { outline: 2px solid Highlight; }
 }
+.mrp-availability-notice { display: flex; align-items: flex-start; gap: 13px; margin: 20px 0; padding: 22px; border: 1px solid var(--ivy-arctic-200, #ceddf1); border-radius: 18px; background: linear-gradient(135deg, #ffffffc9, #e4ebf880); color: var(--ivy-navy-800, #1b2b43); }
+.mrp-availability-notice > svg { flex-shrink: 0; margin-top: 3px; }
+.mrp-availability-notice strong { font-size: 15px; }
+.mrp-availability-notice p { max-width: 75ch; margin: 7px 0 14px; color: var(--ivy-text-secondary, #344968); font-size: 13px; line-height: 1.8; }
+.mrp-mode:disabled { opacity: .6; cursor: default; }
+.mrp-mode:disabled:hover { transform: none; }
+.mrp-mode-unavailable { margin-top: 8px; color: var(--ivy-text-secondary, #344968); font-size: 12px; line-height: 1.7; }

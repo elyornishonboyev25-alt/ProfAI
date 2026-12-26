@@ -67,7 +67,8 @@ jobs:
           node scripts/test-listening-parts-ui.mjs scripts/tests/writing-grouped-results-ui.tsx
           node scripts/test-listening-parts-ui.mjs scripts/tests/ielts-review-improvements-ui.tsx
           node scripts/test-listening-parts-ui.mjs scripts/tests/coach-studio.tsx
-          node scripts/test-listening-parts-ui.mjs scripts/tests/full-mock-flow-ui.tsx
+          npm run test:full-mocks
+          npm run test:exam-reliability
 
       - name: Build frontend
         run: npm run build

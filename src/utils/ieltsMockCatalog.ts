@@ -466,6 +466,10 @@ export function getFullMockSectionRedirect(mockId: string, section: MockSectionK
     const done = getFullMockCompletedSections(mockId).includes(section)
     return target?.available && !done && target.launchPath === pathname ? null : `/mock/ielts/${mockId}`
   }
+  const completed = new Set(getFullMockCompletedSections(mockId))
+  // A full exam cannot skip a withdrawn/missing paper. Existing completed
+  // papers still count so older attempts can finish their remaining sections.
+  if (mock.sections.some(entry => !entry.available && !completed.has(entry.key))) return `/mock/ielts/${mockId}`
   const pending = getFullMockPendingSection(mockId)
   if (pending?.key === section && pending.launchPath === pathname) return null
   return pending?.launchPath ?? `/mock/ielts/${mockId}`

@@ -45,8 +45,8 @@ export async function run() {
     })
     return request
   } } as unknown as IDBFactory
-  const mock = getFullMockById('full-mock-1')!
-  const speaking = findIeltsSpeakingFullMock('speaking-full-1')!
+  const mock = getFullMockById('full-mock-6')!
+  const speaking = findIeltsSpeakingFullMock(`speaking-full-${mock.index}`)!
   const config = { mode: 'full_mock', mockSeed: { part1: speaking.parts.part1.questions.map(q => q.q), part2: { title: speaking.parts.part2.title, bullets: speaking.parts.part2.bullets, followUp: speaking.parts.part2.followUp }, part3: speaking.parts.part3.questions.map(q => q.q) } }
   const legacyKey = `profai:speaking:examiner:${speaking.title}:${JSON.stringify(config)}`
   const text = 'I like read books at home with my sister.'
@@ -79,10 +79,10 @@ export async function run() {
     useAuthStore.setState({ user: { id: 'pending-speaking-learner', fullName: 'Test Learner', email: 'learner@example.test', role: 'USER', premium: true, xp: 0, level: 1, currentStreak: 0, onboardingCompleted: true } })
     useBadgeStore.setState({ records: [] })
     for (const skill of ['listening', 'reading', 'writing'] as const) saveFullMockSectionResult(mock.id, skill, { band: 7, testId: skill, completedAt: '2026-10-14' })
-    accountStorage.setItem('profai:full-mock:intro:v1:full-mock-1:speaking', 'started')
+    accountStorage.setItem(`profai:full-mock:intro:v1:${mock.id}:speaking`, 'started')
     accountStorage.setItem(legacyKey, JSON.stringify({ phase: 'result', chat: [], prompt: '', activePart: 3, cueCard: null, prepNotes: '', stages: [], stageIndex: 0, moveIndex: 0, answers: [evaluation.stats], history: transcript, prepDeadline: 0, speakDeadline: 0, pendingDuration: 0, audioCount: 1, audioKey: 'saved-audio' }))
     await mount(mock.sections[3].launchPath!, fullMockLaunchState(mock.id, 'speaking'))
-    assert.equal(path, '/mock/ielts/full-mock-1', 'An outage still routes the completed exam to its full report')
+    assert.equal(path, `/mock/ielts/${mock.id}`, 'An outage still routes the completed exam to its full report')
     assert.equal(assessmentCalls, 1, 'Finished recordings restore without a new microphone or a new exam')
     assert.ok(element.querySelector('.full-mock-results'))
     assert.equal(element.querySelectorAll('.full-mock-result-review').length, 4)
@@ -94,7 +94,7 @@ export async function run() {
     await click('Generate improved answer')
     assert.ok(element.textContent?.includes('I enjoy reading books at home with my sister.'))
     assert.equal(getFullMockResults(mock.id).speaking?.speaking?.evaluation.improvedAnswers?.[0].improved, 'I enjoy reading books at home with my sister.')
-    await mount('/mock/ielts/full-mock-1')
+    await mount(`/mock/ielts/${mock.id}`)
     await act(async () => element.querySelector<HTMLButtonElement>('#result-card-speaking')!.click())
     assert.ok(element.textContent?.includes('I enjoy reading books at home with my sister.'), 'The repaired answer persists after reload')
     await click('Retry Speaking assessment')
@@ -125,7 +125,7 @@ export async function run() {
     assert.equal(assessmentCalls, 3, 'A graded attempt is never assessed again on reconnect')
     assert.ok(element.querySelector('.mock-run-band')?.textContent?.startsWith('7.0'))
     assert.equal(element.querySelectorAll('.full-mock-result-review').length, 4)
-    await mount('/mock/ielts/full-mock-1')
+    await mount(`/mock/ielts/${mock.id}`)
     assert.ok(element.querySelector('.mock-run-band')?.textContent?.startsWith('7.0'), 'The final overall persists')
     const checkpointKey = getFullMockResults(mock.id).speaking?.speaking?.sessionKey
     assert.ok(checkpointKey)

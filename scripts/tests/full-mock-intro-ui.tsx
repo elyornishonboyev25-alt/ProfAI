@@ -6,18 +6,20 @@ import FullMockSectionGate from '@/components/ielts/FullMockSectionGate'
 import MockIELTS from '@/pages/MockIELTS'
 import MockIELTSRun from '@/pages/MockIELTSRun'
 import { accountStorageFor } from '@/utils/accountStorage'
-import { fullMockLaunchState, getFullMockById, getFullMockOverallBand, saveFullMockSectionResult } from '@/utils/ieltsMockCatalog'
+import { fullMockLaunchState, getFullMockCatalog, getFullMockCompletedSections, getFullMockOverallBand, retakeFullMock, saveFullMockSectionResult } from '@/utils/ieltsMockCatalog'
 import i18n from '@/i18n'
+import { useAuthStore } from '@/store/authStore'
 
 export async function run() {
   await i18n.changeLanguage('en')
   const element = document.getElementById('root')!
-  const mock = getFullMockById('full-mock-1')!
+  const [mock, second] = getFullMockCatalog().filter(mock => mock.fullyReady)
   let root: ReturnType<typeof createRoot> | undefined
   let mounts = 0
   let fullscreenCalls = 0
   let path = ''
   const oldFullscreen = document.documentElement.requestFullscreen
+  const originalUser = useAuthStore.getState().user
   document.documentElement.requestFullscreen = async () => { fullscreenCalls++ }
   function Runner() { useEffect(() => { mounts++ }, []); path = useLocation().pathname; return <div data-runner>Actual exam runner</div> }
   const unmount = async () => { if (root) await act(async () => root!.unmount()); root = undefined }
@@ -34,6 +36,7 @@ export async function run() {
   }
   try {
     localStorage.clear()
+    useAuthStore.setState({ user: { id: 'intro-mock-qa', fullName: 'QA', email: 'qa@example.test', role: 'USER', premium: true, xp: 0, level: 1, currentStreak: 0, onboardingCompleted: true } })
     for (const section of mock.sections) {
       mounts = 0
       await mount(section.launchPath!, fullMockLaunchState(mock.id, section.key), true)
@@ -52,15 +55,27 @@ export async function run() {
     assert.ok(element.querySelector('[data-runner]'), 'Standalone practice still opens normally')
     await mount(mock.sections[0].launchPath!, { ...fullMockLaunchState(mock.id, 'listening'), reviewPayload: { result: {} } })
     assert.ok(element.querySelector('[data-runner]'), 'Saved review bypasses exam order redirects')
-    const second = getFullMockById('full-mock-2')!
     await mount(second.sections[3].launchPath!, fullMockLaunchState(second.id, 'speaking'))
     assert.equal(path, second.sections[0].launchPath, 'Stale later route goes directly to the first unfinished runner')
     await mount('/mock/ielts')
     const startExam = async () => {
-      await act(async () => element.querySelector<HTMLButtonElement>('.mrp-header .mock-run-start')!.click())
-      await act(async () => [...document.querySelectorAll<HTMLButtonElement>('.mrp-dialog button')].find(button => button.textContent?.includes('Start Listening'))!.click())
+      const start = element.querySelector<HTMLButtonElement>('.mrp-header .mock-run-start')
+      assert.ok(start, `Missing mock start action: ${element.textContent?.slice(0, 1800)}`)
+      await act(async () => start.click())
+      const confirm = [...document.querySelectorAll<HTMLButtonElement>('.mrp-dialog button')].find(button => button.textContent?.includes('Start Listening'))
+      assert.ok(confirm, `Missing Listening confirmation: ${document.body.textContent?.slice(-2200)}`)
+      await act(async () => confirm.click())
     }
-    await act(async () => element.querySelector<HTMLButtonElement>('[aria-label="Retake Full Mock 1"]')!.click())
+    assert.equal(element.querySelector(`[aria-label="Retake Full Mock ${mock.index}"]`), null, 'Catalog review never resets a completed exam')
+    const search = element.querySelector<HTMLInputElement>('[aria-label="Search full mocks"]')!
+    await act(async () => {
+      Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, 'value')!.set!.call(search, mock.title)
+      search.dispatchEvent(new window.Event('input', { bubbles: true }))
+    })
+    await act(async () => element.querySelector<HTMLButtonElement>(`[aria-label="Review Full Mock ${mock.index}"]`)!.click())
+    assert.ok(element.querySelector('.full-mock-results'), 'Completed catalog cards open the saved report')
+    assert.equal(getFullMockCompletedSections(mock.id).length, 4)
+    await act(async () => { assert.equal(retakeFullMock(mock.id), true) })
     assert.equal(element.querySelector('[data-runner]'), null, 'Retake asks for the mode first')
     await startExam()
     assert.ok(element.querySelector('[data-runner]'), 'Exam mode opens Listening')
@@ -68,7 +83,12 @@ export async function run() {
     assert.equal(fullscreenCalls, 1)
     localStorage.clear()
     await mount('/mock/ielts')
-    await act(async () => element.querySelector<HTMLButtonElement>('button.tl-launch')!.click())
+    const freshSearch = element.querySelector<HTMLInputElement>('[aria-label="Search full mocks"]')!
+    await act(async () => {
+      Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, 'value')!.set!.call(freshSearch, mock.title)
+      freshSearch.dispatchEvent(new window.Event('input', { bubbles: true }))
+    })
+    await act(async () => element.querySelector<HTMLButtonElement>(`[aria-label="Start Full Mock ${mock.index}"]`)!.click())
     await startExam()
     assert.ok(element.querySelector('[data-runner]'), 'Start opens Listening after the mode choice, without an intro video')
     assert.equal(element.querySelector('video'), null)
@@ -84,13 +104,14 @@ export async function run() {
     assert.equal(getFullMockOverallBand('full-mock-4'), null, 'All four grades are required')
     await unmount()
     localStorage.clear()
-    accountStorageFor('guest').setItem('ielts_test_session_listening-full-1:mock:full-mock-1', JSON.stringify({ isTestActive: true, deadline: Date.now() - 1 }))
+    accountStorageFor('intro-mock-qa').setItem(`ielts_test_session_${mock.sections[0].launchPath!.split('/').pop()}:mock:${mock.id}`, JSON.stringify({ isTestActive: true, deadline: Date.now() - 1 }))
     await mount(mock.sections[0].launchPath!, fullMockLaunchState(mock.id, 'listening'))
     assert.ok(element.querySelector('[data-runner]'), 'Expired saved sessions still reach the runner to submit')
     console.log('PASS: all four sections start without video; reload, StrictMode, stale routes, review, fullscreen, retake and official IELTS rounding')
   } finally {
     await unmount()
     document.documentElement.requestFullscreen = oldFullscreen
+    useAuthStore.setState({ user: originalUser })
     localStorage.clear()
   }
 }

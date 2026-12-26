@@ -1,5 +1,6 @@
 import { ArrowLeft, BookOpen, CheckCircle2, Clock3, Loader2, Mic, RotateCcw, ShieldCheck } from 'lucide-react'
 import { useBillingText } from '@/features/billing/copy'
+import { useCopy } from '@/i18n/interface'
 import './speaking-connection.css'
 
 export default function SpeakingConnectionGate({ starting, error, onRetry, onCancel, onExit, onViewResults }: {
@@ -11,6 +12,7 @@ export default function SpeakingConnectionGate({ starting, error, onRetry, onCan
   onViewResults?: () => void
 }) {
   const text = useBillingText()
+  const { c } = useCopy()
   return <main className="speaking-connection">
     <header><button type="button" onClick={onExit}><ArrowLeft size={17} />{text('Exam overview', 'Imtihon sahifasi', 'Обзор экзамена')}</button><span>IELTS Speaking</span><span><Clock3 size={15} />11–14 min</span></header>
     <section className="speaking-connection-card" aria-labelledby="speaking-connection-title" aria-busy={starting}>
@@ -18,7 +20,7 @@ export default function SpeakingConnectionGate({ starting, error, onRetry, onCan
         <span className="speaking-connection-icon">{starting ? <Loader2 size={30} className="speaking-connection-spinner" /> : <Mic size={30} />}</span>
         <p className="speaking-connection-label">{text('Speaking room', 'Speaking xonasi', 'Устная часть')}</p>
         <h1 id="speaking-connection-title">{starting ? text('Connecting your microphone', 'Mikrofon ulanmoqda', 'Подключаем микрофон') : text('Let’s check your microphone', 'Mikrofonni tekshiramiz', 'Проверим ваш микрофон')}</h1>
-        <p role={error ? 'alert' : 'status'}>{error || (starting ? text('Choose Allow in your browser’s microphone prompt. Your Speaking timer starts after the examiner’s instructions.', 'Brauzerning mikrofon so‘rovida Allow tugmasini bosing. Speaking vaqti imtihonchi ko‘rsatmasidan keyin boshlanadi.', 'Разрешите доступ к микрофону в браузере. Отсчёт Speaking начнётся после инструкций экзаменатора.') : text('Connect a microphone and allow access in the site settings near the address bar.', 'Mikrofonni ulang va manzil satri yonidagi sayt sozlamalarida ruxsat bering.', 'Подключите микрофон и разрешите доступ в настройках сайта рядом с адресной строкой.'))}</p>
+        <p role={error ? 'alert' : 'status'}>{error ? c(error) : starting ? text('Choose Allow in your browser’s microphone prompt. Your Speaking timer starts after the examiner’s instructions.', 'Brauzerning mikrofon so‘rovida Allow tugmasini bosing. Speaking vaqti imtihonchi ko‘rsatmasidan keyin boshlanadi.', 'Разрешите доступ к микрофону в браузере. Отсчёт Speaking начнётся после инструкций экзаменатора.') : text('Connect a microphone and allow access in the site settings near the address bar.', 'Mikrofonni ulang va manzil satri yonidagi sayt sozlamalarida ruxsat bering.', 'Подключите микрофон и разрешите доступ в настройках сайта рядом с адресной строкой.')}</p>
         <div className="speaking-connection-actions">
           {starting ? <button type="button" className="speaking-connection-secondary" onClick={onCancel}>{text('Cancel connection', 'Ulanishni bekor qilish', 'Отменить подключение')}</button> : <button type="button" className="speaking-connection-primary" onClick={onRetry}><RotateCcw size={17} />{text('Connect microphone', 'Mikrofonni ulash', 'Подключить микрофон')}</button>}
           {onViewResults && <button type="button" className="speaking-connection-secondary" onClick={onViewResults}><BookOpen size={17} />{text('View saved results', 'Saqlangan natijalar', 'Сохранённые результаты')}</button>}

@@ -6,7 +6,7 @@ import IELTSSpeakingTest from '@/pages/IELTSSpeakingTest'
 import MockIELTSRun from '@/pages/MockIELTSRun'
 import FullMockDeviceCheck from '@/components/ielts/FullMockDeviceCheck'
 import { microphoneError, requestSpeakingMicrophone, MICROPHONE_CONNECTION_TIMEOUT_MS } from '@/lib/speakingMedia'
-import { fullMockLaunchState, getFullMockById, getFullMockCompletedSections, getFullMockOverallBand, getFullMockResults, saveFullMockSectionResult } from '@/utils/ieltsMockCatalog'
+import { fullMockLaunchState, getFullMockCatalog, getFullMockCompletedSections, getFullMockOverallBand, getFullMockResults, saveFullMockSectionResult } from '@/utils/ieltsMockCatalog'
 import { apiClient } from '@/lib/apiClient'
 import { useAuthStore } from '@/store/authStore'
 import i18n from '@/i18n'
@@ -63,10 +63,13 @@ export async function run() {
     request = async () => { throw new DOMException('Denied', 'NotAllowedError') }
     await assert.rejects(requestSpeakingMicrophone(), { name: 'NotAllowedError' })
     assert.match(microphoneError(new DOMException('', 'TimeoutError')), /saved answers are safe/)
+    request = async () => stream
+    assert.equal(await requestSpeakingMicrophone(), stream, 'A successful connection returns the live stream')
+    assert.equal(released, 2, 'Successful streams belong to the caller and stay open')
 
     localStorage.clear()
     useAuthStore.setState({ user: { id: 'microphone-recovery-qa', fullName: 'QA', email: 'qa@example.test', role: 'USER', premium: true, xp: 0, level: 1, currentStreak: 0, onboardingCompleted: true } })
-    const mock = getFullMockById('full-mock-1')!
+    const mock = getFullMockCatalog().find(mock => mock.fullyReady)!
     for (const section of ['listening', 'reading', 'writing'] as const) saveFullMockSectionResult(mock.id, section, { band: 7, testId: section, completedAt: '2026-12-26', ...(section === 'writing' ? { review: [{ label: 'Task 1', response: 'Saved writing answer.' }] } : { result: { testId: section, date: '2026-12-26', score: 7, correctAnswers: 30, totalQuestions: 40, answers: {}, timeSpent: 1500 } }) })
     const before = JSON.stringify(getFullMockResults(mock.id))
     const speaking = mock.sections.find(section => section.key === 'speaking')!
@@ -86,7 +89,7 @@ export async function run() {
     await click('Connect microphone')
     assert.ok(element.querySelector('[role="alert"]')?.textContent?.includes('blocked'))
     await click('View saved results')
-    assert.equal(location, '/mock/ielts/full-mock-1?results=saved', 'Saved report opens directly through the real exit guard')
+    assert.equal(location, `/mock/ielts/${mock.id}?results=saved`, 'Saved report opens directly through the real exit guard')
     assert.equal(element.querySelector('[role="dialog"]'), null)
     assert.ok(element.querySelector('.full-mock-results'))
     assert.equal(element.querySelector<HTMLButtonElement>('#result-card-speaking')!.disabled, true)
@@ -97,7 +100,7 @@ export async function run() {
     assert.equal(JSON.stringify(getFullMockResults(mock.id)), before, 'Viewing a report never completes or changes a section')
     await act(async () => element.querySelector<HTMLButtonElement>('#result-card-writing')!.click())
     assert.ok(element.textContent?.includes('Saved writing answer.'))
-    await mount('/mock/ielts/full-mock-1?results=saved')
+    await mount(`/mock/ielts/${mock.id}?results=saved`)
     assert.ok(element.querySelector('.full-mock-results'), 'Saved reports survive URL reload without history state')
     await click('Continue test')
     assert.ok(location.startsWith(speaking.launchPath!))
@@ -109,7 +112,26 @@ export async function run() {
     await click('Check microphone')
     assert.ok(element.textContent?.includes('Microphone permission checked'))
     assert.equal(released, 4, 'Preflight releases the microphone immediately')
-    console.log('PASS: permission timeout, cancellation, late stream cleanup, denied/retry, StrictMode, saved report/reload, no false scores, resume and device preflight')
+    localStorage.clear()
+    const incomplete = getFullMockCatalog().find(mock => !mock.fullyReady)!
+    await mount(incomplete.sections.find(section => section.key === 'speaking')!.launchPath!, fullMockLaunchState(incomplete.id, 'speaking'))
+    assert.equal(location, `/mock/ielts/${incomplete.id}`, 'An exam with a missing paper returns to its overview')
+    assert.equal(element.querySelector('[role="dialog"]'), null, 'A safe availability redirect needs no exit confirmation')
+    assert.ok(element.querySelector('.mrp-availability-notice'))
+    await click('Practise available sections')
+    const exam = document.querySelector<HTMLButtonElement>('.mrp-mode[aria-checked="false"]')!
+    assert.equal(exam.disabled, true, 'Missing content cannot be started in Exam mode')
+    assert.ok(document.querySelector('.mrp-mode[aria-checked="true"]')?.textContent?.includes('Practice mode'))
+    await act(async () => [...document.querySelectorAll<HTMLButtonElement>('.mrp-dialog button')].find(button => button.textContent === 'Continue in practice mode')!.click())
+    await flush()
+    await act(async () => {
+      for (const section of incomplete.sections.filter(section => section.available)) saveFullMockSectionResult(incomplete.id, section.key, { band: 7, testId: section.key, completedAt: '2026-12-26' })
+    })
+    await click('View saved results')
+    assert.ok(element.textContent?.includes('A remaining section is unavailable'))
+    assert.equal([...element.querySelectorAll('button')].some(button => button.textContent?.trim() === 'Continue test'), false, 'A report with no runnable section never offers an inert resume button')
+    assert.equal(getFullMockOverallBand(incomplete.id), null)
+    console.log('PASS: permission timeout/success/cancel, stream cleanup, denied/retry, StrictMode, saved report/reload/resume, device preflight, missing-paper redirect and complete practice reports')
   } finally {
     if (root) await act(async () => root!.unmount())
     globalThis.setTimeout = originalTimeout

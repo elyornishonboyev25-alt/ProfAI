@@ -47,3 +47,7 @@
 .eligibility-notice .flow-dialog-actions { display:flex; }
 @keyframes eligibility-enter { from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)} }
 @media(prefers-reduced-motion:reduce){.eligibility-notice{animation:none}}
+.flow-dialog-actions.has-discard { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.flow-dialog-actions.has-discard .flow-button { padding-inline: 12px; }
+.flow-dialog-actions.has-discard .flow-dialog-discard { grid-column: 1 / -1; justify-self: start; background: transparent; border-color: transparent; box-shadow: none; color: var(--ivy-error, #b4233a); }
+.flow-dialog-actions.has-discard .flow-dialog-discard:hover { background: #b4233a0a; border-color: #b4233a26; }

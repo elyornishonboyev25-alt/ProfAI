@@ -42,8 +42,8 @@ prisma.$transaction = work => { const result = queue.then(() => work(tx)); queue
 const at = new Date('2026-10-15T12:00:00Z')
 
 test('monthly AI capacities stay private while percentages reflect the correct allowance', () => {
-  assert.deepEqual(['FREE', 'PRO', 'MAX'].map(tier => PLAN_QUOTAS[tier].ai), [50, 300, 1500])
-  assert.deepEqual(['PRO', 'MAX'].map(tier => PLAN_QUOTAS[tier].voice), [108000, 432000])
+  assert.deepEqual(['FREE', 'PRO', 'MAX'].map(tier => PLAN_QUOTAS[tier].ai), [50, null, null])
+  assert.deepEqual(['PRO', 'MAX'].map(tier => PLAN_QUOTAS[tier].voice), [223200, 223200])
   assert.equal(remainingPercent(1, 50), 98)
   assert.equal(remainingPercent(150, 300), 50)
   assert.equal(remainingPercent(1500, 1500), 0)
@@ -51,10 +51,10 @@ test('monthly AI capacities stay private while percentages reflect the correct a
 })
 test('voice time is bounded by daily, monthly, per-session and calendar deadlines', () => {
   assert.equal(voiceWindow('FREE', 0, 0, at), 0)
-  assert.equal(voiceWindow('PRO', 0, 3500, at), 100)
-  assert.equal(voiceWindow('PRO', 107950, 0, at), 50)
-  assert.equal(voiceWindow('MAX', 0, 14000, at), 400)
-  assert.equal(voiceWindow('MAX', 431999, 0, at), 1)
+  assert.equal(voiceWindow('PRO', 0, 7100, at), 100)
+  assert.equal(voiceWindow('PRO', 223150, 0, at), 50)
+  assert.equal(voiceWindow('MAX', 0, 6800, at), 400)
+  assert.equal(voiceWindow('MAX', 223199, 0, at), 1)
   assert.equal(voiceWindow('PRO', 0, 0, new Date('2026-10-31T23:59:55Z')), 5)
 })
 test('Free and expired subscriptions cannot reserve Live AI time', async () => {
@@ -94,9 +94,9 @@ test('a failed provider connection refunds both counters fully', async () => {
   assert.equal(state.usage.get('voice_daily:2026-10-15'), 0)
 })
 test('daily and monthly exhaustion block the next call without creating a session', async () => {
-  reset(); state.usage.set('voice_daily:2026-10-15', 3600)
+  reset(); state.usage.set('voice_daily:2026-10-15', 7200)
   await assert.rejects(reserveVoiceTime('u', 1200, at), error => error.code === 'PREMIUM_REQUIRED')
-  reset('MAX'); state.usage.set('voice:2026-10', 432000)
+  reset('MAX'); state.usage.set('voice:2026-10', 223200)
   await assert.rejects(reserveVoiceTime('u', 1200, at), error => error.code === 'PREMIUM_REQUIRED')
   assert.equal(state.sessions.length, 0)
 })

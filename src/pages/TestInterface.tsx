@@ -8,6 +8,7 @@ import { testReturnPath } from '@/utils/testNavigation'
 import { accountStorageFor } from '@/utils/accountStorage'
 import { resolveFullMockRouteState } from '@/utils/fullMockRouteState'
 import { saveIeltsObjectiveAttempt } from '@/utils/saveIeltsObjectiveAttempt'
+import { reportCompletedExam } from '@/features/billing/ExperienceFeedback'
 import FullMockSectionGate from '@/components/ielts/FullMockSectionGate'
 import { readActiveTestPaper } from '@/utils/activeTestPaper'
 import UiText from '@/components/common/UiText'
@@ -95,8 +96,8 @@ function TestInterfaceContent() {
   const isReviewLaunch = Boolean(reviewPayload?.result)
   const fromMockFlow = routeState?.entry === 'mock-ielts'
   const listeningAccess = useListeningStartAccess(
-    type === 'listening' && id && !isReviewLaunch
-      ? mockContext?.id ? `mock:ielts:${mockContext.id}` : `test:listening:${id}`
+    (type === 'reading' || type === 'listening') && id && !isReviewLaunch
+      ? mockContext?.id ? `mock:ielts:${mockContext.id}` : `test:${type}:${id}`
       : null,
     mockContext?.id ? 'mock' : 'test',
   )
@@ -239,6 +240,7 @@ function TestInterfaceContent() {
     if (testData && !isReviewLaunch) {
       saveReviewState(result.testId, { result, test: testData })
       saveIeltsObjectiveAttempt(testData, result, owner === 'guest' ? undefined : owner)
+      if (!mockContext?.id && !result.isPartial && (type==='reading'||type==='listening')) reportCompletedExam(`test:${type}:${result.testId}`,testData.title)
     }
     if (!isReviewLaunch && useAuthStore.getState().user && testData && (type === 'reading' || type === 'listening')) {
       const assignmentId = new URLSearchParams(location.search).get('assignmentId') ?? undefined
@@ -362,6 +364,7 @@ function TestInterfaceContent() {
         key={`${type}:${id}:${mockContext?.id ?? 'standalone'}:${isReviewLaunch ? 'review' : 'attempt'}`}
         test={testData}
         fullMockId={mockContext?.id}
+        startAccess={isReviewLaunch ? undefined : listeningAccess}
         onComplete={handleComplete}
         onExit={handleExit}
         reviewPayload={reviewPayload}

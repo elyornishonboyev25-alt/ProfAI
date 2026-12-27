@@ -198,9 +198,23 @@ model User {
   launchGift                          LaunchGift?
   affiliatePartner                    AffiliatePartner?
   affiliateReferral                   AffiliateReferral?
+  welcomeExperience                   WelcomeExperience?
 
   @@index([xp, level])
   @@index([createdAt])
+}
+
+model WelcomeExperience {
+  userId             String    @id
+  bonusClaimedAt     DateTime?
+  freeResource       String?
+  freeCompletedAt    DateTime?
+  feedbackShownAt    DateTime?
+  feedbackTest       String?
+  rating             Int?
+  comment            String?
+  ratedAt            DateTime?
+  user               User      @relation(fields: [userId], references: [id], onDelete: Cascade)
 }
 
 // Call blocks follow account identity across sessions and devices.
@@ -1615,6 +1629,7 @@ model PurchaseGroupMember {
   groupId    String
   username   String
   telegramId String?
+  accountUserId String?
   joinedAt   DateTime?
   isLeader   Boolean       @default(false)
   group      PurchaseGroup @relation(fields: [groupId], references: [id], onDelete: Cascade)

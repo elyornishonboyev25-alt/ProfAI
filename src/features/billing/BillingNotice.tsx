@@ -11,5 +11,5 @@ export default function BillingNotice() {
     return () => window.removeEventListener('profai:premium-required', listener)
   }, [])
   if (!message) return null
-  return <UpgradePrompt modal onClose={close} tier={access?.active ? access.tier === 'MAX' ? 'RESET' : 'MAX' : 'PRO'} reason={/live|voice/i.test(message) ? 'voice' : /allowance|AI|limit/i.test(message) ? 'ai' : 'content'} />
+  return <UpgradePrompt modal onClose={close} tier={access?.active && /live|voice|allowance|limit/i.test(message) ? 'RESET' : 'PRO'} reason={/live|voice/i.test(message) ? 'voice' : /allowance|AI|limit/i.test(message) ? 'ai' : 'content'} />
 }

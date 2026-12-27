@@ -1,7 +1,8 @@
 import { BILLING_PRODUCTS } from './catalog'
 type Text = (en: string, uz: string, ru: string) => string
-const AUDIENCE_NAME: Record<string, string> = { PRO: 'IvyGoo Pro', MAX: 'IvyGoo Elite', STUDENT: 'Student', TEACHER: 'Teacher' }
+const AUDIENCE_NAME: Record<string, string> = { PRO: 'IvyGoo Premium', MAX: 'IvyGoo Premium', STUDENT: 'IvyGoo Premium', TEACHER: 'IvyGoo Premium' }
 export function productLabel(code: string, text: Text) {
+  if(code==='GROUP_LIFETIME')return text('Group lifetime Premium','Guruh uchun umrbod Premium','Групповой Premium навсегда')
   const product = BILLING_PRODUCTS.find(p => p.code === code)
   const [audience, months] = product ? [product.audience, product.months] : [code.split('_')[0], Number(code.split('_')[1])]
   const name = AUDIENCE_NAME[audience]

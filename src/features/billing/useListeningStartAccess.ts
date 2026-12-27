@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
 import { ApiError, apiClient } from '@/lib/apiClient'
 import { useAuthStore } from '@/store/authStore'
+import { useBillingStore } from './store'
 
 export function useListeningStartAccess(resource: string | null, feature: 'test' | 'mock' = 'test') {
   const userId = useAuthStore(state => state.user?.id)
@@ -31,6 +32,7 @@ export function useListeningStartAccess(resource: string | null, feature: 'test'
     setError('')
     try {
       await apiClient.post('/billing/access', { feature, resource }, { signal: controller.signal })
+      void useBillingStore.getState().refresh()
       return !controller.signal.aborted
     } catch (failure) {
       if (!controller.signal.aborted) {

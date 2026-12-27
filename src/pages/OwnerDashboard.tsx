@@ -11,7 +11,7 @@ import OwnerReportInbox from '@/components/support/OwnerReportInbox'
 import OwnerAccountActivity from '@/components/owner/OwnerAccountActivity'
 import OwnerPromotions from '@/components/owner/OwnerPromotions'
 import OwnerPromoCodes from '@/components/owner/OwnerPromoCodes'
-import OwnerAffiliates from '@/features/affiliates/AffiliatePanel'
+import OwnerExperienceFeedback from '@/components/owner/OwnerExperienceFeedback'
 import OwnerPaymentDetails, { paymentAmount, type OwnerPayment } from '@/components/owner/OwnerPaymentDetails'
 import { useOwnerUpdates, type OwnerSection } from '@/components/owner/useOwnerUpdates'
 import { activityText } from '@/i18n/ownerActivity'
@@ -48,7 +48,7 @@ export default function OwnerDashboard() {
   const amount = (value: number) => `${new Intl.NumberFormat(locale).format(value)} ${t('UZS')}`
   const user = useAuthStore(state => state.user)
   const isOwner = hasOwnerAccess(user?.email, user?.nickname)
-  const [section, setSection] = useState<OwnerSection | 'partners'>('activity')
+  const [section, setSection] = useState<OwnerSection | 'feedback'>('activity')
   const [userPeriod, setUserPeriod] = useState('ALL')
   const [userKind, setUserKind] = useState('JOINED')
   const [overview, setOverview] = useState<Overview | null>(null)
@@ -171,9 +171,9 @@ export default function OwnerDashboard() {
 
     <nav className="owner-navigation" aria-label={t('Owner dashboard')}>
       {([{ id: 'activity', label: 'Activity' }, { id: 'users', label: 'Users' }, { id: 'payments', label: 'Payments' }, { id: 'reports', label: 'Reports' }, { id: 'reviews', label: 'Reviews' }, { id: 'promocodes', label: 'Promocode' }] as const).map(item => <button type="button" key={item.id} aria-pressed={section === item.id} className={section === item.id ? 'is-active' : ''} onClick={() => { markSeen(item.id); setSection(item.id); setReload(value => value + 1) }}>{item.id === 'promocodes' ? t('Promocode') : activityText(item.label, language)}{Boolean(counts?.[item.id]) && <span className="owner-update-badge" aria-label={t(item.id === 'reports' ? '{count} reports awaiting reply' : '{count} new updates', { count: counts![item.id] })}>{counts![item.id] > 99 ? '99+' : counts![item.id]}</span>}</button>)}
-      <button type="button" aria-pressed={section === 'partners'} className={section === 'partners' ? 'is-active' : ''} onClick={() => setSection('partners')}>{language === 'uz' ? 'Hamkorlar' : language === 'ru' ? 'Партнёры' : 'Partners'}</button>
+      <button type="button" aria-pressed={section === 'feedback'} className={section === 'feedback' ? 'is-active' : ''} onClick={() => setSection('feedback')}>{language === 'uz' ? 'Foydalanuvchi baholari' : language === 'ru' ? 'Отзывы пользователей' : 'User Feedback'}</button>
     </nav>
-    {section === 'partners' && <OwnerAffiliates revision={reload} />}
+    {section === 'feedback' && <OwnerExperienceFeedback />}
     {section === 'activity' && <OwnerAccountActivity language={language} reload={reload} />}
     {section === 'promocodes' && <OwnerPromoCodes language={language} reload={reload} />}
     {error && <div role="alert" className="mb-5 rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-medium text-red-700">{error}</div>}

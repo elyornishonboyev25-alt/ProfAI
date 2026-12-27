@@ -29,7 +29,7 @@ export function voiceWindow(tier: keyof typeof VOICE_DAILY_SECONDS, monthUsed: n
 }
 
 export async function voiceUsageSnapshot(userId: string, now = new Date()) {
-  const { access, tier } = await accountOverview(userId, prisma, now)
+  const { tier } = await accountOverview(userId, prisma, now)
   const month = usagePeriod(now), day = now.toISOString().slice(0, 10)
   const rows = await prisma.featureUsage.findMany({ where: { userId, OR: [{ feature: 'voice', period: month }, { feature: 'voice_daily', period: day }] } })
   const active = await prisma.voiceAllowanceSession.findMany({ where: { userId, endedAt: null, expiresAt: { gt: now } } })
@@ -38,8 +38,8 @@ export async function voiceUsageSnapshot(userId: string, now = new Date()) {
     const until = row.leaseExpiresAt && row.leaseExpiresAt < now ? row.leaseExpiresAt : now
     return sum + Math.max(0, row.reservedSeconds - Math.ceil((until.getTime() - row.startedAt.getTime()) / 1000))
   }, 0)
-  return { daily: { used: Math.max(0, (rows.find(row => row.feature === 'voice_daily')?.count ?? 0) - unused), limit: access.kind === 'UNLIMITED' ? null : VOICE_DAILY_SECONDS[tier] },
-    monthly: { used: Math.max(0, (rows.find(row => row.feature === 'voice')?.count ?? 0) - unused), limit: access.kind === 'UNLIMITED' ? null : PLAN_QUOTAS[tier].voice },
+  return { daily: { used: Math.max(0, (rows.find(row => row.feature === 'voice_daily')?.count ?? 0) - unused), limit: VOICE_DAILY_SECONDS[tier] },
+    monthly: { used: Math.max(0, (rows.find(row => row.feature === 'voice')?.count ?? 0) - unused), limit: PLAN_QUOTAS[tier].voice },
     activeUntil: active.find(row => row.leaseExpiresAt && row.leaseExpiresAt > now)?.expiresAt.toISOString() ?? null }
 }
 
@@ -49,7 +49,7 @@ export async function reserveVoiceTime(userId: string, capSeconds: number, now =
   const reservation = await prisma.$transaction(async tx => {
     await tx.$queryRaw`SELECT 1::int AS locked FROM pg_advisory_xact_lock(hashtextextended(${`voice:${userId}`}, 0))`
     const { access, tier } = await accountOverview(userId, tx, now)
-    if (!access.active) throw new BillingError('PREMIUM_REQUIRED', 'Live AI is available with IvyGoo Pro and IvyGoo Elite.')
+    if (!access.active) throw new BillingError('PREMIUM_REQUIRED', 'Live AI is available with IvyGoo Premium.')
     const active = await tx.voiceAllowanceSession.findFirst({ where: { userId, endedAt: null, expiresAt: { gt: now } } })
     if (active) {
       const abandoned = !active.leaseExpiresAt || active.leaseExpiresAt <= now
@@ -60,7 +60,7 @@ export async function reserveVoiceTime(userId: string, capSeconds: number, now =
       replaced.push(active.id)
     }
     const month = usagePeriod(now), day = now.toISOString().slice(0, 10)
-    const metered = access.kind !== 'UNLIMITED'
+    const metered = true
     const [monthly, daily] = await Promise.all([
       tx.featureUsage.findUnique({ where: { userId_feature_period: { userId, feature: 'voice', period: month } } }),
       tx.featureUsage.findUnique({ where: { userId_feature_period: { userId, feature: 'voice_daily', period: day } } }),
@@ -69,7 +69,7 @@ export async function reserveVoiceTime(userId: string, capSeconds: number, now =
     if (access.expiresAt) seconds = Math.min(seconds, Math.floor((Date.parse(access.expiresAt) - now.getTime()) / 1000))
     if (seconds < 1) {
       const dailyReached = (daily?.count ?? 0) >= VOICE_DAILY_SECONDS[tier]
-      throw new BillingError('PREMIUM_REQUIRED', tier === 'PRO' ? 'Your Live AI time is used up. IvyGoo Elite includes 4 hours a day and 120 hours a month.' : dailyReached ? 'Your daily Live AI time is used up. It renews at 00:00 UTC.' : 'Your monthly Live AI time is used up. It renews on the first day of next month.')
+      throw new BillingError('PREMIUM_REQUIRED', dailyReached ? 'Your daily 2-hour Live AI allowance is used up. It renews at 00:00 UTC.' : 'Your Live AI time is used up. Please try again after the daily reset.')
     }
     if (metered) for (const [feature, period] of [['voice', month], ['voice_daily', day]]) await tx.featureUsage.upsert({
       where: { userId_feature_period: { userId, feature, period } }, create: { userId, feature, period, count: seconds }, update: { count: { increment: seconds } },
@@ -103,5 +103,5 @@ export async function requireVoiceReservation(userId: string, id: string) {
 
 export async function requireLiveSession(userId: string) {
   const now = new Date()
-  if (!await prisma.voiceAllowanceSession.findFirst({ where: { userId, endedAt: null, expiresAt: { gt: now }, leaseExpiresAt: { gt: now } } })) throw new BillingError('PREMIUM_REQUIRED', 'Start a Live AI session with IvyGoo Pro or IvyGoo Elite.')
+  if (!await prisma.voiceAllowanceSession.findFirst({ where: { userId, endedAt: null, expiresAt: { gt: now }, leaseExpiresAt: { gt: now } } })) throw new BillingError('PREMIUM_REQUIRED', 'Start a Live AI session with IvyGoo Premium.')
 }

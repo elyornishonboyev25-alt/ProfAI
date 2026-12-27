@@ -11,6 +11,7 @@ import UiText from '@/components/common/UiText'
 import { useActiveTest } from '@/hooks/useActiveTest'
 import { useIeltsAttemptResume } from '@/hooks/useIeltsAttemptResume'
 import { saveActiveTestPaper, clearActiveTestPaper } from '@/utils/activeTestPaper'
+import { permitExamRetake } from '@/features/billing/ExperienceFeedback'
 import { accountStorageFor } from '@/utils/accountStorage'
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
@@ -225,6 +226,7 @@ export default function IELTSWritingFullTestInterface({
   }, [autoStart, autoTimerEnabled, inFullMock, handleStart])
 
   const resetTest = useCallback(() => {
+    if (!permitExamRetake()) return
     setAnswers(Object.fromEntries(tasks.map((task) => [task.id, ''])))
     setBookmarks({})
     setEvaluations({})

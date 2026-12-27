@@ -1,20 +1,23 @@
 import type { PurchaseGroup, PurchaseGroupMember } from '@prisma/client'
 import { env } from '../config/env.js'
 import { prisma } from '../lib/prisma.js'
-import { GROUP_MAX_SIZE, GROUP_MIN_SIZE, GROUP_MONTHLY_USD, discountedAmount } from '../utils/billingCatalog.js'
-import { chatLang, ensureSubscribed, escapeHtml, formatUsd, send, trySend, wheelUrl, type Keyboard, type TgUser } from './telegramApi.js'
+import { GROUP_MAX_SIZE, GROUP_MIN_SIZE, GROUP_LIFETIME_UZS } from '../utils/billingCatalog.js'
+import { lockBilling } from './billing.service.js'
+import { checkoutUrl, paymentProviders } from './paymentProviders.service.js'
+import { chatLang, ensureSubscribed, escapeHtml, send, trySend, siteUrl, type Keyboard, type TgUser } from './telegramApi.js'
 import { tr, type Lang } from './telegramI18n.js'
-import { isSpinUsable } from './wheel.service.js'
 
 type GroupPlan = 'PRO' | 'MAX'
 type GroupWithMembers = PurchaseGroup & { members: PurchaseGroupMember[] }
-const ACTIVE = ['COLLECTING', 'OPEN', 'READY']
-const PLAN_NAME: Record<GroupPlan, string> = { PRO: 'Pro', MAX: 'Max' }
+const ACTIVE = ['COLLECTING', 'OPEN', 'READY', 'PAYMENT_PENDING']
+const PLAN_NAME: Record<GroupPlan, string> = { PRO: 'Premium Lifetime', MAX: 'Premium Lifetime' }
 
 const handleOf = (user: TgUser) => user.username ? user.username.toLowerCase() : `id${user.id}`
 const isPlaceholder = (username: string) => /^id\d+$/.test(username)
 const joinLink = (groupId: string) => `https://t.me/${env.TELEGRAM_BOT_USERNAME}?start=grp_${groupId}`
-const price = (group: PurchaseGroup) => formatUsd(GROUP_MONTHLY_USD[group.plan as GroupPlan])
+const money = (amount: number) => `${new Intl.NumberFormat('en-US').format(amount).replace(/,/g, ' ')} UZS`
+const price = (_group: PurchaseGroup) => money(GROUP_LIFETIME_UZS)
+const localized = (lang: Lang, en: string, uz: string, ru: string) => lang === 'uz' ? uz : lang === 'ru' ? ru : en
 
 function memberName(group: PurchaseGroup, member: PurchaseGroupMember, lang: Lang) {
   if (member.isLeader) return `${escapeHtml(group.leaderName)} (${tr(lang).you})`
@@ -49,21 +52,8 @@ const readyKeyboard = (lang: Lang): Keyboard => {
 }
 
 async function invoice(group: GroupWithMembers, lang: Lang) {
-  const t = tr(lang)
-  const base = GROUP_MONTHLY_USD[group.plan as GroupPlan]
-  const spins = await prisma.wheelSpin.findMany({ where: { telegramId: { in: group.members.map(member => member.telegramId).filter((id): id is string => Boolean(id)) } } })
-  const byTelegram = new Map(spins.map(spin => [spin.telegramId, spin]))
-  let total = 0
-  const lines = group.members.map(member => {
-    const spin = member.telegramId ? byTelegram.get(member.telegramId) : undefined
-    const percent = spin && isSpinUsable(spin) ? spin.percent : 0
-    const due = discountedAmount(base, percent)
-    total += due
-    const note = percent ? t.invoiceNoteDiscount(percent) : spin ? t.invoiceNoteExpired : t.invoiceNoteNoSpin
-    return `• ${memberName(group, member, lang)}: ${formatUsd(base)} → <b>${formatUsd(due)}</b> <i>(${note})</i>`
-  })
-  const full = base * group.members.length
-  return `${t.invoiceTitle(PLAN_NAME[group.plan as GroupPlan])}\n\n${lines.join('\n')}\n\n${t.invoiceTotals(formatUsd(full), formatUsd(full - total), formatUsd(total))}`
+  const lines = group.members.map(member => `• ${memberName(group, member, lang)}: ${money(GROUP_LIFETIME_UZS)}`)
+  return `<b>${localized(lang,'Lifetime Premium invoice','Umrbod Premium to‘lovi','Счёт за бессрочный Premium')}</b>\n\n${lines.join('\n')}\n\n<b>${localized(lang,'Total','Jami','Итого')}: ${money(GROUP_LIFETIME_UZS * group.members.length)}</b>`
 }
 
 function askUsernames(chatId: string, group: GroupWithMembers, lang: Lang) {
@@ -75,11 +65,9 @@ export async function showGroup(chatId: string, user: TgUser, lang: Lang) {
   const t = tr(lang)
   const group = await leaderGroup(String(user.id))
   if (!group) {
-    return send(chatId, t.groupIntro(GROUP_MIN_SIZE, formatUsd(GROUP_MONTHLY_USD.PRO), formatUsd(GROUP_MONTHLY_USD.MAX)), [[
-      { text: t.planPerPerson('Pro', formatUsd(GROUP_MONTHLY_USD.PRO)), callback_data: 'grp:plan:PRO' },
-      { text: t.planPerPerson('Max', formatUsd(GROUP_MONTHLY_USD.MAX)), callback_data: 'grp:plan:MAX' },
-    ]])
+    return send(chatId, localized(lang, '🎓 <b>Lifetime Premium for groups</b>\n\nAt least 10 learners. Pay 105 000 UZS per person once and enjoy lifetime Premium, including two hours of Live AI daily.', '🎓 <b>Guruh uchun umrbod Premium</b>\n\nKamida 10 o‘quvchi. Har bir kishi uchun bir marta 105 000 so‘m. Barcha vositalar va kuniga 2 soat Live AI.', '🎓 <b>Бессрочный Premium для групп</b>\n\nОт 10 человек. Один платёж 105 000 сум за участника, все инструменты и 2 часа Live AI в день.'), [[{text:localized(lang,'Create group','Guruh yaratish','Создать группу'),callback_data:'grp:plan:MAX'}]])
   }
+  if (group.status === 'PAYMENT_PENDING') return payGroup(chatId, group, lang)
   if (group.status === 'COLLECTING') return askUsernames(chatId, group, lang)
   if (group.status === 'READY') return send(chatId, `${roster(group, lang)}\n\n${await invoice(group, lang)}`, readyKeyboard(lang))
   return send(chatId, `${roster(group, lang)}\n\n${t.groupOpenHint}`, shareKeyboard(group, lang))
@@ -90,7 +78,7 @@ export async function choosePlan(chatId: string, user: TgUser, plan: string, lan
   if (!(await ensureSubscribed(chatId, user.id, 'grp:start', tr(lang).reasonGroup, lang))) return
   if (await leaderGroup(String(user.id))) return showGroup(chatId, user, lang)
   const group = await prisma.purchaseGroup.create({
-    data: { leaderTelegramId: String(user.id), leaderName: user.username ? `@${user.username}` : (user.first_name ?? 'Ivygoo'), plan,
+    data: { leaderTelegramId: String(user.id), leaderName: user.username ? `@${user.username}` : (user.first_name ?? 'Ivygoo'), plan: 'MAX',
       members: { create: { username: handleOf(user), telegramId: String(user.id), joinedAt: new Date(), isLeader: true } } },
     include: { members: true },
   })
@@ -153,7 +141,7 @@ export async function joinGroups(chatId: string, user: TgUser, lang: Lang, expli
     if (!group) continue
     const complete = group.members.every(member => member.joinedAt)
     if (complete) await prisma.purchaseGroup.updateMany({ where: { id: group.id, status: 'OPEN' }, data: { status: 'READY' } })
-    await send(chatId, t.joinedGroup(escapeHtml(group.leaderName)), [[{ text: t.btnSpin, web_app: { url: wheelUrl() } }]])
+    await send(chatId, t.joinedGroup(escapeHtml(group.leaderName)), [[{ text: t.btnLinkAccount, url: `${siteUrl()}/account` }]])
     const leaderLang = await chatLang(group.leaderTelegramId)
     const leader = tr(leaderLang)
     await trySend(group.leaderTelegramId, complete
@@ -173,12 +161,41 @@ export async function handleGroupCallback(chatId: string, user: TgUser, data: st
   if (data.startsWith('grp:plan:')) return choosePlan(chatId, user, data.slice(9), lang)
   if (data === 'grp:join') return joinGroups(chatId, user, lang, true)
   if (data === 'grp:cancel') {
-    const cancelled = await prisma.purchaseGroup.updateMany({ where: { leaderTelegramId: String(user.id), status: { in: ACTIVE } }, data: { status: 'CANCELLED' } })
+    const cancelled = await prisma.purchaseGroup.updateMany({ where: { leaderTelegramId: String(user.id), status: { in: ['COLLECTING','OPEN','READY'] } }, data: { status: 'CANCELLED' } })
     return send(chatId, cancelled.count ? t.groupCancelled : t.noActiveGroup)
   }
   if (data === 'grp:pay') {
     const group = await leaderGroup(String(user.id))
-    if (!group || group.status !== 'READY') return showGroup(chatId, user, lang)
-    return send(chatId, `${await invoice(group, lang)}\n\n${t.paymentSoon}`, readyKeyboard(lang))
+    if (!group || !['READY','PAYMENT_PENDING'].includes(group.status)) return showGroup(chatId, user, lang)
+    return payGroup(chatId, group, lang)
   }
+}
+
+async function payGroup(chatId: string, group: GroupWithMembers, lang: Lang) {
+  if (!paymentProviders().find(p => p.code === 'CLICK')?.enabled) return send(chatId, localized(lang,'Click is temporarily unavailable. Please try again later.','Click vaqtincha ishlamayapti. Keyinroq urinib ko‘ring.','CLICK временно недоступен.'))
+  const links = await prisma.telegramLink.findMany({ where: { chatId: { in: group.members.map(m => m.telegramId).filter((v):v is string=>Boolean(v)) } }, select:{chatId:true,userId:true} })
+  const accounts = new Map(links.map(link=>[link.chatId,link.userId]))
+  const missing = group.members.filter(m=>!m.telegramId||!accounts.has(m.telegramId))
+  if (missing.length || group.members.length < GROUP_MIN_SIZE || new Set(links.map(link=>link.userId)).size!==group.members.length) {
+    return send(chatId, `${localized(lang,'Each member must link their own IvyGoo account before payment.','To‘lovdan oldin har bir a’zo o‘z IvyGoo akkauntini ulashi kerak.','Каждый участник должен привязать свой аккаунт IvyGoo до оплаты.')}\n${missing.map(m=>memberName(group,m,lang)).join(', ')}`, [[{text:tr(lang).btnLinkAccount,url:`${siteUrl()}/account`}],[{text:tr(lang).btnRefresh,callback_data:'grp:pay'}]])
+  }
+  const leaderId = accounts.get(group.leaderTelegramId)!
+  try {
+    const order = await prisma.$transaction(async tx=>{
+      await lockBilling(tx,leaderId)
+      await tx.$queryRaw`SELECT 1::int FROM "PurchaseGroup" WHERE id = ${group.id} FOR UPDATE`
+      const fresh=await tx.purchaseGroup.findUniqueOrThrow({where:{id:group.id}})
+      const existing=await tx.paymentRequest.findFirst({where:{reference:`group:${group.id}`,status:{in:['PENDING','PROCESSING','SUBMITTED']}}})
+      if(existing)return existing
+      if(!['READY','PAYMENT_PENDING'].includes(fresh.status))throw new Error('Group is no longer available.')
+      if(await tx.paymentRequest.findFirst({where:{userId:leaderId,status:{in:['PENDING','PROCESSING','SUBMITTED']}}}))throw new Error('Finish or cancel your existing order first.')
+      for(const member of group.members)await tx.purchaseGroupMember.update({where:{id:member.id},data:{accountUserId:accounts.get(member.telegramId!)!}})
+      const amountUzs=GROUP_LIFETIME_UZS*group.members.length
+      await tx.purchaseGroup.update({where:{id:group.id},data:{status:'PAYMENT_PENDING'}})
+      return tx.paymentRequest.create({data:{userId:leaderId,plan:'GROUP_LIFETIME',audience:'MAX',months:0,amountUzs,amountMinor:amountUzs*100,currency:'UZS',method:'CLICK',reference:`group:${group.id}`}})
+    })
+    const url=order.checkoutUrl??(await checkoutUrl(order)).url
+    if(!order.checkoutUrl)await prisma.paymentRequest.updateMany({where:{id:order.id,status:'PENDING'},data:{checkoutUrl:url}})
+    return send(chatId,await invoice(group,lang),[[{text:localized(lang,'Pay with Click','Click orqali to‘lash','Оплатить через CLICK'),url}],[{text:tr(lang).btnOpenAccount,url:`${siteUrl()}/premium?order=${order.id}`} ]])
+  }catch(error){return send(chatId,escapeHtml(error instanceof Error?error.message:'Payment is unavailable. Please retry.'),readyKeyboard(lang))}
 }

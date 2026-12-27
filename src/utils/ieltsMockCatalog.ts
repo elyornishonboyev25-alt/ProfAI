@@ -24,6 +24,7 @@ import type { ExaminerTurn, SpeakingEvaluation } from '@/services/speakingAI'
 import { readingEvidenceKeyConflicts } from '@/data/readingAnswerEvidence'
 import { resolveIeltsTestById } from './ieltsTestCatalog'
 import { calculateBandScore, evaluateReadingAnswers } from './ieltsUtils'
+import { reportCompletedExam } from '@/features/billing/ExperienceFeedback'
 
 export type MockSectionKey = 'listening' | 'reading' | 'writing' | 'speaking'
 
@@ -345,6 +346,7 @@ export function saveFullMockSectionResult(mockId: string, section: MockSectionKe
       [mockId]: { ...store[mockId], [section]: result },
     }))
     markFullMockSectionComplete(mockId, section)
+    if (getFullMockCompletedSections(mockId).length === MOCK_SECTION_COUNT) reportCompletedExam(`mock:ielts:${mockId}`, 'IELTS Full Mock')
     window.dispatchEvent(new CustomEvent(FULL_MOCK_PROGRESS_EVENT))
   } catch { /* Keep the exam flow usable if browser storage is full. */ }
 }

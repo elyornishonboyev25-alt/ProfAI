@@ -1,4 +1,4 @@
-﻿import fs from 'fs'
+import fs from 'fs'
 import path from 'path'
 import { fileURLToPath } from 'url'
 import cors from 'cors'
@@ -38,7 +38,7 @@ import ownerLearningRoutes from './routes/ownerLearning.routes.js'
 import billingRoutes from './routes/billing.routes.js'
 import launchGiftRoutes from './routes/launchGift.routes.js'
 import productReleaseRoutes from './routes/productRelease.routes.js'
-import { promoRoutes, referralRoutes, telegramRoutes, telegramWebhookRoutes, wheelRoutes } from './routes/telegram.routes.js'
+import { promoRoutes, telegramRoutes, telegramWebhookRoutes } from './routes/telegram.routes.js'
 import { paymentCallbacks, stripeCallback } from './routes/paymentCallbacks.routes.js'
 
 const __filename = fileURLToPath(import.meta.url)
@@ -122,9 +122,7 @@ app.use('/api/v1/launch-gift', launchGiftRoutes)
 app.use('/api/v1/releases', productReleaseRoutes)
 app.use('/api/v1/billing/callbacks', paymentCallbacks)
 app.use('/api/v1/telegram', telegramRoutes)
-app.use('/api/v1/referrals', referralRoutes)
 app.use('/api/v1/promo', promoRoutes)
-app.use('/api/v1/wheel', wheelRoutes)
 
 app.get('/googleea0efe504503609e.html', (_req, res) => {
   res.type('html').send('google-site-verification: googleea0efe504503609e.html')

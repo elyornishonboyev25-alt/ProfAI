@@ -14,6 +14,7 @@ import SATFormulaSheet from '@/components/sat/SATFormulaSheet'
 import SATQuestionCanvas from '@/components/sat/SATQuestionCanvas'
 import SATSubmissionScreen, { useSATSubmission } from '@/components/sat/SATSubmissionScreen'
 import { clearBankSession, difficulty, historyKey, loadBankSession, readHistory, reviewQuestions, saveBankSession, type BankSession, type Result } from '@/features/sat/bankPractice'
+import { reportCompletedExam } from '@/features/billing/ExperienceFeedback'
 import { isSATAnswerCorrect } from '@/features/sat/practiceTest4'
 import { useFullscreen } from '@/hooks/useFullscreen'
 import { useAuthStore } from '@/store/authStore'
@@ -186,6 +187,7 @@ function BankRun({ userId, setId }: { userId: string; setId?: string }) {
     }
     // A submitted set cannot be resumed, even if cleanup fails after saving.
     try { clearBankSession(userId, session.id) } catch { /* Saved history remains authoritative. */ }
+    reportCompletedExam(`test:sat:question-bank:${session.id}`, 'SAT Question Bank')
     void exit()
     navigate(`/sat/question-bank?view=history&review=${encodeURIComponent(session.id)}`, { replace: true })
   })

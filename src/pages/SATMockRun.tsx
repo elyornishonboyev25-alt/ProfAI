@@ -66,6 +66,7 @@ import { getSATSessionTest } from '@/features/sat/sessionTest'
 import { useFullscreen } from '@/hooks/useFullscreen'
 import { useAuthStore, type AuthState } from '@/store/authStore'
 import { markXpActivitySynced, recordXpActivity } from '@/lib/xpApi'
+import { reportCompletedExam } from '@/features/billing/ExperienceFeedback'
 import { syncSATAttemptResult } from '@/features/sat/resultSync'
 import { advanceSATModule, needsSATSectionBreak } from '@/features/sat/sectionBreak'
 import { beginSATModuleTransition, completeSATModuleTransition, needsSATModuleTransition } from '@/features/sat/moduleTransition'
@@ -238,6 +239,7 @@ function SATMockRunContent() {
       timerPausedAt: undefined,
     }
     saveSATAttempt(completed, owner)
+    reportCompletedExam(section ? `test:sat:${mockId}:${section}` : `mock:sat:${mockId}`, section ? `SAT ${section}` : 'SAT Full Mock')
     persistUpdate(() => completed)
     setModuleComplete(false)
     setConfirmSubmit(false)
@@ -246,7 +248,7 @@ function SATMockRunContent() {
     setCalculatorOpen(false)
     setFormulaSheetOpen(false)
     if (fullscreenElement()) void exit()
-  }), [exit, modules, owner, persistUpdate, submission.run])
+  }), [exit, modules, owner, persistUpdate, submission.run, section, mockId])
 
   const closeCalculator = useCallback(() => {
     setCalculatorOpen(false)

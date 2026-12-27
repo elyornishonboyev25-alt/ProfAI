@@ -13,6 +13,7 @@ import type { WritingTask, WritingFullTest } from '@/data/writingTestData'
 import IELTSWritingTestInterface from '@/components/IELTSWritingTestInterface'
 import IELTSWritingFullTestInterface from '@/components/IELTSWritingFullTestInterface'
 import { fullMockAfterSection, fullMockLaunchState, getFullMockPendingSection, getFullMockSectionRedirect, saveFullMockSectionResult, type MockSectionKey } from '@/utils/ieltsMockCatalog'
+import { reportCompletedExam } from '@/features/billing/ExperienceFeedback'
 
 type WritingTestNavState = {
   autoStart?: boolean
@@ -72,7 +73,7 @@ function WritingTestContent() {
         fullMockId={navState?.mock?.id}
         onComplete={(band, summary, review) => {
           const mockId = navState?.mock?.id
-          if (!mockId) return
+          if (!mockId) { reportCompletedExam(`test:writing:${fullTest.id}`,fullTest.title); return }
           saveFullMockSectionResult(mockId, 'writing', {
             band, summary, review, testId: fullTest.id, completedAt: new Date().toISOString(),
           })

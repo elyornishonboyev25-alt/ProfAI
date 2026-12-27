@@ -70,31 +70,8 @@ export type ClaimResult =
   | { ok: true; bonusDays: number }
   | { ok: false; code: 'INVALID_CODE' | 'SELF_REFERRAL' | 'ALREADY_CLAIMED' | 'TOO_LATE' }
 
-export async function claimReferral(inviteeId: string, rawCode: string): Promise<ClaimResult> {
-  const code = normalizeReferralCode(rawCode)
-  if (code.length < 6) return { ok: false, code: 'INVALID_CODE' }
-  const [inviter, invitee] = await Promise.all([
-    prisma.user.findUnique({ where: { referralCode: code }, select: { id: true } }),
-    prisma.user.findUnique({ where: { id: inviteeId }, select: { id: true, createdAt: true, referralReceived: { select: { id: true } } } }),
-  ])
-  if (!inviter || !invitee) return { ok: false, code: 'INVALID_CODE' }
-  if (inviter.id === invitee.id) return { ok: false, code: 'SELF_REFERRAL' }
-  if (invitee.referralReceived) return { ok: false, code: 'ALREADY_CLAIMED' }
-  if (Date.now() - invitee.createdAt.getTime() > CLAIM_WINDOW_DAYS * DAY_MS) return { ok: false, code: 'TOO_LATE' }
-  // A reward chain loop (A invited B, B invites A) is not a real invitation.
-  const reverse = await prisma.referral.findFirst({ where: { inviterId: invitee.id, inviteeId: inviter.id }, select: { id: true } })
-  if (reverse) return { ok: false, code: 'INVALID_CODE' }
-  try {
-    await prisma.$transaction(async tx => {
-      await tx.referral.create({ data: { inviterId: inviter.id, inviteeId: invitee.id } })
-      const reward = await tx.referralReward.create({ data: { userId: invitee.id, kind: 'INVITEE', tier: 0, days: INVITEE_BONUS_DAYS } })
-      await grantAccessDays(tx, invitee.id, INVITEE_BONUS_DAYS, new Date(), { originKey: `referral:${reward.id}`, promoCode: code })
-    })
-  } catch (error) {
-    if (error && typeof error === 'object' && 'code' in error && error.code === 'P2002') return { ok: false, code: 'ALREADY_CLAIMED' }
-    throw error
-  }
-  return { ok: true, bonusDays: INVITEE_BONUS_DAYS }
+export async function claimReferral(_inviteeId: string, _rawCode: string): Promise<ClaimResult> {
+  return { ok: false, code: 'INVALID_CODE' }
 }
 
 export type TierPayout = { inviterId: string; days: number; count: number; kind: 'FRIEND' | 'MILESTONE' }

@@ -53,6 +53,7 @@ import { useAuthStore, type AuthState } from '@/store/authStore'
 import { useSpeakingStore } from '@/store/speakingStore'
 import { useBadgeStore } from '@/store/badgeStore'
 import { fullMockAfterSection, fullMockLaunchState, getFullMockPendingSection, getFullMockSectionRedirect, saveFullMockSectionResult } from '@/utils/ieltsMockCatalog'
+import { reportCompletedExam } from '@/features/billing/ExperienceFeedback'
 import { saveSpeakingSession } from '@/lib/speakingApi'
 import { learningCenterApi } from '@/features/learningCenter/api'
 
@@ -191,6 +192,7 @@ function SpeakingTestContent() {
         } : undefined}
         onSaved={(analysis, transcript, launchMode) => {
           markSpeakingTestCompleted(mode.mock.id, user?.id)
+          if(!mockContext?.id) reportCompletedExam(`test:speaking:${mode.mock.id}`,mode.mock.title)
           const localSession = addSession({
             testId: mode.mock.id,
             userId: user?.id ?? null,
@@ -260,7 +262,7 @@ function SpeakingTestContent() {
       <DayRunner
         day={mode.day}
         onExit={exitTest}
-        onComplete={() => markSpeakingTestCompleted(mode.day.id, user?.id)}
+        onComplete={() => { markSpeakingTestCompleted(mode.day.id, user?.id); reportCompletedExam(`test:speaking:${mode.day.id}`,mode.day.title) }}
       />
     )
   }

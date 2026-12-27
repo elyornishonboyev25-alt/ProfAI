@@ -1,6 +1,6 @@
 import { Prisma, type PaymentRequest } from '@prisma/client'
 import { prisma } from '../lib/prisma.js'
-import { PLAN_QUOTAS, extendBillingExpiry, type AccessFeature, type PlanTier } from '../utils/billingCatalog.js'
+import { PLAN_QUOTAS, GROUP_MIN_SIZE, GROUP_LIFETIME_UZS, extendBillingExpiry, type AccessFeature, type PlanTier } from '../utils/billingCatalog.js'
 import { resolveAccountAccess } from '../utils/accessEntitlement.js'
 import { isPremiumUser } from '../utils/premium.js'
 import { isFreeStudyResource } from '../utils/studyAccess.js'
@@ -34,7 +34,7 @@ export async function accountOverview(userId: string, tx: Tx = prisma, now = new
   const classroomSubscriptions = await botAccessForEmail(tx, user.email, now)
   const allSubscriptions = [...subscriptions, ...classroomSubscriptions]
   const access = resolveAccountAccess(grant, isPremiumUser(user), allSubscriptions, now)
-  return { access, tier: access.tier, subscriptions: allSubscriptions, canJoinClass: access.active, canCreateClass: access.tier === 'MAX' }
+  return { access, tier: access.tier, subscriptions: allSubscriptions, canJoinClass: access.active, canCreateClass: access.active }
 }
 function limitMessage(feature: AccessFeature, tier: PlanTier) {
   const allowance = feature === 'writing' ? 'Writing feedback' : feature === 'speaking' ? 'Speaking feedback' : 'AI'
@@ -66,10 +66,10 @@ export async function requireStudyAccess(userId: string) {
   await prisma.user.findUniqueOrThrow({ where: { id: userId }, select: { id: true } })
 }
 export async function requireClassPlan(userId: string) {
-  if (!(await accountOverview(userId)).canJoinClass) throw new BillingError('CLASS_PLAN_REQUIRED', 'Joining classes requires an active IvyGoo Pro ($5.99/month) or IvyGoo Elite ($11.99/month) plan.', 403)
+  if (!(await accountOverview(userId)).canJoinClass) throw new BillingError('CLASS_PLAN_REQUIRED', 'Joining classes requires an active IvyGoo Premium plan.', 403)
 }
 export async function requireTeacherPlan(userId: string) {
-  if (!(await accountOverview(userId)).canCreateClass) throw new BillingError('TEACHER_PLAN_REQUIRED', 'Class creation requires an active IvyGoo Elite plan ($11.99/month).', 403)
+  if (!(await accountOverview(userId)).canCreateClass) throw new BillingError('TEACHER_PLAN_REQUIRED', 'Class creation requires an active IvyGoo Premium plan.', 403)
 }
 export function validateResource(feature: AccessFeature, resource: string) {
   const patterns: Partial<Record<AccessFeature, RegExp>> = {
@@ -83,7 +83,8 @@ export async function accessStatus(userId: string, feature: AccessFeature, resou
   validateResource(feature, resource)
   const { access } = await accountOverview(userId)
   if (feature === 'test' || feature === 'mock') {
-    const unlocked = access.active || isFreeStudyResource(resource)
+    const experience = !access.active && isFreeStudyResource(resource) ? await prisma.welcomeExperience.findUnique({ where: { userId } }) : null
+    const unlocked = access.active || (isFreeStudyResource(resource) && !experience?.freeCompletedAt && (!experience?.freeResource || experience.freeResource === resource))
     return { unlocked, expiresAt: access.expiresAt, tier: access.tier, used: 0, limit: null, remaining: null,
       requiredTier: unlocked ? null : 'PRO' as const }
   }
@@ -101,9 +102,16 @@ export async function accessStatus(userId: string, feature: AccessFeature, resou
 export async function unlockResource(userId: string, feature: AccessFeature, resource: string) {
   validateResource(feature, resource)
   if (feature === 'test' || feature === 'mock') {
-    const status = await accessStatus(userId, feature, resource)
-    if (!status.unlocked) throw new BillingError('PREMIUM_REQUIRED', 'Unlock this test and its vocabulary with IvyGoo Pro or IvyGoo Elite.')
-    return { unlocked: true }
+    return prisma.$transaction(async tx => {
+      await lockBilling(tx, userId)
+      if ((await accountOverview(userId, tx)).access.active) return { unlocked: true }
+      const state = await tx.welcomeExperience.findUnique({ where: { userId } })
+      if (!isFreeStudyResource(resource) || state?.freeCompletedAt || (state?.freeResource && state.freeResource !== resource)) {
+        throw new BillingError('PREMIUM_REQUIRED', 'Continue preparing with IvyGoo Premium.')
+      }
+      await tx.welcomeExperience.upsert({ where: { userId }, create: { userId, freeResource: resource }, update: { freeResource: resource } })
+      return { unlocked: true }
+    })
   }
   const period = usagePeriod()
   const existing = await prisma.resourceUnlock.findUnique({ where: { userId_resource_period: { userId, resource, period } } })
@@ -127,6 +135,19 @@ export async function fulfillPayment(tx: Tx, order: PaymentRequest, source: stri
   const claimed = await tx.paymentRequest.updateMany({ where: { id: order.id, status: { in: ['PENDING', 'SUBMITTED', 'PROCESSING'] } },
     data: { status: 'APPROVED', reviewedAt: new Date(), performedAt: new Date(), reviewedBy: source } })
   if (!claimed.count) return false
+  if (order.reference?.startsWith('group:')) {
+    const groupId = order.reference.slice(6)
+    const group = await tx.purchaseGroup.findUnique({ where: { id: groupId }, include: { members: true } })
+    const accounts = group?.members.map(member => member.accountUserId).filter((id): id is string => Boolean(id)) ?? []
+    if (!group || group.status !== 'PAYMENT_PENDING' || accounts.length !== group.members.length || new Set(accounts).size !== accounts.length || accounts.length < GROUP_MIN_SIZE || order.amountUzs !== GROUP_LIFETIME_UZS * accounts.length) {
+      throw new BillingError('INVALID_GROUP_ORDER', 'The group payment could not be matched to its members.', 409)
+    }
+    for (const userId of accounts) {
+      await tx.premiumGrant.upsert({ where: { userId }, create: { userId, plan: 'UNLIMITED', source: 'GROUP_LIFETIME', expiresAt: null }, update: { plan: 'UNLIMITED', source: 'GROUP_LIFETIME', startsAt: new Date(), expiresAt: null } })
+    }
+    await tx.purchaseGroup.update({ where: { id: groupId }, data: { status: 'PAID' } })
+    return true
+  }
   if (order.affiliatePartnerId) await creditAffiliateSale(tx, order)
   if (order.wheelSpinId) {
     const used = await tx.wheelSpin.updateMany({ where: { id: order.wheelSpinId, usedAt: null }, data: { usedAt: new Date() } })
@@ -134,9 +155,16 @@ export async function fulfillPayment(tx: Tx, order: PaymentRequest, source: stri
   }
   if (!order.audience || !order.months) return true
   const current = await tx.billingSubscription.findUnique({ where: { userId_audience: { userId: order.userId, audience: order.audience } } })
+  // New Premium purchases extend the latest paid expiry, including an older Pro plan.
+  let previousExpiry = current?.expiresAt
+  if (order.audience === 'MAX' && order.currency === 'UZS' && order.discountPercent === 50) {
+    const overview=await accountOverview(order.userId,tx)
+    const candidates=[previousExpiry,...overview.subscriptions.map(subscription=>subscription.expiresAt),overview.access.expiresAt?new Date(overview.access.expiresAt):undefined]
+    previousExpiry=candidates.reduce<Date|undefined>((latest,value)=>value&&(!latest||value>latest)?value:latest,undefined)
+  }
   const now = new Date()
-  const startsAt = current && current.expiresAt > now ? current.expiresAt : now
-  const expiresAt = extendBillingExpiry(order.months, current?.expiresAt, now)
+  const startsAt = previousExpiry && previousExpiry > now ? previousExpiry : now
+  const expiresAt = extendBillingExpiry(order.months, previousExpiry, now)
   await tx.billingSubscription.upsert({ where: { userId_audience: { userId: order.userId, audience: order.audience } },
     create: { userId: order.userId, audience: order.audience, plan: order.plan, startsAt: now, expiresAt },
     update: { plan: order.plan, expiresAt, ...(current && current.expiresAt > now ? {} : { startsAt: now }) } })

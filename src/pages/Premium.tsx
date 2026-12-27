@@ -1,1 +1,1 @@
-export { default } from '@/features/billing/Membership'
+export { default } from '@/features/billing/LaunchMembership'

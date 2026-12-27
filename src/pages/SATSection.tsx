@@ -102,14 +102,14 @@ export default function SATSection() {
                   const action = active ? 'Continue' : attempt?.status === 'submitted' ? 'Review' : 'Open'
 
                   return (
-                    <button key={test.id} type="button" onClick={() => { if (attempt?.status === 'submitted' || studyAccess.open(`mock:sat:${test.mockId}`)) navigate(destination, { state: { from: `/sat/${section}` } }) }}
+                    <button key={test.id} type="button" onClick={() => { if (attempt?.status === 'submitted' || studyAccess.open(isFullMock ? `mock:sat:${test.mockId}` : `test:sat:${test.mockId}:${section}`)) navigate(destination, { state: { from: `/sat/${section}` } }) }}
                       className="test-card">
                       <div className="test-card-heading">
                         <span className="test-card-icon"><activeTab.icon size={21} strokeWidth={1.7} aria-hidden="true" /></span>
                         <h2 className="test-card-title"><UiText text={testLabel} /> {test.mockId}</h2>
                       </div>
                       <div className="test-card-info">
-                        <StudyAccessChip resource={`mock:sat:${test.mockId}`} />
+                        <StudyAccessChip resource={isFullMock ? `mock:sat:${test.mockId}` : `test:sat:${test.mockId}:${section}`} />
                         <span><UiText text={test.difficulty} /></span>
                         {completed && <span data-sat-completed><Check size={14} aria-hidden="true" /><UiText text="Completed" /></span>}
                       </div>

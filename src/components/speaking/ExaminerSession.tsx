@@ -1,6 +1,7 @@
 import IeltsReadyOverlay from '@/components/ielts/IeltsReadyOverlay'
 import { useCheckpointState } from '@/hooks/useCheckpointState'
 import { useSessionCheckpoint } from '@/hooks/useSessionCheckpoint'
+import { permitExamRetake } from '@/features/billing/ExperienceFeedback'
 import { useCopy } from '@/i18n/interface'
 import UiText from '@/components/common/UiText'
 import { useActiveTest } from '@/hooks/useActiveTest'
@@ -935,6 +936,7 @@ export default function ExaminerSession({
   }, [cueCard, handleStopRecording, phase, recording, stopping, submitAnswer])
 
   const retrySession = useCallback(() => {
+    if (sessionId && !permitExamRetake()) return
     cancelSpeech()
     sessionVersionRef.current++
     playbackRef.current?.cancel()
@@ -980,7 +982,7 @@ export default function ExaminerSession({
     audioAnswersRef.current = []
     historyRef.current = []
     recognition.reset()
-  }, [recognition, stopVoiceDetection])
+  }, [recognition, stopVoiceDetection, sessionId])
 
   // ── Render: result screen ────────────────────────────────────────────────
   if (phase === 'result' && evaluation) {

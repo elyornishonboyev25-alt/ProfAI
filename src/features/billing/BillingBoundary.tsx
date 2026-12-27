@@ -5,6 +5,9 @@ import AccountGate from './AccountGate'
 import { useBillingText } from './copy'
 import { vocabularyResource, isFreeStudyResource } from './studyResources'
 export function routeStudyResource(pathname: string, search: string) {
+  if (pathname === '/sat/hard-questions') return { feature: 'test' as const, resource: 'test:sat:hard-questions' }
+  const bank = pathname.match(/^\/sat\/question-bank\/run\/([\w-]+)$/)
+  if (bank) return { feature: 'test' as const, resource: `test:sat:question-bank:${bank[1]}` }
   const vocabulary = vocabularyResource(pathname, search)
   if (vocabulary) return { feature: vocabulary.startsWith('mock:') ? 'mock' as const : 'test' as const, resource: vocabulary }
   const skill = pathname.match(/^\/ielts\/(writing|speaking)\/test\/([A-Za-z0-9_-]+)$/)
@@ -70,10 +73,10 @@ export default function BillingBoundary({ children }: { children: ReactNode }) {
     // Configuration belongs to one mock. Changing mode or section must not
     // remount its access gate; Start still checks the mock's study access.
     const setup = pathname.startsWith('/mock/sat/')
-    const stableAccess = setup ? { feature: 'mock' as const, resource: `mock:sat:${sat[1]}` } : access
-    return <SATSavedReview key={setup ? pathname : `${pathname}:${search}`} mockId={sat[1]} search={setup ? '' : search} access={stableAccess}>{children}</SATSavedReview>
+    const stableAccess = access
+    return <SATSavedReview key={setup ? `${pathname}:${access.resource}` : `${pathname}:${search}`} mockId={sat[1]} search={search} access={stableAccess}>{children}</SATSavedReview>
   }
   const mock = pathname.match(/^\/mock\/ielts\/([A-Za-z0-9_-]+)$/)
   if (mock && access) return <IeltsSavedReview key={pathname} mockId={mock[1]} access={access}>{children}</IeltsSavedReview>
-  return access ? <AccessGate key={access.resource} {...access} onCancel={pathname.startsWith('/vocabulary/') ? () => navigate(pathname.startsWith('/vocabulary/sat') ? '/vocabulary/sat' : '/vocabulary/ielts') : undefined}>{children}</AccessGate> : study ? <AccountGate>{children}</AccountGate> : <>{children}</>
+  return access ? <AccessGate key={access.resource} {...access} reserve={!pathname.startsWith('/vocabulary/') && !/^\/test\/(reading|listening)\//.test(pathname)} onCancel={pathname.startsWith('/vocabulary/') ? () => navigate(pathname.startsWith('/vocabulary/sat') ? '/vocabulary/sat' : '/vocabulary/ielts') : undefined}>{children}</AccessGate> : study ? <AccountGate>{children}</AccountGate> : <>{children}</>
 }

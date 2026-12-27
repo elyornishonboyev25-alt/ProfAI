@@ -123,7 +123,7 @@ test('the reward follows MAX, legacy subscriptions and finite grants without dow
   state.grant = { plan: 'MAX_3', source: 'OWNER', startsAt: NOW, expiresAt: new Date('2027-02-28T10:00:00Z') }
   const result = await redeemCode('u', 'FIRDAVSS7')
   assert.equal(result.startsAt, '2027-02-28T10:00:00.000Z')
-  assert.equal(result.expiresAt, '2027-05-28T10:00:00.000Z')
+  assert.equal(result.expiresAt, '2027-05-29T10:00:00.000Z')
   assert.equal(result.deferred, true)
   assert.equal(result.afterLaunchGift, false)
   assert.equal((await accountOverview('u')).tier, 'MAX')
@@ -145,7 +145,7 @@ test('future subscriptions are kept and the campaign follows their full duration
   state.subscriptions = [subscription('PRO', '2027-01-31T10:00:00Z', '2026-12-31T10:00:00Z')]
   const result = await redeemCode('u', 'FIRDAVSS7')
   assert.equal(result.startsAt, '2027-01-31T10:00:00.000Z')
-  assert.equal(result.expiresAt, '2027-04-30T10:00:00.000Z')
+  assert.equal(result.expiresAt, '2027-05-01T10:00:00.000Z')
   assert.equal(state.subscriptions[0].startsAt.toISOString(), '2026-12-31T10:00:00.000Z')
   assert.equal((await accountOverview('u')).tier, 'FREE', 'scheduled paid access must not start early')
 })

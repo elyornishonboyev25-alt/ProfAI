@@ -80,7 +80,7 @@ export default function MockSAT() {
     if (launching.current) return
     if (!resume && !validCustom) { setError(`Enter a whole number from ${current.modules.length} to 1440 minutes.`); return }
     if (!resume && active && !confirmed) { setReplace(true); return }
-    if (!access.open(`mock:sat:${current.mockId}`)) return
+    if (!access.open(selectedSection ? `test:sat:${current.mockId}:${selectedSection}` : `mock:sat:${current.mockId}`)) return
     launching.current = true; setBusy(true); setError('')
     try {
       const launchMode = resume ? existing!.mode : mode

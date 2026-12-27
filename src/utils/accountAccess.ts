@@ -2,7 +2,8 @@ type ReturnLocation = { pathname?: string; search?: string; hash?: string }
 
 // Check public routes before mounting any workspace shell or content.
 export function isPublicAccountRoute(pathname: string) {
-  return ['/', '/login', '/register', '/premium', '/partners', '/about', '/privacy', '/terms', '/learning-center', '/diagnostic'].includes(pathname)
+  return ['/', '/about', '/privacy', '/terms', '/login', '/register', '/premium', '/learning-center', '/diagnostic'].includes(pathname)
+    || /^\/tools\/(?:ielts-band|listening-band|reading-band)$/.test(pathname)
     || pathname.startsWith('/shared/')
     || pathname.startsWith('/speaker/')
     || pathname.startsWith('/u/')

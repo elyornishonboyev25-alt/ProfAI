@@ -17,6 +17,7 @@ import { ArrowLeft, Clock, RotateCcw, Send, Timer, TimerOff, Sparkles, Pen, Aler
 import { evaluateWriting, type WritingEvaluation } from '@/services/geminiAI'
 import { writingVisualContext } from '@/lib/writingScoring'
 import { saveWritingAnalysis } from '@/utils/writingAnalysisStorage'
+import { reportCompletedExam } from '@/features/billing/ExperienceFeedback'
 import { useAuthStore, type AuthState } from '@/store/authStore'
 import { useFeatureTrial } from '@/hooks/useFeatureTrial'
 import type { WritingTask, LineChartData, ChartSeries } from '@/data/writingTestData'
@@ -343,6 +344,7 @@ export default function IELTSWritingTestInterface({
         task,
       )
       accountStorageFor(user?.id ?? 'guest').removeItem(draftKey)
+      reportCompletedExam(`test:writing:${task.id}`, task.title)
       // Keep the submitted report and its paper available after refresh.
       if (user) {
         void learningCenterApi.syncResult({

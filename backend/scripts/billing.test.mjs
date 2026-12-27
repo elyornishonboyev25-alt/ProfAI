@@ -16,7 +16,7 @@ const { paymentCallbacks, stripeCallback } = await import('../dist/routes/paymen
 const { default: express } = await import('express')
 const { parseDollarRate, createPaymentQuote, verifyPaymentQuote, dollarRate } = await import('../dist/services/billingQuote.service.js')
 let state
-function reset() { state = { subscriptions: [], order: null, role: 'USER', email: 'ordinary@example.com', nickname: null, grant: null, usage: {}, unlocks: [] } }
+function reset() { state = { subscriptions: [], order: null, role: 'USER', email: 'ordinary@example.com', nickname: null, grant: null, usage: {}, unlocks: [], welcome: null } }
 reset()
 const usageKey = where => `${where.userId_feature_period.feature}:${where.userId_feature_period.period}`
 const tx = {
@@ -25,6 +25,10 @@ const tx = {
   $queryRaw: async () => [],
   user: { findUnique: async () => ({ fullName: 'Test admin', email: 'test-admin@example.test' }), findUniqueOrThrow: async () => ({ id: 'u', role: state.role, email: state.email, nickname: state.nickname }) },
   premiumGrant: { findUnique: async () => state.grant },
+  welcomeExperience: {
+    findUnique: async () => state.welcome,
+    upsert: async ({create,update}) => (state.welcome = state.welcome ? {...state.welcome,...update} : {...create,freeCompletedAt:null}),
+  },
   billingSubscription: {
     findMany: async ({ where }) => state.subscriptions.filter(sub => sub.startsAt <= where.startsAt.lte && sub.expiresAt > where.expiresAt.gt),
     findUnique: async ({ where }) => state.subscriptions.find(sub => sub.audience === where.userId_audience.audience) ?? null,
@@ -59,23 +63,19 @@ prisma.$transaction = work => {
   const result = queue.then(async () => { const before = structuredClone(state); try { return await work(tx) } catch (error) { state = before; throw error } })
   queue = result.catch(() => {}); return result
 }
-for (const model of ['botEnrollment', 'user', 'premiumGrant', 'billingSubscription', 'featureUsage', 'resourceUnlock']) Object.assign(prisma[model], tx[model])
+for (const model of ['botEnrollment', 'user', 'premiumGrant', 'billingSubscription', 'featureUsage', 'resourceUnlock','welcomeExperience']) Object.assign(prisma[model], tx[model])
 const active = audience => ({ audience, startsAt: new Date(Date.now() - 60000), expiresAt: new Date(Date.now() + 60000) })
 
-test('Pro and Max have fixed period prices and savings based on their current monthly prices', () => {
-  assert.equal(billingProduct('PRO_1').amountUsd, 599)
+test('Premium has three fixed UZS prices and a minimum calendar period', () => {
   assert.equal(billingProduct('MAX_1').amountUsd, 1199)
-  assert.equal(billingProduct('PRO_3').amountUsd, 1599)
   assert.equal(billingProduct('MAX_3').amountUsd, 2999)
-  assert.equal(billingProduct('PRO_12').amountUsd, 5499)
   assert.equal(billingProduct('MAX_12').amountUsd, 10999)
-  assert.deepEqual(BILLING_PRODUCTS.map(product => product.discount), [0, 11, 23.5, 0, 16.6, 23.6])
-  assert.equal(PLAN_MONTHLY_USD.PRO, billingProduct('PRO_1').amountUsd)
+  assert.deepEqual(BILLING_PRODUCTS.map(product => product.amountUzs), [105000,180000,480000])
+  assert.deepEqual(BILLING_PRODUCTS.map(product => product.discount), [50,50,50])
   assert.equal(PLAN_MONTHLY_USD.MAX, billingProduct('MAX_1').amountUsd)
-  assert.deepEqual(GROUP_MONTHLY_USD, { PRO: 499, MAX: 999 })
-  for (const retired of ['STUDENT_1', 'TEACHER_1', 'LEARNER_1', 'COINS_150']) assert.equal(billingProduct(retired), undefined)
-  assert.equal(BILLING_PRODUCTS.length, 6)
-  assert.equal(extendBillingExpiry(1, null, new Date('2027-01-31T12:00:00Z')).toISOString(), '2027-02-28T12:00:00.000Z')
+  for (const retired of ['PRO_1','PRO_3','PRO_12','STUDENT_1', 'TEACHER_1', 'LEARNER_1', 'COINS_150']) assert.equal(billingProduct(retired), undefined)
+  assert.equal(BILLING_PRODUCTS.length, 3)
+  assert.equal(extendBillingExpiry(1, null, new Date('2027-01-31T12:00:00Z')).toISOString(), '2027-03-02T12:00:00.000Z')
 })
 test('every account starts on the permanent Free plan; retired trials no longer grant access', async () => {
   reset()
@@ -87,25 +87,15 @@ test('every account starts on the permanent Free plan; retired trials no longer 
   assert.equal(describeAccess(trial).tier, 'FREE')
   assert.equal(describeAccess(trial).active, false)
 })
-test('Free access allows IELTS first five, SAT Full Mock 1–25 and all three December predictions without attempt quotas', async () => {
+test('Free access allows one selected paper, resumes it, and locks all other tests', async () => {
   reset()
-  for (let i = 1; i <= 5; i++) {
-    for (const [skill, id] of [['reading', `reading-roadmap-full-${i}`], ['listening', `ielts-listening-${i}`], ['writing', `writing-full-${i}`], ['speaking', `speaking-full-${i}`], ['sat', String(i)]]) {
-      const resource = `test:${skill}:${id}`
-      assert.equal((await accessStatus('u', 'test', resource)).unlocked, true)
-      await unlockResource('u', 'test', resource)
-      await unlockResource('u', 'test', resource)
-    }
-    await unlockResource('u', 'mock', `mock:ielts:full-mock-${i}`)
-    await unlockResource('u', 'mock', `mock:sat:${i}`)
-  }
-  for (const i of [...Array.from({ length: 20 }, (_, index) => index + 6), 41, 42, 43]) {
-    for (const [feature, resource] of [['mock', `mock:sat:${i}`], ['test', `test:sat:${i}`], ['test', `test:sat:${i}:math`], ['test', `test:sat:${i}:reading-writing`]]) {
-      assert.equal((await accessStatus('u', feature, resource)).unlocked, true)
-      await unlockResource('u', feature, resource)
-      await unlockResource('u', feature, resource)
-    }
-  }
+  const candidates=['test:reading:reading-roadmap-full-1','test:listening:ielts-listening-1','test:writing:writing-full-1','test:speaking:speaking-full-1','test:sat:1:math','test:sat:1:reading-writing']
+  for(const resource of candidates) assert.equal((await accessStatus('u','test',resource)).unlocked,true)
+  await unlockResource('u','test',candidates[0])
+  await unlockResource('u','test',candidates[0])
+  for(const resource of candidates.slice(1))await assert.rejects(unlockResource('u','test',resource),e=>e.code==='PREMIUM_REQUIRED')
+  state.welcome.freeCompletedAt=new Date()
+  await assert.rejects(unlockResource('u','test',candidates[0]),e=>e.code==='PREMIUM_REQUIRED')
   state.unlocks.push('test:listening:ielts-listening-6')
   for (const resource of ['test:reading:reading-roadmap-full-6', 'test:listening:ielts-listening-6', 'test:writing:writing-full-6', 'test:speaking:speaking-full-6', 'test:sat:26:math', 'test:sat:26:reading-writing', 'test:sat:44', 'test:sat:0', 'test:sat:01', 'test:sat:25a', 'test:sat:041']) await assert.rejects(unlockResource('u', 'test', resource), e => e.code === 'PREMIUM_REQUIRED')
   for (const resource of ['mock:ielts:full-mock-6', 'mock:sat:26', 'mock:sat:44', 'mock:sat:0', 'mock:sat:01', 'mock:sat:25a', 'mock:sat:041']) await assert.rejects(unlockResource('u', 'mock', resource), e => e.code === 'PREMIUM_REQUIRED')
@@ -142,14 +132,14 @@ test('Writing and Speaking assessment stays included after old quotas and text A
     assert.equal((await accessStatus('u', 'test', 'test:writing:writing-full-6')).unlocked, tier !== 'FREE', 'paid catalog access still applies')
   }
 })
-test('Pro opens unlimited tests and classes; Max also creates classes; the best active plan wins', async () => {
+test('both existing paid plan identifiers open all tests and classes', async () => {
   reset(); state.subscriptions = [active('PRO')]
   assert.equal((await accountOverview('u')).access.tier, 'PRO')
   assert.equal((await accessStatus('u', 'test', 'test:sat:1')).unlocked, true)
   await unlockResource('u', 'mock', 'mock:sat:26')
   await unlockResource('u', 'mock', 'mock:ielts:full-mock-30')
   await requireClassPlan('u')
-  await assert.rejects(requireTeacherPlan('u'), e => e.code === 'TEACHER_PLAN_REQUIRED')
+  await requireTeacherPlan('u')
   state.subscriptions.push(active('MAX'))
   assert.equal((await accountOverview('u')).access.tier, 'MAX')
   await requireTeacherPlan('u')
@@ -214,7 +204,7 @@ test('UZS checkout converts the complete USD invoice and binds the displayed amo
   const max = billingProduct('MAX_1')
   const quote = createPaymentQuote(max, rate, now)
   assert.equal(quote.amountUzs, 157069)
-  assert.throws(() => verifyPaymentQuote(quote.token, billingProduct('PRO_1'), now), error => error.code === 'QUOTE_EXPIRED')
+  assert.throws(() => verifyPaymentQuote(quote.token, billingProduct('MAX_3'), now), error => error.code === 'QUOTE_EXPIRED')
   const [payload, signature] = quote.token.split('.')
   const forged = JSON.parse(Buffer.from(payload, 'base64url').toString()); forged.amountUzs = 1
   assert.throws(() => verifyPaymentQuote(Buffer.from(JSON.stringify(forged)).toString('base64url') + '.' + signature, max, now), error => error.code === 'QUOTE_EXPIRED')
@@ -261,7 +251,7 @@ test('signatures bind amount, action and prepare ID; Stripe rejects tampering an
 test('Payme callback validates amount, processes once and handles duplicate perform', async () => {
   reset()
   env.AUTOMATED_BILLING_ENABLED = true; env.PAYME_MERCHANT_ID = 'test'; env.PAYME_SECRET_KEY = 'test-key'
-  const product = billingProduct('PRO_1')
+  const product = { code:'PRO_1',audience:'PRO',months:1,amountUsd:599,discount:0 }
   state.order = { id: 'order-1', userId: 'u', ...product, plan: product.code, currency: 'UZS', method: 'PAYME', amountMinor: 3999900,
     status: 'PENDING', wheelSpinId: null, providerId: null, providerTime: null, preparedAt: null, performedAt: null, canceledAt: null, cancelReason: null }
   const app = express(); app.post('/stripe', express.raw({ type: 'application/json' }), stripeCallback); app.use(express.json()); app.use(paymentCallbacks)

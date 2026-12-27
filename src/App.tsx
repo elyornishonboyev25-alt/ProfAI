@@ -21,12 +21,11 @@ import PremiumRoute from '@/components/auth/PremiumRoute'
 import SATBrowserExitGuard from '@/components/sat/SATBrowserExitGuard'
 import BillingBoundary from '@/features/billing/BillingBoundary'
 import BillingNotice from '@/features/billing/BillingNotice'
-import LaunchGift from '@/features/launchGift/LaunchGift'
+import ExperienceFeedback from '@/features/billing/ExperienceFeedback'
 import NovaReleaseAnnouncement from '@/features/productRelease/NovaReleaseAnnouncement'
 import DecemberPredictionInvitation from '@/features/sat/DecemberPredictionInvitation'
 import CompanionPrompts from '@/features/companion/CompanionPrompts'
 import { useTelegramApp } from '@/hooks/useTelegramApp'
-import { telegramLaunch } from '@/lib/telegramWebApp'
 import PremiumOnly from '@/components/premium/PremiumOnly'
 import { ToastViewport } from '@/components/common/ToastViewport'
 import { XpNotification } from '@/components/common/XpNotification'
@@ -50,11 +49,12 @@ const AchievementCelebration = lazy(() => import('@/components/achievements/Achi
 const TalkOverlay = lazy(() => import('@/components/ai/TalkOverlay'))
 const NovaStudyDock = lazy(() => import('@/components/ai/NovaStudyDock'))
 const Landing = lazy(() => import('@/pages/Landing'))
-const SpinWheel = lazy(() => import('@/pages/SpinWheel'))
 const Dashboard = lazy(() => import('@/pages/Dashboard'))
 const OwnerDashboard = lazy(() => import('@/pages/OwnerDashboard'))
-const PartnerDashboard = lazy(() => import('@/pages/PartnerDashboard'))
-const PartnerProgram = lazy(() => import('@/features/affiliates/ProgramPublic'))
+const IeltsBandCalculator = lazy(() => import('@/pages/IeltsBandCalculator'))
+const WelcomeBonus = lazy(() => import('@/pages/WelcomeBonus'))
+const WelcomeFreeTest = lazy(() => import('@/pages/WelcomeFreeTest'))
+const StartOnboarding = lazy(() => import('@/pages/StartOnboarding'))
 const AboutIvyGoo = lazy(() => import('@/pages/AboutIvyGoo'))
 const AcademicSkills = lazy(() => import('@/pages/AcademicSkills'))
 const SAT = lazy(() => import('@/pages/SAT'))
@@ -238,7 +238,8 @@ function App() {
   const isLearningCenterMode = pathname === '/learning-center' || pathname.startsWith('/learning-center/')
   const isClassWorkspaceMode = /^\/learning-center\/(?!join(?:\/|$))[^/]+(?:\/|$)/.test(pathname)
   const isGuestDiagnostic = pathname === '/diagnostic'
-  const isGuestExperience = isGuestLanding || isGuestDiagnostic || ['/partners', '/about', '/privacy', '/terms'].includes(pathname)
+  const isWelcome = pathname.startsWith('/welcome')
+  const isGuestExperience = isGuestLanding || isGuestDiagnostic || ['/about', '/privacy', '/terms'].includes(pathname) || pathname.startsWith('/tools/') || isWelcome
   const isVocabularyMode = pathname === '/vocabulary' || pathname.startsWith('/vocabulary/')
   const isLeaderboardMode = pathname === '/leaderboard'
   const isProfileStandalone = pathname === '/profile'
@@ -406,10 +407,10 @@ function App() {
       <ToastViewport />
       <XpNotification deferActivityRewards={isTestMode || isExamModeActive} />
       <BillingNotice />
-      <LaunchGift enabled={!isGuestExperience && !telegramLaunch && !isTestMode && !isExamModeActive && !isAuthPage && !isLearningCenterMode && pathname !== '/onboarding' && pathname !== '/focus'} />
-      <NovaReleaseAnnouncement enabled={!isGuestExperience && accountData.ready && !isTestMode && !isExamModeActive && !isAuthPage && !isLearningCenterMode && pathname !== '/onboarding' && pathname !== '/focus' && !pathname.startsWith('/shared/')} />
-      <DecemberPredictionInvitation enabled={!isGuestExperience && accountData.ready && !isTestMode && !isExamModeActive && !isAuthPage && !isLearningCenterMode && pathname !== '/onboarding' && pathname !== '/focus' && !pathname.startsWith('/shared/')} />
-      <CompanionPrompts enabled={!isGuestExperience && !isAuthPage && !isTestMode && !isExamModeActive && !isGuestDiagnostic && !isLearningCenterMode && pathname !== '/onboarding' && pathname !== '/focus' && pathname !== '/spin' && !pathname.startsWith('/shared/')} />
+      <ExperienceFeedback />
+      <NovaReleaseAnnouncement enabled={accountData.ready && !!user && !isGuestExperience && pathname !== '/premium' && !isTestMode && !isExamModeActive && !isAuthPage && !isLearningCenterMode && pathname !== '/onboarding' && pathname !== '/focus' && !pathname.startsWith('/shared/')} />
+      <DecemberPredictionInvitation enabled={accountData.ready && !!user && !isGuestExperience && pathname !== '/premium' && !isTestMode && !isExamModeActive && !isAuthPage && !isLearningCenterMode && pathname !== '/onboarding' && pathname !== '/focus' && !pathname.startsWith('/shared/')} />
+      <CompanionPrompts enabled={!!user && !isGuestExperience && pathname !== '/premium' && !isAuthPage && !isTestMode && !isExamModeActive && !isLearningCenterMode && pathname !== '/onboarding' && pathname !== '/focus' && !pathname.startsWith('/shared/')} />
       <ClassAssignmentContext />
       {isAuthPage && <div className="liquid-auth-language glass-control"><LanguageSelector /></div>}
       <DeferredRegisterModal />
@@ -417,7 +418,7 @@ function App() {
       {!isAuthPage && !isGuestExperience && !isLearningCenterMode ? <DeferredTalkOverlay /> : null}
       {!isTestMode ? (
         <>
-          {!isExamModeActive && !isAuthPage && !isGuestExperience && !isLearningCenterMode ? <Suspense fallback={null}><NovaStudyDock /></Suspense> : null}
+          {!isExamModeActive && !isAuthPage && !isGuestExperience && !isLearningCenterMode && pathname !== '/premium' ? <><Suspense fallback={null}><NovaStudyDock /></Suspense></> : null}
           {!isLearningCenterMode ? <WordLookupLayer /> : null}
         </>
       ) : null}
@@ -443,11 +444,17 @@ function App() {
                       <Route path="/dashboard" element={<AnimatedRoute dashboardEntrance><Dashboard /></AnimatedRoute>} />
                       <Route path="/journey-plan" element={<Navigate to="/dashboard" replace />} />
                       <Route path="/owner" element={<ProtectedRoute><OwnerRoute><AnimatedRoute><OwnerDashboard /></AnimatedRoute></OwnerRoute></ProtectedRoute>} />
-                      <Route path="/partner" element={<ProtectedRoute><AnimatedRoute><PartnerDashboard /></AnimatedRoute></ProtectedRoute>} />
-                      <Route path="/about" element={<AnimatedRoute><AboutIvyGoo /></AnimatedRoute>} />
-                      <Route path="/partners" element={<AnimatedRoute><PartnerProgram /></AnimatedRoute>} />
+                      <Route path="/partner" element={<Navigate to="/premium" replace />} />
+                      <Route path="/about" element={<AnimatedRoute><Landing /></AnimatedRoute>} />
+                      <Route path="/tools/ielts-band" element={<IeltsBandCalculator />} />
+                      <Route path="/tools/listening-band" element={<IeltsBandCalculator />} />
+                      <Route path="/tools/reading-band" element={<IeltsBandCalculator />} />
+                      <Route path="/welcome" element={<WelcomeBonus />} />
+                      <Route path="/welcome/free" element={<WelcomeFreeTest />} />
+                      <Route path="/welcome/setup" element={<StartOnboarding />} />
                       <Route path="/privacy" element={<AnimatedRoute><AboutIvyGoo focus="privacy" /></AnimatedRoute>} />
                       <Route path="/terms" element={<AnimatedRoute><AboutIvyGoo focus="terms" /></AnimatedRoute>} />
+                      <Route path="/partners" element={<Navigate to="/premium" replace />} />
                       <Route
                         path="/academic-skills"
                         element={<AnimatedRoute><AcademicSkills /></AnimatedRoute>}
@@ -859,6 +866,6 @@ export default function VerifiedApp() {
   // Retired pages stay 404 even before sign-in or device-access verification.
   if (isRetiredPagePath(pathname)) return <div className="app-shell relative min-h-screen"><Suspense fallback={<RouteLoader />}><NotFound /></Suspense></div>
   // The Telegram wheel runs inside Telegram's Mini App frame, outside the account workspace.
-  if (pathname === '/spin') return <Suspense fallback={null}><SpinWheel /></Suspense>
+  if (pathname === '/spin') return <Navigate to={user ? '/welcome' : '/register'} replace />
   return <AccountUsageBoundary><App /></AccountUsageBoundary>
 }

@@ -7,24 +7,20 @@ import { requireOwner } from '../middleware/owner.js'
 import { asyncHandler } from '../utils/asyncHandler.js'
 import { isPremiumUser } from '../utils/premium.js'
 import { extendPremiumExpiry, type PaidPlan } from '../utils/premiumPlans.js'
-import { BILLING_PRODUCTS, GROUP_MIN_SIZE, GROUP_MONTHLY_USD, PLAN_MONTHLY_USD, PLAN_QUOTAS, billingProduct, extendBillingExpiry, tierOfAudience } from '../utils/billingCatalog.js'
+import { BILLING_PRODUCTS, GROUP_MIN_SIZE, GROUP_LIFETIME_UZS, PLAN_MONTHLY_USD, PLAN_QUOTAS, billingProduct, extendBillingExpiry, tierOfAudience } from '../utils/billingCatalog.js'
+import { describeAccess } from '../utils/accessEntitlement.js'
 import { ownerPremiumSelect, ownerPremiumSummary, recordPremiumEvent } from '../services/premiumHistory.service.js'
-import { activeDiscount } from '../services/wheel.service.js'
-import { lockBot } from '../services/botClassroom.service.js'
 import { accessStatus, unlockResource, accountOverview, usageSnapshot, lockBilling, fulfillPayment, BillingError } from '../services/billing.service.js'
 import { paymentProviders, checkoutUrl, expireStripeCheckout } from '../services/paymentProviders.service.js'
 import { approvedMedia } from '../services/educationalMedia.service.js'
 import { voiceUsageSnapshot } from '../services/voiceAllowance.service.js'
-import { createPaymentQuote, dollarRate, readPaymentQuote, verifyPaymentQuote } from '../services/billingQuote.service.js'
-import { checkoutAmounts } from '../services/checkoutPromo.service.js'
+import { createPaymentQuote, verifyPaymentQuote } from '../services/billingQuote.service.js'
 import { createOwnerPromo, deleteOwnerPromo, ownerPromoKey } from '../services/ownerPromo.service.js'
 import { cancelExpiredUserClickPayments } from '../services/paymentExpiry.service.js'
-
-import affiliateRoutes from './affiliate.routes.js'
-import { affiliatePromotion, claimAffiliate } from '../services/affiliate.service.js'
+import welcomeRoutes from './welcome.routes.js'
 
 const router = Router()
-router.use('/affiliates', affiliateRoutes)
+router.use('/welcome', welcomeRoutes)
 const grantSchema = z.object({
   plan: z.string().refine(value => ['MONTHLY', 'QUARTERLY', 'YEARLY', 'UNLIMITED'].includes(value) || Boolean(billingProduct(value))),
   source: z.enum(['OWNER', 'PAYMENT']).default('OWNER'),
@@ -34,35 +30,31 @@ const pageSchema = z.coerce.number().int().min(1).max(10000).default(1)
 const PAGE_SIZE = 20
 
 router.get('/plans', (_req, res) => res.json({ products: BILLING_PRODUCTS, monthly: PLAN_MONTHLY_USD, quotas: PLAN_QUOTAS,
-  group: { minSize: GROUP_MIN_SIZE, monthly: GROUP_MONTHLY_USD }, providers: paymentProviders() }))
+  group: { minSize: GROUP_MIN_SIZE, amountUzs: GROUP_LIFETIME_UZS }, providers: paymentProviders().filter(p => p.code === 'CLICK') }))
 
 router.get('/discount', requireAuth, asyncHandler(async (req, res) => {
   res.setHeader('Cache-Control', 'no-store')
-  return res.json(await activeDiscount(req.user!.id))
+  const experience = await prisma.welcomeExperience.findUnique({ where: { userId: req.user!.id } })
+  return res.json({ spun: Boolean(experience?.bonusClaimedAt), discount: null, lastPercent: experience?.bonusClaimedAt ? 50 : null })
 }))
 
 router.get('/quote', requireAuth, asyncHandler(async (req, res) => {
   res.setHeader('Cache-Control', 'no-store')
-  const payload = z.object({ product: z.string().max(50), currency: z.enum(['UZS', 'USD']).default('UZS'), promoCode: z.string().max(40).optional() }).parse(req.query)
+  const payload = z.object({ product: z.string().max(50), currency: z.literal('UZS').default('UZS') }).parse(req.query)
   const product = billingProduct(payload.product)
   if (!product) throw new BillingError('INVALID_PLAN', 'Choose a valid plan.', 400)
-  const { discount } = await activeDiscount(req.user!.id)
-  const promo = await affiliatePromotion(payload.promoCode, product, req.user!.id)
-  const partnerId = promo?.partnerId ?? null
-  const rate = payload.currency === 'UZS' || promo?.amountUzs !== undefined ? await dollarRate() : { rate: 0, date: '' }
-  const amounts = checkoutAmounts(product, partnerId ? 0 : discount?.percent ?? 0, promo, rate.rate)
-  return res.json({ ...createPaymentQuote({ ...product, amountUsd: amounts.amountUsd }, rate, Date.now(), {
-    currency: payload.currency, userId: req.user!.id, promoCode: promo?.code ?? '', amountUzs: amounts.amountUzs,
-  }), ...amounts, partnerPromo: !!partnerId, discountPercent: partnerId ? 20 : discount?.percent ?? 0, listAmountUsd: product.amountUsd })
+  return res.json({ ...createPaymentQuote(product, { rate: 0, date: '' }, Date.now(), {
+    currency: 'UZS', userId: req.user!.id, promoCode: '', amountUzs: product.amountUzs!,
+  }), discountPercent: 50, listAmountUzs: product.listAmountUzs })
 }))
 
 router.get('/account', requireAuth, asyncHandler(async (req, res) => {
   res.setHeader('Cache-Control', 'no-store')
   await cancelExpiredUserClickPayments(req.user!.id)
-  const [wallet, orders] = await Promise.all([accountOverview(req.user!.id).then(async overview => ({ ...overview, usage: await usageSnapshot(req.user!.id, overview.tier) })), prisma.paymentRequest.findMany({
+  const [wallet, orders, welcome] = await Promise.all([accountOverview(req.user!.id).then(async overview => ({ ...overview, usage: await usageSnapshot(req.user!.id, overview.tier) })), prisma.paymentRequest.findMany({
     where: { userId: req.user!.id }, orderBy: { createdAt: 'desc' }, take: 20,
-    select: { id: true, plan: true, currency: true, amountMinor: true, status: true, method: true, checkoutUrl: true, createdAt: true } })])
-  return res.json({ ...wallet, orders, voiceUsage: await voiceUsageSnapshot(req.user!.id) })
+    select: { id: true, plan: true, currency: true, amountMinor: true, status: true, method: true, checkoutUrl: true, createdAt: true } }), prisma.welcomeExperience.findUnique({where:{userId:req.user!.id},select:{freeResource:true,freeCompletedAt:true}})])
+  return res.json({ ...wallet, orders, welcome, voiceUsage: await voiceUsageSnapshot(req.user!.id) })
 }))
 const accessSchema = z.object({ feature: z.enum(['test', 'mock', 'shadowing', 'podcast']), resource: z.string().max(180) })
 async function validateLesson(feature: string, resource: string) {
@@ -84,52 +76,22 @@ router.post('/access', requireAuth, asyncHandler(async (req, res) => {
   return res.json(await unlockResource(req.user!.id, payload.feature, payload.resource))
 }))
 router.post('/checkout', requireAuth, asyncHandler(async (req, res) => {
-  const payload = z.object({ product: z.string().max(50), currency: z.enum(['UZS', 'USD']), provider: z.enum(['PAYME', 'CLICK', 'STRIPE']), quote: z.string().max(2048).optional(), promoCode: z.string().max(40).optional() }).parse(req.body)
-  const listed = billingProduct(payload.product)
-  if (!listed) throw new BillingError('INVALID_PLAN', 'Choose a valid plan.', 400)
-  // The wheel discount must still be valid when the order is created.
-  const { discount } = await activeDiscount(req.user!.id)
-  const promo = await affiliatePromotion(payload.promoCode, listed, req.user!.id)
-  const partnerId = promo?.partnerId ?? null
-  const signed = payload.currency === 'UZS' || promo ? readPaymentQuote(payload.quote) : null
-  if (payload.currency === 'UZS' && (!signed || signed.rate <= 0)) throw new BillingError('QUOTE_EXPIRED', 'Please refresh the payment amount before continuing.', 409)
-  const amounts = checkoutAmounts(listed, partnerId ? 0 : discount?.percent ?? 0, promo, signed?.rate ?? 0)
-  const product = { ...listed, amountUsd: amounts.amountUsd }
-  if (signed) verifyPaymentQuote(payload.quote, product, Date.now(), {
-    currency: payload.currency, userId: req.user!.id, promoCode: promo?.code ?? '', amountUzs: amounts.amountUzs,
-  })
-  const provider = paymentProviders().find(item => item.code === payload.provider && item.currency === payload.currency)
-  const free = product.amountUsd === 0 && (payload.currency === 'USD' || amounts.amountUzs === 0)
-  if (!free && !provider?.enabled) throw new BillingError('PAYMENTS_UNAVAILABLE', 'This payment method is not available yet.', 503)
-  const amountUzs = payload.currency === 'UZS' ? amounts.amountUzs : 0
+  const payload = z.object({ product: z.string().max(50), currency: z.literal('UZS'), provider: z.literal('CLICK'), quote: z.string().max(2048) }).parse(req.body)
+  const product = billingProduct(payload.product)
+  if (!product?.amountUzs) throw new BillingError('INVALID_PLAN', 'Choose a valid plan.', 400)
+  const amountUzs = product.amountUzs
+  verifyPaymentQuote(payload.quote, product, Date.now(), { currency: 'UZS', userId: req.user!.id, promoCode: '', amountUzs })
+  if (!paymentProviders().find(item => item.code === 'CLICK')?.enabled) throw new BillingError('PAYMENTS_UNAVAILABLE', 'Click is temporarily unavailable.', 503)
   const order = await prisma.$transaction(async tx => {
-    if (promo?.ownerPromoKey) {
-      await tx.$queryRaw`SELECT "key" FROM "OwnerPromoCode" WHERE "key" = ${promo.ownerPromoKey} FOR SHARE`
-      const currentPromo = await tx.ownerPromoCode.findUnique({ where: { key: promo.ownerPromoKey } })
-      if (!currentPromo?.active || currentPromo.kind !== 'DISCOUNT' || currentPromo.percent !== promo.percent) {
-        throw new BillingError('INVALID_PROMO_CODE', 'This promo code has changed or is no longer active.', 400)
-      }
-    }
-    if (discount && !partnerId) {
-      await lockBot(tx)
-      const reserved = await tx.botOrder.count({ where: { wheelSpinId: discount.id, OR: [{ status: 'PROCESSING' }, { status: 'PENDING', expiresAt: { gt: new Date() } }] } })
-      const spin = await tx.wheelSpin.findUnique({ where: { id: discount.id } })
-      if (reserved || !spin || spin.usedAt || spin.expiresAt <= new Date()) throw new BillingError('DISCOUNT_RESERVED', 'This discount is used or reserved for a bot invoice. Refresh your checkout.', 409)
-    }
+    await lockBilling(tx, req.user!.id)
+    if ((await accountOverview(req.user!.id,tx)).access.kind === 'UNLIMITED') throw new BillingError('ALREADY_LIFETIME','Lifetime Premium is already active on this account.',409)
     await cancelExpiredUserClickPayments(req.user!.id, new Date(), tx)
     const existing = await tx.paymentRequest.findFirst({ where: { userId: req.user!.id, status: { in: ['PENDING', 'SUBMITTED', 'PROCESSING'] } } })
     if (existing) throw new BillingError('REQUEST_OPEN', 'Finish or cancel your existing order first.', 409)
-    if (partnerId) await claimAffiliate(tx, req.user!.id, partnerId)
     const order = await tx.paymentRequest.create({ data: { userId: req.user!.id, plan: product.code, audience: product.audience, months: product.months,
-      currency: payload.currency, amountUzs, discountPercent: Math.round((1 - product.amountUsd / listed.amountUsd) * 100), wheelSpinId: partnerId ? null : discount?.id ?? null,
-      affiliatePartnerId: partnerId,
-      reference: promo ? `promo:${promo.code}` : null,
-      promoDiscountMinor: promo ? (payload.currency === 'USD' ? amounts.promoDiscountUsd : amounts.promoDiscountUzs * 100) : null,
-      amountMinor: payload.currency === 'UZS' ? amountUzs * 100 : product.amountUsd, method: free ? 'PROMO' : payload.provider } })
-    if (free) await fulfillPayment(tx, order, 'PROMO')
+      currency: 'UZS', amountUzs, discountPercent: 50, amountMinor: amountUzs * 100, method: 'CLICK' } })
     return order
   })
-  if (free) return res.status(201).json({ id: order.id, status: 'APPROVED' })
   try {
     const checkout = await checkoutUrl(order)
     const saved = await prisma.paymentRequest.updateMany({ where: { id: order.id, status: 'PENDING' }, data: { checkoutUrl: checkout.url, providerId: checkout.providerId } })
@@ -169,9 +131,13 @@ router.patch('/requests/:id/submit', requireAuth, asyncHandler(async (req, res) 
 router.delete('/requests/:id', requireAuth, asyncHandler(async (req, res) => {
   const existing = await prisma.paymentRequest.findFirst({ where: { id: req.params.id, userId: req.user!.id, status: 'PENDING' } })
   if (existing?.method === 'STRIPE' && existing.providerId) await expireStripeCheckout(existing.providerId.slice(7))
-  const request = await prisma.paymentRequest.updateMany({
-    where: { id: req.params.id, userId: req.user!.id, status: { in: ['PENDING', 'SUBMITTED'] } },
-    data: { status: 'CANCELED' },
+  const request = await prisma.$transaction(async tx => {
+    await lockBilling(tx,req.user!.id)
+    const order=await tx.paymentRequest.findFirst({where:{id:req.params.id,userId:req.user!.id,status:{in:['PENDING','SUBMITTED']}}})
+    if(!order)return {count:0}
+    const canceled=await tx.paymentRequest.updateMany({where:{id:order.id,status:{in:['PENDING','SUBMITTED']}},data:{status:'CANCELED'}})
+    if(canceled.count&&order.reference?.startsWith('group:'))await tx.purchaseGroup.updateMany({where:{id:order.reference.slice(6),status:'PAYMENT_PENDING'},data:{status:'READY'}})
+    return canceled
   })
   if (request.count !== 1) return res.status(409).json({ message: 'This request cannot be canceled.' })
   return res.json({ status: 'CANCELED' })

@@ -17,7 +17,7 @@ function isFreeSatId(id: string): boolean {
 
 export function isFreeStudyResource(resource: string): boolean {
   const mock = resource.match(/^mock:(ielts|sat):(.+)$/)
-  if (mock) return mock[1] === 'ielts' ? /^full-mock-[1-5]$/.test(mock[2]) : isFreeSatId(mock[2])
+  if (mock) return mock[1] === 'ielts' ? /^full-mock-(?:[1-5]|3[6-9]|40)$/.test(mock[2]) : isFreeSatId(mock[2])
   const test = resource.match(/^test:(reading|listening|writing|speaking|sat):([^:]+)(?::(?:math|reading-writing))?$/)
   if (!test) return false
   if (test[1] === 'sat') return isFreeSatId(test[2])

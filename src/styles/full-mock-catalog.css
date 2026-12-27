@@ -44,3 +44,16 @@
 .tl-practice-summary { margin-top: 16px; }
 .tl-practice-summary > .tl-score-line { gap: 8px; flex-wrap: wrap; font-size: 12px; }
 .tl-practice-summary .catalog-practice-results { margin-top: 8px; }
+
+/* Source selection follows the IELTS/SAT navy and silver control treatment. */
+.tl-mock-collections { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; margin-block: 8px 20px; padding: 16px; border: 1px solid var(--workspace-edge, #fff); border-radius: 18px; background: var(--workspace-control, #ffffff70); }
+.tl-mock-collections > p { flex: 0 0 100%; margin: 0; max-width: 75ch; color: var(--library-muted, #526078); font-size: 13px; line-height: 1.6; }
+.tl-mock-collections > div { display: flex; flex-wrap: wrap; gap: 8px; }
+.tl-mock-collections button { display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-height: 42px; padding: 9px 13px; border: 1px solid var(--workspace-line, #c2cede); border-radius: 12px; background: #ffffff70; color: var(--library-ink, #101a2b); font-size: 13px; }
+.tl-mock-collections button[aria-pressed='true'] { color: #fff; border-color: var(--library-navy, #101a2b); background: var(--ivy-study-action, #101a2b); }
+.tl-mock-collections button b { font-size: 12px; font-variant-numeric: tabular-nums; }
+.tl-mock-collections > label { display: flex; flex-wrap: wrap; align-items: center; gap: 9px; color: var(--library-muted, #526078); font-size: 13px; }
+.tl-mock-collections select { min-height: 42px; max-width: 100%; padding: 8px 30px 8px 12px; border: 1px solid var(--workspace-line, #c2cede); border-radius: 12px; color: var(--library-ink, #101a2b); background: #ffffffb3; }
+.tl-mock-collections :is(button, select):focus-visible { outline: 3px solid var(--ivy-arctic-600, #37659c); outline-offset: 3px; }
+.tl-fullmock-card .tl-mock-source { min-height: 20px; margin: 0 0 8px; color: var(--library-muted, #526078); font-size: 12px; line-height: 1.5; }
+@media (max-width: 480px) { .tl-mock-collections { padding: 12px; } .tl-mock-collections > div { width: 100%; } .tl-mock-collections button { flex: 1 1 auto; } }

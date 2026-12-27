@@ -8,7 +8,7 @@ import IELTSSpeakingTest from '@/pages/IELTSSpeakingTest'
 import MockIELTSRun from '@/pages/MockIELTSRun'
 import { getWritingFullTestById } from '@/data/writingTestData'
 import { accountStorage } from '@/utils/accountStorage'
-import { fullMockLaunchState, getFullMockCatalog, getFullMockPendingSection, getFullMockResults, getFullMockSectionRedirect, saveFullMockSectionResult } from '@/utils/ieltsMockCatalog'
+import { fullMockLaunchState, getFullMockById, getFullMockCatalog, getFullMockPendingSection, getFullMockResults, getFullMockSectionRedirect, saveFullMockSectionResult } from '@/utils/ieltsMockCatalog'
 import { useAuthStore } from '@/store/authStore'
 import { useBadgeStore } from '@/store/badgeStore'
 import i18n from '@/i18n'
@@ -76,23 +76,15 @@ export async function run() {
     localStorage.clear()
     useAuthStore.getState().setSession({ user: { id: 'mock-flow-qa', fullName: 'QA', email: 'qa@example.test', role: 'USER', premium: true, xp: 0, level: 1, currentStreak: 0, onboardingCompleted: true }, accessToken: 'local-qa', refreshToken: 'local-qa' })
     const catalog = getFullMockCatalog()
-    assert.equal(catalog.length, 34)
-    assert.equal(catalog.filter(mock => mock.fullyReady).length, 27)
-    for (const mock of catalog) {
-      if (mock.index === 17) {
-        assert.equal(mock.fullyReady, false, 'incomplete Listening recording cannot form a runnable full mock')
-        assert.equal(mock.sections.find(section => section.key === 'listening')!.available, false)
-        continue
-      }
-      if (mock.index <= 5 || mock.index === 15) {
-        assert.equal(mock.fullyReady, false, 'withdrawn Reading paper cannot form a runnable full mock')
-        assert.equal(mock.sections.find(section => section.key === 'reading')!.available, false)
-        continue
-      }
+    assert.equal(catalog.length, 71)
+    assert.ok(catalog.every(mock => mock.fullyReady))
+    // Exercise real runners for both ends of Cambridge, an independent set,
+    // a three-digit ID, and the historical route used by saved attempts.
+    for (const mock of [catalog[0], catalog[5], catalog[43], catalog[44], catalog[70], getFullMockById('full-mock-30')!]) {
       assert.equal(mock.fullyReady, true, mock.id)
       assert.deepEqual(mock.sections.map(section => section.key), ['listening', 'reading', 'writing', 'speaking'])
       useBadgeStore.setState({ records: [] })
-      const writing = getWritingFullTestById(`writing-full-${mock.index}`)!
+      const writing = getWritingFullTestById(mock.sections[2].launchPath!.split('/').pop()!)!
       const practiceKey = `profai:writing:draft:mock-flow-qa:${writing.id}`
       accountStorage.setItem(practiceKey, JSON.stringify({ [writing.tasks[0].id]: 'Old practice response' }))
       accountStorage.setItem(`${practiceKey}:session`, JSON.stringify({ timerEnabled: true, deadline: Date.now() - 60_000 }))
@@ -157,7 +149,7 @@ export async function run() {
     assert.equal(getFullMockPendingSection('full-mock-30')?.key, 'writing')
     await mount('/ielts/speaking/test/speaking-full-30', fullMockLaunchState('full-mock-30', 'speaking'))
     assert.equal(path, '/ielts/writing/test/writing-full-30', 'Stale Speaking history redirects to unfinished Writing')
-    console.log('PASS: 34 real mock routes, withdrawn Reading source remains unavailable after catalog renumbering; AI failure/retry; delayed awards; stale Speaking history repairs Writing gap')
+    console.log('PASS: 71 ready mock packages; Cambridge, independent, three-digit and historical runner routes; AI failure/retry; delayed awards; stale Speaking history repairs Writing gap')
   } finally {
     if (root) await act(async () => root!.unmount())
     globalThis.fetch = originalFetch

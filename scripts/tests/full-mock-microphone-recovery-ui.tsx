@@ -6,7 +6,7 @@ import IELTSSpeakingTest from '@/pages/IELTSSpeakingTest'
 import MockIELTSRun from '@/pages/MockIELTSRun'
 import FullMockDeviceCheck from '@/components/ielts/FullMockDeviceCheck'
 import { microphoneError, requestSpeakingMicrophone, MICROPHONE_CONNECTION_TIMEOUT_MS } from '@/lib/speakingMedia'
-import { fullMockLaunchState, getFullMockCatalog, getFullMockCompletedSections, getFullMockOverallBand, getFullMockResults, saveFullMockSectionResult } from '@/utils/ieltsMockCatalog'
+import { fullMockLaunchState, getFullMockById, getFullMockCatalog, getFullMockCompletedSections, getFullMockOverallBand, getFullMockResults, saveFullMockSectionResult } from '@/utils/ieltsMockCatalog'
 import { apiClient } from '@/lib/apiClient'
 import { useAuthStore } from '@/store/authStore'
 import i18n from '@/i18n'
@@ -121,7 +121,7 @@ export async function run() {
     assert.ok(element.textContent?.includes('Microphone permission checked'))
     assert.equal(released, 4, 'Preflight releases the microphone immediately')
     localStorage.clear()
-    const incomplete = getFullMockCatalog().find(mock => !mock.fullyReady)!
+    const incomplete = getFullMockById('full-mock-1')!
     await mount(incomplete.sections.find(section => section.key === 'speaking')!.launchPath!, fullMockLaunchState(incomplete.id, 'speaking'))
     assert.equal(location, `/mock/ielts/${incomplete.id}`, 'An exam with a missing paper returns to its overview')
     assert.equal(element.querySelector('[role="dialog"]'), null, 'A safe availability redirect needs no exit confirmation')

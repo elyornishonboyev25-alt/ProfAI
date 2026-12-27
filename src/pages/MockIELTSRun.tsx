@@ -325,6 +325,7 @@ function MockIELTSRunContent() {
             <div className="mrp-title">
               <p className="mrp-eyebrow">IELTS ACADEMIC · FULL MOCK {String(mock.index).padStart(2, '0')}</p>
               <h1><UiText text={"Full Mock"} /> {mock.index}</h1>
+              {mock.cambridge && <p>Cambridge IELTS {mock.cambridge.book} · {text("Test", "Test", "Тест")} {mock.cambridge.test}</p>}
               <ul className="mrp-facts">
                 <li><Clock3 size={14} />{formatMockDuration(mock.totalMinutes)}</li>
                 <li><Layers3 size={14} />{MOCK_SECTION_COUNT} {text('sections', 'bo‘lim', 'раздела')}</li>

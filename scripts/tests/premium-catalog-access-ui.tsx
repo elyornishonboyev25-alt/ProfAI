@@ -12,7 +12,7 @@ import { CATALOG_BATCH_DELAY } from '@/components/catalog/ProgressiveCatalog'
 import { getIeltsFullTestCatalog, getIeltsReadingUnifiedCatalog } from '@/utils/ieltsTrackCatalog'
 import { getWritingFullTestCatalog } from '@/data/writingTestData'
 import { getIeltsSpeakingFullMockCatalog } from '@/utils/ieltsSpeakingCatalog'
-import { getFullMockCatalog, saveFullMockSectionResult, retakeFullMock } from '@/utils/ieltsMockCatalog'
+import { getFullMockById, getFullMockCatalog, saveFullMockSectionResult, retakeFullMock } from '@/utils/ieltsMockCatalog'
 import { vocabularyCollections } from '@/data/vocabularyCollections'
 import { apiClient } from '@/lib/apiClient'
 import { useAuthStore } from '@/store/authStore'
@@ -87,7 +87,7 @@ export async function run() {
     }
     await render('/test/reading/reading-roadmap-full-6', { reviewPayload: { result: { testId: 'reading-roadmap-full-6', answers: { q1: 'saved' } } } })
     assert.ok(element.querySelector('[data-study-content]'), 'saved Reading review remains open after subscription expiry')
-    const mock = getFullMockCatalog().find(item => item.id === 'full-mock-6')!
+    const mock = getFullMockById('full-mock-6')!
     for (const section of mock.sections) saveFullMockSectionResult(mock.id, section.key, { band: 7, testId: section.launchPath!.split('/').pop()!, completedAt: new Date().toISOString() })
     await render('/mock/ielts/full-mock-6')
     assert.ok(element.querySelector('[data-study-content]'), 'completed paid IELTS mock review remains open')

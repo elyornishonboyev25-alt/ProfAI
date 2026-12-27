@@ -4,7 +4,9 @@ import { accountStorage, accountStorageFor } from '@/utils/accountStorage'
 import { useAuthStore } from '@/store/authStore'
 import { cambridge1ReadingTests } from '@/data/cambridge1ReadingTests'
 import { compactIeltsResult } from './ieltsPaperSnapshots'
-// Full Mock catalog. Each Full Mock N bundles the four IELTS sections —
+import { buildFullMockPaperPlans } from './fullMockPaperPlan'
+import type { CambridgeCoordinate } from './cambridgeIelts'
+// Legacy Full Mock catalog. Each Full Mock N bundles the four IELTS sections —
 // Listening N, Reading N, Writing N, Speaking N — into one exam package, in the
 // official exam order (Listening → Reading → Writing → Speaking).
 //
@@ -48,21 +50,23 @@ export type FullMockEntry = {
   /** How many of the four sections have live content right now. */
   readyCount: number
   fullyReady: boolean
+  cambridge?: CambridgeCoordinate
 }
 
 // Retired Cambridge 1 papers occupied the first five Reading slots in Full Mocks.
 // Keep the other mocks linked to their original papers after the catalog closes that gap.
 const readingCatalog = getIeltsReadingUnifiedCatalog()
 const retiredReadingSlots = cambridge1ReadingTests.length
-const FULL_MOCK_INDICES = getIeltsFullTestCatalog('listening')
+const LEGACY_FULL_MOCK_INDICES = getIeltsFullTestCatalog('listening')
   .filter(entry => entry.index <= retiredReadingSlots + readingCatalog.length
     && getWritingFullTestCatalog()[entry.index - 1]?.available
     && getIeltsSpeakingFullMockCatalog()[entry.index - 1]?.available)
   .map(entry => entry.index)
-export const TOTAL_FULL_MOCKS = FULL_MOCK_INDICES.length
+const paperPlans = buildFullMockPaperPlans()
+export const TOTAL_FULL_MOCKS = paperPlans.length
 export const MOCK_SECTION_COUNT = 4
 
-function buildSections(index: number): MockSection[] {
+function buildLegacySections(index: number): MockSection[] {
   const retiredReading = cambridge1ReadingTests[index - 1]
   const readingEntry = readingCatalog[index - 1 - retiredReadingSlots]
   const reading = retiredReading ?? readingEntry
@@ -120,8 +124,8 @@ function buildSections(index: number): MockSection[] {
   ]
 }
 
-export function buildFullMock(index: number): FullMockEntry {
-  const sections = buildSections(index)
+function buildLegacyFullMock(index: number): FullMockEntry {
+  const sections = buildLegacySections(index)
   const readyCount = sections.filter((section) => section.available).length
   const totalMinutes = sections.reduce((sum, section) => sum + section.durationMinutes, 0)
 
@@ -136,16 +140,43 @@ export function buildFullMock(index: number): FullMockEntry {
   }
 }
 
+const publishedMocks: FullMockEntry[] = paperPlans.map(plan => ({
+  id: plan.id, index: plan.index, title: `Full Mock ${plan.index}`,
+  totalMinutes: 164, readyCount: 4, fullyReady: true, cambridge: plan.cambridge,
+  sections: [
+    { key: 'listening', order: 1, title: 'Listening', durationMinutes: 30,
+      meta: '4 parts · 40 questions', available: true, launchPath: `/test/listening/${plan.listening}` },
+    { key: 'reading', order: 2, title: 'Reading', durationMinutes: 60,
+      meta: '3 passages · 40 questions', available: true, launchPath: `/test/reading/${plan.reading}` },
+    { key: 'writing', order: 3, title: 'Writing', durationMinutes: 60,
+      meta: 'Task 1 + Task 2', available: true, launchPath: `/ielts/writing/test/${plan.writing}` },
+    { key: 'speaking', order: 4, title: 'Speaking', durationMinutes: 14,
+      meta: 'Parts 1–3 · AI examiner', available: true, launchPath: `/ielts/speaking/test/${plan.speaking}` },
+  ],
+}))
+
+/** Published, complete Academic mocks. Historical IDs resolve separately so
+ * saved attempts retain their original papers and can still be reviewed.
+ */
 export function getFullMockCatalog(): FullMockEntry[] {
-  return FULL_MOCK_INDICES.map(buildFullMock)
+  return publishedMocks
+}
+
+export function getFullMockHistoryCatalog(): FullMockEntry[] {
+  return [...LEGACY_FULL_MOCK_INDICES.map(buildLegacyFullMock), ...publishedMocks]
 }
 
 export function getFullMockById(id: string): FullMockEntry | null {
-  const match = id.match(/^full-mock-(\d{1,2})$/)
-  if (!match) return null
-  const index = Number(match[1])
-  if (!FULL_MOCK_INDICES.includes(index)) return null
-  return buildFullMock(index)
+  const published = publishedMocks.find(mock => mock.id === id)
+  if (published) return published
+  const match = id.match(/^full-mock-([1-9]\d*)$/)
+  const index = match ? Number(match[1]) : 0
+  return LEGACY_FULL_MOCK_INDICES.includes(index) ? buildLegacyFullMock(index) : null
+}
+
+/** The argument is the stable storage number, independent of display order. */
+export function buildFullMock(index: number): FullMockEntry {
+  return getFullMockById(`full-mock-${index}`) ?? buildLegacyFullMock(index)
 }
 
 export function formatMockDuration(totalMinutes: number): string {
@@ -192,7 +223,7 @@ export function getFullMockCompletedSections(mockId: string): MockSectionKey[] {
 
 /** Mark a section finished. Idempotent; only the runners should call this. */
 export function markFullMockSectionComplete(mockId: string, section: MockSectionKey): void {
-  if (!/^full-mock-\d{1,2}$/.test(mockId)) return
+  if (!getFullMockById(mockId)) return
   const store = readProgressStore()
   const current = new Set((store[mockId] ?? []).filter(isMockSectionKey))
   if (current.has(section)) return
@@ -235,7 +266,7 @@ export type FullMockAttempt = {
 
 export function getFullMockAttempts(owner?: string): FullMockAttempt[] {
   const storage = accountStorageFor(owner)
-  return getFullMockCatalog().flatMap(mock => {
+  return getFullMockHistoryCatalog().flatMap(mock => {
     let history: FullMockAttempt[] = []
     try {
       const parsed = JSON.parse(storage.getItem(`smarttest:full-mock-history:v1:${mock.id}`) ?? '[]')
@@ -416,7 +447,7 @@ export type FullMockResultGroup = {
 /** Every finished or started mock attempt, for the My Results page. */
 export function getFullMockResultGroups(owner?: string): FullMockResultGroup[] {
   const storage = accountStorageFor(owner)
-  return getFullMockCatalog().flatMap(mock => {
+  return getFullMockHistoryCatalog().flatMap(mock => {
     const groups: FullMockResultGroup[] = []
     try {
       const parsed = JSON.parse(storage.getItem(`smarttest:full-mock-history:v1:${mock.id}`) ?? '[]')

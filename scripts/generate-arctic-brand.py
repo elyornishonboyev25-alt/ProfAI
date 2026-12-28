@@ -37,8 +37,9 @@ for size in (16, 32, 48, 192, 512):
     else:
         save(canvas, f'icon-{size}x{size}.png')
         save(canvas, f'ivygoo-icon-{size}.png')
-symbol.save(out / 'favicon.ico', sizes=[(16, 16), (32, 32), (48, 48)])
-save(ImageOps.fit(symbol, (180, 180), Image.Resampling.LANCZOS), 'apple-touch-icon.png')
+square = ImageOps.pad(symbol, (512, 512), Image.Resampling.LANCZOS, color=(0, 0, 0, 0))
+square.save(out / 'favicon.ico', sizes=[(16, 16), (32, 32), (48, 48)])
+save(ImageOps.contain(square, (180, 180), Image.Resampling.LANCZOS), 'apple-touch-icon.png')
 # Dedicated opaque maskable canvas keeps artwork inside the circular safe zone.
 canvas = Image.new('RGBA', (512, 512), '#152236')
 art = ImageOps.contain(symbol, (358, 358), Image.Resampling.LANCZOS)

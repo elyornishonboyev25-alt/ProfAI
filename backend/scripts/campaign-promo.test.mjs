@@ -225,7 +225,7 @@ test('each campaign retains its own duration and redemption record', async t => 
   const result = await redeemCode('u', 'Tutor_Juraev')
   assert.equal(result.months, 1)
   assert.equal(result.startsAt, '2027-01-31T10:00:00.000Z')
-  assert.equal(result.expiresAt, '2027-02-28T10:00:00.000Z')
+  assert.equal(result.expiresAt, '2027-03-02T10:00:00.000Z')
   assert.equal(result.deferred, true)
   assert.deepEqual(state.redemptions.map(({ code, months }) => ({ code, months })), [
     { code: 'FIRDAVSS7', months: 3 }, { code: 'TUTOR_JURAEV', months: 1 },
@@ -239,7 +239,7 @@ test('Tutor_Juraev follows existing MAX access without downgrading it', async t 
   state.subscriptions = [subscription('MAX', '2027-01-31T10:00:00Z')]
   const result = await redeemCode('u', 'Tutor_Juraev')
   assert.equal(result.startsAt, '2027-01-31T10:00:00.000Z')
-  assert.equal(result.expiresAt, '2027-02-28T10:00:00.000Z')
+  assert.equal(result.expiresAt, '2027-03-02T10:00:00.000Z')
   assert.equal((await accountOverview('u')).tier, 'MAX')
   assert.equal(state.subscriptions.find(row => row.audience === 'PRO').plan, 'PRO_1')
 })

@@ -5,7 +5,7 @@ import { BrandLogo } from '@/components/brand/BrandLogo'
 import { apiClient } from '@/lib/apiClient'
 import { useAuthStore } from '@/store/authStore'
 import { useBillingStore, type BillingOrder } from './store'
-import { BILLING_PRODUCTS, type BillingProduct } from './catalog'
+import { BILLING_PRODUCTS, membershipPrice, type BillingProduct } from './catalog'
 import { useBillingText } from './copy'
 import LaunchPlans, { money } from './LaunchPlans'
 import ClickPayment from './ClickPayment'
@@ -43,6 +43,7 @@ export default function LaunchMembership() {
     )
   }
   const account = userId === user?.id ? wallet : null
+  const specialOffer = Boolean(account?.specialOffer?.active)
   const lifetime = account?.access?.kind === 'UNLIMITED'
   const knownCreated = account?.orders.find(o=>o.id===createdOrder?.order.id)
   const current = account?.orders.find((o) => pendingStatuses.includes(o.status)) ?? (!knownCreated && createdOrder?.userId===user?.id ? createdOrder?.order : undefined)
@@ -95,7 +96,7 @@ export default function LaunchMembership() {
     setBusy(true)
     setError('')
     try {
-      const quote = await apiClient.get<{ token: string }>(
+      const quote = await apiClient.get<{ token: string; amountUzs: number }>(
         `/billing/quote?product=${selected.code}&currency=UZS`
       )
       const order = await apiClient.post<{ id: string; url: string }>('/billing/checkout', {
@@ -104,7 +105,7 @@ export default function LaunchMembership() {
         provider: 'CLICK',
         quote: quote.token,
       })
-      setCreatedOrder({userId:user.id,order:{id:order.id,plan:selected.code,currency:'UZS',amountMinor:selected.amountUzs!*100,status:'PENDING',method:'CLICK',checkoutUrl:order.url,createdAt:new Date().toISOString()}})
+      setCreatedOrder({userId:user.id,order:{id:order.id,plan:selected.code,currency:'UZS',amountMinor:(quote.amountUzs ?? membershipPrice(selected, specialOffer))*100,status:'PENDING',method:'CLICK',checkoutUrl:order.url,createdAt:new Date().toISOString()}})
       await refresh()
       requestAnimationFrame(()=>document.querySelector('.billing-click-payment')?.scrollIntoView({block:'center',behavior:'smooth'}))
     } catch (e) {
@@ -120,6 +121,7 @@ export default function LaunchMembership() {
       await apiClient.delete(`/billing/requests/${current.id}`)
       setCreatedOrder(null)
       await refresh()
+      window.dispatchEvent(new Event("billing:payment-canceled"))
     } catch (e) {
       setError(e instanceof Error ? e.message : 'Could not cancel the order.')
     } finally {
@@ -138,7 +140,7 @@ export default function LaunchMembership() {
         </Link>
       </header>
       <main className="launch-section launch-membership-content">
-        {claim && (
+        {specialOffer ? <div className="launch-offer special-offer-claimed"><Sparkles size={24} /><div><strong>{t("Special offer activated", "Maxsus taklif faollashdi", "Специальное предложение активировано")}</strong><small>{t("An extra 20% off every individual plan", "Har bir individual tarifga qo‘shimcha 20% chegirma", "Дополнительная скидка 20% на индивидуальные тарифы")}</small></div><strong className="launch-countdown">−20%</strong></div> : claim && (
           <div className="launch-offer">
             <Sparkles size={24} />
             <div>
@@ -188,7 +190,7 @@ export default function LaunchMembership() {
             Payment confirmed. Premium is active.
           </div>
         )}
-        <LaunchPlans selected={selected?.code} onChoose={choose} disabled={busy || Boolean(current) || lifetime} />
+        <LaunchPlans specialOffer={specialOffer} selected={selected?.code} onChoose={choose} disabled={busy || Boolean(current) || lifetime} />
         {current?.method === 'CLICK' ? (
           <ClickPayment order={current} busy={busy} onRefresh={refresh} onCancel={() => void cancel()} />
         ) : current ? (
@@ -209,7 +211,7 @@ export default function LaunchMembership() {
                   </strong>
                   <p>
                     {selected.months} {t('months of Premium', 'oy Premium', 'мес. Premium')} ·{' '}
-                    {money(selected.amountUzs!)} UZS
+                    {money(membershipPrice(selected, specialOffer))} UZS
                   </p>
                 </div>
               </div>

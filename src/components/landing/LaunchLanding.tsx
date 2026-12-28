@@ -13,6 +13,7 @@ import {
 import Testimonials from './Testimonials'
 import { LaunchHeader, LaunchFooter } from './LaunchNavigation'
 import LaunchPreview from './LaunchPreview'
+import FreeToolsGrid from '@/components/tools/FreeToolsGrid'
 import LaunchStats from './LaunchStats'
 import LaunchPlans from '@/features/billing/LaunchPlans'
 import { useBillingText } from '@/features/billing/copy'
@@ -185,6 +186,7 @@ export default function LaunchLanding() {
           </div>
         </section>
         <LaunchPreview />
+        <div className="launch-section"><FreeToolsGrid /></div>
         <section id="about" className="launch-section launch-about">
           <div className="launch-section-head">
             <h2>

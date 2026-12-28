@@ -38,6 +38,11 @@ export function tierOfAudience(audience: string): PlanTier {
 
 export const TIER_RANK: Record<PlanTier, number> = { FREE: 0, PRO: 1, MAX: 2 }
 
+export const SPECIAL_OFFER_REFERENCE = "special-offer"
+export function membershipPrice(product: BillingProduct, specialOffer = false) {
+  return specialOffer ? Math.round(product.amountUzs! * 0.8) : product.amountUzs!
+}
+
 export function billingProduct(code: string) { return BILLING_PRODUCTS.find(product => product.code === code) }
 
 export function discountedAmount(amountUsd: number, percent: number) {

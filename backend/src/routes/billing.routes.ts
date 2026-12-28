@@ -17,6 +17,7 @@ import { voiceUsageSnapshot } from '../services/voiceAllowance.service.js'
 import { createPaymentQuote, verifyPaymentQuote } from '../services/billingQuote.service.js'
 import { createOwnerPromo, deleteOwnerPromo, ownerPromoKey } from '../services/ownerPromo.service.js'
 import { cancelExpiredUserClickPayments } from '../services/paymentExpiry.service.js'
+import { activeSpecialOffer, claimSpecialOffer, specialOfferStatus, specialOfferQuote } from '../services/specialOffer.service.js'
 import welcomeRoutes from './welcome.routes.js'
 
 const router = Router()
@@ -38,14 +39,23 @@ router.get('/discount', requireAuth, asyncHandler(async (req, res) => {
   return res.json({ spun: Boolean(experience?.bonusClaimedAt), discount: null, lastPercent: experience?.bonusClaimedAt ? 50 : null })
 }))
 
+router.get('/special-offer', requireAuth, asyncHandler(async (req, res) => {
+  res.setHeader('Cache-Control', 'no-store')
+  return res.json(await specialOfferStatus(prisma, req.user!.id))
+}))
+router.post('/special-offer/claim', requireAuth, asyncHandler(async (req, res) => {
+  return res.json(await claimSpecialOffer(req.user!.id))
+}))
+
 router.get('/quote', requireAuth, asyncHandler(async (req, res) => {
   res.setHeader('Cache-Control', 'no-store')
   const payload = z.object({ product: z.string().max(50), currency: z.literal('UZS').default('UZS') }).parse(req.query)
   const product = billingProduct(payload.product)
   if (!product) throw new BillingError('INVALID_PLAN', 'Choose a valid plan.', 400)
+  const offer = specialOfferQuote(product, await activeSpecialOffer(prisma, req.user!.id))
   return res.json({ ...createPaymentQuote(product, { rate: 0, date: '' }, Date.now(), {
-    currency: 'UZS', userId: req.user!.id, promoCode: '', amountUzs: product.amountUzs!,
-  }), discountPercent: 50, listAmountUzs: product.listAmountUzs })
+    currency: 'UZS', userId: req.user!.id, promoCode: offer.promoCode, amountUzs: offer.amountUzs,
+  }), discountPercent: offer.discountPercent, listAmountUzs: product.listAmountUzs })
 }))
 
 router.get('/account', requireAuth, asyncHandler(async (req, res) => {
@@ -54,7 +64,7 @@ router.get('/account', requireAuth, asyncHandler(async (req, res) => {
   const [wallet, orders, welcome] = await Promise.all([accountOverview(req.user!.id).then(async overview => ({ ...overview, usage: await usageSnapshot(req.user!.id, overview.tier) })), prisma.paymentRequest.findMany({
     where: { userId: req.user!.id }, orderBy: { createdAt: 'desc' }, take: 20,
     select: { id: true, plan: true, currency: true, amountMinor: true, status: true, method: true, checkoutUrl: true, createdAt: true } }), prisma.welcomeExperience.findUnique({where:{userId:req.user!.id},select:{freeResource:true,freeCompletedAt:true}})])
-  return res.json({ ...wallet, orders, welcome, voiceUsage: await voiceUsageSnapshot(req.user!.id) })
+  return res.json({ ...wallet, orders, welcome, specialOffer: { active: await activeSpecialOffer(prisma, req.user!.id) }, voiceUsage: await voiceUsageSnapshot(req.user!.id) })
 }))
 const accessSchema = z.object({ feature: z.enum(['test', 'mock', 'shadowing', 'podcast']), resource: z.string().max(180) })
 async function validateLesson(feature: string, resource: string) {
@@ -79,8 +89,6 @@ router.post('/checkout', requireAuth, asyncHandler(async (req, res) => {
   const payload = z.object({ product: z.string().max(50), currency: z.literal('UZS'), provider: z.literal('CLICK'), quote: z.string().max(2048) }).parse(req.body)
   const product = billingProduct(payload.product)
   if (!product?.amountUzs) throw new BillingError('INVALID_PLAN', 'Choose a valid plan.', 400)
-  const amountUzs = product.amountUzs
-  verifyPaymentQuote(payload.quote, product, Date.now(), { currency: 'UZS', userId: req.user!.id, promoCode: '', amountUzs })
   if (!paymentProviders().find(item => item.code === 'CLICK')?.enabled) throw new BillingError('PAYMENTS_UNAVAILABLE', 'Click is temporarily unavailable.', 503)
   const order = await prisma.$transaction(async tx => {
     await lockBilling(tx, req.user!.id)
@@ -88,8 +96,10 @@ router.post('/checkout', requireAuth, asyncHandler(async (req, res) => {
     await cancelExpiredUserClickPayments(req.user!.id, new Date(), tx)
     const existing = await tx.paymentRequest.findFirst({ where: { userId: req.user!.id, status: { in: ['PENDING', 'SUBMITTED', 'PROCESSING'] } } })
     if (existing) throw new BillingError('REQUEST_OPEN', 'Finish or cancel your existing order first.', 409)
+    const { amountUzs, promoCode, discountPercent } = specialOfferQuote(product, await activeSpecialOffer(tx, req.user!.id))
+    verifyPaymentQuote(payload.quote, product, Date.now(), { currency: 'UZS', userId: req.user!.id, promoCode, amountUzs })
     const order = await tx.paymentRequest.create({ data: { userId: req.user!.id, plan: product.code, audience: product.audience, months: product.months,
-      currency: 'UZS', amountUzs, discountPercent: 50, amountMinor: amountUzs * 100, method: 'CLICK' } })
+      currency: 'UZS', amountUzs, discountPercent, reference: promoCode || null, amountMinor: amountUzs * 100, method: 'CLICK' } })
     return order
   })
   try {

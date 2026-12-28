@@ -1,5 +1,5 @@
 import { ArrowRight, Check, Users, Sparkles } from 'lucide-react'
-import { BILLING_PRODUCTS, type BillingProduct } from './catalog'
+import { BILLING_PRODUCTS, membershipPrice, type BillingProduct } from './catalog'
 import { useBillingText } from './copy'
 import '@/styles/launch.css'
 
@@ -10,10 +10,12 @@ export default function LaunchPlans({
   selected,
   onChoose,
   disabled = false,
+  specialOffer = false,
 }: {
   selected?: string
   onChoose: (product: BillingProduct) => void
   disabled?: boolean
+  specialOffer?: boolean
 }) {
   const t = useBillingText()
   const benefits = [
@@ -25,6 +27,7 @@ export default function LaunchPlans({
     <div className="launch-price-grid">
       {BILLING_PRODUCTS.map((product) => {
         const recommended = product.months === 3
+        const price = membershipPrice(product, specialOffer)
         return (
           <article
             key={product.code}
@@ -40,16 +43,16 @@ export default function LaunchPlans({
               {product.months} {t(product.months === 1 ? 'month' : 'months', 'oy', 'мес.')}
             </h3>
             <div className="launch-price-discount">
-              <s>{money(product.listAmountUzs!)} UZS</s>
-              <span>−50%</span>
+              <s>{money(specialOffer ? product.amountUzs! : product.listAmountUzs!)} UZS</s>
+              <span>{specialOffer ? t('Extra −20%', 'Qo‘shimcha −20%', 'Доп. −20%') : '−50%'}</span>
             </div>
             <div className="launch-price-big">
               {product.months === 12 ? '≈ ' : ''}
-              {money(product.dailyUzs!)}
+              {money(specialOffer ? Math.round(product.dailyUzs! * 0.8) : product.dailyUzs!)}
               <small> {t('UZS/day', 'so‘m/kun', 'сум/день')}</small>
             </div>
             <p className="launch-price-total">
-              {money(product.amountUzs!)} UZS {t('total', 'jami', 'всего')}
+              {money(price)} UZS {t('total', 'jami', 'всего')}
             </p>
             <ul>
               {benefits.map((benefit) => (

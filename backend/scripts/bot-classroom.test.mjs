@@ -265,9 +265,9 @@ test('verified email continues the original bot step and sends a student confirm
   assert.ok(messages.some(m => m.chat_id === '100' && m.reply_markup?.inline_keyboard.flat().some(b => b.callback_data?.startsWith('c:yes:'))))
   for (const message of messages) for (const button of message.reply_markup?.inline_keyboard?.flat() ?? []) if (button.callback_data) assert.ok(Buffer.byteLength(button.callback_data) <= 64)
 })
-test('the start menu has a persistent wheel button and never sends vocabulary', async () => {
+test('the start menu offers lifetime group access and never sends vocabulary', async () => {
   await handleUpdate({ update_id: 1, message: { chat: { id: 200, type: 'private' }, from: { id: 200, language_code: 'uz' }, text: '/start' } })
-  assert.ok(messages.at(-1).reply_markup.keyboard.flat().some(b => b.text.includes('Spinner')))
+  assert.ok(messages.at(-1).reply_markup.inline_keyboard.flat().some(b => b.callback_data === 'grp:start'))
   assert.ok(!messages.some(m => /word of the day|kun so.zi/i.test(m.text)))
 })
 test('Click HTTP callback verifies the signature before touching a bot order', async () => {

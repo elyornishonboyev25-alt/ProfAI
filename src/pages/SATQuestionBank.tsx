@@ -94,7 +94,6 @@ export default function SATQuestionBank() {
 function QuestionBankWorkspace({ userId }: { userId: string }) {
   const { c: uiCopy } = useCopy()
   const navigate = useNavigate()
-  const studyAccess = useStudyAccessPrompt()
   const [params, setParams] = useSearchParams()
   const [section, setSection] = useState(
     ['math', 'reading-writing'].includes(params.get('section') ?? '')
@@ -259,7 +258,6 @@ function QuestionBankWorkspace({ userId }: { userId: string }) {
     navigate(`/sat/question-bank/run/${activeSet.id}`, { state: { resumeIntent: true, returnTo: '/sat/question-bank' } })
   }
   const start = (replacementConfirmed = false) => {
-    if(!studyAccess.open('test:sat:question-bank:new')) return
     if (!filtered.length) return
     if (activeSet && !replacementConfirmed) { setReplaceSetOpen(true); return }
     const priority = (row: (typeof allQuestions)[number]) =>
@@ -593,4 +591,3 @@ function QuestionBankWorkspace({ userId }: { userId: string }) {
     </main>
   )
 }
-import { useStudyAccessPrompt } from '@/features/billing/useStudyAccessPrompt'

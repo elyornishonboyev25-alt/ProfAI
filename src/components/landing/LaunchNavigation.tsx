@@ -17,17 +17,7 @@ import { BrandLogo } from '@/components/brand/BrandLogo'
 import LanguageSelector from '@/components/layout/LanguageSelector'
 import { useBillingText } from '@/features/billing/copy'
 
-const tools = [
-  { title: 'Shadowing', path: '/shadowing-lab', icon: Mic },
-  { title: 'Articles', path: '/articles', icon: FileText },
-  { title: 'Podcasts', path: '/podcast', icon: Headphones },
-  { title: 'Vocabulary', path: '/vocabulary', icon: BookOpen },
-  { title: 'SAT Hard Questions', path: '/sat/hard-questions', icon: Target },
-  { title: 'SAT Question Bank', path: '/sat/question-bank', icon: FileText },
-  { title: 'IELTS Band Calculator', path: '/tools/ielts-band', icon: Calculator },
-  { title: 'Listening Calculator', path: '/tools/listening-band', icon: Headphones },
-  { title: 'Reading Calculator', path: '/tools/reading-band', icon: BookOpen },
-]
+import { FREE_TOOLS as tools, FreeToolBadge } from '@/components/tools/FreeToolsGrid'
 export function LaunchHeader() {
   const t = useBillingText()
   const [menu, setMenu] = useState(false)
@@ -39,13 +29,13 @@ export function LaunchHeader() {
       <nav className={menu ? 'launch-nav is-open' : 'launch-nav'} aria-label="Main navigation">
         <details className="launch-tools-menu">
           <summary>
-            {t('Tools', 'Vositalar', 'Инструменты')} <ChevronDown size={16} />
+            {t('Free Tools', 'Bepul vositalar', 'Бесплатные инструменты')} <ChevronDown size={16} />
           </summary>
           <div className="launch-mega-menu">
             {tools.map(({ title, path, icon: Icon }) => (
               <Link key={path} to={path} onClick={() => setMenu(false)}>
                 <Icon size={19} />
-                {title}
+                {title}<FreeToolBadge />
               </Link>
             ))}
           </div>
@@ -97,7 +87,7 @@ export function LaunchFooter() {
         <Link to="/login">Log in</Link>
       </div>
       <div>
-        <h4>Study tools</h4>
+        <h4>Free tools</h4>
         {tools.slice(0, 6).map((tool) => (
           <Link key={tool.path} to={tool.path}>
             {tool.title}

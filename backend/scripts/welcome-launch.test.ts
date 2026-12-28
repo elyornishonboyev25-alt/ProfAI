@@ -154,4 +154,37 @@ test('free reservation is account-wide, survives retries, and group fulfillment 
   assert.equal(verifyPaymentQuote(quote.token,product,stamp,context).amountUzs,105000)
   assert.throws(()=>verifyPaymentQuote(quote.token,product,stamp,{...context,amountUzs:1}),{code:'QUOTE_EXPIRED'})
   assert.throws(()=>verifyPaymentQuote(quote.token,product,stamp,{...context,userId:'other'}),{code:'QUOTE_EXPIRED'})
+  const { specialOfferStatus, claimSpecialOffer, specialOfferQuote, activeSpecialOffer } = await import('../src/services/specialOffer.service.js')
+  assert.deepEqual(BILLING_PRODUCTS.map(plan => specialOfferQuote(plan, true).amountUzs), [84000, 144000, 384000])
+  assert.equal(specialOfferQuote(product, true).discountPercent, 60)
+  let offerClaimed: Date | null = null
+  let offerUsed: Date | null = null
+  let qr: any = null
+  Object.assign(tx.welcomeExperience, {
+    findUnique: async () => ({ specialOfferClaimedAt: offerClaimed, specialOfferUsedAt: offerUsed }),
+    upsert: async () => { offerClaimed = new Date() },
+  })
+  Object.assign(tx.paymentRequest, {
+    findFirst: async ({ where }: any) => where.status ? (qr?.status === 'PENDING' ? qr : null) : qr,
+    update: async () => { qr.status = 'CANCELED'; return qr },
+  })
+  assert.equal((await specialOfferStatus(tx as any, 'u')).eligible, false)
+  qr = { id: 'qr', plan: product.code, method: 'CLICK', currency: 'UZS', amountUzs: 105000, discountPercent: 50, checkoutUrl: null, status: 'PENDING' }
+  assert.equal((await specialOfferStatus(tx as any, 'u')).eligible, false)
+  qr.checkoutUrl = 'https://my.click.uz/checkout'
+  qr.status = 'PROCESSING'
+  assert.equal((await specialOfferStatus(tx as any, 'u')).eligible, false)
+  qr.status = 'PENDING'
+  assert.equal((await specialOfferStatus(tx as any, 'u')).eligible, true)
+  assert.equal((await claimSpecialOffer('u')).active, true)
+  assert.equal(qr.status, 'CANCELED')
+  assert.equal((await claimSpecialOffer('u')).active, true)
+  assert.equal(await activeSpecialOffer(tx as any, 'u'), true)
+  const specialContext = { ...context, ...specialOfferQuote(product, true) }
+  const specialQuote = createPaymentQuote(product, { rate: 0, date: '' }, stamp, specialContext)
+  assert.throws(() => verifyPaymentQuote(specialQuote.token, product, stamp, context), { code: 'QUOTE_EXPIRED' })
+  assert.equal(verifyPaymentQuote(specialQuote.token, product, stamp, specialContext).amountUzs, 84000)
+  offerUsed = new Date()
+  assert.equal(await activeSpecialOffer(tx as any, 'u'), false)
+  await assert.rejects(claimSpecialOffer('u'), { code: 'OFFER_UNAVAILABLE' })
 })

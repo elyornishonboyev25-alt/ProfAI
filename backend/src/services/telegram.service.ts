@@ -92,7 +92,7 @@ async function linkAccount(message: TgMessage, rawCode: string, lang: Lang, anno
 async function sendDiscountMenu(chatId: string, user: TgUser, lang: Lang) {
   const t = tr(lang)
   const link = await prisma.telegramLink.findUnique({ where: { chatId }, select: { userId: true } })
-  const keyboard: Keyboard = [[{text:t.btnUseDiscount,url:`${siteUrl()}/welcome`}]]
+  const keyboard: Keyboard = [[{text:t.btnUseDiscount,url:`${siteUrl()}/premium`}]]
   const status = lang==='uz'?'50% kafolatlangan xush kelibsiz bonusi.':lang==='ru'?'Гарантированный приветственный бонус 50%.':'Guaranteed 50% welcome offer.'
   keyboard.push([{ text: t.btnGroup, callback_data: 'grp:start' }])
   if (!link) keyboard.push([{ text: t.btnLinkAccount, url: `${siteUrl()}/account` }])
@@ -107,7 +107,9 @@ async function handleCommand(message: TgMessage) {
   const lang = await chatLang(chatId, user)
   const t = tr(lang)
   const text = (message.text ?? '').trim()
-  if (user && await handleGroupText(chatId, user, text, lang)) return
+  if (user && /^\/group(?:@\w+)?$/i.test(text)) return showGroup(chatId, user, lang)
+  if (user && /^\/(?:spin|promo)(?:@\w+)?$/i.test(text)) return sendDiscountMenu(chatId, user, lang)
+  if (user && !text.startsWith('/') && await handleGroupText(chatId, user, text, lang)) return
   if (user && await handleClassText(chatId, user, text, lang)) return
   const [rawCommand, ...rest] = text.split(/\s+/)
   const command = rawCommand.toLowerCase().replace(/@.*$/, '')

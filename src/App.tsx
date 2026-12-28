@@ -19,6 +19,7 @@ import { isPublicAccountRoute } from '@/utils/accountAccess'
 import { isRetiredPagePath } from '../shared/retiredPages.mjs'
 import PremiumRoute from '@/components/auth/PremiumRoute'
 import SATBrowserExitGuard from '@/components/sat/SATBrowserExitGuard'
+import SpecialOfferPrompt from '@/features/billing/SpecialOfferPrompt'
 import BillingBoundary from '@/features/billing/BillingBoundary'
 import BillingNotice from '@/features/billing/BillingNotice'
 import ExperienceFeedback from '@/features/billing/ExperienceFeedback'
@@ -26,7 +27,6 @@ import NovaReleaseAnnouncement from '@/features/productRelease/NovaReleaseAnnoun
 import DecemberPredictionInvitation from '@/features/sat/DecemberPredictionInvitation'
 import CompanionPrompts from '@/features/companion/CompanionPrompts'
 import { useTelegramApp } from '@/hooks/useTelegramApp'
-import PremiumOnly from '@/components/premium/PremiumOnly'
 import { ToastViewport } from '@/components/common/ToastViewport'
 import { XpNotification } from '@/components/common/XpNotification'
 import { ErrorBoundary } from '@/components/common/ErrorBoundary'
@@ -54,6 +54,7 @@ const OwnerDashboard = lazy(() => import('@/pages/OwnerDashboard'))
 const IeltsBandCalculator = lazy(() => import('@/pages/IeltsBandCalculator'))
 const WelcomeBonus = lazy(() => import('@/pages/WelcomeBonus'))
 const WelcomeFreeTest = lazy(() => import('@/pages/WelcomeFreeTest'))
+const FreeToolsPage = lazy(() => import('@/pages/FreeToolsPage'))
 const StartOnboarding = lazy(() => import('@/pages/StartOnboarding'))
 const AboutIvyGoo = lazy(() => import('@/pages/AboutIvyGoo'))
 const AcademicSkills = lazy(() => import('@/pages/AcademicSkills'))
@@ -239,7 +240,7 @@ function App() {
   const isClassWorkspaceMode = /^\/learning-center\/(?!join(?:\/|$))[^/]+(?:\/|$)/.test(pathname)
   const isGuestDiagnostic = pathname === '/diagnostic'
   const isWelcome = pathname.startsWith('/welcome')
-  const isGuestExperience = isGuestLanding || isGuestDiagnostic || ['/about', '/privacy', '/terms'].includes(pathname) || pathname.startsWith('/tools/') || isWelcome
+  const isGuestExperience = isGuestLanding || isGuestDiagnostic || ['/about', '/privacy', '/terms'].includes(pathname) || pathname.startsWith('/tools/') || (!user && pathname === '/free-tools') || isWelcome
   const isVocabularyMode = pathname === '/vocabulary' || pathname.startsWith('/vocabulary/')
   const isLeaderboardMode = pathname === '/leaderboard'
   const isProfileStandalone = pathname === '/profile'
@@ -249,6 +250,7 @@ function App() {
     isStandaloneMode ||
     isVocabularyMode ||
     pathname === '/dashboard' ||
+    pathname === '/free-tools' ||
     (pathname === '/' && Boolean(user)) ||
     pathname.startsWith('/mock') ||
     pathname === '/academic-skills' ||
@@ -408,6 +410,7 @@ function App() {
       <XpNotification deferActivityRewards={isTestMode || isExamModeActive} />
       <BillingNotice />
       <ExperienceFeedback />
+      <SpecialOfferPrompt enabled={Boolean(user && accountData.ready && !isTestMode && !isExamModeActive && !isAuthPage && (!isFocusContentMode || isSatLibrary) && (!isWelcome || pathname === '/welcome/free') && !isLearningCenterMode)} />
       <NovaReleaseAnnouncement enabled={accountData.ready && !!user && !isGuestExperience && pathname !== '/premium' && !isTestMode && !isExamModeActive && !isAuthPage && !isLearningCenterMode && pathname !== '/onboarding' && pathname !== '/focus' && !pathname.startsWith('/shared/')} />
       <DecemberPredictionInvitation enabled={accountData.ready && !!user && !isGuestExperience && pathname !== '/premium' && !isTestMode && !isExamModeActive && !isAuthPage && !isLearningCenterMode && pathname !== '/onboarding' && pathname !== '/focus' && !pathname.startsWith('/shared/')} />
       <CompanionPrompts enabled={!!user && !isGuestExperience && pathname !== '/premium' && !isAuthPage && !isTestMode && !isExamModeActive && !isLearningCenterMode && pathname !== '/onboarding' && pathname !== '/focus' && !pathname.startsWith('/shared/')} />
@@ -446,6 +449,7 @@ function App() {
                       <Route path="/owner" element={<ProtectedRoute><OwnerRoute><AnimatedRoute><OwnerDashboard /></AnimatedRoute></OwnerRoute></ProtectedRoute>} />
                       <Route path="/partner" element={<Navigate to="/premium" replace />} />
                       <Route path="/about" element={<AnimatedRoute><Landing /></AnimatedRoute>} />
+                      <Route path="/free-tools" element={<AnimatedRoute><FreeToolsPage /></AnimatedRoute>} />
                       <Route path="/tools/ielts-band" element={<IeltsBandCalculator />} />
                       <Route path="/tools/listening-band" element={<IeltsBandCalculator />} />
                       <Route path="/tools/reading-band" element={<IeltsBandCalculator />} />
@@ -540,13 +544,7 @@ function App() {
                         path="/vocabulary"
                         element={
                           <AnimatedRoute>
-                            <PremiumOnly
-                              title={uiCopy("Vocabulary Arena is Premium")}
-                              description={uiCopy("Grow your word power with the Articles and My-Words vocabulary tracks on Ivygoo Premium.")}
-                              perks={['Articles & My-Words tracks', 'Spaced practice activities', 'AI vocabulary help']}
-                            >
-                              <Vocabulary />
-                            </PremiumOnly>
+                            <Vocabulary />
                           </AnimatedRoute>
                         }
                       />
@@ -554,115 +552,49 @@ function App() {
                         path="/vocabulary/:track"
                         element={
                           <AnimatedRoute>
-                            <PremiumOnly
-                              title={uiCopy("Vocabulary Arena is Premium")}
-                              description={uiCopy("Grow your word power with the Articles and My-Words vocabulary tracks on Ivygoo Premium.")}
-                              perks={['Articles & My-Words tracks', 'Spaced practice activities', 'AI vocabulary help']}
-                            >
-                              <Vocabulary />
-                            </PremiumOnly>
+                            <Vocabulary />
                           </AnimatedRoute>
                         }
                       />
                       <Route
                         path="/vocabulary/ielts/:bookId/:testId/:sectionId"
-                        element={
-                          <PremiumRoute showGuestBanner>
-                            <AnimatedRoute>
-                              <VocabularyActivity />
-                            </AnimatedRoute>
-                          </PremiumRoute>
-                        }
+                        element={<AnimatedRoute><VocabularyActivity /></AnimatedRoute>}
                       />
                       <Route
                         path="/vocabulary/ielts/:bookId/:testId/:sectionId/:activity"
-                        element={
-                          <PremiumRoute showGuestBanner>
-                            <AnimatedRoute>
-                              <VocabularyActivity />
-                            </AnimatedRoute>
-                          </PremiumRoute>
-                        }
+                        element={<AnimatedRoute><VocabularyActivity /></AnimatedRoute>}
                       />
                       <Route
                         path="/vocabulary/sat/:packId/:sectionId"
-                        element={
-                          <PremiumRoute showGuestBanner>
-                            <AnimatedRoute>
-                              <VocabularyActivity />
-                            </AnimatedRoute>
-                          </PremiumRoute>
-                        }
+                        element={<AnimatedRoute><VocabularyActivity /></AnimatedRoute>}
                       />
                       <Route
                         path="/vocabulary/sat/:packId/:sectionId/:activity"
-                        element={
-                          <PremiumRoute showGuestBanner>
-                            <AnimatedRoute>
-                              <VocabularyActivity />
-                            </AnimatedRoute>
-                          </PremiumRoute>
-                        }
+                        element={<AnimatedRoute><VocabularyActivity /></AnimatedRoute>}
                       />
                       <Route
                         path="/vocabulary/articles"
-                        element={
-                          <PremiumRoute showGuestBanner>
-                            <AnimatedRoute>
-                              <ArticlesVocabulary />
-                            </AnimatedRoute>
-                          </PremiumRoute>
-                        }
+                        element={<AnimatedRoute><ArticlesVocabulary /></AnimatedRoute>}
                       />
                       <Route
                         path="/vocabulary/articles/:articleSlug"
-                        element={
-                          <PremiumRoute showGuestBanner>
-                            <AnimatedRoute>
-                              <VocabularyActivity />
-                            </AnimatedRoute>
-                          </PremiumRoute>
-                        }
+                        element={<AnimatedRoute><VocabularyActivity /></AnimatedRoute>}
                       />
                       <Route
                         path="/vocabulary/articles/:articleSlug/:activity"
-                        element={
-                          <PremiumRoute showGuestBanner>
-                            <AnimatedRoute>
-                              <VocabularyActivity />
-                            </AnimatedRoute>
-                          </PremiumRoute>
-                        }
+                        element={<AnimatedRoute><VocabularyActivity /></AnimatedRoute>}
                       />
                       <Route
                         path="/vocabulary/my-words"
-                        element={
-                          <PremiumRoute showGuestBanner>
-                            <AnimatedRoute>
-                              <MyWordsVocabulary />
-                            </AnimatedRoute>
-                          </PremiumRoute>
-                        }
+                        element={<AnimatedRoute><MyWordsVocabulary /></AnimatedRoute>}
                       />
                       <Route
                         path="/vocabulary/my-words/:wordsContext"
-                        element={
-                          <PremiumRoute showGuestBanner>
-                            <AnimatedRoute>
-                              <MyWordsVocabulary />
-                            </AnimatedRoute>
-                          </PremiumRoute>
-                        }
+                        element={<AnimatedRoute><MyWordsVocabulary /></AnimatedRoute>}
                       />
                       <Route
                         path="/vocabulary/my-words/:wordsContext/:activity"
-                        element={
-                          <PremiumRoute showGuestBanner>
-                            <AnimatedRoute>
-                              <VocabularyActivity />
-                            </AnimatedRoute>
-                          </PremiumRoute>
-                        }
+                        element={<AnimatedRoute><VocabularyActivity /></AnimatedRoute>}
                       />
                       <Route path="/writing-lab" element={<AnimatedRoute><WritingLab /></AnimatedRoute>} />
                       <Route path="/speaking-lab" element={<AnimatedRoute><SpeakingLab /></AnimatedRoute>} />

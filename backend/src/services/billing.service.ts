@@ -153,11 +153,12 @@ export async function fulfillPayment(tx: Tx, order: PaymentRequest, source: stri
     const used = await tx.wheelSpin.updateMany({ where: { id: order.wheelSpinId, usedAt: null }, data: { usedAt: new Date() } })
     if (used.count !== 1) throw new BillingError('DISCOUNT_ALREADY_USED', 'This wheel discount was already used.', 409)
   }
+  if (order.reference === 'special-offer') await tx.welcomeExperience.updateMany({ where: { userId: order.userId, specialOfferUsedAt: null }, data: { specialOfferUsedAt: new Date() } })
   if (!order.audience || !order.months) return true
   const current = await tx.billingSubscription.findUnique({ where: { userId_audience: { userId: order.userId, audience: order.audience } } })
   // New Premium purchases extend the latest paid expiry, including an older Pro plan.
   let previousExpiry = current?.expiresAt
-  if (order.audience === 'MAX' && order.currency === 'UZS' && order.discountPercent === 50) {
+  if (order.audience === 'MAX' && order.currency === 'UZS' && (order.discountPercent === 50 || order.reference === 'special-offer')) {
     const overview=await accountOverview(order.userId,tx)
     const candidates=[previousExpiry,...overview.subscriptions.map(subscription=>subscription.expiresAt),overview.access.expiresAt?new Date(overview.access.expiresAt):undefined]
     previousExpiry=candidates.reduce<Date|undefined>((latest,value)=>value&&(!latest||value>latest)?value:latest,undefined)

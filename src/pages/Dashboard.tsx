@@ -1,6 +1,7 @@
 import { useCopy } from '@/i18n/interface'
 import UiText from '@/components/common/UiText'
 import '@/styles/dashboard-learning.css'
+import FreeToolsGrid from '@/components/tools/FreeToolsGrid'
 import { useEffect, useMemo, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import {
@@ -484,6 +485,7 @@ export default function Dashboard() {
           </div>
         </section>
 
+        <FreeToolsGrid />
         <section className="dashboard-entrance-learning dashboard-glass-card mt-4 p-5">
           <div className="flex flex-wrap items-end justify-between gap-3">
             <div>

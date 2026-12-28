@@ -207,6 +207,8 @@ model User {
 model WelcomeExperience {
   userId             String    @id
   bonusClaimedAt     DateTime?
+  specialOfferClaimedAt DateTime?
+  specialOfferUsedAt DateTime?
   freeResource       String?
   freeCompletedAt    DateTime?
   feedbackShownAt    DateTime?

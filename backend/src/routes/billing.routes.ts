@@ -7,7 +7,7 @@ import { requireOwner } from '../middleware/owner.js'
 import { asyncHandler } from '../utils/asyncHandler.js'
 import { isPremiumUser } from '../utils/premium.js'
 import { extendPremiumExpiry, type PaidPlan } from '../utils/premiumPlans.js'
-import { BILLING_PRODUCTS, GROUP_MIN_SIZE, GROUP_LIFETIME_UZS, PLAN_MONTHLY_USD, PLAN_QUOTAS, billingProduct, extendBillingExpiry, tierOfAudience } from '../utils/billingCatalog.js'
+import { BILLING_PRODUCTS, OWNER_GRANT_PLANS, GROUP_MIN_SIZE, GROUP_LIFETIME_UZS, PLAN_MONTHLY_USD, PLAN_QUOTAS, billingProduct, extendBillingExpiry, tierOfAudience } from '../utils/billingCatalog.js'
 import { describeAccess } from '../utils/accessEntitlement.js'
 import { ownerPremiumSelect, ownerPremiumSummary, recordPremiumEvent } from '../services/premiumHistory.service.js'
 import { accessStatus, unlockResource, accountOverview, usageSnapshot, lockBilling, fulfillPayment, BillingError } from '../services/billing.service.js'
@@ -23,7 +23,7 @@ import welcomeRoutes from './welcome.routes.js'
 const router = Router()
 router.use('/welcome', welcomeRoutes)
 const grantSchema = z.object({
-  plan: z.string().refine(value => ['MONTHLY', 'QUARTERLY', 'YEARLY', 'UNLIMITED'].includes(value) || Boolean(billingProduct(value))),
+  plan: z.string().refine(value => ['MONTHLY', 'QUARTERLY', 'YEARLY', 'UNLIMITED'].includes(value) || OWNER_GRANT_PLANS.some(plan => plan.code === value)),
   source: z.enum(['OWNER', 'PAYMENT']).default('OWNER'),
   amountUzs: z.number().int().positive().max(20_000_000).optional(),
 }).refine(value => value.source !== 'PAYMENT' || value.amountUzs !== undefined)
@@ -203,7 +203,8 @@ router.put('/owner/users/:id/grant', requireAuth, requireOwner, asyncHandler(asy
   const user = await prisma.user.findUnique({ where: { id: req.params.id }, select: { id: true } })
   if (!user) return res.status(404).json({ message: 'User not found.' })
   const aliases: Record<string, string> = { MONTHLY: 'PRO_1', QUARTERLY: 'PRO_3', YEARLY: 'PRO_12' }
-  const product = billingProduct(aliases[parsed.data.plan] ?? parsed.data.plan)
+  const code = aliases[parsed.data.plan] ?? parsed.data.plan
+  const product = OWNER_GRANT_PLANS.find(plan => plan.code === code)
   if (product) {
     await prisma.$transaction(async tx => {
       await lockBilling(tx, user.id)

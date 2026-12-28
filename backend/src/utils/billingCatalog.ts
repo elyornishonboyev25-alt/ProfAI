@@ -24,6 +24,12 @@ export const BILLING_PRODUCTS: BillingProduct[] = BILLING_PERIODS.map(months => 
   amountUzs: UZS_PRICES[months], listAmountUzs: UZS_PRICES[months] * 2, dailyUzs: DAILY_PRICES[months], discount: 50,
 }))
 
+// Owners can renew previously issued PRO memberships in addition to current public plans.
+export const OWNER_GRANT_PLANS = [
+  ...BILLING_PERIODS.map(months => ({ code: `PRO_${months}`, audience: 'PRO' as const, months })),
+  ...BILLING_PRODUCTS,
+]
+
 /** Text AI is monthly; voice is seconds. Assessments are included with test access. */
 export const PLAN_QUOTAS: Record<PlanTier, Record<AccessFeature, number | null>> = {
   FREE: { test: 1, mock: 0, writing: null, speaking: null, ai: 50, voice: 0, shadowing: null, podcast: null },

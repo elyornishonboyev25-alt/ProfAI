@@ -22,7 +22,7 @@ const tabs = [
   { name: 'Nova AI', icon: Sparkles, key: 'ai' },
 ] as const
 export default function LaunchPreview() {
-  const [tab, setTab] = useState<(typeof tabs)[number]['key']>('dashboard')
+  const [tab, setTab] = useState<(typeof tabs)[number]['key']>('writing')
   const [showRevision, setShowRevision] = useState(false)
   const [aiTopic, setAiTopic] = useState<'ielts' | 'sat'>('ielts')
   const t = useBillingText()
@@ -30,13 +30,13 @@ export default function LaunchPreview() {
     <section id="platform" className="launch-section launch-preview-section">
       <div className="launch-section-head">
         <h2>
-          {t('Take a look inside IvyGoo.', 'IvyGoo ichiga nazar tashlang.', 'Загляните внутрь IvyGoo.')}
+          {t('See what to improve.', 'Nimani yaxshilashni ko‘ring.', 'Узнайте, что улучшить.')}
         </h2>
         <p>
           {t(
-            'See how preparation, feedback and progress come together.',
-            'Mashqlar, tahlillar va natijalar bir joyda.',
-            'Подготовка, разборы и прогресс в одном месте.'
+            'Open a marked phrase to see the suggested revision. Explore how your essay scores for task response, coherence, vocabulary and grammar.',
+            'Belgilangan iborani bosib, tuzatish sababini ko‘ring. Essengizning vazifaga javobi, izchilligi, lug‘ati va grammatikasi alohida baholanadi.',
+            'Нажмите на выделенную фразу, чтобы увидеть правку. Посмотрите оценки за раскрытие темы, связность, лексику и грамматику.'
           )}
         </p>
       </div>

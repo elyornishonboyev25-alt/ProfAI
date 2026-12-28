@@ -4,22 +4,19 @@ import { Link, useLocation, useNavigate } from 'react-router-dom'
 import {
   ArrowRight,
   ArrowUpRight,
-  BookOpen,
-  Check,
   ChevronDown,
   CircleHelp,
-  Sparkles,
-  Target,
 } from 'lucide-react'
 import Testimonials from './Testimonials'
 import { LaunchHeader, LaunchFooter } from './LaunchNavigation'
 import LaunchPreview from './LaunchPreview'
 import FreeToolsGrid from '@/components/tools/FreeToolsGrid'
-import LaunchStats from './LaunchStats'
+import StudyAtlas from './StudyAtlas'
 import LaunchPlans from '@/features/billing/LaunchPlans'
 import { useBillingText } from '@/features/billing/copy'
 import '@/styles/launch.css'
 import '@/styles/landing-arena.css'
+import './score-hero.css'
 const faq = [
   [
     'I lost the Click confirmation. Should I pay again?',
@@ -129,7 +126,7 @@ export default function LaunchLanding() {
   useEffect(() => {
     if (hash)
       requestAnimationFrame(() =>
-        document.getElementById(hash.slice(1))?.scrollIntoView({ behavior: 'smooth' })
+        document.getElementById(hash.slice(1))?.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })
       )
   }, [hash])
   return (
@@ -137,72 +134,9 @@ export default function LaunchLanding() {
       <LaunchHeader />
       <main>
         <ScoreHero />
+        <StudyAtlas />
         <LaunchPreview />
         <div className="launch-section"><FreeToolsGrid /></div>
-        <section id="about" className="launch-section launch-about">
-          <div className="launch-section-head">
-            <h2>
-              {t(
-                'A complete workspace for your next score.',
-                'Keyingi balingiz uchun mukammal platforma.',
-                'Всё для вашего следующего результата.'
-              )}
-            </h2>
-            <p>
-              {t(
-                'Your practice, feedback and results stay in one account across up to three linked devices.',
-                'Mashqlar, tahlillar va natijalar bitta akkauntda saqlanadi. Uchtagacha qurilma ulashingiz mumkin.',
-                'Тренировки, разборы и результаты доступны в одном аккаунте на трёх привязанных устройствах.'
-              )}
-            </p>
-          </div>
-          <LaunchStats />
-          <div className="launch-feature-grid">
-            {[
-              {
-                icon: BookOpen,
-                title: 'IELTS',
-                body: 'Listening, Reading, Writing, Speaking and full mock exams.',
-                path: '/ielts',
-                img: '/assets/landing/mock.webp',
-              },
-              {
-                icon: Target,
-                title: 'Digital SAT',
-                body: 'Adaptive full mocks, Math, Reading & Writing and question bank.',
-                path: '/sat',
-                img: '/assets/landing/sat-run.webp',
-              },
-              {
-                icon: Sparkles,
-                title: 'Nova AI',
-                body: 'Personal feedback, speaking practice and study guidance.',
-                path: '/ai-tutor',
-                img: '/assets/landing/aitutor.webp',
-              },
-            ].map(({ icon: Icon, title, body, path, img }) => (
-              <Link key={title} to={path} className="launch-feature">
-                <div>
-                  <Icon size={23} />
-                  <h3>{title}</h3>
-                  <p>{body}</p>
-                  <span>
-                    Explore <ArrowRight size={16} />
-                  </span>
-                </div>
-                <img src={img} alt={title + ' platform interface'} loading="lazy" decoding="async" />
-              </Link>
-            ))}
-          </div>
-          <div className="launch-device-note">
-            <Check size={18} />
-            {t(
-              'One account, up to three linked devices. One active device at a time.',
-              'Bitta akkaunt, uchtagacha qurilma. Bir vaqtning o‘zida bitta faol qurilma.',
-              'Один аккаунт, до трёх устройств. Одно активное устройство одновременно.'
-            )}
-          </div>
-        </section>
         <section id="voices" className="launch-section">
           <Testimonials />
         </section>

@@ -46,7 +46,7 @@ export default function OwnerExperienceFeedback() {
       <div className="launch-owner-feedback-summary">
         <div>
           <Star fill="#edb94c" color="#c58a25" />
-          <strong>{average.toFixed(1)} / 5</strong>
+          <strong>{data.total ? average.toFixed(1) : '—'} / 5</strong>
           <p>
             {data.total} ratings · {data.invited} invited
           </p>

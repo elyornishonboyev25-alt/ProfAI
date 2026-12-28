@@ -5,6 +5,7 @@ import { BrandLogo } from '@/components/brand/BrandLogo'
 import { apiClient } from '@/lib/apiClient'
 import { clearWelcomeDraft, getWelcomeDraft, hasPendingWelcomeGoal } from './StartOnboarding'
 import { useAuthStore } from '@/store/authStore'
+import { remainingOfferSeconds } from '@/features/billing/catalog'
 import { useBillingText } from '@/features/billing/copy'
 import '@/styles/launch.css'
 
@@ -20,7 +21,7 @@ export default function WelcomeBonus() {
   useEffect(() => {
     let live = true
     void apiClient
-      .get<{ bonusClaimedAt: string | null; targetExam: string | null }>('/billing/welcome')
+      .get<{ bonusClaimedAt: string | null; targetExam: string | null; serverNow: string }>('/billing/welcome')
       .then(async (data) => {
         if (!live) return
         if (data.bonusClaimedAt) {
@@ -32,7 +33,13 @@ export default function WelcomeBonus() {
         if (owner && hasPendingWelcomeGoal(owner) && goal.exam && goal.timeframe) {
           await apiClient.post('/billing/welcome/goals', goal)
           clearWelcomeDraft()
-        } else if (!data.targetExam) navigate('/welcome/setup', { replace: true })
+        } else if (!data.targetExam) {
+          navigate('/welcome/setup', { replace: true })
+          return
+        }
+        if (live && data.bonusClaimedAt && remainingOfferSeconds(data.bonusClaimedAt, Date.parse(data.serverNow)) === 0) {
+          navigate('/premium', { replace: true })
+        }
       })
       .catch((e) => {
         if (live) setError(e.message)
@@ -137,6 +144,7 @@ export default function WelcomeBonus() {
             <Sparkles size={26} />
             <h2>{t('Your bonus is unlocked!', 'Bonusingiz ochildi!', 'Ваш бонус открыт!')}</h2>
             <strong>50% OFF</strong>
+            {!claimed && <p>{t('Claim to start your 10-minute offer.', 'Chegirmani olganingizdan keyin 10 daqiqa vaqtingiz bo‘ladi.', 'После получения скидка действует 10 минут.')}</p>}
             <button className="launch-primary" disabled={busy} onClick={() => void claim()}>
               {claimed
                 ? t('View my offer', 'Taklifni ko‘rish', 'Посмотреть предложение')

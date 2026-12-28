@@ -5,16 +5,13 @@ import { BrandLogo } from '@/components/brand/BrandLogo'
 import { apiClient } from '@/lib/apiClient'
 import { useAuthStore } from '@/store/authStore'
 import { useBillingStore, type BillingOrder } from './store'
-import { BILLING_PRODUCTS, membershipPrice, type BillingProduct } from './catalog'
+import { BILLING_PRODUCTS, membershipPrice, remainingOfferSeconds, extendBillingExpiry, type BillingProduct } from './catalog'
 import { useBillingText } from './copy'
 import LaunchPlans, { money } from './LaunchPlans'
 import ClickPayment from './ClickPayment'
 import '@/styles/launch.css'
 
-export function remainingOfferSeconds(claimedAt: string, now = Date.now()) {
-  const elapsed = Math.max(0, Math.floor((now - Date.parse(claimedAt)) / 1000))
-  return elapsed < 600 ? 600 - elapsed : 480 - ((elapsed - 600) % 480)
-}
+export { remainingOfferSeconds } from './catalog'
 const pendingStatuses = ['PENDING', 'PROCESSING', 'SUBMITTED']
 export default function LaunchMembership() {
   const t = useBillingText(),
@@ -30,6 +27,7 @@ export default function LaunchMembership() {
     [offset, setOffset] = useState(0),
     [busy, setBusy] = useState(false),
     [error, setError] = useState('')
+  const [pricedUser, setPricedUser] = useState<string | null>(null)
   const [providerReady, setProviderReady] = useState(false)
   const [createdOrder, setCreatedOrder] = useState<{userId:string;order:BillingOrder}|null>(null)
   const checkoutPanel = useRef<HTMLDivElement>(null)
@@ -43,7 +41,6 @@ export default function LaunchMembership() {
     )
   }
   const account = userId === user?.id ? wallet : null
-  const specialOffer = Boolean(account?.specialOffer?.active)
   const lifetime = account?.access?.kind === 'UNLIMITED'
   const knownCreated = account?.orders.find(o=>o.id===createdOrder?.order.id)
   const current = account?.orders.find((o) => pendingStatuses.includes(o.status)) ?? (!knownCreated && createdOrder?.userId===user?.id ? createdOrder?.order : undefined)
@@ -52,6 +49,7 @@ export default function LaunchMembership() {
   useEffect(() => {
     let alive = true
     setClaim(null)
+    setPricedUser(null)
     void apiClient
       .get<{ providers: { code: string; enabled: boolean }[] }>('/billing/plans', { auth: false })
       .then((data) => {
@@ -67,10 +65,13 @@ export default function LaunchMembership() {
         .then((data) => {
           if (alive) {
             setClaim(data.bonusClaimedAt)
-            setOffset(Date.parse(data.serverNow) - Date.now())
+            setPricedUser(user.id)
+            const receivedAt = Date.now()
+            setNow(receivedAt)
+            setOffset(Date.parse(data.serverNow) - receivedAt)
           }
         })
-        .catch(() => {})
+        .catch((e) => { if (alive) setError(e.message) })
     }
     return () => {
       alive = false
@@ -99,13 +100,16 @@ export default function LaunchMembership() {
       const quote = await apiClient.get<{ token: string; amountUzs: number }>(
         `/billing/quote?product=${selected.code}&currency=UZS`
       )
+      if (quote.amountUzs !== membershipPrice(selected, remaining > 0)) {
+        throw new Error(t('Your price has changed. Review the total before continuing.', 'Narx yangilandi. Davom etishdan oldin summani tekshiring.', 'Цена изменилась. Проверьте сумму перед оплатой.'))
+      }
       const order = await apiClient.post<{ id: string; url: string }>('/billing/checkout', {
         product: selected.code,
         currency: 'UZS',
         provider: 'CLICK',
         quote: quote.token,
       })
-      setCreatedOrder({userId:user.id,order:{id:order.id,plan:selected.code,currency:'UZS',amountMinor:(quote.amountUzs ?? membershipPrice(selected, specialOffer))*100,status:'PENDING',method:'CLICK',checkoutUrl:order.url,createdAt:new Date().toISOString()}})
+      setCreatedOrder({userId:user.id,order:{id:order.id,plan:selected.code,currency:'UZS',amountMinor:(quote.amountUzs ?? membershipPrice(selected, remaining > 0))*100,status:'PENDING',method:'CLICK',checkoutUrl:order.url,createdAt:new Date().toISOString()}})
       await refresh()
       requestAnimationFrame(()=>document.querySelector('.billing-click-payment')?.scrollIntoView({block:'center',behavior:'smooth'}))
     } catch (e) {
@@ -140,7 +144,7 @@ export default function LaunchMembership() {
         </Link>
       </header>
       <main className="launch-section launch-membership-content">
-        {specialOffer ? <div className="launch-offer special-offer-claimed"><Sparkles size={24} /><div><strong>{t("Special offer activated", "Maxsus taklif faollashdi", "Специальное предложение активировано")}</strong><small>{t("An extra 20% off every individual plan", "Har bir individual tarifga qo‘shimcha 20% chegirma", "Дополнительная скидка 20% на индивидуальные тарифы")}</small></div><strong className="launch-countdown">−20%</strong></div> : claim && (
+        {remaining > 0 && (
           <div className="launch-offer">
             <Sparkles size={24} />
             <div>
@@ -149,9 +153,9 @@ export default function LaunchMembership() {
               </strong>
               <small>
                 {t(
-                  'Next offer refresh',
-                  'Taklifning navbatdagi yangilanishi',
-                  'Следующее обновление предложения'
+                  'Discount expires in',
+                  'Chegirma tugashigacha',
+                  'До окончания скидки'
                 )}
               </small>
             </div>
@@ -160,6 +164,11 @@ export default function LaunchMembership() {
             </strong>
           </div>
         )}
+        {claim && remaining === 0 && <p className="launch-device-note" role="status">{t(
+          'Your welcome offer has ended. Standard prices apply to new orders.',
+          'Bonus muddati tugadi. Yangi buyurtmalarga asosiy narx amal qiladi.',
+          'Срок скидки истёк. Для новых заказов действуют обычные цены.'
+        )}</p>}
         <div className="launch-section-head">
           <h2>
             {t('Choose the best plan for you', 'O‘zingizga mos tarifni tanlang', 'Выберите подходящий тариф')}
@@ -190,7 +199,7 @@ export default function LaunchMembership() {
             Payment confirmed. Premium is active.
           </div>
         )}
-        <LaunchPlans specialOffer={specialOffer} selected={selected?.code} onChoose={choose} disabled={busy || Boolean(current) || lifetime} />
+        <LaunchPlans welcomeOffer={remaining > 0} selected={selected?.code} onChoose={choose} disabled={busy || Boolean(current) || lifetime} />
         {current?.method === 'CLICK' ? (
           <ClickPayment order={current} busy={busy} onRefresh={refresh} onCancel={() => void cancel()} />
         ) : current ? (
@@ -211,13 +220,17 @@ export default function LaunchMembership() {
                   </strong>
                   <p>
                     {selected.months} {t('months of Premium', 'oy Premium', 'мес. Premium')} ·{' '}
-                    {money(membershipPrice(selected, specialOffer))} UZS
+                    {money(membershipPrice(selected, remaining > 0))} UZS
                   </p>
+                  <p className="plan-expiry">{t('If paid today, access through', 'Bugun to‘lasangiz, kirish muddati', 'При оплате сегодня доступ до')} {extendBillingExpiry(
+                    selected.months, account?.access?.expiresAt ? new Date(account.access.expiresAt) : null,
+                    new Date(now + offset)
+                  ).toLocaleDateString(t('en-GB','uz-UZ','ru-RU'), { year:'numeric', month:'short', day:'numeric' })}</p>
                 </div>
               </div>
               <button
                 className="launch-primary"
-                disabled={busy || (!!user && !providerReady)}
+                disabled={busy || (!!user && (!providerReady || pricedUser !== user.id))}
                 onClick={() => void checkout()}
               >
                 {busy

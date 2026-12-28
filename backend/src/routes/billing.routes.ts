@@ -17,7 +17,7 @@ import { voiceUsageSnapshot } from '../services/voiceAllowance.service.js'
 import { createPaymentQuote, verifyPaymentQuote } from '../services/billingQuote.service.js'
 import { createOwnerPromo, deleteOwnerPromo, ownerPromoKey } from '../services/ownerPromo.service.js'
 import { cancelExpiredUserClickPayments } from '../services/paymentExpiry.service.js'
-import { activeSpecialOffer, claimSpecialOffer, specialOfferStatus, specialOfferQuote } from '../services/specialOffer.service.js'
+import { welcomeQuote } from '../services/specialOffer.service.js'
 import welcomeRoutes from './welcome.routes.js'
 
 const router = Router()
@@ -41,10 +41,10 @@ router.get('/discount', requireAuth, asyncHandler(async (req, res) => {
 
 router.get('/special-offer', requireAuth, asyncHandler(async (req, res) => {
   res.setHeader('Cache-Control', 'no-store')
-  return res.json(await specialOfferStatus(prisma, req.user!.id))
+  return res.json({ active: false, eligible: false, orderId: null })
 }))
 router.post('/special-offer/claim', requireAuth, asyncHandler(async (req, res) => {
-  return res.json(await claimSpecialOffer(req.user!.id))
+  throw new BillingError('OFFER_UNAVAILABLE', 'This promotion has ended.', 410)
 }))
 
 router.get('/quote', requireAuth, asyncHandler(async (req, res) => {
@@ -52,7 +52,7 @@ router.get('/quote', requireAuth, asyncHandler(async (req, res) => {
   const payload = z.object({ product: z.string().max(50), currency: z.literal('UZS').default('UZS') }).parse(req.query)
   const product = billingProduct(payload.product)
   if (!product) throw new BillingError('INVALID_PLAN', 'Choose a valid plan.', 400)
-  const offer = specialOfferQuote(product, await activeSpecialOffer(prisma, req.user!.id))
+  const offer = await welcomeQuote(prisma, req.user!.id, product)
   return res.json({ ...createPaymentQuote(product, { rate: 0, date: '' }, Date.now(), {
     currency: 'UZS', userId: req.user!.id, promoCode: offer.promoCode, amountUzs: offer.amountUzs,
   }), discountPercent: offer.discountPercent, listAmountUzs: product.listAmountUzs })
@@ -64,7 +64,7 @@ router.get('/account', requireAuth, asyncHandler(async (req, res) => {
   const [wallet, orders, welcome] = await Promise.all([accountOverview(req.user!.id).then(async overview => ({ ...overview, usage: await usageSnapshot(req.user!.id, overview.tier) })), prisma.paymentRequest.findMany({
     where: { userId: req.user!.id }, orderBy: { createdAt: 'desc' }, take: 20,
     select: { id: true, plan: true, currency: true, amountMinor: true, status: true, method: true, checkoutUrl: true, createdAt: true } }), prisma.welcomeExperience.findUnique({where:{userId:req.user!.id},select:{freeResource:true,freeCompletedAt:true}})])
-  return res.json({ ...wallet, orders, welcome, specialOffer: { active: await activeSpecialOffer(prisma, req.user!.id) }, voiceUsage: await voiceUsageSnapshot(req.user!.id) })
+  return res.json({ ...wallet, orders, welcome, specialOffer: { active: false }, voiceUsage: await voiceUsageSnapshot(req.user!.id) })
 }))
 const accessSchema = z.object({ feature: z.enum(['test', 'mock', 'shadowing', 'podcast']), resource: z.string().max(180) })
 async function validateLesson(feature: string, resource: string) {
@@ -96,7 +96,7 @@ router.post('/checkout', requireAuth, asyncHandler(async (req, res) => {
     await cancelExpiredUserClickPayments(req.user!.id, new Date(), tx)
     const existing = await tx.paymentRequest.findFirst({ where: { userId: req.user!.id, status: { in: ['PENDING', 'SUBMITTED', 'PROCESSING'] } } })
     if (existing) throw new BillingError('REQUEST_OPEN', 'Finish or cancel your existing order first.', 409)
-    const { amountUzs, promoCode, discountPercent } = specialOfferQuote(product, await activeSpecialOffer(tx, req.user!.id))
+    const { amountUzs, promoCode, discountPercent } = await welcomeQuote(tx, req.user!.id, product)
     verifyPaymentQuote(payload.quote, product, Date.now(), { currency: 'UZS', userId: req.user!.id, promoCode, amountUzs })
     const order = await tx.paymentRequest.create({ data: { userId: req.user!.id, plan: product.code, audience: product.audience, months: product.months,
       currency: 'UZS', amountUzs, discountPercent, reference: promoCode || null, amountMinor: amountUzs * 100, method: 'CLICK' } })

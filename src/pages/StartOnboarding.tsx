@@ -41,8 +41,13 @@ export default function StartOnboarding() {
     navigate = useNavigate(),
     location = useLocation(),
     user = useAuthStore((s) => s.user)
-  const [goal, setGoal] = useState(restored)
+  const [goal, setGoal] = useState(() => {
+    const draft = restored()
+    const exam = location.state?.exam
+    return exam === 'IELTS' || exam === 'SAT' ? { ...draft, exam: exam as Exam } : draft
+  })
   const [step, setStep] = useState(() => {
+    if (location.state?.exam) return 0
     try {
       return Math.max(0, Math.min(4, Number(sessionStorage.getItem(`${draftKey}:step`) || 0)))
     } catch {
@@ -56,6 +61,12 @@ export default function StartOnboarding() {
     ...(goal.exam === 'SAT' || goal.exam === 'BOTH' ? ['sat'] : []),
     'timeframe',
     'email',
+  ]
+  const timeframes = [
+    ['MONTH', t('Less than a month', 'Bir oydan kam', 'Меньше месяца')],
+    ['QUARTER', t('1–3 months', '1–3 oy', '1–3 месяца')],
+    ['HALF_YEAR', t('3–6 months', '3–6 oy', '3–6 месяцев')],
+    ['UNDECIDED', t('No date yet', 'Hali sana yo‘q', 'Пока нет даты')],
   ]
   const stage = stages[Math.min(step, stages.length - 1)]
   useEffect(() => {
@@ -170,6 +181,7 @@ export default function StartOnboarding() {
             ).map(({ name, text, icon: Icon, exam }) => (
               <button
                 key={exam}
+                aria-pressed={goal.exam === exam}
                 onClick={() =>
                   choose({
                     exam,
@@ -208,12 +220,7 @@ export default function StartOnboarding() {
         )}
         {stage === 'timeframe' && (
           <div className="launch-score-options launch-time-options">
-            {[
-              ['MONTH', t('Less than a month', 'Bir oydan kam', 'Меньше месяца')],
-              ['QUARTER', t('1–3 months', '1–3 oy', '1–3 месяца')],
-              ['HALF_YEAR', t('3–6 months', '3–6 oy', '3–6 месяцев')],
-              ['UNDECIDED', t('No date yet', 'Hali sana yo‘q', 'Пока нет даты')],
-            ].map(([value, label]) => (
+            {timeframes.map(([value, label]) => (
               <button key={value} onClick={() => choose({ timeframe: value })}>
                 {label}
               </button>
@@ -222,6 +229,11 @@ export default function StartOnboarding() {
         )}
         {stage === 'email' && (
           <>
+            <dl className="study-goal-summary">
+              {goal.ielts !== null && <div><dt>IELTS</dt><dd>{goal.ielts.toFixed(1)}</dd></div>}
+              {goal.sat !== null && <div><dt>Digital SAT</dt><dd>{goal.sat}</dd></div>}
+              <div><dt>{t('Exam date', 'Imtihon muddati', 'До экзамена')}</dt><dd>{timeframes.find(([id]) => id === goal.timeframe)?.[1]}</dd></div>
+            </dl>
             <div className="launch-bonus-notice">
               <Gift size={25} />
               <span>

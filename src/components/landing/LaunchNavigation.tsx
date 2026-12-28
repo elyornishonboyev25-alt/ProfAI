@@ -72,6 +72,7 @@ export function LaunchHeader() {
   )
 }
 export function LaunchFooter() {
+  const t = useBillingText()
   return (
     <footer className="launch-footer">
       <div>
@@ -80,14 +81,14 @@ export function LaunchFooter() {
         <small>© {new Date().getFullYear()} IvyGoo</small>
       </div>
       <div>
-        <h4>Practice</h4>
+        <h4>{t('Practice','Mashqlar','Практика')}</h4>
         <Link to="/ielts">IELTS</Link>
         <Link to="/sat">Digital SAT</Link>
-        <Link to="/register">Start preparation</Link>
-        <Link to="/login">Log in</Link>
+        <Link to="/register">{t('Start preparation','Boshlash','Начать')}</Link>
+        <Link to="/login">{t('Log in','Kirish','Войти')}</Link>
       </div>
       <div>
-        <h4>Free tools</h4>
+        <h4>{t('Free tools','Bepul vositalar','Инструменты')}</h4>
         {tools.slice(0, 6).map((tool) => (
           <Link key={tool.path} to={tool.path}>
             {tool.title}
@@ -95,7 +96,7 @@ export function LaunchFooter() {
         ))}
       </div>
       <div>
-        <h4>Calculators</h4>
+        <h4>{t('Calculators','Kalkulyatorlar','Калькуляторы')}</h4>
         {tools.slice(6).map((tool) => (
           <Link key={tool.path} to={tool.path}>
             {tool.title}
@@ -104,11 +105,11 @@ export function LaunchFooter() {
       </div>
       <div>
         <h4>IvyGoo</h4>
-        <Link to="/about#about">About</Link>
-        <Link to="/about#plans">Plans</Link>
+        <Link to="/about#about">{t('About IvyGoo','IvyGoo haqida','Об IvyGoo')}</Link>
+        <Link to="/about#plans">{t('Plans','Tariflar','Тарифы')}</Link>
         <Link to="/about#faq">FAQ</Link>
         <a href="https://t.me/nishonboyev7" target="_blank" rel="noopener noreferrer">
-          Support <ArrowUpRight size={14} />
+          {t('Support','Yordam','Поддержка')} <ArrowUpRight size={14} />
         </a>
       </div>
     </footer>

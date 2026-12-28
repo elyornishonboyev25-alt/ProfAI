@@ -1,3 +1,4 @@
+import { reportCompletedExam } from '@/features/billing/ExperienceFeedback'
 import { useCopy } from '@/i18n/interface'
 import UiText from '@/components/common/UiText'
 import AttemptEntryBoundary from '@/components/tests/AttemptEntryBoundary'
@@ -184,6 +185,7 @@ function BankRun({ userId, setId }: { userId: string; setId?: string }) {
       setError('Your results could not be saved. Free up browser storage and try Finish set again. Your answers are still here.')
       return
     }
+    reportCompletedExam(`test:sat-bank:${session.id}`, 'SAT Question Bank')
     // A submitted set cannot be resumed, even if cleanup fails after saving.
     try { clearBankSession(userId, session.id) } catch { /* Saved history remains authoritative. */ }
     void exit()

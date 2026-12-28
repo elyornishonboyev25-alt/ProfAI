@@ -5,19 +5,9 @@ import { useAuthStore } from '@/store/authStore'
 import { useBillingStore } from './store'
 import { useBillingText } from './copy'
 import { hasPremiumAccess } from '@/utils/premiumAccess'
-import '@/styles/launch.css'
 
-const completedEvent = 'ivygoo:exam-completed'
-type Completion = { resource: string; title: string }
-export function reportCompletedExam(resource: string, title: string) {
-  const user=useAuthStore.getState().user
-  if (typeof window === 'undefined' || !user) return
-  const {wallet,userId}=useBillingStore.getState()
-  if(userId===user.id && wallet?.welcome?.freeResource===resource) {
-    useBillingStore.setState({wallet:{...wallet,welcome:{...wallet.welcome,freeCompletedAt:new Date().toISOString()}}})
-  }
-  window.dispatchEvent(new CustomEvent<Completion>(completedEvent, { detail: { resource, title } }))
-}
+import { completedEvent, type Completion } from './examCompletion'
+
 export function permitExamRetake() {
   const user=useAuthStore.getState().user
   if(!user || hasPremiumAccess(user)) return true
@@ -92,7 +82,14 @@ export default function ExperienceFeedback() {
         running = false
       }
     }
-    const event = (e: Event) => void send((e as CustomEvent<Completion>).detail)
+    const event = (e: Event) => {
+      const completion = (e as CustomEvent<Completion>).detail
+      const { wallet, userId } = useBillingStore.getState()
+      if (userId === user && wallet?.welcome?.freeResource === completion.resource) {
+        useBillingStore.setState({ wallet: { ...wallet, welcome: { ...wallet.welcome, freeCompletedAt: new Date().toISOString() } } })
+      }
+      void send(completion)
+    }
     const retry = () => {
       try {
         const pending = sessionStorage.getItem(key)

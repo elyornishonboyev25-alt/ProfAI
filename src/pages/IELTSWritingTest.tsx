@@ -13,7 +13,7 @@ import type { WritingTask, WritingFullTest } from '@/data/writingTestData'
 import IELTSWritingTestInterface from '@/components/IELTSWritingTestInterface'
 import IELTSWritingFullTestInterface from '@/components/IELTSWritingFullTestInterface'
 import { fullMockAfterSection, fullMockLaunchState, getFullMockPendingSection, getFullMockSectionRedirect, saveFullMockSectionResult, type MockSectionKey } from '@/utils/ieltsMockCatalog'
-import { reportCompletedExam } from '@/features/billing/ExperienceFeedback'
+import { reportCompletedExam } from '@/features/billing/examCompletion'
 
 type WritingTestNavState = {
   autoStart?: boolean

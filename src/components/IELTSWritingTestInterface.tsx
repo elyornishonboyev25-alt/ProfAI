@@ -17,7 +17,7 @@ import { ArrowLeft, Clock, RotateCcw, Send, Timer, TimerOff, Sparkles, Pen, Aler
 import { evaluateWriting, type WritingEvaluation } from '@/services/geminiAI'
 import { writingVisualContext } from '@/lib/writingScoring'
 import { saveWritingAnalysis } from '@/utils/writingAnalysisStorage'
-import { reportCompletedExam } from '@/features/billing/ExperienceFeedback'
+import { reportCompletedExam } from '@/features/billing/examCompletion'
 import { useAuthStore, type AuthState } from '@/store/authStore'
 import { useFeatureTrial } from '@/hooks/useFeatureTrial'
 import type { WritingTask, LineChartData, ChartSeries } from '@/data/writingTestData'

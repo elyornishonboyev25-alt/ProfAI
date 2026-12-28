@@ -1,4 +1,4 @@
-import { reportCompletedExam } from '@/features/billing/ExperienceFeedback'
+import { reportCompletedExam } from '@/features/billing/examCompletion'
 import { useCopy } from '@/i18n/interface'
 import UiText from '@/components/common/UiText'
 import AttemptEntryBoundary from '@/components/tests/AttemptEntryBoundary'

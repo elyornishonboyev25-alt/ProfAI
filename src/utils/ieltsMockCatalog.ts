@@ -24,7 +24,7 @@ import type { ExaminerTurn, SpeakingEvaluation } from '@/services/speakingAI'
 import { readingEvidenceKeyConflicts } from '@/data/readingAnswerEvidence'
 import { resolveIeltsTestById } from './ieltsTestCatalog'
 import { calculateBandScore, evaluateReadingAnswers } from './ieltsUtils'
-import { reportCompletedExam } from '@/features/billing/ExperienceFeedback'
+import { reportCompletedExam } from '@/features/billing/examCompletion'
 
 export type MockSectionKey = 'listening' | 'reading' | 'writing' | 'speaking'
 

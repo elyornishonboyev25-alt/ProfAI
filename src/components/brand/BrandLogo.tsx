@@ -31,7 +31,7 @@ export function BrandLogo({ height = 48, className }: BrandLogoProps) {
     >
       <img
         className="brand-logo-artwork"
-        src="/brand/ivygoo-logo.png?v=20261129-approved"
+        src="/brand/ivygoo-logo.png?v=studio-tern-v1"
         width={552}
         height={150}
         alt=""
@@ -44,7 +44,7 @@ export function BrandLogo({ height = 48, className }: BrandLogoProps) {
 }
 
 export function BrandMark({ size = 44, className }: BrandMarkProps) {
-  return <img src="/brand/ivygoo-symbol.png?v=20261129-approved" width={size} height={size} alt="" aria-hidden="true" className={cn('brand-mark inline-block shrink-0 object-contain', className)} />
+  return <img src="/brand/ivygoo-symbol.png?v=studio-tern-v1" width={size} height={size} alt="" aria-hidden="true" className={cn('brand-mark inline-block shrink-0 object-contain', className)} />
 }
 
 export function BrandLockup({

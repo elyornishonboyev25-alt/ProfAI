@@ -269,7 +269,7 @@ export default function SpinWheel() {
 
   if (app === undefined) return <main className="spin-page"><div className="spin-loader" /></main>
   if (app === null) return <main className="spin-page"><section className="spin-card">
-    <img src="/ivygoo-icon-192.png?v=20261129-approved" alt="" className="spin-card-logo" />
+    <img src="/ivygoo-icon-192.png?v=studio-tern-v1" alt="" className="spin-card-logo" />
     <h1>{t('Chegirma barabani', 'Колесо скидок', 'Discount wheel')}</h1>
     <p><UiText text="Open the wheel inside the Telegram bot." /></p>
     <a className="spin-primary" href="https://t.me/IvyGoo_bot?start=spin">@IvyGoo_bot</a>

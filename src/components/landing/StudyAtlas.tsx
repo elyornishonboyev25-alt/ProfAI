@@ -1,3 +1,4 @@
+import PracticeScene from './PracticeScene'
 import { Link } from 'react-router-dom'
 import { ArrowUpRight, AudioLines, BookOpen, Compass, Headphones, GraduationCap, MessageCircle, PenLine, Users, ChartNoAxesCombined } from 'lucide-react'
 import { useBillingText } from '@/features/billing/copy'
@@ -51,8 +52,8 @@ export default function StudyAtlas() {
   return <section id="study-atlas" className="studio-atlas">
     <div className="studio-heading"><h2>{t('Choose your practice.','Mashqingizni tanlang.','Выберите практику.')}</h2>
       <p>{t('Start with one skill or sit the whole exam.','Bitta ko‘nikmadan boshlang yoki to‘liq imtihon topshiring.','Выберите один навык или пройдите весь экзамен.')}</p></div>
-    <div className="studio-shelves">{groups.map(({id,label,icon:Icon,title,body,links}) => <article className="studio-shelf" id={id} key={id}>
-      <div className="studio-cover"><div className="studio-medal" aria-hidden="true"><Icon size={52} strokeWidth={1.75}/></div><span>{label}</span></div>
+    <div className="studio-shelves">{groups.map(({id,label,title,body,links}) => <article className="studio-shelf" id={id} key={id}>
+      <PracticeScene kind={id === 'ielts-practice' ? 'listening' : id === 'digital-sat' ? 'math' : 'conversation'} label={label}/>
       <div className="studio-shelf-content"><h3>{title}</h3><p>{body}</p>
       <ul>{links.map(([name,path]) => <li key={path}><Link to={path}>{name}<ArrowUpRight size={16}/></Link></li>)}</ul></div>
     </article>)}</div>

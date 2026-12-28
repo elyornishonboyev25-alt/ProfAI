@@ -1,6 +1,7 @@
 """Export approved raster originals without redrawing. Masters stay byte-exact."""
 import argparse
 import base64
+import os
 from pathlib import Path
 from PIL import Image, ImageChops, ImageDraw, ImageOps
 from playwright.sync_api import sync_playwright
@@ -12,16 +13,10 @@ out = Path(args.out)
 (out / 'brand').mkdir(parents=True, exist_ok=True)
 master = Image.open('public/brand/ivygoo-app-icon-master.png').convert('RGBA')
 horizontal = Image.open('public/brand/ivygoo-logo-master.png').convert('RGBA')
-assert master.size == (1254, 1254) and horizontal.size == (2172, 724)
-# Discard exterior padding, preserving all internal source pixels and geometry.
-symbol = master.crop((112, 132, 1120, 1148))
-# Trim only the exterior square glow at rounded corners. The internal penguin,
-# casing and reflections keep their original RGB pixels and alpha values.
-mask = Image.new('L', symbol.size)
-ImageDraw.Draw(mask).rounded_rectangle((0, 0, symbol.width-1, symbol.height-1), radius=280, fill=255)
-symbol.putalpha(ImageChops.multiply(symbol.getchannel('A'), mask))
-logo = horizontal.crop((274, 141, 1930, 590))
-wordmark = horizontal.crop((752, 198, 1930, 586))
+symbol = master.crop(master.getbbox())
+logo = horizontal.crop(horizontal.getbbox())
+wordmark = horizontal.crop((450, 0, horizontal.width, horizontal.height))
+wordmark = wordmark.crop(wordmark.getbbox())
 
 def save(image, name, size=None):
     if size:
@@ -56,7 +51,7 @@ social = social.replace('brand/ivygoo-horizontal.svg', 'brand/ivygoo-horizontal.
 embedded = social.replace('brand/ivygoo-horizontal.png', 'data:image/png;base64,' +
     base64.b64encode((out / 'brand/ivygoo-horizontal.png').read_bytes()).decode())
 with sync_playwright() as p:
-    browser = p.chromium.launch(channel='msedge', headless=True)
+    browser = p.chromium.launch(executable_path=os.environ.get('CHROME_BIN'), headless=True)
     page = browser.new_page()
     data = page.evaluate('''async svg => {
       const image = new Image();

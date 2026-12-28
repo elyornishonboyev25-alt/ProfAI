@@ -5,7 +5,7 @@ import { BrandMark } from './BrandLogo'
 export function BrandLoader() {
   return <div className="brand-loading-composition" aria-hidden="true">
     <BrandMark size={72} className="brand-loading-icon" />
-    <img className="brand-loading-wordmark" src="/brand/ivygoo-wordmark.png?v=20261129-approved" width={372} height={122} alt="" draggable={false} />
+    <img className="brand-loading-wordmark" src="/brand/ivygoo-wordmark.png?v=studio-tern-v1" width={372} height={122} alt="" draggable={false} />
     <span className="brand-loading-track"><span className="brand-loading-fill" /></span>
   </div>
 }

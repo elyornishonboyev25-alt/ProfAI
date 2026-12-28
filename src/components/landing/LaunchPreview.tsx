@@ -1,3 +1,4 @@
+import PracticeScene from './PracticeScene'
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import {
@@ -199,6 +200,7 @@ export default function LaunchPreview() {
                     <p>Clear argument. Improve lexical precision.</p>
                   </div>
                 </div>
+                <PracticeScene kind="writing" label={t('Writing feedback', 'Writing tahlili', 'Разбор Writing')}/>
                 <div className="launch-demo-tiles launch-criteria">
                   {[
                     ['7.0', 'Task response'],

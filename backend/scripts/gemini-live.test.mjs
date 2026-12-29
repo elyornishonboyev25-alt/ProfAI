@@ -1,3 +1,4 @@
+import { voiceUsageFixture } from './helpers/voiceUsage.mjs'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { createServer } from 'node:http'
@@ -38,7 +39,7 @@ const tx = {
   $queryRaw: async () => [],
   user: { findUniqueOrThrow: async () => ({ role: 'ADMIN', email: 'fixture@example.invalid', nickname: null }) },
   premiumGrant: { findUnique: async () => null }, billingSubscription: { findMany: async () => [] },
-  featureUsage: { findUnique: async () => null }, voiceAllowanceSession: prisma.voiceAllowanceSession,
+  featureUsage: voiceUsageFixture(), voiceAllowanceSession: prisma.voiceAllowanceSession,
 }
 prisma.$transaction = async work => work(tx)
 

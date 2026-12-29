@@ -438,3 +438,8 @@
   background:#f5d7b7;
   color:#794024;
 }
+.app-shell[data-warm-workspace="true"] .studio-access .gmail-code-submit,
+.app-shell[data-warm-workspace="true"] .access-tabs .is-active {
+  background:#913f24;
+  color:#fff9f2;
+}

@@ -97,6 +97,7 @@ export async function run() {
     }
     const day = getIeltsSpeakingDayCatalog()[0]
     await mountRoute(`/ielts/speaking/test/${day.id}`)
+    await click("Start", element.querySelector('[data-ielts-ready="Speaking"]')!)
     await confirmCycle('[aria-label="Back to roadmap"]')
     assert.ok(storage.getItem(`profai:speaking:day:${day.id}`))
     console.log('PASS: single/full Writing atomic drafts and Speaking daily sessions survive confirmed exits, including tests with no answers')

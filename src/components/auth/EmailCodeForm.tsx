@@ -21,7 +21,7 @@ export default function EmailCodeForm({ initialEmail = '', onAuthenticated, inte
   const t = useBillingText()
   const [offlinePreview, setOfflinePreview] = useState(false)
   useEffect(() => {
-    if (!location.hostname.endsWith('.preview.chatgpt.site')) return
+    if (!/--preview\.chatgpt\.site$/.test(location.hostname)) return
     const controller = new AbortController()
     apiClient.get<{status: string}>('/health', { auth: false, signal: controller.signal })
       .then(data => setOfflinePreview(data.status !== 'ok'))

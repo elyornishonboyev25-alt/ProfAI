@@ -4,26 +4,11 @@ import { apiClient } from '@/lib/apiClient'
 import { useAuthStore } from '@/store/authStore'
 import { useBillingStore } from './store'
 import { useBillingText } from './copy'
-import { hasPremiumAccess } from '@/utils/premiumAccess'
+import { completedEvent, type Completion } from './experienceEvents'
 import '@/styles/launch.css'
 
-const completedEvent = 'ivygoo:exam-completed'
-type Completion = { resource: string; title: string }
-export function reportCompletedExam(resource: string, title: string) {
-  const user=useAuthStore.getState().user
-  if (typeof window === 'undefined' || !user) return
-  const {wallet,userId}=useBillingStore.getState()
-  if(userId===user.id && wallet?.welcome?.freeResource===resource) {
-    useBillingStore.setState({wallet:{...wallet,welcome:{...wallet.welcome,freeCompletedAt:new Date().toISOString()}}})
-  }
-  window.dispatchEvent(new CustomEvent<Completion>(completedEvent, { detail: { resource, title } }))
-}
-export function permitExamRetake() {
-  const user=useAuthStore.getState().user
-  if(!user || hasPremiumAccess(user)) return true
-  window.dispatchEvent(new CustomEvent('profai:premium-required',{detail:'content'}))
-  return false
-}
+export { reportCompletedExam, permitExamRetake } from './experienceEvents'
+
 export default function ExperienceFeedback() {
   const user = useAuthStore((s) => s.user?.id),
     t = useBillingText()

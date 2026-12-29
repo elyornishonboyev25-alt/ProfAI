@@ -22,8 +22,15 @@ import welcomeRoutes from './welcome.routes.js'
 
 const router = Router()
 router.use('/welcome', welcomeRoutes)
+// Renew historical owner grants without making retired plans purchasable.
+function ownerGrantProduct(code: string) {
+  const current = billingProduct(code)
+  if (current) return current
+  const legacy = /^PRO_(1|3|12)$/.exec(code)
+  return legacy ? { code, audience: 'PRO' as const, months: Number(legacy[1]) } : undefined
+}
 const grantSchema = z.object({
-  plan: z.string().refine(value => ['MONTHLY', 'QUARTERLY', 'YEARLY', 'UNLIMITED'].includes(value) || Boolean(billingProduct(value))),
+  plan: z.string().refine(value => ['MONTHLY', 'QUARTERLY', 'YEARLY', 'UNLIMITED'].includes(value) || Boolean(ownerGrantProduct(value))),
   source: z.enum(['OWNER', 'PAYMENT']).default('OWNER'),
   amountUzs: z.number().int().positive().max(20_000_000).optional(),
 }).refine(value => value.source !== 'PAYMENT' || value.amountUzs !== undefined)
@@ -203,7 +210,7 @@ router.put('/owner/users/:id/grant', requireAuth, requireOwner, asyncHandler(asy
   const user = await prisma.user.findUnique({ where: { id: req.params.id }, select: { id: true } })
   if (!user) return res.status(404).json({ message: 'User not found.' })
   const aliases: Record<string, string> = { MONTHLY: 'PRO_1', QUARTERLY: 'PRO_3', YEARLY: 'PRO_12' }
-  const product = billingProduct(aliases[parsed.data.plan] ?? parsed.data.plan)
+  const product = ownerGrantProduct(aliases[parsed.data.plan] ?? parsed.data.plan)
   if (product) {
     await prisma.$transaction(async tx => {
       await lockBilling(tx, user.id)

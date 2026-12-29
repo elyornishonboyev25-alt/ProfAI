@@ -404,7 +404,7 @@ function App() {
   }
 
   return (
-    <div data-material={isWritingReview || (!isTestMode && !isFocusContentMode && !isExamModeActive) ? 'silver-glass' : undefined} className={`app-shell ${isWritingReview ? 'app-shell-writing-review' : ''} relative min-h-screen text-[#1E293B] selection:bg-ivy-100 ${pathname === '/dashboard' || (pathname === '/' && user) ? 'app-shell-dashboard' : ''} ${pathname === '/account' || isGuestLanding ? 'app-shell-sticky-content' : ''} ${isAiTutorMode ? 'app-shell-ai-tutor' : ''} ${isCommunityPeopleMode ? 'app-shell-community-people' : ''}`}>
+    <div data-warm-workspace={!isTestMode && !isExamModeActive ? "true" : undefined} data-material={isWritingReview || (!isTestMode && !isFocusContentMode && !isExamModeActive) ? 'silver-glass' : undefined} className={`app-shell ${isWritingReview ? 'app-shell-writing-review' : ''} relative min-h-screen text-[#1E293B] selection:bg-ivy-100 ${pathname === '/dashboard' || (pathname === '/' && user) ? 'app-shell-dashboard' : ''} ${pathname === '/account' || isGuestLanding ? 'app-shell-sticky-content' : ''} ${isAiTutorMode ? 'app-shell-ai-tutor' : ''} ${isCommunityPeopleMode ? 'app-shell-community-people' : ''}`}>
       {showAmbientBackground ? <AnimatedBackground /> : null}
       <ToastViewport />
       <XpNotification deferActivityRewards={isTestMode || isExamModeActive} />

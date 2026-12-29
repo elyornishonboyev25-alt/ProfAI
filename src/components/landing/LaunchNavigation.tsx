@@ -27,19 +27,7 @@ export function LaunchHeader() {
         <BrandLogo height={40} />
       </Link>
       <nav className={menu ? 'launch-nav is-open' : 'launch-nav'} aria-label="Main navigation">
-        <details className="launch-tools-menu">
-          <summary>
-            {t('Free Tools', 'Bepul vositalar', 'Бесплатные инструменты')} <ChevronDown size={16} />
-          </summary>
-          <div className="launch-mega-menu">
-            {tools.map(({ title, path, icon: Icon }) => (
-              <Link key={path} to={path} onClick={() => setMenu(false)}>
-                <Icon size={19} />
-                {title}<FreeToolBadge />
-              </Link>
-            ))}
-          </div>
-        </details>
+        <Link to="/free-tools" onClick={() => setMenu(false)}>{t('Free Tools', 'Bepul vositalar', 'Инструменты')}</Link>
         <Link to="/about#about" onClick={() => setMenu(false)}>
           {t('About IvyGoo', 'IvyGoo haqida', 'Об IvyGoo')}
         </Link>

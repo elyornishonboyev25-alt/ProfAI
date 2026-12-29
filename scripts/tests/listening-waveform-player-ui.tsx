@@ -91,11 +91,10 @@ export async function run() {
       await reset()
     }
     const audio = await mount('simulation')
-    const controls = container.querySelector('[aria-label="Exam audio controls"]')!
-    assert.ok(controls)
-    assert.ok([...controls.querySelectorAll<HTMLInputElement>('button,input,select')].every(element => element.disabled), 'Exam keeps the same controls visible and locked')
+    assert.equal(container.querySelector('[aria-label="Practice audio controls"]'), null, 'The reference design only exposes practice transport during practice')
+    assert.equal(container.querySelector('[aria-label="Exam audio controls"]'), null, 'Exam uses the header audio clock without interactive transport')
     assert.equal(container.querySelector('[aria-label="Seek Listening audio"]'), null)
-    assert.ok(container.querySelector('.listening-studio [role="progressbar"]'))
+    assert.ok(container.querySelector('.reading-reference-listening-clock'))
     audio.currentTime = 20
     await act(async () => audio.dispatchEvent(new window.Event('timeupdate')))
     audio.currentTime = 80

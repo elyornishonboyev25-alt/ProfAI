@@ -66,41 +66,47 @@ export function useReadingAnnotations(shell: RefObject<HTMLDivElement>, key: str
     containers.forEach(container => container.addEventListener('scroll', scheduleScroll, { passive: true }))
     const save = () => {
       const marks = containers.map((container, index) => {
-        const offsets = new Map<HTMLElement, { start: number; end: number }>()
+        // One text walk for every mark together. Measuring each mark against
+        // the entire paper made saving increasingly expensive as marks grew.
+        const positions = new Map<HTMLElement, { start: number; end: number }>()
         const walker = document.createTreeWalker(container, window.NodeFilter.SHOW_TEXT)
-        const chunks: string[] = []
-        let position = 0
+        const pieces: string[] = []
+        let offset = 0
         while (walker.nextNode()) {
-          const leaf = walker.currentNode
-          if (leaf.parentElement?.closest('[data-annotation-ignore]')) continue
-          const content = leaf.textContent ?? ''
-          chunks.push(content)
-          let parent = leaf.parentElement
-          while (parent && parent !== container) {
-            if (parent.dataset.readingMark === '1') {
-              const previous = offsets.get(parent)
-              offsets.set(parent, { start: previous?.start ?? position, end: position + content.length })
-            }
-            parent = parent.parentElement
+          const node = walker.currentNode
+          if (node.parentElement?.closest('[data-annotation-ignore]')) continue
+          const content = node.textContent ?? ''
+          const end = offset + content.length
+          for (let parent = node.parentElement; parent && parent !== container; parent = parent.parentElement) {
+            if (parent.dataset.readingMark !== '1') continue
+            const previous = positions.get(parent)
+            positions.set(parent, { start: previous?.start ?? offset, end })
           }
-          position += content.length
+          pieces.push(content)
+          offset = end
         }
-        const text = chunks.join('')
-        const visible = Array.from(offsets, ([node, offset]) => {
-          return { ...offset, prefix: text.slice(Math.max(0, offset.start - 24), offset.start), suffix: text.slice(offset.end, offset.end + 24), text: text.slice(offset.start, offset.end), type: node.dataset.markType === 'note' ? 'note' : 'highlight', group: node.dataset.markGroup ?? '', note: node.dataset.note ?? '' }
+        const text = pieces.join('')
+        // Restore outer marks first so an overlapping note remains the nearest
+        // clickable wrapper, as it was before leaving the paper.
+        const visible = Array.from(container.querySelectorAll<HTMLElement>('[data-reading-mark="1"]')).flatMap(node => {
+          const offsets = positions.get(node)
+          if (!offsets) return []
+          return [{ ...offsets, prefix: text.slice(Math.max(0, offsets.start - 24), offsets.start), suffix: text.slice(offsets.end, offsets.end + 24), text: text.slice(offsets.start, offsets.end), type: node.dataset.markType === 'note' ? 'note' : 'highlight', group: node.dataset.markGroup ?? '', note: node.dataset.note ?? '' }]
         })
         return [...unresolved[index], ...visible]
       })
       try { storage.setItem(key, JSON.stringify(marks)) } catch { /* Keep marks visible. */ }
     }
-    // Large passages can contain many marks. Keep storage/serialization out of
-    // selection and paint, coalesce edits, and always flush before leaving.
     let saveTimer: number | undefined
-    const scheduleSave = () => {
+    const isMark = (node: Node) => node instanceof Element && (node.matches('[data-reading-mark="1"]') || Boolean(node.querySelector('[data-reading-mark="1"]')))
+    const observer = new window.MutationObserver(records => {
+      // Answer values, question focus and countdown updates are not annotations.
+      if (!records.some(record => record.type === 'attributes' ||
+        (record.target instanceof Element && record.target.closest('[data-reading-mark="1"]')) ||
+        [...record.addedNodes, ...record.removedNodes].some(isMark))) return
       window.clearTimeout(saveTimer)
-      saveTimer = window.setTimeout(() => { saveTimer = undefined; save() }, 150)
-    }
-    const observer = new window.MutationObserver(scheduleSave)
+      saveTimer = window.setTimeout(() => { saveTimer = undefined; save() }, 180)
+    })
     containers.forEach(container => observer.observe(container, { subtree: true, childList: true, attributes: true, attributeFilter: ['data-note', 'data-mark-type'] }))
     const flush = () => {
       window.clearTimeout(saveTimer)
@@ -112,10 +118,8 @@ export function useReadingAnnotations(shell: RefObject<HTMLDivElement>, key: str
     window.addEventListener('beforeunload', flush)
     return () => {
       // Consume pending edits before switching to another section.
-      if (observer.takeRecords().length || saveTimer !== undefined) {
-        window.clearTimeout(saveTimer)
-        save()
-      }
+      if (observer.takeRecords().length || saveTimer !== undefined) save()
+      window.clearTimeout(saveTimer)
       observer.disconnect()
       if (scrollTimer !== undefined) { window.clearTimeout(scrollTimer); saveScroll() }
       containers.forEach(container => container.removeEventListener('scroll', scheduleScroll))

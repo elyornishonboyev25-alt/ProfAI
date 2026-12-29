@@ -13,6 +13,7 @@ import ResultsReview from '../../src/pages/ResultsReview'
 import { evaluateReadingAnswers } from '../../src/utils/ieltsUtils'
 import { accountStorageFor } from '../../src/utils/accountStorage'
 import type { TestResult } from '../../src/types/ieltsTypes'
+import { presentCambridgeReadingSection } from '@/data/cambridgeReadingPresentation'
 
 const container = document.getElementById('root')!
 function IELTSReadingInterface(props: React.ComponentProps<typeof ReadingInterface>) {
@@ -24,7 +25,8 @@ export async function run() {
   await i18n.changeLanguage('en')
   const seen = new Set<string>()
   let reviewed = 0
-  for (const test of readingTests) for (const section of test.sections) {
+  for (const test of readingTests) for (const originalSection of test.sections) {
+    const section = presentCambridgeReadingSection(originalSection)
     const signature = JSON.stringify([section.id, section.premiumQuestionGroups, section.questions.map(q => [q.id, q.number])])
     if (seen.has(signature)) continue
     seen.add(signature)
@@ -46,7 +48,14 @@ export async function run() {
         assert.ok(controls.length, `${question.id}: source answer controls`)
         assert.ok(controls.every(control => control.disabled), `${question.id}: source review is read-only`)
         const input = controls.find(control => control instanceof HTMLInputElement && control.type === 'text')
-        if (input) assert.equal(input.value, result.answers[question.id], `${question.id}: source inline answer is retained`)
+        if (input && question.answerParts) {
+          const parts = controls.filter(control => control instanceof HTMLInputElement && control.type === 'text').map(control => control.value)
+          const restored = evaluateReadingAnswers([section], { ...result.answers, [question.id]: parts }).questionResults.find(entry => entry.questionId === question.id)
+          assert.equal(restored?.status, 'correct', `${question.id}: all parts of the saved answer are retained`)
+        } else if (input) {
+          const expected = result.answers[question.id]
+          assert.equal(input.value, Array.isArray(expected) ? expected[0] : expected, `${question.id}: source inline answer is retained`)
+        }
       } else if (question.type === 'summary-completion' || question.type === 'note-completion') {
         const input = card.querySelector('input')!
         assert.ok(input, `${question.id}: inline input`)

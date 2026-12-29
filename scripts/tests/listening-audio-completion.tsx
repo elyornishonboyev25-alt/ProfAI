@@ -32,7 +32,7 @@ export async function run() {
   }
   const ended = () => act(async () => { container.querySelector('audio')!.dispatchEvent(new window.Event('ended')) })
   const click = async (label: string) => {
-    const button = [...document.querySelectorAll('button')].find(el => el.textContent?.trim() === label)
+    const button = [...document.querySelectorAll('button')].find(el => el.textContent?.trim() === label || el.getAttribute('aria-label') === label)
     assert.ok(button, label)
     await act(async () => button.click())
   }
@@ -44,9 +44,10 @@ export async function run() {
       const root = createRoot(container)
       await act(async () => root.render(<IELTSReadingInterface test={test} launchPreset={{ mode: 'simulation' }} onComplete={r => results.push(r)} onExit={() => {}} />))
       await delay(2400)
-      assert.ok(!container.querySelector('.reading-toolbar')!.textContent!.match(/\d+:\d{2}/), 'Listening has no countdown')
+      assert.ok(container.querySelector('.reading-reference-listening-clock'), 'Listening displays an audio clock')
+      assert.equal(container.querySelector('.reading-reference-timer'), null, 'Listening never uses the Reading wall-clock deadline')
       assert.equal(results.length, 0, 'Short nominal duration must not submit Listening')
-      assert.equal(container.querySelector('[role="timer"]'), null, 'No answer-review countdown before the audio ends')
+      assert.equal(container.querySelector('.listening-review-countdown'), null, 'No answer-review countdown before the audio ends')
       await click('Play')
       assert.equal(container.querySelector('[aria-label="Practice audio controls"]'), null, 'Simulation hides playback controls')
       if (playlist) {
@@ -64,6 +65,7 @@ export async function run() {
       await ended()
       assert.equal(deadlines.size, 1)
       assert.equal(container.querySelector('[role="timer"]')?.textContent, '02:00')
+      assert.equal(container.querySelector('.reading-reference-listening-clock')?.getAttribute('data-urgent'), 'true', 'The full two-minute review has a red clock surround')
       const deadlineId = [...deadlines.keys()][0]
       for (const [language, heading] of [['uz', 'Javoblaringizni tekshiring'], ['ru', 'Проверьте ответы'], ['en', 'Check your answers']]) {
         await act(async () => { await i18n.changeLanguage(language) })
@@ -134,6 +136,7 @@ export async function run() {
     assert.equal(back.disabled, true, 'Back is disabled at the start')
     await act(async () => forward.click())
     assert.equal(audio.currentTime, 5, 'Forward skips five seconds')
+    assert.equal(container.querySelector('.reading-reference-listening-time')?.textContent, '01:35', 'Audio clock follows practice seeking')
     await act(async () => back.click())
     assert.equal(audio.currentTime, 0, 'Back skips five seconds')
     await click('Pause')

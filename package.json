@@ -42,6 +42,7 @@
     "test:cambridge": "node scripts/test-listening-parts-ui.mjs scripts/tests/cambridge-catalog-ui.tsx && node scripts/test-listening-parts-ui.mjs scripts/tests/cambridge-source-ui.tsx && node scripts/test-listening-parts-ui.mjs scripts/tests/cambridge-reading-presentation.tsx && node scripts/test-listening-parts-ui.mjs scripts/tests/cambridge-listening-audio-ui.tsx && npm run validate:cambridge",
     "test:listening-browser": "node scripts/test-listening-bank-browser.mjs",
     "test:reading-ui": "node scripts/test-reading-ui.mjs",
+    "test:exam-reference": "node scripts/test-listening-parts-ui.mjs scripts/tests/exam-clocks-ui.tsx && node scripts/test-reference-exam-browser.mjs",
     "test:reading-evidence": "node scripts/test-listening-parts-ui.mjs scripts/tests/reading-evidence-ui.tsx",
     "test:reading-evidence-browser": "node scripts/test-reading-evidence-browser.mjs",
     "validate:sat-assets": "node scripts/validate-sat-assets.mjs",

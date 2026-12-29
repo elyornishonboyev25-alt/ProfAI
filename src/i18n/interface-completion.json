@@ -45,6 +45,26 @@
   "Explore reasons, effects and consequences.": { "uz": "Sabablar, ta’sirlar va oqibatlarni yoritib bering.", "ru": "Рассмотрите причины, влияние и последствия." },
   "All visual report types. Counts show the available tasks in each category.": { "uz": "Barcha vizual hisobot turlari. Raqamlar har bir turdagi mavjud tasklar sonini ko‘rsatadi.", "ru": "Все типы описаний. Числа показывают количество доступных заданий каждого типа." },
   "All essay types. Counts show the available tasks in each category.": { "uz": "Barcha insho turlari. Raqamlar har bir turdagi mavjud tasklar sonini ko‘rsatadi.", "ru": "Все типы эссе. Числа показывают количество доступных заданий каждого типа." },
+  "Name": {
+    "uz": "Ism",
+    "ru": "Имя"
+  },
+  "Test taker": {
+    "uz": "Test topshiruvchi",
+    "ru": "Участник теста"
+  },
+  "Online": {
+    "uz": "Onlayn",
+    "ru": "В сети"
+  },
+  "Audio": {
+    "uz": "Audio",
+    "ru": "Аудио"
+  },
+  "Audio unavailable": {
+    "uz": "Audio mavjud emas",
+    "ru": "Аудио недоступно"
+  },
   "No full mock result yet.": {
     "uz": "Hali to‘liq mock natijasi yo‘q.",
     "ru": "Результата полного пробного экзамена пока нет."

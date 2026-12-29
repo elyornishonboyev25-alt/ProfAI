@@ -5,8 +5,10 @@ import SourceQuestionLayout from '../../src/components/ielts/SourceQuestionLayou
 import { telegramListeningTests, telegramReadingTests } from '../../src/data/telegramIeltsPapers'
 import { evaluateReadingAnswers } from '../../src/utils/ieltsUtils'
 import type { Section } from '../../src/types/ieltsTypes'
+import i18n from '@/i18n'
 
 export async function run() {
+  await i18n.changeLanguage('en')
   const host = document.createElement('div')
   document.body.append(host)
   const root = createRoot(host)

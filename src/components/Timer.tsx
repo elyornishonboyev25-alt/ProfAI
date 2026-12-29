@@ -72,11 +72,11 @@ export default function Timer({
     return `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`
   }
 
-  const isLowTime = showWarning && displayTime > 0 && displayTime < 300
+  const isLowTime = showWarning && displayTime > 0 && displayTime <= 300
 
   if (variant === 'readingCompact') {
     return (
-      <span className={`font-mono text-base font-semibold tracking-[0.08em] ${isLowTime ? 'text-red-600' : 'text-slate-700'}`}>
+      <span role="timer" aria-live="off" data-low-time={isLowTime} className={`font-mono text-base font-semibold tracking-[0.08em] ${isLowTime ? 'text-red-600' : 'text-slate-700'}`}>
         {displayTime === -1 ? <UiText text={"Unlimited"} /> : formatTime(displayTime)}
       </span>
     )

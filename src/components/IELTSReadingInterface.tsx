@@ -10,7 +10,7 @@ import { useActiveTest } from '@/hooks/useActiveTest'
 import { useFullscreen } from '@/hooks/useFullscreen'
 import { saveActiveTestPaper, clearActiveTestPaper } from '@/utils/activeTestPaper'
 import { useIeltsAttemptResume } from '@/hooks/useIeltsAttemptResume'
-import { textOffsets, textRange } from '@/utils/textRanges'
+import { clipTextRange, textOffsets, textRange } from '@/utils/textRanges'
 import { accountStorageFor } from '@/utils/accountStorage'
 import { useState, useMemo, useEffect, useLayoutEffect, useRef, useCallback, Fragment, type MouseEvent as ReactMouseEvent } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
@@ -28,10 +28,6 @@ import {
   ClockIcon,
   EyeIcon,
   DocumentTextIcon,
-  ArrowsPointingInIcon,
-  ArrowsPointingOutIcon,
-  Bars3Icon,
-  PaperAirplaneIcon,
   SpeakerWaveIcon,
   PlayIcon,
   SparklesIcon,
@@ -54,11 +50,12 @@ import SourceQuestionLayout, { sanitizeSourcePaper } from './ielts/SourceQuestio
 import Timer from './Timer'
 import { useListeningAutoSubmit } from '../hooks/useListeningAutoSubmit'
 import ListeningReviewCountdown from './ListeningReviewCountdown'
+import ListeningAudioClock from './ielts/ListeningAudioClock'
 import UiText from './common/UiText'
 import ExamInstruction from './common/ExamInstruction'
 import QuestionNumber from './common/QuestionNumber'
 import BrandPageLoader from './common/BrandPageLoader'
-import QuestionNavigation from './QuestionNavigation'
+import { ReadingExamHeader, ReadingExamNavigation, ReadingExamArrows } from './ielts/ReadingExamChrome'
 import NotesPanel from './NotesPanel'
 import WordLookupModal from './vocab/WordLookupModal'
 import { useMotionPreferences } from '@/hooks/useMotionPreferences'
@@ -82,6 +79,7 @@ import { useAuthStore, type AuthState } from '@/store/authStore'
 import '@/styles/reading-exam-typography.css'
 import '@/styles/ielts-focused-workspace.css'
 import '@/styles/test-library-responsive.css'
+import '@/styles/reading-reference-workspace.css'
 
 interface IELTSReadingInterfaceProps {
   startAccess?: { busy: boolean; ready?: boolean; error: string; unlock: () => Promise<boolean> }
@@ -870,6 +868,7 @@ export default function IELTSReadingInterface({
       }
       lastAudioTimeRef.current = 0
       setAudioCurrentTime(0)
+      setAudioDuration(0)
       setCurrentAudioIndex(next)
     } else {
       // A repeated final-ended event cannot extend an active answer-review period.
@@ -934,6 +933,15 @@ export default function IELTSReadingInterface({
     lastActiveQuestionIndex - (sectionMeta[currentSectionIndex]?.startIndex ?? 0)
   ]
   const reviewFocusedQuestion = currentSection?.questions.find(question => question.id === reviewFocusedQuestionId)
+
+  useLayoutEffect(() => {
+    const shell = testShellRef.current
+    if (!shell) return
+    shell.querySelectorAll('[data-current-question]').forEach(node => node.removeAttribute('data-current-question'))
+    const card = reviewFocusedQuestionId ? document.getElementById(`question-card-${reviewFocusedQuestionId}`) : null
+    card?.setAttribute('data-current-question', 'true')
+    card?.closest('[data-source-row]')?.setAttribute('data-current-question', 'true')
+  }, [reviewFocusedQuestionId, isTestActive, currentSection.id])
     ?? currentSection?.questions[0]
   const reviewRouteKey = useLocation().key
   const initialReviewQuestionId = reviewPayload?.initialQuestionId
@@ -1282,13 +1290,19 @@ export default function IELTSReadingInterface({
         return
       }
 
-      const range = selection.getRangeAt(0)
+      const nativeRange = selection.getRangeAt(0)
+      const origin = selectionOriginRef.current
+      // Clip only after pointer release. Rewriting the browser selection from
+      // selectionchange during a drag can repeatedly trigger that same event.
+      const range = origin ? clipTextRange(origin, nativeRange) : nativeRange
+      if (!range) { clearSelectionTools(); return }
       const container = resolveMarkableContainerForRange(range)
+      if (!container || !testShellRef.current?.contains(container) || !isRangeInsideContainer(range, container)) { clearSelectionTools(); return }
       const rect = Array.from(range.getClientRects()).find(
         (line) => line.width > 0 && line.height > 0 && line.bottom > 0 && line.top < window.innerHeight,
       ) ?? range.getBoundingClientRect()
-      const selected = selection.toString().trim()
-      if (!container || !testShellRef.current?.contains(container) || !isRangeInsideContainer(range, container) || !selected || rect.width <= 0 || rect.height <= 0) {
+      const selected = range.toString().trim()
+      if (!selected || rect.width <= 0 || rect.height <= 0) {
         clearSelectionTools()
         return
       }
@@ -1315,31 +1329,15 @@ export default function IELTSReadingInterface({
     const handlePointerUp = () => {
       if (!isSelectingTextRef.current) return
       isSelectingTextRef.current = false
-      selectionOriginRef.current = null
       // Let the browser finish its native selection before showing the tools.
-      selectionTimerRef.current = setTimeout(publishSelection, 0)
+      selectionTimerRef.current = setTimeout(() => { publishSelection(); selectionOriginRef.current = null }, 0)
     }
 
     const handleSelectionChange = () => {
       if (selectionTimerRef.current) clearTimeout(selectionTimerRef.current)
-      if (isSelectingTextRef.current) {
-        const selection = window.getSelection()
-        const origin = selectionOriginRef.current
-        if (origin && selection?.anchorNode && selection.focusNode && origin.contains(selection.anchorNode) && !origin.contains(selection.focusNode)) {
-          const focusBeforeOrigin = Boolean(origin.compareDocumentPosition(selection.focusNode) & Node.DOCUMENT_POSITION_PRECEDING)
-          const boundary = document.createRange()
-          boundary.selectNodeContents(origin)
-          selection.setBaseAndExtent(
-            selection.anchorNode,
-            selection.anchorOffset,
-            focusBeforeOrigin ? boundary.startContainer : boundary.endContainer,
-            focusBeforeOrigin ? boundary.startOffset : boundary.endOffset,
-          )
-        }
-        return
-      }
-      // Keyboard and mobile selection handles publish only after the range settles.
-      selectionTimerRef.current = setTimeout(publishSelection, 60)
+      if (isSelectingTextRef.current) return
+      // Keyboard selection has no pointer release; wait until its range settles.
+      selectionTimerRef.current = setTimeout(publishSelection, 120)
     }
 
     const closeFloatingTools = () => {
@@ -2576,7 +2574,7 @@ export default function IELTSReadingInterface({
 
   const renderSentenceCompletionGroup = (questions: Question[], title: string, instruction: string) => {
     return (
-      <section className="rounded-2xl border border-ivy-100 bg-white p-2.5 shadow-[0_8px_20px_rgb(var(--ivy-primary-600-rgb)/0.08)]">
+      <section data-completion-kind={/notes/i.test(instruction) ? 'notes' : 'sentences'} className="reading-completion-group rounded-2xl border border-ivy-100 bg-white p-2.5 shadow-[0_8px_20px_rgb(var(--ivy-primary-600-rgb)/0.08)]">
         <h4 className="text-xl font-black text-slate-900">{title}</h4>
         <p className="mt-0.5 text-sm text-slate-700"><ExamInstruction text={instruction} /></p>
         <div className="mt-2 space-y-2 rounded-xl border border-ivy-100 bg-white px-2.5 py-2">
@@ -2592,6 +2590,8 @@ export default function IELTSReadingInterface({
                   <button
                     type="button"
                     onClick={() => handleFlagQuestion(globalIdx)}
+                    aria-label={uiCopy('Bookmark question {{value1}}', { value1: String(question.number) })}
+                    aria-pressed={isFlagged}
                     className={`mt-0.5 rounded-md p-1 transition ${isFlagged ? 'bg-ivy-100 text-ivy-700' : 'text-slate-400 hover:bg-ivy-50 hover:text-ivy-600'}`}
                   >
                     <BookmarkIcon className={`h-4 w-4 ${isFlagged ? 'fill-current' : ''}`} />
@@ -3115,11 +3115,12 @@ export default function IELTSReadingInterface({
                       <button
                         type="button"
                         key={`${question.id}-${option}`}
+                        aria-pressed={checked}
                         onClick={() => {
                           if (isReviewMode) return
                           handleAnswerChange(question.id, option)
                         }}
-                        className={`flex w-full items-center gap-3 rounded-2xl border px-3 ${isDayOneLayout ? 'py-1.5 text-[12.5px]' : 'py-2.5 text-sm'} text-left font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ivy-200 ${tone} ${
+                        className={`reading-choice flex w-full items-center gap-3 rounded-2xl border px-3 ${isDayOneLayout ? 'py-1.5 text-[12.5px]' : 'py-2.5 text-sm'} text-left font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ivy-200 ${tone} ${
                           isReviewMode ? 'cursor-default' : 'cursor-pointer'
                         }`}
                       >
@@ -3466,7 +3467,7 @@ export default function IELTSReadingInterface({
         onClick={handleMarkPaneClick}
         className={`reading-pane reading-content h-full overflow-y-auto border-r border-ivy-100 bg-gradient-to-b from-white via-ivy-50/30 to-white p-4 sm:p-5 lg:p-6 font-sans leading-relaxed text-slate-800 transition-colors duration-300 scrollbar-thin scrollbar-thumb-ivy-200 ${isDayOneCurieSection ? 'day1-reading-pane' : ''}`}
       >
-        <div className="mb-4">
+        <div className="reading-passage-instructions mb-4" data-annotation-ignore="true">
           <p className="mb-1 text-xs font-bold uppercase tracking-[0.18em] text-ivy-600 sm:text-sm">PART {currentPassageNumber}</p>
           <h2 className="mb-1.5 text-lg font-bold font-sans text-slate-900 sm:text-xl">READING PASSAGE {currentPassageNumber}</h2>
           <p className="text-xs italic text-slate-600 sm:text-sm">
@@ -3804,10 +3805,11 @@ export default function IELTSReadingInterface({
                   type="button"
                   key={letter}
                   disabled={isReviewMode}
+                  aria-pressed={isSelected}
                   onClick={() => { if (!isReviewMode) handleAnswerChange(question.id, letter) }}
-                  className={`flex w-full items-center gap-3 rounded-xl border px-3 py-2.5 text-left text-sm font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ivy-200 ${tone}`}
+                  className={`reading-choice flex w-full items-center gap-3 rounded-xl border px-3 py-2.5 text-left text-sm font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ivy-200 ${tone}`}
                 >
-                  <span className={`inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full border-2 text-xs font-black ${isSelected || state === 'correct' || state === 'wrong' ? 'border-current' : 'border-slate-300 text-slate-500'}`}>
+                  <span aria-hidden="true" className={`reading-choice-marker inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full border-2 text-xs font-black ${isSelected || state === 'correct' || state === 'wrong' ? 'border-current' : 'border-slate-300 text-slate-500'}`}>
                     {letter}
                   </span>
                   <span className="text-[15px] text-slate-900">{opt}</span>
@@ -3886,10 +3888,11 @@ export default function IELTSReadingInterface({
                   key={letter}
                   disabled={isReviewMode}
                   aria-pressed={isSelected}
+                  data-multiple="true"
                   onClick={() => { if (!isReviewMode) toggleChoice(letter) }}
-                  className={`flex w-full items-center gap-3 rounded-xl border px-3 py-2.5 text-left text-sm font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ivy-200 ${optionTone}`}
+                  className={`reading-choice flex w-full items-center gap-3 rounded-xl border px-3 py-2.5 text-left text-sm font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ivy-200 ${optionTone}`}
                 >
-                  <span className={`inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full border-2 text-xs font-black ${markerTone}`}>{letter}</span>
+                  <span aria-hidden="true" className={`reading-choice-marker inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full border-2 text-xs font-black ${markerTone}`}>{letter}</span>
                   <span className="text-[15px] text-slate-900">{option}</span>
                 </button>
               )
@@ -3933,9 +3936,9 @@ export default function IELTSReadingInterface({
     const renderBlock = (block: ListeningBlock, key: number) => {
       switch (block.kind) {
         case 'title':
-          return <p key={key} className="mt-1 mb-2 text-center text-2xl font-black tracking-tight text-slate-900">{block.text}</p>
+          return <p key={key} className="listening-content-title mt-1 mb-2 text-center text-2xl font-black tracking-tight text-slate-900">{block.text}</p>
         case 'subhead':
-          return <p key={key} className="mt-3 text-lg font-black text-slate-900">{block.text}</p>
+          return <p key={key} className="listening-content-subhead mt-3 text-lg font-black text-slate-900">{block.text}</p>
         case 'text':
           return <p key={key} className="mt-2 text-[15px] text-slate-900">{block.text}</p>
         case 'example':
@@ -3960,13 +3963,13 @@ export default function IELTSReadingInterface({
           )
         case 'flow':
           return (
-            <div key={key} className="my-2 flex flex-col items-center">
+            <div key={key} className="listening-flow-chart my-2 flex flex-col items-center">
               {block.boxes.map((box, boxIndex) => (
                 <Fragment key={boxIndex}>
-                  <div className="w-full whitespace-pre-line rounded-xl border border-ivy-200 bg-ivy-50/30 px-4 py-3 text-center text-[15px] leading-relaxed text-slate-900">
+                  <div className="listening-flow-box w-full whitespace-pre-line rounded-xl border border-ivy-200 bg-ivy-50/30 px-4 py-3 text-center text-[15px] leading-relaxed text-slate-900">
                     {segs(box.segments)}
                   </div>
-                  {boxIndex < block.boxes.length - 1 ? <span className="my-1 text-2xl leading-none text-ivy-400">↓</span> : null}
+                  {boxIndex < block.boxes.length - 1 ? <span className="listening-flow-arrow my-1 text-2xl leading-none text-ivy-400">↓</span> : null}
                 </Fragment>
               ))}
             </div>
@@ -4051,60 +4054,26 @@ export default function IELTSReadingInterface({
   const renderListeningAudioPanel = () => {
     const practice = !isReviewMode && testMode === 'practice' && !fullMockId
     const playingSection = isReviewMode ? currentSection : activeSections[currentAudioIndex] ?? currentSection
-    return <ListeningWaveformPlayer audioRef={audioRef} source={listeningAudioUrl} title={test.title}
+    return <div data-annotation-ignore="true" className="listening-reference-player"><ListeningWaveformPlayer audioRef={audioRef} source={listeningAudioUrl} title={test.title}
       part={test.continuousAudioUrl ? undefined : playingSection?.partLabel}
       mode={isReviewMode ? 'review' : practice ? 'practice' : 'exam'}
       currentTime={audioCurrentTime} duration={audioDuration} playing={isAudioPlaying}
       started={audioStarted} finished={audioDone} error={audioError}
       controls={playbackControls} onToggle={toggleListeningAudio}>
       {practice && isTestActive && <ListeningPartDownloads key={test.id} testId={test.id} sections={activeSections} />}
-    </ListeningWaveformPlayer>
+    </ListeningWaveformPlayer></div>
   }
 
   const renderListeningRightPanel = () => {
-    const sectionNumbers = sectionMeta[currentSectionIndex]?.questionNumbers ?? []
-    const firstNum = sectionNumbers[0]
-    const lastNum = sectionNumbers[sectionNumbers.length - 1]
-    const totalNum = sectionMeta[currentSectionIndex]?.questionCount ?? 0
     return (
       <div
-        className="listening-questions-pane reading-pane reading-content reading-question-typography h-full overflow-y-auto bg-gradient-to-b from-white via-ivy-50/20 to-white font-sans scrollbar-thin scrollbar-thumb-ivy-200"
+        id="listening-questions-pane" data-reading-markable="1" key={currentSection.id} onClick={handleMarkPaneClick} className="listening-questions-pane reading-pane reading-content reading-question-typography h-full overflow-y-auto bg-gradient-to-b from-white via-ivy-50/20 to-white font-sans scrollbar-thin scrollbar-thumb-ivy-200"
       >
-        <div className="mx-auto w-full max-w-7xl px-4 py-5 sm:px-6 lg:px-10">
-          {renderListeningAudioPanel()}
-          {/* Compact part header bar */}
-          <div className="mb-5 overflow-hidden rounded-2xl border border-ivy-100 shadow-[0_10px_26px_rgba(220,38,38,0.10)]">
-            <div className="flex flex-wrap items-center justify-between gap-3 bg-gradient-to-r from-ivy-600 via-ivy-500 to-ivy-500 px-5 py-3 text-white">
-              <div className="flex flex-wrap items-center gap-3">
-                <span className="rounded-lg bg-white/20 px-2.5 py-1 text-xs font-black uppercase tracking-[0.14em]">
-                  {currentSection?.partLabel ?? <UiText text={"Part {{value1}}"} values={{ value1: String(currentSectionIndex + 1) }} />}
-                </span>
-                <p className="text-sm font-semibold text-white/95">
-                  {currentSection?.partInstruction ?? `Listen and answer the questions for ${currentSection?.title}.`}
-                </p>
-              </div>
-              <div className="flex items-center gap-2">
-                {isAudioPlaying ? (
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-white/20 px-3 py-1.5 text-[11px] font-bold uppercase tracking-[0.1em] backdrop-blur-sm">
-                    <SpeakerWaveIcon className="h-3.5 w-3.5 animate-pulse" />
-                    <UiText text={"Audio playing"} />
-                  </span>
-                ) : audioDone ? (
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-white/20 px-3 py-1.5 text-[11px] font-bold uppercase tracking-[0.1em]">
-                    <UiText text={"Audio finished"} />
-                  </span>
-                ) : null}
-                <span className="rounded-lg bg-white/15 px-2.5 py-1 text-[11px] font-bold tracking-wide">
-                  {firstNum}-{lastNum} · {totalNum} <UiText text={"questions"} />
-                </span>
-              </div>
-            </div>
-          </div>
-
+        <div className="listening-reference-content mx-auto w-full max-w-7xl px-4 py-5 sm:px-6 lg:px-10">
+          {(testMode === 'practice' || isReviewMode || audioError) && renderListeningAudioPanel()}
           {/* Questions (single column) — highlight/note enabled like the Reading panel */}
           <div
             className="listening-exam-paper space-y-6 pb-28"
-            data-reading-markable="1"
         key={currentSection.id}
             onClick={handleMarkPaneClick}
           >
@@ -4129,7 +4098,7 @@ export default function IELTSReadingInterface({
       onClick={handleMarkPaneClick}
       className="reading-pane reading-content reading-question-typography h-full overflow-y-auto border-l border-ivy-100 bg-white p-4 sm:p-5 lg:p-6 font-sans transition-colors duration-300 scrollbar-thin scrollbar-thumb-ivy-200"
     >
-      <div className="sticky top-0 z-10 -mx-4 mb-5 flex items-center justify-between border-b border-ivy-100 bg-white/95 px-4 py-2.5 backdrop-blur-sm sm:-mx-5 sm:px-5 lg:-mx-6 lg:px-6">
+      <div className="reading-question-pane-heading sticky top-0 z-10 -mx-4 mb-5 flex items-center justify-between border-b border-ivy-100 bg-white/95 px-4 py-2.5 backdrop-blur-sm sm:-mx-5 sm:px-5 lg:-mx-6 lg:px-6" data-annotation-ignore="true">
         <div>
           <h3 className="text-lg font-bold tracking-tight text-slate-900"><UiText text={isReviewMode ? 'Questions' : 'Questions Workspace'} /></h3>
           <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-slate-500"><UiText text={isReviewMode ? 'Your answers · Review' : 'Answer panel'} /></p>
@@ -4175,10 +4144,16 @@ export default function IELTSReadingInterface({
             const questions = readingQuestionGroups(currentSection.questions).find(group => group.some(question => question.id === q.id))!
             if (questions[0].id !== q.id) return null
             const title = q.groupTitle ?? `Questions ${formatQuestionNumberRange(questions.map(question => question.number))}`
-            const instruction = (q.instruction ?? 'Complete the sentences below.').replace(
-              /Complete the (?:summary|notes|flow-chart) below\./i, 'Complete the sentences below.',
-            )
+            const instruction = q.instruction ?? 'Complete the sentences below.'
             return <div key={`${currentSection.id}-${q.id}-completion`}>{renderSentenceCompletionGroup(questions, title, instruction)}</div>
+          }
+
+          if (isTFNG) {
+            const questions = readingQuestionGroups(currentSection.questions).find(group => group.some(question => question.id === q.id))!
+            if (questions[0].id !== q.id) return null
+            return <Fragment key={`${currentSection.id}-${q.id}-statements`}>{renderStatementChoiceGroup(questions,
+              questions[0].groupTitle ?? `Questions ${formatQuestionNumberRange(questions.map(question => question.number))}`,
+              questions[0].instruction ?? '', tfngOptions)}</Fragment>
           }
 
           if (currentSection?.premiumQuestionGroups) {
@@ -6169,7 +6144,7 @@ export default function IELTSReadingInterface({
                                 if (isReviewMode) return
                                 handleAnswerChange(q.id, option)
                               }}
-                              className={`flex w-full items-center gap-2 rounded-xl border px-3 py-2.5 text-left text-sm font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ivy-200 ${tone} ${
+                              className={`reading-choice flex w-full items-center gap-2 rounded-xl border px-3 py-2.5 text-left text-sm font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ivy-200 ${tone} ${
                                 isReviewMode ? 'cursor-default' : 'cursor-pointer'
                               }`}
                             >
@@ -6442,7 +6417,7 @@ export default function IELTSReadingInterface({
                               if (isReviewMode) return
                               handleAnswerChange(q.id, label)
                             }}
-                            className={`flex w-full items-center gap-3 rounded-2xl border p-2.5 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ivy-200 ${isReviewMode ? 'cursor-default' : 'cursor-pointer'} ${tone}`}
+                            className={`reading-choice flex w-full items-center gap-3 rounded-2xl border p-2.5 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ivy-200 ${isReviewMode ? 'cursor-default' : 'cursor-pointer'} ${tone}`}
                           >
                             <span className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full border-2 text-[11px] font-bold ${
                               state === 'correct' || state === 'missed'
@@ -6512,13 +6487,14 @@ export default function IELTSReadingInterface({
   return (
     <div
       ref={testShellRef}
+      data-review-mode={isReviewMode}
       onBlurCapture={flushSession}
       onFocusCapture={event => {
         const card = (event.target as HTMLElement).closest<HTMLElement>('[id^="question-card-"]')
         const localIndex = card ? currentSection.questions.findIndex(question => card.id === `question-card-${question.id}`) : -1
         if (localIndex >= 0) setLastActiveQuestionIndex(getQuestionGlobalIndex(currentSectionIndex, localIndex))
       }}
-      className={`reading-shell ielts-exam-workspace reading-scale-120 ${isReviewMode && !isListening ? 'ielts-reading-review' : ''} reading-exam-typography ${isListening ? 'ielts-listening-workspace' : ''} ${contrastClass} reading-size-${textSizeMode} reading-font-${readingFont} flex flex-col h-dvh overflow-hidden relative z-50 bg-[linear-gradient(160deg,#ffffff_0%,#fff5f5_52%,#fffaf8_100%)] text-slate-900 transition-colors duration-300 font-sans`}
+      className={`reading-shell ielts-exam-workspace reading-scale-120 ${isTestActive ? 'reading-reference-workspace' : ''} ${isReviewMode && !isListening ? 'ielts-reading-review' : ''} reading-exam-typography ${isListening ? 'ielts-listening-workspace' : ''} ${contrastClass} reading-size-${textSizeMode} reading-font-${readingFont} flex flex-col h-dvh overflow-hidden relative z-50 bg-[linear-gradient(160deg,#ffffff_0%,#fff5f5_52%,#fffaf8_100%)] text-slate-900 transition-colors duration-300 font-sans`}
     >
       {!isTestActive ? fullMockId ? (
         <div className="flex flex-1 items-center justify-center p-6" role="status">
@@ -6529,104 +6505,22 @@ export default function IELTSReadingInterface({
         </div>
       ) : renderStartScreen() : (
         <>
-          <header className="reading-toolbar ielts-exam-header bg-white/95 border-b border-ivy-100 min-h-16 flex items-center justify-between px-4 z-20 relative shadow-[0_10px_24px_rgb(var(--ivy-primary-600-rgb)/0.09)] backdrop-blur-md">
-            <div className="flex items-center gap-3 shrink-0">
-              <button type="button" onClick={handleExitTest} className="premium-back-btn-sm normal-case tracking-normal text-slate-700" title={uiCopy("Exit")}>
-                <ArrowLeftIcon className="h-4 w-4 text-ivy-600" />
-                <span className={`${isReviewMode && !isListening ? 'hidden sm:inline' : ''} text-sm font-semibold text-slate-700`}><UiText text={"Back"} /></span>
-              </button>
-              <div className="flex items-center gap-2">
-                <span className={`${isReviewMode && !isListening ? 'hidden sm:inline' : ''} text-2xl font-black text-ivy-600`}>IELTS</span>
-                <span className={`ielts-exam-skill ${isReviewMode && !isListening ? 'text-sm sm:text-xl' : 'text-xl'} font-semibold text-slate-500`}>{isListening ? <UiText text={"Listening"} /> : <UiText text={"Reading"} />}</span>
-                {isReviewMode && !isListening && <span data-reading-review-badge className="rounded border border-slate-200 bg-slate-50 px-2 py-0.5 text-[11px] font-semibold text-slate-600"><UiText text={"Review"} /></span>}
-                {isListening && isAudioPlaying ? (
-                  <span className="ml-2 hidden items-center gap-1 rounded-full border border-ivy-200 bg-ivy-50 px-2.5 py-1 text-[11px] font-bold uppercase tracking-[0.08em] text-ivy-600 sm:inline-flex">
-                    <SpeakerWaveIcon className="h-3.5 w-3.5" />
-                    <UiText text={"Audio playing"} />
-                  </span>
-                ) : null}
-              </div>
-            </div>
-
-            {!isReviewMode && !isListening ? (
-              <div className="ielts-exam-timer absolute left-1/2 -translate-x-1/2 flex items-center gap-2 rounded-2xl border border-ivy-100 bg-white/95 px-2 py-1 shadow-[0_14px_30px_rgb(var(--ivy-primary-600-rgb)/0.16)]">
-                <button type="button" onClick={() => setTimerHidden(value => !value)} aria-label={timerHidden ? uiCopy("Show remaining time") : uiCopy("Hide remaining time")} aria-pressed={timerHidden} className="ielts-timer-toggle inline-flex h-10 items-center gap-2 rounded-xl px-3 text-slate-700">
-                  <ClockIcon className="h-4 w-4" />
-                  <span hidden={timerHidden}>
-                  <Timer
-                    duration={(testMode === 'practice' ? customTime : examDurationMinutes) * 60}
-                    timeLeft={timeRemaining}
-                    setTimeLeft={setTimeRemaining}
-                    onTimeUp={handleTimeUp}
-                    isActive={isTestActive && attemptStarted}
-                    variant="readingCompact"
-                    syncIntervalSeconds={5}
-                    deadline={deadlineRef.current}
-                  />
-                  </span>
-                </button>
-              </div>
-            ) : isReviewMode && isListening ? (
-              <div className="absolute left-1/2 -translate-x-1/2 hidden sm:flex items-center gap-2 rounded-2xl border border-ivy-100 bg-white px-3 py-2 shadow-[0_12px_26px_rgb(var(--ivy-primary-600-rgb)/0.15)]">
-                <span className="text-xs font-black uppercase tracking-[0.12em] text-ivy-600"><UiText text={"Review Mode"} /></span>
-              </div>
-            ) : null}
-
-            <div className="flex items-center gap-2 shrink-0">
-              {fullscreenSupported && <button type="button" onClick={toggleFullscreen} aria-label={isFullscreen ? uiCopy("Exit full screen") : uiCopy("Full screen")} className="p-2.5 rounded-xl text-slate-600 hover:bg-ivy-50 transition-colors" title={uiCopy("Full screen")}>
-                {isFullscreen ? <ArrowsPointingInIcon className="h-5 w-5" /> : <ArrowsPointingOutIcon className="h-5 w-5" />}
-              </button>}
-              <button type="button" onClick={() => { setOptionsPage('menu'); setShowOptionsModal(true) }} aria-label={uiCopy("Display settings")} className="p-2.5 rounded-xl text-slate-600 hover:bg-ivy-50 transition-colors" title={uiCopy("Menu")}>
-                <Bars3Icon className="h-5 w-5" />
-              </button>
-              {isReviewMode && onRetake && (
-                <button type="button" onClick={onRetake} aria-label={uiCopy("Re-Do Test")} title={uiCopy("Re-Do Test")}
-                  className="rounded-xl p-2.5 text-slate-600 transition-colors hover:bg-ivy-50">
-                  <ArrowPathIcon className="h-5 w-5" />
-                </button>
-              )}
-              {!isReviewMode ? (
-                <>
-                  <button type="button" onClick={() => setShowNotes(!showNotes)} aria-label={uiCopy("Notes")} aria-pressed={showNotes} className="p-2.5 rounded-xl text-slate-600 hover:bg-ivy-50 transition-colors" title={uiCopy("Notes")}>
-                    <DocumentTextIcon className="h-5 w-5" />
-                  </button>
-                  <button type="button" onClick={() => setShowReviewModal(true)} className="flex items-center gap-2 px-3 py-2 rounded-xl text-slate-600 hover:bg-ivy-50 transition-colors border border-transparent hover:border-ivy-100" title={uiCopy("Review")}>
-                    <EyeIcon className="h-5 w-5" />
-                    <span className="text-sm font-semibold hidden sm:inline"><UiText text={"Review"} /></span>
-                  </button>
-                  <div className="hidden lg:flex items-center gap-3 rounded-2xl border border-ivy-200 bg-white px-3 py-2">
-                    <div className="text-right">
-                      <p className="text-[10px] font-black uppercase tracking-[0.16em] text-ivy-600"><UiText text={"Final Check"} /></p>
-                      <p className="text-xs font-semibold text-slate-600">{submitPreview.answered}/{submitPreview.total} <UiText text={"answered"} /></p>
-                    </div>
-                    <button type="button" onClick={openSubmitModal} className="flex items-center gap-2 px-4 py-2 rounded-xl bg-gradient-to-r from-ivy-600 to-ivy-600 hover:from-ivy-500 hover:to-ivy-500 text-white text-sm font-bold shadow-[0_14px_26px_rgb(var(--ivy-primary-600-rgb)/0.34)] transition-all border border-ivy-700/20">
-                      <span><UiText text={"Submit"} /></span>
-                      <PaperAirplaneIcon className="h-4 w-4" />
-                    </button>
-                  </div>
-                  <button type="button" onClick={openSubmitModal} className="lg:hidden flex items-center gap-2 px-4 py-2 rounded-xl bg-gradient-to-r from-ivy-600 to-ivy-600 hover:from-ivy-500 hover:to-ivy-500 text-white text-sm font-bold shadow-[0_14px_26px_rgb(var(--ivy-primary-600-rgb)/0.34)] transition-all border border-ivy-700/20">
-                    <span><UiText text={"Submit"} /></span>
-                    <PaperAirplaneIcon className="h-4 w-4" />
-                  </button>
-                </>
-              ) : (
-                <button
-                  type="button"
-                  onClick={() => setReviewShowCorrectAnswers((value) => !value)}
-                  aria-label={reviewShowCorrectAnswers ? uiCopy("Hide Correct Answers") : uiCopy("Show Correct Answers")}
-                  aria-pressed={reviewShowCorrectAnswers}
-                  className={`inline-flex items-center gap-2 rounded-xl border px-3 py-2 text-sm font-semibold transition ${
-                    reviewShowCorrectAnswers
-                      ? 'border-ivy-300 bg-ivy-50 text-ivy-700'
-                      : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
-                  }`}
-                >
-                  <EyeIcon className="h-4 w-4" />
-                  <span className={isListening ? '' : 'hidden sm:inline'}>{reviewShowCorrectAnswers ? <UiText text={"Hide Correct Answers"} /> : <UiText text={"Show Correct Answers"} />}</span>
-                </button>
-              )}
-            </div>
-          </header>
+          <ReadingExamHeader
+            review={isReviewMode} showAnswers={reviewShowCorrectAnswers} fullscreen={isFullscreen} fullscreenSupported={fullscreenSupported} notesOpen={showNotes} onRetake={onRetake}
+            onExit={handleExitTest} onFullscreen={toggleFullscreen}
+            onSettings={() => { setOptionsPage('menu'); setShowOptionsModal(true) }}
+            onNotes={() => setShowNotes(value => !value)} onReview={() => setShowReviewModal(true)}
+            onToggleAnswers={() => setReviewShowCorrectAnswers(value => !value)}
+            audioStatus={isListening ? <span className="reading-reference-audio-status"><SpeakerWaveIcon aria-hidden="true" /><UiText text={audioError ? 'Audio unavailable' : isAudioPlaying ? 'Audio playing' : audioDone ? 'Audio finished' : audioStarted ? 'Paused' : 'Ready'} /></span> : undefined}
+            timer={isListening ? <ListeningAudioClock sources={listeningAudioSources} currentIndex={currentAudioIndex} duration={audioDuration} currentTime={audioCurrentTime} active={isTestActive} review={isReviewMode} finished={audioDone} reviewRemaining={listeningReviewSecondsRemaining} /> : <button type="button" className="reading-reference-timer" data-urgent={timeRemaining >= 0 && timeRemaining <= 300} onClick={() => setTimerHidden(value => !value)} aria-label={uiCopy(timerHidden ? 'Show remaining time' : 'Hide remaining time')} aria-pressed={timerHidden}>
+              <ClockIcon aria-hidden="true" />
+              <span hidden={timerHidden}><Timer duration={(testMode === 'practice' ? customTime : examDurationMinutes) * 60} timeLeft={timeRemaining} setTimeLeft={setTimeRemaining} onTimeUp={handleTimeUp} isActive={isTestActive && attemptStarted} variant="readingCompact" syncIntervalSeconds={5} deadline={deadlineRef.current} /></span>
+            </button>}
+          />
+          <div className="reading-reference-banner">
+            <strong>{uiCopy('Part')} {currentPassageNumber}</strong>
+            <p>{isListening ? 'Listen and answer questions ' : 'Read the text and answer questions '}{sectionMeta[currentSectionIndex]?.questionNumbers[0]}–{sectionMeta[currentSectionIndex]?.questionNumbers[sectionMeta[currentSectionIndex].questionNumbers.length - 1]}.</p>
+          </div>
           {listeningReviewSecondsRemaining !== null ? <ListeningReviewCountdown secondsRemaining={listeningReviewSecondsRemaining} /> : null}
           <div className={`${isReviewMode ? 'min-h-0' : ''} flex-1 relative overflow-hidden`} id="test-main-container" onClickCapture={event => {
             if (!isReviewMode) return
@@ -6650,7 +6544,7 @@ export default function IELTSReadingInterface({
                 {renderRightPanel()}
               </div>
             ) : (
-              <SplitScreen left={renderLeftPanel()} right={renderRightPanel()} className="h-full" />
+              <SplitScreen left={renderLeftPanel()} right={renderRightPanel()} fillHeight className="h-full" />
             )}
             <NotesPanel testId={test.id} storageKey={`${sessionKey}:notes`} isOpen={showNotes} onClose={() => setShowNotes(false)} />
             <WordLookupModal
@@ -6661,10 +6555,9 @@ export default function IELTSReadingInterface({
               origin={test.title}
               onClose={() => setAiLookup(null)}
             />
+            <ReadingExamArrows current={lastActiveQuestionIndex} total={sectionMeta.reduce((sum, section) => sum + section.questionCount, 0)} onNavigate={handleNavigateQuestion} />
           </div>
-          <div className="reading-toolbar z-20 bg-white border-t border-ivy-100 relative shadow-[0_-1px_3px_rgb(var(--ivy-primary-600-rgb)/0.08)]">
-            <QuestionNavigation sections={sectionMeta} currentSectionIndex={currentSectionIndex} currentQuestionIndex={lastActiveQuestionIndex} answers={answers} onNavigate={handleNavigateQuestion} onSectionChange={handleSectionChange} onFlag={isReviewMode ? undefined : handleFlagQuestion} flagged={flaggedQuestions} />
-          </div>
+          <ReadingExamNavigation sections={sectionMeta} currentSectionIndex={currentSectionIndex} currentQuestionIndex={lastActiveQuestionIndex} answers={answers} flagged={flaggedQuestions} onNavigate={handleNavigateQuestion} onSectionChange={handleSectionChange} onFlag={isReviewMode ? undefined : handleFlagQuestion} onFinish={isReviewMode ? handleExitTest : openSubmitModal} review={isReviewMode} />
         </>
       )}
 

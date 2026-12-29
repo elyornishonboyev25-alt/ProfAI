@@ -6,7 +6,7 @@ import { deviceHints, deviceIdentity } from '@/lib/deviceIdentity'
 import { isDeviceIdle } from '@/lib/deviceActivity'
 import { useAccountUsageStore } from '@/store/accountUsageStore'
 
-const configuredApiUrl = import.meta.env.VITE_API_URL || import.meta.env.VITE_API_BASE_URL
+const configuredApiUrl = import.meta.env?.VITE_API_URL || import.meta.env?.VITE_API_BASE_URL
 const API_BASE_URL = configuredApiUrl?.replace(/\/$/, '') ?? '/api/v1'
 
 export function publicApiUrl(path: string): string {

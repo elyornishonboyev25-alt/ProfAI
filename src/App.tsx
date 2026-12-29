@@ -7,7 +7,6 @@ import { Navigate, Routes, Route, useLocation, useNavigate } from 'react-router-
 import ClassAssignmentContext from '@/features/learningCenter/ClassAssignmentContext'
 
 import MobileBottomNav from '@/components/layout/MobileBottomNav'
-import LanguageSelector from '@/components/layout/LanguageSelector'
 import BrandPageLoader from '@/components/common/BrandPageLoader'
 import { Sidebar } from '@/components/layout/Sidebar'
 import { AnimatedBackground } from '@/components/AnimatedBackground'
@@ -414,7 +413,6 @@ function App() {
       <DecemberPredictionInvitation enabled={accountData.ready && !!user && !isGuestExperience && pathname !== '/premium' && !isTestMode && !isExamModeActive && !isAuthPage && !isLearningCenterMode && pathname !== '/onboarding' && pathname !== '/focus' && !pathname.startsWith('/shared/')} />
       <CompanionPrompts enabled={!!user && !isGuestExperience && pathname !== '/premium' && !isAuthPage && !isTestMode && !isExamModeActive && !isLearningCenterMode && pathname !== '/onboarding' && pathname !== '/focus' && !pathname.startsWith('/shared/')} />
       <ClassAssignmentContext />
-      {isAuthPage && <div className="liquid-auth-language glass-control"><LanguageSelector /></div>}
       <DeferredRegisterModal />
       <DeferredAchievementCelebration />
       {!isAuthPage && !isGuestExperience && !isLearningCenterMode ? <DeferredTalkOverlay /> : null}

@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { ArrowRight, Gift, Sparkles } from 'lucide-react'
-import { BrandLogo } from '@/components/brand/BrandLogo'
+import StudioAccess from '@/components/auth/StudioAccess'
 import { apiClient } from '@/lib/apiClient'
 import { clearWelcomeDraft, getWelcomeDraft, hasPendingWelcomeGoal } from './StartOnboarding'
 import { useAuthStore } from '@/store/authStore'
@@ -83,14 +83,8 @@ export default function WelcomeBonus() {
     }
   }
   return (
-    <div className="launch-flow">
-      <header className="launch-flow-header">
-        <Link to="/dashboard">
-          <BrandLogo height={42} />
-        </Link>
-        <Link to="/welcome/free">{t('Continue free', 'Bepul davom etish', 'Продолжить бесплатно')}</Link>
-      </header>
-      <main className="launch-flow-content launch-wheel-content">
+    <StudioAccess mode="bonus">
+      <div className="access-bonus">
         <div className="launch-gift-icon">
           <Gift size={30} />
         </div>
@@ -114,7 +108,7 @@ export default function WelcomeBonus() {
               <span
                 key={segment}
                 style={{
-                  transform: `rotate(${index * 60 + 30}deg) translateY(-109px) rotate(-${index * 60 + 30}deg)`,
+                  transform: `rotate(${index * 60 + 30}deg) translateY(var(--wheel-radius, -109px)) rotate(-${index * 60 + 30}deg)`,
                 }}
               >
                 {segment}
@@ -161,7 +155,7 @@ export default function WelcomeBonus() {
         <Link className="launch-flow-skip" to="/welcome/free">
           {t('Continue with a free test', 'Bepul test bilan davom etish', 'Продолжить с бесплатным тестом')}
         </Link>
-      </main>
-    </div>
+      </div>
+    </StudioAccess>
   )
 }

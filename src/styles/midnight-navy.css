@@ -330,15 +330,21 @@ html body .app-shell.app-shell :is(.ui-action-danger, .flow-button.is-danger) { 
     width: 288px; top: 20px; left: 20px; bottom: 24px; padding: 18px 14px 16px;
   }
 }
-/* Reserve all eleven navigation rows even while Study tools is closed.
-   Rows size against the available menu height, so opening never shifts chrome
-   and every tool remains visible without a nested scrolling region. */
+/* Keep the header and account controls outside the scrollable navigation.
+   Study tools can expand beyond the available height without covering them. */
 html body .app-shell.app-shell .liquid-sidebar .liquid-sidebar-heading,
 html body .app-shell.app-shell .liquid-sidebar .liquid-sidebar-footer { flex: 0 0 auto; }
 html body .app-shell.app-shell .liquid-sidebar .liquid-nav {
-  --sidebar-row: clamp(22px, calc((100cqh - 24px) / 11), 46px);
-  container-type: size; flex: 1 1 0; min-height: 0;
-  overflow: visible; padding: 0;
+  --sidebar-row: 42px;
+  container-type: normal;
+  flex: 1 1 0;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-gutter: stable;
+  padding: 0 4px 4px 0;
 }
 html body .app-shell.app-shell .liquid-sidebar:not(.liquid-sidebar-collapsed) .liquid-nav-item {
   height: var(--sidebar-row); min-height: var(--sidebar-row); margin: 0 0 2px; padding: 0 12px;

@@ -196,3 +196,17 @@ html body .app-shell.app-shell[data-warm-workspace='true'] :is(.tl-dark,.ss-dark
   background: #fff1dfef;
   color: #6f472e;
 }
+
+html body .app-shell.app-shell[data-warm-workspace='true'] .liquid-sidebar {
+  background: linear-gradient(155deg,#fff8eeed,#ffe6cbd9);
+  border-color: #fff8ec;
+}
+html body .app-shell.app-shell[data-warm-workspace='true'] .liquid-sidebar .liquid-sidebar-footer {
+  border-color: #c3936740;
+  background: transparent;
+}
+html body .app-shell.app-shell[data-warm-workspace='true'] .liquid-secondary-nav summary {
+  background: #fff5e8;
+  border-color: #d4ad884d;
+  color: #6b442c;
+}

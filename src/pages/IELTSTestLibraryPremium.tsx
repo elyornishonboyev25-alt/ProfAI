@@ -1,3 +1,4 @@
+import ProductObject from '@/components/brand/ProductObject'
 import { useCopy } from '@/i18n/interface'
 import UiText from '@/components/common/UiText'
 import { lazy, Suspense, useEffect, useRef, useState, type KeyboardEvent } from 'react'
@@ -96,7 +97,7 @@ export default function IELTSTestLibraryPremium() {
       <div className="tl-background-waves" aria-hidden="true" />
       <div className="tl-content">
         <header className="tl-page-header">
-          <div className="tl-page-title"><span>IELTS Academic</span><h1><UiText text="Test Library" /></h1><p><UiText text="Practice with real IELTS tests, build your skills, and track your progress." /></p></div>
+          <div className="tl-page-title"><ProductObject className="catalog-product-object" kind={activeSkill === 'writing' ? 'writing' : activeSkill === 'reading' ? 'vocabulary' : activeSkill === 'speaking' ? 'speaking' : activeSkill === 'mocks' ? 'target' : 'listening'}/><span>IELTS Academic</span><h1><UiText text="Test Library" /></h1><p><UiText text="Practice with real IELTS tests, build your skills, and track your progress." /></p></div>
           <div className="tl-header-tools">
             {activeSkill !== 'in-process' && <label className="tl-search"><Search size={21} aria-hidden="true" /><input ref={searchInput} value={search} type="search" onChange={event => setSearch(event.target.value)} placeholder={uiCopy('Search tests, parts, or skills...')} aria-label={uiCopy('Search tests')} aria-keyshortcuts="Control+k Meta+k" /><kbd>⌘ K</kbd></label>}
             <Link to="/profile" className="tl-results tl-dark"><ChartNoAxesCombined size={21} aria-hidden="true" /><UiText text="My Results" /><ArrowUpRight size={18} aria-hidden="true" /></Link>
@@ -104,7 +105,7 @@ export default function IELTSTestLibraryPremium() {
         </header>
         <div id="ielts-skill-tabs" className="tl-nav">
           <div ref={tabList} role="tablist" aria-label={uiCopy("IELTS skills")} className="tl-skill-tabs">
-            {skills.map(({ id, label, icon: Icon, detail }) => <button key={id} id={`ielts-tab-${id}`} type="button" role="tab" tabIndex={activeSkill === id ? 0 : -1} aria-selected={activeSkill === id} aria-controls="ielts-test-panel" onKeyDown={(event) => handleTabKeyDown(event, id)} onClick={() => selectTab(id)}><Icon size={29} strokeWidth={1.65} aria-hidden="true" /><span><strong><UiText text={label} /></strong><small><UiText text={detail} /></small></span></button>)}
+            {skills.map(({ id, label, icon: Icon, detail }) => <button key={id} data-skill={id} id={`ielts-tab-${id}`} type="button" role="tab" tabIndex={activeSkill === id ? 0 : -1} aria-selected={activeSkill === id} aria-controls="ielts-test-panel" onKeyDown={(event) => handleTabKeyDown(event, id)} onClick={() => selectTab(id)}><Icon size={29} strokeWidth={1.65} aria-hidden="true" /><span><strong><UiText text={label} /></strong><small><UiText text={detail} /></small></span></button>)}
           </div>
         </div>
         <div id="ielts-test-panel" role="tabpanel" tabIndex={0} aria-labelledby={activeSkill === 'in-process' ? undefined : `ielts-tab-${activeSkill}`} aria-label={activeSkill === 'in-process' ? uiCopy('In Progress') : undefined} className="tl-tab-panel">

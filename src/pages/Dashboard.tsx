@@ -1,3 +1,4 @@
+import ProductObject from '@/components/brand/ProductObject'
 import { useCopy } from '@/i18n/interface'
 import UiText from '@/components/common/UiText'
 import '@/styles/dashboard-learning.css'
@@ -333,7 +334,7 @@ export default function Dashboard() {
           <div className="dashboard-study-main min-w-0 space-y-4">
             <div className="dashboard-practice-links grid gap-3 sm:grid-cols-2">
               {practiceCards.map(exam => <button key={exam.label} type="button" onClick={() => navigate(exam.path)} className="dashboard-glass-card flex items-start gap-3 p-4 text-left transition hover:-translate-y-0.5 hover:shadow-lg">
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-ivy-50 text-ivy-600"><Target className="h-5 w-5" /></span>
+                <span className="dashboard-practice-object"><ProductObject kind={exam.label === 'SAT' ? 'sat' : 'target'}/></span>
                 <span className="min-w-0"><strong className="block text-sm font-black text-slate-900">{exam.label}</strong>
                   <span className="mt-1 block text-xs leading-5 text-slate-600"><UiText text={exam.target != null ? scoreRecommendation(exam.label, exam.current, exam.target) : exam.current ? 'Review mistakes and practice the areas that need a final push.' : 'Start with a full mock to find your current level.'} /></span>
                   <span className="mt-2 inline-flex items-center gap-1 text-xs font-bold text-ivy-700"><UiText text={exam.label === 'IELTS' ? 'Open IELTS practice' : 'Open SAT practice'} /> <ArrowRight className="h-3.5 w-3.5" /></span>

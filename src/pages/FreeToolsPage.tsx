@@ -18,7 +18,7 @@ function ToolScene({ tool, index }: { tool: typeof FREE_TOOLS[number]; index: nu
   const t = useBillingText()
   const images = ['shadowing','reading','podcast','vocab','sat-arena','sat-arena','writing','listening','reading','sat-arena']
   return <motion.article ref={ref} className="tool-chapter" initial={reduced ? false : { opacity: 0, y: 44 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: .15 }} transition={{ duration: .65 }}>
-    <div className="tool-chapter-copy"><span>{tool.group}</span><h2>{tool.title}</h2><p>{t(...tool.description)}</p><Link to={user ? tool.path : '/register'} state={user ? undefined : { from: { pathname: tool.path } }} className="launch-primary">{t('Use this tool', 'Foydalanish', 'Использовать')}<ArrowUpRight size={18}/></Link><small>{t('Free with your IvyGoo account.', 'IvyGoo akkauntingiz bilan bepul.', 'Бесплатно с аккаунтом IvyGoo.')}</small></div>
+    <div className="tool-chapter-copy"><span>{tool.group}</span><h2>{tool.title}</h2><p>{t(tool.description[0], tool.description[1], tool.description[2])}</p><Link to={user ? tool.path : '/register'} state={user ? undefined : { from: { pathname: tool.path } }} className="launch-primary">{t('Use this tool', 'Foydalanish', 'Использовать')}<ArrowUpRight size={18}/></Link><small>{t('Free with your IvyGoo account.', 'IvyGoo akkauntingiz bilan bepul.', 'Бесплатно с аккаунтом IvyGoo.')}</small></div>
     <motion.div className="tool-chapter-art" style={reduced ? {} : { y, rotate }}><img src={'/assets/landing/'+images[index]+'.webp'} alt={tool.title} loading="lazy" width="700" height="460"/><span className="tool-floating-icon"><tool.icon size={32}/></span></motion.div>
   </motion.article>
 }

@@ -10,7 +10,7 @@ export default defineConfig({
     VitePWA({
       registerType: 'prompt',
       injectRegister: 'script-defer',
-      includeAssets: ['favicon.ico', 'favicon.png', 'favicon-*.png', 'apple-touch-icon.png', 'brand/brand-loading.css', 'brand/ivygoo-logo.png', 'brand/ivygoo-symbol.png', 'brand/ivygoo-wordmark.png', 'icon-*.png', 'ivygoo-icon-*.png'],
+      includeAssets: ['favicon.ico', 'favicon.png', 'favicon-*.png', 'apple-touch-icon.png', 'brand/brand-loading.css', 'brand/ivygoo-logo.png', 'brand/ivygoo-logo-peach-v3.png', 'brand/ivygoo-symbol.png', 'brand/ivygoo-symbol-peach-v3.png', 'brand/ivygoo-wordmark.png', 'brand/ivygoo-wordmark-peach-v3.png', 'icon-*.png', 'ivygoo-icon-*.png'],
       workbox: {
         // HTML must always come from the server. Precaching index.html can leave
         // an older deployment pointing at JavaScript chunks that no longer
@@ -34,13 +34,13 @@ export default defineConfig({
         id: '/',
         start_url: '/',
         scope: '/',
-        theme_color: '#152236',
-        background_color: '#e4ebf8',
+        theme_color: '#ffdfc2',
+        background_color: '#ffdfc2',
         display: 'standalone',
         icons: [
-          { src: '/icon-192x192.png?v=studio-peach-v2', sizes: '192x192', type: 'image/png', purpose: 'any' },
-          { src: '/icon-512x512.png?v=studio-peach-v2', sizes: '512x512', type: 'image/png', purpose: 'any' },
-          { src: '/icon-maskable-512x512.png?v=studio-peach-v2', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
+          { src: '/icon-192x192.png?v=studio-peach-v3', sizes: '192x192', type: 'image/png', purpose: 'any' },
+          { src: '/icon-512x512.png?v=studio-peach-v3', sizes: '512x512', type: 'image/png', purpose: 'any' },
+          { src: '/icon-maskable-512x512.png?v=studio-peach-v3', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
         ]
       }
     })

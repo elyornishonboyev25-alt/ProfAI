@@ -431,3 +431,10 @@
 [data-warm-workspace="true"] :is(.bg-white,.bg-white\/80,.bg-white\/90) {
   background-color:#fff6ea;
 }
+.tools-cinema-intro>img {
+  object-fit:contain;
+}
+[data-warm-workspace="true"] .launch-menu-button {
+  background:#f5d7b7;
+  color:#794024;
+}

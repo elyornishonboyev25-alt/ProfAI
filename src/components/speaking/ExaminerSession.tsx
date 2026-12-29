@@ -581,14 +581,14 @@ export default function ExaminerSession({
     setAnswerError(null)
     savedEvaluationRef.current = false
     setVoiceSource('connecting')
-    // Unlock on launch; blocked autoplay retains the Play examiner recovery.
-    playbackRef.current ??= new ExaminerPlayback()
-    playbackRef.current.unlock()
-    try {
-      voiceContextRef.current ??= createAudioContext()
-      void voiceContextRef.current?.resume().catch(() => {})
-    } catch { /* Recording and playback can work without audio metering. */ }
     if (!saved || !['evaluating', 'result'].includes(saved.phase)) {
+      // New recordings unlock playback on the user's microphone gesture.
+      playbackRef.current ??= new ExaminerPlayback()
+      playbackRef.current.unlock()
+      try {
+        voiceContextRef.current ??= createAudioContext()
+        void voiceContextRef.current?.resume().catch(() => {})
+      } catch { /* Recording and playback can work without audio metering. */ }
       if (!canRecordAudio()) {
         setAnswerError('This browser cannot record audio. Use a browser with microphone recording support.')
         beginPendingRef.current = false
@@ -693,6 +693,12 @@ export default function ExaminerSession({
       }
     })
   }, [config, advance, speakExaminer, attachMicrophone, examiner, saved, owner, audioKey, runEvaluation])
+
+  useEffect(() => {
+    if (sessionScope && !completedEvaluation && saved && ['evaluating', 'result'].includes(saved.phase)) {
+      void beginSession()
+    }
+  }, [sessionScope, completedEvaluation, saved, beginSession])
 
   const submitAnswer = useCallback(
     (text: string, durationSec: number) => {

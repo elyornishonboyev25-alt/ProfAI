@@ -19,8 +19,8 @@ import '@/styles/landing-arena.css'
 import './score-hero.css'
 const faq = [
   [
-    'I lost the Click confirmation. Should I pay again?',
-    'Open Plans and refresh your existing order first. If Click charged your card and access is still pending, contact support with the order ID.',
+    'What exactly do I get with Premium?',
+    'Premium opens the IELTS and Digital SAT test libraries, Writing and Speaking feedback, saved test analysis and two hours of Live AI each day. Your account keeps your progress across up to three linked devices.',
   ],
   [
     'How does Writing and Speaking feedback work?',
@@ -53,8 +53,8 @@ const faq = [
 ]
 const faqUz = [
   [
-    'Click pulni yechdi, Premium ochilmadi. Nima qilaman?',
-    'Tariflar bo‘limida buyurtma holatini yangilang. Pul yechilgan bo‘lsa va buyurtma kutilayotgan bo‘lsa, yordam xizmatiga buyurtma raqamini yuboring.',
+    'Premium ichiga aynan nimalar kiradi?',
+    'IELTS va Digital SAT testlari, Writing va Speaking tahlili, saqlangan natijalar hamda har kuni ikki soat Live AI ochiladi. Natijalaringiz uchtagacha ulangan qurilmada saqlanadi.',
   ],
   [
     'Writing va Speaking javoblari qanday baholanadi?',
@@ -87,8 +87,8 @@ const faqUz = [
 ]
 const faqRu = [
   [
-    'Click списал деньги, но Premium ещё не открыт. Что делать?',
-    'Обновите статус заказа в разделе тарифов. Если деньги списаны, а заказ ожидает подтверждения, отправьте номер заказа в поддержку.',
+    'Что именно входит в Premium?',
+    'Библиотеки IELTS и Digital SAT, разбор Writing и Speaking, сохранённые результаты и два часа Live AI ежедневно. Прогресс доступен на трёх привязанных устройствах.',
   ],
   [
     'Как оцениваются Writing и Speaking?',
@@ -150,7 +150,7 @@ export default function LaunchLanding() {
         <ScoreHero />
         <StudyAtlas />
         <LaunchPreview />
-        <div className="launch-section"><FreeToolsGrid /></div>
+        <section className="launch-section tools-invitation"><span>YOUR EVERYDAY STUDY KIT</span><h2>Small habits.<br/>Extraordinary progress.</h2><p>Shadowing, podcasts, vocabulary and score calculators. Find your next daily practice.</p><Link to="/free-tools" className="launch-primary">Explore free tools <ArrowRight size={18}/></Link></section>
         <section id="voices" className="launch-section">
           <Testimonials />
         </section>

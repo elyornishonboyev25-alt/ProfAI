@@ -1,7 +1,6 @@
 import { useCopy } from '@/i18n/interface'
 import UiText from '@/components/common/UiText'
 import '@/styles/dashboard-learning.css'
-import FreeToolsGrid from '@/components/tools/FreeToolsGrid'
 import { useEffect, useMemo, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import {
@@ -25,7 +24,6 @@ import {
 } from 'lucide-react'
 import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
 import NotificationsBell from '@/components/layout/NotificationsBell'
-import PartnerDashboardCard from '@/features/affiliates/PartnerDashboardCard'
 import { hasOwnerAccess } from '@/utils/ownerAccess'
 import { Skeleton } from '@/components/common/Skeleton'
 import { ProfileAvatar } from '@/components/profile/ProfileAvatar'
@@ -268,7 +266,6 @@ export default function Dashboard() {
           </div>
         </header>
 
-        <PartnerDashboardCard />
 
         <section className="dashboard-entrance-grid grid gap-4">
           <article className="dashboard-target-card dashboard-card-sheen">
@@ -485,7 +482,6 @@ export default function Dashboard() {
           </div>
         </section>
 
-        <FreeToolsGrid />
         <section className="dashboard-entrance-learning dashboard-glass-card mt-4 p-5">
           <div className="flex flex-wrap items-end justify-between gap-3">
             <div>

@@ -27,7 +27,7 @@ export default function StudioAccess({ children, mode, onBack, step, total }: Pr
     </header>
     <main className="access-layout">
       <aside className="access-art" aria-hidden="true">
-        <img src="/assets/landing/ivy-study-bird.webp" width="1000" height="1000" alt="" />
+        <img src="/assets/landing/studio-welcome-bird.webp" width="1000" height="1000" alt="" />
         <div><small>IELTS · Digital SAT</small><em>{captions[mode]}</em></div>
       </aside>
       <section className="access-panel">

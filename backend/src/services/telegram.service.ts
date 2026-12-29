@@ -117,6 +117,18 @@ async function handleCommand(message: TgMessage) {
   const link = await prisma.telegramLink.findUnique({ where: { chatId }, select: { userId: true } })
 
   if (command === '/start') {
+    if (/^pay_[a-zA-Z0-9_-]{1,55}$/.test(argument) && message.chat.type === 'private') {
+      if (!link) return send(chatId, t.needLink, [[{ text: t.btnLinkAccount, url: `${siteUrl()}/account` }]])
+      const order = await prisma.paymentRequest.findFirst({
+        where: { id: argument.slice(4), userId: link.userId, method: 'CLICK', currency: 'UZS', status: 'PENDING' },
+        select: { amountUzs: true, checkoutUrl: true, months: true },
+      })
+      if (!order?.checkoutUrl) return send(chatId, t.btnOpenSite, [[{ text: t.btnOpenSite, url: `${siteUrl()}/premium` }]])
+      const period = lang === 'uz' ? 'oy' : lang === 'ru' ? 'мес.' : 'months'
+      return send(chatId, `IvyGoo Premium · ${order.months} ${period}\n${new Intl.NumberFormat('uz-UZ').format(order.amountUzs)} UZS`,
+        [[{ text: 'CLICK', url: order.checkoutUrl }]])
+    }
+    if (/^grp_[a-z0-9]+$/.test(argument) && user) return joinGroups(chatId, user, lang, true, argument.slice(4))
     if (argument === 'personal' && user) return handleClassText(chatId, user, '/premium', lang)
     if (argument.startsWith('link_')) { await linkAccount(message, argument.slice(5), lang); return }
     if (argument.startsWith('promo_')) {

@@ -1,10 +1,11 @@
 import { useEffect, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { ArrowRight, Gift, Sparkles } from 'lucide-react'
-import { BrandLogo } from '@/components/brand/BrandLogo'
+import StudioAccess from '@/components/auth/StudioAccess'
 import { apiClient } from '@/lib/apiClient'
 import { clearWelcomeDraft, getWelcomeDraft, hasPendingWelcomeGoal } from './StartOnboarding'
 import { useAuthStore } from '@/store/authStore'
+import { remainingOfferSeconds } from '@/features/billing/catalog'
 import { useBillingText } from '@/features/billing/copy'
 import '@/styles/launch.css'
 
@@ -20,7 +21,7 @@ export default function WelcomeBonus() {
   useEffect(() => {
     let live = true
     void apiClient
-      .get<{ bonusClaimedAt: string | null; targetExam: string | null }>('/billing/welcome')
+      .get<{ bonusClaimedAt: string | null; targetExam: string | null; serverNow: string }>('/billing/welcome')
       .then(async (data) => {
         if (!live) return
         if (data.bonusClaimedAt) {
@@ -32,7 +33,13 @@ export default function WelcomeBonus() {
         if (owner && hasPendingWelcomeGoal(owner) && goal.exam && goal.timeframe) {
           await apiClient.post('/billing/welcome/goals', goal)
           clearWelcomeDraft()
-        } else if (!data.targetExam) navigate('/welcome/setup', { replace: true })
+        } else if (!data.targetExam) {
+          navigate('/welcome/setup', { replace: true })
+          return
+        }
+        if (live && data.bonusClaimedAt && remainingOfferSeconds(data.bonusClaimedAt, Date.parse(data.serverNow)) === 0) {
+          navigate('/premium', { replace: true })
+        }
       })
       .catch((e) => {
         if (live) setError(e.message)
@@ -76,14 +83,8 @@ export default function WelcomeBonus() {
     }
   }
   return (
-    <div className="launch-flow">
-      <header className="launch-flow-header">
-        <Link to="/dashboard">
-          <BrandLogo height={42} />
-        </Link>
-        <Link to="/welcome/free">{t('Continue free', 'Bepul davom etish', 'Продолжить бесплатно')}</Link>
-      </header>
-      <main className="launch-flow-content launch-wheel-content">
+    <StudioAccess mode="bonus">
+      <div className="access-bonus">
         <div className="launch-gift-icon">
           <Gift size={30} />
         </div>
@@ -107,7 +108,7 @@ export default function WelcomeBonus() {
               <span
                 key={segment}
                 style={{
-                  transform: `rotate(${index * 60 + 30}deg) translateY(-109px) rotate(-${index * 60 + 30}deg)`,
+                  transform: `rotate(${index * 60 + 30}deg) translateY(var(--wheel-radius, -109px)) rotate(-${index * 60 + 30}deg)`,
                 }}
               >
                 {segment}
@@ -137,6 +138,7 @@ export default function WelcomeBonus() {
             <Sparkles size={26} />
             <h2>{t('Your bonus is unlocked!', 'Bonusingiz ochildi!', 'Ваш бонус открыт!')}</h2>
             <strong>50% OFF</strong>
+            {!claimed && <p>{t('Claim to start your 10-minute offer.', 'Chegirmani olganingizdan keyin 10 daqiqa vaqtingiz bo‘ladi.', 'После получения скидка действует 10 минут.')}</p>}
             <button className="launch-primary" disabled={busy} onClick={() => void claim()}>
               {claimed
                 ? t('View my offer', 'Taklifni ko‘rish', 'Посмотреть предложение')
@@ -153,7 +155,7 @@ export default function WelcomeBonus() {
         <Link className="launch-flow-skip" to="/welcome/free">
           {t('Continue with a free test', 'Bepul test bilan davom etish', 'Продолжить с бесплатным тестом')}
         </Link>
-      </main>
-    </div>
+      </div>
+    </StudioAccess>
   )
 }

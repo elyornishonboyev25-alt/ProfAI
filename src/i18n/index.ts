@@ -181,11 +181,12 @@ function applyLanguage(language: string) {
 }
 
 const chosen = userLanguage()
+const landingEntry = typeof window !== 'undefined' && ['/', '/platform', '/premium', '/about', '/login', '/register', '/welcome/setup', '/welcome'].includes(window.location.pathname.replace(/\/+$/, '') || '/')
 i18n
   .use(initReactI18next)
   .init({
     resources,
-    lng: chosen ?? timeZoneLanguage(),
+    lng: chosen ?? (landingEntry ? 'en' : timeZoneLanguage()),
     supportedLngs: ['en', 'ru', 'uz'],
     fallbackLng: 'en',
     interpolation: {
@@ -215,6 +216,6 @@ async function followVisitorCountry() {
     window.clearTimeout(timer)
   }
 }
-if (!chosen && typeof window !== 'undefined') void followVisitorCountry()
+if (!chosen && !landingEntry && typeof window !== 'undefined') void followVisitorCountry()
 
 export default i18n

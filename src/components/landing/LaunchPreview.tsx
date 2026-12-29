@@ -1,3 +1,4 @@
+import PracticeScene from './PracticeScene'
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import {
@@ -21,20 +22,22 @@ const tabs = [
   { name: 'Writing feedback', icon: PenLine, key: 'writing' },
   { name: 'Nova AI', icon: Sparkles, key: 'ai' },
 ] as const
-export default function LaunchPreview() {
-  const [tab, setTab] = useState<(typeof tabs)[number]['key']>('dashboard')
+export default function LaunchPreview({ initialTab = 'writing' }: { initialTab?: (typeof tabs)[number]['key'] }) {
+  const [tab, setTab] = useState<(typeof tabs)[number]['key']>(initialTab)
+  const [showRevision, setShowRevision] = useState(false)
+  const [aiTopic, setAiTopic] = useState<'ielts' | 'sat'>('ielts')
   const t = useBillingText()
   return (
     <section id="platform" className="launch-section launch-preview-section">
       <div className="launch-section-head">
         <h2>
-          {t('Take a look inside IvyGoo.', 'IvyGoo ichiga nazar tashlang.', 'Загляните внутрь IvyGoo.')}
+          {initialTab === 'dashboard' ? t('Inside IvyGoo', 'IvyGoo ichida', 'Внутри IvyGoo') : t('See what to improve.', 'Nimani yaxshilashni ko‘ring.', 'Узнайте, что улучшить.')}
         </h2>
         <p>
-          {t(
-            'See how preparation, feedback and progress come together.',
-            'Mashqlar, tahlillar va natijalar bir joyda.',
-            'Подготовка, разборы и прогресс в одном месте.'
+          {initialTab === 'dashboard' ? t('Explore the dashboard, try an exam and review sample feedback.', 'Kabinet bilan tanishing, imtihon va tahlil namunalarini ko‘ring.', 'Изучите кабинет, экзамены и примеры разбора.') : t(
+            'Open a marked phrase to see the suggested revision. Explore how your essay scores for task response, coherence, vocabulary and grammar.',
+            'Belgilangan iborani bosib, tuzatish sababini ko‘ring. Essengizning vazifaga javobi, izchilligi, lug‘ati va grammatikasi alohida baholanadi.',
+            'Нажмите на выделенную фразу, чтобы увидеть правку. Посмотрите оценки за раскрытие темы, связность, лексику и грамматику.'
           )}
         </p>
       </div>
@@ -46,6 +49,17 @@ export default function LaunchPreview() {
             role="tab"
             aria-controls="launch-preview-content"
             aria-selected={tab === key}
+            tabIndex={tab === key ? 0 : -1}
+            onKeyDown={event => {
+              const index = tabs.findIndex(item => item.key === key)
+              const next = event.key === 'ArrowRight' ? (index + 1) % tabs.length
+                : event.key === 'ArrowLeft' ? (index + tabs.length - 1) % tabs.length
+                : event.key === 'Home' ? 0 : event.key === 'End' ? tabs.length - 1 : -1
+              if (next < 0) return
+              event.preventDefault()
+              setTab(tabs[next].key)
+              document.getElementById(`preview-${tabs[next].key}`)?.focus()
+            }}
             onClick={() => setTab(key)}
           >
             <Icon size={18} />
@@ -186,6 +200,7 @@ export default function LaunchPreview() {
                     <p>Clear argument. Improve lexical precision.</p>
                   </div>
                 </div>
+                <PracticeScene kind="writing" label={t('Writing feedback', 'Writing tahlili', 'Разбор Writing')}/>
                 <div className="launch-demo-tiles launch-criteria">
                   {[
                     ['7.0', 'Task response'],
@@ -203,8 +218,13 @@ export default function LaunchPreview() {
                   ))}
                 </div>
                 <div className="launch-demo-feedback">
-                  <h4>Your next improvement</h4>
-                  <p>Develop the main idea with a specific example and connect it to your position.</p>
+                  <h4>{t('Word choice in your essay', 'Essedagi so‘z tanlovi', 'Выбор слов в эссе')}</h4>
+                  <p>Affordable public transport can <button className="essay-mark" aria-expanded={showRevision}
+                    onClick={() => setShowRevision(!showRevision)}>make life better</button> for commuters.</p>
+                  {showRevision && <p className="essay-revision"><b>reduce commuting costs</b> · {t(
+                    'Name the specific benefit. This makes the link to affordability clear.',
+                    'Aniq foydani ayting. Bu narx bilan bog‘liqlikni ochib beradi.',
+                    'Уточните пользу. Так понятнее связь со стоимостью проезда.')}</p>}
                 </div>
               </>
             )}
@@ -215,9 +235,13 @@ export default function LaunchPreview() {
                 </div>
                 <h3>Meet Nova, your AI tutor.</h3>
                 <p>Practice speaking, ask questions about mistakes and get guidance as you study.</p>
-                <div className="launch-ai-chat">
+                <div className="demo-topic-switch">
+                  <button aria-pressed={aiTopic === 'ielts'} onClick={() => setAiTopic('ielts')}>IELTS Speaking</button>
+                  <button aria-pressed={aiTopic === 'sat'} onClick={() => setAiTopic('sat')}>SAT Math</button>
+                </div>
+                <div className="launch-ai-chat" aria-live="polite">
                   <span>Nova</span>
-                  <p>Let’s practice IELTS Speaking. Tell me about a goal you are working toward.</p>
+                  <p>{aiTopic === 'ielts' ? 'Describe a goal you are working toward. Include one specific step you took this week.' : 'If 3x + 7 = 22, subtract 7 from both sides. Then divide by 3. Try checking your answer in the original equation.'}</p>
                 </div>
                 <Link to="/register" className="launch-primary">
                   Start learning <ArrowRight size={17} />

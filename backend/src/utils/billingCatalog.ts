@@ -15,7 +15,6 @@ const PLAN_PRICES_USD = {
 // Groups of five or more people pay this per person for one month.
 export const GROUP_MONTHLY_USD: Record<'PRO' | 'MAX', number> = { PRO: 499, MAX: 999 }
 export const GROUP_MIN_SIZE = 10
-export const GROUP_MAX_SIZE = 20
 export const GROUP_LIFETIME_UZS = 105_000
 
 const UZS_PRICES = { 1: 105_000, 3: 180_000, 12: 480_000 } as const
@@ -24,6 +23,12 @@ export const BILLING_PRODUCTS: BillingProduct[] = BILLING_PERIODS.map(months => 
   code: `MAX_${months}`, audience: 'MAX', months, amountUsd: PLAN_PRICES_USD.MAX[months],
   amountUzs: UZS_PRICES[months], listAmountUzs: UZS_PRICES[months] * 2, dailyUzs: DAILY_PRICES[months], discount: 50,
 }))
+
+// Owners can renew previously issued PRO memberships in addition to current public plans.
+export const OWNER_GRANT_PLANS = [
+  ...BILLING_PERIODS.map(months => ({ code: `PRO_${months}`, audience: 'PRO' as const, months })),
+  ...BILLING_PRODUCTS,
+]
 
 /** Text AI is monthly; voice is seconds. Assessments are included with test access. */
 export const PLAN_QUOTAS: Record<PlanTier, Record<AccessFeature, number | null>> = {
@@ -38,9 +43,14 @@ export function tierOfAudience(audience: string): PlanTier {
 
 export const TIER_RANK: Record<PlanTier, number> = { FREE: 0, PRO: 1, MAX: 2 }
 
-export const SPECIAL_OFFER_REFERENCE = "special-offer"
-export function membershipPrice(product: BillingProduct, specialOffer = false) {
-  return specialOffer ? Math.round(product.amountUzs! * 0.8) : product.amountUzs!
+export function remainingOfferSeconds(claimedAt: string | Date, now = Date.now()) {
+  const start = new Date(claimedAt).getTime()
+  if (!Number.isFinite(start) || now < start) return 0
+  return Math.max(0, Math.ceil((start + 600_000 - now) / 1000))
+}
+
+export function membershipPrice(product: BillingProduct, welcomeOffer = false) {
+  return welcomeOffer ? product.amountUzs! : product.listAmountUzs!
 }
 
 export function billingProduct(code: string) { return BILLING_PRODUCTS.find(product => product.code === code) }

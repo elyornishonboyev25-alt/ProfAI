@@ -15,7 +15,7 @@ export async function run() {
   const account = { kind:'FREE',tier:'FREE',active:false,startsAt:null,expiresAt:null,trialDays:null,daysRemaining:null } as const
   const wallet:WalletOverview = { canJoinClass:false, canCreateClass:false, access:account, subscriptions:[], orders:[] }
   const user = { id:'welcome-qa',email:'welcome-qa@example.invalid',fullName:'Learner',role:'USER',access:account }
-  const claimed = new Date(Date.now()-603000).toISOString()
+  const claimed = new Date(Date.now()-3000).toISOString()
   const created={id:'welcome-order',plan:'MAX_3',currency:'UZS' as const,amountMinor:18000000,status:'PENDING',method:'CLICK',checkoutUrl:'https://my.click.uz/services/pay?service_id=1&merchant_id=2&amount=180000.00&transaction_param=welcome-order',createdAt:new Date().toISOString()}
   const calls:string[]=[]
   useAuthStore.setState({user:user as any,accessToken:'fixture',refreshToken:'fixture'})
@@ -24,7 +24,7 @@ export async function run() {
     calls.push(path)
     if(path==='/billing/plans')return {providers:[{code:'CLICK',enabled:true}]} as T
     if(path==='/billing/welcome')return {bonusClaimedAt:claimed,serverNow:new Date().toISOString()} as T
-    if(path.startsWith('/billing/quote'))return {token:'signed-uzs'} as T
+    if(path.startsWith('/billing/quote'))return {token:'signed-uzs',amountUzs:180000} as T
     if(path==='/billing/account')return {...wallet,orders:[...wallet.orders]} as T
     throw new Error(path)
   }
@@ -41,8 +41,8 @@ export async function run() {
   try {
     const start=new Date('2026-12-27T10:00:00Z').toISOString(), stamp=Date.parse(start)
     assert.equal(remainingOfferSeconds(start,stamp),600)
-    assert.equal(remainingOfferSeconds(start,stamp+600000),480)
-    assert.equal(remainingOfferSeconds(start,stamp+1080000),480)
+    assert.equal(remainingOfferSeconds(start,stamp+600000),0)
+    assert.equal(remainingOfferSeconds(start,stamp+1080000),0)
     await act(async()=>root.render(<MemoryRouter initialEntries={['/premium']}><LaunchMembership/></MemoryRouter>))
     await settle()
     assert.equal(document.querySelectorAll('.launch-price-card').length,4)
@@ -54,12 +54,12 @@ export async function run() {
     const payment=document.querySelector('.billing-click-payment')!
     assert.ok(payment)
     assert.match(payment.textContent!,/180[\s,.]?000/)
-    assert.ok(payment.querySelector('a[href^="https://my.click.uz/"]'))
+    assert.ok(payment.querySelector('a[href^="https://t.me/IvyGoo_bot?start=pay_"]'))
     const cancel=Array.from(payment.querySelectorAll('button')).find(button=>button.textContent?.includes('Cancel order'))!
     await act(async()=>cancel.click());await settle()
     assert.equal(document.querySelector('.billing-click-payment'),null)
     assert.ok(document.querySelector('.launch-checkout button'))
-    console.log('PASS: fixed UZS plans, repeating offer timer, Click order, QR payment, cancel and retry')
+    console.log('PASS: fixed UZS plans, expiring welcome offer, Click order, QR payment, cancel and retry')
   } finally {
     await act(async()=>root.unmount());Object.assign(apiClient,original)
   }

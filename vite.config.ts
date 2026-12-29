@@ -38,9 +38,9 @@ export default defineConfig({
         background_color: '#e4ebf8',
         display: 'standalone',
         icons: [
-          { src: '/icon-192x192.png?v=20261129-approved', sizes: '192x192', type: 'image/png', purpose: 'any' },
-          { src: '/icon-512x512.png?v=20261129-approved', sizes: '512x512', type: 'image/png', purpose: 'any' },
-          { src: '/icon-maskable-512x512.png?v=20261129-approved', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
+          { src: '/icon-192x192.png?v=studio-tern-v1', sizes: '192x192', type: 'image/png', purpose: 'any' },
+          { src: '/icon-512x512.png?v=studio-tern-v1', sizes: '512x512', type: 'image/png', purpose: 'any' },
+          { src: '/icon-maskable-512x512.png?v=studio-tern-v1', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
         ]
       }
     })

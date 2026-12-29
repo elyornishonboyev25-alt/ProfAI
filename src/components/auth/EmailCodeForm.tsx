@@ -1,5 +1,6 @@
 ﻿import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { ArrowLeft, ArrowRight, CircleCheck, KeyRound, Loader2, Mail, RefreshCw } from 'lucide-react'
+import { useBillingText } from '@/features/billing/copy'
 import { apiClient, ApiError } from '@/lib/apiClient'
 import { useCopy } from '@/i18n/interface'
 import type { AuthUser } from '@/types/platform'
@@ -17,6 +18,16 @@ function savedChallenge(initialEmail: string): Challenge | null {
 const clock = (seconds: number) => `${Math.floor(seconds / 60).toString().padStart(2, '0')}:${(seconds % 60).toString().padStart(2, '0')}`
 export default function EmailCodeForm({ initialEmail = '', onAuthenticated, intent = 'sign-in' }: Props) {
   const { c } = useCopy()
+  const t = useBillingText()
+  const [offlinePreview, setOfflinePreview] = useState(false)
+  useEffect(() => {
+    if (!/--preview\.chatgpt\.site$/.test(location.hostname)) return
+    const controller = new AbortController()
+    apiClient.get<{status: string}>('/health', { auth: false, signal: controller.signal })
+      .then(data => setOfflinePreview(data.status !== 'ok'))
+      .catch(() => { if (!controller.signal.aborted) setOfflinePreview(true) })
+    return () => controller.abort()
+  }, [])
   const [restored] = useState(() => savedChallenge(initialEmail))
   const [email, setEmail] = useState(restored?.email || initialEmail)
   const [sentTo, setSentTo] = useState(restored?.email || '')
@@ -65,6 +76,14 @@ export default function EmailCodeForm({ initialEmail = '', onAuthenticated, inte
     } finally { setBusy(false) }
   }
   const editEmail = () => { clearChallenge(); setSentTo(''); setCode(''); setError(''); setExpiresAt(0); setResendAt(0) }
+  if (offlinePreview) {
+    const creating = intent === 'create-account'
+    return <div className="gmail-code-form">
+      <p role="status">{t('Continue on ivygoo.com to verify your Gmail and open your workspace.', 'Gmail manzilingizni tasdiqlash va kabinetga kirish uchun ivygoo.com saytida davom eting.', 'Продолжите на ivygoo.com, чтобы подтвердить Gmail и открыть кабинет.')}</p>
+      <a className="gmail-code-submit" href={creating ? 'https://ivygoo.com/register' : 'https://ivygoo.com/login'}>{creating ? t('Register on IvyGoo','IvyGoo’da ro‘yxatdan o‘tish','Регистрация в IvyGoo') : t('Log in on IvyGoo','IvyGoo’da kirish','Войти в IvyGoo')} <ArrowRight size={18}/></a>
+      <a href="/platform">{t('Explore the platform first','Avval platformani ko‘rish','Посмотреть платформу')}</a>
+    </div>
+  }
   return <form onSubmit={submit} className="gmail-code-form" aria-label={c(intent === 'create-account' ? 'Create account with Gmail' : 'Email code sign in')}>
     {!sentTo ? <div className="gmail-code-email"><label htmlFor="auth-code-email">{c('Gmail address')}</label><div className="gmail-code-input-wrap"><Mail size={19} /><input id="auth-code-email" type="email" inputMode="email" autoComplete="email" autoCapitalize="none" spellCheck={false} required disabled={busy} value={email} onChange={event => { setEmail(event.target.value); setError('') }} placeholder="name@gmail.com" aria-invalid={!!error} aria-describedby={error ? 'gmail-code-error' : undefined} /></div><p className="gmail-code-hint">{c('Use your personal @gmail.com address.')}</p></div> : <div className="gmail-code-challenge"><div className="gmail-code-recipient"><span><Mail size={18} /><strong>{sentTo}</strong></span><button type="button" disabled={busy} onClick={editEmail}><ArrowLeft size={14} />{c('Change')}</button></div><p id="gmail-code-status" role="status" className="gmail-code-delivery"><CircleCheck size={17} />{c('Code sent. Check your inbox or spam folder.')}</p><label htmlFor="auth-verification-code">{c('Verification code')}</label><div className="gmail-code-input-wrap gmail-code-otp"><KeyRound size={20} /><input ref={codeInput} id="auth-verification-code" type="text" required value={code} disabled={busy} inputMode="numeric" autoComplete="one-time-code" pattern="[0-9]{6}" maxLength={6} onChange={event => { setCode(event.target.value.replace(/\D/g, '').slice(0, 6)); setError('') }} placeholder="000000" aria-invalid={!!error} aria-describedby={`gmail-code-status${error ? ' gmail-code-error' : ''}`} /></div><div className="gmail-code-timing"><span>{expiresIn > 0 ? `${c('Expires in')} ${clock(expiresIn)}` : c('Code expired. Request a new code.')}</span><button type="button" disabled={busy || resendIn > 0} onClick={() => void sendCode()}><RefreshCw size={13} />{c('Resend code')}{resendIn > 0 ? ` ${clock(resendIn)}` : ''}</button></div></div>}
     {error && <p id="gmail-code-error" role="alert" className="gmail-code-error">{c(error)}</p>}

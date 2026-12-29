@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
-import { ArrowLeft, ArrowRight, BookOpen, Check, Gift, ShieldCheck, Target } from 'lucide-react'
-import { BrandLogo } from '@/components/brand/BrandLogo'
+import { ArrowRight, BookOpen, Check, Gift, ShieldCheck, Target } from 'lucide-react'
+import StudioAccess from '@/components/auth/StudioAccess'
 import EmailCodeForm, { type EmailAuthSession } from '@/components/auth/EmailCodeForm'
 import GoogleAuthButton from '@/components/auth/GoogleAuthButton'
 import { useAuthStore } from '@/store/authStore'
@@ -41,8 +41,13 @@ export default function StartOnboarding() {
     navigate = useNavigate(),
     location = useLocation(),
     user = useAuthStore((s) => s.user)
-  const [goal, setGoal] = useState(restored)
+  const [goal, setGoal] = useState(() => {
+    const draft = restored()
+    const exam = location.state?.exam
+    return exam === 'IELTS' || exam === 'SAT' ? { ...draft, exam: exam as Exam } : draft
+  })
   const [step, setStep] = useState(() => {
+    if (location.state?.exam) return 0
     try {
       return Math.max(0, Math.min(4, Number(sessionStorage.getItem(`${draftKey}:step`) || 0)))
     } catch {
@@ -56,6 +61,12 @@ export default function StartOnboarding() {
     ...(goal.exam === 'SAT' || goal.exam === 'BOTH' ? ['sat'] : []),
     'timeframe',
     'email',
+  ]
+  const timeframes = [
+    ['MONTH', t('Less than a month', 'Bir oydan kam', 'Меньше месяца')],
+    ['QUARTER', t('1–3 months', '1–3 oy', '1–3 месяца')],
+    ['HALF_YEAR', t('3–6 months', '3–6 oy', '3–6 месяцев')],
+    ['UNDECIDED', t('No date yet', 'Hali sana yo‘q', 'Пока нет даты')],
   ]
   const stage = stages[Math.min(step, stages.length - 1)]
   useEffect(() => {
@@ -115,26 +126,9 @@ export default function StartOnboarding() {
               )
             : t('Your plan is ready!', 'Rejangiz tayyor!', 'Ваш план готов!')
   return (
-    <div className="launch-flow">
-      <header className="launch-flow-header">
-        <button
-          type="button"
-          aria-label="Previous step"
-          onClick={() => (step === 0 ? navigate('/') : setStep((n) => n - 1))}
-        >
-          <ArrowLeft size={20} />
-        </button>
-        <Link to="/">
-          <BrandLogo height={42} />
-        </Link>
-        <span>
-          {step + 1} / {stages.length}
-        </span>
-      </header>
-      <div className="launch-flow-progress">
-        <i style={{ width: `${((step + 1) / stages.length) * 100}%` }} />
-      </div>
-      <main className="launch-flow-content" key={stage}>
+    <StudioAccess mode="start" step={step + 1} total={stages.length}
+      onBack={() => step === 0 ? navigate('/') : setStep(n => n - 1)}>
+      <div className="access-stage" key={stage}>
         <h1>{title}</h1>
         <p>
           {stage === 'email'
@@ -170,6 +164,7 @@ export default function StartOnboarding() {
             ).map(({ name, text, icon: Icon, exam }) => (
               <button
                 key={exam}
+                aria-pressed={goal.exam === exam}
                 onClick={() =>
                   choose({
                     exam,
@@ -191,7 +186,7 @@ export default function StartOnboarding() {
         {stage === 'ielts' && (
           <div className="launch-score-options">
             {Array.from({ length: 11 }, (_, i) => 4 + i * 0.5).map((score) => (
-              <button key={score} onClick={() => choose({ ielts: score })}>
+              <button key={score} aria-pressed={score === goal.ielts} onClick={() => choose({ ielts: score })}>
                 {score.toFixed(1)}
               </button>
             ))}
@@ -200,7 +195,7 @@ export default function StartOnboarding() {
         {stage === 'sat' && (
           <div className="launch-score-options">
             {[1000, 1100, 1200, 1300, 1400, 1450, 1500, 1550, 1600].map((score) => (
-              <button key={score} onClick={() => choose({ sat: score })}>
+              <button key={score} aria-pressed={score === goal.sat} onClick={() => choose({ sat: score })}>
                 {score}
               </button>
             ))}
@@ -208,13 +203,8 @@ export default function StartOnboarding() {
         )}
         {stage === 'timeframe' && (
           <div className="launch-score-options launch-time-options">
-            {[
-              ['MONTH', t('Less than a month', 'Bir oydan kam', 'Меньше месяца')],
-              ['QUARTER', t('1–3 months', '1–3 oy', '1–3 месяца')],
-              ['HALF_YEAR', t('3–6 months', '3–6 oy', '3–6 месяцев')],
-              ['UNDECIDED', t('No date yet', 'Hali sana yo‘q', 'Пока нет даты')],
-            ].map(([value, label]) => (
-              <button key={value} onClick={() => choose({ timeframe: value })}>
+            {timeframes.map(([value, label]) => (
+              <button key={value} aria-pressed={value === goal.timeframe} onClick={() => choose({ timeframe: value })}>
                 {label}
               </button>
             ))}
@@ -222,6 +212,11 @@ export default function StartOnboarding() {
         )}
         {stage === 'email' && (
           <>
+            <dl className="study-goal-summary">
+              {goal.ielts !== null && <div><dt>IELTS</dt><dd>{goal.ielts.toFixed(1)}</dd></div>}
+              {goal.sat !== null && <div><dt>Digital SAT</dt><dd>{goal.sat}</dd></div>}
+              <div><dt>{t('Exam date', 'Imtihon muddati', 'До экзамена')}</dt><dd>{timeframes.find(([id]) => id === goal.timeframe)?.[1]}</dd></div>
+            </dl>
             <div className="launch-bonus-notice">
               <Gift size={25} />
               <span>
@@ -257,12 +252,12 @@ export default function StartOnboarding() {
             {error && <p role="alert">{error}</p>}
           </>
         )}
-      </main>
-      <footer>
+      </div>
+      <footer className="access-note">
         <Link to="/login">
           {t('Already have an account? Log in', 'Akkauntingiz bormi? Kirish', 'Уже есть аккаунт? Войти')}
         </Link>
       </footer>
-    </div>
+    </StudioAccess>
   )
 }

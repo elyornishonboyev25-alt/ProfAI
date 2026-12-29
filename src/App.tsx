@@ -7,7 +7,6 @@ import { Navigate, Routes, Route, useLocation, useNavigate } from 'react-router-
 import ClassAssignmentContext from '@/features/learningCenter/ClassAssignmentContext'
 
 import MobileBottomNav from '@/components/layout/MobileBottomNav'
-import LanguageSelector from '@/components/layout/LanguageSelector'
 import BrandPageLoader from '@/components/common/BrandPageLoader'
 import { Sidebar } from '@/components/layout/Sidebar'
 import { AnimatedBackground } from '@/components/AnimatedBackground'
@@ -19,9 +18,9 @@ import { isPublicAccountRoute } from '@/utils/accountAccess'
 import { isRetiredPagePath } from '../shared/retiredPages.mjs'
 import PremiumRoute from '@/components/auth/PremiumRoute'
 import SATBrowserExitGuard from '@/components/sat/SATBrowserExitGuard'
-import SpecialOfferPrompt from '@/features/billing/SpecialOfferPrompt'
 import BillingBoundary from '@/features/billing/BillingBoundary'
 import BillingNotice from '@/features/billing/BillingNotice'
+import '@/styles/launch.css'
 import ExperienceFeedback from '@/features/billing/ExperienceFeedback'
 import NovaReleaseAnnouncement from '@/features/productRelease/NovaReleaseAnnouncement'
 import DecemberPredictionInvitation from '@/features/sat/DecemberPredictionInvitation'
@@ -48,6 +47,7 @@ import '@/styles/responsive-workspace.css'
 const AchievementCelebration = lazy(() => import('@/components/achievements/AchievementCelebration'))
 const TalkOverlay = lazy(() => import('@/components/ai/TalkOverlay'))
 const NovaStudyDock = lazy(() => import('@/components/ai/NovaStudyDock'))
+const PlatformTour = lazy(() => import('@/pages/PlatformTour'))
 const Landing = lazy(() => import('@/pages/Landing'))
 const Dashboard = lazy(() => import('@/pages/Dashboard'))
 const OwnerDashboard = lazy(() => import('@/pages/OwnerDashboard'))
@@ -240,7 +240,7 @@ function App() {
   const isClassWorkspaceMode = /^\/learning-center\/(?!join(?:\/|$))[^/]+(?:\/|$)/.test(pathname)
   const isGuestDiagnostic = pathname === '/diagnostic'
   const isWelcome = pathname.startsWith('/welcome')
-  const isGuestExperience = isGuestLanding || isGuestDiagnostic || ['/about', '/privacy', '/terms'].includes(pathname) || pathname.startsWith('/tools/') || (!user && pathname === '/free-tools') || isWelcome
+  const isGuestExperience = isGuestLanding || isGuestDiagnostic || ['/platform', '/about', '/privacy', '/terms'].includes(pathname) || pathname.startsWith('/tools/') || (!user && pathname === '/free-tools') || isWelcome
   const isVocabularyMode = pathname === '/vocabulary' || pathname.startsWith('/vocabulary/')
   const isLeaderboardMode = pathname === '/leaderboard'
   const isProfileStandalone = pathname === '/profile'
@@ -410,12 +410,10 @@ function App() {
       <XpNotification deferActivityRewards={isTestMode || isExamModeActive} />
       <BillingNotice />
       <ExperienceFeedback />
-      <SpecialOfferPrompt enabled={Boolean(user && accountData.ready && !isTestMode && !isExamModeActive && !isAuthPage && (!isFocusContentMode || isSatLibrary) && (!isWelcome || pathname === '/welcome/free') && !isLearningCenterMode)} />
       <NovaReleaseAnnouncement enabled={accountData.ready && !!user && !isGuestExperience && pathname !== '/premium' && !isTestMode && !isExamModeActive && !isAuthPage && !isLearningCenterMode && pathname !== '/onboarding' && pathname !== '/focus' && !pathname.startsWith('/shared/')} />
       <DecemberPredictionInvitation enabled={accountData.ready && !!user && !isGuestExperience && pathname !== '/premium' && !isTestMode && !isExamModeActive && !isAuthPage && !isLearningCenterMode && pathname !== '/onboarding' && pathname !== '/focus' && !pathname.startsWith('/shared/')} />
       <CompanionPrompts enabled={!!user && !isGuestExperience && pathname !== '/premium' && !isAuthPage && !isTestMode && !isExamModeActive && !isLearningCenterMode && pathname !== '/onboarding' && pathname !== '/focus' && !pathname.startsWith('/shared/')} />
       <ClassAssignmentContext />
-      {isAuthPage && <div className="liquid-auth-language glass-control"><LanguageSelector /></div>}
       <DeferredRegisterModal />
       <DeferredAchievementCelebration />
       {!isAuthPage && !isGuestExperience && !isLearningCenterMode ? <DeferredTalkOverlay /> : null}
@@ -448,6 +446,7 @@ function App() {
                       <Route path="/journey-plan" element={<Navigate to="/dashboard" replace />} />
                       <Route path="/owner" element={<ProtectedRoute><OwnerRoute><AnimatedRoute><OwnerDashboard /></AnimatedRoute></OwnerRoute></ProtectedRoute>} />
                       <Route path="/partner" element={<Navigate to="/premium" replace />} />
+                      <Route path="/platform" element={<AnimatedRoute><PlatformTour /></AnimatedRoute>} />
                       <Route path="/about" element={<AnimatedRoute><Landing /></AnimatedRoute>} />
                       <Route path="/free-tools" element={<AnimatedRoute><FreeToolsPage /></AnimatedRoute>} />
                       <Route path="/tools/ielts-band" element={<IeltsBandCalculator />} />

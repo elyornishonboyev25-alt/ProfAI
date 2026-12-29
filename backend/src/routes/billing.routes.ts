@@ -7,7 +7,7 @@ import { requireOwner } from '../middleware/owner.js'
 import { asyncHandler } from '../utils/asyncHandler.js'
 import { isPremiumUser } from '../utils/premium.js'
 import { extendPremiumExpiry, type PaidPlan } from '../utils/premiumPlans.js'
-import { BILLING_PRODUCTS, GROUP_MIN_SIZE, GROUP_LIFETIME_UZS, PLAN_MONTHLY_USD, PLAN_QUOTAS, billingProduct, extendBillingExpiry, tierOfAudience } from '../utils/billingCatalog.js'
+import { BILLING_PRODUCTS, OWNER_GRANT_PLANS, GROUP_MIN_SIZE, GROUP_LIFETIME_UZS, PLAN_MONTHLY_USD, PLAN_QUOTAS, billingProduct, extendBillingExpiry, tierOfAudience } from '../utils/billingCatalog.js'
 import { describeAccess } from '../utils/accessEntitlement.js'
 import { ownerPremiumSelect, ownerPremiumSummary, recordPremiumEvent } from '../services/premiumHistory.service.js'
 import { accessStatus, unlockResource, accountOverview, usageSnapshot, lockBilling, fulfillPayment, BillingError } from '../services/billing.service.js'
@@ -17,20 +17,13 @@ import { voiceUsageSnapshot } from '../services/voiceAllowance.service.js'
 import { createPaymentQuote, verifyPaymentQuote } from '../services/billingQuote.service.js'
 import { createOwnerPromo, deleteOwnerPromo, ownerPromoKey } from '../services/ownerPromo.service.js'
 import { cancelExpiredUserClickPayments } from '../services/paymentExpiry.service.js'
-import { activeSpecialOffer, claimSpecialOffer, specialOfferStatus, specialOfferQuote } from '../services/specialOffer.service.js'
+import { welcomeQuote } from '../services/specialOffer.service.js'
 import welcomeRoutes from './welcome.routes.js'
 
 const router = Router()
 router.use('/welcome', welcomeRoutes)
-// Renew historical owner grants without making retired plans purchasable.
-function ownerGrantProduct(code: string) {
-  const current = billingProduct(code)
-  if (current) return current
-  const legacy = /^PRO_(1|3|12)$/.exec(code)
-  return legacy ? { code, audience: 'PRO' as const, months: Number(legacy[1]) } : undefined
-}
 const grantSchema = z.object({
-  plan: z.string().refine(value => ['MONTHLY', 'QUARTERLY', 'YEARLY', 'UNLIMITED'].includes(value) || Boolean(ownerGrantProduct(value))),
+  plan: z.string().refine(value => ['MONTHLY', 'QUARTERLY', 'YEARLY', 'UNLIMITED'].includes(value) || OWNER_GRANT_PLANS.some(plan => plan.code === value)),
   source: z.enum(['OWNER', 'PAYMENT']).default('OWNER'),
   amountUzs: z.number().int().positive().max(20_000_000).optional(),
 }).refine(value => value.source !== 'PAYMENT' || value.amountUzs !== undefined)
@@ -48,10 +41,10 @@ router.get('/discount', requireAuth, asyncHandler(async (req, res) => {
 
 router.get('/special-offer', requireAuth, asyncHandler(async (req, res) => {
   res.setHeader('Cache-Control', 'no-store')
-  return res.json(await specialOfferStatus(prisma, req.user!.id))
+  return res.json({ active: false, eligible: false, orderId: null })
 }))
 router.post('/special-offer/claim', requireAuth, asyncHandler(async (req, res) => {
-  return res.json(await claimSpecialOffer(req.user!.id))
+  throw new BillingError('OFFER_UNAVAILABLE', 'This promotion has ended.', 410)
 }))
 
 router.get('/quote', requireAuth, asyncHandler(async (req, res) => {
@@ -59,7 +52,7 @@ router.get('/quote', requireAuth, asyncHandler(async (req, res) => {
   const payload = z.object({ product: z.string().max(50), currency: z.literal('UZS').default('UZS') }).parse(req.query)
   const product = billingProduct(payload.product)
   if (!product) throw new BillingError('INVALID_PLAN', 'Choose a valid plan.', 400)
-  const offer = specialOfferQuote(product, await activeSpecialOffer(prisma, req.user!.id))
+  const offer = await welcomeQuote(prisma, req.user!.id, product)
   return res.json({ ...createPaymentQuote(product, { rate: 0, date: '' }, Date.now(), {
     currency: 'UZS', userId: req.user!.id, promoCode: offer.promoCode, amountUzs: offer.amountUzs,
   }), discountPercent: offer.discountPercent, listAmountUzs: product.listAmountUzs })
@@ -71,7 +64,7 @@ router.get('/account', requireAuth, asyncHandler(async (req, res) => {
   const [wallet, orders, welcome] = await Promise.all([accountOverview(req.user!.id).then(async overview => ({ ...overview, usage: await usageSnapshot(req.user!.id, overview.tier) })), prisma.paymentRequest.findMany({
     where: { userId: req.user!.id }, orderBy: { createdAt: 'desc' }, take: 20,
     select: { id: true, plan: true, currency: true, amountMinor: true, status: true, method: true, checkoutUrl: true, createdAt: true } }), prisma.welcomeExperience.findUnique({where:{userId:req.user!.id},select:{freeResource:true,freeCompletedAt:true}})])
-  return res.json({ ...wallet, orders, welcome, specialOffer: { active: await activeSpecialOffer(prisma, req.user!.id) }, voiceUsage: await voiceUsageSnapshot(req.user!.id) })
+  return res.json({ ...wallet, orders, welcome, specialOffer: { active: false }, voiceUsage: await voiceUsageSnapshot(req.user!.id) })
 }))
 const accessSchema = z.object({ feature: z.enum(['test', 'mock', 'shadowing', 'podcast']), resource: z.string().max(180) })
 async function validateLesson(feature: string, resource: string) {
@@ -103,7 +96,7 @@ router.post('/checkout', requireAuth, asyncHandler(async (req, res) => {
     await cancelExpiredUserClickPayments(req.user!.id, new Date(), tx)
     const existing = await tx.paymentRequest.findFirst({ where: { userId: req.user!.id, status: { in: ['PENDING', 'SUBMITTED', 'PROCESSING'] } } })
     if (existing) throw new BillingError('REQUEST_OPEN', 'Finish or cancel your existing order first.', 409)
-    const { amountUzs, promoCode, discountPercent } = specialOfferQuote(product, await activeSpecialOffer(tx, req.user!.id))
+    const { amountUzs, promoCode, discountPercent } = await welcomeQuote(tx, req.user!.id, product)
     verifyPaymentQuote(payload.quote, product, Date.now(), { currency: 'UZS', userId: req.user!.id, promoCode, amountUzs })
     const order = await tx.paymentRequest.create({ data: { userId: req.user!.id, plan: product.code, audience: product.audience, months: product.months,
       currency: 'UZS', amountUzs, discountPercent, reference: promoCode || null, amountMinor: amountUzs * 100, method: 'CLICK' } })
@@ -210,7 +203,8 @@ router.put('/owner/users/:id/grant', requireAuth, requireOwner, asyncHandler(asy
   const user = await prisma.user.findUnique({ where: { id: req.params.id }, select: { id: true } })
   if (!user) return res.status(404).json({ message: 'User not found.' })
   const aliases: Record<string, string> = { MONTHLY: 'PRO_1', QUARTERLY: 'PRO_3', YEARLY: 'PRO_12' }
-  const product = ownerGrantProduct(aliases[parsed.data.plan] ?? parsed.data.plan)
+  const code = aliases[parsed.data.plan] ?? parsed.data.plan
+  const product = OWNER_GRANT_PLANS.find(plan => plan.code === code)
   if (product) {
     await prisma.$transaction(async tx => {
       await lockBilling(tx, user.id)

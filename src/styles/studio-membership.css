@@ -1,0 +1,32 @@
+.launch-membership.launch-page {
+  background: radial-gradient(ellipse at 78% 2%, #ffead5 0, transparent 38rem), #fbfaf7;
+  color: #192739;
+}
+.launch-membership .launch-membership-header {
+  background: #fffaf2ee;
+  border-bottom: 1px solid #e6d8cb;
+}
+.launch-membership .launch-section-head h2 {
+  font: 500 clamp(38px,5vw,72px)/1.05 Georgia, serif;
+  letter-spacing: -.055em;
+}
+.launch-membership .launch-price-card {
+  background: #fffefa;
+  border-color: #ded8cf;
+  box-shadow: 0 12px 30px -20px #5b371d55;
+}
+.launch-membership .launch-price-card.recommended {
+  background: linear-gradient(150deg,#ffe6c9,#fffbf4 65%);
+  border-color: #bf643b;
+}
+.launch-membership .launch-price-card.selected { outline-color: #ae522a; }
+.launch-membership .launch-recommend,
+.launch-membership .launch-primary { background: #963e1d; color: white; }
+.launch-membership .launch-group-card { background: linear-gradient(155deg,#e4efe9,#fffefa 70%); }
+.launch-membership .launch-group-card .launch-primary { background: #234c42; }
+.launch-membership .launch-offer {
+  background: #fff4e4;
+  border-color: #e2c9aa;
+  color: #713a1d;
+}
+.launch-membership .launch-checkout { border-color: #d9cdc1; background: #fffdf8; }

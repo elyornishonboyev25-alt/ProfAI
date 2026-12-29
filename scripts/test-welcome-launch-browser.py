@@ -35,7 +35,7 @@ def mocked(route):
     route.fulfill(status=200,content_type='application/json',body=json.dumps(payload))
 
 with sync_playwright() as p:
-    browser=p.chromium.launch(channel='msedge',headless=True)
+    browser=p.chromium.launch(executable_path=os.environ.get('CHROME_BIN'),headless=True)
     context=browser.new_context(viewport={'width':1280,'height':800},reduced_motion='reduce')
     context.route('**/api/**',mocked)
     context.route('https://www.googletagmanager.com/**',lambda r:r.abort())
@@ -58,12 +58,12 @@ with sync_playwright() as p:
         page.reload(wait_until='domcontentloaded');page.locator('.launch-countdown').wait_for(timeout=120000)
         assert state['bonusClaimedAt']==original_claim
         page.screenshot(path=str(OUT/'plans-desktop.png'))
-        # After ten minutes every new cycle has an eight-minute duration.
-        state['bonusClaimedAt']=(datetime.now(timezone.utc)-timedelta(seconds=600+480+3)).isoformat()
+        state['bonusClaimedAt']=(datetime.now(timezone.utc)-timedelta(minutes=11)).isoformat()
         page.reload(wait_until='domcontentloaded')
-        page.locator('.launch-countdown').wait_for(timeout=120000)
-        minutes,seconds=map(int,page.locator('.launch-countdown').inner_text().split(':'))
-        assert 450 <= minutes*60+seconds <= 477, (minutes,seconds)
+        page.locator('.launch-price-grid').wait_for(timeout=120000)
+        assert page.locator('.launch-countdown').count()==0
+        for amount in ['210 000','360 000','960 000']:
+            assert amount in page.locator('.launch-price-grid').inner_text()
         page.set_viewport_size({'width':390,'height':844})
         page.screenshot(path=str(OUT/'plans-mobile.png'))
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1')

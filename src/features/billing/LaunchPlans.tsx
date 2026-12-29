@@ -10,12 +10,12 @@ export default function LaunchPlans({
   selected,
   onChoose,
   disabled = false,
-  specialOffer = false,
+  welcomeOffer = true,
 }: {
   selected?: string
   onChoose: (product: BillingProduct) => void
   disabled?: boolean
-  specialOffer?: boolean
+  welcomeOffer?: boolean
 }) {
   const t = useBillingText()
   const benefits = [
@@ -27,7 +27,7 @@ export default function LaunchPlans({
     <div className="launch-price-grid">
       {BILLING_PRODUCTS.map((product) => {
         const recommended = product.months === 3
-        const price = membershipPrice(product, specialOffer)
+        const price = membershipPrice(product, welcomeOffer)
         return (
           <article
             key={product.code}
@@ -42,13 +42,13 @@ export default function LaunchPlans({
             <h3>
               {product.months} {t(product.months === 1 ? 'month' : 'months', 'oy', 'мес.')}
             </h3>
-            <div className="launch-price-discount">
-              <s>{money(specialOffer ? product.amountUzs! : product.listAmountUzs!)} UZS</s>
-              <span>{specialOffer ? t('Extra −20%', 'Qo‘shimcha −20%', 'Доп. −20%') : '−50%'}</span>
-            </div>
+            {welcomeOffer && <div className="launch-price-discount">
+              <s>{money(product.listAmountUzs!)} UZS</s>
+              <span>−50%</span>
+            </div>}
             <div className="launch-price-big">
               {product.months === 12 ? '≈ ' : ''}
-              {money(specialOffer ? Math.round(product.dailyUzs! * 0.8) : product.dailyUzs!)}
+              {money(product.dailyUzs! * (welcomeOffer ? 1 : 2))}
               <small> {t('UZS/day', 'so‘m/kun', 'сум/день')}</small>
             </div>
             <p className="launch-price-total">
@@ -65,6 +65,7 @@ export default function LaunchPlans({
             <button
               type="button"
               className={recommended || selected === product.code ? 'launch-primary' : 'launch-secondary'}
+              aria-pressed={selected ? selected === product.code : undefined}
               disabled={disabled}
               onClick={() => onChoose(product)}
             >
@@ -84,9 +85,9 @@ export default function LaunchPlans({
         </div>
         <p className="launch-price-total">
           {t(
-            'One payment · at least 10 learners',
-            'Bir martalik · kamida 10 o‘quvchi',
-            'Один платёж · от 10 человек'
+            'One organizer pays for 10 or more learners',
+            'Kamida 10 o‘quvchi uchun tashkilotchi bir marta to‘laydi',
+            'Организатор платит один раз за всю группу от 10 человек'
           )}
         </p>
         <ul>

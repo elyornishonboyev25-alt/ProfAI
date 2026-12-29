@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { BadgeCheck, Gift, CreditCard, Ticket, ShieldCheck } from 'lucide-react'
-import { BILLING_PRODUCTS } from '@/features/billing/catalog'
+import { OWNER_GRANT_PLANS } from '@/features/billing/catalog'
 import { ownerText, type OwnerLanguage } from '@/i18n/owner'
 
 type PremiumEvent = {
@@ -97,7 +97,7 @@ export default function OwnerPremiumUser({ person, language, busy, onGrant, onRe
     {history.length > 1 && <details className="owner-premium-history"><summary>{t('Earlier Premium history')} ({history.length - 1})</summary>{history.slice(1).map(event => <HistoryEntry key={event.id} event={event} language={language} date={date} />)}</details>}
     <form className="owner-premium-actions" onSubmit={event => { event.preventDefault(); onGrant(person, { plan, source, ...(source === 'PAYMENT' ? { amountUzs: money } : {}) }) }}>
       <label><span>{t('Premium duration')}</span><select disabled={busy} aria-label={t('Premium duration for {email}', { email: person.email })} value={plan} onChange={event => setPlan(event.target.value)}>
-        {BILLING_PRODUCTS.map(product => <option key={product.code} value={product.code}>{premiumPlanLabel(product.code, language, product.months)}</option>)}
+        {OWNER_GRANT_PLANS.map(product => <option key={product.code} value={product.code}>{premiumPlanLabel(product.code, language, product.months)}</option>)}
         <option value="UNLIMITED">{premiumPlanLabel('UNLIMITED', language)}</option>
       </select></label>
       <label><span>{t('Grant type')}</span><select disabled={busy} aria-label={t('Grant type for {email}', { email: person.email })} value={source} onChange={event => setSource(event.target.value as 'OWNER' | 'PAYMENT')}><option value="OWNER">{t('Admin gift')}</option><option value="PAYMENT">{t('Manual payment')}</option></select></label>

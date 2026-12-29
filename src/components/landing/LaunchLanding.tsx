@@ -1,28 +1,26 @@
+import ScoreHero from './ScoreHero'
 import { useEffect } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import {
   ArrowRight,
   ArrowUpRight,
-  BookOpen,
-  Check,
   ChevronDown,
   CircleHelp,
-  Sparkles,
-  Target,
 } from 'lucide-react'
 import Testimonials from './Testimonials'
 import { LaunchHeader, LaunchFooter } from './LaunchNavigation'
 import LaunchPreview from './LaunchPreview'
 import FreeToolsGrid from '@/components/tools/FreeToolsGrid'
-import LaunchStats from './LaunchStats'
+import StudyAtlas from './StudyAtlas'
 import LaunchPlans from '@/features/billing/LaunchPlans'
 import { useBillingText } from '@/features/billing/copy'
 import '@/styles/launch.css'
 import '@/styles/landing-arena.css'
+import './score-hero.css'
 const faq = [
   [
-    'How close are the tests to the real exam?',
-    'IvyGoo provides timed IELTS and Digital SAT practice in exam-specific formats. Practice results help you prepare and are not official exam scores.',
+    'I lost the Click confirmation. Should I pay again?',
+    'Open Plans and refresh your existing order first. If Click charged your card and access is still pending, contact support with the order ID.',
   ],
   [
     'How does Writing and Speaking feedback work?',
@@ -55,8 +53,8 @@ const faq = [
 ]
 const faqUz = [
   [
-    'Testlar haqiqiy imtihonga qanchalik yaqin?',
-    'IvyGoo IELTS va Digital SAT formatida vaqtli mashqlar beradi. Natijalar tayyorgarlikdagi darajangizni baholash uchun xizmat qiladi.',
+    'Click pulni yechdi, Premium ochilmadi. Nima qilaman?',
+    'Tariflar bo‘limida buyurtma holatini yangilang. Pul yechilgan bo‘lsa va buyurtma kutilayotgan bo‘lsa, yordam xizmatiga buyurtma raqamini yuboring.',
   ],
   [
     'Writing va Speaking javoblari qanday baholanadi?',
@@ -89,8 +87,8 @@ const faqUz = [
 ]
 const faqRu = [
   [
-    'Насколько тесты близки к реальному экзамену?',
-    'В IvyGoo есть задания IELTS и Digital SAT с таймером и форматом соответствующего экзамена. Результаты помогают оценить подготовку.',
+    'Click списал деньги, но Premium ещё не открыт. Что делать?',
+    'Обновите статус заказа в разделе тарифов. Если деньги списаны, а заказ ожидает подтверждения, отправьте номер заказа в поддержку.',
   ],
   [
     'Как оцениваются Writing и Speaking?',
@@ -128,129 +126,31 @@ export default function LaunchLanding() {
   useEffect(() => {
     if (hash)
       requestAnimationFrame(() =>
-        document.getElementById(hash.slice(1))?.scrollIntoView({ behavior: 'smooth' })
+        document.getElementById(hash.slice(1))?.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })
       )
   }, [hash])
+  useEffect(() => {
+    if (CSS.supports('animation-timeline: view()') || !('IntersectionObserver' in window)
+      || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const observer = new IntersectionObserver(entries => {
+      for (const { target, isIntersecting } of entries) {
+        if (!isIntersecting) continue
+        target.classList.add('studio-entering')
+        observer.unobserve(target)
+      }
+    })
+    document.querySelectorAll('.ivy-landing .launch-browser, .ivy-landing .launch-price-card, .ivy-landing .launch-faq details')
+      .forEach(element => observer.observe(element))
+    return () => observer.disconnect()
+  }, [])
   return (
-    <div className="launch-page">
+    <div className="launch-page ivy-landing">
       <LaunchHeader />
       <main>
-        <section className="launch-hero" id="top">
-          <div className="launch-hero-scores">
-            <div>
-              <span>IELTS</span>
-              <strong>9.0</strong>
-              <small>out of 9.0</small>
-            </div>
-            <div className="launch-hero-divider" />
-            <div>
-              <span>Digital SAT</span>
-              <strong>1600</strong>
-              <small>out of 1600</small>
-            </div>
-          </div>
-          <h1>
-            {t(
-              'Your dream score starts here.',
-              'Orzu qilgan balingiz sari birinchi qadam.',
-              'Ваш желаемый балл начинается здесь.'
-            )}
-          </h1>
-          <p>
-            {t(
-              'Prepare for IELTS and Digital SAT with realistic mock exams, AI feedback and a personalized study plan.',
-              'IELTS va Digital SAT uchun haqiqiy formatdagi testlar, AI tahlil va shaxsiy tayyorgarlik rejasi.',
-              'Подготовьтесь к IELTS и Digital SAT с пробными экзаменами, ИИ-разборами и личным планом.'
-            )}
-          </p>
-          <div className="launch-hero-actions">
-            <Link to="/register" className="launch-primary">
-              {t('Start preparation', 'Tayyorgarlikni boshlash', 'Начать подготовку')}
-              <ArrowRight size={19} />
-            </Link>
-            <a href="#platform" className="launch-secondary">
-              {t('Explore the platform', 'Platformani ko‘rish', 'Смотреть платформу')}
-            </a>
-          </div>
-          <div className="launch-trust">
-            <span>
-              <Check size={16} /> IELTS Academic & General
-            </span>
-            <span>
-              <Check size={16} /> Digital SAT
-            </span>
-            <span>
-              <Check size={16} />
-              {t('One free test', 'Bitta bepul test', 'Один бесплатный тест')}
-            </span>
-          </div>
-        </section>
+        <ScoreHero />
+        <StudyAtlas />
         <LaunchPreview />
         <div className="launch-section"><FreeToolsGrid /></div>
-        <section id="about" className="launch-section launch-about">
-          <div className="launch-section-head">
-            <h2>
-              {t(
-                'A complete workspace for your next score.',
-                'Keyingi balingiz uchun mukammal platforma.',
-                'Всё для вашего следующего результата.'
-              )}
-            </h2>
-            <p>
-              {t(
-                'Practice, identify your mistakes and keep moving toward your goal.',
-                'Mashq qiling, xatolaringizni tahlil qiling va maqsadingizga yaqinlashing.',
-                'Тренируйтесь, разбирайте ошибки и двигайтесь к цели.'
-              )}
-            </p>
-          </div>
-          <LaunchStats />
-          <div className="launch-feature-grid">
-            {[
-              {
-                icon: BookOpen,
-                title: 'IELTS',
-                body: 'Listening, Reading, Writing, Speaking and full mock exams.',
-                path: '/ielts',
-                img: '/assets/landing/mock.webp',
-              },
-              {
-                icon: Target,
-                title: 'Digital SAT',
-                body: 'Adaptive full mocks, Math, Reading & Writing and question bank.',
-                path: '/sat',
-                img: '/assets/landing/sat-run.webp',
-              },
-              {
-                icon: Sparkles,
-                title: 'Nova AI',
-                body: 'Personal feedback, speaking practice and study guidance.',
-                path: '/ai-tutor',
-                img: '/assets/landing/aitutor.webp',
-              },
-            ].map(({ icon: Icon, title, body, path, img }) => (
-              <Link key={title} to={path} className="launch-feature">
-                <div>
-                  <Icon size={23} />
-                  <h3>{title}</h3>
-                  <p>{body}</p>
-                  <span>
-                    Explore <ArrowRight size={16} />
-                  </span>
-                </div>
-                <img src={img} alt={title + ' platform interface'} loading="lazy" decoding="async" />
-              </Link>
-            ))}
-          </div>
-          <div className="launch-device-note">
-            <Check size={18} />
-            {t(
-              'One account, up to three linked devices. One active device at a time.',
-              'Bitta akkaunt, uchtagacha qurilma. Bir vaqtning o‘zida bitta faol qurilma.',
-              'Один аккаунт, до трёх устройств. Одно активное устройство одновременно.'
-            )}
-          </div>
-        </section>
         <section id="voices" className="launch-section">
           <Testimonials />
         </section>
@@ -265,13 +165,13 @@ export default function LaunchLanding() {
             </h2>
             <p>
               {t(
-                'One Premium membership. Every preparation tool.',
-                'Bitta Premium. Barcha tayyorgarlik vositalari.',
-                'Один Premium. Все инструменты подготовки.'
+                'Welcome prices apply for 10 minutes after you claim your bonus.',
+                'Bonus olingach, individual chegirmali narxlar 10 daqiqa amal qiladi.',
+                'Цены со скидкой действуют 10 минут после получения бонуса.'
               )}
             </p>
           </div>
-          <LaunchPlans onChoose={(product) => navigate(`/premium?plan=${product.code}`)} />
+          <LaunchPlans onChoose={(product) => navigate('/register', { state: { from: { pathname: '/premium', search: `?plan=${product.code}` } } })} />
         </section>
         <section id="faq" className="launch-section launch-faq">
           <div>

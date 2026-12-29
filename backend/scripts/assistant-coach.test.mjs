@@ -1,3 +1,4 @@
+import { voiceUsageFixture } from './helpers/voiceUsage.mjs'
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import express from 'express'
@@ -43,7 +44,7 @@ prisma.$transaction = async (operation) => operation({
   premiumGrant: { findUnique: async () => null },
   billingSubscription: { findMany: async () => [] },
   voiceAllowanceSession: prisma.voiceAllowanceSession,
-  featureUsage: { findUnique: async () => null },
+  featureUsage: voiceUsageFixture(),
 })
 installSessionFixtures(prisma)
 prisma.user.findUnique = async ({ where }) => ({ id: where.id, role: 'USER' })

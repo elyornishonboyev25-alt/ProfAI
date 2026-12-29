@@ -1,0 +1,122 @@
+/* Non-exam routes share these materials, including lazy-loaded workspaces. */
+.app-shell[data-warm-workspace='true'],
+body:has(.app-shell[data-warm-workspace='true']) {
+  --ivy-background-light: #fff3e5;
+  --ivy-background-medium: #ffe4c9;
+  --ivy-background-deep: #f6cda8;
+  --ivy-navy-950: #39251b;
+  --ivy-navy-900: #522e1e;
+  --ivy-navy-850: #683b27;
+  --ivy-navy-800: #78432b;
+  --ivy-navy-700: #914a2b;
+  --ivy-navy-600: #a65c36;
+  --ivy-navy-500: #b87950;
+  --ivy-text-primary: #352a24;
+  --ivy-text-secondary: #685044;
+  --ivy-text-muted: #796356;
+  --ivy-info: #965330;
+  --ivy-line: #b78a6340;
+  --ivy-input-line: #b58158;
+  --ivy-glass-light: #fff7eecf;
+  --ivy-glass-medium: #fff0dfb0;
+  --ivy-glass-subtle: #ffe8d066;
+  --ivy-glass-border: #fffbf3d9;
+  --ivy-canvas: radial-gradient(ellipse at 15% 0%, #fff1dd, transparent 60%), linear-gradient(140deg,#ffe4cb,#ffdbb9);
+  --ivy-frost: linear-gradient(145deg,#fff9efd9,#ffe9d0b8);
+  --ivy-elevated: linear-gradient(155deg,#fffcf7,#fff0df);
+  --ivy-control: linear-gradient(145deg,#fffaf2,#ffe9d0);
+  --ivy-navy-material: linear-gradient(145deg,#b77247,#914a2b 60%,#6b3622);
+  --ivy-navy-panel: linear-gradient(145deg,#ae704c,#7c472f 65%,#583526);
+  --ivy-study-action: var(--ivy-navy-material);
+  --ivy-progress: linear-gradient(90deg,#8c4629,#ca8b5b,#edbd8d);
+  --ivy-shadow: inset 0 1px 1px #fff9ef,0 10px 30px #87512e12;
+  --ivy-shadow-hover: inset 0 1px 1px #fff,0 12px 32px #87512e24;
+  --ivy-shadow-elevated: inset 0 1px 2px #fff9ed,0 15px 45px #87512e20;
+  --ivy-shadow-navy: inset 0 1px 2px #fff4df55,0 8px 24px #75422628;
+  --liquid-ink: #352a24;
+  --liquid-muted: #796356;
+  --liquid-line: #b78a6333;
+  --liquid-control: var(--ivy-control);
+  --liquid-shadow: var(--ivy-shadow);
+  --workspace-canvas: var(--ivy-canvas);
+  --arena-glass-strong: #fff6e9ed;
+  color: var(--ivy-text-primary);
+}
+.app-shell[data-warm-workspace='true'] .ivy-landing .launch-primary,
+.app-shell[data-warm-workspace='true'] .launch-membership .launch-primary,
+.app-shell[data-warm-workspace='true'] .studio-access .launch-primary {
+  background: #914a2b;
+  color: #fffaf2;
+  border-color: #914a2b;
+}
+.app-shell[data-warm-workspace='true'] .ivy-landing .launch-secondary,
+.app-shell[data-warm-workspace='true'] .launch-membership .launch-secondary {
+  background: #fff3e4;
+  border-color: #b4835d55;
+  color: #78432b;
+}
+.app-shell[data-warm-workspace='true'] .scene-math {
+  background-color: #efdbbd;
+  background-image: linear-gradient(#a5784220 1px,transparent 1px),linear-gradient(90deg,#a5784220 1px,transparent 1px);
+}
+.app-shell[data-warm-workspace='true'] .scene-math .plot-curve {
+  stroke: #a45d32;
+}
+.app-shell[data-warm-workspace='true'] .scene-math .plot-axis {
+  stroke: #af875f;
+}
+.app-shell[data-warm-workspace='true'] .studio-goal button[aria-pressed='true'],
+.app-shell[data-warm-workspace='true'] .studio-goal button.active,
+.app-shell[data-warm-workspace='true'] .launch-demo-sidebar button.active {
+  background: #914a2b;
+  color: #fffaf2;
+}
+.app-shell[data-warm-workspace='true'] .studio-access .launch-exam-choices button:nth-child(2)>svg:first-child {
+  background: #f5d6af;
+  color: #92502e;
+}
+.app-shell[data-warm-workspace='true'] .launch-demo-banner,
+.app-shell[data-warm-workspace='true'] .launch-ai-orb {
+  background: var(--ivy-navy-panel);
+}
+.app-shell[data-warm-workspace='true'] .launch-preview-tabs [aria-selected='true'] {
+  background: #f3cfa9;
+  border-color: #b6794e;
+  color: #663922;
+}
+html body .app-shell.app-shell[data-warm-workspace='true'] :is(.dashboard-avatar-ring,.dashboard-loader-avatar) {
+  background: linear-gradient(145deg,#edbd8d,#995b37);
+}
+html body .app-shell.app-shell[data-warm-workspace='true'] .workspace-background .ambient-sphere {
+  background: radial-gradient(ellipse,#f2c39860,transparent 70%);
+}
+html body .app-shell.app-shell[data-warm-workspace='true'] .liquid-account {
+  background: var(--ivy-elevated);
+}
+body:has(.app-shell[data-warm-workspace='true']) .language-menu {
+  background: #fff4e5;
+  color: #633c28;
+  border-color: #d7ae87;
+}
+body:has(.app-shell[data-warm-workspace='true']) .language-menu>button[aria-checked='true'] {
+  background: #914a2b;
+  color: #fffaf2;
+}
+@media (max-width: 600px) {
+  .app-shell[data-warm-workspace='true'] .access-panel {
+    padding: 24px 18px;
+    border-radius: 24px;
+  }
+  .app-shell[data-warm-workspace='true'] .access-header {
+    gap: 14px;
+  }
+}
+.app-shell[data-warm-workspace='true'] .studio-hero .studio-scene>img {
+  object-fit: contain;
+}
+.app-shell[data-warm-workspace='true'] .scene-math .math-plot circle {
+  fill: #a45d32;
+}
+.app-shell[data-warm-workspace='true'] :is(.sticker-star,.sticker-pencil) {
+  filter: hue-rotate(155deg);
+}

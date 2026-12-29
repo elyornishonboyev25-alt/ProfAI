@@ -25,7 +25,7 @@ export default function ScoreHero() {
       </div>
     </div>
     <div className="studio-scene">
-      <motion.div style={{y: reduce ? 0 : drift}}><img src="/assets/landing/ivy-study-bird.webp" alt="" width="1000" height="1000" fetchPriority="high" /></motion.div>
+      <motion.div style={{y: reduce ? 0 : drift}}><img src="/assets/landing/studio-welcome-bird.webp" alt="" width="1000" height="1000" fetchPriority="high" /></motion.div>
       <div className="studio-schools" aria-hidden="true"><motion.span style={{y: reduce ? 0 : counterDrift, rotate:-9}}>Oxford</motion.span><motion.span style={{y: reduce ? 0 : drift, rotate:8}}>Stanford</motion.span></div>
       <div className="studio-goal">
         <div className="score-target" aria-live="polite"><small>{t('Your target', 'Maqsadingiz', 'Ваша цель')}</small><strong>{exam === 'IELTS' ? '9.0' : '1600'}</strong></div>

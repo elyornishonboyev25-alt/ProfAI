@@ -181,7 +181,7 @@ function applyLanguage(language: string) {
 }
 
 const chosen = userLanguage()
-const landingEntry = typeof window !== 'undefined' && ['/', '/about', '/login', '/register', '/welcome/setup', '/welcome'].includes(window.location.pathname.replace(/\/+$/, '') || '/')
+const landingEntry = typeof window !== 'undefined' && ['/', '/platform', '/premium', '/about', '/login', '/register', '/welcome/setup', '/welcome'].includes(window.location.pathname.replace(/\/+$/, '') || '/')
 i18n
   .use(initReactI18next)
   .init({

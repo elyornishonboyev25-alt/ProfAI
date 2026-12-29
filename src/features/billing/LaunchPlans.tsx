@@ -65,6 +65,7 @@ export default function LaunchPlans({
             <button
               type="button"
               className={recommended || selected === product.code ? 'launch-primary' : 'launch-secondary'}
+              aria-pressed={selected ? selected === product.code : undefined}
               disabled={disabled}
               onClick={() => onChoose(product)}
             >
@@ -84,9 +85,9 @@ export default function LaunchPlans({
         </div>
         <p className="launch-price-total">
           {t(
-            'One payment · at least 10 learners',
-            'Bir martalik · kamida 10 o‘quvchi',
-            'Один платёж · от 10 человек'
+            'One organizer pays for 10 or more learners',
+            'Kamida 10 o‘quvchi uchun tashkilotchi bir marta to‘laydi',
+            'Организатор платит один раз за всю группу от 10 человек'
           )}
         </p>
         <ul>

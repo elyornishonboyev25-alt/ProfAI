@@ -22,8 +22,8 @@ const tabs = [
   { name: 'Writing feedback', icon: PenLine, key: 'writing' },
   { name: 'Nova AI', icon: Sparkles, key: 'ai' },
 ] as const
-export default function LaunchPreview() {
-  const [tab, setTab] = useState<(typeof tabs)[number]['key']>('writing')
+export default function LaunchPreview({ initialTab = 'writing' }: { initialTab?: (typeof tabs)[number]['key'] }) {
+  const [tab, setTab] = useState<(typeof tabs)[number]['key']>(initialTab)
   const [showRevision, setShowRevision] = useState(false)
   const [aiTopic, setAiTopic] = useState<'ielts' | 'sat'>('ielts')
   const t = useBillingText()
@@ -31,10 +31,10 @@ export default function LaunchPreview() {
     <section id="platform" className="launch-section launch-preview-section">
       <div className="launch-section-head">
         <h2>
-          {t('See what to improve.', 'Nimani yaxshilashni ko‘ring.', 'Узнайте, что улучшить.')}
+          {initialTab === 'dashboard' ? t('Inside IvyGoo', 'IvyGoo ichida', 'Внутри IvyGoo') : t('See what to improve.', 'Nimani yaxshilashni ko‘ring.', 'Узнайте, что улучшить.')}
         </h2>
         <p>
-          {t(
+          {initialTab === 'dashboard' ? t('Explore the dashboard, try an exam and review sample feedback.', 'Kabinet bilan tanishing, imtihon va tahlil namunalarini ko‘ring.', 'Изучите кабинет, экзамены и примеры разбора.') : t(
             'Open a marked phrase to see the suggested revision. Explore how your essay scores for task response, coherence, vocabulary and grammar.',
             'Belgilangan iborani bosib, tuzatish sababini ko‘ring. Essengizning vazifaga javobi, izchilligi, lug‘ati va grammatikasi alohida baholanadi.',
             'Нажмите на выделенную фразу, чтобы увидеть правку. Посмотрите оценки за раскрытие темы, связность, лексику и грамматику.'

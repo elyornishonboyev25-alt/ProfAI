@@ -129,6 +129,20 @@ export default function LaunchLanding() {
         document.getElementById(hash.slice(1))?.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })
       )
   }, [hash])
+  useEffect(() => {
+    if (CSS.supports('animation-timeline: view()') || !('IntersectionObserver' in window)
+      || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const observer = new IntersectionObserver(entries => {
+      for (const { target, isIntersecting } of entries) {
+        if (!isIntersecting) continue
+        target.classList.add('studio-entering')
+        observer.unobserve(target)
+      }
+    })
+    document.querySelectorAll('.ivy-landing .launch-browser, .ivy-landing .launch-price-card, .ivy-landing .launch-faq details')
+      .forEach(element => observer.observe(element))
+    return () => observer.disconnect()
+  }, [])
   return (
     <div className="launch-page ivy-landing">
       <LaunchHeader />

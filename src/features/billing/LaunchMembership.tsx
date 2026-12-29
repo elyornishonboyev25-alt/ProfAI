@@ -10,6 +10,7 @@ import { useBillingText } from './copy'
 import LaunchPlans, { money } from './LaunchPlans'
 import ClickPayment from './ClickPayment'
 import '@/styles/launch.css'
+import '@/styles/studio-membership.css'
 
 export { remainingOfferSeconds } from './catalog'
 const pendingStatuses = ['PENDING', 'PROCESSING', 'SUBMITTED']

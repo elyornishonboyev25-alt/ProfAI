@@ -116,3 +116,16 @@
   .studio-cover { padding:19px 24px; }
   .studio-workspace>div { gap:0; }
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .ivy-landing :is(.launch-browser,.launch-price-card,.launch-faq details) {
+      animation: studio-reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 70%;
+    }
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ivy-landing .studio-entering { animation: studio-reveal .45s ease-out; }
+}

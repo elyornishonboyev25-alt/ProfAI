@@ -120,3 +120,32 @@ body:has(.app-shell[data-warm-workspace='true']) .language-menu>button[aria-chec
 .app-shell[data-warm-workspace='true'] :is(.sticker-star,.sticker-pencil) {
   filter: hue-rotate(155deg);
 }
+body:has(.app-shell[data-warm-workspace='true']) {
+  --ivy-primary-50-rgb: 255 245 233;
+  --ivy-primary-100-rgb: 255 230 204;
+  --ivy-primary-200-rgb: 241 208 172;
+  --ivy-primary-300-rgb: 230 187 148;
+  --ivy-primary-400-rgb: 213 158 116;
+  --ivy-primary-500-rgb: 163 76 38;
+  --ivy-primary-600-rgb: 139 58 28;
+  --ivy-primary-700-rgb: 112 57 30;
+  --ivy-primary-800-rgb: 83 43 26;
+  --ivy-primary-900-rgb: 61 34 23;
+}
+body:has(.app-shell[data-warm-workspace='true']) .companion-dialog {
+  background: #fff4e5;
+  color: #4b3425;
+  border-color: #fffbef;
+}
+body:has(.app-shell[data-warm-workspace='true']) :is(.companion-preview,.companion-chat) {
+  background: linear-gradient(135deg,#ffedda,#f2d0ab);
+  border-color: #fff6e9;
+}
+body:has(.app-shell[data-warm-workspace='true']) :is(.companion-chat-launch,.companion-steps li>span) {
+  background: #fff8ee;
+  border-color: #e1be98;
+}
+body:has(.app-shell[data-warm-workspace='true']) .companion-primary {
+  background: #914a2b;
+  box-shadow: 0 8px 24px #87472d26;
+}

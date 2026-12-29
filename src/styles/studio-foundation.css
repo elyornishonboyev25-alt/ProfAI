@@ -149,3 +149,22 @@ body:has(.app-shell[data-warm-workspace='true']) .companion-primary {
   background: #914a2b;
   box-shadow: 0 8px 24px #87472d26;
 }
+/* Catalogs define their own materials when their route stylesheet arrives. */
+.app-shell[data-warm-workspace='true'] :is(.exam-catalog,.exam-library-page,.exam-library-nav,.mock-ielts-glass,.hard-page:not(.hard-page-active),.sat-bank-page) {
+  --catalog-ink: #352a24;
+  --catalog-muted: #796356;
+  --catalog-line: #bd916940;
+  --catalog-glass: linear-gradient(130deg,#fffaf2eb,#ffe9d1c9);
+  --catalog-panel: linear-gradient(135deg,#fff6e9db,#f9dbb8b0);
+  --catalog-shadow: inset 0 1px 1px #fff9ef,0 12px 30px #87512e1c;
+  --qb-silver: linear-gradient(145deg,#fff8ee,#f4d7b7);
+}
+html body .app-shell.app-shell[data-warm-workspace='true'] :is(.mr-glass,.mr-row,.mr-stats li,.mr-tab,.mlab-card,.glass-surface,.dashboard-focus-strip,.dashboard-learning-card,.dashboard-stat-card,.dashboard-glass-card,.academic-glass-card,.lc-panel,.lc-portal-class-card,.admission-university-card,.account-profile-card,.learning-card,.articles-studio-card,.leaderboard-table-panel,.podcast-episode-card) {
+  background: var(--ivy-frost);
+  border-color: #fff6e9;
+  box-shadow: var(--ivy-shadow);
+}
+html body .app-shell.app-shell[data-warm-workspace='true'] .liquid-mobile-nav {
+  background: #fff1dfed;
+  border-color: #fff8ed;
+}

@@ -1,57 +1,551 @@
-.launch-flow.studio-access { background:#fbfaf7; color:#192739; min-height:100svh; padding:0 max(4vw,16px) 36px; }
-.access-header { display:flex; align-items:center; justify-content:space-between; width:min(1200px,100%); margin:auto auto 0; padding:18px 0; border-bottom:1px solid #28334321; }
-.access-header .brand-logo { display:block; }
-.access-layout { width:min(1100px,100%); margin:auto; display:grid; grid-template-columns:minmax(0,.95fr) minmax(0,1fr); align-items:center; gap:clamp(35px,6vw,92px); padding:clamp(24px,4vw,60px) 0; }
-.access-art { position:relative; isolation:isolate; min-width:0; padding:18px 18px 32px; border-radius:36px; background:radial-gradient(ellipse at 60% 42%,#ffdfb6,#fbefde 64%,#faf6ec); text-align:center; }
-.access-art img { width:100%; height:auto; display:block; mix-blend-mode:multiply; mask-image:radial-gradient(ellipse,#000 48%,transparent 77%); }
-.access-art em { display:block; font:italic clamp(30px,3.7vw,55px)/1.1 Georgia,serif; letter-spacing:-.06em; color:#99431f; }
-.access-art small { display:block; font-weight:700; font-size:.75rem; letter-spacing:.08em; margin-bottom:8px; }
-.access-panel { min-width:0; }
-.access-panel h1 { font-size:clamp(32px,3.7vw,54px); letter-spacing:-.055em; font-weight:680; line-height:1.05; margin:0 0 14px; text-wrap:balance; }
-.access-intro>p,.access-stage>p,.access-bonus>p { line-height:1.6; color:#53606b; margin:0 0 22px; }
-.access-tabs { display:inline-flex; margin:0 0 24px; padding:4px; background:#eeece6; border-radius:30px; }
-.access-tabs a { padding:10px 22px; border-radius:26px; font-weight:650; color:#344350; }
-.access-tabs a.is-active { background:#192739; color:white; }
-.access-steps { display:flex; gap:14px; align-items:center; margin:0 0 20px; }
-.access-steps button { width:44px; height:44px; border:1px solid #d4d0c8; border-radius:50%; display:grid; place-items:center; background:#fff; }
-.access-steps progress { flex:1; height:5px; appearance:none; border:0; border-radius:8px; overflow:hidden; background:#ebe6df; color:#ad5428; }
-.access-steps progress::-webkit-progress-bar {background:#ebe6df}
-.access-steps progress::-webkit-progress-value {background:#ad5428}
-.access-steps progress::-moz-progress-bar {background:#ad5428}
-.access-steps span {font-size:.8rem;font-weight:700;font-variant-numeric:tabular-nums}
-.studio-access .launch-exam-choices button,.studio-access .launch-score-options button { background:#fffefb; box-shadow:none; color:#192739; border:1px solid #d8d4ce; border-radius:16px; }
-.studio-access .launch-exam-choices button { padding:14px 17px; gap:14px; }
-.studio-access .launch-exam-choices button>svg:first-child { box-sizing:content-box;padding:9px; border-radius:13px; color:#88401f;background:#ffdec2; }
-.studio-access .launch-exam-choices button:nth-child(2)>svg:first-child { color:#2e4984;background:#dce7ff; }
-.studio-access .launch-exam-choices button:nth-child(3)>svg:first-child { color:#375644;background:#dae7da; }
-.studio-access .launch-exam-choices strong {font-size:21px}
-.studio-access .launch-score-options button { min-height:54px; font-size:19px; }
-.studio-access .launch-time-options button { font-size:16px; }
-.studio-access .access-panel button[aria-pressed=true],.studio-access .launch-score-options button:hover,.studio-access .launch-exam-choices button:hover {border-color:#a8532d;background:#fff2e3}
-.studio-access .gmail-code-input-wrap {border-radius:15px;background:white;border:1px solid #c8c7c4;}
-.studio-access .gmail-code-input-wrap input {font-size:16px;min-width:0;}
-.studio-access .gmail-code-submit,.studio-access .launch-primary {background:#192739;border-radius:28px;color:white;min-height:48px;}
-.studio-access .launch-bonus-notice,.studio-access .launch-gift-icon {background:#ffead3;color:#813f21;border-color:#edcfb1}
-.studio-access .access-note {display:flex;align-items:center;justify-content:center;gap:7px;text-align:center;color:#4e5963;margin:16px 0 0;padding:0;font-size:.85rem}
-.access-bonus {text-align:center}
-.access-bonus .launch-wheel {border-color:#a8522b;background:conic-gradient(#ffdfb7 0 60deg,#fff3dd 60deg 120deg,#e2eafa 120deg 180deg,#ffdfb7 180deg 240deg,#fff3dd 240deg 300deg,#934220 300deg 360deg);}
-.access-bonus .launch-win-card {background:#fff9ed;border-color:#e4c9a9;box-shadow:none}
-.access-bonus .launch-win-card strong {color:#8b3c1c}
-@media(prefers-reduced-motion:no-preference) {
-  .access-stage,.access-bonus .launch-win-card { animation:access-arrive .25s ease-out; }
-  @keyframes access-arrive {from{opacity:.5;transform:translateY(5px)}to{opacity:1;transform:none}}
+.launch-flow.studio-access {
+  background: #fbfaf7;
+  color: #192739;
+  min-height: 100svh;
+  padding: 0 max(4vw, 16px) 36px;
 }
-@media(max-width:750px) {
-  .access-header {margin:0 auto;padding:12px 0}
-  .access-header .brand-logo {--brand-logo-height:31px!important}
-  .access-layout {grid-template-columns:1fr;width:min(100%,530px);gap:20px;padding:20px 0;margin:0 auto}
-  .access-art {display:flex;align-items:center;gap:4px;padding:0 14px 0 0;border-radius:20px;text-align:left;}
-  .access-art img {width:clamp(78px,22vw,106px);flex:none}
-  .access-art em {font-size:clamp(23px,5.3vw,31px)}
-  .access-art small {font-size:10px;margin-bottom:4px}
-  .access-panel h1 {font-size:clamp(28px,7.4vw,38px)}
-  .access-tabs,.access-steps {margin-bottom:16px}
-  .access-bonus .launch-wheel-wrap {width:min(245px,90%);height:auto;aspect-ratio:1;--wheel-radius:-89px}
-  .studio-access .launch-score-options {gap:8px}
-  .studio-access .launch-score-options button {font-size:16px}
+.access-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: min(1200px, 100%);
+  margin: auto auto 0;
+  padding: 18px 0;
+  border-bottom: 1px solid #28334321;
+}
+.access-header .brand-logo {
+  display: block;
+}
+.access-layout {
+  width: min(1100px, 100%);
+  margin: auto;
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(35px, 6vw, 92px);
+  padding: clamp(24px, 4vw, 60px) 0;
+}
+.access-art {
+  position: relative;
+  isolation: isolate;
+  min-width: 0;
+  padding: 18px 18px 32px;
+  border-radius: 36px;
+  background: radial-gradient(
+    ellipse at 60% 42%,
+    #ffdfb6,
+    #fbefde 64%,
+    #faf6ec
+  );
+  text-align: center;
+}
+.access-art img {
+  width: 100%;
+  height: auto;
+  display: block;
+  mix-blend-mode: multiply;
+  mask-image: radial-gradient(ellipse, #000 48%, transparent 77%);
+}
+.access-art em {
+  display: block;
+  font:
+    italic clamp(30px, 3.7vw, 55px)/1.1 Georgia,
+    serif;
+  letter-spacing: -0.06em;
+  color: #99431f;
+}
+.access-art small {
+  display: block;
+  font-weight: 700;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  margin-bottom: 8px;
+}
+.access-panel {
+  min-width: 0;
+}
+.access-panel h1 {
+  font-size: clamp(32px, 3.7vw, 54px);
+  letter-spacing: -0.055em;
+  font-weight: 680;
+  line-height: 1.05;
+  margin: 0 0 14px;
+  text-wrap: balance;
+}
+.access-intro > p,
+.access-stage > p,
+.access-bonus > p {
+  line-height: 1.6;
+  color: #53606b;
+  margin: 0 0 22px;
+}
+.access-tabs {
+  display: inline-flex;
+  margin: 0 0 24px;
+  padding: 4px;
+  background: #eeece6;
+  border-radius: 30px;
+}
+.access-tabs a {
+  padding: 10px 22px;
+  border-radius: 26px;
+  font-weight: 650;
+  color: #344350;
+}
+.access-tabs a.is-active {
+  background: #192739;
+  color: white;
+}
+.access-steps {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  margin: 0 0 20px;
+}
+.access-steps button {
+  width: 44px;
+  height: 44px;
+  border: 1px solid #d4d0c8;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #fff;
+}
+.access-steps progress {
+  flex: 1;
+  height: 5px;
+  appearance: none;
+  border: 0;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #ebe6df;
+  color: #ad5428;
+}
+.access-steps progress::-webkit-progress-bar {
+  background: #ebe6df;
+}
+.access-steps progress::-webkit-progress-value {
+  background: #ad5428;
+}
+.access-steps progress::-moz-progress-bar {
+  background: #ad5428;
+}
+.access-steps span {
+  font-size: 0.8rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.studio-access .launch-exam-choices button,
+.studio-access .launch-score-options button {
+  background: #fffefb;
+  box-shadow: none;
+  color: #192739;
+  border: 1px solid #d8d4ce;
+  border-radius: 16px;
+}
+.studio-access .launch-exam-choices button {
+  padding: 14px 17px;
+  gap: 14px;
+}
+.studio-access .launch-exam-choices button > svg:first-child {
+  box-sizing: content-box;
+  padding: 9px;
+  border-radius: 13px;
+  color: #88401f;
+  background: #ffdec2;
+}
+.studio-access .launch-exam-choices button:nth-child(2) > svg:first-child {
+  color: #2e4984;
+  background: #dce7ff;
+}
+.studio-access .launch-exam-choices button:nth-child(3) > svg:first-child {
+  color: #375644;
+  background: #dae7da;
+}
+.studio-access .launch-exam-choices strong {
+  font-size: 21px;
+}
+.studio-access .launch-score-options button {
+  min-height: 54px;
+  font-size: 19px;
+}
+.studio-access .launch-time-options button {
+  font-size: 16px;
+}
+.studio-access .access-panel button[aria-pressed="true"],
+.studio-access .launch-score-options button:hover,
+.studio-access .launch-exam-choices button:hover {
+  border-color: #a8532d;
+  background: #fff2e3;
+}
+.studio-access .gmail-code-input-wrap {
+  border-radius: 15px;
+  background: white;
+  border: 1px solid #c8c7c4;
+}
+.studio-access .gmail-code-input-wrap input {
+  font-size: 16px;
+  min-width: 0;
+}
+.studio-access .gmail-code-submit,
+.studio-access .launch-primary {
+  background: #192739;
+  border-radius: 28px;
+  color: white;
+  min-height: 48px;
+}
+.studio-access .launch-bonus-notice,
+.studio-access .launch-gift-icon {
+  background: #ffead3;
+  color: #813f21;
+  border-color: #edcfb1;
+}
+.studio-access .access-note {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  text-align: center;
+  color: #4e5963;
+  margin: 16px 0 0;
+  padding: 0;
+  font-size: 0.85rem;
+}
+.access-bonus {
+  text-align: center;
+}
+.access-bonus .launch-wheel {
+  border-color: #a8522b;
+  background: conic-gradient(
+    #ffdfb7 0 60deg,
+    #fff3dd 60deg 120deg,
+    #e2eafa 120deg 180deg,
+    #ffdfb7 180deg 240deg,
+    #fff3dd 240deg 300deg,
+    #934220 300deg 360deg
+  );
+}
+.access-bonus .launch-win-card {
+  background: #fff9ed;
+  border-color: #e4c9a9;
+  box-shadow: none;
+}
+.access-bonus .launch-win-card strong {
+  color: #8b3c1c;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .access-stage,
+  .access-bonus .launch-win-card {
+    animation: access-arrive 0.25s ease-out;
+  }
+  @keyframes access-arrive {
+    from {
+      opacity: 0.5;
+      transform: translateY(5px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
+@media (max-width: 750px) {
+  .access-header {
+    margin: 0 auto;
+    padding: 12px 0;
+  }
+  .access-header .brand-logo {
+    --brand-logo-height: 31px !important;
+  }
+  .access-layout {
+    grid-template-columns: 1fr;
+    width: min(100%, 530px);
+    gap: 20px;
+    padding: 20px 0;
+    margin: 0 auto;
+  }
+  .access-art {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 0 14px 0 0;
+    border-radius: 20px;
+    text-align: left;
+  }
+  .access-art img {
+    width: clamp(78px, 22vw, 106px);
+    flex: none;
+  }
+  .access-art em {
+    font-size: clamp(23px, 5.3vw, 31px);
+  }
+  .access-art small {
+    font-size: 10px;
+    margin-bottom: 4px;
+  }
+  .access-panel h1 {
+    font-size: clamp(28px, 7.4vw, 38px);
+  }
+  .access-tabs,
+  .access-steps {
+    margin-bottom: 16px;
+  }
+  .access-bonus .launch-wheel-wrap {
+    width: min(245px, 90%);
+    height: auto;
+    aspect-ratio: 1;
+    --wheel-radius: -89px;
+  }
+  .studio-access .launch-score-options {
+    gap: 8px;
+  }
+  .studio-access .launch-score-options button {
+    font-size: 16px;
+  }
+}
+/* Shared access journey */
+.launch-flow.studio-access {
+  background:
+    radial-gradient(ellipse at 10% 5%, #ffebe5, transparent 48%),
+    radial-gradient(ellipse at 95% 20%, #fff3d6, transparent 44%), #faf9f6;
+  color: #24212a;
+}
+.access-layout:has(.access-rail) {
+  width: min(1250px, 100%);
+  grid-template-columns: 240px minmax(0, 1fr);
+  align-items: stretch;
+  gap: clamp(32px, 6vw, 100px);
+  min-height: calc(100svh - 110px);
+}
+.access-rail {
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid #e7ded9;
+  padding: 26px 28px 0 0;
+  min-width: 0;
+}
+.access-rail-label {
+  font-size: 10px;
+  letter-spacing: 0.13em;
+  font-weight: 700;
+  color: #8c7772;
+  margin: 0 0 28px;
+}
+.access-rail ol {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 20px;
+}
+.access-rail li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #77717b;
+  font-size: 14px;
+}
+.access-rail li > span {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  flex: none;
+  background: white;
+  border: 1px solid #e3dcd7;
+  border-radius: 50%;
+  font-weight: 700;
+}
+.access-rail .is-current {
+  color: #d64036;
+}
+.access-rail .is-current > span {
+  color: white;
+  background: #d93b32;
+  border-color: #ef5147;
+}
+.access-rail .is-complete > span {
+  background: #e6f4ed;
+  color: #247859;
+  border-color: #c9e5d7;
+}
+.access-rail-note {
+  margin-top: auto;
+  padding-top: 36px;
+  font-size: 13px;
+  line-height: 1.6;
+  color: #77717b;
+}
+.access-rail-note .product-object {
+  width: 85px;
+}
+.access-panel {
+  align-self: center;
+  width: 100%;
+  max-width: 700px;
+  margin-inline: auto;
+}
+.access-art {
+  background: #f1ebfc;
+}
+.access-art .product-object {
+  width: min(360px, 100%);
+  margin-inline: auto;
+}
+.access-art em {
+  font-family: "Nunito", sans-serif;
+  font-style: normal;
+  font-weight: 900;
+  color: #563588;
+  letter-spacing: -0.04em;
+}
+.access-panel h1 {
+  font-family: "Nunito", sans-serif;
+  font-weight: 900;
+  font-size: clamp(30px, 3.3vw, 48px);
+  letter-spacing: -0.045em;
+  line-height: 1.12;
+}
+.access-welcome {
+  text-align: center;
+}
+.access-welcome > .product-object {
+  width: 210px;
+  margin: 0 auto 18px;
+}
+.access-eyebrow {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: #a14e37;
+  margin: 0 0 18px;
+}
+.access-welcome > p {
+  max-width: 490px;
+  margin: 16px auto 24px;
+}
+.access-welcome > .launch-primary {
+  width: 100%;
+  justify-content: center;
+  margin-top: 30px;
+}
+.access-benefits {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+.access-benefits > span {
+  padding: 8px 11px;
+  border: 1px solid #e9dfd7;
+  border-radius: 9px;
+  background: #ffffffa6;
+  font-size: 12px;
+  color: #65565a;
+}
+.access-steps progress::-webkit-progress-value {
+  background: #d93b32;
+}
+.access-steps progress::-moz-progress-bar {
+  background: #d93b32;
+}
+.studio-access .launch-exam-choices button,
+.studio-access .launch-score-options button {
+  border-color: #e4ded9;
+  background: white;
+  color: #24212a;
+}
+.studio-access .launch-exam-choices button:hover,
+.studio-access .launch-score-options button:hover,
+.studio-access .access-panel button[aria-pressed="true"] {
+  border-color: #ef5147;
+  background: #fff0ed;
+}
+.studio-access .gmail-code-submit,
+.studio-access .launch-primary {
+  background: #d93b32;
+  border-radius: 14px;
+  color: white;
+  min-height: 48px;
+}
+.studio-access .gmail-code-input-wrap:focus-within {
+  border-color: #ef5147;
+  box-shadow: 0 0 0 3px #ef51471a;
+}
+.studio-access .gmail-code-input-wrap input:focus {
+  outline: 0 !important;
+  box-shadow: none !important;
+}
+.access-tabs a.is-active {
+  background: #d93b32;
+}
+.study-goal-summary {
+  background: #fff1e5;
+  border: 1px solid #f2ddca;
+  border-radius: 16px;
+}
+@media (max-width: 900px) {
+  .access-layout:has(.access-rail) {
+    grid-template-columns: 190px minmax(0, 1fr);
+    gap: 28px;
+  }
+  .access-rail {
+    padding-right: 18px;
+  }
+  .access-rail li {
+    font-size: 12px;
+  }
+}
+@media (max-width: 650px) {
+  .access-layout:has(.access-rail) {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    min-height: 0;
+  }
+  .access-rail {
+    padding: 0;
+    border: 0;
+  }
+  .access-rail-label,
+  .access-rail-note {
+    display: none;
+  }
+  .access-rail ol {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+  }
+  .access-rail li {
+    display: block;
+  }
+  .access-rail li strong {
+    display: none;
+  }
+  .access-rail li > span {
+    width: 28px;
+    height: 28px;
+    font-size: 11px;
+  }
+  .access-steps {
+    margin-top: 0;
+  }
+  .access-welcome > .product-object {
+    width: 170px;
+  }
+  .access-art .product-object {
+    width: 90px;
+    flex: none;
+    margin: 0;
+  }
+  .access-art em {
+    font-size: 26px;
+  }
+  .access-welcome > .launch-primary {
+    margin-top: 24px;
+  }
+  .access-panel {
+    max-width: 530px;
+  }
 }

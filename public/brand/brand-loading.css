@@ -37,6 +37,6 @@
 @media (max-width: 480px) { :root { --brand-loader-icon-size: 64px; --brand-loader-wordmark-width: 112px; --brand-loader-progress-width: 136px; } }
 @media (prefers-reduced-motion: reduce) { .brand-loading-composition, .brand-loading-fill, .arctic-inline-loader > svg, .animate-spin { animation: none !important; } }
 @media (forced-colors: active) { .brand-loading-track { background: Canvas; border: 1px solid CanvasText; } .brand-loading-fill { background: CanvasText; } }
-.brand-loading-screen { background:radial-gradient(ellipse at 50% 45%,#fff2df,#ffdbb8)!important; }
-.brand-loading-fill { background:#a44d28!important; }
+.brand-loading-screen { background:radial-gradient(ellipse at 50% 45%,#fff7ee,#ffebe4)!important; }
+.brand-loading-fill { background:#ef5147!important; }
 @media(prefers-reduced-motion:no-preference) { .brand-loading-icon { animation:brand-hover 2.5s ease-in-out infinite; } @keyframes brand-hover{50%{transform:translateY(-8px) rotate(-4deg)}} }

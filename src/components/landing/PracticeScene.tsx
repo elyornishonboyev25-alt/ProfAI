@@ -1,3 +1,4 @@
+import ProductObject from '@/components/brand/ProductObject'
 import { useRef, type CSSProperties } from 'react'
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion'
 import { useBillingText } from '@/features/billing/copy'
@@ -13,10 +14,9 @@ export default function PracticeScene({ kind, label }: { kind: Scene; label: str
   const turn = useTransform(scrollYProgress, [0, 1], [-14, 12])
   const progress = useTransform(scrollYProgress, [.05, .58], [.08, 1])
   const t = useBillingText()
-  const sticker = kind === 'math' ? 'star' : kind === 'writing' ? 'pencil' : 'bubble'
   return <div ref={stage} className={'practice-scene scene-' + kind}>
     <span className="scene-label">{label}</span>
-    <motion.i aria-hidden="true" className={'scene-sticker sticker-' + sticker} style={reduce ? {} : { y: lift, rotate: turn }}/>
+    <motion.div aria-hidden="true" className="scene-object" style={reduce ? {} : { y: lift, rotate: turn }}><ProductObject kind={kind === 'math' ? 'sat' : kind === 'writing' ? 'writing' : kind === 'conversation' ? 'speaking' : 'listening'}/></motion.div>
     {kind === 'listening' && <div className="transcript-strip">
       <div aria-hidden="true" className="studio-wave">{Array.from({length:36}, (_, i) => <i key={i} style={{'--bar': (18 + Math.abs(Math.sin(i * .64) * Math.cos(i * .19)) * 82) + '%','--delay': (-i * .09) + 's'} as CSSProperties}/>)}</div>
       <small>{t('Transcript','Transkript','Транскрипт')}</small>

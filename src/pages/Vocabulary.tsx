@@ -145,7 +145,7 @@ export default function Vocabulary() {
               <Tilt3D className="h-full rounded-[1.8rem]" max={6}>
                 <button
                   onClick={() => navigate('/vocabulary/ielts')}
-                  className="vocabulary-track-card interactive-lift group h-full w-full rounded-[1.8rem] border border-blue-200 bg-gradient-to-br from-white via-ivy-50 to-blue-100/70 p-6 text-left shadow-[0_18px_36px_rgba(99,102,241,0.16)]"
+                  data-track="ielts" className="vocabulary-track-card interactive-lift group h-full w-full rounded-[1.8rem] border border-blue-200 bg-gradient-to-br from-white via-ivy-50 to-blue-100/70 p-6 text-left shadow-[0_18px_36px_rgba(99,102,241,0.16)]"
                 >
                   <div className="inline-flex items-center gap-2 rounded-full border border-blue-200 bg-white px-3 py-1 text-xs font-semibold text-blue-700">
                     <BookOpen className="h-3.5 w-3.5" />
@@ -167,7 +167,7 @@ export default function Vocabulary() {
               <Tilt3D className="h-full rounded-[1.8rem]" max={6}>
                 <button
                   onClick={() => navigate('/vocabulary/sat')}
-                  className="vocabulary-track-card interactive-lift group h-full w-full rounded-[1.8rem] border border-blue-200 bg-gradient-to-br from-white via-blue-50 to-ivy-100/75 p-6 text-left shadow-[0_18px_36px_rgba(59,130,246,0.16)]"
+                  data-track="sat" className="vocabulary-track-card interactive-lift group h-full w-full rounded-[1.8rem] border border-blue-200 bg-gradient-to-br from-white via-blue-50 to-ivy-100/75 p-6 text-left shadow-[0_18px_36px_rgba(59,130,246,0.16)]"
                 >
                   <div className="inline-flex items-center gap-2 rounded-full border border-blue-200 bg-white px-3 py-1 text-xs font-semibold text-blue-700">
                     <Star className="h-3.5 w-3.5" />
@@ -190,7 +190,7 @@ export default function Vocabulary() {
               <Tilt3D className="h-full rounded-[1.8rem]" max={6}>
                 <button
                   onClick={() => navigate('/vocabulary/articles')}
-                  className="vocabulary-track-card interactive-lift group h-full w-full rounded-[1.8rem] border border-ivy-200 bg-gradient-to-br from-white via-ivy-50/60 to-blue-100/55 p-6 text-left shadow-[0_18px_36px_rgb(var(--ivy-primary-600-rgb)/0.12)]"
+                  data-track="articles" className="vocabulary-track-card interactive-lift group h-full w-full rounded-[1.8rem] border border-ivy-200 bg-gradient-to-br from-white via-ivy-50/60 to-blue-100/55 p-6 text-left shadow-[0_18px_36px_rgb(var(--ivy-primary-600-rgb)/0.12)]"
                 >
                   <div className="inline-flex items-center gap-2 rounded-full border border-ivy-200 bg-white px-3 py-1 text-xs font-semibold text-ivy-700">
                     <BookOpenCheck className="h-3.5 w-3.5" />
@@ -211,7 +211,7 @@ export default function Vocabulary() {
               <Tilt3D className="h-full rounded-[1.8rem]" max={6}>
                 <button
                   onClick={() => navigate('/vocabulary/my-words')}
-                  className="vocabulary-track-card interactive-lift group h-full w-full rounded-[1.8rem] border border-blue-200 bg-gradient-to-br from-white via-blue-50 to-ivy-100/45 p-6 text-left shadow-[0_18px_36px_rgba(37,99,235,0.13)]"
+                  data-track="personal" className="vocabulary-track-card interactive-lift group h-full w-full rounded-[1.8rem] border border-blue-200 bg-gradient-to-br from-white via-blue-50 to-ivy-100/45 p-6 text-left shadow-[0_18px_36px_rgba(37,99,235,0.13)]"
                 >
                   <div className="inline-flex items-center gap-2 rounded-full border border-blue-200 bg-white px-3 py-1 text-xs font-semibold text-blue-700">
                     <Bookmark className="h-3.5 w-3.5" />

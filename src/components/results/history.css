@@ -1,0 +1,254 @@
+.il-shell.rs .il-body {
+  & .rs-art {
+    display: block;
+    flex: none;
+    aspect-ratio: 1;
+    background-image: url(./results.webp);
+    background-size: 320% 320%;
+    mask-image: radial-gradient(closest-side, #000 94%, transparent 100%);
+    filter: contrast(1.06);
+    width: 3.7em;
+  }
+  & .il-title h1 .rs-art {
+    width: 2.18em;
+    margin: -0.25em 0;
+  }
+  & .rs-practice {
+    background: var(--ink);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    gap: 0.6em;
+    font-weight: 740;
+    padding: 0.6em 1.2em;
+    border-radius: 0.7em;
+  }
+  & .rs-practice:hover {
+    background: var(--azure);
+  }
+  & .rs-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.95em;
+    margin: 1.5em 0;
+  }
+  & .rs-stats > div {
+    display: flex;
+    align-items: center;
+    padding: 0.52em 0.4em;
+    gap: 0.5em;
+    border: 1px solid var(--silver);
+    border-radius: 1.1em;
+    box-shadow: 0 3px 4px #0d224310;
+  }
+  & .rs-stats .rs-art {
+    width: 38%;
+  }
+  & .rs-stats span {
+    border-left: 1px solid #bac3d1;
+    padding-left: 0.85em;
+    font-size: 0.98em;
+    letter-spacing: -0.04em;
+    font-weight: 650;
+    color: #45506a;
+    overflow-wrap: anywhere;
+  }
+  & .rs-stats b {
+    display: block;
+    font-size: 2.12em;
+    line-height: 1.1;
+    color: var(--ink);
+    font-weight: 850;
+    margin-bottom: 0.1em;
+  }
+  & .rs-history {
+    background: white;
+    color: var(--ink);
+  }
+  & .rs-history h2 {
+    font:
+      850 2.35em/1.18 CrystalInter,
+      Arial,
+      sans-serif;
+    letter-spacing: -0.05em;
+    margin: 0;
+  }
+  & .il-controls {
+    margin: 0.9em 0 1.3em;
+  }
+  & .il-status button {
+    border-radius: 2em;
+    padding: 0.52em 1.45em;
+    font-weight: 770;
+  }
+  & .il-sort {
+    width: 12em;
+    text-overflow: ellipsis;
+  }
+  & .rs-line {
+    display: grid;
+    grid-template-columns: 49% 17% 19% 15%;
+    align-items: center;
+    padding: 0.2em 1em;
+    min-height: 4.3em;
+  }
+  & .rs-head {
+    background: linear-gradient(125deg, #e7eaf0, #f5f6f9, #e7eaf0);
+    border-radius: 0.65em;
+    font-weight: 820;
+    min-height: 2.35em;
+    font-size: 1.08em;
+  }
+  & .rs-item {
+    border-bottom: 1px solid #c6ccd7;
+  }
+  & .rs-item:hover {
+    background: #fafcff;
+  }
+  & .rs-test {
+    display: flex;
+    gap: 1em;
+    align-items: center;
+    min-width: 0;
+    padding-right: 1em;
+  }
+  & .rs-line strong {
+    font-weight: 810;
+    font-size: 1.23em;
+    overflow-wrap: anywhere;
+  }
+  & .rs-line time {
+    font-size: 1.02em;
+    color: #343c50;
+  }
+  & .rs-line summary {
+    cursor: pointer;
+    list-style: none;
+    font-size: 1.17em;
+    line-height: 1.22;
+    font-weight: 790;
+    letter-spacing: -0.04em;
+    overflow-wrap: anywhere;
+  }
+  & summary::-webkit-details-marker {
+    display: none;
+  }
+  & summary:hover,
+  & details[open] summary {
+    color: var(--azure);
+  }
+  & .rs-meta,
+  & .rs-test small {
+    font-size: 0.8em;
+    color: #4c566b;
+    line-height: 1.4;
+  }
+  & .rs-meta {
+    display: flex;
+    gap: 0.7em;
+    flex-wrap: wrap;
+    margin: 0.5em 0;
+  }
+  & .rs-line .il-primary {
+    font-size: 1.05em;
+    min-width: 0;
+    width: 95%;
+    padding: 0.5em 0.3em;
+  }
+  & .rs-line button[aria-expanded='true'] svg {
+    transform: rotate(180deg);
+  }
+  & .mr-mock-panel,
+  & .mr-writing-panel {
+    background: #f5f8ff;
+    border-radius: 0.8em;
+    padding: 0.7em;
+  }
+  & .mr-mock-analyze {
+    background: var(--azure);
+    color: white;
+  }
+  @media (max-width: 1050px) {
+    & .rs-stats {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    & .rs-stats .rs-art {
+      width: 28%;
+    }
+    & .rs-line {
+      grid-template-columns: 44% 19% 19% 18%;
+      padding-inline: 0.4em;
+    }
+    & .il-controls {
+      gap: 0.5em;
+    }
+    & .il-status button {
+      padding-inline: 0.9em;
+    }
+  }
+  @media (max-width: 760px) {
+    & .rs-head {
+      display: none;
+    }
+    & .il-status {
+      width: 100%;
+    }
+    & .il-status button {
+      flex: 1;
+      padding-inline: 0.3em;
+    }
+    & .il-controls .il-sort {
+      margin: 0;
+      flex: 1;
+      min-width: 0;
+    }
+    & .rs-line:not(.rs-head) {
+      grid-template-columns: 1fr auto;
+      gap: 0.5em 0.7em;
+      padding: 0.9em 0;
+    }
+    & .rs-test {
+      grid-column: 1/-1;
+      padding: 0;
+      gap: 0.65em;
+    }
+    & .rs-line time {
+      grid-column: 1;
+      grid-row: 2;
+      font-size: 0.89em;
+    }
+    & .rs-line strong {
+      grid-column: 1;
+      grid-row: 3;
+    }
+    & .rs-line .il-primary {
+      grid-column: 2;
+      grid-row: 2/4;
+      width: auto;
+      padding: 0.65em 1em;
+    }
+    & .rs-stats {
+      gap: 0.6em;
+    }
+    & .rs-stats .rs-art {
+      width: 36%;
+    }
+    & .rs-stats span {
+      font-size: 0.83em;
+      padding-left: 0.55em;
+    }
+    & .rs-stats b {
+      font-size: 1.65em;
+    }
+    & .rs-history h2 {
+      font-size: 1.8em;
+    }
+    & .rs-practice {
+      font-size: 0.88em;
+      padding: 0.66em 0.8em;
+    }
+    & .il-title h1 {
+      font-size: clamp(20px, 6vw, 30px);
+    }
+  }
+}

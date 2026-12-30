@@ -12,11 +12,13 @@ import { ProfileAvatar } from '@/components/profile/ProfileAvatar'
 
 export default function CrystalHeader({
   library = false,
+  results = false,
   practiceRef,
   children,
   name,
 }: {
   library?: boolean
+  results?: boolean
   practiceRef?: Ref<HTMLButtonElement>
   children?: ReactNode
   name?: string
@@ -53,7 +55,7 @@ export default function CrystalHeader({
           IvyGoo
         </Link>
         <nav>
-          <Link aria-current={library ? undefined : 'page'} to="/dashboard">
+          <Link aria-current={library || results ? undefined : 'page'} to="/dashboard">
             <House />
             {t('Home', 'Asosiy', 'Главная')}
           </Link>
@@ -61,7 +63,7 @@ export default function CrystalHeader({
             <Dumbbell />
             {practice}
           </button>
-          <Link to="/profile">
+          <Link aria-current={results ? 'page' : undefined} to="/profile">
             <ChartNoAxesColumn />
             {t('Results', 'Natijalar', 'Итоги')}
           </Link>

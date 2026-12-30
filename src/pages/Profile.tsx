@@ -1,17 +1,13 @@
 import UiText from '@/components/common/UiText'
-import { useEffect, useMemo, useState } from 'react'
+import { useRef, useEffect, useMemo, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { useLocation, useNavigate } from 'react-router-dom'
 import {
-  ArrowDownWideNarrow,
   ArrowUpRight,
-  ArrowUpWideNarrow,
   BookOpen,
-  CalendarDays,
   CheckCircle2,
   ChevronDown,
   ChevronRight,
-  Clock3,
   FileSearch,
   Headphones,
   Lock,
@@ -19,7 +15,6 @@ import {
   PenLine,
   PlayCircle,
   Search,
-  Sigma,
   Trophy,
 } from 'lucide-react'
 import { apiClient } from '@/lib/apiClient'
@@ -34,24 +29,36 @@ import SpeakingResult from '@/components/speaking/SpeakingResult'
 import FullMockResults from '@/components/ielts/FullMockResults'
 import type { WritingAnalysisEntry } from '@/utils/writingAnalysisStorage'
 import type { ExaminerTurn, SpeakingEvaluation } from '@/services/speakingAI'
-import { getResultsHistory, type MockResultDetail, type MockSectionAnalyze, type ResultRecord, type ResultSkill } from '@/utils/resultsHistory'
+import {
+  getResultsHistory,
+  type MockResultDetail,
+  type MockSectionAnalyze,
+  type ResultRecord,
+  type ResultSkill,
+} from '@/utils/resultsHistory'
 import { getFullMockById, getFullMockResultGroups, type MockSectionKey } from '@/utils/ieltsMockCatalog'
 import { ACCOUNT_DATA_EVENT } from '@/utils/accountStorage'
 import { getSATReviewTests } from '@/features/sat/catalog'
 import { loadSATAttempt } from '@/features/sat/attemptStorage'
 import '@/styles/my-results.css'
-import ResultFilters, { RESULT_FILTERS, matchesResultFilter, type ResultFilterKey } from '@/components/results/ResultFilters'
+import { RESULT_FILTERS, matchesResultFilter, type ResultFilterKey } from '@/components/results/ResultFilters'
 import WritingResultRow from '@/components/results/WritingResultRow'
 
-const SKILL_ICONS: Record<ResultSkill, typeof BookOpen> = {
-  reading: BookOpen,
-  listening: Headphones,
-  writing: PenLine,
-  speaking: Mic,
-  mock: Trophy,
-  sat: Sigma,
+import CrystalHeader from '@/components/dashboard/crystal/CrystalHeader'
+import { useBillingText } from '@/features/billing/copy'
+import { ArrowRight } from 'lucide-react'
+import '@/components/catalog/library.css'
+import '@/components/results/history.css'
+const art: Record<ResultSkill, number> = { reading: 6, listening: 5, writing: 8, speaking: 7, mock: 0, sat: 1 }
+function Sticker({ index }: { index: number }) {
+  return (
+    <i
+      aria-hidden="true"
+      className="rs-art"
+      style={{ backgroundPosition: (index % 3) * 50 + '% ' + Math.floor(index / 3) * 50 + '%' }}
+    />
+  )
 }
-
 const MOCK_SECTION_ICONS: Record<MockSectionKey, typeof BookOpen> = {
   listening: Headphones,
   reading: BookOpen,
@@ -61,7 +68,20 @@ const MOCK_SECTION_ICONS: Record<MockSectionKey, typeof BookOpen> = {
 
 type SpeakingView = { evaluation: SpeakingEvaluation; transcript?: ExaminerTurn[]; modeLabel: string }
 
-const UZ_MONTHS = ['yanvar', 'fevral', 'mart', 'aprel', 'may', 'iyun', 'iyul', 'avgust', 'sentabr', 'oktabr', 'noyabr', 'dekabr']
+const UZ_MONTHS = [
+  'yanvar',
+  'fevral',
+  'mart',
+  'aprel',
+  'may',
+  'iyun',
+  'iyul',
+  'avgust',
+  'sentabr',
+  'oktabr',
+  'noyabr',
+  'dekabr',
+]
 
 function formatDuration(seconds: number | null) {
   if (!seconds) return null
@@ -73,12 +93,16 @@ function formatDuration(seconds: number | null) {
 }
 
 function bestScore(records: ResultRecord[]) {
-  return records.reduce<ResultRecord | null>((best, record) => (
-    record.score && (!best?.score || Number(record.score.value) > Number(best.score.value)) ? record : best
-  ), null)
+  return records.reduce<ResultRecord | null>(
+    (best, record) =>
+      record.score && (!best?.score || Number(record.score.value) > Number(best.score.value)) ? record : best,
+    null,
+  )
 }
 
 export default function Profile() {
+  const t = useBillingText()
+  const practice = useRef<HTMLButtonElement>(null)
   const navigate = useNavigate()
   const location = useLocation()
   const { c, language } = useCopy()
@@ -94,7 +118,8 @@ export default function Profile() {
   const [newestFirst, setNewestFirst] = useState(true)
   const [writingEntry, setWritingEntry] = useState<WritingAnalysisEntry | null>(null)
   const [speakingView, setSpeakingView] = useState<SpeakingView | null>(null)
-  const returnedMock = (location.state as { fullMockReview?: { mockId: string; completedAt: string } } | null)?.fullMockReview
+  const returnedMock = (location.state as { fullMockReview?: { mockId: string; completedAt: string } } | null)
+    ?.fullMockReview
   const [openMock, setOpenMock] = useState<string | null>(null)
   const [openWriting, setOpenWriting] = useState<string | null>(null)
   const [archivedReport, setArchivedReport] = useState<MockResultDetail | null>(null)
@@ -102,7 +127,10 @@ export default function Profile() {
 
   // Results saved in another tab or synced in the background appear without a reload.
   useEffect(() => {
-    const refresh = () => { setHistoryVersion((version) => version + 1); void refetch() }
+    const refresh = () => {
+      setHistoryVersion((version) => version + 1)
+      void refetch()
+    }
     window.addEventListener('storage', refresh)
     window.addEventListener(ACCOUNT_DATA_EVENT, refresh)
     window.addEventListener('smarttest:attempt-submitted', refresh)
@@ -140,37 +168,25 @@ export default function Profile() {
 
   const visible = useMemo(() => {
     const needle = query.trim().toLowerCase()
-    const filtered = records.filter((record) => (
-      matchesResultFilter(record, filter)
-      && (!needle || `${record.title} ${record.skillLabel} ${record.exam}`.toLowerCase().includes(needle))
-    ))
+    const filtered = records.filter(
+      (record) =>
+        matchesResultFilter(record, filter) &&
+        (!needle || `${record.title} ${record.skillLabel} ${record.exam}`.toLowerCase().includes(needle)),
+    )
     return newestFirst ? filtered.reverse() : filtered
   }, [filter, newestFirst, query, records])
-
-  const groups = useMemo(() => {
-    const byMonth = new Map<string, { label: string; items: ResultRecord[] }>()
-    visible.forEach((record) => {
-      const date = new Date(record.completedAt)
-      const key = `${date.getFullYear()}-${date.getMonth()}`
-      if (!byMonth.has(key)) {
-        byMonth.set(key, {
-          label: isUzbek
-            ? `${UZ_MONTHS[date.getMonth()]} ${date.getFullYear()}`
-            : date.toLocaleDateString(dateLocale, { month: 'long', year: 'numeric' }),
-          items: [],
-        })
-      }
-      byMonth.get(key)!.items.push(record)
-    })
-    return [...byMonth.values()]
-  }, [dateLocale, isUzbek, visible])
 
   const openAnalysis = (record: ResultRecord) => {
     const target = record.analyze
     if (!target) return
     if (target.type === 'writing') setWritingEntry(target.entry)
     else if (target.type === 'speaking') {
-      if (target.entry.evaluation) setSpeakingView({ evaluation: target.entry.evaluation, transcript: target.entry.transcript, modeLabel: target.entry.modeLabel })
+      if (target.entry.evaluation)
+        setSpeakingView({
+          evaluation: target.entry.evaluation,
+          transcript: target.entry.transcript,
+          modeLabel: target.entry.modeLabel,
+        })
     } else if (target.type === 'sat') navigate(`/sat/results/${encodeURIComponent(target.attemptId)}`)
     else navigate(`/results/${target.testId}`, { state: { result: target.result, returnTo: '/profile' } })
   }
@@ -178,19 +194,26 @@ export default function Profile() {
   // Coming back from a section review re-opens that mock's sections.
   useEffect(() => {
     if (!returnedMock) return
-    const match = records.find((record) => record.mock?.mockId === returnedMock.mockId && record.mock.completedAt === returnedMock.completedAt)
+    const match = records.find(
+      (record) =>
+        record.mock?.mockId === returnedMock.mockId && record.mock.completedAt === returnedMock.completedAt,
+    )
     if (match) setOpenMock(match.id)
   }, [records, returnedMock?.mockId, returnedMock?.completedAt])
 
   const openMockSection = (detail: MockResultDetail, target: MockSectionAnalyze, entry?: WritingAnalysisEntry) => {
     if (target.type === 'writing') setWritingEntry(entry ?? target.entries[0])
-    else if (target.type === 'speaking') setSpeakingView({ evaluation: target.evaluation, transcript: target.transcript, modeLabel: target.label })
-    else navigate(target.path, { state: {
-      reviewPayload: { result: target.result, showCorrectAnswers: true },
-      fromResults: false,
-      returnTo: '/profile',
-      fullMockReview: { mockId: detail.mockId, completedAt: detail.completedAt },
-    } })
+    else if (target.type === 'speaking')
+      setSpeakingView({ evaluation: target.evaluation, transcript: target.transcript, modeLabel: target.label })
+    else
+      navigate(target.path, {
+        state: {
+          reviewPayload: { result: target.result, showCorrectAnswers: true },
+          fromResults: false,
+          returnTo: '/profile',
+          fullMockReview: { mockId: detail.mockId, completedAt: detail.completedAt },
+        },
+      })
   }
 
   const openMockReport = (detail: MockResultDetail) => {
@@ -204,340 +227,399 @@ export default function Profile() {
       ? `${date.getDate()}-${UZ_MONTHS[date.getMonth()]}, ${date.getFullYear()}`
       : date.toLocaleDateString(dateLocale, { day: 'numeric', month: 'short', year: 'numeric' })
   }
-  const formatTime = (time: number) => new Date(time).toLocaleTimeString(dateLocale, { hour: '2-digit', minute: '2-digit' })
+  const formatTime = (time: number) =>
+    new Date(time).toLocaleTimeString(dateLocale, { hour: '2-digit', minute: '2-digit' })
 
   if (writingEntry) return <WritingResultModal entry={writingEntry} onClose={() => setWritingEntry(null)} />
 
+  const exam = RESULT_FILTERS.find((item) => item.key === filter)?.exam ?? 'all'
+  const tabs = RESULT_FILTERS.slice(0, 3)
+  const skills = RESULT_FILTERS.slice(3).filter((item) => exam === 'all' || item.exam === exam)
+  const lastDate = latest ? new Date(latest.completedAt) : null
+  const stats = [
+    [
+      records.filter((row) => !row.partial && (!row.mock || row.mock.complete)).length,
+      t('Tests completed', 'Tugallangan testlar', 'Тесты пройдены'),
+    ],
+    [bestIelts?.score?.value ?? '—', c('Best IELTS band')],
+    [bestSat?.score?.value ?? '—', c('Best SAT score')],
+    [
+      lastDate
+        ? lastDate.toDateString() === new Date().toDateString()
+          ? t('Today', 'Bugun', 'Сегодня')
+          : isUzbek
+            ? lastDate.getDate() + '-' + UZ_MONTHS[lastDate.getMonth()].slice(0, 3)
+            : lastDate.toLocaleDateString(dateLocale, { day: 'numeric', month: 'short' })
+        : '—',
+      c('Last test'),
+    ],
+  ]
   return (
-    <div className="my-results workspace-page relative min-h-screen w-full overflow-x-clip px-4 py-8 sm:px-6 lg:px-8">
-      <div className="relative mx-auto w-full max-w-7xl">
-        <Reveal>
-          <section className="mr-glass mr-hero">
-            <div className="mr-hero-copy">
-              <span className="mr-chip"><FileSearch aria-hidden="true" /><UiText text="My Results" /></span>
-              <h1 className="mr-title">
-                <span className="mr-title-desktop"><UiText text="Every result." /> <span><UiText text="One clear record." /></span></span>
-                <span className="mr-title-mobile"><UiText text="My Results" /></span>
-              </h1>
-              <p className="mr-subtitle">
-                <UiText text="Every IELTS and SAT test you finish is saved here in order. Open any result to analyze it question by question." />
-              </p>
-              <div className="mr-hero-actions">
-                <button type="button" className="mr-button primary" onClick={() => navigate('/dashboard')}>
-                  <UiText text="Start practicing" /> <ArrowUpRight aria-hidden="true" />
-                </button>
-                <button type="button" className="mr-button ghost" onClick={() => navigate('/leaderboard')}>
-                  <Trophy aria-hidden="true" /> <UiText text="Leaderboard" />
-                </button>
-              </div>
-            </div>
-
-            <dl className="mr-record">
-              <div className="mr-record-total">
-                <dt><UiText text="Tests completed" /></dt>
-                <dd>{records.length}</dd>
-                <span>{ieltsRecords.length} IELTS · {satRecords.length} SAT</span>
-              </div>
-              <div>
-                <dt><UiText text="Best IELTS band" /></dt>
-                <dd>{bestIelts?.score?.value ?? '—'}</dd>
-                <span>{bestIelts ? c(bestIelts.skillLabel) : c('No IELTS result yet')}</span>
-              </div>
-              <div>
-                <dt><UiText text="Best SAT score" /></dt>
-                <dd>{bestSat?.score?.value ?? '—'}</dd>
-                <span>{bestSat ? '/ 1600' : c('No full SAT yet')}</span>
-              </div>
-              <div>
-                <dt><UiText text="Last test" /></dt>
-                <dd className="is-date">{latest ? formatDate(latest.completedAt) : '—'}</dd>
-                <span>{latest ? `${latest.exam} · ${c(latest.skillLabel)}` : c('Nothing saved yet')}</span>
-              </div>
-            </dl>
-          </section>
-        </Reveal>
-
-        {!user ? (
-          <Reveal className="mt-5">
-            <button type="button" className="mr-glass mr-guest" onClick={() => navigate('/register')}>
+    <div className="il-shell rs">
+      <div className="ivyCrystal">
+        <CrystalHeader results practiceRef={practice} />
+      </div>
+      <div className="il-body">
+        <div className="il-title">
+          <h1>
+            {c('My Results')}
+            <Sticker index={0} />
+          </h1>
+          <label>
+            <Search />
+            <input
+              type="search"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder={c('Search tests')}
+              aria-label={c('Search tests')}
+            />
+          </label>
+          <button className="rs-practice" onClick={() => practice.current?.click()}>
+            {c('Practice')}
+            <ArrowUpRight size={18} />
+          </button>
+        </div>
+        <div className="rs-stats">
+          {stats.map(([value, label], i) => (
+            <div key={label} title={i === 3 && latest ? formatDate(latest.completedAt) : undefined}>
+              <Sticker index={i + 1} />
               <span>
-                <strong><UiText text="Preview mode" /></strong>
-                <small><UiText text="Create an account to save every result and analyze it later." /></small>
+                <b>{value}</b>
+                {label}
               </span>
-              <ArrowUpRight aria-hidden="true" />
-            </button>
-          </Reveal>
-        ) : null}
+            </div>
+          ))}
+        </div>
+        <div className="my-results rs-history">
+          {!user ? (
+            <Reveal className="mt-5">
+              <button type="button" className="mr-glass mr-guest" onClick={() => navigate('/register')}>
+                <span>
+                  <strong>
+                    <UiText text="Preview mode" />
+                  </strong>
+                  <small>
+                    <UiText text="Create an account to save every result and analyze it later." />
+                  </small>
+                </span>
+                <ArrowUpRight aria-hidden="true" />
+              </button>
+            </Reveal>
+          ) : null}
 
-        <Reveal className="mt-6">
-          <ResultFilters records={records} value={filter} onChange={setFilter} />
-        </Reveal>
-
-        <Reveal className="mt-6">
-          <section className="mr-glass mr-list" aria-labelledby="mr-list-title">
-            <header className="mr-list-head">
-              <div>
-                <p className="mr-eyebrow"><UiText text="Results history" /></p>
-                <h2 id="mr-list-title">
-                  {filter.startsWith('sat-') ? 'SAT · ' : !['all', 'ielts', 'sat'].includes(filter) ? 'IELTS · ' : ''}{c(RESULT_FILTERS.find((item) => item.key === filter)?.label ?? 'All results')}
-                  <span>{visible.length}</span>
-                </h2>
-              </div>
-              <div className="mr-tools">
-                <label className="mr-search">
-                  <Search aria-hidden="true" />
-                  <input
-                    type="search"
-                    value={query}
-                    onChange={(event) => setQuery(event.target.value)}
-                    placeholder={c('Search tests')}
-                    aria-label={c('Search tests')}
-                  />
-                </label>
-                <button type="button" className="mr-sort" onClick={() => setNewestFirst((value) => !value)}>
-                  {newestFirst ? <ArrowDownWideNarrow aria-hidden="true" /> : <ArrowUpWideNarrow aria-hidden="true" />}
-                  {c(newestFirst ? 'Newest first' : 'Oldest first')}
+          <h2>{c('Results history')}</h2>
+          <div className="il-controls">
+            <div className="il-status">
+              {tabs.map((item) => (
+                <button key={item.key} aria-pressed={exam === item.exam} onClick={() => setFilter(item.key)}>
+                  {c(item.label)}
                 </button>
+              ))}
+            </div>
+            <select
+              className="il-sort"
+              aria-label={t('Skill', 'Ko‘nikma', 'Навык')}
+              value={tabs.some((item) => item.key === filter) ? '' : filter}
+              onChange={(e) => setFilter((e.target.value || exam.toLowerCase()) as ResultFilterKey)}
+            >
+              <option value="">{t('All skills', 'Barcha ko‘nikmalar', 'Все навыки')}</option>
+              {skills.map((item) => (
+                <option key={item.key} value={item.key}>
+                  {exam === 'all' ? item.exam + ' · ' : ''}
+                  {c(item.label)}
+                </option>
+              ))}
+            </select>
+            <select
+              className="il-sort"
+              aria-label={t('Sort by date', 'Sana bo‘yicha', 'По дате')}
+              value={newestFirst ? 'new' : 'old'}
+              onChange={(e) => setNewestFirst(e.target.value === 'new')}
+            >
+              <option value="new">{c('Newest first')}</option>
+              <option value="old">{c('Oldest first')}</option>
+            </select>
+          </div>
+          {visible.length ? (
+            <>
+              <div className="rs-line rs-head">
+                <span>{t('Test', 'Test', 'Тест')}</span>
+                <span>{t('Date', 'Sana', 'Дата')}</span>
+                <span>{t('Score', 'Ball', 'Балл')}</span>
+                <span>{t('Action', 'Amal', 'Действие')}</span>
               </div>
-            </header>
-
-            {groups.length ? (
-              <div className="mr-groups">
-                {groups.map((group) => (
-                  <div key={group.label} className="mr-group">
-                    <h3 className="mr-group-title">
-                      <CalendarDays aria-hidden="true" />
-                      <span><UiText text={group.label} /></span>
-                      <small>{group.items.length}</small>
-                    </h3>
-                    <ol className="mr-rows">
-                      {group.items.map((record) => {
-                        const Icon = SKILL_ICONS[record.skill]
-                        const duration = formatDuration(record.durationSec)
-                        if (record.writing) return <WritingResultRow key={record.id} record={record} open={openWriting === record.id}
-                          onToggle={() => setOpenWriting(openWriting === record.id ? null : record.id)} onAnalyze={setWritingEntry}
-                          dateLabel={`${formatDate(record.completedAt)} · ${formatTime(record.completedAt)}`} />
-                        const mock = record.mock
-                        if (mock) {
-                          const open = openMock === record.id
-                          const panelId = `mr-mock-${record.id}`
-                          const toggle = () => setOpenMock(open ? null : record.id)
-                          return (
-                            <li key={record.id} className={`mr-row mr-mock-row tone-${record.tone}${open ? ' is-open' : ''}`}>
-                              <span className="mr-seq" aria-label={`${c('Result')} ${record.sequence}`}>#{record.sequence}</span>
-                              <span className="mr-mark is-mock">
-                                <Icon aria-hidden="true" />
-                                <small>MOCK</small>
-                              </span>
-                              <div className="mr-row-main">
-                                <p className="mr-row-kind">
-                                  IELTS · {c('Full mock')}
-                                  <span className={`mr-tag${mock.mode === 'practice' ? ' is-muted' : ''}`}>{c(mock.mode === 'exam' ? 'Exam mode' : 'Practice mode')}</span>
-                                  {!mock.complete ? <span className="mr-tag is-muted">{c('In progress')}</span> : null}
-                                </p>
-                                <h4 title={record.title}>{record.title}</h4>
-                                <p className="mr-row-meta">
-                                  <span><CalendarDays aria-hidden="true" />{formatDate(record.completedAt)} · {formatTime(record.completedAt)}</span>
-                                  {duration ? <span><Clock3 aria-hidden="true" />{duration}</span> : null}
-                                </p>
-                              </div>
-                              <ul className="mr-stats">
+              <ol>
+                {visible.map((record) => {
+                  const mock = record.mock
+                  const writing = record.writing
+                  const open = mock ? openMock === record.id : openWriting === record.id
+                  const panelId = 'details-' + record.id
+                  const duration = formatDuration(record.durationSec)
+                  const unavailable = !mock && !writing && !record.analyze
+                  const action = () => {
+                    if (mock) setOpenMock(open ? null : record.id)
+                    else if (writing) setOpenWriting(open ? null : record.id)
+                    else openAnalysis(record)
+                  }
+                  return (
+                    <li className="rs-item" key={record.id}>
+                      <div className="rs-line">
+                        <div className="rs-test">
+                          <Sticker index={art[record.skill]} />
+                          <div>
+                            <details>
+                              <summary>
+                                {record.title}
+                                {record.partial && <small> · {c('Partial')}</small>}
+                              </summary>
+                              <div className="rs-meta">
+                                #{record.sequence} {record.id.startsWith('server-') && c('Synced')} · {record.exam}{' '}
+                                · {c(record.skillLabel)} · {formatTime(record.completedAt)}{' '}
+                                {duration && ' · ' + duration}
                                 {record.stats.map((stat) => (
-                                  <li key={stat.label}>
-                                    <small>{stat.label}</small>
-                                    <b>{stat.value}</b>
-                                  </li>
+                                  <span key={stat.label}>
+                                    {c(stat.label)} {stat.value}
+                                  </span>
                                 ))}
-                              </ul>
-                              <div className="mr-score">
-                                {record.score ? (
-                                  <>
-                                    <b>{record.score.value}</b>
-                                    <small>{c('Overall')}</small>
-                                  </>
-                                ) : (
-                                  <>
-                                    <b className="is-empty">—</b>
-                                    <small>{c(mock.complete ? 'Assessment pending' : 'In progress')}</small>
-                                  </>
-                                )}
                               </div>
-                              <button type="button" className="mr-analyze mr-mock-toggle" aria-expanded={open} aria-controls={panelId} onClick={toggle}>
-                                <UiText text="Sections" />
-                                <ChevronDown aria-hidden="true" />
-                              </button>
-                              {open ? (
-                                <div className="mr-mock-panel" id={panelId}>
-                                  <ol className="mr-mock-sections">
-                                    {mock.sections.map((section) => {
-                                      const SectionIcon = MOCK_SECTION_ICONS[section.key]
-                                      const analyze = section.analyze
-                                      return (
-                                        <li key={section.key} className={`mr-mock-section is-${section.state}`}>
-                                          <span className="mr-mock-section-icon"><SectionIcon aria-hidden="true" /></span>
-                                          <div className="mr-mock-section-copy">
-                                            <strong>{section.title}</strong>
-                                            <small>
-                                              {section.state === 'scored' ? (section.detail?.includes('/') ? `${section.detail} ${c('correct')}` : section.detail)
-                                                : section.state === 'pending' ? c('Assessment pending')
-                                                  : section.state === 'hidden' ? c('Completed · score after Speaking')
-                                                    : section.state === 'active' ? c('In progress')
-                                                      : c('Not taken yet')}
-                                            </small>
-                                          </div>
-                                          <span className="mr-mock-section-band">
-                                            {section.band ? <><b>{section.band}</b><small>{c('Band')}</small></>
-                                              : section.state === 'hidden' ? <Lock aria-label={c('Locked')} />
-                                                : section.state === 'pending' ? <CheckCircle2 aria-hidden="true" />
-                                                  : <b className="is-empty">—</b>}
-                                          </span>
-                                          <div className="mr-mock-section-actions">
-                                            {analyze?.type === 'writing' && analyze.entries.length > 1
-                                              ? analyze.entries.map((entry) => (
-                                                  <button key={entry.attemptKey} type="button" className="mr-mock-analyze" onClick={() => openMockSection(mock, analyze, entry)}>
-                                                    {entry.taskType === 'task1' ? 'Task 1' : 'Task 2'}<ChevronRight aria-hidden="true" />
-                                                  </button>
-                                                ))
-                                              : analyze
-                                                ? <button type="button" className="mr-mock-analyze" onClick={() => openMockSection(mock, analyze)}><UiText text="Analyze" /><ChevronRight aria-hidden="true" /></button>
-                                                : null}
-                                          </div>
-                                        </li>
-                                      )
-                                    })}
-                                  </ol>
-                                  <div className="mr-mock-footer">
+                            </details>
+                            {unavailable && (
+                              <small>
+                                {c('Detailed answers are saved on the device where this test was taken.')}
+                              </small>
+                            )}
+                          </div>
+                        </div>
+                        <time dateTime={new Date(record.completedAt).toISOString()}>
+                          {formatDate(record.completedAt)}
+                        </time>
+                        <strong>
+                          {record.score
+                            ? record.score.value +
+                              ' / ' +
+                              (record.exam === 'IELTS' ? 9 : record.score.label === 'SAT score' ? 1600 : 800)
+                            : c(
+                                mock
+                                  ? mock.complete
+                                    ? 'Assessment pending'
+                                    : 'In progress'
+                                  : record.partial
+                                    ? 'Not scored'
+                                    : 'Practice',
+                              )}
+                        </strong>
+                        <button
+                          className="il-primary"
+                          disabled={unavailable}
+                          onClick={action}
+                          aria-expanded={mock || writing ? open : undefined}
+                          aria-controls={mock || writing ? panelId : undefined}
+                        >
+                          {writing ? t('Tasks', 'Topshiriqlar', 'Задания') : c(mock ? 'Sections' : 'Analyze')}
+                          {mock || writing ? <ChevronDown /> : <ArrowRight />}
+                        </button>
+                      </div>
+                      {writing && open && (
+                        <div id={panelId}>
+                          <WritingResultRow record={record} onAnalyze={setWritingEntry} />
+                        </div>
+                      )}
+                      {mock && open && (
+                        <div className="mr-mock-panel" id={panelId}>
+                          <ol className="mr-mock-sections">
+                            {mock.sections.map((section) => {
+                              const SectionIcon = MOCK_SECTION_ICONS[section.key]
+                              const analyze = section.analyze
+                              return (
+                                <li key={section.key} className={`mr-mock-section is-${section.state}`}>
+                                  <span className="mr-mock-section-icon">
+                                    <SectionIcon aria-hidden="true" />
+                                  </span>
+                                  <div className="mr-mock-section-copy">
+                                    <strong>{section.title}</strong>
                                     <small>
-                                      {c(mock.complete
-                                        ? 'Overall band = the average of the four section bands, rounded to the nearest half band.'
-                                        : mock.mode === 'exam'
-                                          ? 'Exam mode: section scores are revealed after Speaking.'
-                                          : 'Practice mode: each section shows its band as soon as you finish it.')}
+                                      {section.state === 'scored'
+                                        ? section.detail?.includes('/')
+                                          ? `${section.detail} ${c('correct')}`
+                                          : section.detail
+                                        : section.state === 'pending'
+                                          ? c('Assessment pending')
+                                          : section.state === 'hidden'
+                                            ? c('Completed · score after Speaking')
+                                            : section.state === 'active'
+                                              ? c('In progress')
+                                              : c('Not taken yet')}
                                     </small>
-                                    <button type="button" className="mr-button" onClick={() => openMockReport(mock)}>
-                                      {mock.complete ? <><Trophy aria-hidden="true" /> <UiText text="Full report" /></> : <><PlayCircle aria-hidden="true" /> <UiText text="Continue mock" /></>}
-                                    </button>
                                   </div>
-                                </div>
-                              ) : null}
-                            </li>
-                          )
-                        }
-                        return (
-                          <li key={record.id} className={`mr-row tone-${record.tone}`}>
-                            <span className="mr-seq" aria-label={`${c('Result')} ${record.sequence}`}>#{record.sequence}</span>
-                            <span className={`mr-mark is-${record.exam.toLowerCase()}`}>
-                              <Icon aria-hidden="true" />
-                              <small>{record.exam}</small>
-                            </span>
-                            <div className="mr-row-main">
-                              <p className="mr-row-kind">
-                                {record.exam} · {c(record.skillLabel)}
-                                {record.partial ? <span className="mr-tag"><UiText text="Partial" /></span> : null}
-                                {record.id.startsWith('server-') ? <span className="mr-tag is-muted"><UiText text="Synced" /></span> : null}
-                              </p>
-                              <h4 title={record.title}>{record.title}</h4>
-                              <p className="mr-row-meta">
-                                <span><CalendarDays aria-hidden="true" />{formatDate(record.completedAt)} · {formatTime(record.completedAt)}</span>
-                                {duration ? <span><Clock3 aria-hidden="true" />{duration}</span> : null}
-                              </p>
-                            </div>
-                            <ul className="mr-stats">
-                              {record.stats.map((stat) => (
-                                <li key={stat.label} className={stat.emphasis ? `is-${stat.emphasis}` : undefined}>
-                                  <small>{c(stat.label)}</small>
-                                  <b>{stat.value}</b>
+                                  <span className="mr-mock-section-band">
+                                    {section.band ? (
+                                      <>
+                                        <b>{section.band}</b>
+                                        <small>{c('Band')}</small>
+                                      </>
+                                    ) : section.state === 'hidden' ? (
+                                      <Lock aria-label={c('Locked')} />
+                                    ) : section.state === 'pending' ? (
+                                      <CheckCircle2 aria-hidden="true" />
+                                    ) : (
+                                      <b className="is-empty">—</b>
+                                    )}
+                                  </span>
+                                  <div className="mr-mock-section-actions">
+                                    {analyze?.type === 'writing' && analyze.entries.length > 1 ? (
+                                      analyze.entries.map((entry) => (
+                                        <button
+                                          key={entry.attemptKey}
+                                          type="button"
+                                          className="mr-mock-analyze"
+                                          onClick={() => openMockSection(mock, analyze, entry)}
+                                        >
+                                          {entry.taskType === 'task1' ? 'Task 1' : 'Task 2'}
+                                          <ChevronRight aria-hidden="true" />
+                                        </button>
+                                      ))
+                                    ) : analyze ? (
+                                      <button
+                                        type="button"
+                                        className="mr-mock-analyze"
+                                        onClick={() => openMockSection(mock, analyze)}
+                                      >
+                                        <UiText text="Analyze" />
+                                        <ChevronRight aria-hidden="true" />
+                                      </button>
+                                    ) : null}
+                                  </div>
                                 </li>
-                              ))}
-                            </ul>
-                            <div className="mr-score">
-                              {record.score ? (
+                              )
+                            })}
+                          </ol>
+                          <div className="mr-mock-footer">
+                            <small>
+                              {c(
+                                mock.complete
+                                  ? 'Overall band = the average of the four section bands, rounded to the nearest half band.'
+                                  : mock.mode === 'exam'
+                                    ? 'Exam mode: section scores are revealed after Speaking.'
+                                    : 'Practice mode: each section shows its band as soon as you finish it.',
+                              )}
+                            </small>
+                            <button type="button" className="mr-button" onClick={() => openMockReport(mock)}>
+                              {mock.complete ? (
                                 <>
-                                  <b>{record.score.value}</b>
-                                  <small>{c(record.score.label)}</small>
+                                  <Trophy aria-hidden="true" /> <UiText text="Full report" />
                                 </>
                               ) : (
                                 <>
-                                  <b className="is-empty">—</b>
-                                  <small>{c(record.partial ? 'Not scored' : 'Practice')}</small>
+                                  <PlayCircle aria-hidden="true" /> <UiText text="Continue mock" />
                                 </>
                               )}
-                            </div>
-                            <button
-                              type="button"
-                              className="mr-analyze"
-                              disabled={!record.analyze}
-                              title={record.analyze ? undefined : c('Detailed answers are saved on the device where this test was taken.')}
-                              onClick={() => openAnalysis(record)}
-                            >
-                              <UiText text="Analyze" />
-                              <ChevronRight aria-hidden="true" />
                             </button>
-                          </li>
-                        )
-                      })}
-                    </ol>
-                  </div>
-                ))}
-              </div>
-            ) : (
-              <div className="mr-empty">
-                <span><FileSearch aria-hidden="true" /></span>
-                <p>{c(records.length ? 'No results match this view' : 'No results yet')}</p>
-                <small>
-                  {c(records.length
+                          </div>
+                        </div>
+                      )}
+                    </li>
+                  )
+                })}
+              </ol>
+            </>
+          ) : (
+            <div className="mr-empty">
+              <span>
+                <FileSearch aria-hidden="true" />
+              </span>
+              <p>{c(records.length ? 'No results match this view' : 'No results yet')}</p>
+              <small>
+                {c(
+                  records.length
                     ? 'Try another skill or clear the search.'
-                    : 'Finish an IELTS or SAT test and its result will appear here, ready to analyze.')}
-                </small>
-                {records.length ? (
-                  <button type="button" className="mr-button" onClick={() => { setFilter('all'); setQuery('') }}>
-                    <UiText text="Show all results" />
-                  </button>
-                ) : (
-                  <button type="button" className="mr-button primary" onClick={() => navigate('/dashboard')}>
-                    <UiText text="Browse tests" /> <ArrowUpRight aria-hidden="true" />
-                  </button>
+                    : 'Finish an IELTS or SAT test and its result will appear here, ready to analyze.',
                 )}
-              </div>
-            )}
-          </section>
-        </Reveal>
+              </small>
+              {records.length ? (
+                <button
+                  type="button"
+                  className="mr-button"
+                  onClick={() => {
+                    setFilter('all')
+                    setQuery('')
+                  }}
+                >
+                  <UiText text="Show all results" />
+                </button>
+              ) : (
+                <button type="button" className="mr-button primary" onClick={() => practice.current?.click()}>
+                  <UiText text="Browse tests" /> <ArrowUpRight aria-hidden="true" />
+                </button>
+              )}
+            </div>
+          )}
+        </div>
       </div>
+      {speakingView
+        ? createPortal(
+            <div
+              className="fixed inset-0 z-[250] overflow-y-auto bg-slate-950/60 p-3 backdrop-blur-sm sm:p-6"
+              role="dialog"
+              aria-modal="true"
+              aria-label={c('Speaking review')}
+            >
+              <div className="mx-auto max-w-5xl rounded-3xl bg-gradient-to-br from-white via-ivy-50 to-white py-6 shadow-2xl">
+                <SpeakingResult
+                  evaluation={speakingView.evaluation}
+                  transcript={speakingView.transcript}
+                  modeLabel={speakingView.modeLabel}
+                  reviewMode
+                  onRetry={() => {}}
+                  onExit={() => setSpeakingView(null)}
+                />
+              </div>
+            </div>,
+            document.body,
+          )
+        : null}
 
-
-      {speakingView ? createPortal(
-        <div className="fixed inset-0 z-[250] overflow-y-auto bg-slate-950/60 p-3 backdrop-blur-sm sm:p-6" role="dialog" aria-modal="true" aria-label={c('Speaking review')}>
-          <div className="mx-auto max-w-5xl rounded-3xl bg-gradient-to-br from-white via-ivy-50 to-white py-6 shadow-2xl">
-            <SpeakingResult
-              evaluation={speakingView.evaluation}
-              transcript={speakingView.transcript}
-              modeLabel={speakingView.modeLabel}
-              reviewMode
-              onRetry={() => {}}
-              onExit={() => setSpeakingView(null)}
-            />
-          </div>
-        </div>,
-        document.body,
-      ) : null}
-
-      {archivedReport ? (() => {
-        const mock = getFullMockById(archivedReport.mockId)
-        const saved = getFullMockResultGroups(userId).find((group) => group.archived && group.mockId === archivedReport.mockId && group.completedAt === archivedReport.completedAt)
-        if (!mock || !saved) return null
-        return createPortal(
-          <div role="dialog" aria-modal="true" aria-label={c('Saved full mock result')} className="fixed inset-0 z-[270] overflow-y-auto bg-white">
-            <FullMockResults mock={mock} results={saved.sections} overall={saved.overallBand} readOnly
-              onBack={() => setArchivedReport(null)} onReview={(section) => {
-                const result = saved.sections[section.key]?.result
-                if (!section.launchPath || !result) return
-                setArchivedReport(null)
-                openMockSection(archivedReport, { type: 'review', path: section.launchPath, result, mockId: mock.id, section: section.key })
-              }} />
-          </div>,
-          document.body,
-        )
-      })() : null}
+      {archivedReport
+        ? (() => {
+            const mock = getFullMockById(archivedReport.mockId)
+            const saved = getFullMockResultGroups(userId).find(
+              (group) =>
+                group.archived &&
+                group.mockId === archivedReport.mockId &&
+                group.completedAt === archivedReport.completedAt,
+            )
+            if (!mock || !saved) return null
+            return createPortal(
+              <div
+                role="dialog"
+                aria-modal="true"
+                aria-label={c('Saved full mock result')}
+                className="fixed inset-0 z-[270] overflow-y-auto bg-white"
+              >
+                <FullMockResults
+                  mock={mock}
+                  results={saved.sections}
+                  overall={saved.overallBand}
+                  readOnly
+                  onBack={() => setArchivedReport(null)}
+                  onReview={(section) => {
+                    const result = saved.sections[section.key]?.result
+                    if (!section.launchPath || !result) return
+                    setArchivedReport(null)
+                    openMockSection(archivedReport, {
+                      type: 'review',
+                      path: section.launchPath,
+                      result,
+                      mockId: mock.id,
+                      section: section.key,
+                    })
+                  }}
+                />
+              </div>,
+              document.body,
+            )
+          })()
+        : null}
     </div>
   )
 }

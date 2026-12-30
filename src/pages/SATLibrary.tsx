@@ -3,7 +3,7 @@ import DraftActions from '@/components/tests/DraftActions'
 import { getInProcessAttempts } from '@/utils/inProcessAttempts'
 import { isDecemberPrediction, satCatalogTitle } from '@/features/sat/decemberPrediction'
 import { getSATCatalogEntries } from '@/features/sat/catalogEntries'
-import { useMemo, useState, useEffect, useRef } from 'react'
+import { useMemo, useState } from 'react'
 import { Navigate, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { getSATReviewTests, isSATSection, SAT_TEST_CATALOG } from '@/features/sat/catalog'
 import { satRunSearch } from '@/features/sat/sessionTest'
@@ -16,22 +16,20 @@ import { useAuthStore } from '@/store/authStore'
 import { accountStorage } from '@/utils/accountStorage'
 import UiText from '@/components/common/UiText'
 
-import CrystalHeader from '@/components/dashboard/crystal/CrystalHeader'
+import SATLibraryShell from '@/components/sat/SATLibraryShell'
 import LibraryPages from '@/components/catalog/LibraryPages'
-import { Link } from 'react-router-dom'
+
 import {
   ArrowRight,
   ArrowUpRight,
   Bookmark,
   CircleCheck,
   AudioLines,
-  Search,
   RotateCw,
   SlidersHorizontal,
   BarChart3,
 } from 'lucide-react'
-import '@/components/catalog/library.css'
-import '@/components/sat/library.css'
+
 const filters = [
   { id: 'all', label: 'All Papers' },
   { id: 'new', label: 'New Tests' },
@@ -50,17 +48,6 @@ export default function SATLibrary() {
   const access = useStudyAccessPrompt()
   const owner = useAuthStore((s) => s.user?.id)
   const accountRevision = useAccountDataRevision('catalog')
-  const searchInput = useRef<HTMLInputElement>(null)
-  useEffect(() => {
-    const focusSearch = (event: KeyboardEvent) => {
-      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
-        event.preventDefault()
-        searchInput.current?.focus()
-      }
-    }
-    window.addEventListener('keydown', focusSearch)
-    return () => window.removeEventListener('keydown', focusSearch)
-  }, [])
   const [query, setQuery] = useState('')
   const [status, setStatus] = useState<Status>('all')
   const [sort, setSort] = useState('newest')
@@ -245,130 +232,92 @@ export default function SATLibrary() {
     )
   }
   return (
-    <div className="il-shell sat-library">
-      <div className="ivyCrystal">
-        <CrystalHeader library />
-      </div>
-      <div className="il-body">
-        <div className="il-title">
-          <h1>
-            {t('SAT test library', 'SAT testlari', 'Тесты SAT')}
-            <i className="sat-sticker" />
-          </h1>
-          <label>
-            <Search />
-            <input
-              ref={searchInput}
-              aria-keyshortcuts="Control+k Meta+k"
-              type="search"
-              placeholder={t('Search tests', 'Testlarni qidirish', 'Поиск тестов')}
-              aria-label={t('Search tests', 'Testlarni qidirish', 'Поиск тестов')}
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-            />
-          </label>
-          <Link to="/profile">
-            <UiText text="My Results" />
-            <ArrowUpRight size={18} />
-          </Link>
+    <SATLibraryShell query={query} setQuery={setQuery}>
+      {' '}
+      <section id="sat-test-panel" aria-label="Full Mocks">
+        <div className="il-controls">
+          <div className="il-status">
+            {filters.map(({ id, label }) => (
+              <button key={id} aria-pressed={status === id} onClick={() => setStatus(id)}>
+                <UiText text={label} />
+              </button>
+            ))}
+          </div>
+          <button
+            className="il-tag"
+            aria-label="Additional filters"
+            aria-expanded={extra}
+            data-filtered={bookmarkedOnly || difficulty !== 'all'}
+            aria-controls="sat-extra-filters"
+            onClick={() => setExtra(!extra)}
+          >
+            <SlidersHorizontal size={19} />
+          </button>
+          <select
+            className="il-sort"
+            aria-label="Sort tests"
+            value={sort}
+            onChange={(e) => setSort(e.target.value)}
+          >
+            <option value="newest">{t('Sort by: Newest first', 'Avval yangilari', 'Сначала новые')}</option>
+            <option value="title">{t('Test number', 'Test raqami', 'Номер теста')}</option>
+            <option value="progress">In Progress</option>
+          </select>
         </div>
-        <nav className="sat-links" aria-label="SAT">
-          {['Full Mocks', 'Question Bank', 'Hard Questions'].map((name, i) => (
-            <Link
-              key={name}
-              to={['/sat/mocks', '/sat/question-bank', '/sat/hard-questions'][i]}
-              aria-current={i === 0 ? 'page' : undefined}
-            >
-              <i className="sat-sticker" />
-              <UiText text={name} />
-            </Link>
-          ))}
-        </nav>
-        <section id="sat-test-panel" aria-label="Full Mocks">
-          <div className="il-controls">
-            <div className="il-status">
-              {filters.map(({ id, label }) => (
-                <button key={id} aria-pressed={status === id} onClick={() => setStatus(id)}>
-                  <UiText text={label} />
-                </button>
-              ))}
-            </div>
-            <button
-              className="il-tag"
-              aria-label="Additional filters"
-              aria-expanded={extra}
-              data-filtered={bookmarkedOnly || difficulty !== 'all'}
-              aria-controls="sat-extra-filters"
-              onClick={() => setExtra(!extra)}
-            >
-              <SlidersHorizontal size={19} />
-            </button>
+        {extra && (
+          <div id="sat-extra-filters">
             <select
               className="il-sort"
-              aria-label="Sort tests"
-              value={sort}
-              onChange={(e) => setSort(e.target.value)}
+              aria-label="Difficulty"
+              value={difficulty}
+              onChange={(e) => setDifficulty(e.target.value)}
             >
-              <option value="newest">{t('Sort by: Newest first', 'Avval yangilari', 'Сначала новые')}</option>
-              <option value="title">{t('Test number', 'Test raqami', 'Номер теста')}</option>
-              <option value="progress">In Progress</option>
+              <option value="all">All difficulties</option>
+              <option>Hard</option>
             </select>
+            <label>
+              <input
+                type="checkbox"
+                checked={bookmarkedOnly}
+                onChange={(e) => setBookmarkedOnly(e.target.checked)}
+              />{' '}
+              Bookmarked tests only
+            </label>
           </div>
-          {extra && (
-            <div id="sat-extra-filters">
-              <select
-                className="il-sort"
-                aria-label="Difficulty"
-                value={difficulty}
-                onChange={(e) => setDifficulty(e.target.value)}
-              >
-                <option value="all">All difficulties</option>
-                <option>Hard</option>
-              </select>
-              <label>
-                <input
-                  type="checkbox"
-                  checked={bookmarkedOnly}
-                  onChange={(e) => setBookmarkedOnly(e.target.checked)}
-                />{' '}
-                Bookmarked tests only
-              </label>
-            </div>
-          )}
-          <div id="december-predictions">
-            <LibraryPages
-              items={ordered}
-              key={JSON.stringify([
-                owner,
-                query,
-                status,
-                sort,
-                difficulty,
-                bookmarkedOnly,
-                params.get('collection'),
-              ])}
+        )}
+        <div id="december-predictions">
+          <LibraryPages
+            items={ordered}
+            key={JSON.stringify([
+              owner,
+              query,
+              status,
+              sort,
+              difficulty,
+              bookmarkedOnly,
+              params.get('collection'),
+            ])}
+          >
+            {(shown) => <div className="il-grid">{shown.map(renderCard)}</div>}
+          </LibraryPages>
+        </div>
+        {!ordered.length && (
+          <div className="il-empty">
+            No tests match these filters.
+            <button
+              className="il-outline"
+              onClick={() => {
+                setStatus('all')
+                setQuery('')
+                setDifficulty('all')
+                setBookmarkedOnly(false)
+              }}
             >
-              {(shown) => <div className="il-grid">{shown.map(renderCard)}</div>}
-            </LibraryPages>
+              Clear filters
+            </button>
           </div>
-          {!ordered.length && (
-            <div className="il-empty">
-              No tests match these filters.
-              <button
-                className="il-outline"
-                onClick={() => {
-                  setStatus('all')
-                  setQuery('')
-                  setDifficulty('all')
-                  setBookmarkedOnly(false)
-                }}
-              >
-                Clear filters
-              </button>
-            </div>
-          )}
-        </section>
-      </div>
-    </div>
+        )}
+      </section>
+    </SATLibraryShell>
   )
 }

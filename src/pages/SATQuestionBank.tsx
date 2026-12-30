@@ -1,5 +1,5 @@
 import { useCopy } from '@/i18n/interface'
-import SATSectionTabs from '@/components/sat/SATSectionTabs'
+import SATLibraryShell from '@/components/sat/SATLibraryShell'
 import UiText from '@/components/common/UiText'
 import ConfirmDialog from '@/components/common/ConfirmDialog'
 import { useEffect, useMemo, useState } from 'react'
@@ -10,9 +10,7 @@ import {
   Bookmark,
   Calculator,
   Check,
-  CheckCircle2,
   Clock3,
-  Filter,
   Grid2X2,
   History,
   Layers3,
@@ -24,7 +22,17 @@ import {
 import { useNavigate, useSearchParams } from 'react-router-dom'
 import { useAccountDataRevision } from '@/hooks/useAccountDataRevision'
 import { useFullscreen } from '@/hooks/useFullscreen'
-import { allQuestions, bankSetReview, questionKey, readHistory, readAttemptedKeys, difficulty, loadBankSession, saveBankSession, type Result } from '@/features/sat/bankPractice'
+import {
+  allQuestions,
+  bankSetReview,
+  questionKey,
+  readHistory,
+  readAttemptedKeys,
+  difficulty,
+  loadBankSession,
+  saveBankSession,
+  type Result,
+} from '@/features/sat/bankPractice'
 import SATBankSelect from '@/components/sat/SATBankSelect'
 import SATReview from '@/components/sat/SATReview'
 import { bankDomain, bankSkill } from '@/features/sat/bankTopics'
@@ -34,9 +42,10 @@ import { formatSATDuration } from '@/features/sat/resultAnalysis'
 import { isSATAnswerCorrect } from '@/features/sat/practiceTest4'
 import { useAuthStore } from '@/store/authStore'
 import './SATQuestionBank.css'
+import './bank-crystal.css'
+import { useBillingText } from '@/features/billing/copy'
 
-const outcome = (result: Result) =>
-  result.correct ? 'correct' : result.answer === '' ? 'skipped' : 'incorrect'
+const outcome = (result: Result) => (result.correct ? 'correct' : result.answer === '' ? 'skipped' : 'incorrect')
 const dateLabel = (at: string) =>
   new Date(at).toLocaleString('en-GB', {
     day: 'numeric',
@@ -72,15 +81,17 @@ function mockResults(): Result[] {
       module.questions.flatMap((question) => {
         const answer = attempt.answers?.[question.id]?.trim() ?? ''
         if (attempt.status !== 'submitted' && !answer) return []
-        return [{
-          key: questionKey(question, test.id),
-          section: question.section,
-          domain: question.domain,
-          skill: question.skill,
-          correct: isSATAnswerCorrect(question, answer),
-          answer,
-          at,
-        }]
+        return [
+          {
+            key: questionKey(question, test.id),
+            section: question.section,
+            domain: question.domain,
+            skill: question.skill,
+            correct: isSATAnswerCorrect(question, answer),
+            answer,
+            at,
+          },
+        ]
       }),
     )
   })
@@ -96,15 +107,16 @@ function QuestionBankWorkspace({ userId }: { userId: string }) {
   const navigate = useNavigate()
   const [params, setParams] = useSearchParams()
   const [section, setSection] = useState(
-    ['math', 'reading-writing'].includes(params.get('section') ?? '')
-      ? params.get('section')!
-      : 'math',
+    ['math', 'reading-writing'].includes(params.get('section') ?? '') ? params.get('section')! : 'math',
   )
   const [domain, setDomain] = useState('all')
   const [skill, setSkill] = useState(() => {
     const requested = params.get('skill')
-    const question = allQuestions.find(row => row.question.section === section &&
-      (row.question.skill === requested || bankSkill(row.question) === requested))?.question
+    const question = allQuestions.find(
+      (row) =>
+        row.question.section === section &&
+        (row.question.skill === requested || bankSkill(row.question) === requested),
+    )?.question
     return question ? bankSkill(question) : 'all'
   })
   const [level, setLevel] = useState('all')
@@ -112,9 +124,7 @@ function QuestionBankWorkspace({ userId }: { userId: string }) {
     ['unanswered', 'incorrect', 'marked'].includes(params.get('status') ?? '') ? params.get('status')! : 'all',
   )
   const [count, setCount] = useState(
-    [4, 6, 10, 15, 20, 30].includes(Number(params.get('count')))
-      ? Number(params.get('count'))
-      : 10,
+    [4, 6, 10, 15, 20, 30].includes(Number(params.get('count'))) ? Number(params.get('count')) : 10,
   )
   const [history, setHistory] = useState(() => readHistory(userId))
   const [activeSet, setActiveSet] = useState(() => loadBankSession(userId))
@@ -140,9 +150,7 @@ function QuestionBankWorkspace({ userId }: { userId: string }) {
   }, [userId, accountRevision])
   const latest = useMemo(() => {
     const result = new Map<string, Result>()
-    for (const row of [...mockHistory, ...history].sort((a, b) =>
-      a.at.localeCompare(b.at),
-    ))
+    for (const row of [...mockHistory, ...history].sort((a, b) => a.at.localeCompare(b.at)))
       result.set(row.key, row)
     return result
   }, [history, mockHistory])
@@ -213,6 +221,10 @@ function QuestionBankWorkspace({ userId }: { userId: string }) {
       ].sort(),
     [section, domain],
   )
+
+  const t = useBillingText()
+  const [query, setQuery] = useState('')
+  const search = query.trim().toLowerCase()
   const filtered = useMemo(
     () =>
       allQuestions.filter((row) => {
@@ -220,6 +232,8 @@ function QuestionBankWorkspace({ userId }: { userId: string }) {
         const prior = latest.get(row.key)
         return (
           question.section === section &&
+          (!search ||
+            [bankDomain(question.domain), bankSkill(question)].some((v) => v.toLowerCase().includes(search))) &&
           (domain === 'all' || bankDomain(question.domain) === domain) &&
           (skill === 'all' || bankSkill(question) === skill) &&
           (level === 'all' || difficulty(question.difficulty) === level) &&
@@ -229,7 +243,7 @@ function QuestionBankWorkspace({ userId }: { userId: string }) {
             (status === 'marked' && markedKeys.has(row.key)))
         )
       }),
-    [section, domain, skill, level, status, latest, markedKeys, attemptedKeys],
+    [search, section, domain, skill, level, status, latest, markedKeys, attemptedKeys],
   )
   const skillStats = useMemo(() => {
     const stats = new Map<string, { correct: number; total: number }>()
@@ -247,19 +261,20 @@ function QuestionBankWorkspace({ userId }: { userId: string }) {
   }, [history, mockHistory])
   const practised = history.length
   const accuracy = practised ? Math.round((history.filter((row) => row.correct).length / practised) * 100) : null
-  const sectionTotals = useMemo(() => ({
-    math: allQuestions.filter((row) => row.question.section === 'math').length,
-    'reading-writing': allQuestions.filter((row) => row.question.section === 'reading-writing').length,
-  }), [])
   const [replaceSetOpen, setReplaceSetOpen] = useState(false)
   const resume = () => {
     if (!activeSet) return
     void enter()
-    navigate(`/sat/question-bank/run/${activeSet.id}`, { state: { resumeIntent: true, returnTo: '/sat/question-bank' } })
+    navigate(`/sat/question-bank/run/${activeSet.id}`, {
+      state: { resumeIntent: true, returnTo: '/sat/question-bank' },
+    })
   }
   const start = (replacementConfirmed = false) => {
     if (!filtered.length) return
-    if (activeSet && !replacementConfirmed) { setReplaceSetOpen(true); return }
+    if (activeSet && !replacementConfirmed) {
+      setReplaceSetOpen(true)
+      return
+    }
     const priority = (row: (typeof allQuestions)[number]) =>
       latest.get(row.key)?.correct === false ? 0 : latest.has(row.key) ? 2 : 1
     const rows = [...filtered].sort((a, b) => priority(a) - priority(b)).slice(0, count)
@@ -275,12 +290,15 @@ function QuestionBankWorkspace({ userId }: { userId: string }) {
     try {
       saveBankSession(userId, session)
       void enter()
-      navigate(`/sat/question-bank/run/${session.id}`, { state: { resumeIntent: true, returnTo: '/sat/question-bank' } })
+      navigate(`/sat/question-bank/run/${session.id}`, {
+        state: { resumeIntent: true, returnTo: '/sat/question-bank' },
+      })
     } catch {
       setError('Your practice could not be started. Free up browser storage and try again.')
     }
   }
   const reset = () => {
+    setQuery('')
     setDomain('all')
     setSkill('all')
     setLevel('all')
@@ -304,158 +322,303 @@ function QuestionBankWorkspace({ userId }: { userId: string }) {
   }
 
   return (
-    <main className="workspace-page sat-bank-page">
-      <ConfirmDialog open={replaceSetOpen} title={uiCopy("Replace your unfinished practice set?")} description={uiCopy("Starting a new set deletes the answers and notes from your unfinished set. Your completed practice results are kept.")} confirmLabel={uiCopy("Replace & start again")} cancelLabel="Keep saved set" destructive onClose={() => setReplaceSetOpen(false)} onConfirm={() => { setReplaceSetOpen(false); start(true) }} />
-      <div className="sat-bank-wrap">
-        <SATSectionTabs section="question-bank" />
-        <div id="sat-test-panel" role="tabpanel" aria-labelledby="sat-tab-question-bank" tabIndex={0}>
-        <header className="sat-bank-hero">
-          <div className="sat-bank-hero-copy">
-            <span className="sat-bank-eyebrow-pill"><Filter size={14} /> <UiText text={"TARGETED SAT PRACTICE"} /></span>
-            <h1><UiText text={"Question Bank"} /><span>.</span></h1>
-            <p><UiText text={"Build a set around any skill, solve it in the real SAT interface and get a full analysis the moment you finish."} /></p>
-            <div className="sat-bank-hero-tags">
-              <span><CheckCircle2 size={14} /> <UiText text={"Real SAT interface"} /></span>
-              <span><BarChart3 size={14} /> <UiText text={"Full result analysis"} /></span>
-              <span><Clock3 size={14} /> <UiText text={"Untimed & autosaved"} /></span>
-            </div>
+    <SATLibraryShell
+      bank
+      query={query}
+      setQuery={(value) => {
+        setQuery(value)
+        if (historyView) goTo('practice')
+      }}
+    >
+      <div className="sat-bank-page qb" id="sat-test-panel">
+        <ConfirmDialog
+          open={replaceSetOpen}
+          title={uiCopy('Replace your unfinished practice set?')}
+          description={uiCopy(
+            'Starting a new set deletes the answers and notes from your unfinished set. Your completed practice results are kept.',
+          )}
+          confirmLabel={uiCopy('Replace & start again')}
+          cancelLabel="Keep saved set"
+          destructive
+          onClose={() => setReplaceSetOpen(false)}
+          onConfirm={() => {
+            setReplaceSetOpen(false)
+            start(true)
+          }}
+        />
+        <nav className="il-controls">
+          <div className="il-status">
+            <button aria-pressed={!historyView} onClick={() => goTo('practice')}>
+              {t('Build a set', 'To‘plam tuzish', 'Создать набор')}
+            </button>
+            <button aria-pressed={historyView} onClick={() => goTo('history')}>
+              {t('Practice history', 'Mashqlar tarixi', 'История практики')}
+            </button>
           </div>
-          <dl className="sat-bank-hero-stats" aria-label={uiCopy("Question Bank summary")}>
-            <div><dt><UiText text={"Questions"} /></dt><dd><strong>{allQuestions.length}</strong></dd></div>
-            <div><dt><UiText text={"Saved sets"} /></dt><dd><strong>{sets.length}</strong></dd></div>
-            <div><dt><UiText text={"Practised"} /></dt><dd><strong>{practised}</strong></dd></div>
-            <div><dt><UiText text={"Accuracy"} /></dt><dd><strong className={accuracy === null ? '' : tone(accuracy)}>{accuracy === null ? '—' : `${accuracy}%`}</strong></dd></div>
-          </dl>
-        </header>
-        <nav className="sat-bank-tabs" aria-label={uiCopy("Question bank views")}>
-          <button type="button" aria-current={!historyView ? 'page' : undefined} onClick={() => goTo('practice')}>
-            <BookOpenCheck size={18} /> <UiText text={"Practice"} />
-          </button>
-          <button type="button" aria-current={historyView ? 'page' : undefined} onClick={() => goTo('history')}>
-            <History size={18} /> <UiText text={"History & review"} /> <span>{sets.length}</span>
-          </button>
         </nav>
         {historyView ? (
-          <section className="sat-bank-panel">
-            <div className="sat-bank-panel-title">
+          <>
+            {' '}
+            <dl className="qb-stats" aria-label={uiCopy('Question Bank summary')}>
               <div>
-                <p className="sat-bank-kicker"><UiText text={"Results"} /></p>
-                <h2><UiText text={"Your practice history"} /></h2>
+                <dt>
+                  <UiText text={'Questions'} />
+                </dt>
+                <dd>
+                  <strong>{allQuestions.length}</strong>
+                </dd>
               </div>
-              <History size={22} />
-            </div>
-            <p className="sat-bank-muted">
-              <UiText text={"Open any saved set for its full analysis: score, domains, skills and every question with its explanation."} />
-            </p>
-            {reviewId ? (
-              <p role="status" className="sat-bank-alert">
-                <UiText text={"This saved set is unavailable. Choose a result below."} />
-              </p>
-            ) : null}
-            <div className="sat-bank-history">
-              {sets.length ? (
-                sets.map((set) => (
-                  <button
-                    type="button"
-                    key={set.id}
-                    className="sat-bank-history-card"
-                    onClick={() => goTo('history', set.id)}
-                    aria-label={uiCopy("Review set saved {{value1}}", { value1: String(dateLabel(set.at)) })}
-                  >
-                    <span className={`sat-bank-history-score ${tone(set.percent)}`}>
-                      <strong>{set.percent}%</strong>
-                      <small>{set.correct}/{set.results.length}</small>
-                    </span>
-                    <span className="sat-bank-history-info">
-                      <span className="sat-bank-history-chips">
-                        <span className={`sat-bank-chip ${set.section === 'math' ? 'is-math' : ''}`}>{sectionLabel(set.section)}</span>
-                        {set.seconds !== undefined ? <span className="sat-bank-chip is-quiet"><Clock3 size={12} /> {formatSATDuration(set.seconds)}</span> : null}
-                      </span>
-                      <strong>{set.results.length}<UiText text={"-question practice set"} /></strong>
-                      <small>{dateLabel(set.at)}</small>
-                      <span className="sat-bank-history-bar" aria-hidden="true">
-                        <i className="is-correct" style={{ width: `${(set.correct / set.results.length) * 100}%` }} />
-                        <i className="is-incorrect" style={{ width: `${(set.incorrect / set.results.length) * 100}%` }} />
-                        <i className="is-skipped" style={{ width: `${(set.skipped / set.results.length) * 100}%` }} />
-                      </span>
-                      <span className="sat-bank-history-counts">
-                        {set.correct} <UiText text={"correct ·"} /> {set.incorrect} <UiText text={"incorrect ·"} /> {set.skipped} <UiText text={"skipped"} />
-                      </span>
-                    </span>
-                    <span className="sat-bank-history-action">
-                      <UiText text={"View analysis"} /> <ArrowRight size={16} />
-                    </span>
-                  </button>
-                ))
-              ) : (
-                <div className="sat-bank-empty">
-                  <History size={32} />
-                  <h3><UiText text={"Your next result starts here"} /></h3>
-                  <p><UiText text={"Finish a practice set to unlock its full analysis and review it anytime."} /></p>
-                  <button type="button" className="sat-bank-primary" onClick={() => goTo('practice')}>
-                    <UiText text={"Build a question set"} /> <ArrowRight size={16} />
-                  </button>
-                </div>
-              )}
-            </div>
-            <button type="button" className="sat-bank-mock-link" onClick={() => navigate('/profile')}>
-              <UiText text={"Looking for full mock or section results? Open My Results"} /> <ArrowRight size={16} />
-            </button>
-          </section>
-        ) : (
-          <div className="sat-bank-grid">
-            <section className="sat-bank-panel sat-bank-builder">
+              <div>
+                <dt>
+                  <UiText text={'Saved sets'} />
+                </dt>
+                <dd>
+                  <strong>{sets.length}</strong>
+                </dd>
+              </div>
+              <div>
+                <dt>
+                  <UiText text={'Practised'} />
+                </dt>
+                <dd>
+                  <strong>{practised}</strong>
+                </dd>
+              </div>
+              <div>
+                <dt>
+                  <UiText text={'Accuracy'} />
+                </dt>
+                <dd>
+                  <strong className={accuracy === null ? '' : tone(accuracy)}>
+                    {accuracy === null ? '—' : `${accuracy}%`}
+                  </strong>
+                </dd>
+              </div>
+            </dl>
+            <section className="sat-bank-panel">
               <div className="sat-bank-panel-title">
                 <div>
-                  <p className="sat-bank-kicker"><UiText text={"Step by step"} /></p>
-                  <h2><UiText text={"Build a question set"} /></h2>
+                  <p className="sat-bank-kicker">
+                    <UiText text={'Results'} />
+                  </p>
+                  <h2>
+                    <UiText text={'Your practice history'} />
+                  </h2>
                 </div>
-                <span className="sat-bank-matching" role="status" aria-live="polite">{filtered.length} <UiText text={"matching"} /></span>
+                <History size={22} />
               </div>
-              <p className="sat-bank-builder-intro"><UiText text={"Choose your focus. Make this practice your own."} /></p>
-              {error ? <p role="alert" className="sat-bank-alert">{error}</p> : null}
-              <div className="sat-bank-filters">
-                <fieldset className="sat-bank-choice-field sat-bank-section-field" aria-label={uiCopy("Section")}>
-                  <legend><b>1</b> <UiText text={"Section"} /></legend>
-                  <div className="sat-bank-section-options">
+              <p className="sat-bank-muted">
+                <UiText
+                  text={
+                    'Open any saved set for its full analysis: score, domains, skills and every question with its explanation.'
+                  }
+                />
+              </p>
+              {reviewId ? (
+                <p role="status" className="sat-bank-alert">
+                  <UiText text={'This saved set is unavailable. Choose a result below.'} />
+                </p>
+              ) : null}
+              <div className="sat-bank-history">
+                {sets.length ? (
+                  sets.map((set) => (
+                    <button
+                      type="button"
+                      key={set.id}
+                      className="sat-bank-history-card"
+                      onClick={() => goTo('history', set.id)}
+                      aria-label={uiCopy('Review set saved {{value1}}', { value1: String(dateLabel(set.at)) })}
+                    >
+                      <span className={`sat-bank-history-score ${tone(set.percent)}`}>
+                        <strong>{set.percent}%</strong>
+                        <small>
+                          {set.correct}/{set.results.length}
+                        </small>
+                      </span>
+                      <span className="sat-bank-history-info">
+                        <span className="sat-bank-history-chips">
+                          <span className={`sat-bank-chip ${set.section === 'math' ? 'is-math' : ''}`}>
+                            {sectionLabel(set.section)}
+                          </span>
+                          {set.seconds !== undefined ? (
+                            <span className="sat-bank-chip is-quiet">
+                              <Clock3 size={12} /> {formatSATDuration(set.seconds)}
+                            </span>
+                          ) : null}
+                        </span>
+                        <strong>
+                          {set.results.length}
+                          <UiText text={'-question practice set'} />
+                        </strong>
+                        <small>{dateLabel(set.at)}</small>
+                        <span className="sat-bank-history-bar" aria-hidden="true">
+                          <i
+                            className="is-correct"
+                            style={{ width: `${(set.correct / set.results.length) * 100}%` }}
+                          />
+                          <i
+                            className="is-incorrect"
+                            style={{ width: `${(set.incorrect / set.results.length) * 100}%` }}
+                          />
+                          <i
+                            className="is-skipped"
+                            style={{ width: `${(set.skipped / set.results.length) * 100}%` }}
+                          />
+                        </span>
+                        <span className="sat-bank-history-counts">
+                          {set.correct} <UiText text={'correct ·'} /> {set.incorrect}{' '}
+                          <UiText text={'incorrect ·'} /> {set.skipped} <UiText text={'skipped'} />
+                        </span>
+                      </span>
+                      <span className="sat-bank-history-action">
+                        <UiText text={'View analysis'} /> <ArrowRight size={16} />
+                      </span>
+                    </button>
+                  ))
+                ) : (
+                  <div className="sat-bank-empty">
+                    <History size={32} />
+                    <h3>
+                      <UiText text={'Your next result starts here'} />
+                    </h3>
+                    <p>
+                      <UiText text={'Finish a practice set to unlock its full analysis and review it anytime.'} />
+                    </p>
+                    <button type="button" className="sat-bank-primary" onClick={() => goTo('practice')}>
+                      <UiText text={'Build a question set'} /> <ArrowRight size={16} />
+                    </button>
+                  </div>
+                )}
+              </div>
+              <button type="button" className="sat-bank-mock-link" onClick={() => navigate('/profile')}>
+                <UiText text={'Looking for full mock or section results? Open My Results'} />{' '}
+                <ArrowRight size={16} />
+              </button>
+            </section>
+          </>
+        ) : (
+          <>
+            {activeSet ? (
+              <section className="sat-bank-panel sat-bank-resume" role="status">
+                <span className="sat-bank-resume-icon">
+                  <PlayCircle size={22} />
+                </span>
+                <div>
+                  <p className="sat-bank-kicker">
+                    <UiText text={'Saved set'} />
+                  </p>
+                  <h2>
+                    <UiText text={'Pick up where you left off'} />
+                  </h2>
+                  <p>
+                    <UiText text={'You have an unfinished'} /> {activeSet.keys.length}
+                    <UiText text={'-question set. Your answers are saved.'} />
+                  </p>
+                  <span className="sat-bank-resume-meter" aria-hidden="true">
+                    <i
+                      style={{
+                        width: `${(activeSet.keys.filter((key) => activeSet.answers[key]?.trim()).length / activeSet.keys.length) * 100}%`,
+                      }}
+                    />
+                  </span>
+                  <small>
+                    {activeSet.keys.filter((key) => activeSet.answers[key]?.trim()).length} <UiText text={'of'} />{' '}
+                    {activeSet.keys.length} <UiText text={'answered'} />
+                  </small>
+                </div>
+                <button type="button" className="sat-bank-primary" onClick={resume}>
+                  <UiText text={'Resume practice'} /> <ArrowRight size={17} />
+                </button>
+              </section>
+            ) : null}
+            <div className="qb-grid">
+              <section className="qb-box qb-builder">
+                <h2>
+                  <UiText text="Build a question set" />
+                </h2>
+                {error ? (
+                  <p role="alert" className="sat-bank-alert">
+                    {error}
+                  </p>
+                ) : null}
+                <fieldset className="qb-subject" aria-label={uiCopy('Section')}>
+                  <div>
                     {[
-                      { value: 'math', label: 'Math', detail: 'Equations, data & problem solving', Icon: Calculator },
-                      { value: 'reading-writing', label: 'Reading & Writing', detail: 'Comprehension, grammar & expression', Icon: BookOpenCheck },
-                    ].map(({ value, label, detail, Icon }) => (
-                      <label key={value} className="sat-bank-section-option">
-                        <input type="radio" name="bank-section" value={value} checked={section === value}
-                          aria-label={label} onChange={() => { setSection(value); setDomain('all'); setSkill('all'); setError('') }} />
-                        <span className="sat-bank-option-icon"><Icon size={20} aria-hidden="true" /></span>
-                        <span><strong><UiText text={label} /></strong><small><UiText text={detail} /> · {sectionTotals[value as 'math' | 'reading-writing']} <UiText text={"questions"} /></small></span>
-                        <Check size={16} className="sat-bank-choice-check" aria-hidden="true" />
+                      { value: 'math', label: 'Math' },
+                      { value: 'reading-writing', label: 'Reading & Writing' },
+                    ].map(({ value, label }) => (
+                      <label key={value}>
+                        <input
+                          type="radio"
+                          name="bank-section"
+                          value={value}
+                          checked={section === value}
+                          aria-label={label}
+                          onChange={() => {
+                            setSection(value)
+                            setDomain('all')
+                            setSkill('all')
+                            setError('')
+                          }}
+                        />
+                        <i className="qb-art" />
+                        <strong>
+                          <UiText text={label} />
+                        </strong>
+                        <Check aria-hidden="true" />
                       </label>
                     ))}
                   </div>
                 </fieldset>
-                <SATBankSelect label={uiCopy("Domain / topic")} value={domain}
-                  options={[{ value: 'all', label: 'All domains' }, ...domains.map(value => ({ value, label: value }))]}
-                  onChange={value => { setDomain(value); setSkill('all') }} />
-                <SATBankSelect label={uiCopy("Skill / question type")} value={skill}
-                  options={[{ value: 'all', label: 'All skills' }, ...skills.map(value => ({ value, label: value }))]}
-                  onChange={setSkill} />
-                <fieldset className="sat-bank-choice-field sat-bank-difficulty-field" aria-label={uiCopy("Difficulty")}>
-                  <legend><b>2</b> <UiText text={"Difficulty"} /></legend>
-                  <div className="sat-bank-difficulty-options">
-                    {['all', 'Easy', 'Medium', 'Hard'].map((value, index) => (
+                <div className="qb-selects">
+                  {' '}
+                  <SATBankSelect
+                    label={t('Domains', 'Mavzular', 'Темы')}
+                    value={domain}
+                    options={[
+                      { value: 'all', label: 'All domains' },
+                      ...domains.map((value) => ({ value, label: value })),
+                    ]}
+                    onChange={(value) => {
+                      setDomain(value)
+                      setSkill('all')
+                    }}
+                  />
+                  <SATBankSelect
+                    label={t('Skills', 'Ko‘nikmalar', 'Навыки')}
+                    value={skill}
+                    options={[
+                      { value: 'all', label: 'All skills' },
+                      ...skills.map((value) => ({ value, label: value })),
+                    ]}
+                    onChange={setSkill}
+                  />
+                </div>{' '}
+                <fieldset className="qb-choice-field qb-difficulty-field" aria-label={uiCopy('Difficulty')}>
+                  <legend>
+                    <b>2</b> <UiText text={'Difficulty'} />
+                  </legend>
+                  <div className="qb-difficulty-options">
+                    {['all', 'Easy', 'Medium', 'Hard'].map((value) => (
                       <label key={value} className={`is-${value.toLowerCase()}`}>
-                        <input type="radio" name="bank-difficulty" value={value} checked={level === value}
-                          aria-label={value === 'all' ? uiCopy("All levels") : value} onChange={() => setLevel(value)} />
-                        {index ? <span className="sat-bank-level-bars" aria-hidden="true">
-                          {[1, 2, 3].map(bar => <i key={bar} data-filled={bar <= index} />)}
-                        </span> : <Grid2X2 size={16} aria-hidden="true" />}
-                        <span>{value === 'all' ? <UiText text={"All levels"} /> : value}</span>
+                        <input
+                          type="radio"
+                          name="bank-difficulty"
+                          value={value}
+                          checked={level === value}
+                          aria-label={value === 'all' ? uiCopy('All levels') : value}
+                          onChange={() => setLevel(value)}
+                        />
+                        <span>{value === 'all' ? <UiText text={'All levels'} /> : value}</span>
                       </label>
                     ))}
                   </div>
                 </fieldset>
-                <fieldset className="sat-bank-choice-field sat-bank-progress-field" aria-label={uiCopy("Progress")}>
-                  <legend><b>3</b> <UiText text={"Progress"} /></legend>
-                  <div className="sat-bank-progress-options">
+                <fieldset className="qb-choice-field qb-progress-field" aria-label={uiCopy('Progress')}>
+                  <legend>
+                    <b>3</b> <UiText text={'Progress'} />
+                  </legend>
+                  <div className="qb-progress-options">
                     {[
                       { value: 'all', label: 'All questions', Icon: Grid2X2 },
                       { value: 'unanswered', label: 'Not attempted', Icon: BookOpenCheck },
@@ -463,131 +626,186 @@ function QuestionBankWorkspace({ userId }: { userId: string }) {
                       { value: 'marked', label: 'Marked for Review', Icon: Bookmark },
                     ].map(({ value, label, Icon }) => (
                       <label key={value}>
-                        <input type="radio" name="bank-progress" value={value} checked={status === value}
-                          aria-label={label} onChange={() => setStatus(value)} />
-                        <Icon size={16} aria-hidden="true" /><span><UiText text={label} /></span>
+                        <input
+                          type="radio"
+                          name="bank-progress"
+                          value={value}
+                          checked={status === value}
+                          aria-label={label}
+                          onChange={() => setStatus(value)}
+                        />
+                        <Icon size={16} aria-hidden="true" />
+                        <span>
+                          <UiText text={label} />
+                        </span>
                       </label>
                     ))}
                   </div>
                 </fieldset>
-                <fieldset className="sat-bank-choice-field sat-bank-count-field" aria-label={uiCopy("Questions in set")}>
-                  <legend><b>4</b> <UiText text={"Questions in set"} /></legend>
-                  <div className="sat-bank-count-options">
-                    {[4, 6, 10, 15, 20, 30].map(value => (
+                <fieldset className="qb-choice-field qb-count-field" aria-label={uiCopy('Questions in set')}>
+                  <legend>
+                    <b>4</b> <UiText text={'Questions in set'} />
+                  </legend>
+                  <div className="qb-count-options">
+                    {[4, 6, 10, 15, 20, 30].map((value) => (
                       <label key={value}>
-                        <input type="radio" name="bank-count" value={value} checked={count === value}
-                          aria-label={String(value)} onChange={() => setCount(value)} />
+                        <input
+                          type="radio"
+                          name="bank-count"
+                          value={value}
+                          checked={count === value}
+                          aria-label={String(value)}
+                          onChange={() => setCount(value)}
+                        />
                         <span>{value}</span>
                       </label>
                     ))}
                   </div>
-                  {filtered.length > 0 && filtered.length < count ? (
-                    <p className="sat-bank-count-note" role="status"><UiText text={"Only"} /> {filtered.length} {filtered.length === 1 ? <UiText text={"question matches"} /> : <UiText text={"questions match"} />} <UiText text={"your filters. Your set will include"} /> {filtered.length === 1 ? <UiText text={"it"} /> : <UiText text={"all of them"} />}.</p>
-                  ) : null}
-                </fieldset>
-              </div>
-              {!filtered.length ? (
-                <p role="status" className="sat-bank-alert">
-                  <UiText text={"No questions match these filters."} />{' '}
-                  <button type="button" onClick={reset}><UiText text={"Reset filters"} /></button>
-                </p>
-              ) : null}
-              <div className="sat-bank-launch">
-                <div className="sat-bank-set-summary" aria-live="polite">
-                  <BookOpenCheck size={18} aria-hidden="true" />
-                  <span><strong>{setSize} {setSize === 1 ? <UiText text={"question"} /> : <UiText text={"questions"} />}</strong> · {sectionLabel(section)} · {level === 'all' ? <UiText text={"Mixed difficulty"} /> : level}</span>
+                </fieldset>{' '}
+                {filtered.length > 0 && filtered.length < count ? (
+                  <p className="sat-bank-count-note" role="status">
+                    <UiText text={'Only'} /> {filtered.length}{' '}
+                    {filtered.length === 1 ? (
+                      <UiText text={'question matches'} />
+                    ) : (
+                      <UiText text={'questions match'} />
+                    )}{' '}
+                    <UiText text={'your filters. Your set will include'} />{' '}
+                    {filtered.length === 1 ? <UiText text={'it'} /> : <UiText text={'all of them'} />}.
+                  </p>
+                ) : null}
+                {!filtered.length ? (
+                  <p role="status" className="sat-bank-alert">
+                    <UiText text={'No questions match these filters.'} />{' '}
+                    <button type="button" onClick={reset}>
+                      <UiText text={'Reset filters'} />
+                    </button>
+                  </p>
+                ) : null}
+              </section>
+              <aside className="qb-box qb-summary">
+                <i className="qb-art" />
+                <h2>{t('Your practice set', 'Mashq to‘plamingiz', 'Ваш набор заданий')}</h2>
+                <div aria-live="polite">
+                  <p>
+                    <Layers3 />
+                    {setSize} <UiText text={setSize === 1 ? 'question' : 'questions'} />
+                  </p>
+                  <p>
+                    {section === 'math' ? <Calculator /> : <BookOpenCheck />}
+                    {sectionLabel(section)}
+                  </p>
+                  <p>
+                    <BarChart3 />
+                    {level === 'all' ? <UiText text="Mixed difficulty" /> : level}
+                  </p>
                 </div>
-                <div className="sat-bank-build-actions">
-                  <button type="button" className="sat-bank-primary" onClick={() => start()} disabled={!filtered.length}>
-                    <UiText text={"Start"} /> {setSize} {setSize === 1 ? <UiText text={"question"} /> : <UiText text={"questions"} />} <ArrowRight size={17} />
-                  </button>
-                  <button type="button" className="sat-bank-reset" onClick={reset}><RotateCcw size={14} aria-hidden="true" /> <UiText text={"Reset filters"} /></button>
-                </div>
-              </div>
-              <p className="sat-bank-muted"><UiText text={"Untimed practice · Answers save automatically · Full analysis after finishing"} /></p>
-            </section>
-            <aside className="sat-bank-side">
-              {activeSet ? (
-                <section className="sat-bank-panel sat-bank-resume" role="status">
-                  <span className="sat-bank-resume-icon"><PlayCircle size={22} /></span>
-                  <div>
-                    <p className="sat-bank-kicker"><UiText text={"Saved set"} /></p>
-                    <h2><UiText text={"Pick up where you left off"} /></h2>
-                    <p><UiText text={"You have an unfinished"} /> {activeSet.keys.length}<UiText text={"-question set. Your answers are saved."} /></p>
-                    <span className="sat-bank-resume-meter" aria-hidden="true">
-                      <i style={{ width: `${(activeSet.keys.filter((key) => activeSet.answers[key]?.trim()).length / activeSet.keys.length) * 100}%` }} />
-                    </span>
-                    <small>{activeSet.keys.filter((key) => activeSet.answers[key]?.trim()).length} <UiText text={"of"} /> {activeSet.keys.length} <UiText text={"answered"} /></small>
-                  </div>
-                  <button type="button" className="sat-bank-primary" onClick={resume}><UiText text={"Resume practice"} /> <ArrowRight size={17} /></button>
-                </section>
-              ) : null}
+                <button type="button" className="il-primary" onClick={() => start()} disabled={!filtered.length}>
+                  <UiText text={'Start'} /> {setSize}{' '}
+                  {setSize === 1 ? <UiText text={'question'} /> : <UiText text={'questions'} />}{' '}
+                  <ArrowRight size={17} />
+                </button>
+              </aside>
+            </div>
+            <div className="qb-info">
+              <span role="status">
+                {filtered.length} <UiText text="matching" />
+              </span>
+              <button type="button" className="sat-bank-reset" onClick={reset}>
+                <RotateCcw size={14} aria-hidden="true" /> <UiText text={'Reset filters'} />
+              </button>
+            </div>
+            <div className="qb-insights">
+              {' '}
               {sets[0] ? (
                 <section className="sat-bank-panel sat-bank-last">
                   <div className="sat-bank-panel-title">
                     <div>
-                      <p className="sat-bank-kicker"><UiText text={"Latest result"} /></p>
-                      <h2>{sets[0].results.length}<UiText text={"-question set"} /></h2>
+                      <p className="sat-bank-kicker">
+                        <UiText text={'Latest result'} />
+                      </p>
+                      <h2>
+                        {sets[0].results.length}
+                        <UiText text={'-question set'} />
+                      </h2>
                     </div>
                     <span className={`sat-bank-last-score ${tone(sets[0].percent)}`}>{sets[0].percent}%</span>
                   </div>
-                  <p className="sat-bank-muted">{sectionLabel(sets[0].section)} · {dateLabel(sets[0].at)}</p>
+                  <p className="sat-bank-muted">
+                    {sectionLabel(sets[0].section)} · {dateLabel(sets[0].at)}
+                  </p>
                   <button type="button" className="sat-bank-secondary" onClick={() => goTo('history', sets[0].id)}>
-                    <BarChart3 size={16} /> <UiText text={"View full analysis"} /> <ArrowRight size={15} />
+                    <BarChart3 size={16} /> <UiText text={'View full analysis'} /> <ArrowRight size={15} />
                   </button>
                 </section>
               ) : null}
-              <section className="sat-bank-panel">
-                <div className="sat-bank-panel-title">
-                  <div>
-                    <p className="sat-bank-kicker"><UiText text={"Personal insight"} /></p>
-                    <h2><UiText text={"Skills to strengthen"} /></h2>
+              {skillStats.length > 0 && (
+                <section className="sat-bank-panel">
+                  <div className="sat-bank-panel-title">
+                    <div>
+                      <p className="sat-bank-kicker">
+                        <UiText text={'Personal insight'} />
+                      </p>
+                      <h2>
+                        <UiText text={'Skills to strengthen'} />
+                      </h2>
+                    </div>
+                    <Target size={20} />
                   </div>
-                  <Target size={20} />
-                </div>
-                {skillStats.length ? (
-                  <div className="sat-bank-skills">
-                    {skillStats.map(([key, stat]) => {
-                      const percent = Math.round((stat.correct / stat.total) * 100)
-                      return (
-                        <button
-                          key={key}
-                          type="button"
-                          onClick={() => {
-                            const [area, ...rest] = key.split(':')
-                            setSection(area)
-                            setDomain('all')
-                            setSkill(rest.join(':'))
-                            setLevel('all')
-                            setStatus('all')
-                          }}
-                        >
-                          <span className="sat-bank-skill-top">
-                            <span>{key.split(':').slice(1).join(':')}</span>
-                            <strong className={tone(percent)}>{percent}%</strong>
-                          </span>
-                          <span className="sat-bank-skill-meter"><i className={tone(percent)} style={{ width: `${percent}%` }} /></span>
-                          <small>{stat.correct}/{stat.total} <UiText text={"correct · Practise this skill"} /> <ArrowRight size={12} /></small>
-                        </button>
-                      )
-                    })}
-                  </div>
-                ) : (
-                  <div className="sat-bank-skills-empty">
-                    <Sparkles size={20} />
-                    <p><UiText text={"Complete at least four questions in a skill to see reliable recommendations."} /></p>
-                  </div>
-                )}
-                <p className="sat-bank-muted"><UiText text={"Completed mocks and question sets contribute to this view."} /></p>
-                <button type="button" className="sat-bank-mock-link" onClick={() => goTo('history')}>
-                  <Layers3 size={16} /> <UiText text={"Review past question sets"} /> <ArrowRight size={16} />
-                </button>
-              </section>
-            </aside>
-          </div>
+                  {skillStats.length ? (
+                    <div className="sat-bank-skills">
+                      {skillStats.map(([key, stat]) => {
+                        const percent = Math.round((stat.correct / stat.total) * 100)
+                        return (
+                          <button
+                            key={key}
+                            type="button"
+                            onClick={() => {
+                              const [area, ...rest] = key.split(':')
+                              setSection(area)
+                              setDomain('all')
+                              setSkill(rest.join(':'))
+                              setLevel('all')
+                              setStatus('all')
+                            }}
+                          >
+                            <span className="sat-bank-skill-top">
+                              <span>{key.split(':').slice(1).join(':')}</span>
+                              <strong className={tone(percent)}>{percent}%</strong>
+                            </span>
+                            <span className="sat-bank-skill-meter">
+                              <i className={tone(percent)} style={{ width: `${percent}%` }} />
+                            </span>
+                            <small>
+                              {stat.correct}/{stat.total} <UiText text={'correct · Practise this skill'} />{' '}
+                              <ArrowRight size={12} />
+                            </small>
+                          </button>
+                        )
+                      })}
+                    </div>
+                  ) : (
+                    <div className="sat-bank-skills-empty">
+                      <Sparkles size={20} />
+                      <p>
+                        <UiText
+                          text={'Complete at least four questions in a skill to see reliable recommendations.'}
+                        />
+                      </p>
+                    </div>
+                  )}
+                  <p className="sat-bank-muted">
+                    <UiText text={'Completed mocks and question sets contribute to this view.'} />
+                  </p>
+                  <button type="button" className="sat-bank-mock-link" onClick={() => goTo('history')}>
+                    <Layers3 size={16} /> <UiText text={'Review past question sets'} /> <ArrowRight size={16} />
+                  </button>
+                </section>
+              )}
+            </div>
+          </>
         )}
-        </div>
       </div>
-    </main>
+    </SATLibraryShell>
   )
 }

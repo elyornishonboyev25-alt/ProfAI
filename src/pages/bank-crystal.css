@@ -1,0 +1,291 @@
+.sat-library .il-body #sat-test-panel.qb {
+  padding: 0;
+  min-height: 0;
+  background: white;
+  color: var(--ink);
+  --qb-red: var(--azure);
+  & .qb-grid,
+  & .qb-insights {
+    display: grid;
+    grid-template-columns: minmax(0, 2.14fr) minmax(0, 1fr);
+    gap: 1.2em;
+  }
+  & .qb-box,
+  & .sat-bank-panel,
+  & .qb-stats {
+    border: 1px solid var(--silver);
+    border-radius: 1.12em;
+    background: white;
+    box-shadow: 0 4px 8px -5px #19254833;
+    padding: 1.55em;
+    min-width: 0;
+  }
+  & .sat-bank-panel {
+    margin-bottom: 1em;
+  }
+  & .qb-box {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 1.1em;
+  }
+  & .qb-box h2 {
+    font:
+      850 2em/1.1 CrystalInter,
+      Arial,
+      sans-serif;
+    letter-spacing: -0.05em;
+    margin: 0;
+  }
+  & fieldset {
+    margin: 0;
+    border: 0;
+    min-width: 0;
+    padding: 0;
+  }
+  & fieldset label {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    line-height: 1.2;
+    font-weight: 700;
+    text-align: center;
+  }
+  & fieldset input {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    width: 100%;
+    height: 100%;
+    cursor: pointer;
+    margin: 0;
+  }
+  & fieldset label:has(:focus-visible) {
+    outline: 3px solid #558aff;
+    outline-offset: 3px;
+  }
+  & .qb-art {
+    display: block;
+    flex: none;
+    background: url('../components/sat/bank.webp') 0 center/300% auto no-repeat;
+    aspect-ratio: 1.34;
+    width: 38%;
+  }
+  & .qb-subject label:last-child i {
+    background-position: 50% center;
+  }
+  & .qb-subject > div,
+  & .qb-selects {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.9em;
+  }
+  & .qb-subject label {
+    border: 2px solid #c2cad7;
+    border-radius: 0.6em;
+    gap: 0.45em;
+    text-align: left;
+    padding: 0.12em 0.6em;
+    font-size: 1.5em;
+    justify-content: start;
+  }
+  & .qb-subject strong {
+    font-weight: 840;
+    letter-spacing: -0.04em;
+    overflow-wrap: anywhere;
+  }
+  & .qb-subject svg {
+    margin-left: auto;
+    flex: none;
+    width: 1em;
+    height: 1em;
+    color: transparent;
+    border: 2px solid #919aad;
+    border-radius: 50%;
+    padding: 3px;
+    stroke-width: 3;
+  }
+  & .qb-subject label:has(:checked) {
+    background: linear-gradient(125deg, #e3ebff, white);
+    border-color: var(--azure);
+  }
+  & .qb-subject :checked ~ svg {
+    background: var(--azure);
+    border-color: var(--azure);
+    color: white;
+  }
+  & .qb-selects {
+    margin-top: 0.5em;
+  }
+  & .sat-bank-select {
+    display: flex;
+    align-items: center;
+    gap: 1em;
+  }
+  & .sat-bank-select label,
+  & legend {
+    font-size: 1.03em;
+    letter-spacing: -0.03em;
+    color: inherit;
+    font-weight: 820;
+    margin: 0;
+  }
+  & .sat-bank-select:first-child label {
+    min-width: 6.7em;
+  }
+  & .sat-bank-select-trigger {
+    min-height: 2.45em;
+    min-width: 0;
+    background: linear-gradient(white, #f8f9fc);
+    border: 1px solid var(--silver);
+    border-radius: 0.65em;
+    padding: 0.46em 1em;
+    line-height: 1.25;
+    font-size: 1em;
+  }
+  & .sat-bank-select-trigger span {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  & legend {
+    float: left;
+    min-width: 7.7em;
+    padding: 0.45em 0.9em 0 0;
+  }
+  & legend b,
+  & .qb-choice-field svg {
+    display: none;
+  }
+  & .qb-choice-field > div {
+    display: flex;
+    gap: 0.6em;
+    flex-wrap: wrap;
+  }
+  & .qb-choice-field label {
+    font-size: 0.94em;
+    border-radius: 2em;
+    padding: 0.54em 1em;
+    min-width: 3.5em;
+    border: 1px solid #cbd2df;
+    background: linear-gradient(white, #edf0f6);
+    box-shadow: 0 2px 3px #14244614;
+  }
+  & .qb-progress-field label {
+    font-size: 0.85em;
+    padding-inline: 0.8em;
+  }
+  & .qb-choice-field label:has(:checked) {
+    background: linear-gradient(145deg, #0558ff, #001bfc);
+    color: white;
+    border-color: var(--azure);
+  }
+  & fieldset label:hover {
+    border-color: var(--azure);
+  }
+  & .qb-summary .qb-art {
+    width: 70%;
+    align-self: center;
+    background-position: 100% center;
+    margin: -0.7em 0 -1em;
+  }
+  & .qb-summary p {
+    display: flex;
+    align-items: center;
+    gap: 0.7em;
+    margin: 0;
+    font-weight: 660;
+    font-size: 1.2em;
+  }
+  & .qb-summary div {
+    display: grid;
+    gap: 0.75em;
+  }
+  & .qb-summary button {
+    font-size: 1.25em;
+    padding: 0.8em 0.5em;
+  }
+  & .qb-info,
+  & .qb-stats {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1em;
+    flex-wrap: wrap;
+    margin: 1em 0;
+  }
+  & .qb-info {
+    font-size: 0.88em;
+    color: #505c72;
+  }
+  & .qb-stats dd {
+    font-size: 1.6em;
+  }
+  & .sat-bank-primary {
+    background: var(--azure);
+    color: white;
+  }
+  @media (max-width: 1050px) {
+    & .qb-grid,
+    & .qb-insights {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    & .qb-summary .qb-art {
+      width: 10em;
+    }
+    & .qb-summary {
+      align-items: center;
+    }
+    & .qb-summary button {
+      width: 100%;
+    }
+  }
+  @media (max-width: 700px) {
+    & .qb-box {
+      padding: 1em;
+    }
+    & .qb-box h2 {
+      font-size: 1.55em;
+    }
+    & .qb-selects {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    & .sat-bank-select label {
+      min-width: 6.7em;
+    }
+    & legend {
+      float: none;
+      padding: 0;
+      margin-bottom: 0.65em;
+    }
+    & .qb-choice-field label {
+      flex: auto;
+      min-width: 0;
+      padding: 0.7em 0.55em;
+    }
+    & .qb-progress-field label {
+      flex: 1 0 44%;
+    }
+    & .qb-subject label {
+      font-size: 1.06em;
+      flex-direction: column;
+      padding: 0.6em 0.15em;
+      text-align: center;
+      justify-content: center;
+    }
+    & .qb-subject svg {
+      position: absolute;
+      top: 0.4em;
+      right: 0.4em;
+      pointer-events: none;
+    }
+    & .qb-subject .qb-art {
+      width: 60%;
+    }
+    & .qb-count-options {
+      gap: 4px;
+    }
+  }
+}

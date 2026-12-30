@@ -1,0 +1,379 @@
+.lab-home,
+.shadowing-studio {
+  --lab: url(./shadow-art.webp);
+  & .lab-mic,
+  & .lab-art i {
+    display: block;
+    background: white var(--lab) no-repeat;
+    background-size: 76.8em 51.2em;
+  }
+  & .lab-mic {
+    width: 17em;
+    height: 16.6em;
+    background-position: -53.5em -0.35em;
+    clip-path: polygon(0 26%, 35% 26%, 37% 19%, 40% 0, 74% 0, 74% 26%, 100% 26%, 100% 100%, 0 100%);
+    position: absolute;
+    right: 6em;
+    top: 0.16em;
+    font-size: 0.75em;
+  }
+}
+.pod-home.lab-home {
+  padding-bottom: 2em;
+  & header a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3em;
+    color: #043cff;
+    font-size: 1.26em;
+    text-decoration: none;
+  }
+  & header p {
+    max-width: 74%;
+  }
+  & .pod-feature {
+    grid-template-columns: 21.6em minmax(0, 1fr);
+    padding-right: 1em;
+  }
+  & .pod-feature h2 {
+    font-size: 3.02em;
+    line-height: 1.03;
+    margin: 0.25em 0;
+  }
+  & .pod-feature > div {
+    padding: 0.8em 0;
+  }
+  & .lab-art {
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+  }
+  & .lab-art img {
+    max-width: 92%;
+    border-radius: 0.65em;
+  }
+  & .lab-art i {
+    width: 20em;
+    height: 17.65em;
+    background-position: -2em -21.86em;
+  }
+  & .lab-art .speech {
+    width: 9.8em;
+    height: 5.85em;
+    background-position: -1.85em -44em;
+  }
+  & .lab-art .award {
+    width: 5.2em;
+    height: 7em;
+    background-position: -40.8em -43.35em;
+    clip-path: polygon(
+      30% 0,
+      70% 0,
+      70% 11%,
+      100% 11%,
+      100% 91%,
+      80% 91%,
+      80% 100%,
+      20% 100%,
+      20% 91%,
+      0 91%,
+      0 11%,
+      30% 11%
+    );
+  }
+  & .pod-feature :is(.speech, .award) {
+    font-size: 2em;
+  }
+  & .pod-rows .award {
+    font-size: 0.9em;
+  }
+  & .lab-topics {
+    flex-wrap: wrap;
+    font-size: 0.78em;
+  }
+  & .lab-steps {
+    margin-top: 2em;
+    display: flex;
+    gap: 0.55em;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  & .lab-steps > * {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4em;
+    border-radius: 3em;
+    font-size: 1.36em;
+    min-height: 2.35em;
+    flex: auto;
+    padding: 0 0.55em;
+    background: linear-gradient(white, #bccada);
+    border: 1px solid #7d93b7;
+    box-shadow: 0 0.1em 0.2em #12214430;
+  }
+  & .lab-steps button {
+    background: linear-gradient(#0085ff, #002bfc);
+    color: white;
+    font-size: 1.52em;
+    min-height: 2.6em;
+    border: none;
+  }
+  & .lab-steps button:hover {
+    filter: brightness(1.12);
+  }
+  & .lab-total {
+    margin: 1em 0;
+    text-align: center;
+    color: #344771;
+  }
+  & .learning-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1em;
+  }
+  & .learning-pagination button {
+    display: flex;
+    align-items: center;
+    color: #003fff;
+  }
+  & .learning-pagination button:disabled {
+    opacity: 0.45;
+  }
+  @media (max-width: 850px) {
+    & header a {
+      font-size: 1em;
+    }
+    & header p {
+      max-width: 65%;
+    }
+    & .lab-mic {
+      right: 1em;
+      top: 1em;
+      font-size: 1.53vw;
+    }
+    & .pod-feature .lab-art {
+      position: absolute;
+      top: 1.2em;
+      left: 1.2em;
+      font-size: 0.3em;
+      max-width: 20em;
+    }
+    & .pod-feature > div {
+      padding: 0;
+    }
+    & .pod-feature :is(h2, p, strong) {
+      padding-left: 6.4em;
+    }
+    & .pod-feature h2 {
+      font-size: 1.4em;
+      padding-left: 4.55em;
+    }
+    & .lab-steps {
+      margin-top: 1.4em;
+      gap: 0.4em;
+    }
+    & .lab-steps span {
+      font-size: 0.93em;
+    }
+    & .lab-steps button {
+      font-size: 1.15em;
+      width: 100%;
+    }
+    & .pod-rows .lab-art {
+      font-size: 0.63em;
+    }
+  }
+}
+.shadowing-studio.learning-page {
+  background: white;
+  font-family: CrystalInter, Arial, sans-serif;
+  color: #080c19;
+  padding: 1rem;
+  & .shadowing-heading {
+    background: white;
+    border: none;
+    position: relative;
+    padding: 0 110px 0 0;
+  }
+  & .lab-mic {
+    font-size: 6px;
+    right: 0;
+  }
+  & .shadowing-heading h1 {
+    font-weight: 900;
+    letter-spacing: -0.05em;
+    line-height: 1.07;
+    margin: 0.2em 0;
+    font-size: clamp(23px, 2.5vw, 38px);
+  }
+  & :is(.shadowing-sections, .shadowing-record-panel, .shadowing-main > div) {
+    border: 1px solid #8cacff;
+    border-radius: 20px;
+    box-shadow: 0 5px 18px #0043ff08;
+  }
+  & :is(.learning-eyebrow, .premium-back-btn-sm) {
+    color: #053eff;
+    font-weight: 800;
+  }
+  & .shadowing-main {
+    position: static;
+  }
+  & .shadowing-record-panel {
+    background: #f6f9ff;
+    padding: 16px;
+  }
+  & h2 {
+    font-weight: 850;
+    letter-spacing: -0.035em;
+    font-size: 1.2rem;
+  }
+  & :is(.learning-primary, .lab-record, .lab-stop, .lab-count button) {
+    border-radius: 2em;
+    background: linear-gradient(#007aff, #0034f9);
+    color: white;
+    font-weight: 750;
+    padding: 12px 20px;
+  }
+  & .lab-stop {
+    background: #c62745;
+  }
+  & .shadowing-completion span {
+    background: #0745ff;
+  }
+  & input {
+    accent-color: #004aff;
+  }
+  & .lab-count {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: #031033a8;
+    display: grid;
+    place-items: center;
+    backdrop-filter: blur(8px);
+  }
+  & .lab-count div {
+    background: white;
+    color: #0a1b52;
+    text-align: center;
+    padding: 2rem;
+    border-radius: 2rem;
+    width: min(90vw, 370px);
+    font-weight: 800;
+  }
+  & .lab-count svg {
+    margin: 0 auto 0.6em;
+    color: #073eff;
+  }
+  & .lab-count strong {
+    display: block;
+    font-size: 7rem;
+    line-height: 1.2;
+    color: #003aff;
+  }
+  @media (max-width: 600px) {
+    & .shadowing-heading {
+      padding-right: 0;
+    }
+    & .lab-mic {
+      display: none;
+    }
+  }
+}
+.lab-live {
+  position: fixed;
+  z-index: 90;
+  bottom: 1em;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #101d47;
+  color: white;
+  border-radius: 2em;
+  padding: 0.4em 0.5em 0.4em 1em;
+  display: flex;
+  align-items: center;
+  gap: 0.7em;
+  white-space: nowrap;
+  font-weight: 750;
+  box-shadow: 0 4px 22px #0d225b42;
+}
+.lab-live button {
+  border-radius: 2em;
+  background: #cf2045;
+  padding: 0.55em 0.85em;
+}
+.shadowing-studio .shadowing-record-panel:has(.lab-stop) {
+  padding-bottom: 5em;
+}
+.shadowing-studio .shadowing-main {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.shadowing-studio .shadowing-main > div {
+  margin: 0;
+}
+.shadowing-studio .shadowing-record-panel {
+  order: -1;
+}
+.shadowing-studio .shadowing-record-panel > div {
+  margin-top: 0;
+}
+.shadowing-studio .shadowing-record-panel .lab-record {
+  margin: 0;
+}
+.shadowing-studio .shadowing-record-panel .learning-primary {
+  margin-top: 0.65em;
+}
+.shadowing-studio .shadowing-record-panel > div {
+  margin-top: 0.6em;
+}
+@media (min-width: 1050px) {
+  .shadowing-studio .shadowing-record-panel {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 0.5em;
+  }
+  .shadowing-studio .shadowing-record-panel > :is(h2, p) {
+    grid-column: 1/-1;
+    margin: 0;
+  }
+  .shadowing-studio .shadowing-record-panel:has(audio) {
+    display: block;
+  }
+  .shadowing-studio .shadowing-record-panel > div {
+    max-width: 100%;
+  }
+  .shadowing-studio .shadowing-heading h1 {
+    font-size: 1.85rem;
+  }
+  .shadowing-studio .shadowing-workspace > * + * {
+    margin-top: 0.65rem;
+  }
+}
+.shadowing-studio dialog.lab-count {
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  border: 0;
+  padding: 0;
+  margin: 0;
+}
+.shadowing-studio dialog.lab-count::backdrop {
+  background: transparent;
+}
+.lab-live {
+  z-index: 9999;
+  font-family: CrystalInter, Arial, sans-serif;
+}
+.pod-home.lab-home .lab-art:has(img[hidden])::after {
+  content: '';
+  display: block;
+  width: 9.8em;
+  height: 5.85em;
+  background: white var(--lab) no-repeat -1.85em -44em / 76.8em 51.2em;
+}

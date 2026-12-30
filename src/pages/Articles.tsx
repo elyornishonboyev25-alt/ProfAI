@@ -5,9 +5,10 @@ import { articles, articleCategories, articleWordCount, type ArticleCategory } f
 import { getArticleProgressMap } from '@/utils/articleProgressStore'
 import { useCopy } from '@/i18n/interface'
 import { useBillingText } from '@/features/billing/copy'
+import { LibraryPagination, LIBRARY_PAGE_SIZE } from '@/components/learning/LibraryControls'
 import './reading-library.css'
 
-const featuredArticles = new Set(articles.slice(0, 4).map(article => article.slug))
+const featuredArticles = new Set(articles.slice(0, 4).map((article) => article.slug))
 const featured: ArticleCategory[] = ['Mindset', 'Science', 'Society', 'Learning']
 const more = articleCategories.filter(
   (category) => !featured.includes(category) && articles.some((a) => a.category === category),
@@ -22,6 +23,7 @@ export default function Articles() {
   const search = useDeferredValue(query.trim().toLowerCase())
   function update(key: string, value: string) {
     const next = new URLSearchParams(params)
+    if (key !== 'page') next.delete('page')
     if (value) next.set(key, value)
     else next.delete(key)
     setParams(next, { replace: true, preventScrollReset: true })
@@ -35,6 +37,10 @@ export default function Articles() {
         [a.title, a.teaser, a.category, c(a.category), ...a.tags].some((s) =>
           s.toLowerCase().includes(search),
         )),
+  )
+  const page = Math.max(
+    1,
+    Math.min(Math.ceil(filtered.length / LIBRARY_PAGE_SIZE), Math.floor(Number(params.get('page'))) || 1),
   )
   const selectedMore = active !== 'All' && more.includes(active)
   return (
@@ -117,7 +123,7 @@ export default function Articles() {
           </div>
         )}
         <div className="read-grid">
-          {filtered.map((article) => {
+          {filtered.slice((page - 1) * LIBRARY_PAGE_SIZE, page * LIBRARY_PAGE_SIZE).map((article) => {
             const percent = Math.max(0, Math.min(100, progress[article.slug] ?? 0))
             const read = percent >= 90
             return (
@@ -144,6 +150,14 @@ export default function Articles() {
             )
           })}
         </div>
+        <LibraryPagination
+          page={page}
+          total={filtered.length}
+          onPage={(value) => {
+            update('page', String(value))
+            document.querySelector('.read-filters')?.scrollIntoView({ block: 'start' })
+          }}
+        />
         <Link className="read-vocab" to="/vocabulary/articles">
           <BookOpen />
           {c('Articles Vocabulary')}

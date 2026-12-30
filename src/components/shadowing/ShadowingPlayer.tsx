@@ -1,9 +1,11 @@
+import { createPortal } from 'react-dom'
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { ArrowLeft, ArrowRight, Check, ChevronDown, ChevronUp, Download, Headphones, Loader2, Mic, Pause, Play, RotateCcw, Share2, Square } from 'lucide-react'
 import { formatClock, loadYouTubeApi, type YTPlayer } from '@/lib/youtube'
 import { shareShadowingRecording, type ShadowingVideoDetail } from '@/services/shadowing'
 import { prepareShadowingLesson } from '../../../backend/src/services/shadowingLesson'
 import { useCopy } from '@/i18n/interface'
+import { useBillingText } from '@/features/billing/copy'
 import VideoPlaybackError from '@/components/learning/VideoPlaybackError'
 
 type Props = { video: ShadowingVideoDetail; onBack: () => void }
@@ -50,6 +52,33 @@ export default function ShadowingPlayer({ video, onBack }: Props) {
     }
     try { localStorage.setItem(progressKey, JSON.stringify({ signature: lesson.segments.map(section => `${section.startSec}:${section.endSec}`).join('|'), completed: [...completed] })) } catch { /* Practice works without browser storage. */ }
   }, [completed, lesson, progressKey])
+  const t = useBillingText()
+  const [count, setCount] = useState(0)
+  const cancelCount = useRef<(() => void) | null>(null)
+  function prepare() {
+    recordPlayback.current?.pause()
+    if (ready.audio) audio.current?.pauseVideo()
+    if (ready.video) main.current?.pauseVideo()
+    cancelCount.current?.()
+    setCount(3)
+    return new Promise<boolean>(resolve => {
+      let left = 3
+      function finish(start: boolean) {
+        window.clearInterval(timer)
+        document.removeEventListener("visibilitychange", onVisibility)
+        cancelCount.current = null
+        if (mounted.current) setCount(0)
+        resolve(start && mounted.current)
+      }
+      const timer = window.setInterval(() => {
+        if (--left === 0) finish(true)
+        else setCount(left)
+      }, 1000)
+      function onVisibility() { if (document.hidden) finish(false) }
+      document.addEventListener("visibilitychange", onVisibility)
+      cancelCount.current = () => finish(false)
+    })
+  }
   const [recording, setRecording] = useState(false)
   const [recordSeconds, setRecordSeconds] = useState(0)
   useEffect(() => {
@@ -188,6 +217,12 @@ export default function ShadowingPlayer({ video, onBack }: Props) {
         state.pendingSeek = false
       }
       if (!state.playing) return
+      // An old timestamp can arrive even after one valid sample at the new start.
+      if (state.kind === 'audio' && segment && time > segment.endSec + 2) {
+        state.pendingSeek = true
+        seekRequestedAt.current = Date.now()
+        return
+      }
       if (end !== undefined && time >= end) {
         state.playing = false
         player.pauseVideo()
@@ -216,6 +251,7 @@ export default function ShadowingPlayer({ video, onBack }: Props) {
     mounted.current = true
     return () => {
       mounted.current = false
+      cancelCount.current?.()
       if (recordTimer.current !== null) window.clearTimeout(recordTimer.current)
       if (recorder.current?.state === 'recording') recorder.current.stop()
       stream.current?.getTracks().forEach(track => track.stop())
@@ -299,6 +335,11 @@ export default function ShadowingPlayer({ video, onBack }: Props) {
       const chunks: BlobPart[] = []
       const mimeType = ['audio/webm;codecs=opus', 'audio/mp4', 'audio/ogg;codecs=opus'].find(type => MediaRecorder.isTypeSupported(type))
       const instance = new MediaRecorder(input, { ...(mimeType ? { mimeType } : {}), audioBitsPerSecond: 64000 })
+      if (!(await prepare())) {
+        input.getTracks().forEach(track => track.stop())
+        recordingBusy.current = false
+        return
+      }
       const recordingStart = Date.now()
       recorder.current = instance
       instance.ondataavailable = event => { if (event.data.size) chunks.push(event.data) }
@@ -307,10 +348,10 @@ export default function ShadowingPlayer({ video, onBack }: Props) {
         if (recordTimer.current !== null) window.clearTimeout(recordTimer.current)
         recordingBusy.current = false
         if (!mounted.current) return
-        if (objectUrl.current) URL.revokeObjectURL(objectUrl.current)
         const blob = new Blob(chunks, { type: instance.mimeType || chunks.find(chunk => chunk instanceof Blob)?.type || 'audio/webm' })
         setRecording(false)
         if (!blob.size) { setRecordError(c('No audio was captured. Please record again.')); return }
+        if (objectUrl.current) URL.revokeObjectURL(objectUrl.current)
         recorded.current = { blob, durationSec: Math.max(0.1, Math.min(120, (Date.now() - recordingStart) / 1000)), key: crypto.randomUUID() }
         setShareLink('')
         setShareStatus('')
@@ -325,7 +366,7 @@ export default function ShadowingPlayer({ video, onBack }: Props) {
         if (mounted.current) { setRecording(false); setRecordError(c('Recording failed. Please try again.')) }
       }
       instance.start()
-      startPractice()
+      if (ready.video && !errors.video) startPractice()
       recordTimer.current = window.setTimeout(() => { if (instance.state === 'recording') instance.stop() }, 120000)
       setRecording(true)
     } catch {
@@ -363,8 +404,14 @@ export default function ShadowingPlayer({ video, onBack }: Props) {
   const caption = lesson.captions.find(cue => position >= cue.startSec && position < cue.endSec)
   const mainPlaying = playing && playback.current.kind === 'video'
   return <div className="shadowing-workspace mx-auto max-w-6xl space-y-5">
+    {count > 0 && <dialog ref={node=>{if(node && !node.open) node.showModal?.()}} onCancel={()=>cancelCount.current?.()} className="lab-count" role="dialog" aria-modal="true" aria-label={c('Shadowing Lab')}>
+      <div><Mic/><p>{requestingMicrophone ? t('Recording starts in','Yozuv boshlanishiga','До начала записи') : t('Practice starts in','Mashq boshlanishiga','До начала практики')}</p>
+      <strong role="status">{count}</strong>
+      <button autoFocus onKeyDown={event => { if(event.key==='Escape') cancelCount.current?.() }} onClick={()=>cancelCount.current?.()}>{t('Cancel','Bekor qilish','Отмена')}</button></div>
+    </dialog>}
+    {recording && createPortal(<div className="lab-live"><Mic size={18}/>{formatClock(recordSeconds)}<button onClick={()=>recorder.current?.stop()}>{c('Stop recording')}</button></div>, document.body)}
     <button type="button" onClick={onBack} className="premium-back-btn-sm"><ArrowLeft size={16} />{c('Library')}</button>
-    <header className="shadowing-heading"><p className="learning-eyebrow"><Mic size={16} />{c('Shadowing Lab')}</p><h1 className="text-2xl font-bold text-slate-900">{video.title}</h1><p className="mt-2 text-sm text-slate-600">{c('Watch the video, prepare with audio sections, then practise the whole lesson.')} · {formatClock(duration)}</p></header>
+    <header className="shadowing-heading"><i className="lab-mic" aria-hidden="true"/><p className="learning-eyebrow"><Mic size={16} />{c('Shadowing Lab')}</p><h1 className="text-2xl font-bold text-slate-900">{video.title}</h1><p className="mt-2 text-sm text-slate-600">{c('Watch the video, prepare with audio sections, then practise the whole lesson.')} · {formatClock(duration)}</p></header>
     <div className="shadowing-layout grid items-start gap-5 lg:grid-cols-[1.5fr_1fr]">
       <section className="shadowing-main space-y-4">
         <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white">
@@ -391,8 +438,10 @@ export default function ShadowingPlayer({ video, onBack }: Props) {
         {(errors.video || errors.audio) && <button type="button" disabled={recording || requestingMicrophone} onClick={() => { playback.current.playing = false; setPlaying(false); setSpeed(1); setRetry(value => value + 1) }} className="learning-secondary"><RotateCcw size={16} />{c('Retry player')}</button>}
         <div className="shadowing-record-panel rounded-2xl border border-slate-200 bg-white p-5">
           <h2 className="font-bold">{c('Ready for the whole video?')}</h2><p className="mt-2 text-sm text-slate-600">{c('Practise the audio sections at your own pace. Start the final practice when you feel ready.')}</p>
-          <button type="button" disabled={!ready.video || errors.video || recording || requestingMicrophone} onClick={startPractice} className="learning-primary mt-4 disabled:opacity-50"><Play size={17} />{c('I am ready — start practice')}</button>
-          <div className="mt-4 space-y-3"><button type="button" disabled={sharing || requestingMicrophone || (!recording && (!ready.video || errors.video))} onClick={() => recording ? recorder.current?.stop() : void record()} className="learning-secondary">{requestingMicrophone ? <Loader2 size={16} className="animate-spin" /> : recording ? <Square size={16} /> : <Mic size={16} />}{c(requestingMicrophone ? 'Opening microphone…' : recording ? 'Stop recording' : 'Record yourself')}</button>{recording && <p role="status" className="shadowing-record-status"><span />{c('Recording')} · {formatClock(recordSeconds)} / 2:00</p>}{recordingUrl && !recording && !requestingMicrophone && <><audio ref={recordPlayback} controls src={recordingUrl} className="w-full" onPlay={() => { if (ready.video) main.current?.pauseVideo(); if (ready.audio) audio.current?.pauseVideo() }} /><a href={recordingUrl} download={`shadowing-${video.youtubeId}.${recorded.current?.blob.type.includes('mp4') ? 'm4a' : recorded.current?.blob.type.includes('ogg') ? 'ogg' : 'webm'}`} className="learning-secondary"><Download size={16} />{c('Download recording')}</a><button type="button" disabled={sharing || recording || requestingMicrophone} onClick={() => void shareRecording()} className="learning-secondary disabled:opacity-50">{sharing ? <Loader2 size={16} className="animate-spin" /> : <Share2 size={16} />}{c(sharing ? 'Creating share link…' : 'Share recording')}</button><p className="text-xs text-slate-500">{c('Anyone with this link can listen.')}</p>{shareLink && <label className="block text-xs font-semibold text-slate-600">{c('Share link')}<input readOnly value={shareLink} onFocus={event => event.target.select()} className="mt-2 w-full rounded-lg border border-slate-200 px-3 py-2 text-sm" /></label>}{shareStatus && <p role="status" className="text-sm text-slate-600">{shareStatus}</p>}</>}{recordError && <p role="alert" className="text-sm text-red-600">{recordError}</p>}</div>
+          <button type="button" disabled={!ready.video || errors.video || recording || requestingMicrophone} onClick={async () => { if (await prepare()) startPractice() }} className="learning-primary mt-4 disabled:opacity-50"><Play size={17} />{c('I am ready — start practice')}</button>
+          <div className="mt-4 space-y-3">
+            {errors.video && <p className="text-sm">{t('Voice only · video unavailable', 'Faqat ovoz · video mavjud emas', 'Только голос · видео недоступно')}</p>}
+            <button type="button" disabled={sharing || requestingMicrophone || (!recording && !ready.video && !errors.video)} onClick={() => recording ? recorder.current?.stop() : void record()} className={recording ? "learning-secondary lab-stop" : "learning-secondary lab-record"}>{requestingMicrophone ? <Loader2 size={16} className="animate-spin" /> : recording ? <Square size={16} /> : <Mic size={16} />}{c(requestingMicrophone ? 'Opening microphone…' : recording ? 'Stop recording' : 'Record yourself')}</button>{recording && <p role="status" className="shadowing-record-status"><span />{c('Recording')} · {formatClock(recordSeconds)} / 2:00</p>}{recordingUrl && !recording && !requestingMicrophone && <><audio ref={recordPlayback} controls src={recordingUrl} className="w-full" onPlay={() => { if (ready.video) main.current?.pauseVideo(); if (ready.audio) audio.current?.pauseVideo() }} /><a href={recordingUrl} download={`shadowing-${video.youtubeId}.${recorded.current?.blob.type.includes('mp4') ? 'm4a' : recorded.current?.blob.type.includes('ogg') ? 'ogg' : 'webm'}`} className="learning-secondary"><Download size={16} />{c('Download recording')}</a><button type="button" disabled={sharing || recording || requestingMicrophone} onClick={() => void shareRecording()} className="learning-secondary disabled:opacity-50">{sharing ? <Loader2 size={16} className="animate-spin" /> : <Share2 size={16} />}{c(sharing ? 'Creating share link…' : 'Share recording')}</button><p className="text-xs text-slate-500">{c('Anyone with this link can listen.')}</p>{shareLink && <label className="block text-xs font-semibold text-slate-600">{c('Share link')}<input readOnly value={shareLink} onFocus={event => event.target.select()} className="mt-2 w-full rounded-lg border border-slate-200 px-3 py-2 text-sm" /></label>}{shareStatus && <p role="status" className="text-sm text-slate-600">{shareStatus}</p>}</>}{recordError && <p role="alert" className="text-sm text-red-600">{recordError}</p>}</div>
         </div>
       </section>
       <section ref={sectionsPanel} className="shadowing-sections relative rounded-2xl border border-slate-200 bg-white p-4 sm:p-5">

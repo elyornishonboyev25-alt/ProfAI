@@ -51,20 +51,21 @@ export async function run() {
   apiClient.get = (async () => { throw new Error('Caption provider offline') }) as typeof apiClient.get
   try {
     await render(<ShadowingLab />)
-    assert.equal(container.querySelectorAll('.learning-card').length, 12)
+    assert.equal(container.querySelectorAll('.lab-start, .lab-home .pod-episode-row').length, 12)
     assert.match(container.textContent!, /40 \/ 40 lessons/)
-    assert.match(container.querySelector('.learning-card')!.textContent!, /Morgan Freeman/)
+    assert.match(container.querySelector('.pod-feature')!.textContent!, /Morgan Freeman/)
     assert.doesNotMatch(container.textContent!, /Elon Musk|WatchMojo|Steve Jobs/)
     assert.equal(container.querySelectorAll('form').length, 0, 'No unreviewed-link submission')
     await click(button('Next'))
     assert.match(container.querySelector('.learning-pagination')!.textContent!, /Page 2 \/ 4/)
+    await click(button('Topics'))
     await click(button('Actors'))
     assert.match(container.querySelector('.learning-pagination')!.textContent!, /Page 1 \/ 2/)
-    assert.equal(container.querySelectorAll('.learning-card').length, Math.min(12, SHADOWING_CATALOG.filter(item => item.category === 'Actors').length))
-    await select(container.querySelector('select')!, 'A2')
+    assert.equal(container.querySelectorAll('.lab-start, .lab-home .pod-episode-row').length, Math.min(12, SHADOWING_CATALOG.filter(item => item.category === 'Actors').length))
+    await click(button('A2'))
     assert.match(container.textContent!, /No matching lessons/)
     await click(button('Reset filters'))
-    await click(container.querySelector<HTMLButtonElement>('.learning-card'))
+    await click(container.querySelector<HTMLButtonElement>('.lab-start, .lab-home .pod-episode-row'))
     assert.match(container.textContent!, /Audio sections need timed English captions/)
     assert.equal(container.querySelector('button[aria-label="Play audio 1"]'), null, 'Never invent speech boundaries when captions are offline')
     assert.equal(button('Show all subtitles')!.disabled, true, 'Missing captions never produce an invented transcript')
@@ -235,6 +236,11 @@ export async function run() {
     assert.equal(sectionPlayer.state.seeks.at(-1), 30, 'Next phrase is an explicit learner action')
     assert.ok(JSON.parse(localStorage.getItem(`profai-shadowing:${SHADOWING_CATALOG[0].youtubeId}`)!).completed.includes(0), 'Completed phrases persist locally')
     await click(button('I am ready — start practice'))
+    assert.ok(container.querySelector('.lab-count'))
+    await click(button('Cancel'))
+    assert.equal(container.querySelector('.lab-count'), null)
+    await click(button('I am ready — start practice'))
+    await wait(3200)
     assert.match(container.textContent!, /Full video practice/)
     assert.equal(full.state.seeks.at(-1), 0)
     full.state.time = 0.2
@@ -266,6 +272,8 @@ export async function run() {
     }) as typeof apiClient.post
     try {
       await click(button('Record yourself'))
+      assert.ok(container.querySelector('.lab-count'))
+      await wait(3200)
       await click(button('Stop recording'))
       assert.ok(stoppedTracks > 0, 'Microphone closes after stopping')
       assert.equal(uploads.length, 0)
@@ -281,6 +289,8 @@ export async function run() {
       assert.equal(uploads.length, 1, 'Re-sharing an unchanged recording reuses its link')
       const firstKey = uploads[0].recordingKey
       await click(button('Record yourself'))
+      assert.ok(container.querySelector('.lab-count'))
+      await wait(3200)
       await click(button('Stop recording'))
       failUpload = true
       await click(button('Share recording'))
@@ -490,7 +500,7 @@ export async function run() {
     assert.ok(container.querySelector('select[aria-label="Davomiylik"]'))
     assert.match(container.textContent!, /1–10 daqiqa/)
     await render(<ShadowingLab />)
-    assert.match(container.textContent!, /Inglizcha nutq ritmini toping/)
+    assert.match(container.textContent!, /talaffuz va nutq ritmini/)
     console.log('PASS: 40/300-item libraries, duration boundaries and combinations, player controls, episode replacement, preference/bookmark isolation, pagination/filter reset, legacy exclusion, independent shadowing playback, one-pass audio, caption boundaries, two-minute clips, playback errors, public recording sharing, disappearing controls, planned links and Uzbek UI')
   } finally {
     apiClient.get = originalGet

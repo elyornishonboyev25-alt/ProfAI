@@ -1,3 +1,4 @@
+import '@/styles/study-density.css'
 import { useHasWritingReport, useIsWritingReviewShell } from '@/hooks/useWritingReviewShell'
 import { useCopy } from '@/i18n/interface'
 import '@/styles/catalog-glass-finish.css'
@@ -424,7 +425,7 @@ function App() {
                   ? location.pathname.startsWith('/results/')
                     ? 'min-h-full min-h-screen overflow-y-auto'
                     : isFullMockExam ? 'min-h-full min-h-screen' : 'min-h-full min-h-[calc(100vh-80px)]'
-                  : 'min-h-full min-h-screen'
+                  : showStudyHeader ? 'min-h-0' : 'min-h-full min-h-screen'
               }`}
             >
               {/* Catalog tabs and setup choices update the URL without remounting a healthy page. */}

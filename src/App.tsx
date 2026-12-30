@@ -282,7 +282,7 @@ function App() {
   const pathParts = pathname.split('/').filter(Boolean)
   const isSatLibrary = /^\/sat(?:\/(?:mocks|math|reading-writing|question-bank|hard-questions|in-process))?\/?$/.test(pathname)
   const isTestLibrary = /^\/ielts\/(?:tests|[^/]+\/tests)\/?$/.test(pathname)
-  const preserveSelectionPage = isSatLibrary || /^\/mock\/sat(?:\/\d+)?$/.test(pathname) || isTestLibrary
+  const preserveSelectionPage = pathname === '/articles' || isSatLibrary || /^\/mock\/sat(?:\/\d+)?$/.test(pathname) || isTestLibrary
   const isFocusContentMode =
     isSatLibrary ||
     (pathname === '/onboarding' || pathname === '/focus') ||

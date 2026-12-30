@@ -1,0 +1,355 @@
+.read-library {
+  --art: url(./reading-library.webp);
+  background: white;
+  color: #04050a;
+  min-height: 100dvh;
+  font:
+    740 min(1.30208vw, 20px)/1.15 CrystalInter,
+    Arial,
+    sans-serif;
+  & section {
+    max-width: 76.8em;
+    margin: auto;
+    padding: 0.34em 1.5em 3em;
+  }
+  & :is(a, p, h1, h2, button, input, select, strong, span) {
+    font: inherit;
+    letter-spacing: -0.045em;
+    color: inherit;
+    margin: 0;
+    text-decoration: none;
+  }
+  & :focus-visible {
+    outline: 3px solid #0652ff;
+    outline-offset: 3px;
+  }
+  & svg {
+    width: 1.22em;
+    height: 1.22em;
+    stroke-width: 3;
+    flex: none;
+  }
+  & header {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 19em 10.4em;
+    align-items: center;
+    padding: 0 1.15em 0 0.24em;
+  }
+  & header > div:first-child {
+    align-self: start;
+    padding-top: 0.48em;
+  }
+  & header a,
+  & .read-vocab {
+    display: flex;
+    align-items: center;
+    gap: 0.4em;
+    width: fit-content;
+    color: #003bee;
+    font-weight: 850;
+    font-size: 1.34em;
+  }
+  & header i {
+    height: 12.4em;
+    background: var(--art) -44.75em -4.55em/76.8em 51.2em no-repeat;
+  }
+  & h1 {
+    font-size: 4.45em;
+    line-height: 1.08;
+    font-weight: 900;
+    letter-spacing: -0.065em;
+    margin: 0.24em 0 0.13em;
+  }
+  & header p {
+    color: #192961;
+    font-size: 1.84em;
+    font-weight: 790;
+  }
+  & .read-ring {
+    width: 10.15em;
+    height: 10.15em;
+    border-radius: 50%;
+    padding: 0.72em;
+  }
+  & .read-ring div {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.24em;
+    height: 100%;
+    border-radius: 50%;
+    background: #fff;
+    color: #142462;
+    font-size: 1.21em;
+    letter-spacing: -0.045em;
+    text-align: center;
+    overflow-wrap: anywhere;
+  }
+  & .read-ring strong {
+    color: black;
+    font-size: 1.48em;
+    font-weight: 900;
+  }
+  & .read-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.57em;
+    margin: 0.32em 0 1.28em;
+  }
+  & .read-filters :is(button, label),
+  & .read-empty button {
+    border: 2px solid #034aff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.47em;
+    letter-spacing: -0.045em;
+    font-weight: 820;
+    min-height: 2.01em;
+    padding: 0.25em 0.83em;
+    color: #0d1952;
+    background: white;
+    border-radius: 2em;
+    flex: auto;
+  }
+  & .read-filters label:first-child {
+    border-color: #798398;
+    gap: 0.5em;
+    box-shadow:
+      inset 0 2px 6px #13204024,
+      0 4px 6px #172b5025;
+    flex: 1 1 15.8em;
+    color: #434a5d;
+    min-width: 0;
+  }
+  & .read-filters input {
+    width: 100%;
+    min-width: 0;
+    outline: none;
+    border: 0;
+    background: transparent;
+    font-weight: 700;
+    padding: 0;
+  }
+  & .read-filters label:focus-within {
+    outline: 3px solid #1f5bff;
+    outline-offset: 2px;
+  }
+  & .read-more {
+    position: relative;
+    padding: 0 !important;
+  }
+  & select {
+    appearance: none;
+    border: none;
+    cursor: pointer;
+    background: transparent;
+    width: 100%;
+    field-sizing: content;
+    padding: 0.3em 1.8em 0.3em 0.85em;
+    text-align: center;
+    outline: none;
+  }
+  & option {
+    color: #101b43;
+    background: white;
+  }
+  & .read-more svg {
+    position: absolute;
+    right: 0.48em;
+    pointer-events: none;
+    width: 1em;
+  }
+  & .read-filters :is([aria-pressed='true'], [data-active='true']),
+  & .read-grid span,
+  & .read-empty button {
+    background: linear-gradient(#10a7ff, #0052fa 55%, #0033db);
+    color: white;
+    border-color: transparent;
+  }
+  & button:hover {
+    filter: brightness(0.95);
+  }
+  & .read-status,
+  & small {
+    color: #425684;
+    font-weight: 650;
+  }
+  & .read-status {
+    margin-bottom: 1em;
+  }
+  & .read-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75em;
+  }
+  & .read-grid a {
+    display: grid;
+    grid-template-columns: 17em minmax(0, 1fr);
+    align-items: center;
+    gap: 0.3em;
+    border: 1.5px solid #3871fe;
+    border-radius: 1.35em;
+    padding: 0.12em 0.82em 0.12em 0.12em;
+    min-height: 14em;
+    overflow-wrap: anywhere;
+    content-visibility: auto;
+    contain-intrinsic-block-size: auto 14em;
+  }
+  & .read-grid a:hover {
+    box-shadow: 0 5px 16px #1248ad33;
+    border-color: #003bec;
+  }
+  & .read-grid i {
+    display: block;
+    width: 13em;
+    height: 13em;
+    justify-self: center;
+    background: url(./reading-topics.webp) 0 0 /200% 200% no-repeat;
+  }
+  & i[data-topic='Psychology'] {
+    background-position: 100% 0;
+  }
+  & i[data-topic='Productivity'] {
+    background-position: 0 100%;
+  }
+  & i[data-topic='Career'] {
+    background-position: 100% 100%;
+  }
+  &
+    .read-grid
+    i:is([data-topic='Mindset'], [data-topic='Science'], [data-topic='Learning'], [data-topic='Society']) {
+    width: 17em;
+    height: 13.4em;
+    background-image: var(--art);
+    background-size: 76.8em 51.2em;
+  }
+  & .read-grid i[data-topic='Mindset'] {
+    width: 16.42em;
+    background-position: -1.9em -21.8em;
+  }
+  & .read-grid i[data-topic='Science'] {
+    width: 16.8em;
+    background-position: -39.13em -21.8em;
+  }
+  & i[data-topic='Society'] {
+    background-position: -1.8em -36.38em;
+  }
+  & .read-grid i[data-topic='Learning'] {
+    background-position: -39.1em -36.38em;
+    width: 18.1em;
+    margin-left: 1.1em;
+  }
+  & .read-grid a > div {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    min-height: 12.15em;
+    gap: 0.55em;
+    padding-block: 0.1em;
+  }
+  & .read-grid strong {
+    font-size: 1.48em;
+    font-weight: 850;
+    color: #063ced;
+    display: flex;
+    align-items: center;
+    gap: 0.4em;
+  }
+  & h2 {
+    font-size: 1.94em;
+    font-weight: 900;
+    line-height: 1.05;
+    letter-spacing: -0.055em;
+  }
+  & .read-grid span {
+    margin-top: auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.34em;
+    border-radius: 2em;
+    font-size: 1.46em;
+    font-weight: 830;
+    min-height: 1.87em;
+    width: min(100%, 10.7em);
+    box-shadow: 0 4px 6px #10234738;
+  }
+  & progress {
+    width: 95%;
+    height: 6px;
+    accent-color: #004aff;
+  }
+  & .read-empty {
+    display: grid;
+    justify-items: center;
+    gap: 1em;
+    padding: 2em 0;
+  }
+  & .read-vocab {
+    margin: 1.4em auto;
+  }
+  @media (max-width: 920px) {
+    font-size: min(2.4vw, 16px);
+    & header {
+      grid-template-columns: 1fr 9.5em;
+      padding: 0;
+      gap: 0.6em;
+    }
+    & header i {
+      display: none;
+    }
+    & header a {
+      min-height: 40px;
+      font-size: max(14px, 1.55em);
+    }
+    & header p {
+      font-size: max(14px, 1.56em);
+    }
+    & h1 {
+      font-size: 3.55em;
+    }
+    & .read-ring {
+      font-size: 0.92em;
+    }
+    & .read-filters {
+      margin: 1.5em 0;
+    }
+    & .read-filters :is(button, label) {
+      min-height: 40px;
+      font-size: max(14px, 1.4em);
+      padding: 0.25em 0.55em;
+    }
+    & .read-filters label:first-child {
+      flex-basis: 100%;
+    }
+    & .read-grid {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1em;
+    }
+    & .read-grid a {
+      grid-template-columns: 15em minmax(0, 1fr);
+      padding: 0.75em;
+      gap: 1em;
+    }
+    & .read-grid i {
+      font-size: 0.81em;
+    }
+    & h2 {
+      font-size: max(18px, 2.12em);
+    }
+    & .read-grid span {
+      min-height: 38px;
+      font-size: max(14px, 1.52em);
+    }
+    & .read-grid strong,
+    & small,
+    & .read-status {
+      font-size: max(13px, 1.45em);
+    }
+    & .read-vocab {
+      font-size: max(16px, 1.6em);
+    }
+  }
+}

@@ -1,0 +1,369 @@
+@font-face {
+  font-family: PrivacyInter;
+  src: url('../components/dashboard/crystal/inter-latin-wght-normal.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+.privacy-view {
+  --art: url(./privacy-art.webp);
+  min-height: 100dvh;
+  background: white;
+  color: black;
+  font:
+    700 min(1.302083vw, 20px)/1.15 PrivacyInter,
+    Arial,
+    sans-serif;
+  & :is(header, main) {
+    max-width: 76.8em;
+    margin: auto;
+  }
+  & :is(h1, p, button, a) {
+    font-family: inherit;
+    letter-spacing: -0.045em;
+  }
+  & :focus-visible {
+    outline: 3px solid #004af5;
+    outline-offset: 4px;
+  }
+  & header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.48em 1.7em 0.8em;
+    position: relative;
+  }
+  & header:after {
+    content: '';
+    position: absolute;
+    inset: auto 1.7em 0;
+    height: 2px;
+    background: linear-gradient(90deg, #064aff, #bfd1ff, #064aff);
+  }
+  & header a {
+    width: 9.6em;
+    height: 3em;
+    background: var(--art) -1.6em -0.48em/76.8em 51.2em no-repeat;
+  }
+  & header button {
+    font-size: 1.5em;
+    display: flex;
+    align-items: center;
+    gap: 0.43em;
+    font-weight: 900;
+    line-height: 1;
+    padding: 0.34em 0.8em;
+    background: linear-gradient(white, #ced8e8);
+    border: 3px solid #a0afce;
+    border-radius: 0.6em;
+    box-shadow:
+      0 3px 5px #14264830,
+      inset 0 2px white;
+    color: black;
+  }
+  & header svg {
+    width: 1.16em;
+    height: 1.16em;
+    stroke-width: 3.6;
+    flex: none;
+  }
+  & .privacy-cover {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 21em;
+    align-items: center;
+    min-height: 19.95em;
+    padding: 0 5em 0 4em;
+  }
+  & .privacy-cover i {
+    height: 19.5em;
+    background: var(--art) -50.9em -4.52em /76.8em 51.2em no-repeat;
+  }
+  & h1 {
+    font-size: 5.53em;
+    font-weight: 900;
+    letter-spacing: -0.067em;
+    line-height: 1.05;
+    margin: 0;
+    color: black;
+    overflow-wrap: anywhere;
+  }
+  & .privacy-cover p {
+    font-size: 2.35em;
+    color: #404d77;
+    font-weight: 750;
+    line-height: 1.14;
+    margin: 0.48em 0 0;
+  }
+  & .privacy-layout {
+    display: grid;
+    grid-template-columns: 17.7em minmax(0, 1fr);
+    gap: 1.48em;
+    padding: 0 1.55em 4em 1.25em;
+  }
+  & nav {
+    border-right: 2px solid #c7d0e3;
+    padding-right: 1em;
+    align-self: start;
+    position: sticky;
+    top: 1em;
+    min-height: 24em;
+  }
+  & nav strong {
+    display: block;
+    font-size: 1.78em;
+    font-weight: 880;
+    letter-spacing: -0.04em;
+    padding: 0.2em 0 0.93em 0.55em;
+  }
+  & nav a {
+    display: flex;
+    align-items: center;
+    gap: 0.73em;
+    padding: 0.36em 0.8em;
+    min-height: 2.49em;
+    margin-bottom: 0.34em;
+    font-size: 1.55em;
+    font-weight: 780;
+    color: #36406b;
+    text-decoration: none;
+    border-radius: 0.66em;
+    overflow-wrap: anywhere;
+  }
+  & nav a:not([aria-current]):hover {
+    background: #eef4ff;
+  }
+  & nav svg {
+    width: 1.62em;
+    height: 1.62em;
+    flex: none;
+    color: #0055ff;
+  }
+  & nav [aria-current] {
+    background: linear-gradient(#035aff, #003ded);
+    color: white;
+  }
+  & nav [aria-current] svg {
+    color: inherit;
+  }
+  & article {
+    min-width: 0;
+  }
+  & .program-about-section {
+    margin: 0;
+    padding: 0;
+    background: none;
+    border: none;
+    box-shadow: none;
+  }
+  & .program-about-section h2 {
+    font:
+      900 3.5em/1 PrivacyInter,
+      Arial,
+      sans-serif;
+    letter-spacing: -0.055em;
+    color: black;
+    margin: 0 0 0.48em 0.15em;
+  }
+  & h2 svg {
+    display: none;
+  }
+  & .program-about-section p {
+    font-size: max(16px, 1.12em);
+    font-weight: 550;
+    line-height: 1.6;
+    color: #37476b;
+    margin: 1em 0;
+    letter-spacing: -0.02em;
+  }
+  & .program-about-section h3 {
+    font-weight: 820;
+    font-size: max(21px, 1.42em);
+  }
+  & .program-about-section .program-primary {
+    background: #004afd;
+    color: white;
+  }
+  & .privacy-summary {
+    border: 2px solid #aab9d4;
+    border-radius: 1.5em;
+    overflow: hidden;
+    box-shadow: 0 0.22em 0.45em #1629492b;
+    margin-bottom: 4.4em;
+  }
+  & .privacy-summary table {
+    font-size: inherit;
+    table-layout: fixed;
+    border-collapse: collapse;
+    color: #32375a;
+  }
+  & .privacy-summary :is(th, td) {
+    font-size: 1.51em;
+    padding: 0.25em 0.79em;
+    letter-spacing: -0.04em;
+    min-width: 0;
+    vertical-align: middle;
+    line-height: 1.18;
+    border: 0;
+    border-right: 2px solid #aebcd4;
+    font-weight: 650;
+    overflow-wrap: anywhere;
+  }
+  & .privacy-summary tr > :last-child {
+    border-right: 0;
+  }
+  & .privacy-summary thead {
+    background: linear-gradient(#afc2dd, #6684a8);
+    color: white;
+  }
+  & .privacy-summary thead th {
+    height: 2.32em;
+    font-size: 1.62em;
+    font-weight: 820;
+    background: none;
+  }
+  & .privacy-summary th:first-child {
+    width: 31.5%;
+  }
+  & .privacy-summary th:nth-child(2) {
+    width: 35.6%;
+  }
+  & .privacy-summary tbody tr + tr {
+    border-top: 2px solid #aebcd4;
+  }
+  & .privacy-summary tbody th {
+    padding: 0;
+    background: none;
+  }
+  & .privacy-summary span {
+    display: flex;
+    align-items: center;
+    font-size: 1.08em;
+    font-weight: 830;
+    gap: 0.15em;
+    padding-left: 0.42em;
+  }
+  & .privacy-summary i {
+    font-size: 0.6132em;
+    flex: none;
+    width: 7em;
+    height: 6.55em;
+    background: var(--art) -21.3em -33.12em /76.8em 51.2em no-repeat;
+  }
+  & .privacy-summary tr + tr i {
+    background-position: -21.3em -40em;
+    height: 6.95em;
+  }
+  & .program-about-table {
+    border: 1px solid #bfcee5;
+    color: #334466;
+  }
+  & .program-about-table :is(th, td) {
+    min-width: 0;
+    font-size: 15px;
+    line-height: 1.5;
+    border-color: #d5dfef;
+    overflow-wrap: anywhere;
+  }
+  & .program-about-table th {
+    background: #edf4ff;
+  }
+  @media (max-width: 850px) {
+    font-size: min(2.5vw, 16px);
+    & header {
+      padding-block: 1em;
+    }
+    & header a {
+      font-size: 1.2em;
+    }
+    & header button {
+      min-height: 38px;
+      border-width: 2px;
+    }
+    & .privacy-cover {
+      padding: 1em 1.4em;
+      grid-template-columns: 1fr 12.6em;
+      min-height: 15em;
+    }
+    & .privacy-cover i {
+      font-size: 0.6em;
+    }
+    & h1 {
+      font-size: 2.92em;
+    }
+    & .privacy-cover p {
+      font-size: max(14px, 1.58em);
+    }
+    & .privacy-layout {
+      display: block;
+      padding: 0 1.5em 3em;
+    }
+    & nav {
+      position: static;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      border: none;
+      padding: 0;
+      gap: 0.6em;
+      margin-bottom: 2.5em;
+    }
+    & nav strong {
+      grid-column: 1/-1;
+      padding: 0.2em 0;
+      font-size: 2em;
+    }
+    & nav a {
+      background: #eef4ff;
+      margin: 0;
+      font-size: max(14px, 1.55em);
+      min-height: 44px;
+      gap: 0.5em;
+      padding: 0.5em;
+    }
+    & nav svg {
+      width: 1.25em;
+      height: 1.25em;
+    }
+    & .program-about-section h2 {
+      font-size: 2.9em;
+      margin-left: 0;
+    }
+    & .privacy-summary {
+      margin-bottom: 2em;
+    }
+    & .privacy-summary :is(table, tbody, tr, th, td) {
+      display: block;
+      width: 100%;
+      border: 0;
+    }
+    & .privacy-summary thead {
+      display: none;
+    }
+    & .privacy-summary th:first-child {
+      width: 100%;
+      background: white;
+    }
+    & .privacy-summary span {
+      gap: 0.55em;
+      font-size: 1.3em;
+    }
+    & .privacy-summary i {
+      font-size: 0.4em;
+    }
+    & .privacy-summary td {
+      display: grid;
+      grid-template-columns: 42% 1fr;
+      font-size: max(14px, 1.5em);
+      padding: 0.75em;
+      gap: 0.4em;
+    }
+    & .privacy-summary td:before {
+      content: attr(data-label);
+      color: #526588;
+      font-weight: 750;
+    }
+    & .program-about-table td:before {
+      color: #425982;
+      font-size: 13px;
+    }
+  }
+}

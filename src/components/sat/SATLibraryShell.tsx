@@ -8,19 +8,23 @@ import '@/components/catalog/library.css'
 import './library.css'
 export default function SATLibraryShell({
   bank = false,
+  challenge = false,
   query,
   setQuery,
   children,
 }: {
   bank?: boolean
+  challenge?: boolean
   query: string
   setQuery: (s: string) => void
   children: ReactNode
 }) {
   const t = useBillingText()
-  const placeholder = bank
-    ? t('Search topics or skills', 'Mavzu yoki ko‘nikmani izlash', 'Поиск тем и навыков')
-    : t('Search tests', 'Testlarni qidirish', 'Поиск тестов')
+  const placeholder = challenge
+    ? t('Search topics or questions', 'Mavzu yoki savolni izlash', 'Поиск тем и вопросов')
+    : bank
+      ? t('Search topics or skills', 'Mavzu yoki ko‘nikmani izlash', 'Поиск тем и навыков')
+      : t('Search tests', 'Testlarni qidirish', 'Поиск тестов')
   const searchInput = useRef<HTMLInputElement>(null)
   useEffect(() => {
     const focusSearch = (event: KeyboardEvent) => {
@@ -65,7 +69,7 @@ export default function SATLibraryShell({
             <Link
               key={name}
               to={['/sat/mocks', '/sat/question-bank', '/sat/hard-questions'][i]}
-              aria-current={i === (bank ? 1 : 0) ? 'page' : undefined}
+              aria-current={i === (challenge ? 2 : bank ? 1 : 0) ? 'page' : undefined}
             >
               <i className="sat-sticker" />
               <UiText text={name} />

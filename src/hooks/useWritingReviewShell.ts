@@ -6,8 +6,8 @@ import { create } from 'zustand'
 // the review shell into the next exam or remounting the active paper.
 export const useWritingReviewShellStore = create<{ leases: Record<string, string> }>(() => ({ leases: {} }))
 
-export function useWritingReviewShell(active = true) {
-  const id = useId()
+export function useWritingReviewShell(active = true, report = false) {
+  const id = (report ? 'report:' : '') + useId()
   const { pathname } = useLocation()
   useLayoutEffect(() => {
     if (!active) return
@@ -24,4 +24,8 @@ export function useWritingReviewShell(active = true) {
 
 export function useIsWritingReviewShell(pathname: string) {
   return useWritingReviewShellStore(state => Object.values(state.leases).includes(pathname))
+}
+
+export function useHasWritingReport(pathname: string) {
+  return useWritingReviewShellStore(state => Object.entries(state.leases).some(([key, path]) => key.startsWith('report:') && path === pathname))
 }

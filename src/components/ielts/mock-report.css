@@ -41,28 +41,6 @@
   & .fm-art {
     display: block;
     flex: none;
-    width: 23%;
-    aspect-ratio: 1;
-    background: url(../results/results.webp) 0 0/300% 300%;
-    mask-image: radial-gradient(closest-side, black 93%, transparent 100%);
-    filter: contrast(1.06);
-  }
-  & .fm-board {
-    background: url(../catalog/skills.webp) 0 100%/200% 200%;
-    mask-image: none;
-  }
-  & .fm-listening {
-    background-position: 100% 50%;
-  }
-  & .fm-reading {
-    background-position: 0 100%;
-  }
-  & .fm-writing {
-    background: url(../writing/pen.webp) center/91% auto no-repeat;
-    mask-image: none;
-  }
-  & .fm-speaking {
-    background-position: 50% 100%;
   }
   & .fm-title > div {
     border-left: var(--edge);
@@ -108,9 +86,6 @@
     font-size: 1.3em;
     font-weight: 840;
     line-height: 1.08;
-  }
-  & .fm-cup {
-    width: 29%;
   }
   & .fm-ring {
     width: 32%;
@@ -401,6 +376,64 @@
     & .fm-open {
       grid-column: 1/-1;
       font-size: 1.2em;
+    }
+  }
+}
+
+.fm-report {
+  /* The artwork shares a single sheet. Keep each crop proportional as the layout scales. */
+  & .fm-art {
+    mask-image: linear-gradient(transparent, #000 4%, #000 96%, transparent);
+  }
+
+  & .fm-board {
+    background: url(./mock-report-art.webp) 2.3202% 20.5845% / 724.6377% auto no-repeat;
+    aspect-ratio: 69/71;
+    width: 24%;
+  }
+  & .fm-cup {
+    background: url(./mock-report-art.webp) 68.0089% 22.1957% / 943.3962% auto no-repeat;
+    aspect-ratio: 53/54;
+    width: 30%;
+  }
+  & .fm-listening {
+    background: url(./mock-report-art.webp) 3.5242% 56.9267% / 1086.9565% auto no-repeat;
+    aspect-ratio: 46/47;
+  }
+  & .fm-reading {
+    background: url(./mock-report-art.webp) 29.7118% 56.9267% / 1020.4082% auto no-repeat;
+    aspect-ratio: 49/47;
+  }
+  & .fm-writing {
+    background: url(./mock-report-art.webp) 56.674% 57.0749% / 1162.7907% auto no-repeat;
+    aspect-ratio: 43/53;
+  }
+  & .fm-speaking {
+    background: url(./mock-report-art.webp) 83.3698% 56.872% / 1162.7907% auto no-repeat;
+    aspect-ratio: 43/52;
+  }
+}
+
+@media (min-width: 1051px) {
+  .fm-report {
+    padding-top: 0.92em;
+    & .fm-title h1 {
+      font-size: min(3.6vw, 55px);
+      font-weight: 880;
+    }
+    & .fm-skills-title {
+      font-size: 2em;
+      margin: 0.7em 0 0.55em;
+    }
+    & .fm-band {
+      padding: 0.55em;
+    }
+    & .fm-skills button {
+      padding: 1.05em 0.82em 0.94em;
+      gap: 1.2em 0.8em;
+    }
+    & .fm-skills .fm-art {
+      transform: scale(1.06);
     }
   }
 }

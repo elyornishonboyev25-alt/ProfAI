@@ -480,3 +480,47 @@
     color: white;
   }
 }
+
+@media (min-width: 1051px) {
+  .sat-results.sc-report {
+    & .sc-tools {
+      padding: 0.7em 0 0.15em;
+    }
+    & .sc-heading .sc-art {
+      transform: scale(1.14);
+      margin: -0.75em 0.5em -0.8em 0;
+    }
+    & .sc-heading h1 {
+      font-size: 2.94em;
+      font-weight: 880;
+    }
+    & .sc-tabs {
+      margin: 0.55em 0 0.9em;
+    }
+    & .sc-tabs button {
+      font-size: 1.25em;
+    }
+    & .sc-overall {
+      padding: 0.18em 1em;
+      grid-template-columns: 24% 42% 34%;
+    }
+    & .sc-overall .cup {
+      width: 78%;
+      transform: scale(1.17);
+    }
+    & .sc-number {
+      font-size: min(5.3vw, 80px);
+      font-weight: 880;
+      letter-spacing: -0.06em;
+    }
+    & .sc-subjects > section {
+      padding: 0.5em 0.65em;
+    }
+    & .sc-subjects .sc-art {
+      transform: scale(1.14);
+    }
+    & .sc-subjects h2 {
+      font-size: 1.56em;
+    }
+  }
+}

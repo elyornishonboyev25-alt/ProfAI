@@ -290,3 +290,31 @@
     }
   }
 }
+
+@media (min-width: 1051px) {
+  .sat-library .il-body #sat-test-panel.qb {
+    & .qb-box h2 {
+      font-size: 2.25em;
+      font-weight: 860;
+    }
+    & .qb-summary .qb-art {
+      transform: scale(1.12);
+    }
+    & .qb-subject strong {
+      font-size: 1.12em;
+      line-height: 1.04;
+    }
+    & .qb-subject .qb-art {
+      transform: scale(1.1);
+    }
+    & .qb-choice-field label {
+      font-weight: 750;
+    }
+    & .qb-summary p {
+      font-size: 1.26em;
+    }
+    & .qb-summary button {
+      font-weight: 820;
+    }
+  }
+}

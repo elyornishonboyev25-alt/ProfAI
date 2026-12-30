@@ -71,11 +71,6 @@
   & .voice-score:before {
     content: '';
     flex: none;
-    width: 18%;
-    aspect-ratio: 1;
-    background: url(../results/results.webp) 50% 100%/300% 300%;
-    mask-image: radial-gradient(closest-side, black 93%, transparent 100%);
-    filter: contrast(1.06);
   }
   & .voice-title > div {
     border-left: var(--line);
@@ -106,9 +101,6 @@
   }
   & .voice-answers {
     grid-column: 1;
-  }
-  & .voice-answers header:before {
-    background-position: 100% 50%;
   }
   & .voice-answers header p {
     margin-top: 0.65em;
@@ -200,10 +192,6 @@
   & .voice-score {
     padding: 0.7em;
     gap: 3%;
-  }
-  & .voice-score:before {
-    width: 29%;
-    background-position: 0 0;
   }
   & .voice-score > div {
     width: 28%;
@@ -399,5 +387,66 @@
   & aside > details summary {
     font-weight: 820;
     cursor: pointer;
+  }
+}
+
+.app-shell .voice-report {
+  /* The artwork shares a single sheet. Keep each crop proportional as the layout scales. */
+  & .voice-title:before,
+  & .voice-answers header:before,
+  & .voice-score:before {
+    mask-image: linear-gradient(transparent, #000 4%, #000 96%, transparent);
+  }
+
+  & .voice-title:before {
+    background: url(./speaking-report-art.webp) 2.8322% 16.2928% / 1219.5122% auto no-repeat;
+    aspect-ratio: 41/51;
+    width: 17%;
+  }
+  & .voice-answers header:before {
+    background: url(./speaking-report-art.webp) 3.7611% 36.4162% / 1041.6667% auto no-repeat;
+    aspect-ratio: 48/45;
+    width: 19%;
+  }
+  & .voice-score:before {
+    background: url(./speaking-report-art.webp) 65.3061% 19.1263% / 847.4576% auto no-repeat;
+    aspect-ratio: 59/51;
+    width: 30%;
+  }
+}
+
+@media (min-width: 1051px) {
+  .app-shell .voice-report {
+    padding-top: 0.75em;
+    & .voice-back {
+      margin-bottom: 0.68em;
+    }
+    & .voice-grid {
+      gap: 0.87em;
+      grid-template-columns: minmax(0, 1.27fr) minmax(0, 1fr);
+    }
+    & .voice-grid h1 {
+      font-size: min(3.2vw, 50px);
+      font-weight: 880;
+    }
+    & .voice-card {
+      padding: 1em;
+    }
+    & .voice-score {
+      padding: 0.72em;
+    }
+    & .voice-score h2 {
+      font-size: 1.15em;
+      padding-left: 0.64em;
+    }
+    & .voice-score strong {
+      font-size: min(4.1vw, 64px);
+    }
+    & article {
+      padding-top: 0.75em;
+    }
+    & article + article {
+      margin-top: 0.92em;
+    }
   }
 }

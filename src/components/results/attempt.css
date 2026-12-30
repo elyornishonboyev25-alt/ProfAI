@@ -382,3 +382,44 @@
     }
   }
 }
+
+@media (min-width: 1051px) {
+  .il-shell .il-body .at-results {
+    & .at-tools {
+      margin: 0.75em 0;
+    }
+    & .at-hero {
+      padding: 0 1em;
+      grid-template-columns: 20.5% minmax(0, 1fr) 19%;
+    }
+    & .at-hero .at-art {
+      transform: scale(1.11);
+    }
+    & .at-copy h1 {
+      font-size: min(3.28vw, 50px);
+      font-weight: 880;
+    }
+    & .at-band {
+      transform: scale(0.98);
+    }
+    & .at-summary {
+      margin: 0.27em 0 0.65em;
+      font-size: 1.45em;
+    }
+    & .at-metrics {
+      margin: 0.85em 0;
+    }
+    & .at-metrics article {
+      padding-block: 0.05em;
+    }
+    & .at-metrics i {
+      transform: scale(1.11);
+    }
+    & .at-metrics strong {
+      font-weight: 880;
+    }
+    & .il-controls {
+      margin: 0.75em 0;
+    }
+  }
+}

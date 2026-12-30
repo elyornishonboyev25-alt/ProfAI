@@ -363,3 +363,36 @@
     }
   }
 }
+
+@media (min-width: 1051px) {
+  .app-shell .ink-report {
+    padding-top: 0.68em;
+    & .ink-actions {
+      margin-bottom: 0.55em;
+    }
+    & .ink-intro:before {
+      width: 22%;
+      margin-block: -0.3em;
+    }
+    & .ink-intro h1 {
+      font-size: min(3.3vw, 51px);
+      letter-spacing: -0.05em;
+    }
+    & .wr-review-grid {
+      gap: 1em;
+    }
+    & .wr-review .wr-glass {
+      padding: 0.88em;
+    }
+    & .wr-score {
+      padding: 0.4em 0.7em;
+    }
+    & .wr-score:before {
+      width: 34%;
+      transform: scale(1.1);
+    }
+    & .wr-review h2 {
+      font-weight: 840;
+    }
+  }
+}

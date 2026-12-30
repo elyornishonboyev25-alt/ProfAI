@@ -669,3 +669,42 @@
     }
   }
 }
+
+@media (min-width: 1051px) {
+  .leaderboard-studio {
+    padding-top: 1em;
+    & .leaderboard-heading {
+      gap: 0.7em 1.18em;
+    }
+    & .leaderboard-heading:before {
+      transform: scale(1.25);
+    }
+    & h1 {
+      font-size: min(4.1vw, 64px);
+    }
+    & .leaderboard-personal-card:before {
+      transform: scale(1.13);
+    }
+    & .leaderboard-podium {
+      margin: 1.2em 0 0.96em;
+    }
+    & .leaderboard-podium-card {
+      padding: 0.8em;
+      gap: 0.65em 2%;
+    }
+    & .lb-medal {
+      transform: scale(1.17);
+    }
+    & .leaderboard-table-title {
+      margin-bottom: 0.52em;
+    }
+    & .leaderboard-table :is(td, th) {
+      padding-block: 0.08em;
+      font-size: 1.03em;
+    }
+    & .leaderboard-learner [role='img'] {
+      width: 1.65em;
+      height: 1.65em;
+    }
+  }
+}

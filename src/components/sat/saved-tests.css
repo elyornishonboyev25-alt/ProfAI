@@ -58,9 +58,6 @@
   & header:before {
     content: '';
     grid-row: 1/4;
-    aspect-ratio: 1.22;
-    background: url(./folder.webp) center/contain no-repeat;
-    filter: drop-shadow(0 1px 0 #25355830) drop-shadow(0 2px 1.5px #17294724);
   }
   & .saved-title {
     justify-content: space-between;
@@ -142,17 +139,9 @@
   & article:before {
     content: '';
     width: 89%;
-    aspect-ratio: 1.07;
-    background: url(./report.webp) 0 0/200% 200% no-repeat;
-    filter: drop-shadow(0 1px 0 #25355830) drop-shadow(0 2px 1.5px #17294724);
-  }
-  & .saved-reading:before {
-    background-position: 0 100%;
-  }
-  & .saved-math:before {
-    background-position: 100% 100%;
   }
   & .saved-bank:before {
+    aspect-ratio: 1.07;
     background: url(./folder.webp) center/contain no-repeat;
   }
   & .saved-info,
@@ -368,6 +357,63 @@
     }
     & .saved-actions button {
       border-radius: 0.8em;
+    }
+  }
+}
+
+.sat-saved {
+  /* The artwork shares a single sheet. Keep each crop proportional as the layout scales. */
+  & header:before,
+  & article:not(.saved-bank):before {
+    mask-image: linear-gradient(transparent, #000 4%, #000 96%, transparent);
+  }
+
+  & header:before {
+    background: url(./saved-tests-art.webp) 2.8871% 19.8074% / 420.1681% auto no-repeat;
+    aspect-ratio: 119/91;
+  }
+  & article:not(.saved-bank):before {
+    background: url(./saved-tests-art.webp) 4.5662% 55.4502% / 806.4516% auto no-repeat;
+    aspect-ratio: 62/52;
+  }
+  & article.saved-reading:before {
+    background: url(./saved-tests-art.webp) 3.6782% 75.6069% / 769.2308% auto no-repeat;
+    aspect-ratio: 65/45;
+  }
+  & article.saved-math:before {
+    background: url(./saved-tests-art.webp) 4.119% 96.7059% / 793.6508% auto no-repeat;
+    aspect-ratio: 63/50;
+  }
+}
+
+@media (min-width: 1051px) {
+  .sat-saved {
+    & header {
+      margin: 0.75em 0.4em 1.6em;
+      grid-template-columns: 25% minmax(0, 1fr);
+    }
+    & h1 {
+      font-size: min(6.4vw, 98px);
+      line-height: 1;
+      letter-spacing: -0.06em;
+    }
+    & header p {
+      font-size: 1.7em;
+    }
+    & article {
+      padding: 0.4em 1.05em;
+      min-height: 8.9em;
+      grid-template-columns: 14% minmax(0, 1fr) 27% auto;
+    }
+    & article:before {
+      width: 90%;
+    }
+    & .saved-info,
+    & .saved-progress {
+      padding: 0.32em min(1.8vw, 28px);
+    }
+    & h2 {
+      font-size: min(2.62vw, 40px);
     }
   }
 }

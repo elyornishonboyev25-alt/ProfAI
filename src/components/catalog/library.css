@@ -501,3 +501,54 @@
     }
   }
 }
+
+@media (min-width: 1051px) {
+  .il-shell .il-body {
+    & .il-title {
+      margin: 1.15em 0 0.65em;
+    }
+    & .il-title h1 {
+      font-size: min(3.7vw, 56px);
+      font-weight: 890;
+      gap: 0.22em;
+    }
+    & .il-title .cover {
+      width: 2em;
+      margin-block: -0.34em;
+    }
+    & .il-tabs button {
+      font-size: min(1.6vw, 24px);
+      font-weight: 820;
+      padding: 0.25em 0.35em 0.45em;
+    }
+    & .il-tabs .il-art {
+      width: 2.95em;
+    }
+    & .il-tabs [aria-selected='true'] {
+      color: var(--ink);
+    }
+    & .il-controls {
+      margin: 1.25em 0;
+    }
+    & .il-grid {
+      gap: min(1.18vw, 18px);
+    }
+    & .il-card {
+      min-height: min(14.25vw, 218px);
+      padding: 0.64em 1em 0.72em;
+    }
+    & .il-name {
+      margin: 0.08em 0;
+    }
+    & .il-name h3 {
+      font-size: min(2.08vw, 32px);
+      font-weight: 860;
+    }
+    & .il-actions {
+      padding-top: 0.4em;
+    }
+    & .il-meta {
+      font-weight: 670;
+    }
+  }
+}

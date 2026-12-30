@@ -238,3 +238,32 @@
     }
   }
 }
+
+@media (min-width: 1051px) {
+  .digital-calc.bands {
+    & h1 {
+      font-size: 3.96em;
+      letter-spacing: -0.06em;
+      word-spacing: 0.015em;
+    }
+    & header p {
+      font-size: 2.06em;
+    }
+    & .calc-inputs h2 {
+      font-size: 2.78em;
+    }
+    & .calc-breakdown h2 {
+      font-size: 2.19em;
+    }
+    & .calc-breakdown {
+      gap: 0.2em;
+      padding-block: 0.45em 0.95em;
+    }
+    & .band-row strong {
+      font-size: 2.05em;
+    }
+    & .band-row output {
+      letter-spacing: -0.035em;
+    }
+  }
+}

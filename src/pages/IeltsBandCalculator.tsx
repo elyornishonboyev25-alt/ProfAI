@@ -4,21 +4,21 @@ import '@/components/sat/calculator.css'
 import '@/components/catalog/bands.css'
 import { useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
-import { ArrowLeft, RotateCcw, Minus, Plus, Target } from 'lucide-react'
-import { LaunchHeader, LaunchFooter } from '@/components/landing/LaunchNavigation'
-import '@/styles/launch.css'
+import { ArrowLeft, RotateCcw, Minus, Plus } from 'lucide-react'
 import { calculateBandScore } from '@/utils/ieltsUtils'
 import '@/components/catalog/listening-band.css'
+import '@/components/catalog/reading-band.css'
 
 type Mode = 'listening' | 'academic' | 'general'
+// Minimum correct answers for estimated bands 2.0 through 9.0, in half-band steps.
 const thresholds: Record<Exclude<Mode, 'listening'>, number[]> = {
-  academic: [0, 1, 2, 3, 4, 5, 6, 8, 10, 13, 15, 19, 23, 27, 30, 33, 35, 37, 39],
-  general: [0, 1, 2, 3, 4, 5, 6, 9, 12, 15, 19, 23, 27, 30, 34, 36, 37, 39, 40],
+  academic: [0, 3, 5, 8, 10, 13, 15, 19, 23, 27, 30, 33, 35, 37, 39],
+  general: [0, 6, 9, 12, 15, 19, 23, 27, 30, 32, 34, 36, 37, 39, 40],
 }
 export function estimatedBand(correct: number, mode: Mode): number {
   const bounded = Math.max(0, Math.min(40, Math.floor(correct)))
   if (mode === 'listening') return calculateBandScore(bounded)
-  return thresholds[mode].reduce((band, minimum, index) => (bounded >= minimum ? index / 2 : band), 0)
+  return thresholds[mode].reduce((band, minimum, index) => (bounded >= minimum ? 2 + index / 2 : band), 0)
 }
 export const overallBand = (scores: number[]) =>
   Math.round((scores.reduce((sum, score) => sum + score, 0) / scores.length) * 2) / 2
@@ -141,24 +141,34 @@ function OverallCalculator() {
     </div>
   )
 }
-const listeningGuide = Array.from({ length: 41 }, (_, correct) => correct)
-  .reduce<{ min: number; max: number; band: number }[]>((rows, correct) => {
-    const band = estimatedBand(correct, 'listening')
-    const last = rows[rows.length - 1]
-    if (last?.band === band) last.max = correct
-    else rows.push({ min: correct, max: correct, band })
-    return rows
-  }, [])
-  .reverse()
-
-function ListeningCalculator() {
+function makeGuide(mode: Mode) {
+  return Array.from({ length: 41 }, (_, correct) => correct)
+    .reduce<{ min: number; max: number; band: number }[]>((rows, correct) => {
+      const band = estimatedBand(correct, mode)
+      const last = rows[rows.length - 1]
+      if (last?.band === band) last.max = correct
+      else rows.push({ min: correct, max: correct, band })
+      return rows
+    }, [])
+    .reverse()
+}
+const guides = {
+  listening: makeGuide('listening'),
+  academic: makeGuide('academic'),
+  general: makeGuide('general'),
+}
+function SectionCalculator({ reading = false }: { reading?: boolean }) {
+  const [readingMode, setReadingMode] = useState<'academic' | 'general'>('academic')
+  const mode = reading ? readingMode : 'listening'
+  const guide = guides[mode]
+  const skill = reading ? 'Reading' : 'Listening'
   const guest = useAuthStore((state) => !state.user)
   const [value, setValue] = useState('35')
   const correct = Number(value)
   const valid = /^\d{1,2}$/.test(value) && correct <= 40
-  const score = valid ? estimatedBand(correct, 'listening') : null
-  const index = listeningGuide.findIndex((row) => row.band === score)
-  const start = Math.max(0, Math.min(index - 2, listeningGuide.length - 5))
+  const score = valid ? estimatedBand(correct, mode) : null
+  const index = guide.findIndex((row) => row.band === score)
+  const start = Math.max(0, Math.min(index - 2, guide.length - 5))
   function step(delta: number) {
     setValue(String(Math.max(0, Math.min(40, (valid ? correct : 0) + delta))))
   }
@@ -167,7 +177,7 @@ function ListeningCalculator() {
       <div className="ivyCrystal calc-nav">
         <CrystalHeader library name={guest ? 'Guest' : undefined} />
       </div>
-      <main className="digital-calc bands listening-band">
+      <main className={'digital-calc bands listening-band' + (reading ? ' reading-band' : '')}>
         <Link to="/ielts" className="calc-back">
           <ArrowLeft />
           Back to IELTS Prep
@@ -175,16 +185,25 @@ function ListeningCalculator() {
         <header>
           <i className="calc-icon calc-device" />
           <div>
-            <h1>IELTS Listening Score Calculator</h1>
+            <h1>IELTS {skill} Score Calculator</h1>
             <p>Enter the number of correct answers.</p>
           </div>
         </header>
         <div className="calc-grid">
           <section className="calc-inputs">
             <h2>Correct answers</h2>
+            {reading && (
+              <div className="reading-switch" role="group" aria-label="Reading type">
+                {(['academic', 'general'] as const).map((option) => (
+                  <button key={option} aria-pressed={mode === option} onClick={() => setReadingMode(option)}>
+                    {option === 'academic' ? 'Academic' : 'General Training'}
+                  </button>
+                ))}
+              </div>
+            )}
             <div className="listen-entry">
               <i className="calc-icon listen-phones" />
-              <label htmlFor="listen-count">Listening</label>
+              <label htmlFor="listen-count">{skill}</label>
               <button
                 aria-label="Decrease correct answers"
                 disabled={!valid || correct === 0}
@@ -249,11 +268,9 @@ function ListeningCalculator() {
           <section className="calc-breakdown">
             <h2>Band guide</h2>
             <dl>
-              {listeningGuide.slice(start, start + 5).map((row) => (
+              {guide.slice(start, start + 5).map((row) => (
                 <div key={row.band} aria-current={row.band === score ? 'true' : undefined}>
-                  <dt>
-                    {row.min}–{row.max}
-                  </dt>
+                  <dt>{row.min === row.max ? row.min : row.min + '–' + row.max}</dt>
                   <dd>{row.band.toFixed(1)}</dd>
                 </div>
               ))}
@@ -269,7 +286,11 @@ function ListeningCalculator() {
           <summary>More IELTS tools</summary>
           <div className="band-tools">
             <Link to="/tools/ielts-band">Overall Band Calculator</Link>
-            <Link to="/tools/reading-band">Reading Calculator</Link>
+            {reading ? (
+              <Link to="/tools/listening-band">Listening Calculator</Link>
+            ) : (
+              <Link to="/tools/reading-band">Reading Calculator</Link>
+            )}
             <a href="https://ielts.org/take-a-test/your-results/ielts-scoring-in-detail">
               Official IELTS scoring guide
             </a>
@@ -283,100 +304,7 @@ function ListeningCalculator() {
 
 export default function IeltsBandCalculator() {
   const { pathname } = useLocation()
-  if (pathname.endsWith('listening-band')) return <ListeningCalculator />
-  if (pathname.endsWith('reading-band')) return <RawCalculator kind="reading" />
+  if (pathname.endsWith('listening-band')) return <SectionCalculator key="listening" />
+  if (pathname.endsWith('reading-band')) return <SectionCalculator key="reading" reading />
   return <OverallCalculator />
-}
-function RawCalculator({ kind }: { kind: 'listening' | 'reading' }) {
-  const [raw, setRaw] = useState(23)
-  const [readingMode, setReadingMode] = useState<'academic' | 'general'>('academic')
-  const result = estimatedBand(raw, kind === 'listening' ? 'listening' : readingMode)
-  const title = kind === 'listening' ? 'IELTS Listening Score Calculator' : 'IELTS Reading Score Calculator'
-  return (
-    <div className="launch-page">
-      <LaunchHeader />
-      <main className="launch-section launch-calculator">
-        <div className="launch-crumb">
-          <Link to="/">Home</Link> / Free tools / {title}
-        </div>
-        <h1>{title}</h1>
-        <p>
-          Calculate your band, understand your score and set your next target. Listening and Reading conversions
-          are estimates and can vary by test version.
-        </p>
-        <div className="launch-calculator-grid">
-          <div>
-            <section className="launch-calc-row launch-calc-raw">
-              <h3>{kind === 'reading' ? 'Reading type' : 'Correct answers'}</h3>
-              {kind === 'reading' && (
-                <select
-                  value={readingMode}
-                  onChange={(e) => setReadingMode(e.target.value as 'academic' | 'general')}
-                  aria-label="Reading type"
-                >
-                  <option value="academic">Academic</option>
-                  <option value="general">General Training</option>
-                </select>
-              )}
-              <label htmlFor="raw-score">Correct answers out of 40</label>
-              <div className="launch-calc-adjust">
-                <button
-                  aria-label="Decrease correct answers"
-                  onClick={() => setRaw((v) => Math.max(0, v - 1))}
-                  disabled={raw === 0}
-                >
-                  <Minus />
-                </button>
-                <input
-                  id="raw-score"
-                  type="number"
-                  value={raw}
-                  min="0"
-                  max="40"
-                  onChange={(e) => setRaw(Math.max(0, Math.min(40, Number(e.target.value))))}
-                />
-                <button
-                  aria-label="Increase correct answers"
-                  onClick={() => setRaw((v) => Math.min(40, v + 1))}
-                  disabled={raw === 40}
-                >
-                  <Plus />
-                </button>
-              </div>
-              <input
-                type="range"
-                min="0"
-                max="40"
-                value={raw}
-                onChange={(e) => setRaw(Number(e.target.value))}
-                aria-label="Correct answers"
-              />
-            </section>
-          </div>
-          <aside className="launch-calc-result">
-            <Target size={30} />
-            <span>Your estimated band</span>
-            <strong>{result.toFixed(1)}</strong>
-            <p>{`${raw} correct answers out of 40.`}</p>
-            <Link to="/register" className="launch-secondary">
-              Practice for your target score
-            </Link>
-          </aside>
-        </div>
-        <div className="launch-calc-related">
-          <Link to="/tools/ielts-band">Overall Band Calculator</Link>
-          <Link to="/tools/listening-band">Listening Calculator</Link>
-          <Link to="/tools/reading-band">Reading Calculator</Link>
-          <a
-            href="https://ielts.org/take-a-test/your-results/ielts-scoring-in-detail"
-            target="_blank"
-            rel="noreferrer"
-          >
-            Official IELTS scoring guide
-          </a>
-        </div>
-      </main>
-      <LaunchFooter />
-    </div>
-  )
 }

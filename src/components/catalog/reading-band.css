@@ -1,0 +1,82 @@
+.digital-calc.bands.reading-band {
+  & .calc-icon {
+    background-image: url(./reading-band.webp);
+  }
+  & h1 {
+    transform: scaleX(.98);
+  }
+  & .calc-inputs {
+    grid-template-rows: auto auto 1fr 4.9em 7.1em;
+  }
+  & .reading-switch {
+    display: grid;
+    grid-template-columns: 46% 54%;
+    width: 70%;
+    margin: 0.32em 0 0.25em 0.32em;
+    padding: 0.12em;
+    border: var(--line);
+    border-radius: 1em;
+    background: linear-gradient(white, #d6ddea);
+    box-shadow: 0 0.15em 0.24em #15255036;
+  }
+  & .reading-switch button {
+    border: 0;
+    background: none;
+    box-shadow: none;
+    font-size: 1.4em;
+    font-weight: 860;
+    line-height: 1.1;
+    min-height: 1.65em !important;
+    padding: 0 0.2em;
+    border-radius: 0.62em;
+    letter-spacing: -0.042em;
+  }
+  & .reading-switch button:hover {
+    background: #ffffff80;
+  }
+  & .reading-switch [aria-pressed='true'],
+  & .reading-switch [aria-pressed='true']:hover {
+    color: white;
+    background: linear-gradient(#0654ff, #002de0);
+    box-shadow:
+      inset 0 1px 3px #ffffff66,
+      0 2px 4px #072a7830;
+  }
+  & .listen-entry {
+    min-height: 8.6em;
+  }
+  & .listen-phones {
+    height: 8.6em;
+    background-position: -2.4em -26.34em;
+    mask-image: linear-gradient(transparent, black 4%, black 95%, transparent);
+  }
+  @media (min-width: 561px) {
+    & .listen-entry :is(label, input, strong, button) {
+      transform: translateY(-0.32em);
+    }
+  }
+  @media (max-width: 900px) {
+    & .reading-switch {
+      width: 82%;
+      margin-block: 1em 0.6em;
+    }
+    & .reading-switch button {
+      min-height: 2em !important;
+      font-size: 1.65em;
+    }
+  }
+  @media (max-width: 560px) {
+    & .calc-inputs {
+      grid-template-rows: auto auto 1fr 5.5em 8.5em;
+    }
+    & .reading-switch {
+      width: 100%;
+      margin: 1em 0 0;
+      border-radius: 1.55em;
+    }
+    & .reading-switch button {
+      font-size: clamp(13px, 3.8vw, 19px);
+      min-height: 2.4em !important;
+    }
+  }
+}

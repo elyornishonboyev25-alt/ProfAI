@@ -1,0 +1,503 @@
+.il-shell {
+  background: #fff;
+  min-height: 100vh;
+  --ink: #090a0d;
+  --azure: #033cff;
+  --silver: #bcc2ce;
+  --space: clamp(16px, 2.5vw, 40px);
+  color: var(--ink);
+}
+.il-shell .ivyCrystal {
+  padding-bottom: 0;
+}
+.il-body {
+  margin: auto;
+  max-width: 1500px;
+  padding: 0 var(--space) 56px;
+  font:
+    550 clamp(15px, 1.28vw, 19px)/1.35 CrystalInter,
+    Arial,
+    sans-serif;
+  letter-spacing: -0.027em;
+}
+.il-shell .il-body {
+  & :is(h1, h3, button, a, input, select, p, span, strong, b) {
+    font-family: inherit !important;
+    letter-spacing: inherit;
+  }
+  & :is(button, select) {
+    cursor: pointer;
+  }
+  & button:disabled {
+    opacity: 0.55;
+    cursor: default;
+  }
+  & :is(a, button, select, input, summary):focus-visible {
+    outline: 3px solid #548cff;
+    outline-offset: 2px;
+  }
+  &
+    :is(
+      .il-title,
+      .il-title h1,
+      .il-title label,
+      .il-title a,
+      .il-tabs,
+      .il-tabs button,
+      .il-controls,
+      .il-status,
+      .il-meta,
+      .il-name,
+      .il-actions,
+      .il-actions strong,
+      .il-primary,
+      .il-outline,
+      .il-pages,
+      .il-pages span,
+      .il-pages button,
+      .il-retake,
+      .il-empty
+    ) {
+    display: flex;
+    align-items: center;
+    gap: 0.5em;
+  }
+  & .il-title {
+    margin: clamp(18px, 1.85vw, 30px) 0 1.15em;
+    gap: 1.2em;
+  }
+  & .il-title h1 {
+    font-size: clamp(2rem, 3.4vw, 52px);
+    font-weight: 850;
+    letter-spacing: -0.055em;
+    line-height: 1.1;
+    gap: 0.3em;
+    margin: 0 auto 0 0;
+    color: var(--ink);
+  }
+  & .il-title label {
+    width: 27%;
+    padding: 0.5em 0.8em;
+    box-shadow: inset 0 1px 3px #1122450d;
+    border: 1px solid var(--silver);
+    border-radius: 0.7em;
+    color: #59647b;
+  }
+  & .il-title label:focus-within {
+    outline: 2px solid var(--azure);
+  }
+  & .il-title input {
+    width: 100%;
+    min-width: 0;
+    border: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    border-radius: 0 !important;
+    outline: none !important;
+    font-size: 1em;
+    color: var(--ink);
+  }
+  & .il-title a {
+    background: var(--ink);
+    color: white;
+    font-weight: 700;
+    border-radius: 0.66em;
+    padding: 0.62em 1.14em;
+    white-space: nowrap;
+  }
+  & .il-art {
+    display: inline-block;
+    flex: none;
+    width: 2.6em;
+    aspect-ratio: 1;
+    background: url(./skills.webp) 0 0/200% 200% no-repeat;
+    filter: drop-shadow(0 3px 2px #18223833);
+  }
+  & .il-art:is(.cover, .audio, .book) {
+    background-image: url(../dashboard/crystal/stickers.webp);
+    background-size: 300% 200%;
+  }
+  & .il-art.cover {
+    width: 1.56em;
+  }
+  & .il-art.audio,
+  & .il-art.clipboard {
+    background-position: 0 100%;
+  }
+  & .il-art.book {
+    background-position: 50% 100%;
+  }
+  & .il-art.microphone {
+    background-position: 100% 0;
+  }
+  & .il-art.alarm {
+    background-position: 100% 100%;
+  }
+  & .il-tabs {
+    position: relative;
+    justify-content: space-between;
+    gap: 1em;
+    border-bottom: 1px solid var(--silver);
+    overflow-x: auto;
+    scrollbar-width: thin;
+  }
+  & .il-tabs button {
+    padding: 0.3em 0.55em 0.55em;
+    font-size: clamp(15px, 1.52vw, 23px);
+    color: var(--ink);
+    font-weight: 790;
+    letter-spacing: -0.04em;
+    white-space: nowrap;
+    border-bottom: 4px solid transparent;
+    outline-offset: -4px;
+  }
+  & .il-tabs [aria-selected='true'] {
+    border-color: var(--azure);
+  }
+  & .il-tabs button:hover,
+  & .il-meta button:hover {
+    color: var(--azure);
+  }
+  & .il-controls {
+    margin: 1.65em 0;
+    gap: 0.8em;
+    flex-wrap: wrap;
+  }
+  & .il-status {
+    margin-right: auto;
+  }
+  & .il-sort,
+  & .il-status button,
+  & .catalog-filter-trigger,
+  & .il-pages button,
+  & .il-tag {
+    font-size: 0.93em;
+    font-weight: 660;
+    border: 1px solid #d0d6e0;
+    border-radius: 0.65em;
+    padding: 0.52em 1em;
+    background: linear-gradient(#fff, #edf0f6);
+    box-shadow: 0 2px 3px #14244614;
+    white-space: nowrap;
+    color: var(--ink);
+  }
+  & .il-sort {
+    background: white;
+    padding-right: 0.4em;
+  }
+  & .il-tag {
+    margin-bottom: 1em;
+  }
+  & .il-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(14px, 1.4vw, 22px);
+  }
+  & .il-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    overflow-wrap: anywhere;
+    min-height: clamp(204px, 15.5vw, 238px);
+    border: 1px solid var(--silver);
+    border-radius: 1.12em;
+    box-shadow:
+      0 5px 9px -4px #1a2a5024,
+      inset 0 -2px 6px #172c5906;
+    padding: 0.82em 1em 0.9em;
+    background: #fff;
+  }
+  & .il-card:hover {
+    border-color: #8397c2;
+  }
+  & .il-meta {
+    font-size: 0.93em;
+    min-height: 1.6em;
+  }
+  & .il-meta > span:first-child {
+    margin-right: auto;
+  }
+  & .il-meta .study-access-chip.is-included {
+    display: none;
+  }
+  & .il-meta button {
+    color: #69758a;
+    display: grid;
+    place-items: center;
+    padding: 0.24em;
+  }
+  & .il-meta button[aria-pressed='true'] {
+    color: var(--azure);
+  }
+  & .il-name {
+    justify-content: space-between;
+    margin: 0.22em 0 0.16em;
+  }
+  & .il-name h3,
+  & .il-mock h3 {
+    font-size: clamp(22px, 2.02vw, 31px);
+    line-height: 1.15;
+    letter-spacing: -0.05em;
+    font-weight: 825;
+    color: var(--ink);
+    margin: 0;
+  }
+  & .il-name svg {
+    color: var(--azure);
+    width: 1.8em;
+    height: 1.8em;
+    flex: none;
+  }
+  & .il-card > p {
+    margin: 0;
+    font-size: 0.91em;
+    color: #292d36;
+  }
+  & .il-actions {
+    margin-top: auto;
+    justify-content: flex-end;
+    padding-top: 0.75em;
+    flex-wrap: wrap;
+  }
+  & .il-actions b,
+  & .il-actions strong {
+    margin-right: auto;
+    font-weight: 790;
+  }
+  & .il-actions strong {
+    font-size: 1.6em;
+    gap: 0.35em;
+  }
+  & .il-actions strong svg {
+    color: var(--azure);
+    background: #deecff;
+    padding: 5px;
+    width: 1em;
+    height: 1em;
+    border-radius: 0.3em;
+  }
+  & .il-primary,
+  & .il-outline,
+  & .il-retake {
+    font-size: 1em;
+    justify-content: center;
+    font-weight: 720;
+    min-height: 2.38em;
+    border-radius: 0.65em;
+    padding: 0.51em 1em;
+    line-height: 1.2;
+  }
+  & .il-retake {
+    padding: 0.42em;
+  }
+  & .il-outline {
+    border: 1px solid var(--silver);
+    background: white;
+    color: var(--ink);
+  }
+  & .il-outline svg,
+  & .il-primary svg {
+    width: 1.15em;
+    height: 1.15em;
+  }
+  & .il-primary,
+  & .il-status button[aria-pressed='true'],
+  & .il-pages button[aria-current] {
+    background: linear-gradient(120deg, #0655ff, #0021ef);
+    color: white;
+    border-color: transparent;
+    box-shadow:
+      inset 0 1px 2px #fff6,
+      0 2px 4px #144cff20;
+  }
+  & :is(.il-primary, .il-outline, .il-pages button, .il-status button):enabled:hover {
+    box-shadow: 0 0 0 3px #196bff2b;
+  }
+  & .il-meter {
+    display: flex;
+    gap: 2px;
+    margin-top: 1em;
+  }
+  & .il-meter i {
+    background: #d7deea;
+    border-radius: 3px;
+    flex: 1;
+    height: 0.92em;
+  }
+  & .il-meter i[data-solid='true'] {
+    background: var(--azure);
+  }
+  & .il-pages,
+  & .il-empty {
+    justify-content: center;
+    margin: 1.65em auto;
+    flex-wrap: wrap;
+  }
+  & .il-pages button {
+    height: 2.25em;
+    width: 2.25em;
+    justify-content: center;
+    padding: 0;
+    background: white;
+  }
+  & .il-pages svg {
+    width: 1.15em;
+  }
+
+  & .il-skills {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.4em 0.8em;
+    margin: 0.9em 0 0.4em;
+    font-size: 0.83em;
+  }
+  & .il-skills span {
+    display: flex;
+    align-items: center;
+    gap: 0.35em;
+  }
+  & .il-skills svg {
+    color: var(--azure);
+  }
+  & .il-skills b {
+    margin-left: auto;
+  }
+  & .in-process {
+    background: white !important;
+    box-shadow: none !important;
+    border: none !important;
+  }
+  & .in-process-card {
+    background: white !important;
+    border: 1px solid var(--silver) !important;
+    border-radius: 1em !important;
+  }
+  & .in-process .test-card-action {
+    background: var(--azure) !important;
+    color: white !important;
+  }
+}
+@media (max-width: 1050px) {
+  .il-shell .il-body {
+    & .il-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    & .il-tabs button {
+      padding-inline: 0.25em;
+      gap: 0.3em;
+    }
+    & .il-tabs {
+      gap: 0.55em;
+    }
+    & .il-art {
+      width: 2.1em;
+    }
+  }
+}
+@media (max-width: 760px) {
+  .il-shell .il-body {
+    & .il-title {
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    & .il-title label {
+      order: 3;
+      width: 100%;
+    }
+    & .il-title input {
+      font-size: 16px;
+    }
+    & .il-title h1 {
+      font-size: clamp(20px, 5vw, 32px);
+    }
+    & .il-title a {
+      font-size: 0.84em;
+      padding: 0.7em 0.82em;
+      gap: 0.3em;
+    }
+    & .il-title svg {
+      width: 1.25em;
+      height: 1.25em;
+    }
+    & .il-controls {
+      font-size: 0.9em;
+      gap: 0.55em;
+      margin: 1em 0;
+    }
+    & .il-status {
+      width: 100%;
+      gap: 5px;
+    }
+    & .il-status button {
+      padding: 0.66em 0.3em;
+      flex: 1;
+      white-space: normal;
+    }
+    & .il-sort {
+      margin-left: auto;
+    }
+    & .il-tabs button {
+      flex-direction: column;
+      font-size: 13px;
+    }
+    & .il-tabs {
+      gap: 0.85em;
+    }
+    & .il-art {
+      width: 3em;
+    }
+    & .il-pages,
+    & .il-pages span {
+      gap: 0.32em;
+    }
+    & .il-pages button {
+      width: 2em;
+      height: 2.15em;
+    }
+    & .il-actions {
+      font-size: 0.95em;
+    }
+  }
+}
+@media (max-width: 620px) {
+  .il-shell .il-body .il-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 500px) {
+  .il-shell .il-body {
+    & .il-tabs[role] {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 3px;
+      overflow: visible;
+    }
+    & .il-tabs button {
+      flex-direction: row;
+      justify-content: center;
+      gap: 2px;
+      font-size: clamp(11px, 3vw, 13px);
+      white-space: normal;
+      line-height: 1.15;
+    }
+    & .il-art {
+      width: 2.75em;
+    }
+    & .il-title h1 {
+      gap: 4px;
+    }
+    & .il-title {
+      gap: 8px;
+    }
+    & .il-card {
+      min-height: 172px;
+    }
+    & .il-skills {
+      font-size: 0.78em;
+    }
+    & .il-pages button {
+      width: 1.8em;
+    }
+  }
+}

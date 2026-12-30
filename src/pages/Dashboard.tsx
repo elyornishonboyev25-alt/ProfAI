@@ -1,30 +1,17 @@
-import {
-  ArrowRight,
-  ArrowUpRight,
-  ChartNoAxesColumn,
-  Compass,
-  Dumbbell,
-  House,
-  Plus,
-  X,
-  BookOpen,
-} from 'lucide-react'
+import CrystalHeader from '@/components/dashboard/crystal/CrystalHeader'
+import { ArrowRight, ArrowUpRight, Plus, BookOpen } from 'lucide-react'
 
 import { useBillingText } from '@/features/billing/copy'
 import { useSpeakingStore } from '@/store/speakingStore'
 
 import type { InProcessAttempt } from '@/utils/inProcessAttempts'
 import type { ResultRecord } from '@/utils/resultsHistory'
-import { WORKSPACE_NAVIGATION } from '@/config/workspaceNavigation'
 import '@/components/dashboard/crystal/dashboard.css'
 import { useCopy } from '@/i18n/interface'
 
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import NotificationsBell from '@/components/layout/NotificationsBell'
-import { hasOwnerAccess } from '@/utils/ownerAccess'
 
-import { ProfileAvatar } from '@/components/profile/ProfileAvatar'
 import { useAsyncData } from '@/hooks/useAsyncData'
 import { useAccountDataRevision } from '@/hooks/useAccountDataRevision'
 import { apiClient } from '@/lib/apiClient'
@@ -147,12 +134,7 @@ export default function Dashboard() {
   const ieltsTarget = overview.targets?.targetIeltsScore ?? profile?.targetIeltsScore
   const satTarget = overview.targets?.targetSatScore ?? profile?.targetSatScore
   const t = useBillingText()
-  const dialog = useRef<HTMLDialogElement>(null)
-  const [explore, setExplore] = useState(false)
-  const openMenu = (all = false) => {
-    setExplore(all)
-    dialog.current?.showModal()
-  }
+  const practiceRef = useRef<HTMLButtonElement>(null)
   const sessions = useSpeakingStore((s) => s.sessions)
   const {
     data: history,
@@ -190,58 +172,23 @@ export default function Dashboard() {
       { state: { ...(a.state as object), resumeIntent: true, returnTo: '/dashboard' } },
     )
   const practice = t('Practice', 'Mashq', 'Практика')
-  const more = t('Explore', 'Bo‘limlar', 'Разделы')
   const goals = [
     { exam: 'IELTS', current: ieltsCurrent, target: ieltsTarget },
     { exam: 'SAT', current: satCurrent, target: satTarget },
   ]
-  const links = [
-    ...WORKSPACE_NAVIGATION.slice(1, 5).map((n) => [n.label, n.path]),
-    ['Academic Skills', '/academic-skills'],
-    ['AI Coach', '/ai-tutor'],
-    ['Speaking Zone', '/community'],
-    ['Leaderboard', '/leaderboard'],
-    ['Vocabulary', '/vocabulary'],
-    ['Articles', '/articles'],
-    ['Premium', '/premium'],
-    ['Account settings', '/account'],
-    ...(hasOwnerAccess(user?.email, user?.nickname) ? [['Owner dashboard', '/owner']] : []),
-  ]
   return (
     <div className="ivyCrystal">
-      <div className="ic-head">
-        <Link to="/dashboard" className="ic-brand">
-          <span />
-          IvyGoo
-        </Link>
-        <nav>
-          <Link aria-current="page" to="/dashboard">
-            <House />
-            {t('Home', 'Asosiy', 'Главная')}
-          </Link>
-          <button onClick={() => openMenu()}>
-            <Dumbbell />
-            {practice}
+      <CrystalHeader practiceRef={practiceRef} name={firstName}>
+        {drafts.map((a) => (
+          <button key={a.id} onClick={() => resume(a)}>
+            {a.title}
+            <ArrowRight />
           </button>
-          <Link to="/profile">
-            <ChartNoAxesColumn />
-            {t('Results', 'Natijalar', 'Итоги')}
-          </Link>
-          <button onClick={() => openMenu(true)}>
-            <Compass />
-            {more}
-          </button>
-        </nav>
-        <div className="ic-user">
-          <NotificationsBell />
-          <Link to={user ? '/account' : '/login'} aria-label={uiCopy('Account settings')}>
-            <ProfileAvatar name={firstName} src={user?.avatarUrl} className="h-full w-full rounded-full" />
-          </Link>
-        </div>
-      </div>
+        ))}
+      </CrystalHeader>
       <div className="ic-title">
         <h1>{t('Study overview', 'O‘qish statistikasi', 'Обзор занятий')}</h1>
-        <button className="ic-black" onClick={() => openMenu()}>
+        <button className="ic-black" onClick={() => practiceRef.current?.click()}>
           <Plus />
           {t('New practice', 'Yangi mashq', 'Начать')}
         </button>
@@ -416,42 +363,6 @@ export default function Dashboard() {
           ))}
         </div>
       </details>
-      <dialog
-        ref={dialog}
-        onClick={(e) => {
-          if (e.target === dialog.current) dialog.current.close()
-        }}
-      >
-        <div>
-          <div className="ic-row">
-            <h2>{explore ? more : practice}</h2>
-            <button aria-label={uiCopy('Close')} onClick={() => dialog.current?.close()}>
-              <X />
-            </button>
-          </div>
-          {!explore &&
-            drafts.map((a) => (
-              <button key={a.id} onClick={() => resume(a)}>
-                {a.title} <ArrowRight />
-              </button>
-            ))}
-          {(explore ? links : links.slice(0, 2)).map(([label, path]) => (
-            <Link key={path} to={path}>
-              {uiCopy(label)} <ArrowUpRight />
-            </Link>
-          ))}
-          {explore && (
-            <button
-              onClick={() => {
-                dialog.current?.close()
-                window.dispatchEvent(new Event('profai:report-issue'))
-              }}
-            >
-              {uiCopy('Report an issue')}
-            </button>
-          )}
-        </div>
-      </dialog>
     </div>
   )
 }

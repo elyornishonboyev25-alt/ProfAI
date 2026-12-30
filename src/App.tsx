@@ -291,7 +291,8 @@ function App() {
 
   const pathParts = pathname.split('/').filter(Boolean)
   const isSatLibrary = /^\/sat(?:\/(?:mocks|math|reading-writing|question-bank|hard-questions|in-process))?\/?$/.test(pathname)
-  const preserveSelectionPage = isSatLibrary || /^\/mock\/sat(?:\/\d+)?$/.test(pathname) || /^\/ielts\/(?:tests|(?:listening|reading|writing|speaking)\/tests)$/.test(pathname)
+  const isTestLibrary = /^\/ielts\/(?:tests|[^/]+\/tests)\/?$/.test(pathname)
+  const preserveSelectionPage = isSatLibrary || /^\/mock\/sat(?:\/\d+)?$/.test(pathname) || isTestLibrary
   const isFocusContentMode =
     isSatLibrary ||
     (pathname === '/onboarding' || pathname === '/focus') ||
@@ -315,22 +316,22 @@ function App() {
   // stable if a request is refreshing the session or if a session expires while
   // the learner is already on a workspace page. Public and focused experiences
   // intentionally keep their standalone layouts.
-  const isStudyOverview = /^\/dashboard\/?$/.test(pathname) || (pathname === '/' && Boolean(user))
+  const hasCrystalHeader = isTestLibrary || /^\/dashboard\/?$/.test(pathname) || (pathname === '/' && Boolean(user))
   const showSidebar =
-    !isStudyOverview &&
+    !hasCrystalHeader &&
     !isPublicStandalone &&
     !isClassWorkspaceMode &&
     (isWritingReview || (!isTestMode && (!isFocusContentMode || isSatLibrary) && !isIeltsMockMode))
   const isAiTutorMode = pathname === '/ai-tutor'
   const isVocabularyPracticeMode = /^\/vocabulary\/my-words\/?$/.test(pathname) || /^\/vocabulary\/(?:ielts\/[^/]+\/[^/]+\/[^/]+|sat\/[^/]+\/[^/]+|articles\/[^/]+|my-words\/[^/]+\/(?:flashcards|matching|quiz|typing))(?:\/(?:flashcards|matching|quiz|typing))?\/?$/.test(pathname)
   const showMobileNav =
-    !isStudyOverview &&
+    !hasCrystalHeader &&
     !isPublicStandalone &&
     !isClassWorkspaceMode &&
     (isWritingReview || (!isTestMode && (!isFocusContentMode || isSatLibrary) && !isIeltsMockMode)) &&
     pathname !== '/onboarding' && pathname !== '/focus' &&
     !isLiveCommunityMode
-  const showAmbientBackground = !isStudyOverview && !isTestMode && !isFocusContentMode && !isLiveCommunityMode && !isGuestDiagnostic
+  const showAmbientBackground = !hasCrystalHeader && !isTestMode && !isFocusContentMode && !isLiveCommunityMode && !isGuestDiagnostic
 
   useEffect(() => {
     if (!user?.id) return
@@ -422,7 +423,7 @@ function App() {
       {!isAuthPage && !isGuestExperience && !isLearningCenterMode ? <DeferredTalkOverlay /> : null}
       {!isTestMode ? (
         <>
-          {!isExamModeActive && !isAuthPage && !isGuestExperience && !isLearningCenterMode && !isStudyOverview && pathname !== '/premium' ? <><Suspense fallback={null}><NovaStudyDock /></Suspense></> : null}
+          {!isExamModeActive && !isAuthPage && !isGuestExperience && !isLearningCenterMode && !hasCrystalHeader && pathname !== '/premium' ? <><Suspense fallback={null}><NovaStudyDock /></Suspense></> : null}
           {!isLearningCenterMode ? <WordLookupLayer /> : null}
         </>
       ) : null}

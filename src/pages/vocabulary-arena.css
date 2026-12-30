@@ -1,0 +1,27 @@
+.skills-shell.vocabulary-arena {
+  --art: url(./vocabulary-art.webp);
+  & .skills-cards a {
+    padding: 0.15em 0.6em 0.15em 0.2em;
+    gap: 0.38em;
+  }
+  & .skills-cards i {
+    width: 17em;
+    height: 15.25em;
+    background-position: -1.8em -16.4em;
+  }
+  & a:nth-child(2) i {background-position: -39.25em -16.4em;}
+  & a:nth-child(3) i {background-position: -1.8em -33.15em;}
+  & a:nth-child(4) i {background-position: -39.25em -33.15em;}
+  & h2 {font-size: 2.25em; line-height: 1.03;}
+  & a:last-child h2 {font-size: 2.65em;}
+  & a > div {display:flex;flex-direction:column;min-height:12.3em;}
+  & a p {min-height:0;margin-bottom:.45em;max-width:11em;}
+  & a span {margin-top:auto;}
+  @media(max-width:920px){
+    & .skills-cards a {padding: .8em .65em .8em .2em;}
+    & .skills-cards i {font-size:.94em;}
+    & a > div {min-height:0;}
+    & h2 {font-size:max(18px,2.1em);}
+    & a:last-child h2 {font-size:2.35em;}
+  }
+}

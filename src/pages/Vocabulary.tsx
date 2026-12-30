@@ -1,7 +1,9 @@
 import UiText from '@/components/common/UiText'
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { ArrowLeft, ArrowRight, BookOpen, BookOpenCheck, Bookmark, ChevronDown, Search, Sparkles, Star } from 'lucide-react'
-import { motion } from 'framer-motion'
+import { ArrowLeft, ArrowRight, ChevronDown, Search } from 'lucide-react'
+import { useBillingText } from '@/features/billing/copy'
+import './academic-skills.css'
+import './vocabulary-arena.css'
 import { Link, Navigate, useLocation, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { vocabularyCollections, type VocabularyTrack } from '@/data/vocabularyCollections'
 import IeltsVocabularyStudio, { IeltsVocabularyWord, VocabularyPanel } from '@/components/vocab/IeltsVocabularyStudio'
@@ -11,10 +13,7 @@ import { useCopy } from '@/i18n/interface'
 import { articles } from '@/data/articles'
 import { countSavedWords, subscribeSavedWords } from '@/utils/myVocabularyStore'
 import { useMotionPreferences } from '@/hooks/useMotionPreferences'
-import { CountUp, Reveal, Stagger, StaggerItem, Tilt3D } from '@/components/fx'
 import { FreeToolBadge } from '@/components/tools/FreeToolsGrid'
-
-const fastTransition = { duration: 0.22, ease: [0.22, 1, 0.36, 1] as const }
 
 function resolveTrack(trackParam?: string): VocabularyTrack | null {
   if (!trackParam) return null
@@ -26,6 +25,7 @@ function resolveTrack(trackParam?: string): VocabularyTrack | null {
 
 export default function Vocabulary() {
   const { c } = useCopy()
+  const t = useBillingText()
   const navigate = useNavigate()
   const location = useLocation()
   const [satParams, setSatParams] = useSearchParams()
@@ -45,7 +45,7 @@ export default function Vocabulary() {
   useEffect(() => {
     if (selectedSatSection) satSectionRef.current?.scrollIntoView?.({ block: 'start', behavior: 'instant' })
   }, [selectedSatSection])
-  const { reducedMotion, allowHoverMotion } = useMotionPreferences()
+  const { reducedMotion } = useMotionPreferences()
   const [openSatPackId, setOpenSatPackId] = useState<string | null>(vocabularyCollections.sat[0]?.id ?? null)
   const [satQuery, setSatQuery] = useState('')
   const satSearch = satQuery.trim().toLowerCase()
@@ -86,151 +86,42 @@ export default function Vocabulary() {
     setOpenSatPackId((previous) => (previous === packId ? null : packId))
   }
 
-  const goBack = () => {
-    navigate(routeTrack ? '/vocabulary' : '/academic-skills')
-  }
-
   if (trackParam && !routeTrack) {
     return <Navigate to="/vocabulary" replace />
   }
 
   if (!routeTrack) {
+    const saved = (['sat', 'reading', 'listening', 'article', 'writing', 'speaking'] as const)
+      .reduce((total, context) => total + countSavedWords(context), 0)
+    const cards = [
+      ['/vocabulary/ielts', c('IELTS Vocabulary'), t('Practise words across all four skills.', 'To‘rtta ko‘nikma bo‘yicha so‘zlarni mashq qiling.', 'Учите слова по всем четырём навыкам.'), ieltsStats.words],
+      ['/vocabulary/sat', c('SAT Vocabulary'), t('Master challenging words by module.', 'Murakkab so‘zlarni modullar bo‘yicha o‘rganing.', 'Изучайте сложные слова по модулям.'), satStats.words],
+      ['/vocabulary/articles', c('Articles Vocabulary'), t('Learn key words from each article.', 'Har bir maqoladagi asosiy so‘zlarni o‘rganing.', 'Учите ключевые слова из статей.'), articles.reduce((total, article) => total + article.vocabulary.length, 0)],
+      ['/vocabulary/my-words', c('My Words'), t('Review your saved words.', 'Saqlangan so‘zlarni takrorlang.', 'Повторяйте сохранённые слова.'), saved],
+    ] as const
     return (
-      <div className="vocabulary-hub workspace-page relative min-h-screen overflow-hidden px-4 py-8 sm:px-6 lg:px-10">
-
-        <div className="relative mx-auto w-full max-w-6xl space-y-6">
-          <Reveal>
-            <section className="vocabulary-hero rounded-[2rem] border border-blue-100 bg-white/90 p-6 shadow-[0_30px_70px_rgba(15,23,42,0.14)] backdrop-blur-xl sm:p-9">
-              <div className="flex flex-wrap items-center justify-between gap-4">
+      <div className="skills-page">
+        <section className="skills-shell vocabulary-arena" aria-labelledby="arena-title">
+          <header>
+            <button type="button" onClick={() => navigate('/academic-skills')}>
+              <ArrowLeft aria-hidden="true" />{c('Back to Academic Skills')}
+            </button>
+            <h1 id="arena-title">{c('Vocabulary Arena')}</h1>
+            <p>{t('Build a stronger vocabulary. Choose a track to start.', 'So‘z boyligingizni oshiring. Boshlash uchun yo‘nalishni tanlang.', 'Расширяйте словарный запас. Выберите направление.')}</p>
+          </header>
+          <div className="skills-cards">
+            {cards.map(([path, title, description, count]) => (
+              <Link key={path} to={path} title={title + ' · ' + count}>
+                <i aria-hidden="true" />
                 <div>
-                  <div className="premium-top-controls">
-                    <VocabularyLanguageToggle accent="blue" />
-                    <motion.button
-                      onClick={goBack}
-                      whileHover={allowHoverMotion ? { y: -2, x: -1 } : undefined}
-                      whileTap={allowHoverMotion ? { scale: 0.99 } : undefined}
-                      transition={fastTransition}
-                      className="premium-back-btn group"
-                    >
-                      <ArrowLeft className="h-3.5 w-3.5 transition-transform duration-300 group-hover:-translate-x-0.5" />
-                       <UiText text={"Back to Academic Skills"} /> </motion.button>
-                    <span className="premium-top-chip gap-1">
-                      <Sparkles className="h-3.5 w-3.5" />
-                       <UiText text={"Vocabulary Arena"} /> </span>
-                  </div>
-                  <h1 className="mt-4 text-4xl font-black leading-tight text-[#0f172a] sm:text-5xl">
-                     <UiText text={"Build a stronger"} /> <span className="bg-gradient-to-r from-blue-700 via-ivy-600 to-ivy-500 bg-clip-text text-transparent"> <UiText text={"vocabulary."} /> </span>
-                  </h1>
-                  <p className="mt-3 max-w-2xl text-sm leading-6 text-slate-600 sm:text-base">
-                     <UiText text={"Four focused tracks. Choose one and start practising."} /> </p>
+                  <h2>{title}</h2>
+                  <p>{description}</p>
+                  <span>{path === '/vocabulary/my-words' ? t('Review', 'Takrorlash', 'Повторить') : t('Explore', 'Boshlash', 'Изучить')}<ArrowRight aria-hidden="true" /></span>
                 </div>
-                <div className="vocabulary-metric relative overflow-hidden rounded-3xl border border-blue-200 bg-gradient-to-br from-white via-ivy-50/70 to-blue-100/65 px-5 py-4 text-right shadow-[0_18px_38px_rgba(37,99,235,0.18)]">
-                  <div className="pointer-events-none absolute -right-8 -top-8 h-24 w-24 rounded-full bg-blue-200/55 blur-2xl" />
-                  <div className="pointer-events-none absolute -left-8 bottom-0 h-20 w-20 rounded-full bg-ivy-200/45 blur-2xl" />
-                  <p className="text-xs font-semibold uppercase tracking-[0.18em] text-blue-600"> <UiText text={"Total Terms"} /> </p>
-                  <p className="mt-1 text-4xl font-black text-slate-900">
-                    <CountUp value={ieltsStats.words + satStats.words} />
-                  </p>
-                  <div className="mt-3 grid grid-cols-2 gap-2 text-[11px] font-semibold">
-                    <div className="rounded-xl border border-blue-100 bg-white/90 px-2 py-1.5 text-blue-700">{ieltsStats.words} IELTS</div>
-                    <div className="rounded-xl border border-blue-100 bg-white/90 px-2 py-1.5 text-blue-700">{satStats.words} SAT</div>
-                  </div>
-                </div>
-              </div>
-            </section>
-          </Reveal>
-
-          <Stagger className="grid gap-5 md:grid-cols-2">
-            <StaggerItem className="h-full">
-              <Tilt3D className="h-full rounded-[1.8rem]" max={6}>
-                <button
-                  onClick={() => navigate('/vocabulary/ielts')}
-                  data-track="ielts" className="vocabulary-track-card interactive-lift group h-full w-full rounded-[1.8rem] border border-blue-200 bg-gradient-to-br from-white via-ivy-50 to-blue-100/70 p-6 text-left shadow-[0_18px_36px_rgba(99,102,241,0.16)]"
-                >
-                  <div className="inline-flex items-center gap-2 rounded-full border border-blue-200 bg-white px-3 py-1 text-xs font-semibold text-blue-700">
-                    <BookOpen className="h-3.5 w-3.5" />
-                     <UiText text={"IELTS Academic Track"} /> </div>
-                  <h2 className="mt-4 text-3xl font-black text-slate-900"> <UiText text={"IELTS Vocabulary"} /> </h2>
-                  <p className="mt-2 text-sm leading-6 text-slate-600">
-                     <UiText text={"Full Tests 1–30 for Listening, Reading, Writing and Speaking, with vocabulary matched to each passage and topic."} /> </p>
-                  <div className="mt-4 flex flex-wrap gap-2 text-xs font-semibold">
-                    <span className="rounded-full bg-white px-3 py-1 text-slate-700"><UiText text={"Four skills"} /> </span>
-                    <span className="rounded-full bg-white px-3 py-1 text-slate-700">{ieltsStats.tests}  <UiText text={"tests"} /> </span>
-                    <span className="rounded-full bg-white px-3 py-1 text-slate-700">{ieltsStats.passages}  <UiText text={"sets"} /> </span>
-                  </div>
-                  <p className="mt-6 text-sm font-semibold text-blue-700 transition group-hover:translate-x-1"> <UiText text={"Open IELTS page ->"} /> </p>
-                </button>
-              </Tilt3D>
-            </StaggerItem>
-
-            <StaggerItem className="h-full">
-              <Tilt3D className="h-full rounded-[1.8rem]" max={6}>
-                <button
-                  onClick={() => navigate('/vocabulary/sat')}
-                  data-track="sat" className="vocabulary-track-card interactive-lift group h-full w-full rounded-[1.8rem] border border-blue-200 bg-gradient-to-br from-white via-blue-50 to-ivy-100/75 p-6 text-left shadow-[0_18px_36px_rgba(59,130,246,0.16)]"
-                >
-                  <div className="inline-flex items-center gap-2 rounded-full border border-blue-200 bg-white px-3 py-1 text-xs font-semibold text-blue-700">
-                    <Star className="h-3.5 w-3.5" />
-                     <UiText text={"SAT Advanced Track"} /> </div>
-                  <h2 className="mt-4 text-3xl font-black text-slate-900"> <UiText text={"SAT Vocabulary"} /> </h2>
-                  <p className="mt-2 text-sm leading-6 text-slate-600">
-                    {satStats.packs} <UiText text={"full mocks, each with 2 English modules and 20 challenging words per module."} />
-                  </p>
-                  <div className="mt-4 flex flex-wrap gap-2 text-xs font-semibold">
-                    <span className="rounded-full bg-white px-3 py-1 text-slate-700">{satStats.packs} <UiText text={"mocks"} /></span>
-                    <span className="rounded-full bg-white px-3 py-1 text-slate-700">{satStats.sections}  <UiText text={"modules"} /> </span>
-                    <span className="rounded-full bg-white px-3 py-1 text-slate-700">{satStats.words}  <UiText text={"words"} /> </span>
-                  </div>
-                  <p className="mt-6 text-sm font-semibold text-blue-700 transition group-hover:translate-x-1"> <UiText text={"Open SAT page ->"} /> </p>
-                </button>
-              </Tilt3D>
-            </StaggerItem>
-
-            <StaggerItem className="h-full">
-              <Tilt3D className="h-full rounded-[1.8rem]" max={6}>
-                <button
-                  onClick={() => navigate('/vocabulary/articles')}
-                  data-track="articles" className="vocabulary-track-card interactive-lift group h-full w-full rounded-[1.8rem] border border-ivy-200 bg-gradient-to-br from-white via-ivy-50/60 to-blue-100/55 p-6 text-left shadow-[0_18px_36px_rgb(var(--ivy-primary-600-rgb)/0.12)]"
-                >
-                  <div className="inline-flex items-center gap-2 rounded-full border border-ivy-200 bg-white px-3 py-1 text-xs font-semibold text-ivy-700">
-                    <BookOpenCheck className="h-3.5 w-3.5" />
-                     <UiText text={"Articles Track"} /> </div>
-                  <h2 className="mt-4 text-3xl font-black text-slate-900"> <UiText text={"Articles Vocabulary"} /> </h2>
-                  <p className="mt-2 text-sm leading-6 text-slate-600">
-                     <UiText text={"The key words from every article in the Reading Library — study each set with the same flashcards, matching, quiz, and typing drills."} /> </p>
-                  <div className="mt-4 flex flex-wrap gap-2 text-xs font-semibold">
-                    <span className="rounded-full bg-white px-3 py-1 text-slate-700">{articles.length}  <UiText text={"articles"} /> </span>
-                    <span className="rounded-full bg-white px-3 py-1 text-slate-700">{articles.reduce((s, a) => s + a.vocabulary.length, 0)}  <UiText text={"terms"} /> </span>
-                  </div>
-                  <p className="mt-6 text-sm font-semibold text-ivy-700 transition group-hover:translate-x-1"> <UiText text={"Open Articles page ->"} /> </p>
-                </button>
-              </Tilt3D>
-            </StaggerItem>
-
-            <StaggerItem className="h-full">
-              <Tilt3D className="h-full rounded-[1.8rem]" max={6}>
-                <button
-                  onClick={() => navigate('/vocabulary/my-words')}
-                  data-track="personal" className="vocabulary-track-card interactive-lift group h-full w-full rounded-[1.8rem] border border-blue-200 bg-gradient-to-br from-white via-blue-50 to-ivy-100/45 p-6 text-left shadow-[0_18px_36px_rgba(37,99,235,0.13)]"
-                >
-                  <div className="inline-flex items-center gap-2 rounded-full border border-blue-200 bg-white px-3 py-1 text-xs font-semibold text-blue-700">
-                    <Bookmark className="h-3.5 w-3.5" />
-                     <UiText text={"Personal Track"} /> </div>
-                  <h2 className="mt-4 text-3xl font-black text-slate-900"> <UiText text={"My Words"} /> </h2>
-                  <p className="mt-2 text-sm leading-6 text-slate-600">
-                    <UiText text={"Words saved from Vocabulary Studio, AI explanations, and your own additions — with links back to their sources."} />
-                  </p>
-                  <div className="mt-4 flex flex-wrap gap-2 text-xs font-semibold">
-                    <span className="rounded-full bg-white px-3 py-1 text-slate-700"><UiText text={"SAT · IELTS · Articles"} /></span>
-                    <span className="rounded-full bg-white px-3 py-1 text-slate-700">
-                      {countSavedWords('sat') + countSavedWords('reading') + countSavedWords('listening') + countSavedWords('article') + countSavedWords('writing') + countSavedWords('speaking')}  <UiText text={"saved"} /> </span>
-                  </div>
-                  <p className="mt-6 text-sm font-semibold text-blue-700 transition group-hover:translate-x-1"> <UiText text={"Open My Words ->"} /> </p>
-                </button>
-              </Tilt3D>
-            </StaggerItem>
-          </Stagger>
-        </div>
+              </Link>
+            ))}
+          </div>
+        </section>
       </div>
     )
   }

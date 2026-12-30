@@ -1,0 +1,406 @@
+.ivyCrystal.fm-nav {
+  padding-bottom: 0;
+}
+.fm-report {
+  --edge: 1px solid #bac5da;
+  --accent: #053aff;
+  --soft: #36405e;
+  background: white;
+  color: #07080b;
+  margin: auto;
+  max-width: 1560px;
+  padding: 1.15em 2.2vw 3em;
+  font:
+    570 clamp(15px, 1.38vw, 21px)/1.32 CrystalInter,
+    Arial,
+    sans-serif;
+  letter-spacing: -0.032em;
+  & :is(h1, h2, button, strong) {
+    font-family: inherit;
+    letter-spacing: inherit;
+  }
+  & :is(.fm-back, .fm-title, .fm-tags, .fm-tags span, .fm-band, .fm-open) {
+    display: flex;
+    align-items: center;
+    gap: 0.65em;
+  }
+  & .fm-back {
+    font-size: 0.96em;
+    font-weight: 790;
+    margin-bottom: 1.45em;
+  }
+  & .fm-back:hover {
+    color: var(--accent);
+  }
+  & .fm-top {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 1.4em;
+    align-items: center;
+  }
+  & .fm-art {
+    display: block;
+    flex: none;
+    width: 23%;
+    aspect-ratio: 1;
+    background: url(../results/results.webp) 0 0/300% 300%;
+    mask-image: radial-gradient(closest-side, black 93%, transparent 100%);
+    filter: contrast(1.06);
+  }
+  & .fm-board {
+    background: url(../catalog/skills.webp) 0 100%/200% 200%;
+    mask-image: none;
+  }
+  & .fm-listening {
+    background-position: 100% 50%;
+  }
+  & .fm-reading {
+    background-position: 0 100%;
+  }
+  & .fm-writing {
+    background: url(../writing/pen.webp) center/91% auto no-repeat;
+    mask-image: none;
+  }
+  & .fm-speaking {
+    background-position: 50% 100%;
+  }
+  & .fm-title > div {
+    border-left: var(--edge);
+    padding-left: 1.15em;
+  }
+  & .fm-title h1,
+  & .fm-skills-title,
+  & .fm-detail h2 {
+    font-weight: 900;
+    letter-spacing: -0.06em;
+    line-height: 1.07;
+    color: black;
+  }
+  & .fm-title h1 {
+    outline: none;
+    font-size: min(3.42vw, 53px);
+    margin: 0 0 0.45em;
+  }
+  & .fm-tags {
+    flex-wrap: wrap;
+  }
+  & .fm-tags span,
+  & .fm-review {
+    background: linear-gradient(white, #e5eaf4);
+    border: var(--edge);
+    border-radius: 2em;
+    padding: 0.43em 1em;
+    gap: 0.42em;
+    font-weight: 770;
+  }
+  & .fm-band,
+  & .fm-skills button,
+  & .full-mock-result-detail {
+    background: white;
+    border: var(--edge);
+    border-radius: 1.1em;
+    box-shadow: 0 3px 8px #142d6107;
+  }
+  & .fm-band {
+    padding: 0.82em;
+    gap: 4%;
+    color: var(--soft);
+    font-size: 1.3em;
+    font-weight: 840;
+    line-height: 1.08;
+  }
+  & .fm-cup {
+    width: 29%;
+  }
+  & .fm-ring {
+    width: 32%;
+    flex: none;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    padding: 2%;
+  }
+  & .fm-ring strong {
+    height: 100%;
+    display: grid;
+    align-content: center;
+    text-align: center;
+    background: white;
+    border-radius: 50%;
+    color: black;
+    font-weight: 900;
+    font-size: min(3vw, 47px);
+  }
+  & .fm-ring small {
+    font-size: 0.5em;
+    color: var(--soft);
+  }
+  & .fm-band > div:last-child {
+    border-left: var(--edge);
+    padding-left: 4%;
+    overflow-wrap: anywhere;
+  }
+  & .fm-band > div:last-child strong {
+    display: block;
+    font-weight: 900;
+    font-size: min(4.5vw, 70px);
+    letter-spacing: -0.06em;
+  }
+  & .fm-skills-title {
+    font-size: 1.85em;
+    margin: 0.9em 0 0.6em;
+  }
+  & .fm-skills {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.05vw;
+  }
+  & .fm-skills button {
+    display: grid;
+    grid-template-columns: 42% 1fr;
+    align-items: center;
+    gap: 1.4em 0.55em;
+    padding: 1.35em 0.85em 1em;
+    text-align: left;
+    font-size: inherit;
+  }
+  & .fm-skills .fm-art {
+    width: 100%;
+    transform: scale(1.12);
+  }
+  & .fm-skills button:enabled:hover {
+    border-color: #557cff;
+    box-shadow: 0 4px 16px #0037ee15;
+  }
+  & .fm-skills button[aria-expanded='true'] {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 1.5px var(--accent);
+  }
+  & .fm-skill {
+    font-weight: 850;
+    font-size: min(2vw, 31px);
+    letter-spacing: -0.048em;
+    line-height: 1.08;
+    border-left: var(--edge);
+    padding-left: 0.55em;
+    overflow-wrap: anywhere;
+  }
+  & .fm-skill strong {
+    display: block;
+    font-weight: 900;
+    font-size: 2em;
+    margin: 0.08em 0;
+    letter-spacing: -0.06em;
+  }
+  & .fm-skill small {
+    display: block;
+    color: var(--soft);
+    font-size: 0.68em;
+    font-weight: 560;
+    letter-spacing: -0.035em;
+  }
+  & .fm-review {
+    grid-column: 1/-1;
+    align-self: end;
+    text-align: center;
+    border-radius: 0.8em;
+    font-weight: 820;
+    font-size: 1.05em;
+  }
+  & [aria-expanded='true'] .fm-review,
+  & .fm-open,
+  & .full-mock-assessment-notice button {
+    color: white;
+    background: linear-gradient(#1056ff, #002dec);
+    border-color: transparent;
+  }
+  & .full-mock-result-detail {
+    margin-top: 1.8em;
+    padding: 0.75em 1.15em;
+  }
+  & .fm-detail {
+    display: flex;
+    align-items: center;
+    gap: 0.65em;
+    justify-content: space-between;
+  }
+  & .fm-detail .fm-art {
+    width: 11%;
+  }
+  & .fm-detail h2 {
+    font-size: min(3.45vw, 54px);
+  }
+  & .fm-detail > div,
+  & .fm-detail h2 {
+    border-left: var(--edge);
+    padding-left: 2%;
+    line-height: 1.2;
+  }
+  & .fm-detail > div {
+    color: var(--soft);
+  }
+  & .fm-detail strong {
+    display: block;
+    color: #06080c;
+    font-size: 1.7em;
+    letter-spacing: -0.05em;
+    font-weight: 870;
+  }
+  & .fm-open,
+  & .full-mock-assessment-notice button {
+    padding: 0.78em 1.25em;
+    border-radius: 0.8em;
+    justify-content: center;
+    font-weight: 810;
+  }
+  & .fm-open:hover {
+    filter: brightness(0.93);
+  }
+  & .fm-close {
+    margin-left: auto;
+  }
+  & .fm-info {
+    margin: 1.5em 0;
+    color: var(--soft);
+    font-size: 0.8em;
+  }
+  & .fm-info summary {
+    font-weight: 730;
+    cursor: pointer;
+    margin-bottom: 0.6em;
+  }
+  & .fm-info footer {
+    margin-top: 0.65em;
+    line-height: 1.6;
+  }
+  & .mock-run-summary {
+    margin: 1em 0;
+    font-size: 0.9em;
+    line-height: 1.55;
+  }
+  & button:focus-visible {
+    outline: 3px solid #527bff;
+    outline-offset: 4px;
+  }
+  @media (max-width: 960px) {
+    & .fm-top {
+      gap: 1em;
+    }
+    & .fm-tags {
+      font-size: 1.35vw;
+    }
+    & .fm-band {
+      font-size: 1.7vw;
+    }
+    & .fm-skills {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1em;
+    }
+    & .fm-skills button {
+      padding: 1em;
+      gap: 1em;
+    }
+    & .fm-skill {
+      font-size: 3.55vw;
+    }
+    & .fm-detail {
+      font-size: 1.45vw;
+    }
+  }
+  @media (max-width: 700px) {
+    padding: 1em 4vw;
+    & .fm-top {
+      grid-template-columns: 100%;
+    }
+    & .fm-back {
+      margin-bottom: 1em;
+    }
+    & .fm-title h1 {
+      font-size: 5.45vw;
+    }
+    & .fm-title > div {
+      padding-left: 0.6em;
+    }
+    & .fm-tags {
+      font-size: clamp(10px, 2.8vw, 16px);
+      gap: 0.4em;
+    }
+    & .fm-tags span {
+      padding: 0.4em 0.65em;
+    }
+    & .fm-tags svg {
+      width: 1.2em;
+      height: 1.2em;
+    }
+    & .fm-band {
+      font-size: 4.3vw;
+      justify-content: center;
+    }
+    & .fm-band .fm-art,
+    & .fm-ring {
+      width: 26%;
+    }
+    & .fm-ring strong {
+      font-size: 6vw;
+    }
+    & .fm-band > div:last-child strong {
+      font-size: 9vw;
+    }
+    & .fm-skills {
+      gap: 0.75em;
+    }
+    & .fm-skills button {
+      padding: 0.8em 0.55em;
+      gap: 0.75em 0.3em;
+      grid-template-columns: 38% 1fr;
+    }
+    & .fm-skill {
+      font-size: 4.12vw;
+      padding-left: 0.4em;
+    }
+    & .fm-skill small {
+      font-size: 0.76em;
+    }
+    & .fm-review {
+      font-size: 0.92em;
+    }
+    & .fm-skills-title {
+      font-size: 1.5em;
+    }
+    & .full-mock-result-detail {
+      margin-top: 1em;
+      padding: 0.9em;
+    }
+    & .fm-detail {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      text-align: center;
+      font-size: 3.3vw;
+      gap: 1em 0.35em;
+    }
+    & .fm-detail .fm-art {
+      width: 68%;
+      justify-self: center;
+    }
+    & .fm-detail h2 {
+      grid-column: span 2;
+      text-align: left;
+      padding-left: 0.45em;
+      font-size: 6.8vw;
+    }
+    & .fm-detail > div:first-of-type {
+      border: none;
+    }
+    & .fm-close {
+      grid-column: 3;
+      grid-row: 1;
+    }
+    & .fm-detail:has(.fm-close) h2 {
+      grid-column: 2;
+      font-size: 5vw;
+    }
+    & .fm-open {
+      grid-column: 1/-1;
+      font-size: 1.2em;
+    }
+  }
+}

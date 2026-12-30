@@ -54,7 +54,6 @@ export default function FullMockAttemptHistory() {
       </button>)}
     </div>
     {selected && mock && createPortal(<div role="dialog" aria-modal="true" aria-label={uiCopy("Saved full mock result")} className="fixed inset-0 z-[270] overflow-y-auto bg-white">
-      <button autoFocus type="button" onClick={() => setSelected(null)} className="sticky left-4 top-4 z-10 rounded-xl border bg-white px-4 py-2 font-bold"><UiText text={"Close review"} /></button>
       <FullMockResults mock={mock} results={selected.sections} overall={selected.overallBand} readOnly
         onBack={() => setSelected(null)} onReview={section => {
           const saved = selected.sections[section.key]

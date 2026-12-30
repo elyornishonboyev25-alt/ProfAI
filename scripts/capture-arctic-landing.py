@@ -73,7 +73,7 @@ with sync_playwright() as p:
     page.locator('#podcast-library').scroll_into_view_if_needed()
     page.evaluate("()=>scrollTo(0,document.querySelector('#podcast-library').getBoundingClientRect().top+scrollY-32)")
     page.wait_for_load_state('networkidle')
-    page.locator('.podcast-episode-card img').first.evaluate('e=>e.decode()')
+    page.locator('.pod-episode-row img').first.evaluate('e=>e.decode()')
    if page.locator('.companion-dialog').count():page.keyboard.press('Escape')
    assert not errors,(route,errors)
    assert len(page.locator('body').inner_text())>120,route

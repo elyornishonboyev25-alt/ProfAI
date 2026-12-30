@@ -1,6 +1,6 @@
 import { createPortal } from 'react-dom'
 import UiText from '@/components/common/UiText'
-import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { useNavigate, useSearchParams } from 'react-router-dom'
 import {
@@ -15,7 +15,6 @@ import {
   ChevronRight,
   GraduationCap,
   Ear,
-  Mic,
   Gauge,
   Headphones,
   Keyboard,
@@ -36,9 +35,7 @@ import {
   RotateCw,
   Settings,
   Sparkles,
-  ShieldCheck,
-  SkipBack,
-  SkipForward,
+  Search,
   Timer,
   Trash2,
   Volume1,
@@ -51,7 +48,9 @@ import '@/styles/educational-library.css'
 import { LibraryControls, LibraryPagination, LIBRARY_PAGE_SIZE } from '@/components/learning/LibraryControls'
 import { PODCAST_CATALOG, filterMedia, matchesMediaDuration, type MediaDuration } from '@/data/educationalMedia'
 import { useCopy } from '@/i18n/interface'
-import StudyObject from '@/components/visuals/StudyObject'
+import { accountStorage } from '@/utils/accountStorage'
+import { useBillingText } from '@/features/billing/copy'
+import './podcast-home.css'
 import VideoPlaybackError from '@/components/learning/VideoPlaybackError'
 import { useMotionPreferences } from '@/hooks/useMotionPreferences'
 import { loadYouTubeApi, type YTPlayer } from '@/lib/youtube'
@@ -187,23 +186,25 @@ function handleArtworkError(event: React.SyntheticEvent<HTMLImageElement>, item:
   image.src = candidates[index]
 }
 
-const PodcastCard = memo(function PodcastCard({ item, selected, progress, onOpen }: {
-  item: PodcastEpisode; selected: boolean; progress: number; onOpen: (item: PodcastEpisode) => Promise<void>
-}) {
-  const { c } = useCopy()
-  return <button type="button" onClick={() => void onOpen(item)} aria-pressed={selected} className={`podcast-episode-card group text-left ${selected ? 'is-current' : ''}`}>
-    <span className="podcast-episode-artwork relative block aspect-[16/10] overflow-hidden rounded-[1.3rem]">
-      <img loading="lazy" decoding="async" src={episodeArtwork(item)} onError={event => handleArtworkError(event, item)} alt="" className="h-full w-full object-cover transition-transform duration-200 group-hover:scale-105" />
-      <span className="absolute inset-0 bg-gradient-to-t from-slate-950/45 to-transparent" />
-      {selected && <span className="absolute right-3 top-3 rounded-full bg-emerald-500 p-1.5 text-white"><Check className="h-3.5 w-3.5" /></span>}
-    </span>
-    <span className="learning-card-category mt-3 block">{episodeCefr(item)} · {c(item.topic)}</span>
-    <span className="podcast-episode-title block line-clamp-2 text-base font-black leading-5 text-slate-900">{item.title}</span>
-    <span className="learning-card-source block">{item.source}</span>
-    <span className="learning-card-focus block">{c(item.focus || item.description)}</span>
-    <span className="podcast-episode-meta flex items-center justify-between text-xs font-medium text-slate-500"><span>{item.durationLabel}</span><span className="h-1.5 w-14 overflow-hidden rounded-full bg-slate-200"><span className="block h-full rounded-full bg-ivy-500" style={{ width: `${progress}%` }} /></span></span>
-  </button>
-})
+
+const savedKey = 'profai-podcast-saved-v1'
+function readSaved(): string[] {
+  try {
+    const ids = JSON.parse(accountStorage.getItem(savedKey) ?? '[]')
+    return Array.isArray(ids) ? ids.filter(id => typeof id === 'string') : []
+  } catch { return [] }
+}
+
+function shortTitle(item: PodcastEpisode) {
+  return item.title.replace(/ Real Easy English$/, '')
+}
+
+function Cover({ item }: { item: PodcastEpisode }) {
+  const art = ['school', 'job', 'meeting'][PODCAST_EPISODES.findIndex(ep => ep.id === item.id)]
+  return <span className="pod-cover" aria-hidden="true">
+    {art ? <i className={art} /> : <img loading="lazy" src={episodeArtwork(item)} onError={event => handleArtworkError(event,item)} alt="" />}
+  </span>
+}
 
 const LISTEN_STEPS = [
   { icon: Ear, title: 'Listen once', detail: 'Play through and catch the gist — no captions yet.' },
@@ -246,7 +247,20 @@ export default function Podcast() {
   const [activeDuration, setActiveDuration] = useState<MediaDuration>('All')
   const [libraryPage, setLibraryPage] = useState(1)
   const [activeCategory, setActiveCategory] = useState<PodcastCategory>('All')
-  useEffect(() => setLibraryPage(1), [libraryQuery, activeLevel, activeCategory, activeDuration])
+
+  const t = useBillingText()
+  const [saved, setSaved] = useState(readSaved)
+  const [tab, setTab] = useState('All')
+  const [expanded, setExpanded] = useState(false)
+  const autoplayId = useRef<string | null>(null)
+  const tabs = {
+    All: t('All','Hammasi','Все'),
+    Beginner: t('Beginner','Boshlang‘ich','Начальный'),
+    Intermediate: t('Intermediate','O‘rta','Средний'),
+    Advanced: t('Advanced','Yuqori','Продвинутый'),
+    Saved: t('Saved','Saqlangan','Сохранённые'),
+  }
+  useEffect(() => setLibraryPage(1), [libraryQuery, activeLevel, activeCategory, activeDuration, tab])
   const [showSources, setShowSources] = useState(false)
   const [showDetails, setShowDetails] = useState(false)
 
@@ -327,7 +341,7 @@ export default function Podcast() {
   }, [])
 
   const captionRequest = useRef(0)
-  const openEpisode = useCallback(async (item: PodcastEpisode, unlocked = false) => {
+  const openEpisode = useCallback(async (item: PodcastEpisode, unlocked = false, autoplay = false) => {
     const request = ++captionRequest.current
     if (!unlocked && !PODCAST_EPISODES.slice(0, 3).some(free => free.youtubeId === item.youtubeId)) {
       try {
@@ -335,6 +349,11 @@ export default function Podcast() {
         if (request !== captionRequest.current) return
         if (!access.unlocked) { playerRef.current?.pauseVideo(); setPendingEpisode(item); return }
       } catch { playerRef.current?.pauseVideo(); setPendingEpisode(item); return }
+    }
+    if (autoplay) {
+      autoplayId.current = item.id
+      setExpanded(true)
+      requestAnimationFrame(() => document.getElementById('podcast-player')?.scrollIntoView?.({ block: 'center' }))
     }
     setSelectedEpisode(item)
     try {
@@ -441,6 +460,10 @@ export default function Podcast() {
               player.seekTo(resumeAt, true)
               setCurrentTime(resumeAt)
               flash(`Resumed from ${formatTime(resumeAt)}`)
+            }
+            if (autoplayId.current === episode.id) {
+              autoplayId.current = null
+              player.playVideo()
             }
           },
           onError: () => { if (!cancelled) {
@@ -860,7 +883,14 @@ export default function Podcast() {
     return transcriptCues.findIndex((cue) => currentTime >= cue.start && currentTime < cue.end)
   }, [transcriptCues, currentTime])
 
-  const visibleEpisodes = useMemo(() => filterMedia(episodes, item => PODCAST_METADATA.get(item.youtubeId)!, libraryQuery, activeLevel, activeCategory).filter(item => matchesMediaDuration(item.durationSec, activeDuration)), [episodes, libraryQuery, activeLevel, activeCategory, activeDuration])
+
+  const visibleEpisodes = useMemo(() => {
+    const matches = filterMedia(episodes, item => PODCAST_METADATA.get(item.youtubeId)!, libraryQuery, activeLevel, activeCategory)
+      .filter(item => matchesMediaDuration(item.durationSec, activeDuration) &&
+        (tab === 'Saved' ? saved.includes(item.id) : tab === 'All' || item.level === tab))
+    if (tab !== 'All' || libraryQuery || activeCategory !== 'All' || activeDuration !== 'All' || activeLevel !== 'All') return matches
+    return matches.filter(item => item.id !== episode.id)
+  }, [episodes, libraryQuery, activeLevel, activeCategory, activeDuration, saved, tab, episode.id])
   const pageEpisodes = useMemo(() => visibleEpisodes.slice((libraryPage - 1) * LIBRARY_PAGE_SIZE, libraryPage * LIBRARY_PAGE_SIZE), [visibleEpisodes, libraryPage])
   const savedPositions = useMemo(() => new Map(pageEpisodes.map(item => [item.id, loadProgress(item.id).position])), [pageEpisodes, episode.id])
 
@@ -1403,71 +1433,71 @@ export default function Podcast() {
     </div>
   )
 
+
+  const length = duration || episode.durationSec
+  const isSaved = saved.includes(episode.id)
+  function toggleSaved() {
+    const next = isSaved ? saved.filter(id => id !== episode.id) : [...saved, episode.id]
+    accountStorage.setItem(savedKey, JSON.stringify(next))
+    setSaved(next)
+    if (tab === 'Saved') setLibraryPage(1)
+  }
+  function startCurrent() {
+    setExpanded(true)
+    if (ready) togglePlay()
+    else autoplayId.current = episode.id
+  }
+  const searchLabel = t('Search episodes', 'Epizod qidirish', 'Поиск выпусков')
   return (
-    <div className="workspace-page podcast-library educational-podcast min-h-screen overflow-hidden px-3 pb-12 pt-4 text-slate-900 sm:px-6 lg:px-8">
-      {pendingEpisode && <div className="billing-lesson-dialog" role="dialog" aria-modal="true" aria-label={c("Podcast access")}><AccessGate key={pendingEpisode.youtubeId} feature="podcast" resource={`podcast:${pendingEpisode.youtubeId}`} onCancel={() => setPendingEpisode(null)} onUnlocked={() => { const item = pendingEpisode; setPendingEpisode(null); void openEpisode(item, true) }} /></div>}
-      <div className="podcast-aurora podcast-aurora-one" />
-      <div className="podcast-aurora podcast-aurora-two" />
-      <div className="podcast-aurora podcast-aurora-three" />
-      <div className="podcast-orb podcast-orb-one" />
-      <div className="podcast-orb podcast-orb-two" />
-      <div className="podcast-orb podcast-orb-three" />
-      <div className="podcast-orb podcast-orb-four" />
-      <div className="podcast-orb podcast-orb-five" />
-      <div className="podcast-orb podcast-orb-six" />
-      <div className="podcast-orb podcast-orb-seven" />
-      <div className="podcast-orb podcast-orb-eight" />
-      <div className="podcast-orb podcast-orb-nine" />
+    <div className="bg-white min-h-screen">
+      {pendingEpisode && <div className="billing-lesson-dialog" role="dialog" aria-modal="true" aria-label={c("Podcast access")}><AccessGate key={pendingEpisode.youtubeId} feature="podcast" resource={`podcast:${pendingEpisode.youtubeId}`} onCancel={() => setPendingEpisode(null)} onUnlocked={() => { const item = pendingEpisode; setPendingEpisode(null); void openEpisode(item, true, true) }} /></div>}
 
-      <div className={`podcast-page-frame relative z-10 mx-auto w-full ${theater ? 'max-w-[1980px]' : 'max-w-[1900px]'}`}>
-        <header className="learning-hero podcast-learning-hero">
-          <div className="learning-hero-copy">
-            <button type="button" onClick={() => navigate('/academic-skills')} className="learning-back"><ArrowLeft size={16} />{c('Academic Skills')}</button>
-            <p className="learning-eyebrow"><Headphones size={16} />{c('English Podcasts')}</p>
-            <h1>{c('A little listening.')}<br /><span>{c('A bigger perspective.')}</span></h1>
-            <p className="learning-intro">{c('English conversations, academic ideas and admissions insights. Listen with purpose, at your own pace.')}</p>
-            <div className="learning-hero-actions"><a href="#podcast-player" onClick={togglePlay} className="learning-primary"><Play size={17} />{c('Start listening')}<ChevronRight size={16} /></a><button type="button" className="learning-secondary" onClick={() => navigate('/shadowing-lab')}><Mic size={17} />{c('Explore shadowing')}</button></div>
-            <div className="learning-trust"><ShieldCheck size={15} />{c('Curated educational sources')}<span>•</span>{episodes.length} {c('episodes')}<span>•</span>A2–C1</div>
-          </div>
-          <div className="learning-hero-visual"><div className="learning-visual-halo" /><StudyObject kind="headphones" /><div className="learning-visual-caption"><Headphones size={20} /><span>{c('Listen. Learn. Think bigger.')}</span></div></div>
+      <div className="pod-home">
+        <header>
+          <button onClick={() => navigate('/academic-skills')}><ArrowLeft />{t('Back to Academic Skills','Academic Skills’ga qaytish','Назад к Academic Skills')}</button>
+          <h1>{c('English Podcasts')}</h1>
+          <p>{episodes.length} {t('episodes to build your listening skills.', 'epizod bilan tinglab tushunishni rivojlantiring.', 'выпусков для развития восприятия речи на слух.')}</p>
+          <i className="pod-headset" />
         </header>
-
-        <div className="podcast-workspace mt-7 grid items-start gap-6 xl:grid-cols-[minmax(0,1fr)_300px]">
+        <div className="pod-tabs">
+          <label><Search/><input type="search" aria-label={searchLabel} placeholder={searchLabel} value={libraryQuery} onChange={e => setLibraryQuery(e.target.value)} /></label>
+          {Object.entries(tabs).map(([key,label]) => <button key={key} aria-pressed={tab === key} onClick={() => { setTab(key); setActiveLevel('All') }}>
+            {key === 'Saved' && <Bookmark/>}{label}
+          </button>)}
+        </div>
+        <section className="pod-feature">
+          <Cover item={episode}/>
+          <div>
+            <strong>{c('Featured episode')}</strong>
+            <h2>{shortTitle(episode)}</h2>
+            <p>{episode.source} · {tabs[episode.level]}</p>
+            <div className="pod-track">
+              <button className="pod-blue" aria-label={playing ? c('Pause') : c('Play')} onClick={startCurrent}>{playing ? <Pause/> : <Play/>}</button>
+              <label>
+                <span aria-hidden="true">{Array.from({length: 62}, (_,i) => <i key={i} style={{height: (25 + Math.abs(Math.sin(i * 1.73) * Math.cos(i * .31)) * 75) + '%', background: i/62 < currentTime/length ? '#034aff' : undefined}}/>)}</span>
+                <input type="range" min={0} max={length} value={currentTime} disabled={!ready} aria-label={t('Seek','Vaqtni tanlash','Перемотка')} onChange={e => seekTo(+e.target.value)}/>
+              </label>
+              <small>{formatTime(currentTime)} / {formatTime(length)}</small>
+            </div>
+            <div className="pod-buttons">
+              <select aria-label={t('Playback speed','Tinglash tezligi','Скорость')} value={speed} onChange={e => changeSpeed(+e.target.value)}>{SPEEDS.map(rate => <option key={rate} value={rate}>{rate}×</option>)}</select>
+              <button disabled={!ready} aria-label={t('Captions','Subtitrlar','Субтитры')} aria-pressed={captionsOn} onClick={toggleCaptions}><Captions/></button>
+              <button disabled={!ready} aria-pressed={loopA !== null} title={t('Set loop start / end', 'Takrorlash oralig‘i', 'Интервал повтора')} onClick={() => loopB !== null ? clearLoop() : setLoopPoint(loopA === null ? 'a' : 'b')}>{loopA !== null && loopB === null ? 'A–…' : 'A–B'}</button>
+              <button aria-label={tabs.Saved} aria-pressed={isSaved} onClick={toggleSaved}><Bookmark fill={isSaved ? 'currentColor' : 'none'}/></button>
+            </div>
+          </div>
+        </section>
+      </div>
+      <div hidden={!expanded && !started && !playing && !mini && !isFs} className="podcast-library educational-podcast">
+        <div className={theater ? 'mx-auto max-w-screen-2xl' : 'mx-auto max-w-4xl'}>
           <main className="podcast-main min-w-0" id="podcast-player">
             <motion.div initial={{ opacity: 0, y: 22 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: minimalMotion ? 0 : 0.2, duration: 0.5 }}>
-              <div className="podcast-featured-heading mb-4 flex items-end justify-between gap-4 px-1">
-                <div><p className="text-[10px] font-black uppercase tracking-[0.24em] text-ivy-600"> <UiText text={"Featured episode"} /> </p><h2 className="mt-1 text-2xl font-black tracking-tight text-slate-950">{episode.title}</h2></div>
-                <span className="hidden rounded-full border border-white/80 bg-white/55 px-3 py-1 text-xs font-bold text-slate-600 backdrop-blur-xl sm:inline-flex">
-                  {captionsAvailable ? <Languages className="mr-1.5 h-3.5 w-3.5 text-ivy-500" /> : <Headphones className="mr-1.5 h-3.5 w-3.5 text-ivy-500" />}
-                  {captionsAvailable ? <UiText text={"English captions"} /> : <UiText text={"Audio ready"} />}
-                </span>
-              </div>
               <div className="relative">
                 {mini ? <div className="aspect-video w-full rounded-[2rem] border border-dashed border-slate-300 bg-white/30" /> : null}
                 {mini ? <button type="button" onClick={() => setMini(false)} className="absolute inset-0 flex flex-col items-center justify-center gap-2 text-sm font-bold text-slate-500"><PictureInPicture2 className="h-7 w-7" /> <UiText text={"Return player here"} /> </button> : null}
                 {playerShell}
               </div>
             </motion.div>
-
-            <div id="podcast-library" className="podcast-library-heading mt-7 flex items-center justify-between gap-3 px-1">
-              <div><p className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-400"> <UiText text={"Podcast library"} /> </p><h2 className="text-xl font-black text-slate-950"> <UiText text={"Curated podcast library"} /> </h2></div>
-              <span className="rounded-full bg-white/50 px-3 py-1 text-xs font-bold text-slate-500 backdrop-blur">{visibleEpisodes.length} {c('episodes')}</span>
-            </div>
-            <LibraryControls query={libraryQuery} onQuery={setLibraryQuery} level={activeLevel} onLevel={setActiveLevel} category={activeCategory} onCategory={value => setActiveCategory(value as PodcastCategory)} duration={activeDuration} onDuration={setActiveDuration} categories={CATEGORIES.filter(item => item.label !== 'All').map(item => item.label)} />
-            <div className="podcast-filter-actions">
-              <button type="button" onClick={() => { setLibraryQuery(''); setActiveLevel('All'); setActiveCategory('All'); setActiveDuration('All'); setLibraryPage(1) }}>{c('Reset filters')}</button>
-              <button type="button" aria-expanded={showSources} onClick={() => setShowSources(value => !value)}>{c('Podcast sources')}</button>
-            </div>
-            {showSources && <div className="podcast-sources">{Array.from(new Map(PODCAST_CATALOG.map(item => [item.source, item.channelUrl])).entries()).map(([source, url]) => <a key={source} href={url} target="_blank" rel="noopener noreferrer">{source} ↗</a>)}</div>}
-            {visibleEpisodes.length > 0 ? (
-              <div className="podcast-episode-grid mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                {pageEpisodes.map(item => <PodcastCard key={item.id} item={item} selected={item.id === episode.id} progress={item.id === episode.id ? progress : clamp((savedPositions.get(item.id) || 0) / item.durationSec * 100, 0, 100)} onOpen={openEpisode} />)}
-              </div>
-            ) : (
-              <div className="podcast-empty mt-4 rounded-[1.5rem] p-7 text-center"><ListMusic className="mx-auto h-7 w-7 text-ivy-400" /><p className="mt-2 font-black text-slate-800"> {c("No matching episodes")} </p><p className="mt-1 text-sm text-slate-500"> {c("Choose another level or category")}</p></div>
-            )}
-
-            <LibraryPagination page={libraryPage} total={visibleEpisodes.length} onPage={setLibraryPage} />
             <button type="button" onClick={() => setShowDetails((value) => !value)} className="podcast-details-toggle mt-6 w-full">
               <span className="flex items-center gap-2"><Captions className="h-4 w-4 text-ivy-500" /> <UiText text={"Transcript, bookmarks & practice tools"} /> </span><ChevronRight className={`h-4 w-4 transition ${showDetails ? 'rotate-90' : ''}`} />
             </button>
@@ -1520,27 +1550,36 @@ export default function Podcast() {
             </AnimatePresence>
           </main>
 
-          <motion.aside initial={{ opacity: 0, x: 18 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: minimalMotion ? 0 : 0.28 }} className="podcast-glass podcast-continue xl:sticky xl:top-5">
-            <div className="flex items-center justify-between"><h2 className="text-lg font-black text-slate-950"> <UiText text={"Continue listening"} /> </h2><a href={episode.sourceUrl} target="_blank" rel="noopener noreferrer" className="text-xs font-semibold text-ivy-600">{c('View source')} ↗</a></div>
-            <div className="mt-5 flex items-center gap-3">
-              <img src={artworkUrl} onError={(event) => handleArtworkError(event, episode)} alt="" className="podcast-continue-artwork h-20 w-20 rounded-2xl object-cover shadow-lg" />
-              <div className="min-w-0"><p className="line-clamp-2 font-black leading-5 text-slate-900">{episode.title}</p><p className="mt-1 text-sm font-semibold text-slate-500">{formatTime(duration || currentTime)}</p></div>
-            </div>
-            <div className="podcast-continue-progress mt-6 h-2 overflow-hidden rounded-full bg-white/65"><div className="podcast-continue-progress-fill h-full rounded-full bg-gradient-to-r from-ivy-700 to-ivy-400 transition-all duration-300" style={{ width: `${Math.max(3, progress)}%` }} /></div>
-            <div className="mt-6 flex items-center justify-center gap-7">
-              <button type="button" onClick={() => skip(-10)} className="podcast-skip-button" aria-label={c("Back 10 seconds")}><SkipBack className="h-5 w-5 fill-current" /></button>
-              <button type="button" onClick={togglePlay} className="podcast-play-orb flex h-16 w-16 items-center justify-center rounded-full text-white" aria-label={playing ? c("Pause") : c("Play")}>{playing ? <Pause className="h-6 w-6 fill-current" /> : <Play className="h-6 w-6 translate-x-0.5 fill-current" />}</button>
-              <button type="button" onClick={() => skip(10)} className="podcast-skip-button" aria-label={c("Forward 10 seconds")}><SkipForward className="h-5 w-5 fill-current" /></button>
-            </div>
-            <div className="mt-6 grid grid-cols-3 gap-2 border-t border-white/55 pt-5 text-center">
-              <button type="button" onClick={toggleCaptions} className={`podcast-quick-tool ${captionsOn ? 'is-active' : ''}`}><Captions className="h-4 w-4" /><span>CC</span></button>
-              <button type="button" onClick={addBookmark} className="podcast-quick-tool"><BookmarkPlus className="h-4 w-4" /><span> <UiText text={"Save"} /> </span></button>
-              <button type="button" onClick={toggleMini} className={`podcast-quick-tool ${mini ? 'is-active' : ''}`}><PictureInPicture2 className="h-4 w-4" /><span> <UiText text={"Mini"} /> </span></button>
-            </div>
-          </motion.aside>
         </div>
       </div>
+      <div className="pod-home">
+        <h2 id="podcast-library">{t('More episodes','Boshqa epizodlar','Другие выпуски')}</h2>
+        <div className="pod-rows">
+          {pageEpisodes.map(item => (
+            <button className="pod-episode-row" key={item.id} aria-pressed={episode.id === item.id}
+              onClick={() => item.id === episode.id ? startCurrent() : void openEpisode(item, false, true)}>
+              <Cover item={item}/>
+              <span><b className="podcast-episode-title">{shortTitle(item)}</b><small>{formatTime(item.durationSec)}{savedPositions.get(item.id) ? ' · ' + formatTime(savedPositions.get(item.id)!) : ''}</small></span>
+              <span className="pod-blue">{episode.id === item.id && playing ? <Pause/> : <Play/>}</span>
+            </button>
+          ))}
+        </div>
+        {!visibleEpisodes.length && <p role="status">{c('No matching episodes')}</p>}
+      </div>
+      <div className="educational-podcast mx-auto max-w-7xl px-4 pb-10">
+            <LibraryPagination page={libraryPage} total={visibleEpisodes.length} onPage={setLibraryPage} />
+            <div id="podcast-library" className="podcast-library-heading mt-7 flex items-center justify-between gap-3 px-1">
+              <div><p className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-400"> <UiText text={"Podcast library"} /> </p><h2 className="text-xl font-black text-slate-950"> <UiText text={"Curated podcast library"} /> </h2></div>
+              <span className="rounded-full bg-white/50 px-3 py-1 text-xs font-bold text-slate-500 backdrop-blur">{visibleEpisodes.length} {c('episodes')}</span>
+            </div>
+            <LibraryControls query={libraryQuery} onQuery={setLibraryQuery} level={activeLevel} onLevel={value => { setTab('All'); setActiveLevel(value) }} category={activeCategory} onCategory={value => setActiveCategory(value as PodcastCategory)} duration={activeDuration} onDuration={setActiveDuration} categories={CATEGORIES.filter(item => item.label !== 'All').map(item => item.label)} />
+            <div className="podcast-filter-actions">
+              <button type="button" onClick={() => { setTab('All'); setLibraryQuery(''); setActiveLevel('All'); setActiveCategory('All'); setActiveDuration('All'); setLibraryPage(1) }}>{c('Reset filters')}</button>
+              <button type="button" aria-expanded={showSources} onClick={() => setShowSources(value => !value)}>{c('Podcast sources')}</button>
+            </div>
+            {showSources && <div className="podcast-sources">{Array.from(new Map(PODCAST_CATALOG.map(item => [item.source, item.channelUrl])).entries()).map(([source, url]) => <a key={source} href={url} target="_blank" rel="noopener noreferrer">{source} ↗</a>)}</div>}
 
+      </div>
       {/* Keyboard shortcuts modal */}
       <AnimatePresence>
         {showHelp ? (

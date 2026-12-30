@@ -71,7 +71,7 @@ with sync_playwright() as p:
   media=browser.new_context(viewport={'width':1632,'height':964},reduced_motion='reduce');media.route('**/api/**',api);media.add_init_script(AUTH)
   media.route('https://i.ytimg.com/**',lambda route:route.abort());media.route('https://img.youtube.com/**',lambda route:route.abort())
   podcast=media.new_page();podcast.goto(BASE+'/podcast',wait_until='networkidle',timeout=180000)
-  cover=podcast.locator('.podcast-episode-card img').first;cover.scroll_into_view_if_needed()
+  cover=podcast.locator('.pod-episode-row img').first;cover.scroll_into_view_if_needed()
   cover.evaluate('e=>e.decode()')
   assert cover.evaluate("e=>e.currentSrc.endsWith('/assets/podcast/episode-fallback.svg')&&e.naturalWidth===960"),cover.get_attribute('src')
   media.close()

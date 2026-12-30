@@ -1,17 +1,25 @@
 import type { ReactNode } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import { ArrowLeft, Cpu, Database, CreditCard, Mail } from 'lucide-react'
+import { ArrowLeft, Cpu, Database, CreditCard, Laptop, Mail } from 'lucide-react'
 import { useBillingText } from '@/features/billing/copy'
 import './privacy.css'
 
-const icons: Record<string, typeof Cpu> = { ai: Cpu, data: Database, payments: CreditCard, contact: Mail }
+const icons: Record<string, typeof Cpu> = {
+  terms: Laptop,
+  ai: Cpu,
+  data: Database,
+  payments: CreditCard,
+  contact: Mail,
+}
 
 export function PrivacyFrame({
+  mode,
   title,
   sections,
   active,
   children,
 }: {
+  mode: 'privacy' | 'terms'
   title: string
   sections: string[][]
   active: string
@@ -21,7 +29,7 @@ export function PrivacyFrame({
   const navigate = useNavigate()
   const contents = t('Page contents', 'Sahifa bo‘limlari', 'Содержание страницы')
   return (
-    <div className="privacy-view">
+    <div className="privacy-view" data-mode={mode}>
       <header>
         <Link to="/" aria-label="IvyGoo" />
         <button onClick={() => (window.history.state?.idx > 0 ? navigate(-1) : navigate('/'))}>
@@ -34,11 +42,17 @@ export function PrivacyFrame({
           <div>
             <h1>{title}</h1>
             <p>
-              {t(
-                'Understand the platform you study with.',
-                'Tayyorlanayotgan platformangizni yaqindan biling.',
-                'Узнайте, как устроена ваша учебная платформа.',
-              )}
+              {mode === 'terms'
+                ? t(
+                    'Guidelines for your account and study materials.',
+                    'Akkaunt va o‘quv materiallaridan foydalanish qoidalari.',
+                    'Правила использования аккаунта и учебных материалов.',
+                  )
+                : t(
+                    'Understand the platform you study with.',
+                    'Tayyorlanayotgan platformangizni yaqindan biling.',
+                    'Узнайте, как устроена ваша учебная платформа.',
+                  )}
             </p>
           </div>
           <i aria-hidden="true" />
@@ -96,5 +110,35 @@ export function PrivacySummary() {
         </tbody>
       </table>
     </div>
+  )
+}
+
+export function TermsSummary() {
+  const t = useBillingText()
+  return (
+    <ul className="terms-list">
+      {[
+        t(
+          'Keep your sign-in details private.',
+          'Kirish ma’lumotlaringizni sir saqlang.',
+          'Не раскрывайте данные для входа.',
+        ),
+        t(
+          'Only submit content you can use.',
+          'Faqat foydalanish huquqingiz bor materiallarni yuboring.',
+          'Загружайте только разрешённые вам материалы.',
+        ),
+        t(
+          'Use scores and AI feedback for practice.',
+          'Ballar va AI tavsiyalaridan mashq qilish uchun foydalaning.',
+          'Используйте баллы и отзывы ИИ для подготовки.',
+        ),
+      ].map((rule) => (
+        <li key={rule}>
+          <i aria-hidden="true" />
+          {rule}
+        </li>
+      ))}
+    </ul>
   )
 }

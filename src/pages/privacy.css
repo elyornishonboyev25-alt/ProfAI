@@ -367,3 +367,84 @@
     }
   }
 }
+
+.privacy-view[data-mode='terms'] {
+  --art: url(./terms-art.webp);
+  & .privacy-cover i {
+    background-position: -51.6em -4.45em;
+  }
+  & .terms-list {
+    padding: 0;
+    list-style: none;
+    border: 2px solid #b8c6e3;
+    border-radius: 1.3em;
+    overflow: hidden;
+    box-shadow: 0 0.22em 0.45em #1629492b;
+    margin: 0 0 4.3em;
+  }
+  & .terms-list li {
+    display: flex;
+    align-items: center;
+    gap: 0.55em;
+    padding: 0 0.55em 0 0.5em;
+    margin: 0;
+    color: #1b2654;
+    font:
+      820 2.08em/1.16 PrivacyInter,
+      Arial,
+      sans-serif;
+    letter-spacing: -0.045em;
+    min-height: 2.87em;
+    overflow-wrap: anywhere;
+  }
+  & .terms-list li + li {
+    border-top: 2px solid #b5c4e4;
+  }
+  & .terms-list i {
+    font-size: 0.48077em;
+    flex: none;
+    width: 8em;
+    height: 5.96em;
+    background: var(--art) -21.65em -29.28em/76.8em 51.2em no-repeat;
+  }
+  & .terms-list li:nth-child(2) i {
+    background-position: -21.65em -35.45em;
+    height: 5.62em;
+  }
+  & .terms-list li:last-child i {
+    background-position: -21.65em -41.28em;
+    height: 5.78em;
+  }
+  @media (min-width: 851px) {
+    & .privacy-cover {
+      padding-right: 4.2em;
+    }
+    & .privacy-cover > div {
+      padding-bottom: 2.35em;
+    }
+    & h1 {
+      font-size: 5.78em;
+    }
+    & .program-about-section h2 {
+      margin-bottom: .41em;
+    }
+    & .terms-list li {
+      letter-spacing: -.03em;
+    }
+    & .privacy-cover p {
+      font-size: 2.14em;
+    }
+    & nav a {
+      font-size: 1.51em;
+    }
+  }
+  @media (max-width: 850px) {
+    & .terms-list li {
+      font-size: max(16px, 1.9em);
+      padding: 0.45em 0.55em 0.45em 0.25em;
+    }
+    & .terms-list {
+      margin-bottom: 2em;
+    }
+  }
+}

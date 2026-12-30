@@ -6,9 +6,9 @@ import { Suspense, useEffect, useState, type ReactNode } from 'react'
 import { Navigate, Routes, Route, useLocation, useNavigate } from 'react-router-dom'
 import ClassAssignmentContext from '@/features/learningCenter/ClassAssignmentContext'
 
-import MobileBottomNav from '@/components/layout/MobileBottomNav'
+import CrystalHeader from '@/components/dashboard/crystal/CrystalHeader'
 import BrandPageLoader from '@/components/common/BrandPageLoader'
-import { Sidebar } from '@/components/layout/Sidebar'
+
 import { AnimatedBackground } from '@/components/AnimatedBackground'
 import Footer from '@/components/Footer'
 import ProtectedRoute from '@/components/auth/ProtectedRoute'
@@ -189,19 +189,9 @@ function AnimatedRoute({ children, dashboardEntrance = false }: { children: Reac
   )
 }
 
-function WorkspaceFrame({ showSidebar, isAiTutorMode, isVocabularyPracticeMode, children }: { showSidebar: boolean; isAiTutorMode: boolean; isVocabularyPracticeMode: boolean; children: ReactNode }) {
-  const [collapsed, setCollapsed] = useState(() => {
-    try { return localStorage.getItem('profai-sidebar-collapsed') === 'true' } catch { return false }
-  })
-  const toggleSidebar = () => setCollapsed((previous) => {
-    const next = !previous
-    try { localStorage.setItem('profai-sidebar-collapsed', String(next)) } catch { /* Optional preference. */ }
-    return next
-  })
-
+function WorkspaceFrame({ isAiTutorMode, isVocabularyPracticeMode, children }: { isAiTutorMode: boolean; isVocabularyPracticeMode: boolean; children: ReactNode }) {
   return <div className="flex min-h-0 flex-1">
-    {showSidebar ? <Sidebar collapsed={collapsed} onToggle={toggleSidebar} /> : null}
-    <main className={`workspace-main min-w-0 w-full flex-1 overflow-x-clip ${showSidebar ? (collapsed ? 'lg:ml-[6.25rem]' : 'lg:ml-[18.75rem]') : 'ml-0'} ${isAiTutorMode || isVocabularyPracticeMode ? 'flex min-h-0 flex-col' : ''}`}>
+    <main className={`workspace-main min-w-0 w-full flex-1 overflow-x-clip ml-0 ${isAiTutorMode || isVocabularyPracticeMode ? 'flex min-h-0 flex-col' : ''}`}>
       {children}
     </main>
   </div>
@@ -318,20 +308,15 @@ function App() {
   // intentionally keep their standalone layouts.
   const isChallengeMap = /^\/sat\/hard-questions\/?$/.test(pathname) && !new URLSearchParams(location.search).get('q')
   const hasCrystalHeader = useHasWritingReport(pathname) || /^\/academic-skills\/?$/.test(pathname) || isLeaderboardMode || /^\/sat\/(in-process|calculator)\/?$/.test(pathname) || /^\/sat\/results\/[^/]+\/?$/.test(pathname) || /^\/results\/[^/]+\/?$/.test(pathname) || /^\/profile\/?$/.test(pathname) || isChallengeMap || (/^\/sat\/(mocks|question-bank)\/?$/.test(pathname) && !new URLSearchParams(location.search).get('review')) || isTestLibrary || /^\/dashboard\/?$/.test(pathname) || (pathname === '/' && Boolean(user))
-  const showSidebar =
+  const practicePage = /^\/(vocabulary|podcast|articles|shadowing-lab|writing-lab|speaking-lab|ai-tutor|sat|ielts)(\/|$)/.test(pathname)
+  const showStudyHeader =
+    !isExamModeActive && !isTestMode && !isWelcome &&
     !hasCrystalHeader &&
     !isPublicStandalone &&
     !isClassWorkspaceMode &&
-    (isWritingReview || (!isTestMode && (!isFocusContentMode || isSatLibrary) && !isIeltsMockMode))
+    (!isFocusContentMode || isSatLibrary) && !isIeltsMockMode
   const isAiTutorMode = pathname === '/ai-tutor'
   const isVocabularyPracticeMode = /^\/vocabulary\/my-words\/?$/.test(pathname) || /^\/vocabulary\/(?:ielts\/[^/]+\/[^/]+\/[^/]+|sat\/[^/]+\/[^/]+|articles\/[^/]+|my-words\/[^/]+\/(?:flashcards|matching|quiz|typing))(?:\/(?:flashcards|matching|quiz|typing))?\/?$/.test(pathname)
-  const showMobileNav =
-    !hasCrystalHeader &&
-    !isPublicStandalone &&
-    !isClassWorkspaceMode &&
-    (isWritingReview || (!isTestMode && (!isFocusContentMode || isSatLibrary) && !isIeltsMockMode)) &&
-    pathname !== '/onboarding' && pathname !== '/focus' &&
-    !isLiveCommunityMode
   const showAmbientBackground = !hasCrystalHeader && !isTestMode && !isFocusContentMode && !isLiveCommunityMode && !isGuestDiagnostic
 
   useEffect(() => {
@@ -430,7 +415,8 @@ function App() {
       ) : null}
 
       <div className={`relative z-10 flex min-h-screen flex-col ${isAiTutorMode || isVocabularyPracticeMode ? 'h-dvh overflow-hidden' : ''}`}>
-        <WorkspaceFrame showSidebar={showSidebar} isAiTutorMode={isAiTutorMode} isVocabularyPracticeMode={isVocabularyPracticeMode}>
+        {showStudyHeader && <div className="ivyCrystal study-top"><CrystalHeader exploring={!practicePage} library={practicePage} /></div>}
+        <WorkspaceFrame isAiTutorMode={isAiTutorMode} isVocabularyPracticeMode={isVocabularyPracticeMode}>
             <div
               className={`flex flex-col ${isFullMockExam && !isWritingReview ? 'full-mock-exam-shell' : ''} ${isAiTutorMode || isVocabularyPracticeMode
                 ? 'min-h-0 flex-1 overflow-hidden'
@@ -771,11 +757,9 @@ function App() {
                   <Footer />
                 </div>
               )}
-              {showMobileNav ? <div className="h-20 shrink-0 lg:hidden" aria-hidden /> : null}
             </div>
         </WorkspaceFrame>
       </div>
-      {showMobileNav ? <MobileBottomNav /> : null}
       <ReportIssueModal open={reportOpen} onClose={() => setReportOpen(false)} />
     </div>
   )

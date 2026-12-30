@@ -1,295 +1,148 @@
-@font-face {
-  font-family: SkillsInter;
-  src: url('../components/dashboard/crystal/inter-latin-wght-normal.woff2')
-    format('woff2');
-  font-weight: 100 900;
-  font-display: swap;
-}
 .skills-page {
-  --art: url(./academic-art.webp);
   min-height: 100dvh;
   background: white;
-  color: #060607;
+}
+.skills-shell {
+  --art: url(./academic-art.webp);
   font:
-    750 min(1.302083vw, 20px)/1.15 SkillsInter,
+    720 min(1.302083vw, 20px)/1.1 CrystalInter,
     Arial,
     sans-serif;
-  & :is(a, h1, h2, p, strong, span) {
-    font-family: inherit;
-    letter-spacing: -0.045em;
-    margin: 0;
+  color: #08090c;
+  max-width: 76.8em;
+  margin: auto;
+  padding: 0.95em 1.55em 1em;
+  & :is(h1, h2, p, a, button, span) {
+    font: inherit;
     color: inherit;
-    line-height: 1.15;
+    margin: 0;
+    letter-spacing: -0.045em;
     text-decoration: none;
   }
-  & :focus-visible {
-    outline: 3px solid #0058ff;
-    outline-offset: 3px;
+  & header {
+    padding-left: 0.2em;
+    margin-bottom: 1.12em;
   }
-  & .skills-shell {
-    display: grid;
-    grid-template-columns: 14.8em minmax(0, 1fr);
-    max-width: 76.8em;
-    margin: auto;
-    min-height: 100dvh;
-    padding: 1.15em 0 1em;
-  }
-  & aside {
-    border-right: 2px solid #c2d2f1;
-    padding: 0 0.28em;
-  }
-  & details {
-    display: none;
-  }
-  & .skills-brand {
-    display: block;
-    background: var(--art) -1.1em -1.13em /76.8em 51.2em no-repeat;
-    width: 11.8em;
-    height: 4.35em;
-    margin-left: 0.82em;
-  }
-  & nav:before,
-  & nav:after {
-    content: '';
-    display: block;
-    height: 2px;
-    background: #004bff;
-    margin: 0.36em 0.85em 1.77em;
-  }
-  & nav {
-    display: flex;
-    flex-direction: column;
-  }
-  & nav:after {
-    order: 1;
-    margin: 2.06em 0.85em 1.3em;
-    background: #b0c5fb;
-  }
-  & nav a:last-child {
-    order: 2;
-  }
-  & nav a {
+  & header button,
+  & span {
     display: flex;
     align-items: center;
-    gap: 0.66em;
-    font-size: 1.30em;
-    font-weight: 825;
-    min-height: 2.86em;
-    border-radius: 0.64em;
-    padding: 0.32em 0.14em 0.32em 0.65em;
-    overflow-wrap: anywhere;
+    gap: 0.4em;
+    color: #0137fe;
+    font-weight: 830;
+    font-size: 1.36em;
   }
-  & nav a:hover {
-    background: #eef5ff;
-  }
-  & nav svg {
-    color: #004eff;
-    width: 1.52em;
-    height: 1.52em;
-    stroke-width: 2.3;
+  & svg {
+    width: 1.15em;
+    height: 1.15em;
+    stroke-width: 3.5;
     flex: none;
   }
-  & nav a[aria-current] {
-    background: linear-gradient(#009aff, #0035eb);
-    color: white;
-  }
-  & nav a[aria-current] svg {
-    color: white;
-  }
-  & section {
-    padding: 1.88em 1em 1em;
-  }
-  & header {
-    padding-left: 0.65em;
-    margin-bottom: 1.5em;
-  }
-  & header strong {
-    font-size: 1.7em;
-    text-transform: uppercase;
-    color: #0044ee;
+  & h1 {
+    font-size: 4.52em;
     font-weight: 900;
-  }
-  & header h1 {
-    font-size: 4.68em;
-    letter-spacing: -0.068em;
-    line-height: 1.09;
-    font-weight: 900;
-    margin: 0.13em 0;
+    margin: 0.12em 0 0.08em;
+    letter-spacing: -0.065em;
   }
   & header p {
-    font-size: 2.00em;
-    color: #19285c;
-    font-weight: 780;
+    font-size: 2.04em;
+    color: #1b2a60;
   }
   & .skills-cards {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1.12em 0.95em;
+    gap: 0.95em;
   }
-  & .skills-cards a {
+  & a {
     display: grid;
     grid-template-columns: auto minmax(0, 1fr);
     align-items: center;
-    gap: 0.55em;
-    padding: 0.42em 1.1em 0.42em 0.35em;
-    min-height: 15.9em;
-    border: 2px solid #a4bee7;
-    border-radius: 1.27em;
-    box-shadow: 0 0.4em 0.66em #152f571c;
-    background: #fff;
+    gap: 0.65em;
+    min-height: 15.85em;
+    border: 1.5px solid #668cfb;
+    border-radius: 1.1em;
+    padding: 0.22em 1.4em 0.22em 1em;
+    background: white;
+    overflow-wrap: anywhere;
   }
-  & .skills-cards a:hover {
-    border-color: #045bfe;
-    box-shadow: 0 0.4em 0.9em #1251bf29;
+  & a:hover {
+    border-color: #003af8;
+    box-shadow: 0 6px 20px #003dcc22;
   }
-  & .skills-cards i {
-    width: 12.8em;
-    height: 14.5em;
-    background: var(--art) -16.25em -15.75em /76.8em 51.2em no-repeat;
+  & :focus-visible {
+    outline: 3px solid #0356ff;
+    outline-offset: 2px;
   }
-  & .skills-cards a:nth-child(2) i {
-    width: 14em;
-    background-position: -46.1em -15.75em;
+  & i {
+    width: 15em;
+    height: 14.8em;
+    background: var(--art) -3em -16.65em /76.8em 51.2em no-repeat;
   }
-  & .skills-cards a:nth-child(3) i {
-    width: 13.6em;
-    background-position: -16.15em -32.6em;
+  & a:nth-child(2) i {
+    width: 16.9em;
+    background-position: -39.9em -16.65em;
   }
-  & .skills-cards a:nth-child(4) i {
-    width: 13.2em;
-    height: 15em;
-    background-position: -46.75em -32.5em;
+  & a:nth-child(3) i {
+    width: 16em;
+    height: 15.4em;
+    background-position: -2.9em -33.1em;
   }
-  & .skills-cards h2 {
-    font-size: 2.47em;
+  & a:nth-child(4) i {
+    width: 16em;
+    height: 15.4em;
+    background-position: -40em -33.05em;
+  }
+  & h2 {
+    font-size: 2.7em;
     font-weight: 900;
-    letter-spacing: -0.062em;
-    overflow-wrap: anywhere;
+    letter-spacing: -0.058em;
   }
-  & .skills-cards p {
-    font-size: 1.42em;
-    max-width: 9.1em;
-    line-height: 1.21;
-    color: #162456;
-    margin: 0.47em 0 0.75em;
-    min-height: 3.63em;
-    font-weight: 710;
-    overflow-wrap: anywhere;
+  & a p {
+    font-size: 1.58em;
+    color: #152360;
+    margin: 0.35em 0 0.64em;
+    min-height: 3.3em;
+    max-width: 10em;
   }
-  & .skills-cards span {
-    display: flex;
-    align-items: center;
+  & a span {
+    font-size: 1.5em;
     justify-content: center;
-    gap: 0.4em;
-    min-height: 2.12em;
-    font-size: 1.33em;
-    font-weight: 830;
-    border-radius: 2em;
-    width: min(100%, 10.1em);
-    padding: 0.28em 0.4em;
-    text-align: center;
+    width: min(100%, 10.9em);
+    padding: 0.38em 0.42em;
     color: white;
-    background: linear-gradient(#16acff, #0057ff 48%, #0033cb);
-    box-shadow: 0 0.23em 0.36em #17274b33;
+    border-radius: 2em;
+    background: linear-gradient(#12adff, #0055ff 50%, #0035c8);
+    box-shadow: 0 0.18em 0.25em #1d305a33;
   }
-  & .skills-cards svg {
-    width: 1.23em;
-    height: 1.23em;
-    stroke-width: 3.3;
-    flex: none;
-  }
-  @media (max-width: 1050px) {
-    font-size: 1.62vw;
-    & .skills-shell {
-      display: block;
-      padding: 0;
-    }
-    & aside {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 0.75em 1em;
-      border: 0;
-      border-bottom: 2px solid #bfceef;
-      position: relative;
-      z-index: 2;
-    }
-    & aside > nav {
-      display: none;
-    }
-    & details {
-      display: block;
-    }
-    & summary {
-      display: flex;
-      align-items: center;
-      gap: 0.4em;
-      font-size: max(15px, 1.45em);
-      color: #0043e7;
-      min-height: 44px;
-      cursor: pointer;
-    }
-    & details nav {
-      position: absolute;
-      right: 1em;
-      top: 100%;
-      background: white;
-      box-shadow: 0 6px 24px #102a5838;
-      border-radius: 18px;
-      padding: 8px;
-      width: min(285px, 92vw);
-      max-height: 76dvh;
-      overflow: auto;
-    }
-    & nav a {
-      font-size: 17px;
-      min-height: 46px;
-    }
-    & nav:before,
-    & nav:after {
-      display: none;
-    }
-  }
-  @media (max-width: 700px) {
-    font-size: min(3.12vw, 17px);
-    & section {
-      padding: 1.65em 1em;
-    }
-    & header {
-      padding: 0;
-      margin-bottom: 1.4em;
-    }
-    & header strong {
-      font-size: 1.18em;
-    }
-    & header h1 {
-      font-size: 3.02em;
-      text-wrap: balance;
-    }
-    & header p {
-      font-size: 1.43em;
-    }
+  @media (max-width: 920px) {
+    font-size: min(2.37vw, 16px);
     & .skills-cards {
       grid-template-columns: 1fr;
     }
-    & .skills-cards i {
-      font-size: 0.9em;
+    & h1 {
+      font-size: 3.65em;
     }
-    & .skills-cards a {
-      padding-right: 0.55em;
-      min-height: 14em;
+    & header p {
+      font-size: max(16px, 1.75em);
     }
-    & .skills-cards h2 {
-      font-size: 2.15em;
+    & header button {
+      min-height: 42px;
+      font-size: max(15px, 1.12em);
     }
-    & .skills-cards p {
+    & a {
+      padding: 0.75em;
+    }
+    & a p {
+      font-size: max(14px, 1.56em);
       min-height: 0;
-      font-size: max(14px, 1.28em);
+      max-width: none;
     }
-    & .skills-cards span {
+    & a span {
       min-height: 40px;
-      width: 100%;
-      font-size: max(14px, 1.25em);
+      font-size: max(14px, 1.55em);
+    }
+    & h2 {
+      font-size: 2.42em;
     }
   }
 }

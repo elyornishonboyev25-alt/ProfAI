@@ -44,6 +44,7 @@ export default function SATLibrary() {
   const t = useBillingText()
   const navigate = useNavigate()
   const [params] = useSearchParams()
+  const fullOnly = params.get('collection') === 'full'
   const preferredSection = isSATSection(params.get('section')) ? params.get('section') : null
   const access = useStudyAccessPrompt()
   const owner = useAuthStore((s) => s.user?.id)
@@ -95,6 +96,7 @@ export default function SATLibrary() {
       : satCatalogTitle(row.current, row.section).replace(/\d+$/, (n) => n.padStart(2, '0'))
   const base = rows.filter(
     (r) =>
+      (!fullOnly || !r.section) &&
       `${title(r)} ${satCatalogTitle(r.current, r.section)} ${r.current.title}`
         .toLowerCase()
         .includes(query.trim().toLowerCase()) &&
@@ -235,6 +237,7 @@ export default function SATLibrary() {
     <SATLibraryShell query={query} setQuery={setQuery}>
       {' '}
       <section id="sat-test-panel" aria-label="Full Mocks">
+        {fullOnly && <button type="button" className="study-filter" onClick={() => navigate("/sat/mocks")}>{t("Full mocks only · Clear", "Faqat to‘liq testlar · Tozalash", "Только полные тесты · Сбросить")} ×</button>}
         <div className="il-controls">
           <div className="il-status">
             {filters.map(({ id, label }) => (

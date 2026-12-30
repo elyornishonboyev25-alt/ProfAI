@@ -1,0 +1,319 @@
+.ivyCrystal.study-top {
+  padding: 0 min(2.4vw, 37px);
+  margin: 0 auto;
+  width: 100%;
+  max-width: 1536px;
+  flex: none;
+}
+.ivyCrystal.ivyCrystal .ic-head {
+  border-bottom: 1px solid #527bff;
+  & .study-avatar {
+    width: 2.45em;
+    height: 2.45em;
+    border-radius: 50%;
+    overflow: hidden;
+    background: #d8e5ff;
+    padding: 0;
+  }
+  & nav {
+    background: linear-gradient(#f6f7fa, #ccd4e1);
+    border: 1px solid #b5c4db;
+    padding: 3px;
+    box-shadow: 0 4px 7px #182b4f33;
+  }
+  & nav > * {
+    font-weight: 810;
+    letter-spacing: -0.045em;
+  }
+  & nav [aria-current] {
+    box-shadow:
+      0 1px 4px #263e6c44,
+      inset 0 0 0 1px #b7cae8;
+  }
+  @media (min-width: 961px) {
+    font-size: clamp(14px, 1.302vw, 20px);
+    padding: 0.64em 0;
+    & nav > * {
+      font-size: 1.15em;
+      padding: 0.44em 1.12em;
+    }
+    & .ic-brand {
+      font-size: 2em;
+    }
+  }
+  @media (max-width: 960px) {
+    grid-template-columns: 1fr auto;
+    gap: 10px;
+    padding: 10px 0;
+    & nav {
+      grid-column: 1/-1;
+      grid-row: 2;
+      width: min(100%, 560px);
+      justify-self: center;
+    }
+    & nav > * {
+      flex: 1;
+      min-width: 0;
+      padding: 8px 2px;
+      font-size: clamp(11px, 2.9vw, 16px);
+      gap: 0.28em;
+    }
+  }
+  @media (max-width: 540px) {
+    & nav > * {
+      flex-direction: column;
+      padding: 5px 0;
+    }
+    & nav svg {
+      display: block;
+      width: 18px;
+      height: 18px;
+    }
+  }
+}
+html:has(.study-popup[open]) {
+  overflow: hidden;
+}
+dialog.study-popup {
+  --art: url(./practice.webp);
+  position: fixed;
+  inset: 0;
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: none;
+  background: transparent;
+  color: #030407;
+  font:
+    760 min(1.30208vw, 20px)/1.15 CrystalInter,
+    Arial,
+    sans-serif;
+  letter-spacing: -0.042em;
+  padding: 6.8em 0 2em;
+  &::backdrop {
+    background: #13275538;
+    backdrop-filter: blur(5px);
+    clip-path: inset(min(5.55vw, 86px) 0 0);
+  }
+  & :is(h2, h3, button, a, label, select) {
+    font: inherit;
+    letter-spacing: inherit;
+    margin: 0;
+    color: inherit;
+    text-decoration: none;
+  }
+  & :focus-visible {
+    outline: 3px solid #064aff;
+    outline-offset: 2px;
+  }
+  & .study-panel {
+    position: relative;
+    background: white;
+    border: 1.5px solid #87adf7;
+    border-radius: 1.8em;
+    box-shadow: 0 0.6em 1.6em #0616374a;
+    width: 67em;
+    margin: auto;
+    padding: 1em 0.5em 1.6em;
+  }
+  & .study-panel:before {
+    content: '';
+    position: absolute;
+    left: 43.5%;
+    top: -1.21em;
+    width: 2.4em;
+    height: 2.4em;
+    transform: translateX(-50%) rotate(45deg);
+    background: white;
+    border: solid #87adf7;
+    border-width: 1px 0 0 1px;
+  }
+  & .study-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 1.1em 0 1.4em;
+  }
+  & h2 {
+    font-size: 2.87em;
+    font-weight: 900;
+  }
+  & .study-heading button {
+    padding: 0.25em;
+    border-radius: 50%;
+  }
+  & .study-heading svg {
+    width: 2.1em;
+    height: 2.1em;
+  }
+  & .study-columns {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin-top: 0.6em;
+  }
+  & section {
+    padding: 0 1.63em;
+    min-width: 0;
+  }
+  & section + section {
+    border-left: 2px solid #d1e1fa;
+  }
+  & i {
+    display: block;
+    width: 17em;
+    height: 10em;
+    margin: auto;
+    background: var(--art) -8.25em -11.48em/76.8em 51.2em no-repeat;
+  }
+  & section:nth-child(2) i {
+    background-position: -30em -11.48em;
+  }
+  & section:nth-child(3) i {
+    background-position: -52em -11.48em;
+  }
+  & h3 {
+    font-size: 2.18em;
+    font-weight: 900;
+    letter-spacing: -0.055em;
+    border-bottom: 3px solid #0746ff;
+    padding-bottom: 0.42em;
+    margin-bottom: 0.31em;
+    overflow-wrap: anywhere;
+  }
+  & h3 a,
+  & section > a,
+  & .study-account > *,
+  & .study-resume button {
+    display: flex;
+    align-items: center;
+    gap: 0.55em;
+  }
+  & h3 a {
+    justify-content: space-between;
+    gap: 0;
+  }
+  & section > a {
+    min-height: 2.24em;
+    font-size: 1.51em;
+    font-weight: 790;
+    color: #09134c;
+    border-radius: 0.45em;
+    overflow-wrap: anywhere;
+  }
+  & section svg {
+    color: #0046fc;
+    flex: none;
+    width: 1.58em;
+    height: 1.58em;
+  }
+  & h3 svg {
+    width: 0.95em;
+    height: 0.95em;
+  }
+  & :is(a, button):hover {
+    color: #003acc;
+    background: #eff5ff;
+  }
+  &[data-menu='explore'] {
+    --art: url(./explore.webp);
+    & .study-panel:before {
+      left: 68%;
+    }
+    & i {
+      height: 11.65em;
+      background-position: -8.3em -11.1em;
+    }
+    & section:nth-child(2) i {
+      background-position: -30em -11.1em;
+    }
+    & section:nth-child(3) i {
+      background-position: -52em -11.1em;
+    }
+    & section > a {
+      min-height: 2.45em;
+    }
+  }
+  &[data-menu='account'] {
+    font-size: 16px;
+    padding: 100px 14px 25px;
+  }
+  &[data-menu='account'] .study-panel {
+    width: min(380px, 100%);
+    margin-right: max(0px, calc(50vw - 735px));
+    padding: 1em;
+  }
+  &[data-menu='account'] .study-panel:before {
+    display: none;
+  }
+  &[data-menu='account'] h2 {
+    font-size: 1.6em;
+  }
+  & .study-account > *,
+  & .study-resume button {
+    width: 100%;
+    padding: 0.8em;
+    justify-content: space-between;
+    border-top: 1px solid #cfddf5;
+  }
+  & .study-account select {
+    background: #eff4ff;
+    padding: 0.45em;
+    border-radius: 8px;
+  }
+  @media (max-width: 850px) {
+    font-size: 16px;
+    padding: 14px;
+    &::backdrop {
+      clip-path: none;
+    }
+    & .study-panel {
+      width: min(100%, 540px);
+      padding: 1em;
+    }
+    & .study-panel:before {
+      display: none;
+    }
+    & .study-columns section > i {
+      font-size: 3px;
+      float: left;
+      margin-right: 8px;
+    }
+    & h3 {
+      min-height: 42px;
+      padding-top: 5px;
+    }
+    & .study-heading {
+      padding: 0;
+    }
+    & h2 {
+      font-size: 1.85em;
+    }
+    & .study-columns {
+      display: block;
+    }
+    & .study-columns section {
+      padding: 0;
+      border: none;
+      margin-top: 1.2em;
+    }
+    & h3 {
+      font-size: 1.33em;
+    }
+    & .study-columns section > a {
+      font-size: 1.05em;
+      min-height: 44px;
+    }
+  }
+}
+.ivyCrystal.ivyCrystal button.study-filter {
+  margin: 10px 0;
+  padding: 8px 16px;
+  background: #e5efff;
+  color: #003cd4;
+  border-radius: 16px;
+  font-weight: 780;
+}

@@ -18,7 +18,7 @@ export default function LibraryPages<T>({ items, children }: { items: T[]; child
   )
   const change = (n: number) => {
     setSelected(n)
-    const panel = document.getElementById('ielts-test-panel')
+    const panel = document.querySelector('.il-body .il-controls')
     if (panel && panel.getBoundingClientRect().top < 0) panel.scrollIntoView({ block: 'start' })
   }
   return (

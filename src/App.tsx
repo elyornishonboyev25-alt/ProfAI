@@ -316,7 +316,7 @@ function App() {
   // stable if a request is refreshing the session or if a session expires while
   // the learner is already on a workspace page. Public and focused experiences
   // intentionally keep their standalone layouts.
-  const hasCrystalHeader = isTestLibrary || /^\/dashboard\/?$/.test(pathname) || (pathname === '/' && Boolean(user))
+  const hasCrystalHeader = /^\/sat\/mocks\/?$/.test(pathname) || isTestLibrary || /^\/dashboard\/?$/.test(pathname) || (pathname === '/' && Boolean(user))
   const showSidebar =
     !hasCrystalHeader &&
     !isPublicStandalone &&

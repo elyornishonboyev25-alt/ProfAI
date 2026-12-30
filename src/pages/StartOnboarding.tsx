@@ -1,6 +1,7 @@
-import { useEffect, useState } from 'react'
+import { type ComponentProps, useEffect, useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import {
+  ArrowLeft,
   ArrowRight,
   BookOpen,
   Check,
@@ -21,6 +22,7 @@ import { useBillingText } from '@/features/billing/copy'
 import { accountReturnPath } from '@/utils/accountAccess'
 import '@/styles/launch.css'
 import '@/styles/gmail-access.css'
+import './welcome-setup.css'
 
 type Exam = 'IELTS' | 'SAT' | 'BOTH'
 type Goal = {
@@ -49,7 +51,9 @@ export function clearWelcomeDraft() {
     sessionStorage.removeItem(draftKey)
     sessionStorage.removeItem(`${draftKey}:step`)
     sessionStorage.removeItem(`${draftKey}:owner`)
-  } catch {}
+  } catch {
+    // Storage can be unavailable in private browsing.
+  }
 }
 export function hasPendingWelcomeGoal(owner: string) {
   try {
@@ -58,11 +62,46 @@ export function hasPendingWelcomeGoal(owner: string) {
     return false
   }
 }
+function SetupFrame({
+  children,
+  onBack,
+  step = 1,
+  total = 1,
+  steps,
+}: ComponentProps<typeof StudioAccess>) {
+  const t = useBillingText()
+  return (
+    <div className="plan-setup">
+      <header>
+        <Link to="/" aria-label="IvyGoo" />
+        <button type="button" onClick={onBack}>
+          <ArrowLeft />
+          {t('Back', 'Orqaga', 'Назад')}
+        </button>
+      </header>
+      <main className={step === 1 ? 'plan-intro' : 'plan-editor'}>
+        <div className="plan-target" aria-hidden="true" />
+        <section>
+          {step > 1 && (
+            <div className="plan-progress" aria-live="polite">
+              {steps?.[step - 1]} · {step - 1} / {total - 1}
+              <progress value={step - 1} max={total - 1} />
+            </div>
+          )}
+          {children}
+        </section>
+      </main>
+    </div>
+  )
+}
 export default function StartOnboarding() {
   const t = useBillingText(),
     navigate = useNavigate(),
     location = useLocation(),
     user = useAuthStore((s) => s.user)
+  const setup = location.pathname === '/welcome/setup'
+  const Frame = setup ? SetupFrame : StudioAccess
+  const [saving, setSaving] = useState(false)
   const [goal, setGoal] = useState(() => {
     const draft = restored()
     const exam = location.state?.exam
@@ -112,9 +151,13 @@ export default function StartOnboarding() {
     try {
       sessionStorage.setItem(draftKey, JSON.stringify(goal))
       sessionStorage.setItem(`${draftKey}:step`, String(step))
-    } catch {}
-  }, [goal, step])
+      if (intro) sessionStorage.removeItem(`${draftKey}:step`)
+    } catch {
+      // Storage can be unavailable in private browsing.
+    }
+  }, [goal, step, intro])
   const choose = (values: Partial<Goal>) => {
+    setError('')
     setGoal((old) => ({ ...old, ...values }))
     setStep((n) => n + 1)
   }
@@ -143,7 +186,9 @@ export default function StartOnboarding() {
       if (requested && /^MAX_(?:1|3|12)$/.test(requested))
         sessionStorage.setItem('ivygoo:welcome-selected-plan', requested)
       else sessionStorage.removeItem('ivygoo:welcome-selected-plan')
-    } catch {}
+    } catch {
+      // Storage can be unavailable in private browsing.
+    }
     await finishAccountAccess(payload, '/welcome', method)
   }
   const google = async (idToken: string) => {
@@ -159,7 +204,9 @@ export default function StartOnboarding() {
     ielts: t('IELTS target', 'IELTS maqsadi', 'Цель IELTS'),
     sat: t('SAT target', 'SAT maqsadi', 'Цель SAT'),
     timeframe: t('Your timeline', 'Muddat', 'Ваш срок'),
-    email: t('Create account', 'Akkaunt yaratish', 'Создать аккаунт'),
+    email: user
+      ? t('Your plan', 'Rejangiz', 'Ваш план')
+      : t('Create account', 'Akkaunt yaratish', 'Создать аккаунт'),
   }
   const journeySteps = [
     t('Get started', 'Boshlash', 'Начало'),
@@ -192,23 +239,27 @@ export default function StartOnboarding() {
               )
             : t('Your plan is ready!', 'Rejangiz tayyor!', 'Ваш план готов!')
   return (
-    <StudioAccess
+    <Frame
       mode="start"
       step={intro ? 1 : step + 2}
       total={stages.length + 1}
       steps={journeySteps}
       onBack={() =>
-        intro
-          ? navigate('/')
-          : step === 0
-            ? setIntro(true)
-            : setStep((n) => n - 1)
+        saving
+          ? undefined
+          : intro
+            ? navigate('/')
+            : step === 0
+              ? setIntro(true)
+              : setStep((n) => n - 1)
       }
     >
       {intro ? (
-        <div className="access-stage access-welcome">
-          <ProductObject kind="target" />
-          <span className="access-eyebrow">IELTS + DIGITAL SAT</span>
+        <div className={setup ? 'plan-copy' : 'access-stage access-welcome'}>
+          {!setup && <ProductObject kind="target" />}
+          <span className={setup ? 'plan-label' : 'access-eyebrow'}>
+            IELTS + DIGITAL SAT
+          </span>
           <h1>
             {t(
               'Big goals. A clear way forward.',
@@ -223,14 +274,17 @@ export default function StartOnboarding() {
               'Выберите экзамен и цель, чтобы составить личный план подготовки.',
             )}
           </p>
-          <div className="access-benefits">
+          <div className={setup ? 'plan-benefits' : 'access-benefits'}>
             <span>
+              {setup && <Check />}
               {t('Full exam practice', 'To‘liq imtihon', 'Полный экзамен')}
             </span>
             <span>
+              {setup && <Check />}
               {t('Detailed feedback', 'Batafsil tahlil', 'Подробный разбор')}
             </span>
             <span>
+              {setup && <Check />}
               {t(
                 'Progress tracking',
                 'Natijalar tarixi',
@@ -238,7 +292,10 @@ export default function StartOnboarding() {
               )}
             </span>
           </div>
-          <button className="launch-primary" onClick={() => setIntro(false)}>
+          <button
+            className={setup ? 'plan-action' : 'launch-primary'}
+            onClick={() => setIntro(false)}
+          >
             {t('Build my plan', 'Rejamni tuzish', 'Создать мой план')}
             <ArrowRight size={20} />
           </button>
@@ -381,10 +438,32 @@ export default function StartOnboarding() {
               </div>
               {user ? (
                 <button
-                  className="launch-primary"
-                  onClick={() => void save().catch((e) => setError(e.message))}
+                  className={setup ? 'plan-action' : 'launch-primary'}
+                  disabled={saving}
+                  onClick={async () => {
+                    setSaving(true)
+                    setError('')
+                    try {
+                      await save()
+                    } catch (e) {
+                      setError(
+                        e instanceof Error
+                          ? e.message
+                          : t(
+                              'Try again',
+                              'Qayta urining',
+                              'Повторите попытку',
+                            ),
+                      )
+                    } finally {
+                      setSaving(false)
+                    }
+                  }}
                 >
-                  Continue <ArrowRight />
+                  {saving
+                    ? t('Saving…', 'Saqlanmoqda…', 'Сохранение…')
+                    : t('Continue', 'Davom etish', 'Продолжить')}{' '}
+                  <ArrowRight />
                 </button>
               ) : (
                 <>
@@ -400,28 +479,32 @@ export default function StartOnboarding() {
                   />
                 </>
               )}
-              <p className="launch-flow-safe">
-                <ShieldCheck size={17} />{' '}
-                {t(
-                  'Your Gmail password is never requested.',
-                  'Gmail parolingiz hech qachon so‘ralmaydi.',
-                  'Мы никогда не запрашиваем ваш пароль Gmail.',
-                )}
-              </p>
+              {!user && (
+                <p className="launch-flow-safe">
+                  <ShieldCheck size={17} />{' '}
+                  {t(
+                    'Your Gmail password is never requested.',
+                    'Gmail parolingiz hech qachon so‘ralmaydi.',
+                    'Мы никогда не запрашиваем ваш пароль Gmail.',
+                  )}
+                </p>
+              )}
               {error && <p role="alert">{error}</p>}
             </>
           )}
         </div>
       )}
-      <footer className="access-note">
-        <Link to="/login">
-          {t(
-            'Already have an account? Log in',
-            'Akkauntingiz bormi? Kirish',
-            'Уже есть аккаунт? Войти',
-          )}
-        </Link>
-      </footer>
-    </StudioAccess>
+      {(!setup || (!intro && !user)) && (
+        <footer className="access-note">
+          <Link to="/login">
+            {t(
+              'Already have an account? Log in',
+              'Akkauntingiz bormi? Kirish',
+              'Уже есть аккаунт? Войти',
+            )}
+          </Link>
+        </footer>
+      )}
+    </Frame>
   )
 }

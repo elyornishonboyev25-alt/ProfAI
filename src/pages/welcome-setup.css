@@ -1,0 +1,288 @@
+@font-face {
+  font-family: SetupInter;
+  src: url('../components/dashboard/crystal/inter-latin-wght-normal.woff2')
+    format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+.plan-setup {
+  --art: url(./setup-art.webp);
+  min-height: 100dvh;
+  background: white;
+  color: black;
+  font:
+    700 min(1.302083vw, 20px)/1.15 SetupInter,
+    Arial,
+    sans-serif;
+  & :is(header, main) {
+    max-width: 76.8em;
+    margin: auto;
+  }
+  & :is(h1, p, button, a) {
+    font-family: inherit;
+    letter-spacing: -0.045em;
+  }
+  & :focus-visible {
+    outline: 3px solid #004af5;
+    outline-offset: 4px;
+  }
+  & header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.48em 1.7em 0.8em;
+    position: relative;
+  }
+  & header:after {
+    content: '';
+    position: absolute;
+    inset: auto 1.7em 0;
+    height: 2px;
+    background: linear-gradient(90deg, #064aff, #bfd1ff, #064aff);
+  }
+  & header a {
+    width: 9.6em;
+    height: 3em;
+    background: var(--art) -1.6em -0.48em/76.8em 51.2em no-repeat;
+  }
+  & header button {
+    font-size: 1.5em;
+    display: flex;
+    align-items: center;
+    gap: 0.43em;
+    font-weight: 900;
+    line-height: 1;
+    padding: 0.34em 0.8em;
+    background: linear-gradient(white, #ced8e8);
+    border: 3px solid #a0afce;
+    border-radius: 0.6em;
+    box-shadow:
+      0 3px 5px #14264830,
+      inset 0 2px white;
+    color: black;
+  }
+  & header svg,
+  & .plan-action svg,
+  & .plan-benefits svg {
+    width: 1.16em;
+    height: 1.16em;
+    stroke-width: 3.6;
+    flex: none;
+  }
+  & main {
+    display: grid;
+    grid-template-columns: 39.8em 1fr;
+    align-items: center;
+    min-height: 46.9em;
+    padding-right: 1.75em;
+  }
+  & .plan-target {
+    width: 39em;
+    height: 43em;
+    background: var(--art) 0 -6.2em/76.8em 51.2em no-repeat;
+  }
+  & section {
+    min-width: 0;
+  }
+  & .plan-copy {
+    padding-bottom: 1.25em;
+  }
+  & .plan-label,
+  & .plan-action {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(#075aff, #0028dd);
+    box-shadow:
+      inset 0 -4px #0022bc,
+      0 2px 4px #0625ba22;
+    color: white;
+    font-weight: 900;
+    border: 0;
+  }
+  & .plan-label {
+    width: fit-content;
+    font-size: 1.83em;
+    letter-spacing: 0.015em;
+    line-height: 1.1;
+    padding: 0.28em 0.7em;
+    border-radius: 0.5em;
+  }
+  & .plan-copy h1 {
+    font-size: 4.48em;
+    line-height: 1.02;
+    letter-spacing: -0.065em;
+    font-weight: 900;
+    margin: 0.27em 0 0.28em;
+    color: black;
+  }
+  & .plan-copy p,
+  & .plan-benefits {
+    font-size: 1.96em;
+    letter-spacing: -0.04em;
+    margin: 0;
+    line-height: 1.2;
+    color: #384d79;
+    font-weight: 750;
+  }
+  & .plan-benefits {
+    display: grid;
+    gap: 0.52em;
+    margin: 0.91em 0 1.47em;
+  }
+  & .plan-benefits span {
+    display: flex;
+    align-items: center;
+    gap: 0.55em;
+  }
+  & .plan-benefits svg {
+    color: #0046fc;
+    stroke-width: 4.5;
+  }
+  & .plan-action {
+    width: 100%;
+    min-height: 2.13em;
+    border-radius: 0.57em;
+    gap: 0.45em;
+    line-height: 1.1;
+    padding: 0.35em;
+    font-size: 22px;
+  }
+  & .plan-copy .plan-action {
+    font-size: 2.6em;
+    width: 91%;
+  }
+  & button:hover {
+    filter: brightness(0.95);
+  }
+  & .plan-editor section {
+    font-size: 16px;
+    padding: 26px 0;
+    max-width: 590px;
+  }
+  & .plan-progress {
+    color: #003fd9;
+    font-weight: 850;
+  }
+  & progress {
+    display: block;
+    width: 100%;
+    accent-color: #064bfe;
+    appearance: none;
+    border: none;
+    border-radius: 8px;
+    overflow: hidden;
+    height: 7px;
+    margin: 10px 0 24px;
+  }
+  & .access-stage h1 {
+    font-weight: 900;
+    font-size: clamp(28px, 3vw, 46px);
+    line-height: 1.07;
+    margin: 0 0 12px;
+    color: black;
+  }
+  & .access-stage > p {
+    color: #43577b;
+    margin-bottom: 20px;
+    line-height: 1.4;
+  }
+  & :is(.launch-exam-choices, .launch-score-options) button {
+    border: 1.5px solid #acbfdf;
+    border-radius: 16px;
+    background: linear-gradient(white, #f4f8ff);
+    color: #10234a;
+    font-weight: 800;
+    min-height: 48px;
+  }
+  &
+    :is(.launch-exam-choices, .launch-score-options)
+    button:is(:hover, [aria-pressed='true']) {
+    border-color: #004afb;
+    background: #eaf1ff;
+    color: #003acd;
+  }
+  & .launch-exam-choices button svg {
+    color: #004afb;
+  }
+  & .access-note {
+    display: block;
+    margin: 20px auto;
+    text-align: center;
+    color: #003edd;
+  }
+  & [role='alert'] {
+    color: #b31928;
+  }
+  @media (max-width: 800px) {
+    font-size: min(2.45vw, 15px);
+    & main {
+      display: flex;
+      flex-direction: column;
+      padding: 1.3em 2em 3em;
+      min-height: 0;
+    }
+    & header {
+      padding-block: 1em;
+    }
+    & header button {
+      min-height: 38px;
+      font-size: 1.55em;
+      border-width: 2px;
+    }
+    & header a {
+      font-size: 1.25em;
+    }
+    & .plan-target {
+      font-size: 0.59em;
+    }
+    & .plan-editor .plan-target {
+      display: none;
+    }
+    & section {
+      width: 100%;
+    }
+    & .plan-copy {
+      text-align: center;
+      margin-top: 1em;
+    }
+    & .plan-copy h1 {
+      font-size: 3.8em;
+      text-wrap: balance;
+    }
+    & .plan-copy p,
+    & .plan-benefits {
+      font-size: max(16px, 1.8em);
+    }
+    & .plan-benefits {
+      width: fit-content;
+      margin: 1em auto;
+    }
+    & .plan-label,
+    & .plan-copy .plan-action {
+      margin: auto;
+    }
+    & .plan-copy .plan-action {
+      width: 100%;
+      min-height: 48px;
+    }
+  }
+}
+.plan-setup progress::-webkit-progress-bar {
+  background: #e6edfb;
+}
+.plan-setup progress::-webkit-progress-value {
+  background: #004aff;
+}
+.plan-setup .plan-action {
+  cursor: pointer;
+}
+.plan-setup .plan-action:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+@media (min-width: 801px) {
+  .plan-setup .plan-copy p {
+    max-width: 16.7em;
+  }
+}

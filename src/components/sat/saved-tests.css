@@ -1,0 +1,371 @@
+.ivyCrystal.saved-nav {
+  padding-bottom: 0;
+}
+.sat-saved {
+  --line: 1px solid #b3bfd6;
+  --blue: #043cff;
+  --muted: #394360;
+  background: white;
+  color: #06080d;
+  padding: 1em 2.3vw 4em;
+  margin: auto;
+  max-width: 1540px;
+  letter-spacing: -0.035em;
+  font:
+    580 clamp(15px, 1.32vw, 20px)/1.32 CrystalInter,
+    Arial,
+    sans-serif;
+  & :is(a, button, h1, h2, strong, p) {
+    font-family: inherit;
+    letter-spacing: inherit;
+  }
+  & :is(a, button):focus-visible {
+    outline: 3px solid #7195ff;
+    outline-offset: 3px;
+  }
+  & a:hover,
+  & .saved-actions button:hover {
+    filter: brightness(0.93);
+  }
+  &
+    :is(
+      .saved-back,
+      .saved-title,
+      .saved-title span,
+      .saved-info > div,
+      time,
+      .saved-actions,
+      .saved-continue,
+      .saved-actions button
+    ) {
+    display: flex;
+    align-items: center;
+    gap: 0.5em;
+  }
+  & .saved-back {
+    width: fit-content;
+    color: var(--blue);
+    font-size: 1.15em;
+    font-weight: 810;
+  }
+  & header {
+    display: grid;
+    grid-template-columns: 24% minmax(0, 1fr);
+    column-gap: 2%;
+    align-items: center;
+    margin: 1.2em 1.1em 2em;
+  }
+  & header:before {
+    content: '';
+    grid-row: 1/4;
+    aspect-ratio: 1.22;
+    background: url(./folder.webp) center/contain no-repeat;
+  }
+  & .saved-title {
+    justify-content: space-between;
+    flex-wrap: wrap;
+  }
+  & h1,
+  & h2 {
+    font-weight: 900;
+    line-height: 1.06;
+    letter-spacing: -0.06em;
+    color: black;
+  }
+  & h1 {
+    font-size: min(5.32vw, 82px);
+  }
+  & header p {
+    font-size: 1.68em;
+    color: var(--muted);
+    letter-spacing: -0.045em;
+  }
+  & .saved-title span,
+  & nav,
+  & .saved-actions button {
+    border: var(--line);
+    background: linear-gradient(white, #dfe5f0);
+    box-shadow:
+      inset 0 1px white,
+      0 3px 6px #1127580b;
+    border-radius: 3em;
+    font-weight: 790;
+  }
+  & .saved-title span {
+    padding: 0.64em 1em;
+    font-size: 1.1em;
+  }
+  & nav {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    padding: 0.2em;
+    margin-top: 1.15em;
+  }
+  & nav a {
+    flex: 1;
+    text-align: center;
+    padding: 0.58em 0.3em;
+    position: relative;
+    border-radius: 3em;
+    font-size: 1.11em;
+  }
+  & nav a:not(:first-child, [aria-current]):before {
+    content: '';
+    position: absolute;
+    left: 0;
+    height: 58%;
+    top: 21%;
+    border-left: var(--line);
+  }
+  & nav [aria-current],
+  & .saved-continue {
+    background: linear-gradient(#1456ff, #002eed);
+    color: white;
+    font-weight: 810;
+    box-shadow: 0 3px 7px #0038ff1a;
+  }
+  & article,
+  & .saved-empty {
+    border: var(--line);
+    border-radius: 1.2em;
+    margin-bottom: 0.85em;
+    padding: 0.65em 1.1em;
+    box-shadow: 0 3px 9px #0d316007;
+  }
+  & article {
+    display: grid;
+    grid-template-columns: 14% minmax(0, 1fr) 26% auto;
+    align-items: center;
+  }
+  & article:before {
+    content: '';
+    width: 89%;
+    aspect-ratio: 1.07;
+    background: url(./report.webp) 0 0/200% 200% no-repeat;
+  }
+  & .saved-reading:before {
+    background-position: 0 100%;
+  }
+  & .saved-math:before {
+    background-position: 100% 100%;
+  }
+  & .saved-bank:before {
+    background: url(./folder.webp) center/contain no-repeat;
+  }
+  & .saved-info,
+  & .saved-progress,
+  & .saved-actions {
+    border-left: var(--line);
+    padding: 0.45em min(2vw, 30px);
+  }
+  & h2 {
+    font-size: min(2.45vw, 38px);
+    overflow-wrap: anywhere;
+    letter-spacing: -0.047em;
+  }
+  & .saved-info > div,
+  & .saved-info small {
+    color: var(--muted);
+    font-size: 0.91em;
+    flex-wrap: wrap;
+    margin-top: 0.55em;
+    gap: 0.36em;
+  }
+  & .saved-info small {
+    display: block;
+    margin-top: 0.25em;
+    font-size: 0.78em;
+  }
+  & time svg {
+    width: 1.1em;
+    height: 1.1em;
+  }
+  & time:after {
+    content: '·';
+  }
+  & .saved-progress {
+    font-size: 1.1em;
+  }
+  & .saved-progress strong {
+    color: var(--blue);
+    font-weight: 850;
+    font-size: 1.22em;
+  }
+  & progress {
+    display: block;
+    appearance: none;
+    width: 100%;
+    height: 0.69em;
+    margin-top: 0.8em;
+    background: #dce5ff;
+    border: 0;
+    border-radius: 1em;
+    overflow: hidden;
+  }
+  & progress::-webkit-progress-bar {
+    background: #dce5ff;
+  }
+  & progress::-webkit-progress-value {
+    background: var(--blue);
+    border-radius: 1em;
+  }
+  & progress::-moz-progress-bar {
+    background: var(--blue);
+    border-radius: 1em;
+  }
+  & .saved-actions {
+    padding-right: 0;
+    gap: 0.8em;
+  }
+  & .saved-continue,
+  & .saved-actions button {
+    justify-content: center;
+    height: 2.9em;
+    min-height: 44px;
+    border-radius: 0.88em;
+  }
+  & .saved-continue {
+    font-size: 1.08em;
+    padding: 0 1.25em;
+  }
+  & .saved-actions button {
+    width: 2.9em;
+    min-width: 44px;
+    color: #111827;
+    font-size: 1.08em;
+    position: static;
+  }
+  & .saved-actions svg {
+    width: 1.2em;
+    height: 1.2em;
+  }
+  & .saved-actions button:last-child:hover {
+    color: #ad1428;
+    background: #fff2f4;
+  }
+  & .saved-empty {
+    text-align: center;
+    padding: 2em;
+  }
+  & .saved-empty p {
+    color: var(--muted);
+    margin: 1em auto;
+  }
+  & .saved-empty a {
+    width: fit-content;
+    margin: auto;
+  }
+  @media (max-width: 1150px) {
+    & .saved-actions {
+      gap: 0.5em;
+      font-size: 0.94em;
+    }
+    & .saved-continue {
+      padding: 0 0.8em;
+    }
+    & .saved-title span {
+      font-size: 1.32vw;
+    }
+    & header p {
+      font-size: 2.1vw;
+    }
+    & nav a {
+      font-size: 1.48vw;
+    }
+  }
+  @media (max-width: 960px) {
+    & article {
+      grid-template-columns: 18% 1fr 31%;
+      row-gap: 0.5em;
+    }
+    & h2 {
+      font-size: 3.1vw;
+    }
+    & .saved-actions {
+      grid-column: 1/-1;
+      padding: 0.55em 0;
+      border: none;
+    }
+    & .saved-continue {
+      flex: 1;
+    }
+    & .saved-progress {
+      font-size: 1em;
+    }
+    & header {
+      margin-inline: 0;
+    }
+    & .saved-title span svg {
+      width: 1.2em;
+      height: 1.2em;
+    }
+  }
+  @media (max-width: 680px) {
+    padding: 1em 3.5vw 3em;
+    & .saved-back {
+      font-size: 0.93em;
+    }
+    & header {
+      grid-template-columns: 24% 1fr;
+      margin: 1em 0;
+    }
+    & header:before {
+      grid-row: 1/3;
+    }
+    & h1 {
+      font-size: 7vw;
+    }
+    & .saved-title span {
+      font-size: 0.78em;
+      padding: 0.3em 0.75em;
+    }
+    & header p {
+      font-size: 0.88em;
+      margin-top: 0.4em;
+    }
+    & nav {
+      grid-column: 1/-1;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border-radius: 1.1em;
+    }
+    & nav a {
+      font-size: 0.91em;
+      padding: 0.75em 0.2em;
+      border-radius: 1em;
+    }
+    & nav a:before {
+      display: none;
+    }
+    & article {
+      grid-template-columns: 25% 1fr;
+      padding: 0.9em;
+      gap: 0.6em 0;
+    }
+    & h2 {
+      font-size: 1.35em;
+    }
+    & .saved-info {
+      padding: 0.15em 0 0.15em 0.7em;
+    }
+    & .saved-info > div {
+      font-size: 0.8em;
+    }
+    & .saved-progress {
+      grid-column: 1/-1;
+      border: none;
+      padding: 0.3em 0;
+      font-size: 0.95em;
+    }
+    & progress {
+      margin-top: 0.45em;
+    }
+    & .saved-actions {
+      padding: 0;
+    }
+    & .saved-actions button {
+      border-radius: 0.8em;
+    }
+  }
+}

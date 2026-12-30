@@ -1,134 +1,122 @@
-import UiText from '@/components/common/UiText'
-import { useState } from 'react'
-import { motion } from 'framer-motion'
-import { ArrowLeft, Calculator, RefreshCw } from 'lucide-react'
-import { useNavigate } from 'react-router-dom'
-import { useMotionPreferences } from '@/hooks/useMotionPreferences'
+import { useRef, useState } from 'react'
+import { Link } from 'react-router-dom'
+import { ArrowLeft, RotateCcw } from 'lucide-react'
+import CrystalHeader from '@/components/dashboard/crystal/CrystalHeader'
+import { useBillingText } from '@/features/billing/copy'
+import { estimateSectionScore } from '@/features/sat/scoreRanges'
+import '@/components/sat/calculator.css'
 
 export default function SATCalculator() {
-  const navigate = useNavigate()
-  const { minimalMotion } = useMotionPreferences()
-  const [readingScore, setReadingScore] = useState(30)
-  const [writingScore, setWritingScore] = useState(30)
-  const [mathScore, setMathScore] = useState(600)
-
-  const calculateTotal = () => {
-    const rw = (readingScore + writingScore) * 10
-    return rw + Number(mathScore)
-  }
-
+  const t = useBillingText()
+  const first = useRef<HTMLInputElement>(null)
+  const [answers, setAnswers] = useState({ rw: '45', math: '38' })
+  const read = (section: 'rw' | 'math') =>
+    /^\d{1,2}$/.test(answers[section]) ? estimateSectionScore(section, Number(answers[section])) : null
+  const scores = { rw: read('rw'), math: read('math') }
+  const total = scores.rw !== null && scores.math !== null ? scores.rw + scores.math : null
+  const sections = [
+    { key: 'rw', name: t('Reading & Writing', 'O‘qish va yozish', 'Чтение и письмо'), max: 54 },
+    { key: 'math', name: t('Math', 'Matematika', 'Математика'), max: 44 },
+  ] as const
   return (
-    <div className="mx-auto w-full max-w-6xl px-4 py-8 sm:px-6 lg:px-8">
-      <motion.section
-        initial={minimalMotion ? false : { opacity: 0, y: 14 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={minimalMotion ? { duration: 0.12 } : { duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-        className="premium-hero premium-hero-blue p-6 sm:p-8"
-      >
-        <div className="flex flex-wrap items-center justify-between gap-3">
+    <>
+      <div className="ivyCrystal calc-nav">
+        <CrystalHeader library />
+      </div>
+      <main className="digital-calc">
+        <Link to="/sat" className="calc-back">
+          <ArrowLeft />
+          {t('Back to SAT Prep', 'SAT tayyorgarligiga qaytish', 'К подготовке SAT')}
+        </Link>
+        <header>
+          <i className="calc-icon calc-device" />
           <div>
-            <div className="premium-top-controls">
-              <button onClick={() => navigate('/sat')} className="premium-back-btn-blue">
-                <ArrowLeft className="h-4 w-4" />
-                <UiText text={"Back to SAT Arena"} />
-              </button>
-              <span className="premium-top-chip-blue"><UiText text={"SAT Score Tool"} /></span>
-            </div>
-            <h1 className="mt-4 inline-flex items-center gap-3 text-3xl font-black text-slate-900 sm:text-4xl">
-              <Calculator className="h-8 w-8 text-blue-600" />
-              <UiText text={"SAT Score Calculator"} />
-            </h1>
+            <h1>{t('SAT Score Calculator', 'SAT ball kalkulyatori', 'Калькулятор баллов SAT')}</h1>
+            <p>
+              {t(
+                'Enter the number of correct answers.',
+                'To‘g‘ri javoblar sonini kiriting.',
+                'Введите количество правильных ответов.',
+              )}
+            </p>
           </div>
-          <div className="premium-stat-blue rounded-2xl text-right">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-blue-700"><UiText text={"Estimated Total"} /></p>
-            <p className="mt-1 text-4xl font-black text-slate-900">{calculateTotal()}</p>
-            <p className="mt-1 text-xs font-semibold text-blue-700"><UiText text={"Range 400 - 1600"} /></p>
-          </div>
-        </div>
-      </motion.section>
-
-      <section className="mt-6 grid gap-6 lg:grid-cols-[1.2fr_0.8fr]">
-        <div className="rounded-3xl border border-blue-100 bg-gradient-to-br from-white via-blue-50/50 to-ivy-100/60 p-6 shadow-[0_16px_34px_rgba(37,99,235,0.12)]">
-          <div className="space-y-6">
+        </header>
+        <div className="calc-grid">
+          <section className="calc-inputs">
+            <h2>{t('Correct answers', 'To‘g‘ri javoblar', 'Правильные ответы')}</h2>
+            {sections.map(({ key, name, max }) => {
+              const invalid = answers[key] !== '' && scores[key] === null
+              return (
+                <div key={key} className="calc-row">
+                  <i className={'calc-icon calc-' + key} />
+                  <div>
+                    <label htmlFor={key}>{name}</label>
+                    <div className="calc-entry">
+                      <input
+                        id={key}
+                        ref={key === 'rw' ? first : undefined}
+                        inputMode="numeric"
+                        autoComplete="off"
+                        value={answers[key]}
+                        placeholder="—"
+                        aria-invalid={invalid}
+                        aria-describedby={key + '-limit'}
+                        onFocus={(e) => e.currentTarget.select()}
+                        onChange={(event) => setAnswers({ ...answers, [key]: event.target.value.trim() })}
+                      />
+                      <span id={key + '-limit'}>/ {max}</span>
+                    </div>
+                    {invalid && (
+                      <small role="alert">
+                        {t('Enter a whole number', 'Butun son kiriting', 'Введите целое число')} (0–{max})
+                      </small>
+                    )}
+                  </div>
+                </div>
+              )
+            })}
+          </section>
+          <section className="calc-total" aria-live="polite" aria-atomic="true">
+            <i className="calc-icon calc-cup" />
             <div>
-              <div className="mb-2 flex items-center justify-between">
-                <label className="text-sm font-semibold text-slate-700"><UiText text={"Reading (10-40)"} /></label>
-                <span className="text-sm font-bold text-blue-700">{readingScore}</span>
-              </div>
-              <input
-                type="range"
-                min="10"
-                max="40"
-                value={readingScore}
-                onChange={(event) => setReadingScore(Number(event.target.value))}
-                className="h-2 w-full cursor-pointer appearance-none rounded-lg bg-blue-100 accent-blue-600"
-              />
+              <h2>{t('Estimated Total', 'Taxminiy jami ball', 'Примерный балл')}</h2>
+              <strong>{total ?? '—'} / 1600</strong>
             </div>
-
-            <div>
-              <div className="mb-2 flex items-center justify-between">
-                <label className="text-sm font-semibold text-slate-700"><UiText text={"Writing (10-40)"} /></label>
-                <span className="text-sm font-bold text-blue-700">{writingScore}</span>
+          </section>
+          <section className="calc-breakdown">
+            <h2>{t('Score Breakdown', 'Ballar taqsimoti', 'Баллы по разделам')}</h2>
+            <dl>
+              {sections.map(({ key, name }) => (
+                <div key={key}>
+                  <dt>{name}</dt>
+                  <dd>{scores[key] ?? '—'}</dd>
+                </div>
+              ))}
+              <div>
+                <dt>{t('Total', 'Jami', 'Итого')}</dt>
+                <dd>{total ?? '—'}</dd>
               </div>
-              <input
-                type="range"
-                min="10"
-                max="40"
-                value={writingScore}
-                onChange={(event) => setWritingScore(Number(event.target.value))}
-                className="h-2 w-full cursor-pointer appearance-none rounded-lg bg-blue-100 accent-blue-600"
-              />
-            </div>
-
-            <div>
-              <div className="mb-2 flex items-center justify-between">
-                <label className="text-sm font-semibold text-slate-700"><UiText text={"Math (200-800)"} /></label>
-                <span className="text-sm font-bold text-blue-700">{mathScore}</span>
-              </div>
-              <input
-                type="range"
-                min="200"
-                max="800"
-                step="10"
-                value={mathScore}
-                onChange={(event) => setMathScore(Number(event.target.value))}
-                className="h-2 w-full cursor-pointer appearance-none rounded-lg bg-blue-100 accent-blue-600"
-              />
-            </div>
-          </div>
+            </dl>
+            <button
+              type="button"
+              onClick={() => {
+                setAnswers({ rw: '', math: '' })
+                first.current?.focus()
+              }}
+            >
+              <RotateCcw />
+              {t('Reset', 'Tozalash', 'Сбросить')}
+            </button>
+          </section>
         </div>
-
-        <div className="rounded-3xl border border-blue-100 bg-gradient-to-br from-white via-blue-50/50 to-ivy-100/60 p-6 shadow-[0_16px_34px_rgba(37,99,235,0.12)]">
-          <h2 className="text-lg font-semibold text-slate-900"><UiText text={"Score Breakdown"} /></h2>
-          <div className="mt-4 space-y-3 text-sm">
-            <div className="flex items-center justify-between rounded-xl border border-blue-100 bg-blue-50/60 px-3 py-2">
-              <span className="font-medium text-slate-700"><UiText text={"Reading + Writing"} /></span>
-              <span className="font-bold text-blue-700">{(readingScore + writingScore) * 10}</span>
-            </div>
-            <div className="flex items-center justify-between rounded-xl border border-blue-100 bg-blue-50/60 px-3 py-2">
-              <span className="font-medium text-slate-700"> <UiText text={"Math"} /> </span>
-              <span className="font-bold text-blue-700">{mathScore}</span>
-            </div>
-            <div className="flex items-center justify-between rounded-xl border border-blue-200 bg-gradient-to-r from-blue-50 to-ivy-50 px-3 py-2">
-              <span className="font-semibold text-slate-900"> <UiText text={"Total"} /> </span>
-              <span className="text-lg font-black text-blue-700">{calculateTotal()}</span>
-            </div>
-          </div>
-
-          <button
-            onClick={() => {
-              setReadingScore(30)
-              setWritingScore(30)
-              setMathScore(600)
-            }}
-            className="interactive-lift mt-5 inline-flex items-center gap-2 rounded-xl border border-blue-200 bg-white px-4 py-2 text-sm font-semibold text-blue-700 hover:bg-blue-50"
-          >
-            <RefreshCw className="h-4 w-4" />
-            <UiText text={"Reset"} />
-          </button>
-        </div>
-      </section>
-    </div>
+        <footer>
+          {t(
+            'Practice estimate only. Adaptive scoring may vary.',
+            'Bu taxminiy natija. Adaptiv testda ball farq qilishi mumkin.',
+            'Это примерный результат. Балл адаптивного теста может отличаться.',
+          )}
+        </footer>
+      </main>
+    </>
   )
 }
-

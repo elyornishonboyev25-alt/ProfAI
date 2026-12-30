@@ -66,7 +66,13 @@ const MOCK_SECTION_ICONS: Record<MockSectionKey, typeof BookOpen> = {
   speaking: Mic,
 }
 
-type SpeakingView = { evaluation: SpeakingEvaluation; transcript?: ExaminerTurn[]; modeLabel: string }
+type SpeakingView = {
+  testId?: string
+  date?: string
+  evaluation: SpeakingEvaluation
+  transcript?: ExaminerTurn[]
+  modeLabel: string
+}
 
 const UZ_MONTHS = [
   'yanvar',
@@ -184,6 +190,8 @@ export default function Profile() {
       if (target.entry.evaluation)
         setSpeakingView({
           evaluation: target.entry.evaluation,
+          testId: target.entry.testId,
+          date: target.entry.date,
           transcript: target.entry.transcript,
           modeLabel: target.entry.modeLabel,
         })
@@ -204,7 +212,12 @@ export default function Profile() {
   const openMockSection = (detail: MockResultDetail, target: MockSectionAnalyze, entry?: WritingAnalysisEntry) => {
     if (target.type === 'writing') setWritingEntry(entry ?? target.entries[0])
     else if (target.type === 'speaking')
-      setSpeakingView({ evaluation: target.evaluation, transcript: target.transcript, modeLabel: target.label })
+      setSpeakingView({
+        date: detail.completedAt,
+        evaluation: target.evaluation,
+        transcript: target.transcript,
+        modeLabel: target.label,
+      })
     else
       navigate(target.path, {
         state: {
@@ -230,6 +243,15 @@ export default function Profile() {
   const formatTime = (time: number) =>
     new Date(time).toLocaleTimeString(dateLocale, { hour: '2-digit', minute: '2-digit' })
 
+  if (speakingView)
+    return (
+      <SpeakingResult
+        {...speakingView}
+        reviewMode
+        onRetry={() => navigate('/ielts/speaking/tests')}
+        onExit={() => setSpeakingView(null)}
+      />
+    )
   if (writingEntry) return <WritingResultModal entry={writingEntry} onClose={() => setWritingEntry(null)} />
 
   const exam = RESULT_FILTERS.find((item) => item.key === filter)?.exam ?? 'all'
@@ -556,29 +578,6 @@ export default function Profile() {
           )}
         </div>
       </div>
-      {speakingView
-        ? createPortal(
-            <div
-              className="fixed inset-0 z-[250] overflow-y-auto bg-slate-950/60 p-3 backdrop-blur-sm sm:p-6"
-              role="dialog"
-              aria-modal="true"
-              aria-label={c('Speaking review')}
-            >
-              <div className="mx-auto max-w-5xl rounded-3xl bg-gradient-to-br from-white via-ivy-50 to-white py-6 shadow-2xl">
-                <SpeakingResult
-                  evaluation={speakingView.evaluation}
-                  transcript={speakingView.transcript}
-                  modeLabel={speakingView.modeLabel}
-                  reviewMode
-                  onRetry={() => {}}
-                  onExit={() => setSpeakingView(null)}
-                />
-              </div>
-            </div>,
-            document.body,
-          )
-        : null}
-
       {archivedReport
         ? (() => {
             const mock = getFullMockById(archivedReport.mockId)

@@ -317,7 +317,7 @@ function App() {
   // the learner is already on a workspace page. Public and focused experiences
   // intentionally keep their standalone layouts.
   const isChallengeMap = /^\/sat\/hard-questions\/?$/.test(pathname) && !new URLSearchParams(location.search).get('q')
-  const hasCrystalHeader = useHasWritingReport(pathname) || isLeaderboardMode || /^\/sat\/(in-process|calculator)\/?$/.test(pathname) || /^\/sat\/results\/[^/]+\/?$/.test(pathname) || /^\/results\/[^/]+\/?$/.test(pathname) || /^\/profile\/?$/.test(pathname) || isChallengeMap || (/^\/sat\/(mocks|question-bank)\/?$/.test(pathname) && !new URLSearchParams(location.search).get('review')) || isTestLibrary || /^\/dashboard\/?$/.test(pathname) || (pathname === '/' && Boolean(user))
+  const hasCrystalHeader = useHasWritingReport(pathname) || /^\/academic-skills\/?$/.test(pathname) || isLeaderboardMode || /^\/sat\/(in-process|calculator)\/?$/.test(pathname) || /^\/sat\/results\/[^/]+\/?$/.test(pathname) || /^\/results\/[^/]+\/?$/.test(pathname) || /^\/profile\/?$/.test(pathname) || isChallengeMap || (/^\/sat\/(mocks|question-bank)\/?$/.test(pathname) && !new URLSearchParams(location.search).get('review')) || isTestLibrary || /^\/dashboard\/?$/.test(pathname) || (pathname === '/' && Boolean(user))
   const showSidebar =
     !hasCrystalHeader &&
     !isPublicStandalone &&

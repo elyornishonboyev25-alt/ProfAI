@@ -1,0 +1,311 @@
+@font-face {
+  font-family: WelcomeInter;
+  src: url('../components/dashboard/crystal/inter-latin-wght-normal.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+.welcome-bonus {
+  --art: url('./welcome-art.webp');
+  background: white;
+  min-height: 100dvh;
+  width: 100%;
+  color: #050505;
+  font:
+    750 min(1.302083vw, 20px)/1.12 WelcomeInter,
+    Arial,
+    sans-serif;
+  & header,
+  & main {
+    max-width: 76.8em;
+    margin: auto;
+  }
+  & header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.35em 1.85em 0.52em;
+    position: relative;
+  }
+  & header:after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 2.4%;
+    right: 2.4%;
+    height: 1px;
+    background: #9bb1ee;
+  }
+  & header a {
+    width: 9.4em;
+    height: 3.35em;
+    background: var(--art) -1.66em -0.34em /76.8em 51.2em no-repeat;
+  }
+  & main {
+    display: grid;
+    grid-template-columns: 39em 1fr;
+    align-items: start;
+    padding-block: 1.35em 2em;
+  }
+  & .bonus-wheel,
+  & .bonus-pin,
+  & .bonus-gift,
+  & .bonus-hub {
+    display: block;
+    background-image: var(--art);
+    background-size: 76.8em 51.2em;
+    background-repeat: no-repeat;
+    flex: none;
+  }
+  & .bonus-wheel {
+    position: relative;
+    width: 38.6em;
+    height: 43.6em;
+    background-position: 0 -5.6em;
+  }
+  & .bonus-face,
+  & .bonus-pin,
+  & .bonus-hub {
+    position: absolute;
+  }
+  & .bonus-face {
+    left: 4.23em;
+    top: 5.02em;
+    width: 31.36em;
+    height: 31.36em;
+    border-radius: 50%;
+    overflow: hidden;
+    background:
+      radial-gradient(ellipse at 42% 32%, #ffffff2b, transparent 54%),
+      repeating-conic-gradient(
+        #0039f8 0deg,
+        #0052ff 26deg,
+        #002dec 59.6deg,
+        #acdfff 60deg,
+        #dbf4ff 91deg,
+        #bbebff 119.6deg,
+        #fbfbfd 120deg,
+        white 179.6deg,
+        #0041ff 180deg
+      );
+    box-shadow:
+      inset 0 0.3em 0.65em #12284a63,
+      inset 0 -0.17em 0.35em #00369b42,
+      0 0 0 0.08em #65768d;
+  }
+  & .bonus-face span {
+    font-size: 4.02em;
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    font-weight: 900;
+    letter-spacing: -0.075em;
+    color: black;
+  }
+  & .bonus-face span:nth-child(3n + 1) {
+    color: white;
+  }
+  & .bonus-face b {
+    scale: 0.93 1;
+    font: inherit;
+  }
+  & .bonus-hub {
+    width: 8.3em;
+    height: 8.3em;
+    left: 15.85em;
+    top: 16.55em;
+    background-position: -15.85em -22.15em;
+    border-radius: 50%;
+    box-shadow: 0.08em 0.29em 0.42em #0a152b61;
+  }
+  & .bonus-pin {
+    width: 5.4em;
+    height: 5em;
+    left: 17.3em;
+    top: 2.04em;
+    background-position: -17.3em -7.64em;
+    clip-path: polygon(0 0, 100% 0, 100% 22%, 56% 97%, 50% 99%, 44% 97%, 0 22%);
+    filter: drop-shadow(0 0.2em 0.22em #132b5355);
+  }
+  /* The 50% sector starts 30 degrees counterclockwise from the fixed pointer. */
+  & [data-turn='finished'] .bonus-face {
+    transform: rotate(30deg);
+  }
+  & [data-turn='finished'] b {
+    transform: rotate(-30deg);
+  }
+  & [data-turn='moving'] :is(.bonus-face, b) {
+    animation: bonus-turn var(--duration) cubic-bezier(0.16, 0.67, 0.15, 1) both;
+  }
+  & [data-turn='moving'] b {
+    animation-name: bonus-upright;
+  }
+  & .bonus-copy {
+    width: 35.8em;
+    display: flex;
+    align-items: center;
+    text-align: center;
+    flex-direction: column;
+  }
+  & .bonus-gift {
+    width: 25.4em;
+    height: 16.45em;
+    background-position: -42.2em -5.55em;
+    margin-right: 3.4em;
+  }
+  & .bonus-copy :is(h1, p, button, a, strong) {
+    font-family: inherit;
+    line-height: 1.04;
+    letter-spacing: -0.052em;
+  }
+  & .bonus-copy h1 {
+    font-weight: 900;
+    color: black;
+    margin: 0;
+    font-size: 4.52em;
+    line-height: 1.01;
+    transform: scaleX(0.92);
+    letter-spacing: -0.055em;
+    text-wrap: balance;
+  }
+  & .bonus-copy p {
+    margin: 0.68em 0 1.34em;
+    font-weight: 760;
+    color: #334773;
+    font-size: 1.5em;
+    line-height: 1.22;
+    letter-spacing: -0.035em;
+  }
+  & .bonus-copy strong {
+    display: block;
+    color: #003bee;
+    font-weight: 900;
+    font-size: 3.2em;
+    margin: 0.2em 0 0.36em;
+  }
+  & .bonus-copy :is(button, a) {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4em;
+    width: 93%;
+    overflow-wrap: anywhere;
+    font-weight: 860;
+    text-decoration: none;
+    padding: 0.2em;
+    cursor: pointer;
+  }
+  & .bonus-primary {
+    font-size: 3.12em;
+    min-height: 1.66em;
+    background: linear-gradient(#075bff, #0031da);
+    color: white;
+    border: 1px solid #0040ff;
+    border-radius: 0.51em;
+    box-shadow:
+      inset 0 2px 3px #ffffff66,
+      0 0.07em #00228e,
+      0 0.1em 0.15em #0d1e4f42;
+  }
+  & .bonus-primary svg {
+    width: 1em;
+    height: 1em;
+    stroke-width: 2.7;
+  }
+  & .bonus-primary:disabled {
+    cursor: wait;
+  }
+  & .bonus-free {
+    margin-top: 0.62em;
+    color: #060606;
+    font-size: 2.17em;
+    min-height: 2.05em;
+    border-radius: 0.68em;
+    background: linear-gradient(white, #d1d8e4);
+    border: 1.5px solid #a4b1c8;
+    box-shadow: 0 0.05em 0.1em #10224c33;
+  }
+  & .bonus-copy :is(a, button:enabled):hover {
+    filter: brightness(0.96);
+  }
+  & :is(a, button):focus-visible {
+    outline: 3px solid #0642f3;
+    outline-offset: 5px;
+  }
+  & .bonus-copy [role='alert'] {
+    color: #a81e28;
+    font-size: 1.1em;
+    margin: 0.9em 0 0;
+  }
+  & [data-turn='finished'] + section .bonus-gift {
+    font-size: 0.76em;
+  }
+  & [data-turn='finished'] + section .bonus-primary {
+    font-size: 2.15em;
+    min-height: 2.25em;
+  }
+  @media (max-width: 760px) {
+    font-size: min(2.46vw, 14px);
+    & main {
+      display: flex;
+      align-items: center;
+      flex-direction: column;
+      padding: 0.15em 0 3em;
+    }
+    & header {
+      padding: 1em 1.5em;
+    }
+    & header a {
+      font-size: 1.32em;
+    }
+    & .bonus-wheel {
+      font-size: 0.81em;
+    }
+    & .bonus-copy {
+      width: 95%;
+      position: relative;
+    }
+    & .bonus-gift {
+      font-size: 0.37em;
+      margin: 0 auto 0.7em;
+    }
+    & [data-turn='finished'] + section .bonus-gift {
+      display: none;
+    }
+    & .bonus-copy h1 {
+      font-size: 3.55em;
+    }
+    & .bonus-copy p {
+      font-size: 1.65em;
+      margin: 0.7em auto 1em;
+    }
+    & .bonus-copy :is(button, a) {
+      min-height: 48px;
+      padding: 0.42em;
+    }
+    & .bonus-free {
+      font-size: 1.95em;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    & [data-turn='moving'] :is(.bonus-face, b) {
+      animation: none;
+    }
+  }
+}
+@keyframes bonus-turn {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(1830deg);
+  }
+}
+@keyframes bonus-upright {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(-1830deg);
+  }
+}

@@ -70,6 +70,7 @@
     display: block;
     flex: none;
     background: url('../components/sat/bank.webp') 0 center/300% auto no-repeat;
+    filter: drop-shadow(0 1px 0 #25355830) drop-shadow(0 2px 1.5px #17294724);
     aspect-ratio: 1.34;
     width: 38%;
   }

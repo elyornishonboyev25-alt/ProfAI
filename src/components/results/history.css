@@ -4,8 +4,10 @@
     flex: none;
     aspect-ratio: 1;
     background-image: url(./results.webp);
-    background-size: 320% 320%;
-    mask-image: radial-gradient(closest-side, #000 94%, transparent 100%);
+    background-size: 300% 300%;
+    --edge: transparent 2%, #000 10% 90%, transparent 98%;
+    mask-image: linear-gradient(to right, var(--edge)), linear-gradient(var(--edge));
+    mask-composite: intersect;
     filter: contrast(1.06);
     width: 3.7em;
   }

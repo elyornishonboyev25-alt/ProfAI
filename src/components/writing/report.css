@@ -60,6 +60,7 @@
     border: 0;
     border-radius: 0;
     background: url(./pen.webp) center/contain no-repeat;
+    filter: drop-shadow(0 1px 0 #25355830) drop-shadow(0 2px 1.5px #17294724);
   }
   & .ink-intro:before {
     width: 19%;
@@ -113,6 +114,7 @@
   & .ink-paper:before,
   & .wr-score:before {
     background: url(../sat/report.webp) 0 100%/200% 200% no-repeat;
+    filter: drop-shadow(0 1px 0 #25355830) drop-shadow(0 2px 1.5px #17294724);
   }
   & .ink-paper p {
     background: #edf1ff;

@@ -60,6 +60,7 @@
     grid-row: 1/4;
     aspect-ratio: 1.22;
     background: url(./folder.webp) center/contain no-repeat;
+    filter: drop-shadow(0 1px 0 #25355830) drop-shadow(0 2px 1.5px #17294724);
   }
   & .saved-title {
     justify-content: space-between;
@@ -143,6 +144,7 @@
     width: 89%;
     aspect-ratio: 1.07;
     background: url(./report.webp) 0 0/200% 200% no-repeat;
+    filter: drop-shadow(0 1px 0 #25355830) drop-shadow(0 2px 1.5px #17294724);
   }
   & .saved-reading:before {
     background-position: 0 100%;

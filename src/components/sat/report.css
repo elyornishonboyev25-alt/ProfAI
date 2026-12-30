@@ -65,6 +65,7 @@
     aspect-ratio: 1;
     flex: none;
     background: url(./report.webp) 0 0/200% 200% no-repeat;
+    filter: drop-shadow(0 1px 0 #25355830) drop-shadow(0 2px 1.5px #17294724);
   }
   & .sc-heading .sc-art {
     width: 13%;
@@ -197,6 +198,7 @@
     width: 87%;
     aspect-ratio: 1;
     background: url('../results/attempt.webp') 100% 0/300% 200%;
+    filter: drop-shadow(0 1px 0 #25355830) drop-shadow(0 2px 1.5px #17294724);
   }
   & .sc-facts .sc-clock {
     background-position: 100% 100%;

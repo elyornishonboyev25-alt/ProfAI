@@ -4,6 +4,7 @@
     width: 4em;
     aspect-ratio: 1;
     background: url('./stickers.webp') 0 0 / 200% 200%;
+    filter: drop-shadow(0 1px 0 #25355830) drop-shadow(0 2px 1.5px #17294724);
     flex: none;
   }
   & h1 .sat-sticker {

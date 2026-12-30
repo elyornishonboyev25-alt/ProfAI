@@ -1,3 +1,4 @@
+import { performanceShare } from './testReward.js'
 import type { Prisma, PrismaClient } from '@prisma/client'
 import { resolveLevelFromXp } from '../config/levelConfig.js'
 
@@ -14,9 +15,9 @@ export const XP_REWARD_POLICY = {
   VOCAB_MATCHING: { fixed: 20, dailyCap: 120 },
   VOCAB_QUIZ: { base: 10, performancePool: 20, dailyCap: 120 },
   VOCAB_TYPING: { base: 10, performancePool: 25, dailyCap: 120 },
-  WRITING: { base: 20, performancePool: 60, dailyCap: 240 },
-  SPEAKING: { base: 15, performancePool: 45, durationPool: 10, dailyCap: 210 },
-  SAT_PRACTICE: { quadraticCap: 100, dailyCap: 300 },
+  WRITING: { base: 0, performancePool: 80, dailyCap: 240 },
+  SPEAKING: { base: 0, performancePool: 70, durationPool: 0, dailyCap: 210 },
+  SAT_PRACTICE: { performanceCap: 100, dailyCap: 300 },
 } as const
 
 export type XpRewardSource = keyof typeof XP_REWARD_POLICY
@@ -47,21 +48,11 @@ export function calculateActivityXp(input: XpRewardInput) {
   if (input.source.startsWith('VOCAB_') && clamp(input.accuracy ?? 0, 0, 100) < 80) return 0
   if ('fixed' in policy) return policy.fixed
   if ('perFiveMinutes' in policy) return policy.perFiveMinutes
-  if ('quadraticCap' in policy) {
-    const ratio = clamp(input.accuracy ?? 0, 0, 100) / 100
-    return Math.round(policy.quadraticCap * ratio * ratio)
+  if ('performanceCap' in policy) {
+    return Math.round(policy.performanceCap * performanceShare((input.accuracy ?? 0) / 100))
   }
-
-  if (input.source === 'SPEAKING') {
-    const speakingPolicy = XP_REWARD_POLICY.SPEAKING
-    const performance = Math.round((clamp(input.band ?? 0, 0, 9) / 9) * speakingPolicy.performancePool)
-    const duration = Math.min(speakingPolicy.durationPool, Math.floor(Math.max(0, input.durationSec ?? 0) / 120) * 2)
-    return speakingPolicy.base + performance + duration
-  }
-
-  if (input.source === 'WRITING') {
-    const writingPolicy = XP_REWARD_POLICY.WRITING
-    return writingPolicy.base + Math.round((clamp(input.band ?? 0, 0, 9) / 9) * writingPolicy.performancePool)
+  if (input.source === 'WRITING' || input.source === 'SPEAKING') {
+    return Math.round(XP_REWARD_POLICY[input.source].performancePool * performanceShare((input.band ?? 0) / 9))
   }
 
   return policy.base + Math.round((clamp(input.accuracy ?? 0, 0, 100) / 100) * policy.performancePool)

@@ -1,3 +1,4 @@
+import { performanceShare, LINEAR_SHARE } from './testReward.js'
 import { Difficulty } from '@prisma/client'
 import { resolveLevelFromXp } from '../config/levelConfig.js'
 import { isSameUtcDay, startOfUtcDay } from '../utils/date.js'
@@ -15,24 +16,7 @@ type StreakOutput = {
   lastActiveDate: Date
 }
 
-/**
- * Transparent, predictable XP rewards by difficulty.
- *
- * These are the base caps before streak/perfect bonuses. Accuracy scales the
- * base quadratically — so 50% gives 25%, 70% gives 49%, etc. That curve is
- * what makes high scores feel rewarding: the gap between a 70% and a 100%
- * is much bigger than between 30% and 60%, which is the gamification hook.
- *
- * Examples (Hard test, cap=100, before streak/perfect bonuses):
- *   100% accuracy  -> 100 XP (perfect)
- *    90% accuracy  ->  81 XP
- *    80% accuracy  ->  64 XP
- *    70% accuracy  ->  49 XP
- *    50% accuracy  ->  25 XP
- *    30% accuracy  ->   9 XP
- *     0% accuracy  ->   0 XP
- *
- */
+// Base rewards before the streak and perfect-score bonuses.
 export const MAX_XP_BY_DIFFICULTY: Record<Difficulty, number> = {
   EASY: 40,
   MEDIUM: 70,
@@ -49,10 +33,11 @@ const PERFECT_BONUS = 0.1
 export const TEST_XP_POLICY = {
   difficultyCaps: MAX_XP_BY_DIFFICULTY,
   accuracyExponent: 2,
+  linearShare: LINEAR_SHARE,
   streakBonusPerDay: STREAK_BONUS_PER_DAY,
   maximumStreakBonus: STREAK_BONUS_MAX,
   perfectScoreBonus: PERFECT_BONUS,
-  formula: 'round(cap × (accuracy / 100)^2 × (1 + streakBonus + perfectBonus))',
+  formula: 'round(cap × (0.4 × (accuracy / 100) + 0.6 × (accuracy / 100)^2) × (1 + streakBonus + perfectBonus))',
 } as const
 
 export function computeStreak(input: StreakInput): StreakOutput {
@@ -87,22 +72,6 @@ export function computeStreak(input: StreakInput): StreakOutput {
   }
 }
 
-/**
- * The one and only XP formula. Predictable enough that players can mentally
- * estimate their reward before they hit submit.
- *
- *   xp = MAX(difficulty) × (score%)²   ×   (1 + streak_bonus)   ×   (perfect_bonus_if_100%)
- *
- * @param input.difficulty            Test difficulty tier (drives the cap).
- * @param input.performancePercent    The submission score, 0–100. For tests this
- *                                    is the accuracy (correct/total). Time and
- *                                    other side metrics intentionally do NOT
- *                                    enter the formula — they showed up in the
- *                                    old multi-multiplier model and made the
- *                                    reward unpredictable.
- * @param input.streak                Current daily streak (days). Small bonus.
- * @param input.baseXpOverride        Optional explicit cap (e.g. a curated test).
- */
 export function calculateXp(input: {
   baseXp?: number
   baseXpOverride?: number | null
@@ -120,11 +89,11 @@ export function calculateXp(input: {
   )
 
   const scoreRatio = Math.max(0, Math.min(100, input.performancePercent)) / 100
-  const performanceFactor = scoreRatio * scoreRatio // quadratic curve
+  const performanceFactor = performanceShare(scoreRatio)
 
   const streakDays = Math.max(0, Math.floor(input.streak ?? 0))
   const streakBonus = Math.min(STREAK_BONUS_MAX, streakDays * STREAK_BONUS_PER_DAY)
-  const perfectBonus = scoreRatio >= 0.999 ? PERFECT_BONUS : 0
+  const perfectBonus = scoreRatio === 1 ? PERFECT_BONUS : 0
 
   const xp = cap * performanceFactor * (1 + streakBonus + perfectBonus)
   return Math.max(0, Math.round(xp))

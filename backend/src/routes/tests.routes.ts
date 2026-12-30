@@ -334,11 +334,7 @@ router.post(
     }
 
     const computedAccuracy = (payload.correctAnswers / safeTotalQuestions) * 100
-    const percentage = clamp(
-      typeof payload.accuracy === 'number' ? payload.accuracy : computedAccuracy,
-      0,
-      100,
-    )
+    const percentage = clamp(computedAccuracy, 0, 100)
     const finalScore = clamp(
       typeof payload.finalScore === 'number' ? payload.finalScore : percentage,
       0,
@@ -464,7 +460,7 @@ router.post(
       }
 
       const xpEarned = calculateXp({
-        baseXp: test.xpReward ?? 110,
+        baseXp: (test.xpReward ?? 110) * Math.min(1, safeTotalQuestions / 40),
         difficulty: test.difficulty,
         performancePercent: percentage,
         timeBonus,
@@ -616,11 +612,7 @@ router.post(
     }
 
     const computedAccuracy = (payload.correctAnswers / safeTotalQuestions) * 100
-    const percentage = clamp(
-      typeof payload.accuracy === 'number' ? payload.accuracy : computedAccuracy,
-      0,
-      100,
-    )
+    const percentage = clamp(computedAccuracy, 0, 100)
     const finalScore = clamp(
       typeof payload.finalScore === 'number' ? payload.finalScore : percentage,
       0,
@@ -745,7 +737,7 @@ router.post(
       }
 
       const xpEarned = calculateXp({
-        baseXp: test.xpReward ?? 105,
+        baseXp: (test.xpReward ?? 105) * Math.min(1, safeTotalQuestions / 40),
         difficulty: test.difficulty,
         performancePercent: percentage,
         timeBonus,

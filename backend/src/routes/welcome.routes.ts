@@ -48,8 +48,8 @@ router.post(
     date.setUTCMonth(date.getUTCMonth() + months)
     const data = {
       targetExam: goal.exam,
-      targetIeltsScore: goal.exam === 'SAT' ? null : goal.ielts,
-      targetSatScore: goal.exam === 'IELTS' ? null : goal.sat,
+      ...(goal.exam !== 'SAT' && { targetIeltsScore: goal.ielts }),
+      ...(goal.exam !== 'IELTS' && { targetSatScore: goal.sat }),
       examDate: months ? date.toISOString().slice(0, 10) : null,
       onboardingCompletedAt: new Date(),
     }

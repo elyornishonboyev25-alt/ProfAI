@@ -75,8 +75,6 @@ const Vocabulary = lazy(() => import('@/pages/Vocabulary'))
 const VocabularyActivity = lazy(() => import('@/pages/VocabularyActivity'))
 const ArticlesVocabulary = lazy(() => import('@/pages/ArticlesVocabulary'))
 const MyWordsVocabulary = lazy(() => import('@/pages/MyWordsVocabulary'))
-const WritingLab = lazy(() => import('@/pages/WritingLab'))
-const SpeakingLab = lazy(() => import('@/pages/SpeakingLab'))
 const SpeakerProfile = lazy(() => import('@/pages/SpeakerProfile'))
 const PublicProfile = lazy(() => import('@/pages/PublicProfile'))
 const Community = lazy(() => import('@/pages/Community'))
@@ -251,8 +249,6 @@ function App() {
     pathname.startsWith('/u/') ||
     pathname.startsWith('/sat') ||
     pathname.startsWith('/ielts') ||
-    pathname === '/writing-lab' ||
-    pathname === '/speaking-lab' ||
     pathname === '/shadowing-lab' ||
     pathname === '/podcast' ||
     (pathname === '/onboarding' || pathname === '/focus') ||
@@ -309,7 +305,7 @@ function App() {
   // intentionally keep their standalone layouts.
   const isChallengeMap = /^\/sat\/hard-questions\/?$/.test(pathname) && !new URLSearchParams(location.search).get('q')
   const hasCrystalHeader = useHasWritingReport(pathname) || /^\/academic-skills\/?$/.test(pathname) || isLeaderboardMode || /^\/sat\/(in-process|calculator)\/?$/.test(pathname) || /^\/sat\/results\/[^/]+\/?$/.test(pathname) || /^\/results\/[^/]+\/?$/.test(pathname) || /^\/profile\/?$/.test(pathname) || isChallengeMap || (/^\/sat\/(mocks|question-bank)\/?$/.test(pathname) && !new URLSearchParams(location.search).get('review')) || isTestLibrary || /^\/dashboard\/?$/.test(pathname) || (pathname === '/' && Boolean(user))
-  const practicePage = /^\/(vocabulary|podcast|articles|shadowing-lab|writing-lab|speaking-lab|ai-tutor|sat|ielts)(\/|$)/.test(pathname)
+  const practicePage = /^\/(vocabulary|podcast|articles|shadowing-lab|ai-tutor|sat|ielts)(\/|$)/.test(pathname)
   const showStudyHeader =
     !isExamModeActive && !isTestMode && !isWelcome &&
     !hasCrystalHeader &&
@@ -587,8 +583,6 @@ function App() {
                         path="/vocabulary/my-words/:wordsContext/:activity"
                         element={<AnimatedRoute><VocabularyActivity /></AnimatedRoute>}
                       />
-                      <Route path="/writing-lab" element={<AnimatedRoute><WritingLab /></AnimatedRoute>} />
-                      <Route path="/speaking-lab" element={<AnimatedRoute><SpeakingLab /></AnimatedRoute>} />
                       <Route
                         path="/speaking-community"
                         element={

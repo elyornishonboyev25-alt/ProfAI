@@ -4,8 +4,6 @@ import {
   ArrowRight,
   Layers,
   ClipboardCheck,
-  FilePenLine,
-  MessageCircle,
   CircleCheck,
   Database,
   ChartColumnIncreasing,
@@ -77,8 +75,6 @@ export function StudyMenu({ explore, close }: { explore: boolean; close: () => v
           items: [
             [library, '/ielts/tests', Layers],
             [mocks, '/ielts/tests#mocks', ClipboardCheck],
-            [t('Writing Lab', 'Yozish mashqlari', 'Практика письма'), '/writing-lab', FilePenLine],
-            [t('Speaking Lab', 'Nutq mashqlari', 'Устная практика'), '/speaking-lab', MessageCircle],
             [progress, '/ielts/tests#in-process', CircleCheck],
           ],
         },

@@ -1,3 +1,5 @@
+import { fetchAccount } from '@/lib/profileApi'
+import { resolveScoreGoals } from '@/utils/scoreGoals'
 import CrystalHeader from '@/components/dashboard/crystal/CrystalHeader'
 import { ArrowRight, ArrowUpRight, Plus, BookOpen } from 'lucide-react'
 
@@ -90,6 +92,11 @@ export default function Dashboard() {
 
   const dashboardCacheKey = user?.id ?? 'guest'
   const cachedOverview = dashboardOverviewCache.get(dashboardCacheKey) ?? null
+  const account = useAsyncData(async () => {
+    if (!user) return null
+    return { owner: user.id, profile: (await fetchAccount()).profile }
+  }, [user?.id])
+  const accountProfile = account.data && account.data.owner === user?.id ? account.data.profile : null
   const { data, error, refetch } = useAsyncData<DashboardOverview>(async () => {
     const freshOverview = await apiClient.get<DashboardOverview>('/dashboard/overview', { auth: Boolean(user) })
     dashboardOverviewCache.set(dashboardCacheKey, freshOverview)
@@ -104,14 +111,15 @@ export default function Dashboard() {
     window.addEventListener('focus', refresh)
     window.addEventListener('online', refresh)
     window.addEventListener('smarttest:attempt-submitted', refresh)
-    window.addEventListener('smarttest:profile-updated', refresh)
+    const refreshGoals = () => { refresh(); void account.refetch() }
+    window.addEventListener('smarttest:profile-updated', refreshGoals)
     return () => {
       window.removeEventListener('focus', refresh)
       window.removeEventListener('online', refresh)
       window.removeEventListener('smarttest:attempt-submitted', refresh)
-      window.removeEventListener('smarttest:profile-updated', refresh)
+      window.removeEventListener('smarttest:profile-updated', refreshGoals)
     }
-  }, [refetch])
+  }, [refetch, account.refetch])
   const localMetrics = useMemo(
     () => (user && metrics ? metrics.getDashboardLearningMetrics(user.id) : null),
     [overview, user, accountRevision, metrics],
@@ -124,15 +132,16 @@ export default function Dashboard() {
   const ieltsCurrent = bestAvailableScore(
     measuredScores.ielts,
     overview.targets?.currentIeltsScore,
+    accountProfile?.currentIeltsScore,
     profile?.currentIeltsScore,
   )
   const satCurrent = bestAvailableScore(
     measuredScores.sat,
     overview.targets?.currentSatScore,
+    accountProfile?.currentSatScore,
     profile?.currentSatScore,
   )
-  const ieltsTarget = overview.targets?.targetIeltsScore ?? profile?.targetIeltsScore
-  const satTarget = overview.targets?.targetSatScore ?? profile?.targetSatScore
+  const { ieltsTarget, satTarget } = resolveScoreGoals(accountProfile, overview.targets, profile)
   const t = useBillingText()
   const practiceRef = useRef<HTMLButtonElement>(null)
   const sessions = useSpeakingStore((s) => s.sessions)
@@ -271,11 +280,18 @@ export default function Dashboard() {
               <Link key={exam} to="/account">
                 {exam}
                 <div>
-                  <strong>{current ? current.toFixed(exam === 'IELTS' ? 1 : 0) : '—'}</strong> /{' '}
-                  {target ? target.toFixed(exam === 'IELTS' ? 1 : 0) : '—'}
+                  {current ? (
+                    <strong>{current.toFixed(exam === 'IELTS' ? 1 : 0)}</strong>
+                  ) : null}
+                  {target ? (
+                    current ? ' / ' + target.toFixed(exam === 'IELTS' ? 1 : 0) : (
+                      <strong>{target.toFixed(exam === 'IELTS' ? 1 : 0)}</strong>
+                    )
+                  ) : null}
                   <Trend results={results} exam={exam} />
                 </div>
-                {!target && <small>{t('Set goal', 'Maqsad qo‘yish', 'Указать цель')} ↗</small>}
+                {target && !current ? <small>{t('Target score', 'Maqsad balli', 'Целевой балл')}</small> : null}
+                {!target && !account.loading && <small>{t('Set goal', 'Maqsad qo‘yish', 'Указать цель')} ↗</small>}
               </Link>
             ))}
           </div>

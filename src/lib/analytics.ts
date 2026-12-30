@@ -375,7 +375,7 @@ export function routeArea(pathname: string) {
   if (pathname === '/diagnostic') return 'diagnostic'
   if (pathname === '/dashboard') return 'journey_home'
   if (/^\/(test-preparation|ielts|sat|mock|tests|test|results)/.test(pathname)) return 'test_preparation'
-  if (/^\/(academic-skills|vocabulary|articles|podcast|shadowing-lab|writing-lab|speaking-lab)/.test(pathname)) return 'academic_skills'
+  if (/^\/(academic-skills|vocabulary|articles|podcast|shadowing-lab)/.test(pathname)) return 'academic_skills'
   if (pathname.startsWith('/admission/universities')) return 'universities'
   if (pathname.startsWith('/admission')) return 'applications'
   if (pathname.startsWith('/ai-tutor')) return 'ai_coach'
@@ -416,7 +416,7 @@ export function captureAppSession() {
 
 export function setSessionReplayForPath(pathname: string) {
   if (!posthogClient || getAnalyticsConsent() !== 'granted') return
-  const sensitive = /^\/(login|register|onboarding|diagnostic|account|profile|writing-lab|ai-tutor)(?:\/|$)/.test(pathname)
+  const sensitive = /^\/(login|register|onboarding|diagnostic|account|profile|ai-tutor)(?:\/|$)/.test(pathname)
   if (sensitive) posthogClient.stopSessionRecording()
   else posthogClient.startSessionRecording()
 }

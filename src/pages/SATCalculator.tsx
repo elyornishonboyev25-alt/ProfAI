@@ -1,3 +1,4 @@
+import { useScoreMotion } from '@/hooks/useScoreMotion'
 import { useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowLeft, RotateCcw } from 'lucide-react'
@@ -7,6 +8,7 @@ import { estimateSectionScore } from '@/features/sat/scoreRanges'
 import '@/components/sat/calculator.css'
 
 export default function SATCalculator() {
+  const motionRoot = useScoreMotion()
   const t = useBillingText()
   const first = useRef<HTMLInputElement>(null)
   const [answers, setAnswers] = useState({ rw: '45', math: '38' })
@@ -23,7 +25,7 @@ export default function SATCalculator() {
       <div className="ivyCrystal calc-nav">
         <CrystalHeader library />
       </div>
-      <main className="digital-calc">
+      <main ref={motionRoot} className="digital-calc">
         <Link to="/sat" className="calc-back">
           <ArrowLeft />
           {t('Back to SAT Prep', 'SAT tayyorgarligiga qaytish', 'К подготовке SAT')}
@@ -61,6 +63,14 @@ export default function SATCalculator() {
                         placeholder="—"
                         aria-invalid={invalid}
                         aria-describedby={key + '-limit'}
+                        onKeyDown={(event) => {
+                          if (event.key !== 'ArrowUp' && event.key !== 'ArrowDown') return
+                          event.preventDefault()
+                          const value = Number(answers[key])
+                          if (!Number.isInteger(value)) return
+                          const next = Math.max(0, Math.min(max, value + (event.key === 'ArrowUp' ? 1 : -1)))
+                          setAnswers({ ...answers, [key]: String(next) })
+                        }}
                         onFocus={(e) => e.currentTarget.select()}
                         onChange={(event) => setAnswers({ ...answers, [key]: event.target.value.trim() })}
                       />

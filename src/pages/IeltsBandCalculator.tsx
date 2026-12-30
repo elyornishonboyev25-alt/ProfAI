@@ -1,3 +1,4 @@
+import { useScoreMotion } from '@/hooks/useScoreMotion'
 import { useAuthStore } from '@/store/authStore'
 import CrystalHeader from '@/components/dashboard/crystal/CrystalHeader'
 import '@/components/sat/calculator.css'
@@ -25,6 +26,7 @@ export const overallBand = (scores: number[]) =>
 const skills = ['Listening', 'Reading', 'Writing', 'Speaking']
 const example = [8, 7.5, 7, 7.5]
 function OverallCalculator() {
+  const motionRoot = useScoreMotion()
   const guest = useAuthStore((state) => !state.user)
   const [scores, setScores] = useState(example)
   const [raw, setRaw] = useState(23)
@@ -38,7 +40,7 @@ function OverallCalculator() {
       <div className="ivyCrystal calc-nav">
         <CrystalHeader library name={guest ? 'Guest' : undefined} />
       </div>
-      <main className="digital-calc bands">
+      <main ref={motionRoot} className="digital-calc bands">
         <Link to="/ielts" className="calc-back">
           <ArrowLeft />
           Back to IELTS Prep
@@ -158,6 +160,7 @@ const guides = {
   general: makeGuide('general'),
 }
 function SectionCalculator({ reading = false }: { reading?: boolean }) {
+  const motionRoot = useScoreMotion()
   const [readingMode, setReadingMode] = useState<'academic' | 'general'>('academic')
   const mode = reading ? readingMode : 'listening'
   const guide = guides[mode]
@@ -177,7 +180,7 @@ function SectionCalculator({ reading = false }: { reading?: boolean }) {
       <div className="ivyCrystal calc-nav">
         <CrystalHeader library name={guest ? 'Guest' : undefined} />
       </div>
-      <main className={'digital-calc bands listening-band' + (reading ? ' reading-band' : '')}>
+      <main ref={motionRoot} className={'digital-calc bands listening-band' + (reading ? ' reading-band' : '')}>
         <Link to="/ielts" className="calc-back">
           <ArrowLeft />
           Back to IELTS Prep

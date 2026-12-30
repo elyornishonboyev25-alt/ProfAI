@@ -21,7 +21,7 @@ export function learningCategory(path: string): string | null {
   if (path === '/podcast') return 'podcast'
   if (path.startsWith('/ai-tutor')) return 'ai'
   if (/speaking|community/.test(path)) return 'speaking'
-  if (/^\/(ielts|sat|test|tests|mock|writing-lab)/.test(path)) return 'tests'
+  if (/^\/(ielts|sat|test|tests|mock)/.test(path)) return 'tests'
   if (path.startsWith('/vocabulary')) return 'vocabulary'
   if (path.startsWith('/shadowing')) return 'shadowing'
   return null

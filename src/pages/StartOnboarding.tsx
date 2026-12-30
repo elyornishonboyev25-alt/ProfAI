@@ -169,7 +169,7 @@ export default function StartOnboarding() {
     navigate('/welcome', { replace: true })
   }
   const finish = async (payload: EmailAuthSession, method = 'email_code') => {
-    if (payload.isNewUser === false) {
+    if (payload.isNewUser === false && (!goal.exam || !goal.timeframe)) {
       clearWelcomeDraft()
       await finishAccountAccess(
         payload,
@@ -189,7 +189,11 @@ export default function StartOnboarding() {
     } catch {
       // Storage can be unavailable in private browsing.
     }
-    await finishAccountAccess(payload, '/welcome', method)
+    const destination = payload.isNewUser === false ? accountReturnPath(location.state?.from) : '/welcome'
+    await finishAccountAccess(payload, destination, method, async () => {
+      await apiClient.post('/billing/welcome/goals', goal)
+      clearWelcomeDraft()
+    })
   }
   const google = async (idToken: string) => {
     const payload = await apiClient.post<EmailAuthSession>(

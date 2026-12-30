@@ -41,7 +41,7 @@ ROUTES=['/','/about','/academic-skills','/leaderboard','/mock/ielts','/mock/ielt
         '/ielts','/ielts/listening/tests','/ielts/reading/tests','/ielts/writing/tests','/ielts/speaking/tests',
         '/ielts/listening','/ielts/reading','/ielts/writing','/ielts/speaking',
         '/vocabulary/ielts','/vocabulary/sat','/vocabulary/articles','/vocabulary/my-words',
-        '/writing-lab','/speaking-lab','/speaking-community','/articles','/shadowing-lab','/podcast',
+        '/speaking-community','/articles','/shadowing-lab','/podcast',
         '/admission/lessons','/admission/matches','/admission/universities','/admission/shortlist',
         '/test/reading/reading-roadmap-full-2','/test/listening/ielts-listening-1',
         '/learning-center/join/visual-qa','/owner','/does-not-exist']

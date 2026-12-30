@@ -55,7 +55,7 @@ export function independentVoiceContext<T extends AssistantContext>(context: T) 
 
 const routes = [
   '/dashboard', '/ielts', '/ielts/reading/tests', '/ielts/listening/tests', '/ielts/writing/tests', '/ielts/speaking/tests',
-  '/sat', '/sat/calculator', '/vocabulary', '/articles', '/speaking-lab', '/shadowing-lab', '/writing-lab', '/podcast',
+  '/sat', '/sat/calculator', '/vocabulary', '/articles', '/shadowing-lab', '/podcast',
   '/admission', '/mock/ielts', '/mock/sat', '/leaderboard', '/analyze-mistakes', '/premium', '/account',
   '/test-preparation', '/academic-skills', '/admission/universities', '/ai-tutor',
 ] as const

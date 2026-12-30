@@ -59,8 +59,6 @@ export const PRODUCT_NAVIGATION: ProductNavigationItem[] = [
       '/articles',
       '/podcast',
       '/shadowing-lab',
-      '/writing-lab',
-      '/speaking-lab',
     ].some((prefix) => matchesPrefix(pathname, prefix)),
   },
   {

@@ -481,8 +481,8 @@ export function routeToActivityKey(pathname: string): ActivityKey | null {
   const normalized = pathname.toLowerCase()
 
   if (normalized.startsWith('/vocabulary')) return 'vocabulary'
-  if (normalized === '/community' || normalized.startsWith('/speaking-community') || normalized.startsWith('/speaking-lab') || normalized.startsWith('/ielts/speaking')) return 'ielts-speaking'
-  if (normalized.startsWith('/ielts/writing') || normalized.startsWith('/writing-lab')) return 'ielts-writing'
+  if (normalized === '/community' || normalized.startsWith('/speaking-community') || normalized.startsWith('/ielts/speaking')) return 'ielts-speaking'
+  if (normalized.startsWith('/ielts/writing')) return 'ielts-writing'
   if (normalized.startsWith('/ielts/listening') || normalized.startsWith('/test/listening')) return 'ielts-listening'
   if (normalized.startsWith('/ielts/reading') || normalized.startsWith('/test/reading')) return 'ielts-reading'
   if (normalized.startsWith('/sat/mock/')) return 'mock'

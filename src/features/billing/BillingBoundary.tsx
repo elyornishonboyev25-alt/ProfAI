@@ -59,7 +59,7 @@ export default function BillingBoundary({ children }: { children: ReactNode }) {
   const savedPaper = (state as { reviewPayload?: { result?: { testId?: string; answers?: unknown } } } | null)?.reviewPayload?.result
   const paper = pathname.match(/^\/test\/(?:reading|listening)\/([A-Za-z0-9_-]+)$/)
   if (paper && savedPaper?.testId === paper[1] && savedPaper.answers && typeof savedPaper.answers === 'object') return <AccountGate>{children}</AccountGate>
-  const study = /^\/(?:ielts|sat|test|mock)(?:\/|$)/.test(pathname) || ['/ai-tutor', '/writing-lab', '/speaking-lab', '/speaking-community'].includes(pathname)
+  const study = /^\/(?:ielts|sat|test|mock)(?:\/|$)/.test(pathname) || ['/ai-tutor', '/speaking-community'].includes(pathname)
   // Listening keeps its Start action; the account gate covers its preview as well.
   if (access?.resource.startsWith('test:listening:') && isFreeStudyResource(access.resource)) return <AccountGate>{children}</AccountGate>
   const sat = pathname.match(/^\/(?:mock\/sat|sat\/mock)\/([A-Za-z0-9_-]+)(?:\/run)?$/)

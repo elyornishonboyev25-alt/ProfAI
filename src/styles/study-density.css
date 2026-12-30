@@ -179,3 +179,68 @@
     grid-template-columns: 1fr 1fr;
   }
 }
+
+/* Shared study accents. Exam tools keep their own annotation palette. */
+.app-shell[data-warm-workspace] {
+  --study-blue: #0649ef;
+  --study-pale: #d6e6ff;
+  &::selection,
+  & *::selection {
+    background: var(--study-pale) !important;
+    color: #081b4b !important;
+  }
+  & :is(a, button, input, select, textarea, summary):focus-visible {
+    outline: 2px solid var(--study-blue);
+    outline-offset: 3px;
+  }
+  & :is(input[type='range'], input[type='checkbox'], input[type='radio'], progress) {
+    accent-color: var(--study-blue);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-effects='reduced']) .app-shell[data-warm-workspace] {
+    &
+      :is(
+        .ic-head nav > *,
+        .skills-cards a,
+        .read-grid a,
+        .pod-episode-row,
+        .digital-calc button,
+        .il-card,
+        .ic-blue,
+        .ic-black,
+        .study-columns a
+      ) {
+      transition:
+        translate 165ms ease-out,
+        box-shadow 165ms ease-out,
+        background-color 165ms ease-out;
+    }
+    & .digital-calc :is(.listen-bar i, dl > div) {
+      transition:
+        background-color 180ms ease-out,
+        color 180ms ease-out;
+    }
+    @media (hover: hover) and (pointer: fine) {
+      &
+        :is(
+          .skills-cards a,
+          .read-grid a,
+          .pod-episode-row,
+          .il-card,
+          .digital-calc button:enabled,
+          .ic-blue,
+          .ic-black
+        ):hover {
+        translate: 0 -2px;
+        box-shadow: 0 5px 12px #1437801a;
+      }
+      & .study-columns a:hover {
+        translate: 3px 0;
+      }
+    }
+    & :is(.digital-calc button:enabled, .ic-head nav > *, .ic-blue, .ic-black):active {
+      translate: 0 1px;
+    }
+  }
+}

@@ -9,24 +9,38 @@ async function main() {
   const catalog = JSON.parse(await readFile('backend/src/data/educationalMedia.json', 'utf8'))
   const all = []
   for (const kind of ['shadowing', 'podcasts']) {
-    assert.equal(catalog[kind].length, kind === 'podcasts' ? 300 : 40)
+    assert.equal(catalog[kind].length, kind === 'podcasts' ? 900 : 40)
     for (const item of catalog[kind]) {
       assert.match(item.youtubeId, /^[\w-]{11}$/)
       assert.equal(item.sourceUrl, `https://www.youtube.com/watch?v=${item.youtubeId}`)
-      assert.ok((kind === 'shadowing' ? ['American Film Institute', 'Jimmy Kimmel Live', 'Access Hollywood', 'Brandon Murray', 'Simon Sinek', 'TNT', 'BBC', 'The Rock', 'grazef6', 'BBC Learning English'] : ['BBC Learning English', 'VOA Learning English', 'Think Fast, Talk Smart', 'College Essay Guy']).includes(item.source))
+      assert.ok((kind === 'shadowing' ? ['American Film Institute', 'Jimmy Kimmel Live', 'Access Hollywood', 'Brandon Murray', 'Simon Sinek', 'TNT', 'BBC', 'The Rock', 'grazef6', 'BBC Learning English'] : ['BBC Learning English', 'VOA Learning English', 'Think Fast, Talk Smart', 'College Essay Guy', 'The B1M', 'Practical Engineering', 'Wendover Productions', 'Veritasium', 'PBS Space Time', 'TED', 'Yes Theory', 'Technology Connections', 'Computerphile', 'RealLifeLore', 'Not Just Bikes', 'neo', '3Blue1Brown', 'Kurzgesagt – In a Nutshell', 'The Slow Mo Guys', 'CGP Grey']).includes(item.source))
       assert.ok(item.thumbnailUrl && item.channelUrl && item.focus && item.verifiedAt)
       assert.ok(item.durationSec > 15 && item.durationSec <= (kind === 'shadowing' ? 120 : 10800))
       assert.ok(['A2', 'B1', 'B2', 'C1'].includes(item.cefr))
       all.push(item.youtubeId)
     }
   }
-  assert.equal(new Set(all).size, 340, '340 unique videos across both libraries')
+  assert.equal(new Set(all).size, 940, '940 unique videos across both libraries')
   assert.equal(catalog.shadowing[0].youtubeId, 'sANOOw_MeK0', 'First lesson is clear natural speech by Morgan Freeman')
   assert.ok(catalog.shadowing.every(item => ['Actors', 'Motivation', 'Pronunciation', 'Everyday English'].includes(item.category)))
+  const prompts = JSON.parse(await readFile('backend/src/data/conversationPrompts.json', 'utf8'))
+  const added = catalog.podcasts.slice(300)
+  const speaking = added.filter(item => Object.hasOwn(prompts, item.youtubeId))
+  const listening = added.filter(item => !Object.hasOwn(prompts, item.youtubeId))
+  assert.equal(speaking.length, 300)
+  assert.equal(listening.length, 300)
+  assert.ok(listening.every(item => item.durationSec >= 900 && item.durationSec <= 2400))
+  assert.ok(speaking.every(item => item.source === 'BBC Learning English' && /6 Minute English|Real Easy English/i.test(item.title)))
+  assert.equal(new Set(Object.values(prompts).map(([topic]) => topic)).size, 351)
+  assert.equal(new Set(Object.values(prompts).map(([,question]) => question)).size, 351)
+  for (const [id, [topic, question, phrase]] of Object.entries(prompts)) {
+    assert.ok(catalog.podcasts.some(item => item.youtubeId === id))
+    assert.ok(topic && question && phrase && question !== phrase)
+  }
   const normalizedTitles = catalog.podcasts.map(item => item.title.toLowerCase().replace(/English Rewind|6 Minute English|Real Easy English|BBC Learning English/gi, '').replace(/[^a-z0-9]/g, ''))
-  assert.equal(new Set(normalizedTitles).size, 300, 'No duplicate podcast titles after series-label normalization')
-  assert.equal(catalog.podcasts.slice(100).filter(item => item.source === 'BBC Learning English').length, 120)
-  assert.equal(catalog.podcasts.slice(100).filter(item => item.source === 'Think Fast, Talk Smart').length, 80)
+  assert.equal(new Set(normalizedTitles).size, 900, 'No duplicate podcast titles after series-label normalization')
+  assert.equal(catalog.podcasts.slice(100, 300).filter(item => item.source === 'BBC Learning English').length, 120)
+  assert.equal(catalog.podcasts.slice(100, 300).filter(item => item.source === 'Think Fast, Talk Smart').length, 80)
   assert.equal(catalog.podcasts.filter(item => item.category === 'Admissions').length, 15)
   console.log('PASS: catalog counts, uniqueness, approved sources, valid metadata and duration bounds')
 

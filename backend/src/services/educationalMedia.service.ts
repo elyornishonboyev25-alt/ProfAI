@@ -22,7 +22,7 @@ export function educationalSummary(item: CatalogEntry) {
     id: `curated-${item.youtubeId}`, youtubeId: item.youtubeId, title: item.title, author: item.source,
     thumbnailUrl: item.thumbnailUrl, durationSec: item.durationSec,
     level: item.cefr === 'A2' ? 'Beginner' : item.cefr === 'C1' ? 'Advanced' : 'Intermediate',
-    cefr: item.cefr, accent: item.source === 'BBC Learning English' ? 'British' : 'American',
+    cefr: item.cefr, accent: item.source === 'BBC Learning English' ? 'British' : ['Actors', 'Motivation', 'Pronunciation'].includes(item.category) || item.source === 'VOA Learning English' ? 'American' : 'Various',
     topic: item.category, focus: item.focus, captionKind: 'unavailable', language: 'en',
     segmentCount: 0, wordCount: 0, playCount: 0, createdAt: `${item.verifiedAt}T00:00:00.000Z`,
   }

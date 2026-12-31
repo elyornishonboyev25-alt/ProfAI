@@ -29,8 +29,20 @@ export type StudyTask = {
 }
 import prompts from '../data/conversationPrompts.json' with { type: 'json' }
 export const questions: Record<string, string[]> = prompts
-export const conversations = media.podcasts.filter((x) => questions[x.youtubeId])
-export const longForm = media.podcasts.filter((x) => x.durationSec >= 900 && x.durationSec <= 2400)
+// Preserve the initial lessons and interleave the archive with new episodes.
+// A fixed permutation keeps daily links stable across tabs and preview dates.
+function rotate<T>(items: T[]): T[] {
+  const result = items.slice()
+  let seed = 20261231
+  for (let i = result.length - 1; i > 3; i--) {
+    seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0
+    const j = 3 + (seed % (i - 2))
+    ;[result[i], result[j]] = [result[j], result[i]]
+  }
+  return result
+}
+export const conversations = rotate(media.podcasts.filter((x) => questions[x.youtubeId]))
+export const longForm = rotate(media.podcasts.filter((x) => !questions[x.youtubeId] && x.durationSec >= 900 && x.durationSec <= 2400))
 const listeningIds = Array.from({ length: 30 }, (_, i) => i + 1).filter((i) => i !== 17 && i !== 19)
 export function schedule(g: Goals, day: number, serial = day) {
   const tasks: StudyTask[] = []

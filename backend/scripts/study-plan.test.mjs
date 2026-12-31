@@ -145,6 +145,22 @@ test('SAT diagnostics feed the next drill and review targets the submitted attem
 })
 test('conversation prompts identify distinct videos, long form is duration filtered', () => {
   assert.equal(new Set(conversations.map((v) => v.youtubeId)).size, conversations.length)
-  assert.ok(conversations.length >= 51)
-  assert.ok(longForm.length >= 88 && longForm.every((v) => v.durationSec >= 900 && v.durationSec <= 2400))
+  assert.ok(conversations.length === 351)
+  assert.ok(longForm.length === 388 && longForm.every((v) => v.durationSec >= 900 && v.durationSec <= 2400))
+})
+
+test('IELTS rotates distinct daily videos across a full 300-day course', () => {
+  const assigned = new Set()
+  const course = { ...goal, dates: [301, 0], stage: 0 }
+  for (let day = 0; day < 300; day++) {
+    const tasks = schedule(course, day)
+    for (const kind of ['pod', 'dialog']) {
+      const video = tasks.find(t => t.k === kind)
+      assert.ok(video && !assigned.has(video.resource))
+      assert.ok(video.url.includes(video.resource.slice(4)))
+      assert.ok(video.url.endsWith(kind === 'pod' ? 'track=listening' : 'track=speaking'))
+      assigned.add(video.resource)
+    }
+  }
+  assert.equal(assigned.size, 600)
 })

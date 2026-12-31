@@ -366,7 +366,13 @@ export async function run() {
     localStorage.removeItem(`smarttest-podcast:curated-${PODCAST_CATALOG[0].youtubeId}`)
     await render(<Podcast />)
     assert.equal(container.querySelectorAll('.pod-episode-row').length, 12)
-    assert.match(container.textContent!, /300 episodes/)
+    assert.match(container.textContent!, /900 episodes/)
+    for (const [label, count] of [['Speaking · Conversations',351],['Listening',549],['15–40 min',388]] as const) {
+      await click(button(label))
+      assert.match(container.querySelector('.podcast-library-heading')!.textContent!, new RegExp(count + ' episodes'))
+    }
+    await click(button('All episodes'))
+    assert.match(container.textContent!, /900 episodes/)
     await click(button('Admissions'))
     assert.equal(container.querySelectorAll('.pod-episode-row').length, 12)
     assert.match(container.querySelector('.learning-pagination')!.textContent!, /Page 1 \/ 2/)
@@ -403,7 +409,7 @@ export async function run() {
     await click(button('Reset filters'))
     assert.equal(container.querySelector<HTMLSelectElement>('select[aria-label="Duration"]')!.value, 'All')
     await click(button('Podcast sources'))
-    assert.equal(container.querySelectorAll('.podcast-sources a').length, 3)
+    assert.equal(container.querySelectorAll('.podcast-sources a').length, new Set(PODCAST_CATALOG.map(item => item.source)).size)
     await click(button('Podcast sources'))
     assert.equal(container.querySelector('.podcast-sources'), null)
 
@@ -501,7 +507,7 @@ export async function run() {
     assert.match(container.textContent!, /1–10 daqiqa/)
     await render(<ShadowingLab />)
     assert.match(container.textContent!, /talaffuz va nutq ritmini/)
-    console.log('PASS: 40/300-item libraries, duration boundaries and combinations, player controls, episode replacement, preference/bookmark isolation, pagination/filter reset, legacy exclusion, independent shadowing playback, one-pass audio, caption boundaries, two-minute clips, playback errors, public recording sharing, disappearing controls, planned links and Uzbek UI')
+    console.log('PASS: 40/900-item libraries, duration boundaries and combinations, player controls, episode replacement, preference/bookmark isolation, pagination/filter reset, legacy exclusion, independent shadowing playback, one-pass audio, caption boundaries, two-minute clips, playback errors, public recording sharing, disappearing controls, planned links and Uzbek UI')
   } finally {
     apiClient.get = originalGet
     if (root) await act(async () => root!.unmount())

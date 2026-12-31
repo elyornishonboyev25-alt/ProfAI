@@ -491,6 +491,15 @@ body:has(.sn-drawer[open]) {
     z-index: 35;
   }
 }
+/* Leave room for the extra owner destination on laptop screens. */
+.sn-side:has([data-id='owner']) .sn-row {
+  margin-block: 1px;
+}
+@media (max-height: 660px) {
+  .sn-side:has([data-id='owner']) nav hr {
+    margin-block: 3px;
+  }
+}
 /* Preserve the three direct community destinations on short laptop screens. */
 @media (max-height: 660px) {
   .sn-side {

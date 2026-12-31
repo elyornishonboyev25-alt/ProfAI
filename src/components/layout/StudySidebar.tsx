@@ -13,6 +13,7 @@ import {
   PanelLeftClose,
   PanelLeftOpen,
   Search,
+  ShieldCheck,
   Sparkles,
   Users,
   X,
@@ -20,6 +21,8 @@ import {
   type LucideIcon,
 } from 'lucide-react'
 import { useBillingText } from '@/features/billing/copy'
+import { useAuthStore } from '@/store/authStore'
+import { hasOwnerAccess } from '@/utils/ownerAccess'
 import { useCopy } from '@/i18n/interface'
 import { StudyAccount } from '../dashboard/crystal/CrystalHeader'
 import { useStudyGroups } from '../dashboard/crystal/StudyMenu'
@@ -58,12 +61,16 @@ export default function StudySidebar() {
   const { c } = useCopy()
   const [ielts, sat, skills] = useStudyGroups(false)
   const [community, admissions, calculators] = useStudyGroups(true)
+  const isOwner = useAuthStore(({ user }) => hasOwnerAccess(user?.email, user?.nickname))
   const primary: Section[] = [
     { id: 'home', label: t('Home', 'Asosiy', 'Главная'), icon: House, path: '/dashboard' },
     { id: 'ielts', label: 'IELTS', icon: BookOpen, path: '/ielts/tests', links: ielts.items.slice(1) },
     { id: 'sat', label: 'SAT', icon: GraduationCap, path: '/sat/mocks', links: sat.items.slice(1) },
     { id: 'results', label: t('Results', 'Natijalar', 'Итоги'), icon: ChartNoAxesColumn, path: '/profile' },
   ]
+  if (isOwner) {
+    primary.push({ id: 'owner', label: c('Owner dashboard'), icon: ShieldCheck, path: '/owner' })
+  }
   const tools: Section[] = [
     {
       id: 'skills',

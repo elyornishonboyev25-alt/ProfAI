@@ -5,6 +5,7 @@ export const SidebarActive = createContext(false)
 // Keep public, onboarding and test player routes outside the study layout.
 const studyRoots = new Set([
   'dashboard',
+  'owner',
   'practice',
   'explore',
   'academic-skills',

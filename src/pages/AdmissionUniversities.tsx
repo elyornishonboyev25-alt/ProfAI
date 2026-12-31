@@ -1,19 +1,18 @@
+import { useBillingText } from '@/features/billing/copy'
+import {HubBack,Journey} from './Journey'
 import { useCopy } from '@/i18n/interface'
 import UiText from '@/components/common/UiText'
-import { memo, useCallback, useDeferredValue, useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { memo, useCallback, useDeferredValue, useEffect, useId, useMemo, useRef, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import {
-  ArrowLeft,
   ArrowRight,
   ArrowUpRight,
   Bookmark,
   BookmarkCheck,
-  Building2,
   Check,
   ChevronDown,
   Compass,
   Globe2,
-  GraduationCap,
   Heart,
   Languages,
   MapPin,
@@ -25,7 +24,6 @@ import {
   X,
   type LucideIcon,
 } from 'lucide-react'
-import { BrandLogo } from '@/components/brand/BrandLogo'
 import UniversityLogo from '@/components/admission/UniversityLogo'
 import './admission-universities.css'
 import { formatUniversityRank, getUniversities, QS_EDITION, QS_2027_RANKED_UNIVERSITY_COUNT, UNIVERSITY_COUNT } from '@/data/admission'
@@ -216,28 +214,13 @@ function FilterSelect({
 }
 
 export default function AdmissionUniversities({ shortlistOnly = false }: { shortlistOnly?: boolean }) {
+  const t=useBillingText()
   const { c: uiCopy } = useCopy()
   const navigate = useNavigate()
-  const pageRef = useRef<HTMLDivElement>(null)
   const resultsSectionRef = useRef<HTMLElement>(null)
   const searchInputRef = useRef<HTMLInputElement>(null)
 
-  // On desktop the catalog fills the viewport below the workspace toolbar, whose
-  // height depends on the shell, so measure where the page actually starts.
-  useLayoutEffect(() => {
-    const page = pageRef.current
-    if (!page) return
-    // Layout offsets ignore the route's entrance transform.
-    const measure = () => {
-      let top = 0
-      for (let node: HTMLElement | null = page; node; node = node.offsetParent as HTMLElement | null) top += node.offsetTop
-      page.style.setProperty('--admission-page-top', `${Math.max(0, top)}px`)
-    }
-    measure()
-    window.addEventListener('resize', measure)
-    return () => window.removeEventListener('resize', measure)
-  }, [])
-  const all =useMemo(() => getUniversities(), [])
+  const all = useMemo(() => getUniversities(), [])
   const countries = useMemo(() => Array.from(new Set(all.map((university) => university.country))).sort(), [all])
   const { scores, country: profileCountry } = useAdmissionScores()
   const popularCountries = useMemo(() => {
@@ -334,87 +317,17 @@ export default function AdmissionUniversities({ shortlistOnly = false }: { short
   }
 
   return (
-    <div ref={pageRef} className="workspace-page admission-universities-page relative min-h-screen overflow-x-clip px-3 py-4 sm:px-5 lg:px-7">
-      <div className="admission-universities-blur-field" aria-hidden="true">
-        <span className="admission-blur-glow admission-blur-glow-left" />
-        <span className="admission-blur-glow admission-blur-glow-right" />
-        <span className="admission-blur-glow admission-blur-glow-center" />
-      </div>
-
-      <div className="admission-universities-shell relative mx-auto w-full max-w-[104rem]">
-        <header className="admission-hub-nav">
-          <button type="button" className="admission-hub-brand" onClick={() => navigate('/admission')} aria-label={uiCopy("Open Admission Hub")}>
-            <BrandLogo height={50} />
-            <span className="admission-hub-divider" aria-hidden="true" />
-            <span className="admission-hub-title"><UiText text={"Admission Hub"} /></span>
-          </button>
-
-          <nav className="admission-journey" aria-label={uiCopy("Admission journey")}>
-            <button className={shortlistOnly ? '' : 'is-active'} aria-current={shortlistOnly ? undefined : 'step'} onClick={() => navigate('/admission/universities')}><span className="admission-journey-index" aria-hidden="true">1</span> <UiText text={"Choose"} /> </button>
-            <ArrowRight aria-hidden="true" />
-            <button className={shortlistOnly ? 'is-active' : ''} aria-current={shortlistOnly ? 'step' : undefined} onClick={() => navigate('/admission/shortlist')}>
-              <span className="admission-journey-index" aria-hidden="true">2</span> <UiText text={"Shortlist"} /> <span className="admission-shortlist-count">{shortlistCount}</span>
-            </button>
-            <ArrowRight aria-hidden="true" />
-            <button type="button" onClick={() => navigate('/admission/lessons')}><span className="admission-journey-index" aria-hidden="true">3</span> <UiText text={"Prepare"} /> </button>
-            <ArrowRight aria-hidden="true" />
-            <button type="button" onClick={() => navigate('/admission/lessons')}><span className="admission-journey-index" aria-hidden="true">4</span> <UiText text={"Apply"} /> </button>
-            <ArrowRight aria-hidden="true" />
-            <button type="button" onClick={() => navigate('/admission')}><span className="admission-journey-index" aria-hidden="true">5</span> <UiText text={"Admitted"} /></button>
-          </nav>
+    <div className="workspace-page admission-universities-page" data-list={shortlistOnly?'saved':'all'}>
+      <div className="admission-universities-shell hub-shell">
+        <HubBack/>
+        <header className="hub-heading">
+          <h1>{shortlistOnly?t('My Shortlist','Tanlanganlar','Избранное'):<UiText text="Explore universities"/>}</h1>
+          <p>{shortlistOnly?t('Your saved universities, ready for the next step.','Siz tanlagan universitetlar.','Ваши сохранённые университеты.'):t('Discover, compare and shortlist your dream universities.','Universitetlarni toping, solishtiring va saqlang.','Находите, сравнивайте и сохраняйте вузы.')}</p>
+          <Journey step={shortlistOnly?2:1}/>
         </header>
-
         <main className="admission-discovery-layout">
-          <aside className="admission-universities-intro-column">
-            <Link to={shortlistOnly ? '/admission/universities' : '/admission'} className="admission-dashboard-back route-back-button">
-              <ArrowLeft className="h-4 w-4" /> <span>{shortlistOnly ? <UiText text={"Back to Universities"} /> : <UiText text={"Applications"} />}</span>
-            </Link>
-            <div className="admission-university-intro-sticky">
-              {shortlistOnly ? (
-                <div className="admission-shortlist-summary">
-                  <span className="admission-shortlist-summary-icon"><BookmarkCheck /></span>
-                  <p className="admission-shortlist-summary-kicker"><UiText text={"Your university plan"} /></p>
-                  <h1>{shortlistCount} {shortlistCount === 1 ? <UiText text={"university"} /> : <UiText text={"universities"} />} <UiText text={"shortlisted"} /></h1>
-                  <p><UiText text={"Keep your strongest options together, open their profiles and remove choices as your plan becomes clearer."} /></p>
-                  <button onClick={() => navigate('/admission/universities')}>
-                    <Compass className="h-4 w-4" /> <UiText text={"Browse universities"} />
-                  </button>
-                </div>
-              ) : (
-                <div className="admission-university-intro">
-                  <div className="admission-university-intro-main">
-                    <span className="admission-university-intro-kicker"><GraduationCap size={17} /> <UiText text={"UNIVERSITY DISCOVERY"} /></span>
-                    <h1><UiText text={"Find your next"} /> <em><UiText text={"chapter."} /></em></h1>
-                    <p><UiText text={"Explore universities, compare real details and save the places that belong on your shortlist."} /></p>
-                    <div className="admission-university-intro-stats" aria-label={uiCopy("University catalog at a glance")}>
-                      <div><strong>{UNIVERSITY_COUNT.toLocaleString('en-US')}</strong><span><UiText text={"Universities"} /></span></div>
-                      <div><strong>{QS_2027_RANKED_UNIVERSITY_COUNT.toLocaleString('en-US')}</strong><span><UiText text={"QS ranked"} /></span></div>
-                      <div><strong>{countries.length}</strong><span><UiText text={"Countries"} /></span></div>
-                    </div>
-                  </div>
-                  <div className="admission-university-destinations">
-                    <div className="admission-university-destinations-heading"><span><UiText text={"EXPLORE BY DESTINATION"} /></span><MapPin size={17} /></div>
-                    <div className="admission-university-destination-list">
-                      {popularCountries.map((destination, index) => (
-                        <button key={destination.name} type="button" className={country === destination.name ? 'is-active' : ''} aria-pressed={country === destination.name} onClick={() => selectDestination(destination.name)}>
-                          <span className="admission-university-destination-index">0{index + 1}</span>
-                          <span className="admission-university-destination-name">{destination.name}<small>{destination.count.toLocaleString('en-US')} <UiText text={"universities"} /></small></span>
-                          <ArrowUpRight size={17} />
-                        </button>
-                      ))}
-                    </div>
-                    <button type="button" className="admission-university-intro-shortlist" onClick={() => navigate('/admission/shortlist')}>
-                      <span><BookmarkCheck size={19} /> <UiText text={"My shortlist"} /> <small>{shortlistCount} <UiText text={"saved"} /></small></span><ArrowRight size={18} />
-                    </button>
-                  </div>
-                </div>
-              )}
-            </div>
-          </aside>
-
           <section ref={resultsSectionRef} className="admission-universities-results-column min-w-0">
             <div className="admission-search-panel">
-              <div className="admission-catalog-heading"><div><span><Building2 size={15} /> {shortlistOnly ? <UiText text={"YOUR SAVED UNIVERSITIES"} /> : <UiText text={"THE UNIVERSITY CATALOG"} />}</span><h2>{shortlistOnly ? <UiText text={"Your shortlist"} /> : <UiText text={"Explore universities"} />}</h2></div><p>{shortlistOnly ? <UiText text={"Keep your chosen options close while you plan your next step."} /> : <UiText text={"Discover institutions that match your goals, location and budget."} />}</p></div>
               <div className="admission-search-box">
                 <span className="admission-search-icon" aria-hidden="true"><Search /></span>
                 <input
@@ -440,6 +353,26 @@ export default function AdmissionUniversities({ shortlistOnly = false }: { short
                 <FilterSelect label={uiCopy("QS rank")} icon={Trophy} value={rank} onChange={(value) => setRank(value as RankFilter)} options={[{ value: 'all', label: 'Any QS rank' }, { value: 'top-10', label: 'QS top 10' }, { value: 'top-25', label: 'QS top 25' }, { value: 'top-50', label: 'QS top 50' }, { value: 'unranked', label: 'Not QS ranked' }]} />
               </div>
 
+              {!shortlistOnly&&<>
+                    <div className="admission-university-intro-stats" aria-label={uiCopy("University catalog at a glance")}>
+                      <div><strong>{UNIVERSITY_COUNT.toLocaleString('en-US')}</strong><span><UiText text={"Universities"} /></span></div>
+                      <div><strong>{QS_2027_RANKED_UNIVERSITY_COUNT.toLocaleString('en-US')}</strong><span><UiText text={"QS ranked"} /></span></div>
+                      <div><strong>{countries.length}</strong><span><UiText text={"Countries"} /></span></div>
+                    </div>
+              <details className="hub-destinations"><summary><UiText text="EXPLORE BY DESTINATION"/></summary>
+                    <div className="admission-university-destination-list">
+                      {popularCountries.map((destination, index) => (
+                        <button key={destination.name} type="button" className={country === destination.name ? 'is-active' : ''} aria-pressed={country === destination.name} onClick={() => selectDestination(destination.name)}>
+                          <span className="admission-university-destination-index">0{index + 1}</span>
+                          <span className="admission-university-destination-name">{destination.name}<small>{destination.count.toLocaleString('en-US')} <UiText text={"universities"} /></small></span>
+                          <ArrowUpRight size={17} />
+                        </button>
+                      ))}
+                    </div>
+                    <button type="button" className="admission-university-intro-shortlist" onClick={() => navigate('/admission/shortlist')}>
+                      <span><BookmarkCheck size={19} /> <UiText text={"My shortlist"} /> <small>{shortlistCount} <UiText text={"saved"} /></small></span><ArrowRight size={18} />
+                    </button>
+              </details></>}
               <div className="admission-results-meta">
                 <span><Compass className="h-3.5 w-3.5" /> {filtered.length} {shortlistOnly ? <UiText text={"shortlisted"} /> : <UiText text={"universities found"} />}</span>
                 <span className="hidden sm:inline">{shortlistOnly ? <UiText text={"Saved on this device"} /> : <UiText text={"Complete QS 2027 ranking · {{value1}}"} values={{ value1: String(QS_2027_RANKED_UNIVERSITY_COUNT.toLocaleString('en-US')) }} />}</span>

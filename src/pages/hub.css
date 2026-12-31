@@ -1,0 +1,1065 @@
+.hub-shell,
+.um-page,
+.admission-lessons-page,
+.admission-university-page,
+.admission-universities-page[data-list] {
+  --blue: #053aff;
+  --line: 1.5px solid #5076ff;
+  --pill: linear-gradient(#157cff, #002df5 82%, #0025d6);
+  --ivy-primary-400-rgb: 64 121 255;
+  --ivy-primary-500-rgb: 20 78 255;
+  --ivy-primary-600-rgb: 5 58 255;
+  --ivy-primary-700-rgb: 0 40 196;
+  --hub-font: 750 max(14px, var(--study-unit, 14px))/1.18 CrystalInter, Arial, sans-serif;
+}
+body .hub-shell,
+body .um-page .um-workspace,
+body .admission-lessons-page .lessons-shell {
+  width: min(95%, 76.8em);
+  margin: auto;
+  padding: 0.65em 0 0.7em;
+  font: var(--hub-font);
+  letter-spacing: -0.033em;
+  color: #050713;
+}
+body .hub-back,
+.hub-steps a,
+.hub-guide a,
+.hub-cards span,
+.hub-shell .study-columns a,
+.hub-resume a {
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+  font-weight: 800;
+}
+body .hub-back {
+  width: fit-content;
+  color: var(--blue);
+  font-size: 1.1em;
+}
+.hub-shell svg,
+.hub-back svg {
+  width: 1.3em;
+  height: 1.3em;
+  flex: none;
+  stroke-width: 2.5;
+}
+body .hub-heading,
+.um-page .um-page-heading {
+  position: relative;
+  padding: 1em 27% 1.15em 0;
+  margin: 0;
+  display: grid;
+  align-content: center;
+  min-height: 9.2em;
+}
+body .hub-heading h1,
+.um-page .um-page-heading h1 {
+  font:
+    900 3.45em/1.05 CrystalInter,
+    Arial,
+    sans-serif;
+  letter-spacing: -0.063em;
+  color: black;
+  margin: 0;
+}
+body .hub-heading p,
+.um-page .um-page-heading p {
+  font:
+    800 1.3em/1.24 CrystalInter,
+    Arial,
+    sans-serif;
+  margin: 0.32em 0 0;
+  color: #08155b;
+  letter-spacing: -0.04em;
+}
+.hub-heading:after,
+.um-page .um-heading-icon {
+  content: '';
+  position: absolute;
+  right: 1%;
+  top: 0;
+  width: 24%;
+  height: 100%;
+  background: var(--art) center/contain no-repeat;
+  pointer-events: none;
+}
+[data-view='practice'] {
+  --art: url('./hub/mic.webp');
+}
+[data-view='explore'] {
+  --art: url('./hub/scope.webp');
+}
+[data-view='admission'] {
+  --art: url('./hub/academy.webp');
+}
+[data-list='all'] {
+  --art: url('./hub/globe.webp');
+}
+[data-list='saved'] {
+  --art: url('./hub/saved.webp');
+}
+.admission-lessons-page {
+  --art: url('./hub/travel.webp');
+}
+.hub-shell .study-columns,
+.hub-cards,
+.hub-guide {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1em;
+}
+.hub-shell .study-columns section,
+.hub-cards > a,
+.hub-guide,
+.hub-resume {
+  padding: 0.95em;
+  border: var(--line);
+  border-radius: 1.15em;
+  background: #fff;
+  box-shadow: 0 0.18em 0.32em #032e9a12;
+}
+.hub-shell .study-columns i,
+.hub-cards i {
+  display: block;
+  height: 11.6em;
+  background: center/contain no-repeat;
+  transition: transform 0.25s ease;
+}
+[data-view='practice'] section:nth-child(1) i {
+  background-image: url('./hub/ielts.webp');
+}
+[data-view='practice'] section:nth-child(2) i {
+  background-image: url('./hub/sat.webp');
+}
+[data-view='practice'] section:nth-child(3) i {
+  background-image: url('./hub/skills.webp');
+}
+[data-view='explore'] section:nth-child(1) i {
+  background-image: url('./hub/community.webp');
+}
+[data-view='explore'] section:nth-child(2) i {
+  background-image: url('./hub/admissions.webp');
+}
+[data-view='explore'] section:nth-child(3) i {
+  background-image: url('./hub/calculator.webp');
+}
+.hub-shell .study-columns h3,
+.hub-cards h2,
+.hub-resume h2 {
+  font:
+    900 2.05em/1.1 CrystalInter,
+    Arial,
+    sans-serif;
+  letter-spacing: -0.055em;
+  margin: 0.38em 0;
+  color: black;
+}
+.hub-shell .study-columns svg,
+.hub-resume svg,
+.hub-guide svg {
+  color: var(--blue);
+}
+.hub-shell .study-columns h3 svg,
+.hub-shell .study-columns .hub-arrow,
+.hub-resume svg {
+  margin-left: auto;
+  width: 1em;
+}
+.hub-shell .study-columns section > a,
+.hub-resume a {
+  margin-top: 0.48em;
+  padding: 0.42em 0.65em;
+  border: 1px solid #aabce5;
+  border-radius: 0.72em;
+  font-size: 1.16em;
+  background: linear-gradient(white, #f5f8ff);
+  box-shadow: 0 0.12em 0.18em #0d265917;
+  transition:
+    transform 0.17s,
+    border-color 0.17s;
+}
+.hub-shell a:is(:hover, :focus-visible) {
+  color: var(--blue);
+  border-color: var(--blue);
+}
+.hub-shell .study-columns section > a:hover,
+.hub-resume a:hover {
+  transform: translateY(-2px);
+}
+.hub-resume,
+.hub-guide {
+  margin-top: 1em;
+}
+.hub-steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.12em;
+  margin-top: 1.1em;
+}
+.hub-steps a {
+  position: relative;
+  gap: 0.32em;
+  padding: 0.4em 0.7em;
+  border: var(--line);
+  border-radius: 2em;
+  font-size: 0.93em;
+}
+.hub-steps a b {
+  background: var(--pill);
+  border-radius: 50%;
+  color: white;
+  display: grid;
+  place-items: center;
+  width: 1.4em;
+  height: 1.4em;
+  font-size: 0.85em;
+}
+.hub-steps svg {
+  position: absolute;
+  left: 100%;
+  color: var(--blue);
+}
+.hub-steps a[aria-current],
+.hub-cards span,
+.hub-shell .admission-card-open {
+  background: var(--pill);
+  color: white !important;
+  box-shadow: 0 0.22em 0.36em #083be52b;
+}
+.hub-steps a[aria-current] b {
+  background: white;
+  color: var(--blue);
+}
+.hub-cards,
+.hub-guide {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  text-align: center;
+}
+.hub-cards a {
+  display: grid;
+  align-content: space-between;
+}
+.hub-cards i {
+  height: 10em;
+}
+.hub-cards a:nth-child(1) i {
+  background-image: url('./hub/campus.webp');
+}
+.hub-cards a:nth-child(2) i {
+  background-image: url('./hub/compass.webp');
+}
+.hub-cards a:nth-child(3) i {
+  background-image: url('./hub/bookmark.webp');
+}
+.hub-cards a:nth-child(4) i {
+  background-image: url('./hub/books.webp');
+}
+.hub-cards a:hover i {
+  transform: translateY(-0.2em) rotate(-3deg);
+}
+.hub-cards h2 {
+  font-size: 1.7em;
+}
+.hub-cards span {
+  border-radius: 2em;
+  padding: 0.55em;
+  justify-content: center;
+  font-size: 1.14em;
+}
+.hub-guide h2 {
+  font-size: 1.27em;
+  font-weight: 900;
+  color: #08155b;
+}
+.hub-guide a {
+  justify-content: center;
+  border-left: 1px solid #9cafec;
+}
+
+body
+  :is(
+    .admission-universities-page[data-list],
+    .admission-lessons-page,
+    .um-page,
+    .admission-university-page
+  ) {
+  height: auto !important;
+  min-height: 0 !important;
+  overflow: visible;
+  padding: 0;
+  background: white !important;
+  --ivy-primary-50-rgb: 244 248 255;
+  --ivy-primary-100-rgb: 225 237 255;
+  --ivy-primary-200-rgb: 188 213 255;
+}
+body
+  [data-list]
+  :is(
+    .admission-universities-shell,
+    .admission-discovery-layout,
+    .admission-universities-results-column,
+    .admission-university-scroll
+  ) {
+  display: block;
+  height: auto;
+  overflow: visible;
+  max-height: none;
+}
+body [data-list] .admission-discovery-layout {
+  margin: 0;
+}
+body [data-list] .admission-university-scroll {
+  padding: 0.35em 0;
+}
+body [data-list] .admission-search-panel {
+  display: grid;
+  grid-template-columns: 1.3fr repeat(4, 1fr);
+  gap: 0.7em;
+  position: relative;
+  top: auto;
+  padding: 0;
+  background: none;
+  box-shadow: none;
+}
+body [data-list] .admission-filter-row {
+  display: contents;
+}
+body [data-list] :is(.admission-search-box, .admission-filter-control) {
+  height: 2.85em;
+  min-height: 42px;
+  padding: 0 0.6em;
+  gap: 0.35em;
+  min-width: 0;
+  border: var(--line);
+  border-radius: 2em;
+  background: white;
+}
+body [data-list] :is(.admission-search-icon, .admission-filter-icon) {
+  width: 1.4em;
+  height: 1.4em;
+  color: var(--blue);
+  background: none;
+  box-shadow: none;
+}
+body [data-list] :is(.admission-search-icon, .admission-filter-icon) svg {
+  width: 1.1em;
+}
+body [data-list] :is(.admission-search-box input, .admission-listbox button[role='combobox']) {
+  font-size: 0.91em;
+  font-weight: 750;
+  height: 100%;
+  min-width: 0;
+}
+body [data-list] .admission-search-kbd,
+body [data-list] .admission-card-glow {
+  display: none;
+}
+body [data-list] :is(.admission-results-meta, .admission-university-intro-stats, .hub-destinations) {
+  grid-column: 1/-1;
+  margin: 0;
+}
+.hub-destinations summary {
+  font-size: 0.78em;
+  color: var(--blue);
+  cursor: pointer;
+}
+body [data-list] .admission-university-intro-stats,
+.school-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border: var(--line);
+  border-radius: 1em;
+  padding: 0.6em 0;
+  background: white;
+}
+body [data-list] .admission-university-intro-stats > div,
+.school-stats > div {
+  display: grid;
+  grid-template-columns: 30% 1fr;
+  align-content: center;
+  background: white;
+  box-shadow: none;
+  border: none;
+  padding: 0 4%;
+  border-radius: 0;
+  column-gap: 0.45em;
+}
+body [data-list] .admission-university-intro-stats > div + div,
+.school-stats > div + div {
+  border-left: 1px solid #829fff;
+}
+.admission-university-intro-stats > div:before,
+.school-stats > div:before {
+  content: '';
+  grid-row: 1/4;
+  background: url('./hub/building.webp') center/contain no-repeat;
+}
+.admission-university-intro-stats > div:nth-child(2):before {
+  background-image: url('./hub/medal.webp');
+}
+.admission-university-intro-stats > div:nth-child(3):before {
+  background-image: url('./hub/world.webp');
+}
+body [data-list] .admission-university-intro-stats strong {
+  font:
+    900 2em/1.12 CrystalInter,
+    Arial;
+  color: black;
+}
+body [data-list] .admission-university-intro-stats span {
+  font:
+    800 1em/1.2 CrystalInter,
+    Arial;
+  color: #08155b;
+}
+body [data-list] .admission-university-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.75em;
+}
+body .app-shell .workspace-main [data-list] .admission-university-grid .admission-university-card {
+  display: flex;
+  flex-direction: column;
+  padding: 0.9em;
+  gap: 0.52em;
+  min-height: 0;
+  border: var(--line) !important;
+  border-radius: 1em;
+  background: white;
+  box-shadow: 0 0.18em 0.35em #00268c10;
+}
+body [data-list] .admission-card-topline {
+  min-height: 0;
+}
+body [data-list] .admission-card-rank-actions {
+  position: static;
+  gap: 0.6em;
+  align-items: center;
+}
+body [data-list] .admission-rank-badge {
+  margin: 0;
+  position: static;
+  min-width: 3em;
+  min-height: 0;
+  padding: 0.3em 0.55em;
+  border-radius: 0.65em;
+  color: #111827;
+  background: #fff3cc;
+  box-shadow: none;
+}
+body [data-list] .admission-card-shortlist {
+  margin: 0;
+  color: var(--blue);
+  box-shadow: none;
+  border: 1px solid #adc6ff;
+}
+body [data-list] .admission-card-copy {
+  margin: 0;
+  min-height: 0;
+}
+body [data-list] .admission-card-copy h2 {
+  font:
+    900 1.15em/1.14 CrystalInter,
+    Arial;
+  letter-spacing: -0.04em;
+  margin: 0.25em 0;
+  min-height: 0;
+}
+body [data-list] .admission-card-footer {
+  margin-top: auto;
+  padding-top: 0.55em;
+}
+body [data-list] .admission-card-tags {
+  min-height: 0;
+  margin: 0;
+}
+body [data-list] .admission-card-open {
+  border-radius: 2em;
+  min-height: 2.45em;
+  justify-content: center;
+  gap: 0.55em;
+  margin: 0;
+  padding: 0.45em;
+  background: var(--pill);
+}
+body [data-list='saved'] .admission-university-grid {
+  grid-template-columns: 1fr;
+}
+@media (min-width: 900px) {
+  body .app-shell .workspace-main [data-list='saved'] .admission-university-grid .admission-university-card {
+    display: grid;
+    grid-template-columns: 1fr 1.35fr 1fr 1fr 0.75fr;
+    align-items: center;
+  }
+  body [data-list='saved'] .admission-card-footer {
+    border: 0;
+    margin: auto 0;
+  }
+}
+.school-profile {
+  color: #060e31;
+}
+.school-profile > div:first-child button {
+  color: #0039ef;
+  background: white;
+  border: var(--line);
+  font-weight: 800;
+}
+.school-profile > div:first-child button[aria-pressed='true'] {
+  color: white;
+  background: var(--pill);
+}
+.school-intro {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 1em;
+  margin: 1em 0;
+}
+.school-intro > div:first-child {
+  margin: 0;
+  padding: 1em 0;
+}
+.school-intro > div:first-child :is(h1, p, span, a, .mb-2),
+.school-stats p {
+  color: #08155b;
+}
+.school-intro h1 {
+  font-weight: 900;
+  letter-spacing: -0.055em;
+  color: black !important;
+}
+.school-intro .mt-3 :is(a, span) {
+  background: #edf4ff;
+}
+.school-photo {
+  position: relative;
+  overflow: hidden;
+  border-radius: 1em;
+  background: #dae8ff;
+  min-height: 13em;
+}
+.school-photo a {
+  background: #041736b3;
+  padding: 0.25em 0.6em;
+  border-radius: 1em;
+  color: white;
+}
+.school-stats > div:before {
+  background-image: url('./hub/qs.webp');
+}
+.school-stats > div:nth-child(2):before {
+  background-image: url('./hub/cup.webp');
+}
+.school-stats > div:nth-child(3):before {
+  background-image: url('./hub/cap.webp');
+}
+.admission-university-page:has(.school-profile) section:not(.school-profile) {
+  border: var(--line);
+  background: white;
+  box-shadow: none;
+  border-radius: 1.25em;
+}
+
+.admission-university-page .school-about,
+.admission-university-page .school-qs {
+  width: 3em;
+  height: 2.6em;
+  background: url('./hub/degree.webp') center/contain no-repeat;
+}
+.admission-university-page .school-qs {
+  background-image: url('./hub/graph.webp');
+}
+body .um-page .um-heading-icon {
+  background: url('./hub/map.webp') center/contain no-repeat;
+  border: none;
+  box-shadow: none;
+}
+.um-page :is(.um-heading-icon svg, .um-progress-step small, .um-degree-card > svg, .um-step-caption) {
+  display: none;
+}
+body .um-page .um-builder {
+  display: block;
+}
+body .um-page .um-guide {
+  position: static;
+  padding: 0;
+  margin: 0;
+}
+body .um-page .um-progress {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0;
+  width: min(100%, 48em);
+  margin: 0 0 1em;
+  border: 1px solid #adc3ef;
+  border-radius: 2em;
+  background: linear-gradient(white, #ebeff7);
+}
+body .um-page .um-progress-step {
+  border-radius: 2em;
+  padding: 0.35em;
+  justify-content: center;
+  gap: 0.6em;
+}
+body .um-page .um-progress-step.is-current {
+  background: var(--pill);
+  color: white;
+}
+body .um-page .um-progress-step.is-current strong {
+  color: white;
+}
+body .um-page .um-progress-number {
+  background: white;
+  color: #06258c;
+  width: 1.75em;
+  height: 1.75em;
+}
+body .um-page .um-form {
+  border: var(--line);
+  border-radius: 1.1em;
+  background: white;
+  box-shadow: none;
+}
+body .um-page .um-form-body {
+  min-height: 0;
+  padding: 1em 1.5em;
+}
+body .um-page .um-degree-card {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.6em;
+  gap: 0.28em;
+  min-height: 0;
+  border-color: #90a4cc;
+  background: white;
+}
+body .um-page .um-degree-card.is-selected {
+  background: #eaf2ff;
+  border-color: var(--blue);
+}
+.um-degree-card:before {
+  content: '';
+  width: 100%;
+  height: 4.8em;
+  background: url('./hub/bachelor.webp') center/contain no-repeat;
+  mix-blend-mode: multiply;
+}
+.um-degree-card:nth-child(2):before {
+  background-image: url('./hub/master.webp');
+}
+.um-degree-card:nth-child(3):before {
+  background-image: url('./hub/phd.webp');
+}
+body .um-page .um-degree-card strong {
+  font-size: 1.22em;
+}
+body .um-page .um-footer {
+  padding: 0.65em;
+  justify-content: center;
+  background: white;
+}
+body .um-page .um-button-primary {
+  background: var(--pill);
+  border-radius: 3em;
+  min-width: 12em;
+  justify-content: center;
+}
+.lessons-shell .hub-overall,
+.lessons-shell .lessons-phase-navigation a {
+  display: flex;
+  gap: 1em;
+  align-items: center;
+  font-size: 1.18em;
+  font-weight: 850;
+  color: #091642;
+}
+.lessons-shell progress {
+  width: 100%;
+  height: 0.82em;
+  appearance: none;
+  border: 0;
+  border-radius: 1em;
+  overflow: hidden;
+  background: #e3ebf9;
+}
+.lessons-shell progress::-webkit-progress-bar {
+  background: #e3ebf9;
+}
+.lessons-shell progress::-webkit-progress-value {
+  background: var(--pill);
+  border-radius: 1em;
+}
+.lessons-shell progress::-moz-progress-bar {
+  background: var(--pill);
+}
+.hub-overall progress {
+  flex: 1;
+}
+body .lessons-shell .lessons-phase-navigation {
+  display: grid;
+  grid-template-columns: 1fr;
+  margin: 1.3em 0;
+  gap: 0.65em;
+}
+body .lessons-shell .lessons-phase-navigation a {
+  display: grid;
+  grid-template-columns: 11% 1fr 28% 4em 2.3em;
+  min-height: 0;
+  border: var(--line);
+  border-radius: 1em;
+  box-shadow: 0 0.2em 0.3em #013c8914;
+  padding: 0.25em 1em;
+  background: white;
+}
+body .lessons-shell .lessons-phase-navigation a strong {
+  font-size: 1.23em;
+  font-weight: 900;
+  color: black;
+  line-height: 1.12;
+}
+.lessons-phase-navigation a > svg {
+  color: white;
+  background: var(--pill);
+  padding: 0.4em;
+  border-radius: 50%;
+  width: 2em;
+  height: 2em;
+}
+.lessons-phase-navigation i span {
+  display: block;
+  height: 4.25em;
+  background: url('./hub/phase1.webp') center/contain no-repeat;
+}
+.lessons-phase-navigation a:nth-child(2) i span {
+  background-image: url('./hub/phase2.webp');
+}
+.lessons-phase-navigation a:nth-child(3) i span {
+  background-image: url('./hub/phase3.webp');
+}
+.lessons-phase-navigation a:nth-child(4) i span {
+  background-image: url('./hub/phase4.webp');
+}
+.lessons-phase-navigation a:nth-child(5) i span {
+  background-image: url('./hub/phase5.webp');
+}
+@media (max-width: 1020px) {
+  body [data-list] .admission-university-grid,
+  .hub-cards,
+  .hub-guide {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  body [data-list] .admission-search-panel {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  body [data-list] .admission-search-box {
+    grid-column: 1/-1;
+  }
+  .hub-shell .study-columns {
+    font-size: 0.85em;
+  }
+}
+@media (max-width: 760px) {
+  .hub-shell .study-columns,
+  .school-intro {
+    grid-template-columns: 1fr;
+    font-size: 1em;
+  }
+  body .hub-heading,
+  .um-page .um-page-heading {
+    min-height: 6em;
+    padding: 0.8em 0;
+  }
+  body .hub-heading h1,
+  .um-page .um-page-heading h1 {
+    font-size: clamp(26px, 6.7vw, 39px);
+    max-width: 74%;
+  }
+  body .hub-heading p,
+  .um-page .um-page-heading p {
+    font-size: 1em;
+    max-width: 72%;
+  }
+  .hub-heading:after,
+  body .um-page .um-heading-icon {
+    height: 7em;
+    max-height: 100%;
+    right: 0;
+  }
+  .hub-steps {
+    gap: 0.5em;
+    font-size: 0.88em;
+  }
+  .hub-steps a {
+    padding: 0.4em 0.55em;
+  }
+  .hub-steps svg {
+    display: none;
+  }
+  .hub-shell .study-columns i {
+    height: 7em;
+    float: right;
+    width: 32%;
+  }
+  .hub-shell .study-columns h3 {
+    display: flex;
+    min-height: 3.5em;
+    align-items: center;
+    font-size: 1.75em;
+  }
+  .hub-shell .study-columns h3 a {
+    width: 100%;
+  }
+  .hub-shell .study-columns section > a {
+    clear: both;
+    min-height: 44px;
+  }
+  .hub-cards,
+  .hub-guide {
+    gap: 0.5em;
+  }
+  .hub-cards > a,
+  .hub-guide {
+    padding: 0.58em;
+  }
+  .hub-cards i {
+    height: 6em;
+  }
+  .hub-cards h2 {
+    font-size: 1.25em;
+  }
+  .hub-cards span,
+  .hub-guide a {
+    font-size: 0.92em;
+  }
+  .hub-guide a {
+    border: none;
+  }
+  body [data-list] .admission-search-panel {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  body [data-list] .admission-university-intro-stats > div,
+  .school-stats > div {
+    display: block;
+    text-align: center;
+    overflow-wrap: anywhere;
+    font-size: 0.78em;
+  }
+  body [data-list] .admission-university-intro-stats > div:before,
+  .school-stats > div:before {
+    display: block;
+    height: 3.8em;
+  }
+  .school-stats p {
+    font-size: 1em;
+    letter-spacing: 0;
+  }
+  .school-stats p:nth-child(2) {
+    font-size: 1.8em;
+  }
+  body .lessons-shell .lessons-phase-navigation a {
+    grid-template-columns: 16% 1fr 3em 2em;
+    font-size: 0.92em;
+    gap: 0.3em 0.65em;
+    padding: 0.65em;
+  }
+  .lessons-phase-navigation i,
+  .lessons-phase-navigation a > svg,
+  .lessons-phase-navigation a > span {
+    grid-row: 1/3;
+  }
+  .lessons-phase-navigation a > span {
+    grid-column: 3;
+  }
+  .lessons-phase-navigation a > svg {
+    grid-column: 4;
+  }
+  body .um-page .um-degree-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.4em;
+  }
+  body .um-page .um-degree-card {
+    padding: 0.4em 0.15em;
+  }
+  body .um-page .um-degree-card small {
+    display: none;
+  }
+  body .um-page .um-degree-card strong,
+  body .um-page .um-progress-step strong {
+    font-size: 0.85em;
+  }
+  body .um-page .um-progress-step {
+    flex-direction: column;
+    gap: 0.3em;
+    text-align: center;
+  }
+  body .um-page .um-form-body {
+    padding: 0.85em;
+  }
+}
+@media (max-width: 590px) {
+  body [data-list] .admission-university-grid {
+    grid-template-columns: 1fr;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hub-shell * {
+    transition: none !important;
+    transform: none !important;
+  }
+}
+
+/* Isolate decorative artwork from neighbouring rules in the supplied boards. */
+[data-view='practice'] .hub-heading:after {
+  width: min(24%, 12em);
+  right: 6%;
+  height: auto;
+  aspect-ratio: 213/160;
+  top: 50%;
+  transform: translateY(-50%);
+  clip-path: polygon(43% 0, 67% 0, 67% 20%, 100% 20%, 100% 100%, 0 100%, 0 20%, 43% 20%);
+}
+body .um-page .um-heading-icon {
+  width: min(24%, 12.4em);
+  height: auto;
+  aspect-ratio: 354/216;
+  top: 50%;
+  transform: translateY(-50%);
+  clip-path: polygon(0 22%, 34% 22%, 34% 0, 49% 0, 49% 22%, 100% 22%, 100% 100%, 14% 100%, 14% 82%, 0 66%);
+}
+[data-list='saved'] .hub-heading:after {
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 32% 100%, 32% 71%, 0 71%);
+}
+[data-list='all'] .hub-heading:after {
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 26% 100%, 26% 76%, 0 76%);
+}
+.lessons-phase-navigation a:nth-child(2) i span {
+  clip-path: polygon(0 17%, 35% 17%, 35% 5%, 54% 5%, 54% 17%, 100% 17%, 100% 95%, 0 95%);
+}
+.lessons-phase-navigation a:nth-child(5) i span {
+  clip-path: inset(8% 0 6%);
+}
+body .um-page .um-topbar {
+  margin: 0;
+  min-height: 0;
+  padding: 0;
+}
+body .um-page .um-page-heading {
+  min-height: 7.2em;
+  padding-block: 0.45em;
+}
+body .um-page .um-intro,
+body .um-page .um-note {
+  margin: 0.48em 0;
+  line-height: 1.35;
+}
+body .um-page .um-field-group {
+  margin: 0 0 0.5em;
+}
+body .um-page .um-field-group legend {
+  margin-bottom: 0.38em;
+}
+body .um-page .um-degree-card {
+  border: 1px solid #9caedb !important;
+}
+body .um-page .um-degree-card.is-selected {
+  border: 2px solid var(--blue) !important;
+  background: #ebf3ff !important;
+}
+body .um-page .um-form-body {
+  padding-block: 0.65em;
+}
+body .um-page .um-progress {
+  margin-bottom: 0.6em;
+}
+body [data-list] .admission-card-rank-actions {
+  margin: 0;
+  flex-direction: row;
+  pointer-events: none;
+}
+body [data-list] .admission-card-shortlist {
+  pointer-events: auto;
+}
+body [data-list] .admission-card-topline {
+  align-items: center;
+}
+body [data-list] .admission-card-kicker {
+  display: none;
+}
+body [data-list] .admission-card-copy h2 {
+  margin: 0;
+}
+body [data-list] .admission-card-location {
+  margin-top: 0.25em;
+}
+body [data-list] .admission-match-ring {
+  width: 3em;
+  height: 3em;
+}
+body [data-list] .admission-rank-badge strong,
+body [data-list] .admission-rank-badge small {
+  color: #111827;
+}
+body [data-list] .admission-search-panel {
+  gap: 0.48em;
+}
+body [data-list] .admission-results-meta {
+  margin-top: -1.8em;
+  justify-content: flex-end;
+  pointer-events: none;
+}
+body [data-list] .admission-results-meta button {
+  pointer-events: auto;
+}
+body [data-list='saved'] .admission-results-meta {
+  margin-top: 0;
+  justify-content: space-between;
+}
+body .admission-university-page:has(.school-profile) > div {
+  width: min(95%, 76.8em);
+  font: var(--hub-font);
+  margin: auto;
+  padding: 0.8em 0;
+}
+@media (max-width: 960px) {
+  body [data-list] .admission-results-meta {
+    margin-top: 0;
+    justify-content: space-between;
+  }
+  body [data-list] .admission-results-meta span + span {
+    display: none;
+  }
+}
+@media (max-width: 760px) {
+  [data-view='practice'] .hub-heading:after {
+    right: 0;
+  }
+  body .um-page .um-page-heading {
+    min-height: 6em;
+  }
+  body .um-page .um-page-heading > .um-button {
+    margin: 0.6em 0 0;
+  }
+}
+body .um-page .um-back {
+  color: var(--blue);
+  font-weight: 800;
+}
+@media (max-width: 420px) {
+  body [data-list] .admission-filter-control {
+    padding-inline: 0.4em;
+  }
+  body [data-list] .admission-filter-control button[role='combobox'] {
+    padding-inline: 0;
+  }
+  body [data-list] .admission-listbox-popover {
+    min-width: min(78vw, 18rem);
+  }
+  body [data-list] .admission-filter-control:nth-child(even) .admission-listbox-popover {
+    left: auto;
+    right: 0;
+  }
+}

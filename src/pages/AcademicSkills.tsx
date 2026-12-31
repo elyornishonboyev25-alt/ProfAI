@@ -1,5 +1,4 @@
-import { useRef } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import { ArrowLeft, ArrowRight } from 'lucide-react'
 import CrystalHeader from '@/components/dashboard/crystal/CrystalHeader'
 import { useCopy } from '@/i18n/interface'
@@ -9,7 +8,7 @@ import './academic-skills.css'
 export default function AcademicSkills() {
   const { c } = useCopy()
   const t = useBillingText()
-  const trigger = useRef<HTMLButtonElement>(null)
+  const navigate = useNavigate()
   const resources = [
     ['/vocabulary', c('Vocabulary'), c('Review saved words and build lasting recall.')],
     [
@@ -27,12 +26,12 @@ export default function AcademicSkills() {
   return (
     <div className="skills-page">
       <div className="ivyCrystal study-top">
-        <CrystalHeader library practiceRef={trigger} />
+        <CrystalHeader library />
       </div>
       <div className="skills-shell">
         <section aria-labelledby="skills-title">
           <header>
-            <button onClick={() => trigger.current?.click()}>
+            <button onClick={() => navigate('/practice')}>
               <ArrowLeft />
               {t('Back to Practice', 'Mashqlarga qaytish', 'К практике')}
             </button>

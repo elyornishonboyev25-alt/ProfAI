@@ -1,3 +1,5 @@
+import { useBillingText } from '@/features/billing/copy'
+import '@/pages/hub.css'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { ArrowLeft, ArrowRight, BookOpen, Check, ChevronDown, CircleDollarSign, GraduationCap, Heart, MapPin, Search, ShieldCheck, SlidersHorizontal, Sparkles, Target, Trophy } from 'lucide-react'
@@ -83,6 +85,7 @@ export default function UniversityMatcher() {
 
 function MatcherWorkspace({ userId }: { userId?: string }) {
   const { c } = useCopy()
+  const t=useBillingText()
   const [params, setParams] = useSearchParams()
   const showingResults = params.get('view') === 'results'
   const storageKey = `ivygoo-university-matches-v2:${userId ?? 'guest'}`
@@ -173,22 +176,19 @@ function MatcherWorkspace({ userId }: { userId?: string }) {
         <Link to="/admission/shortlist" className="um-shortlist-link"><Heart size={16} /><UiText text="Shortlist" /><span>{shortlistCount}</span></Link>
       </nav>
       <header className="um-page-heading">
-        <span className="um-heading-icon"><Target size={25} /></span>
-        <div><h1>{showingResults ? <UiText text="Your university matches" /> : <UiText text="Find your university." />}</h1>
+        <span className="um-heading-icon" aria-hidden="true"><Target size={25} /></span>
+        <div><h1>{showingResults ? <UiText text="Your university matches" /> : t('Find Matches','Mosini topish','Подбор вузов')}</h1>
           <p><UiText text={showingResults ? 'A starting point for your next chapter. Explore, compare and save your favourites.' : 'Your goals, your scores, your next chapter. Let’s find a place for you.'} /></p></div>
         {showingResults && <button type="button" className="um-button um-button-secondary" onClick={adjust}><SlidersHorizontal size={16} /><UiText text="Adjust answers" /></button>}
       </header>
       {!showingResults ? <div className="um-builder">
-        <aside className="um-guide um-glass">
-          <div className="um-guide-title"><GraduationCap size={22} /><h2><UiText text="A plan that fits you" /></h2></div>
-          <p><UiText text="Three simple steps. A world of possibilities." /></p>
+        <div className="um-guide">
           <nav className="um-progress" aria-label={c('Matcher progress')}>
             {STEPS.map((item, index) => <button key={item.label} type="button" disabled={index + 1 > step} onClick={() => moveTo(index + 1)} className={`um-progress-step ${step === index + 1 ? 'is-current' : ''} ${step > index + 1 ? 'is-complete' : ''}`} aria-current={step === index + 1 ? 'step' : undefined}>
               <span className="um-progress-number">{step > index + 1 ? <Check size={17} /> : index + 1}</span><span><strong><UiText text={item.label} /></strong><small><UiText text={item.hint} /></small></span>
             </button>)}
           </nav>
-          <div className="um-guide-bottom"><ShieldCheck size={20} /><p><UiText text="Explore at your pace. You can leave any score blank and update it later." /></p></div>
-        </aside>
+        </div>
         <form className="um-form um-glass" noValidate onSubmit={(event) => {
           event.preventDefault()
           if (step === 3) { submit(); return }

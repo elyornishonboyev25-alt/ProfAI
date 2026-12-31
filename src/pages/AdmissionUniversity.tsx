@@ -1,3 +1,4 @@
+import './hub.css'
 import { useCopy } from '@/i18n/interface'
 import UiText from '@/components/common/UiText'
 import { useEffect, useState } from 'react'
@@ -9,13 +10,11 @@ import {
   CalendarDays,
   CircleDollarSign,
   ExternalLink,
-  GraduationCap,
   Globe2,
   Heart,
   Landmark,
   Leaf,
   MapPin,
-  Radar as RadarIcon,
   Sparkles,
   Star,
   TrendingUp,
@@ -64,7 +63,7 @@ function CampusHeroMedia({ name, image }: { name: string; image: ReturnType<type
         <img
           src={image.src}
           alt={uiCopy("{{value1}} campus", { value1: String(name) })}
-          className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-300 ${loaded ? 'opacity-80' : 'opacity-0'}`}
+          className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-300 ${loaded ? 'opacity-100' : 'opacity-0'}`}
           loading="eager"
           decoding="async"
           fetchPriority="high"
@@ -143,25 +142,10 @@ export default function AdmissionUniversity() {
 
   return (
     <div className="workspace-page admission-university-page relative min-h-screen overflow-hidden px-4 py-8 sm:px-6 lg:px-10">
-      <AmbientBackdrop variant="red" />
-
-      <div className="relative mx-auto w-full max-w-5xl space-y-6">
+      <div className="relative mx-auto w-full max-w-7xl space-y-6">
         {/* ----------------------------- Hero ----------------------------- */}
         <Reveal>
-          <section
-            className="admission-university-hero relative overflow-hidden rounded-[2rem] border border-white/10 p-6 text-white shadow-[0_30px_70px_rgba(15,23,42,0.28)] sm:p-9"
-            style={{ background: u.brand.gradient }}
-          >
-            <CampusHeroMedia name={u.name} image={campusImage} />
-            <div
-              className="absolute inset-0"
-              style={{ background: `linear-gradient(90deg, ${accent}dc 0%, ${accent}a8 46%, rgba(15,23,42,0.56) 100%)` }}
-            />
-            <div
-              className="pointer-events-none absolute -right-20 -top-24 h-72 w-72 rounded-full opacity-40 blur-3xl"
-              style={{ background: `radial-gradient(circle, ${accent}, transparent 70%)` }}
-            />
-            <div className="relative">
+          <section className="school-profile">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <button
                   onClick={() => navigate(admissionReturnTo, {
@@ -186,7 +170,7 @@ export default function AdmissionUniversity() {
                   {shortlisted ? <UiText text={"Shortlisted"} /> : <UiText text={"Add to shortlist"} />}
                 </button>
               </div>
-
+            <div className="school-intro">
               <div className="mt-6 flex flex-col gap-5 sm:flex-row sm:items-center">
                 <UniversityLogo id={u.id} name={u.name} brand={u.brand} website={u.website} size={104} rounded="1.5rem" priority />
                 <div className="min-w-0">
@@ -220,9 +204,22 @@ export default function AdmissionUniversity() {
                   </div>
                 </div>
               </div>
-
-              {/* Highlight stat cards */}
-              <div className="mt-7 grid gap-3 sm:grid-cols-3">
+              <div className="school-photo">
+            <CampusHeroMedia name={u.name} image={campusImage} />
+            {campusImage && (
+              <a
+                href={campusImage.attributionUrl}
+                target="_blank"
+                rel="noreferrer noopener"
+                className="absolute bottom-2 right-4 z-10 text-[9px] font-semibold text-white/55 transition hover:text-white/90"
+                onClick={(event) => event.stopPropagation()}
+              >
+                <UiText text={"Campus photo · Wikimedia Commons"} />
+              </a>
+            )}
+              </div>
+            </div>
+            <div className="school-stats">
                 <div className="rounded-2xl border border-white/15 bg-white/10 p-4 backdrop-blur">
                   <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-white/70"><UiText text={"QS World Ranking"} /></p>
                   <p className="mt-1 text-3xl font-black">{typeof u.rank === 'number' ? formatUniversityRank(u, '#') : <UiText text={"Not ranked"} />}</p>
@@ -249,18 +246,6 @@ export default function AdmissionUniversity() {
                   </p>
                 </div>
               </div>
-            </div>
-            {campusImage && (
-              <a
-                href={campusImage.attributionUrl}
-                target="_blank"
-                rel="noreferrer noopener"
-                className="absolute bottom-2 right-4 z-10 text-[9px] font-semibold text-white/55 transition hover:text-white/90"
-                onClick={(event) => event.stopPropagation()}
-              >
-                <UiText text={"Campus photo · Wikimedia Commons"} />
-              </a>
-            )}
           </section>
         </Reveal>
 
@@ -269,8 +254,7 @@ export default function AdmissionUniversity() {
           <Reveal delay={0.04} className="h-full">
             <section className="flex h-full flex-col rounded-[1.6rem] border border-slate-200 bg-white p-6 shadow-[0_14px_36px_rgba(15,23,42,0.05)] sm:p-8">
               <h2 className="flex items-center gap-2 text-xl font-black tracking-tight text-slate-900">
-                <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-white" style={{ background: accent }}>
-                  <GraduationCap className="h-4 w-4" />
+                <span className="school-about" aria-hidden="true">
                 </span>
                 <UiText text={"About"} /> {u.shortName}
               </h2>
@@ -293,8 +277,7 @@ export default function AdmissionUniversity() {
           <Reveal delay={0.06} className="h-full">
             <section className="flex h-full flex-col rounded-[1.6rem] border border-slate-200 bg-white p-6 shadow-[0_14px_36px_rgba(15,23,42,0.05)]">
               <h2 className="flex items-center gap-2 text-base font-black tracking-tight text-slate-900">
-                <span className="inline-flex h-7 w-7 items-center justify-center rounded-lg text-white" style={{ background: accent }}>
-                  <RadarIcon className="h-3.5 w-3.5" />
+                <span className="school-qs" aria-hidden="true">
                 </span>
                 <UiText text={"QS Performance"} />
               </h2>

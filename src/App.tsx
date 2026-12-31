@@ -101,6 +101,7 @@ const SharedShadowing = lazy(() => import('@/pages/SharedShadowing'))
 const ShadowingLab = lazy(() => import('@/pages/ShadowingLab'))
 const Podcast = lazy(() => import('@/pages/Podcast'))
 const Admission = lazy(() => import('@/pages/Admission'))
+const StudyHub = lazy(() => import('@/pages/StudyHub'))
 const AdmissionMatches = lazy(() => import('@/components/admission/UniversityMatcher'))
 const AdmissionLessons = lazy(() => import('@/pages/AdmissionLessons'))
 const AdmissionLesson = lazy(() => import('@/pages/AdmissionLesson'))
@@ -239,6 +240,7 @@ function App() {
     isStandaloneMode ||
     isVocabularyMode ||
     pathname === '/dashboard' ||
+    pathname === '/practice' || pathname === '/explore' ||
     pathname === '/free-tools' ||
     (pathname === '/' && Boolean(user)) ||
     pathname.startsWith('/mock') ||
@@ -305,13 +307,13 @@ function App() {
   // intentionally keep their standalone layouts.
   const isChallengeMap = /^\/sat\/hard-questions\/?$/.test(pathname) && !new URLSearchParams(location.search).get('q')
   const hasCrystalHeader = useHasWritingReport(pathname) || /^\/academic-skills\/?$/.test(pathname) || isLeaderboardMode || /^\/sat\/(in-process|calculator)\/?$/.test(pathname) || /^\/sat\/results\/[^/]+\/?$/.test(pathname) || /^\/results\/[^/]+\/?$/.test(pathname) || /^\/profile\/?$/.test(pathname) || isChallengeMap || (/^\/sat\/(mocks|question-bank)\/?$/.test(pathname) && !new URLSearchParams(location.search).get('review')) || isTestLibrary || /^\/dashboard\/?$/.test(pathname) || (pathname === '/' && Boolean(user))
-  const practicePage = /^\/(vocabulary|podcast|articles|shadowing-lab|ai-tutor|sat|ielts)(\/|$)/.test(pathname)
+  const practicePage = /^\/(practice|vocabulary|podcast|articles|shadowing-lab|ai-tutor|sat|ielts)(\/|$)/.test(pathname)
   const showStudyHeader =
     !isExamModeActive && !isTestMode && !isWelcome &&
     !hasCrystalHeader &&
     !isPublicStandalone &&
     !isClassWorkspaceMode &&
-    (!isFocusContentMode || isSatLibrary) && !isIeltsMockMode
+    (!isFocusContentMode || isSatLibrary || pathname.startsWith('/admission/universities/')) && !isIeltsMockMode
   const isAiTutorMode = pathname === '/ai-tutor'
   const isVocabularyPracticeMode = /^\/vocabulary\/my-words\/?$/.test(pathname) || /^\/vocabulary\/(?:ielts\/[^/]+\/[^/]+\/[^/]+|sat\/[^/]+\/[^/]+|articles\/[^/]+|my-words\/[^/]+\/(?:flashcards|matching|quiz|typing))(?:\/(?:flashcards|matching|quiz|typing))?\/?$/.test(pathname)
   const showAmbientBackground = !hasCrystalHeader && !isTestMode && !isFocusContentMode && !isLiveCommunityMode && !isGuestDiagnostic
@@ -430,6 +432,8 @@ function App() {
                     <BillingBoundary>{!accountData.ready ? <RouteLoader /> : <Routes location={location}>
                       <Route path="/" element={<AnimatedRoute dashboardEntrance={Boolean(user)}>{user ? <Dashboard /> : <Landing />}</AnimatedRoute>} />
                       <Route path="/diagnostic" element={<Navigate to="/register" replace />} />
+                      <Route path="/practice" element={<AnimatedRoute><StudyHub /></AnimatedRoute>} />
+                      <Route path="/explore" element={<AnimatedRoute><StudyHub explore /></AnimatedRoute>} />
                       <Route path="/dashboard" element={<AnimatedRoute dashboardEntrance><Dashboard /></AnimatedRoute>} />
                       <Route path="/journey-plan" element={<Navigate to="/dashboard" replace />} />
                       <Route path="/owner" element={<ProtectedRoute><OwnerRoute><AnimatedRoute><OwnerDashboard /></AnimatedRoute></OwnerRoute></ProtectedRoute>} />

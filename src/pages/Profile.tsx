@@ -1,5 +1,5 @@
 import UiText from '@/components/common/UiText'
-import { useRef, useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { useLocation, useNavigate } from 'react-router-dom'
 import {
@@ -108,7 +108,6 @@ function bestScore(records: ResultRecord[]) {
 
 export default function Profile() {
   const t = useBillingText()
-  const practice = useRef<HTMLButtonElement>(null)
   const navigate = useNavigate()
   const location = useLocation()
   const { c, language } = useCopy()
@@ -279,7 +278,7 @@ export default function Profile() {
   return (
     <div className="il-shell rs">
       <div className="ivyCrystal">
-        <CrystalHeader results practiceRef={practice} />
+        <CrystalHeader results />
       </div>
       <div className="il-body">
         <div className="il-title">
@@ -297,7 +296,7 @@ export default function Profile() {
               aria-label={c('Search tests')}
             />
           </label>
-          <button className="rs-practice" onClick={() => practice.current?.click()}>
+          <button className="rs-practice" onClick={() => navigate('/practice')}>
             {c('Practice')}
             <ArrowUpRight size={18} />
           </button>
@@ -570,7 +569,7 @@ export default function Profile() {
                   <UiText text="Show all results" />
                 </button>
               ) : (
-                <button type="button" className="mr-button primary" onClick={() => practice.current?.click()}>
+                <button type="button" className="mr-button primary" onClick={() => navigate('/practice')}>
                   <UiText text="Browse tests" /> <ArrowUpRight aria-hidden="true" />
                 </button>
               )}

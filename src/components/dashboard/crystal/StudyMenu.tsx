@@ -31,7 +31,7 @@ import { apiClient } from '@/lib/apiClient'
 import './study-menu.css'
 
 type Group = { title: string; path?: string; items: [string, string, LucideIcon][] }
-export function StudyMenu({ explore, close }: { explore: boolean; close: () => void }) {
+export function StudyMenu({ explore }: { explore: boolean }) {
   const { c } = useCopy()
   const t = useBillingText()
   const user = useAuthStore((s) => s.user)
@@ -107,7 +107,7 @@ export function StudyMenu({ explore, close }: { explore: boolean; close: () => v
           <i aria-hidden="true" />
           <h3>
             {group.path ? (
-              <Link onClick={close} to={group.path}>
+              <Link to={group.path}>
                 {group.title}
                 <ArrowRight />
               </Link>
@@ -116,9 +116,10 @@ export function StudyMenu({ explore, close }: { explore: boolean; close: () => v
             )}
           </h3>
           {group.items.map(([label, path, Icon]) => (
-            <Link key={path} to={path} onClick={close}>
+            <Link key={path} to={path}>
               <Icon aria-hidden="true" />
               {label}
+              <ArrowRight className="hub-arrow" aria-hidden="true" />
             </Link>
           ))}
         </section>

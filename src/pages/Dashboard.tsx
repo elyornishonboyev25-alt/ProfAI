@@ -11,7 +11,7 @@ import type { ResultRecord } from '@/utils/resultsHistory'
 import '@/components/dashboard/crystal/dashboard.css'
 import { useCopy } from '@/i18n/interface'
 
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 
 import { useAsyncData } from '@/hooks/useAsyncData'
@@ -143,7 +143,6 @@ export default function Dashboard() {
   )
   const { ieltsTarget, satTarget } = resolveScoreGoals(accountProfile, overview.targets, profile)
   const t = useBillingText()
-  const practiceRef = useRef<HTMLButtonElement>(null)
   const sessions = useSpeakingStore((s) => s.sessions)
   const {
     data: history,
@@ -187,17 +186,10 @@ export default function Dashboard() {
   ]
   return (
     <div className="ivyCrystal">
-      <CrystalHeader practiceRef={practiceRef} name={firstName}>
-        {drafts.map((a) => (
-          <button key={a.id} onClick={() => resume(a)}>
-            {a.title}
-            <ArrowRight />
-          </button>
-        ))}
-      </CrystalHeader>
+      <CrystalHeader name={firstName} />
       <div className="ic-title">
         <h1>{t('Study overview', 'O‘qish statistikasi', 'Обзор занятий')}</h1>
-        <button className="ic-black" onClick={() => practiceRef.current?.click()}>
+        <button className="ic-black" onClick={() => navigate('/practice')}>
           <Plus />
           {t('New practice', 'Yangi mashq', 'Начать')}
         </button>

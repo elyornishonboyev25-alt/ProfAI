@@ -1,4 +1,4 @@
-import { useRef, useState, type ReactNode, type Ref } from 'react'
+import { useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ChartNoAxesColumn, Compass, Dumbbell, House, X } from 'lucide-react'
 import { useCopy } from '@/i18n/interface'
@@ -7,22 +7,18 @@ import { useAuthStore } from '@/store/authStore'
 import './dashboard.css'
 import { createPortal } from 'react-dom'
 import NotificationsBell from '@/components/layout/NotificationsBell'
-import { AccountMenu, StudyMenu } from './StudyMenu'
+import { AccountMenu } from './StudyMenu'
 import { ProfileAvatar } from '@/components/profile/ProfileAvatar'
 
 export default function CrystalHeader({
   library = false,
   results = false,
   exploring = false,
-  practiceRef,
-  children,
   name,
 }: {
   library?: boolean
   results?: boolean
   exploring?: boolean
-  practiceRef?: Ref<HTMLButtonElement>
-  children?: ReactNode
   name?: string
 }) {
   const user = useAuthStore((s) => s.user)
@@ -30,23 +26,14 @@ export default function CrystalHeader({
   const firstName = name || user?.nickname || user?.fullName
   const t = useBillingText()
   const dialog = useRef<HTMLDialogElement>(null)
-  const [menu, setMenu] = useState<'practice' | 'explore' | 'account' | null>(null)
+  const [menu, setMenu] = useState<'account' | null>(null)
   const close = () => dialog.current?.close()
-  const openMenu = (value: 'practice' | 'explore' | 'account') => {
+  const openMenu = (value: 'account') => {
     setMenu(value)
     dialog.current?.showModal()
     dialog.current?.scrollTo(0, 0)
   }
-  const current =
-    menu && menu !== 'account'
-      ? menu
-      : library
-        ? 'practice'
-        : results
-          ? 'results'
-          : exploring
-            ? 'explore'
-            : 'home'
+  const current = library ? 'practice' : results ? 'results' : exploring ? 'explore' : 'home'
   const practice = t('Practice', 'Mashq', 'Практика')
   const more = t('Explore', 'Bo‘limlar', 'Разделы')
   return (
@@ -61,29 +48,16 @@ export default function CrystalHeader({
             <House />
             {t('Home', 'Asosiy', 'Главная')}
           </Link>
-          <button
-            ref={practiceRef}
-            aria-current={current === 'practice' ? 'page' : undefined}
-            aria-haspopup="dialog"
-            aria-expanded={menu === 'practice'}
-            onClick={() => openMenu('practice')}
-          >
-            <Dumbbell />
-            {practice}
-          </button>
+          <Link to="/practice" aria-current={current === 'practice' ? 'page' : undefined}>
+            <Dumbbell />{practice}
+          </Link>
           <Link aria-current={current === 'results' ? 'page' : undefined} to="/profile">
             <ChartNoAxesColumn />
             {t('Results', 'Natijalar', 'Итоги')}
           </Link>
-          <button
-            aria-current={current === 'explore' ? 'page' : undefined}
-            aria-haspopup="dialog"
-            aria-expanded={menu === 'explore'}
-            onClick={() => openMenu('explore')}
-          >
-            <Compass />
-            {more}
-          </button>
+          <Link to="/explore" aria-current={current === 'explore' ? 'page' : undefined}>
+            <Compass />{more}
+          </Link>
         </nav>
         <div className="ic-user">
           <NotificationsBell />
@@ -113,26 +87,13 @@ export default function CrystalHeader({
             <div className="study-panel">
               <div className="study-heading">
                 <h2 id="study-menu-heading">
-                  {menu === 'account'
-                    ? t('Account', 'Hisob', 'Аккаунт')
-                    : menu === 'explore'
-                      ? more
-                      : practice}
+                  {t('Account', 'Hisob', 'Аккаунт')}
                 </h2>
                 <button onClick={close} aria-label={uiCopy('Close')}>
                   <X />
                 </button>
               </div>
-              {menu === 'account' ? (
-                <AccountMenu close={close} />
-              ) : (
-                <StudyMenu explore={menu === 'explore'} close={close} />
-              )}
-              {menu === 'practice' && children && (
-                <div className="study-resume" onClick={close}>
-                  {children}
-                </div>
-              )}
+              <AccountMenu close={close} />
             </div>
           )}
         </dialog>,

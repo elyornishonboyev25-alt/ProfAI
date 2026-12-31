@@ -1,15 +1,24 @@
+import { useBillingText } from '@/features/billing/copy'
+import {HubBack} from './Journey'
+import {useLocation} from 'react-router-dom'
 import { useCopy } from '@/i18n/interface'
 import UiText from '@/components/common/UiText'
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { ArrowLeft, ArrowRight, ArrowUpRight, BookOpen, CheckCircle2, Clock3, GraduationCap } from 'lucide-react'
-import { ProgressRing } from '@/components/fx'
+import { ArrowRight, ArrowUpRight, CheckCircle2, Clock3 } from 'lucide-react'
 import LucideIcon from '@/components/admission/LucideIcon'
-import { getLessons, getLessonsByPhase, lessonPhases, LESSON_COUNT, totalLessonMinutes } from '@/data/admission'
+import { getLessons, getLessonsByPhase, lessonPhases, LESSON_COUNT } from '@/data/admission'
 import { getCompletedLessons, subscribeLessonProgress } from '@/utils/admissionProgressStore'
 import './admission-lessons.css'
 
 export default function AdmissionLessons() {
+  const t=useBillingText()
+  const {hash}=useLocation()
+  useEffect(()=>{
+    if(!hash)return
+    const frame=requestAnimationFrame(()=>document.getElementById(hash.slice(1))?.scrollIntoView())
+    return ()=>cancelAnimationFrame(frame)
+  },[hash])
   const { c: uiCopy } = useCopy()
   const [completed, setCompleted] = useState<Set<string>>(() => getCompletedLessons())
   useEffect(() => subscribeLessonProgress(() => setCompleted(getCompletedLessons())), [])
@@ -22,32 +31,26 @@ export default function AdmissionLessons() {
   return (
     <main className="workspace-page admission-lessons-page">
       <div className="lessons-shell">
-        <Link to="/admission" className="route-back-button lessons-back">
-          <ArrowLeft size={16} aria-hidden="true" /><UiText text="Back to Applications" />
-        </Link>
-
-        <header className="lessons-hero lessons-glass">
-          <div className="lessons-hero-copy">
-            <span className="lessons-eyebrow"><GraduationCap size={16} aria-hidden="true" /><UiText text="Study-Abroad Track" /></span>
+        <HubBack/>
+        <header className="hub-heading">
             <h1><UiText text="Study Abroad" /> <span><UiText text="Lessons" /></span></h1>
-            <p>{LESSON_COUNT}<UiText text="-lesson roadmap that walks you through the entire journey — five phases, from your first decision to thriving on campus. Follow it in order, or jump straight to the phase you need next." /></p>
-            <div className="lessons-hero-facts">
-              <span><BookOpen size={16} aria-hidden="true" /><strong>{LESSON_COUNT}</strong> <UiText text="Lessons" /></span>
-              <span><Clock3 size={16} aria-hidden="true" /><strong>≈ {Math.round(totalLessonMinutes / 60)}h</strong> <UiText text="Study time" /></span>
-              <span><UiText text="Self-paced" /></span>
-            </div>
-          </div>
-          <div className="lessons-progress-panel" role="status" aria-live="polite">
-            <ProgressRing value={progress} size={112} stroke={8} from="rgb(var(--ivy-primary-500-rgb)/1)" to="rgb(var(--ivy-primary-600-rgb)/1)" trackColor="rgba(150,165,187,.22)">
-              <strong className="lessons-progress-value">{progress}%</strong>
-            </ProgressRing>
-            <div>
-              <span className="lessons-eyebrow"><UiText text="Overall progress" /></span>
-              <p className="lessons-progress-count"><strong>{completedCount}</strong><span> / {LESSON_COUNT}</span></p>
-              <p className="lessons-progress-label"><UiText text="Lessons completed" /></p>
-            </div>
-          </div>
+          <p>{t('A complete guide to planning, applying and going abroad.','Chet elda o‘qish va hujjat topshirish bo‘yicha qo‘llanma.','Как подготовиться к учёбе за рубежом и подать документы.')}</p>
         </header>
+        <label className="hub-overall"><progress max={100} value={progress}/>{progress}% {t('Complete','Tugallandi','Пройдено')}</label>
+        <nav className="lessons-phase-navigation" aria-label={uiCopy("Study-abroad phases")}>
+          {lessonPhases.map((phase) => {
+            const phaseLessons = getLessonsByPhase(phase.id)
+            const done = phaseLessons.filter((lesson) => completed.has(lesson.slug)).length
+            return (
+              <a key={phase.id} href={`#phase-${phase.id}`} className="lessons-phase-link lessons-glass">
+                <i aria-hidden="true"><span/></i>
+                <strong>{phase.title}</strong>
+                <progress aria-label={phase.title} max={phaseLessons.length} value={done}/>
+                <span>{Math.round(done/phaseLessons.length*100)}%</span><ArrowRight/>
+              </a>
+            )
+          })}
+        </nav>
 
         <Link to={nextLesson ? `/admission/lessons/${nextLesson.slug}` : '/admission/universities'} className="lessons-resume lessons-glass">
           <span className="lessons-resume-icon" aria-hidden="true">{nextLesson ? <LucideIcon name={nextLesson.icon} className="h-6 w-6" /> : <CheckCircle2 size={24} />}</span>
@@ -57,20 +60,6 @@ export default function AdmissionLessons() {
           </span>
           <span className="lessons-resume-action"><UiText text={nextLesson ? 'Continue' : 'Explore universities →'} /><ArrowRight size={18} aria-hidden="true" /></span>
         </Link>
-
-        <nav className="lessons-phase-navigation" aria-label={uiCopy("Study-abroad phases")}>
-          {lessonPhases.map((phase, index) => {
-            const phaseLessons = getLessonsByPhase(phase.id)
-            const done = phaseLessons.filter((lesson) => completed.has(lesson.slug)).length
-            return (
-              <a key={phase.id} href={`#phase-${phase.id}`} className="lessons-phase-link lessons-glass">
-                <span className="lessons-phase-link-top"><LucideIcon name={phase.icon} className="h-5 w-5" /><span>{String(index + 1).padStart(2, '0')}</span></span>
-                <strong>{phase.title}</strong>
-                <span className="lessons-phase-link-bottom"><UiText text="Phase" /> {index + 1}<span>{done}/{phaseLessons.length}<ArrowUpRight size={14} aria-hidden="true" /></span></span>
-              </a>
-            )
-          })}
-        </nav>
 
         <div className="lessons-phases">
           {lessonPhases.map((phase, index) => {

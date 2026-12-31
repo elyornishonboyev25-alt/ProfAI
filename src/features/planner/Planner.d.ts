@@ -17,9 +17,17 @@ export function Journey(props: {
   busy: boolean
   error: string
 }): JSX.Element
-export function StudyHome(props: {
-  data: PlanView | null
-  day: number
-  D: (day: number) => void
-  retry: () => void
-}): JSX.Element
+export type HomeProfile = {
+  name: string
+  streak: number
+  draft?: { title: string; resume: () => void }
+}
+export function StudyHome(
+  props: HomeProfile & {
+    loading: boolean
+    data?: PlanView | null
+    day: number
+    D: (day: number) => void
+    retry: () => void
+  },
+): JSX.Element

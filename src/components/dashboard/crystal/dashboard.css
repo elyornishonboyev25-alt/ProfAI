@@ -707,3 +707,18 @@
     }
   }
 }
+
+.app-shell .ivyCrystal.ivyCrystal.study-home {
+  width: 100%;
+  max-width: 1360px;
+  background: transparent;
+  padding: 0 clamp(14px, 3cqw, 44px) 52px;
+}
+.app-shell:has(.study-home) .workspace-main {
+  background: linear-gradient(160deg, #f6f9ff, #edf3fc 50%, #f7faff) !important;
+}
+.ivyCrystal.ivyCrystal .home-return {
+  margin-top: 1.2em;
+  font-size: 0.94em;
+  color: #264f94;
+}

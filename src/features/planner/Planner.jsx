@@ -34,13 +34,18 @@ import {
   X,
   Crown,
   Settings2,
-  TrendingUp,
+  Flame,
+  ChartNoAxesCombined,
+  Plus,
+  Play,
+  CircleCheckBig,
 } from 'lucide-react'
 import { Emblem, Destination, Trail, Quiz } from './Journey'
 import { example, skills, bands, tracks, dateAt, offset, pad, stages } from './plan'
 import { schedule } from '../../../backend/src/utils/studySchedule'
 import { createPortal } from 'react-dom'
 import { useNavigate } from 'react-router-dom'
+import homeCss from './study-home.css?inline'
 import css from './planner.css?inline'
 import authCss from '../../styles/gmail-access.css?inline'
 import './font.css'
@@ -465,7 +470,7 @@ function Frame({ children, home = false }) {
       {root &&
         createPortal(
           <>
-            <style>{(home ? '' : authCss) + css}</style>
+            <style>{home ? homeCss : authCss + css}</style>
             {children}
           </>,
           root,
@@ -856,338 +861,472 @@ export function Journey({ initial, save, user, children, busy, error }) {
     </Frame>
   )
 }
-export function StudyHome({ data, day, D, retry }) {
+
+function HomeHeader({ name, draft, streak }) {
   const navigate = useNavigate()
-  const [view, V] = useState('All')
-  const { g, paid, tasks: ts = [], wins, promote, serial } = data || {}
-  const go = (p) => {
-    if (p === 'edit')
-      navigate('/welcome/setup', {
-        state: {
-          editing: true,
-          goals: g,
-        },
-      })
-    else navigate(p === 'price' ? '/premium' : '/welcome/free')
-  }
-  if (!g || !exams(g).some((k) => g.dates[k] > 0))
-    return (
-      <Frame home>
-        <div className="homebase">
-          <div>
-            <h3>
-              {!data ? 'Couldn’t load your plan' : g ? 'Ready for a new goal?' : 'Your personal study plan'}
-            </h3>
-            <p>{!data ? 'Check your connection and try again.' : 'Choose IELTS, Digital SAT or both.'}</p>
-          </div>
-          <Action onClick={() => (!data ? retry() : go('edit'))}>
-            {!data ? 'Try again' : 'Build my plan'}
-          </Action>
-        </div>
-      </Frame>
-    )
-  const keys = exams(g),
-    max = remaining(g),
-    week = Math.floor(day / 7) * 7
-  const left = keys.filter((k) => g.dates[k] > day).sort((a, b) => g.dates[a] - g.dates[b]),
-    nearest = ts.length && ['math', 'sat'].includes(ts[0].k) ? 1 : left[0]
-  const count = ts.filter((a) => a.done).length,
-    next = ts.find((a) => !a.done && !a.blocked)
-  const tomorrow = paid && day + 1 < max ? schedule(g, day + 1, serial + day + 1)[0] : null
-  const launch = (a) => {
-    if (!day && !a.blocked && a.url)
-      navigate(a.url, {
-        state: {
-          returnTo: '/dashboard',
-        },
-      })
-  }
-  const select = (n) => {
-    D(n)
-    V('All')
-  }
-  const change = (n) => {
-    select(n)
-    window.scrollTo(0, 0)
-  }
-  const all = ts
-    .map((a) => ({
-      ...a,
-      disabled: day > 0 || a.blocked,
-      desc:
-        a.blocked && !day
-          ? 'Submit the test to open your review.'
-          : a.done && a.total
-            ? a.correct + ' / ' + a.total + ' correct'
-            : a.desc,
-    }))
-    .filter((a) => view === 'All' || a.done === (view === 'Done'))
-  const upcoming = g.dates[nearest] - day
   return (
-    <Frame home>
-      <div className="workspace">
-        <main className="dashboard">
-          <div className="row boardnav">
-            <button className="link" onClick={() => navigate('/podcast')}>
-              <Podcast />
-              Podcasts
-            </button>
-            <button className="link" onClick={() => go('edit')}>
-              <Settings2 />
-              Edit goals
-            </button>
-          </div>
-          <div className={'artcover heroBoard destination' + nearest}>
-            <div className="heroContent">
-              <span className="caps">
-                <i />
-                {paid
-                  ? day === 0
-                    ? next
-                      ? 'Up next'
-                      : 'All done'
-                    : 'Preview · ' + fmt(day)
-                  : 'Premium study plan'}
+    <>
+      <header>
+        <div>
+          <div className="date">
+            {fmt(0, { weekday: 'long', day: 'numeric', month: 'long' })}
+            {streak > 0 && (
+              <span className="streak">
+                <Flame />
+                {streak} day streak
               </span>
-              <h1>{paid ? next?.title || 'Day complete!' : 'Your plan is saved'}</h1>
-              <p>
-                {paid
-                  ? next?.desc || 'Your next practice day is ready.'
-                  : 'Unlock your daily schedule and see how your results shape each new session.'}
+            )}
+          </div>
+          <h1>
+            Welcome back, <bdi>{name}</bdi>
+          </h1>
+        </div>
+        <div className="actions">
+          <button
+            className="light"
+            onClick={() => navigate('/dashboard?view=overview')}
+            aria-label="Study overview"
+            title="Study overview"
+          >
+            <ChartNoAxesCombined />
+            <span>Overview</span>
+          </button>
+          <button
+            className="dark"
+            onClick={() => navigate('/practice')}
+            aria-label="New practice"
+            title="New practice"
+          >
+            <Plus />
+            <span>New practice</span>
+          </button>
+        </div>
+      </header>
+      {draft && (
+        <button className="draft" onClick={draft.resume}>
+          <RotateCcw />
+          Resume {draft.title}
+          <ArrowRight />
+        </button>
+      )}
+    </>
+  )
+}
+function Shortcuts() {
+  const navigate = useNavigate()
+  return (
+    <section className="box shortcuts">
+      <h2>Quick practice</h2>
+      <div>
+        {[
+          [BookOpen, 'IELTS', 'Practice a skill or take a mock', '/ielts/tests'],
+          [GraduationCap, 'Digital SAT', 'Start a timed module or mock', '/sat/mocks'],
+          [Podcast, 'Podcasts', 'Listen and take notes', '/podcast'],
+          [FileText, 'Articles', 'Read and learn new words', '/articles'],
+        ].map(([Icon, title, desc, path]) => (
+          <button key={path} onClick={() => navigate(path)}>
+            <Icon />
+            <strong>{title}</strong>
+            <small>{desc}</small>
+            <ChevronRight />
+          </button>
+        ))}
+      </div>
+    </section>
+  )
+}
+
+function DailySchedule({ day, max, select, tasks, loading, launch, next }) {
+  const [filter, setFilter] = useState('All')
+  const week = Math.floor(day / 7) * 7
+  const count = tasks.filter((t) => t.done).length
+  const visible = tasks.filter((t) => filter === 'All' || Boolean(t.done) === (filter === 'Done'))
+  const stamp = (n) => fmt(n, { day: 'numeric', month: 'short' })
+  const change = (n) => {
+    setFilter('All')
+    select(n)
+  }
+  return (
+    <section className="box schedule">
+      <div className="row">
+        <h2>Study plan</h2>
+        <div className="paging">
+          {day > 0 && (
+            <button className="text" onClick={() => change(0)}>
+              Today
+            </button>
+          )}
+          <button aria-label="Previous week" disabled={!week} onClick={() => change(week - 7)}>
+            <ChevronLeft />
+          </button>
+          <strong>
+            {stamp(week)} – {stamp(Math.min(week + 6, max - 1))}
+          </strong>
+          <button aria-label="Next week" disabled={week + 7 >= max} onClick={() => change(week + 7)}>
+            <ChevronRight />
+          </button>
+        </div>
+      </div>
+      <div className="week">
+        {Array.from({ length: 7 }, (_, i) => week + i).map((n) => (
+          <button
+            key={n}
+            disabled={n >= max}
+            aria-label={fmt(n)}
+            aria-pressed={n === day}
+            onClick={() => change(n)}
+          >
+            {fmt(n, { weekday: 'short' })}
+            <b>{dateAt(n).getDate()}</b>
+          </button>
+        ))}
+      </div>
+      {loading ? (
+        <div className="placeholder" role="status">
+          Loading activities…
+        </div>
+      ) : (
+        <>
+          <div className="row control">
+            <div className="filter" role="group" aria-label="Filter tasks">
+              {['All', 'To do', 'Done'].map((f) => (
+                <button key={f} aria-pressed={filter === f} onClick={() => setFilter(f)}>
+                  {f} <b>{f === 'All' ? tasks.length : f === 'Done' ? count : tasks.length - count}</b>
+                </button>
+              ))}
+            </div>
+            <small>
+              <Clock3 />~{duration(sum(tasks))}
+            </small>
+          </div>
+          <div className="mobile-meter">
+            <progress value={count} max={tasks.length || 1} />
+            {count}/{tasks.length} done
+          </div>
+          <div className="tasks">
+            {visible.map((task) => {
+              const Icon = iconMap[task.k] || Target
+              const blocked = (task.blocked || !task.url) && !day
+              const current = !day && task === next
+              const detail = blocked
+                ? 'Complete the test to unlock your review.'
+                : task.done && task.total
+                  ? task.correct + ' / ' + task.total + ' correct'
+                  : task.desc
+              return (
+                <button
+                  key={task.resource}
+                  className={'lesson' + (current ? ' current' : '')}
+                  disabled={day > 0 || blocked || !task.url}
+                  onClick={() => launch(task)}
+                >
+                  <i className={task.k}>
+                    <Icon />
+                  </i>
+                  <span className="copy">
+                    <strong>{task.title}</strong>
+                    <small>{detail}</small>
+                  </span>
+                  {task.m > 0 && !['article', 'shadow', 'review'].includes(task.k) && task.minutes !== -1 && (
+                    <small className="time">{minLabel(task.m)}</small>
+                  )}
+                  {task.done ? (
+                    <CircleCheckBig aria-label="Completed" className="done" />
+                  ) : blocked ? (
+                    <LockKeyhole aria-label="Locked" />
+                  ) : current ? (
+                    <span className="play">
+                      <Play />
+                    </span>
+                  ) : (
+                    !day && <ChevronRight />
+                  )}
+                </button>
+              )
+            })}
+            {!visible.length && (
+              <p className="blank">
+                {filter === 'Done'
+                  ? 'Your completed activities will appear here.'
+                  : tasks.length
+                    ? 'All activities complete.'
+                    : 'No activities scheduled.'}
               </p>
-              {paid && day ? (
-                <button className="startnext" onClick={() => change(0)}>
-                  Back to today
-                  <ArrowLeft />
-                </button>
-              ) : paid && next ? (
-                <button className="startnext" onClick={() => launch(next)}>
-                  Open activity
-                  <ArrowRight />
-                </button>
-              ) : !paid ? (
-                <div className="payrow">
-                  <button className="startnext" onClick={() => go('price')}>
-                    <LockKeyhole />
-                    Explore Premium
-                  </button>
-                  <button className="freebtn" onClick={() => go('free')}>
-                    Try a free test
-                  </button>
-                </div>
-              ) : tomorrow ? (
-                <button className="startnext" onClick={() => change(day + 1)}>
-                  See next day
-                  <ArrowRight />
-                </button>
-              ) : null}
+            )}
+          </div>
+          <small className="auto">
+            <CircleCheck />
+            Progress updates automatically as you study.
+          </small>
+        </>
+      )}
+    </section>
+  )
+}
+
+function Targets({ g, day, edit }) {
+  const keys = exams(g).sort((a, b) => g.dates[a] - g.dates[b])
+  return (
+    <section className="box targets">
+      <div className="row">
+        <h3>
+          <Target />
+          Exam goals
+        </h3>
+        <button className="text" onClick={edit} aria-label="Edit goals">
+          <Settings2 />
+          Edit
+        </button>
+      </div>
+      {keys.map((k) => {
+        const left = g.dates[k] - day
+        return (
+          <div className="goal" key={k}>
+            <div className="row">
+              <strong>
+                {label(k)} <b>{score(g, k)}</b>
+              </strong>
+              <span>
+                {left > 0
+                  ? left + (left === 1 ? ' day left' : ' days left')
+                  : left === 0
+                    ? 'Exam day'
+                    : 'Past date'}
+              </span>
+            </div>
+            <small>{fmt(g.dates[k])}</small>
+            <div className="scores">
+              {(k ? ['Math', 'R&W'] : ['L', 'R', 'W', 'S']).map((s, i) => (
+                <span key={s}>
+                  {s} <b>{k ? (i ? g.score - g.math : g.math) : pretty(g.parts[i])}</b>
+                </span>
+              ))}
             </div>
           </div>
-          <div className={'dashgrid ' + (paid ? '' : 'basic')}>
-            <section>
-              <div className="row">
-                <h2>My study plan</h2>
-                <span className={'tag ' + (paid ? '' : 'gold')}>
-                  <Crown />
-                  Premium
-                </span>
+        )
+      })}
+    </section>
+  )
+}
+export function StudyHome({ data, day, D, retry, loading, ...profile }) {
+  const navigate = useNavigate()
+  const { g, paid, tasks = [], wins = 0, promote, serial = 0 } = data || {}
+  const edit = () => navigate('/welcome/setup', { state: { editing: true, goals: g } })
+  const launch = (task) => {
+    if (!day && !loading && task?.url && !task.blocked)
+      navigate(task.url, { state: { returnTo: '/dashboard' } })
+  }
+  const max = g ? remaining(g) : 0
+  const next = tasks.find((task) => !task.done && !task.blocked && task.url)
+  const done = tasks.filter((task) => task.done).length
+  const finished = tasks.length > 0 && done === tasks.length
+  const percent = Math.round((100 * done) / Math.max(1, tasks.length))
+  const nearest =
+    g &&
+    (['math', 'sat'].includes(tasks[0]?.k)
+      ? 1
+      : exams(g)
+          .filter((k) => g.dates[k] > day)
+          .sort((a, b) => g.dates[a] - g.dates[b])[0])
+  const tomorrow = paid && !loading && day + 1 < max ? schedule(g, day + 1, serial + day + 1)[0] : null
+  const jump = (n) => {
+    D(n)
+    window.scrollTo(0, 0)
+  }
+  const expired = max <= 0
+  const locked = !expired && !paid
+  const pending = loading && !g
+  const failed = !loading && !data
+  function heroDetails() {
+    if (failed)
+      return [
+        'Study plan',
+        'Your plan couldn’t load',
+        'Check your connection and try again.',
+        'Try again',
+        retry,
+      ]
+    if (expired)
+      return [
+        'Personal study plan',
+        g ? 'Set your next goal' : 'Plan your exam prep',
+        'Choose IELTS, Digital SAT or both. Get a daily schedule that adjusts to your results.',
+        'Build my plan',
+        edit,
+      ]
+    if (locked)
+      return [
+        'Premium study plan',
+        'Your plan is ready',
+        'Unlock your daily tasks, personal review sessions and progress tracking.',
+        'Explore Premium',
+        () => navigate('/premium'),
+      ]
+    if (day)
+      return [
+        'Schedule preview',
+        fmt(day, { weekday: 'long', day: 'numeric', month: 'long' }),
+        loading
+          ? 'Loading your schedule…'
+          : 'Practice opens on this date. Your results may change the tasks below.',
+        'Back to today',
+        () => jump(0),
+      ]
+    if (loading) return ['Study plan', 'Today’s practice', 'Loading your schedule…']
+    if (next) return ['Up next', next.title, next.desc, 'Start activity', () => launch(next)]
+    if (finished)
+      return [
+        'Day complete',
+        'Great work, ' + profile.name + '!',
+        'You finished all ' + done + ' activities for today.',
+        tomorrow ? 'Preview tomorrow' : 'See overview',
+        () => (tomorrow ? jump(1) : navigate('/dashboard?view=overview')),
+      ]
+    return [
+      'Study plan',
+      'No available tasks',
+      'Refresh your schedule to check for updates.',
+      'Refresh',
+      retry,
+    ]
+  }
+  const [eyebrow, title, detail, action, onAction] = heroDetails()
+  return (
+    <Frame home>
+      <HomeHeader {...profile} />
+      {pending ? (
+        <div className="placeholder" role="status">
+          Loading your study plan…
+        </div>
+      ) : (
+        <>
+          <section className="summit">
+            <div>
+              <span className="kicker">
+                {locked ? <Crown /> : finished && !day ? <CircleCheck /> : <i />}
+                {eyebrow}
+              </span>
+              <h2>{title}</h2>
+              <p>{detail}</p>
+              <div className="hero-actions">
+                {action && (
+                  <button className="dark" onClick={onAction}>
+                    {locked && <LockKeyhole />}
+                    {action}
+                    <ArrowRight />
+                  </button>
+                )}
+                {locked && (
+                  <button className="text" onClick={() => navigate('/welcome/free')}>
+                    Try a free test
+                  </button>
+                )}
               </div>
-              {!paid ? (
-                <div className="locked">
-                  <span className="tile hero">
+            </div>
+          </section>
+          {failed && day > 0 && (
+            <button className="text" onClick={() => jump(0)}>
+              Back to today
+            </button>
+          )}
+          {expired ? (
+            <Shortcuts />
+          ) : (
+            <div className="columns">
+              {locked ? (
+                <div className="free">
+                  <section className="box lock">
                     <LockKeyhole />
-                  </span>
-                  <h3>Daily practice is locked</h3>
-                  <p>Keep your goals for free. You can unlock your plan at any time.</p>
+                    <div>
+                      <h3>
+                        Daily schedule <span>Premium</span>
+                      </h3>
+                      <p>Your targets are saved. You can still practise individual skills below.</p>
+                    </div>
+                  </section>
+                  <Shortcuts />
                 </div>
               ) : (
-                <>
-                  <div className="row weekhead">
-                    <button
-                      className="square"
-                      disabled={!week}
-                      aria-label="Previous week"
-                      onClick={() => select(week - 7)}
-                    >
-                      <ChevronLeft />
-                    </button>
-                    <div className="weekrange">
-                      <b>
-                        {fmt(week, {
-                          day: 'numeric',
-                          month: 'short',
-                        })}{' '}
-                        –{' '}
-                        {fmt(Math.min(week + 6, max - 1), {
-                          day: 'numeric',
-                          month: 'short',
-                        })}
-                      </b>
-                      <button className="link" onClick={() => select(0)}>
-                        Today
+                <DailySchedule
+                  key={day}
+                  day={day}
+                  max={max}
+                  tasks={tasks}
+                  loading={loading}
+                  select={D}
+                  launch={launch}
+                  next={next}
+                />
+              )}
+              <aside>
+                {paid && !loading && (
+                  <section className="box progress">
+                    {!day && (
+                      <div className="meter" style={{ '--value': percent + '%' }}>
+                        <strong>{percent}%</strong>
+                      </div>
+                    )}
+                    <div>
+                      <h3>{day ? 'Planned activities' : 'Daily progress'}</h3>
+                      <p>
+                        {day
+                          ? tasks.length + ' tasks · ' + duration(sum(tasks))
+                          : done + ' of ' + tasks.length + ' tasks complete'}
+                      </p>
+                      <button className="text" onClick={() => navigate('/dashboard?view=overview')}>
+                        View insights <ArrowRight />
                       </button>
                     </div>
-                    <button
-                      className="square"
-                      disabled={week + 7 >= max}
-                      aria-label="Next week"
-                      onClick={() => select(week + 7)}
-                    >
+                  </section>
+                )}
+                <Targets g={g} day={day} edit={edit} />
+                {paid && !loading && nearest != null && (
+                  <section className="box focus">
+                    <h3>
+                      <Compass />
+                      {label(nearest)} focus
+                    </h3>
+                    <p>
+                      {nearest === 1
+                        ? 'Work through timed modules, then revisit questions you missed.'
+                        : g.dates[0] - day <= 30
+                          ? 'Your final 30 days include full Reading and Listening tests every day.'
+                          : promote && !day
+                            ? 'You reached the next Reading stage. Start it tomorrow.'
+                            : stages[g.stage] +
+                              (g.stage < 5
+                                ? ' · ' + (day && promote ? 0 : wins) + ' of 3 qualifying days.'
+                                : '') +
+                              ' Your next Reading task adapts to your results.'}
+                    </p>
+                  </section>
+                )}
+                {paid && !loading && (
+                  <div className="box links">
+                    <button onClick={() => navigate('/podcast')}>
+                      <Podcast />
+                      Podcast library
                       <ChevronRight />
                     </button>
-                  </div>
-                  <div className="week">
-                    {Array.from(
-                      {
-                        length: 7,
-                      },
-                      (_, i) => i + week,
-                    ).map((v) => (
-                      <button key={v} disabled={v >= max} aria-pressed={v === day} onClick={() => select(v)}>
-                        {fmt(v, {
-                          weekday: 'short',
-                        })}
-                        <b>{dateAt(v).getDate()}</b>
+                    {tomorrow ? (
+                      <button onClick={() => jump(day + 1)}>
+                        <CalendarDays />
+                        <span>
+                          {day ? 'Next day' : 'Tomorrow'}
+                          <small>{tomorrow.title}</small>
+                        </span>
+                        <ChevronRight />
                       </button>
-                    ))}
-                  </div>
-                  <div className="row daytitle">
-                    <h3>
-                      {day === 0
-                        ? 'Today'
-                        : fmt(day, {
-                            month: 'short',
-                            day: 'numeric',
-                          })}{' '}
-                      · {ts.length} tasks
-                    </h3>
-                    <small>
-                      <Clock3 />
-                      About {duration(sum(ts))}
-                    </small>
-                  </div>
-                  <div className="mobileprogress">
-                    <progress max={ts.length || 1} value={count} />
-                    <small>
-                      {count} of {ts.length} completed · Updates automatically
-                    </small>
-                  </div>
-                  <div className="filterrow">
-                    {['All', 'To do', 'Done'].map((v) => (
-                      <button key={v} aria-pressed={view === v} onClick={() => V(v)}>
-                        {v} <span>{v === 'All' ? ts.length : v === 'Done' ? count : ts.length - count}</span>
-                      </button>
-                    ))}
-                  </div>
-                  <div className="list">
-                    {all.map((a, i) => (
-                      <Task task={a} key={i} done={a.done} click={() => launch(a)} />
-                    ))}
-                    {!all.length && (
-                      <p className="empty">
-                        {view === 'Done'
-                          ? 'Finished tasks will appear here.'
-                          : 'You finished every activity for this day.'}
-                      </p>
+                    ) : (
+                      <p>Exam day · {fmt(day + 1)}</p>
                     )}
                   </div>
-                </>
-              )}
-            </section>
-            <aside>
-              {paid && (
-                <div className="panel statpanel">
-                  <div
-                    className="ring"
-                    style={{
-                      '--pct': (100 * count) / Math.max(ts.length, 1) + '%',
-                    }}
-                  >
-                    <b>
-                      {count}/{ts.length}
-                    </b>
-                  </div>
-                  <div>
-                    <h3>Daily progress</h3>
-                    <p>
-                      {count
-                        ? count + ' complete · ' + (ts.length - count) + ' to go'
-                        : 'Start with one task today.'}
-                    </p>
-                  </div>
-                </div>
-              )}
-              <div className="panel goals">
-                <h3>
-                  <Target />
-                  My goals
-                </h3>
-                {keys.map((k) => (
-                  <div className="goalrow" key={k}>
-                    <div className="row">
-                      <b>
-                        {label(k)} {k ? g.score : g.band.toFixed(1)}
-                      </b>
-                      <small>
-                        {g.dates[k] - day > 0
-                          ? g.dates[k] - day + ' days left'
-                          : g.dates[k] === day
-                            ? 'Exam day'
-                            : 'Past date'}
-                      </small>
-                    </div>
-                    <p>
-                      {fmt(g.dates[k], {
-                        day: 'numeric',
-                        month: 'long',
-                        year: 'numeric',
-                      })}
-                    </p>
-                  </div>
-                ))}
-              </div>
-              {paid && (
-                <div className="panel learn">
-                  <h3>
-                    <TrendingUp />
-                    {label(nearest)} first
-                  </h3>
-                  <p>
-                    {nearest === 0
-                      ? upcoming <= 30
-                        ? 'Full Reading and Listening every day in your final 30 days.'
-                        : promote
-                          ? 'Great work. Your next stage starts tomorrow.'
-                          : stages[g.stage] +
-                            (g.stage < 5 ? ' · ' + wins + ' of 3 qualifying days' : '') +
-                            ' · Your next assignment adapts to your results.'
-                      : 'Build accuracy with timed modules, then review your missed questions.'}
-                  </p>
-                </div>
-              )}
-              {paid && (
-                <div className="panel tomorrow">
-                  <h3>
-                    <CalendarDays />
-                    {day === 0 ? 'Tomorrow' : 'Next day'}
-                  </h3>
-                  {tomorrow ? (
-                    <>
-                      <p>{tomorrow.title}</p>
-                      <button className="link" onClick={() => change(day + 1)}>
-                        See {fmt(day + 1)}
-                        <ArrowRight />
-                      </button>
-                    </>
-                  ) : (
-                    <p>Exam day · {fmt(day + 1)}</p>
-                  )}
-                </div>
-              )}
-            </aside>
-          </div>
-        </main>
-      </div>
+                )}
+              </aside>
+            </div>
+          )}
+        </>
+      )}
     </Frame>
   )
 }

@@ -2,7 +2,7 @@ import DailyPlan from '@/features/planner/DailyPlan'
 import { fetchAccount } from '@/lib/profileApi'
 import { resolveScoreGoals } from '@/utils/scoreGoals'
 import CrystalHeader from '@/components/dashboard/crystal/CrystalHeader'
-import { ArrowRight, ArrowUpRight, Plus, BookOpen } from 'lucide-react'
+import { ArrowLeft, ArrowRight, ArrowUpRight, Plus, BookOpen } from 'lucide-react'
 
 import { useBillingText } from '@/features/billing/copy'
 import { useSpeakingStore } from '@/store/speakingStore'
@@ -13,7 +13,7 @@ import '@/components/dashboard/crystal/dashboard.css'
 import { useCopy } from '@/i18n/interface'
 
 import { useEffect, useMemo, useState } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
+import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 
 import { useAsyncData } from '@/hooks/useAsyncData'
 import { useAccountDataRevision } from '@/hooks/useAccountDataRevision'
@@ -59,6 +59,7 @@ export default function Dashboard() {
   const { c: uiCopy } = useCopy()
   const navigate = useNavigate()
   const user = useAuthStore((state: AuthState) => state.user)
+  const [searchParams] = useSearchParams()
   const accountRevision = useAccountDataRevision()
   const [metrics, setMetrics] = useState<typeof import('@/utils/dashboardMetrics')>()
   useEffect(() => {
@@ -185,10 +186,23 @@ export default function Dashboard() {
     { exam: 'IELTS', current: ieltsCurrent, target: ieltsTarget },
     { exam: 'SAT', current: satCurrent, target: satTarget },
   ]
+  if (user && searchParams.get('view') !== 'overview') {
+    return (
+      <div className="ivyCrystal study-home">
+        <CrystalHeader name={firstName} />
+        <DailyPlan
+          key={user.id}
+          name={firstName}
+          streak={Math.max(overview.metrics.currentStreak, user.currentStreak ?? 0)}
+          draft={active ? { title: draftName(active), resume: () => resume(active) } : undefined}
+        />
+      </div>
+    )
+  }
   return (
     <div className="ivyCrystal">
       <CrystalHeader name={firstName} />
-      <DailyPlan/>
+      {user && <Link to="/dashboard" className="home-return"><ArrowLeft size={17} /> My study plan</Link>}
       <div className="ic-title">
         <h1>{t('Study overview', 'O‘qish statistikasi', 'Обзор занятий')}</h1>
         <button className="ic-black" onClick={() => navigate('/practice')}>

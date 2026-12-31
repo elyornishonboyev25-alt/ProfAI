@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react'
 import { apiClient } from '@/lib/apiClient'
 import { useAuthStore } from '@/store/authStore'
-import { StudyHome, type PlanView } from './Planner'
+import { StudyHome, type HomeProfile, type PlanView } from './Planner'
 
-export default function DailyPlan() {
+export default function DailyPlan(profile: HomeProfile) {
   const owner = useAuthStore((s) => s.user?.id)
   const [day, D] = useState(0)
   const [revision, refresh] = useState(0)
@@ -34,6 +34,15 @@ export default function DailyPlan() {
     }
   }, [day, owner, revision])
   if (!owner) return null
-  if (result?.owner !== owner || result.day !== day) return <p role="status">Loading your study plan…</p>
-  return <StudyHome data={result.data} day={day} D={D} retry={retry} />
+  const current = result?.owner === owner ? result : undefined
+  return (
+    <StudyHome
+      {...profile}
+      data={current?.data}
+      loading={current?.day !== day}
+      day={day}
+      D={D}
+      retry={retry}
+    />
+  )
 }

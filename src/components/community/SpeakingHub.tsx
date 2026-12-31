@@ -54,7 +54,7 @@ export default function SpeakingHub({ hub, invitedRoom, view = 'rooms' }: { hub:
     {hub.error ? <div className="hub-feedback is-error" role="alert"><span>{t(hub.error)}</span><button type="button" onClick={hub.clearError} aria-label={t('Close')}><X size={17} /></button></div> : null}
     {hub.notice && !hub.outgoingInvitation ? <div className="hub-feedback" role="status">{t(hub.notice)}</div> : null}
     {blocked ? <div className="hub-activity-recovery" role="status"><Headphones size={23} /><div><b>{t('You already have an active session')}</b><p>{t('A room, search or invitation is still active in this account. End it to start a new conversation. This also closes it in other tabs.')}</p></div><button type="button" className="hub-button" onClick={hub.resetActivity}><PhoneOff size={16} />{t('End session & start again')}</button></div> : null}
-    {view === 'partner' && hub.connected && !hub.publicProfile ? <div className="hub-activity-recovery"><LockKeyhole size={23} /><div><b>{t('Enable your public profile to find a speaking partner.')}</b><p>{t('Your nickname and study goals help other learners find you.')}</p></div><a className="hub-button" href="/profile">{t('Edit profile')}<ArrowRight size={16} /></a></div> : null}
+    {view === 'partner' && hub.connected && !hub.publicProfile ? <div className="hub-activity-recovery"><LockKeyhole size={23} /><div><b>{t('Enable your public profile to find a speaking partner.')}</b><p>{t('Your nickname and study goals help other learners find you.')}</p></div><a className="hub-button" href="/account">{t('Edit profile')}<ArrowRight size={16} /></a></div> : null}
     {hub.blockedPeople.length ? <details className="hub-blocked-callers"><summary><ShieldBan size={16} />{t('Blocked callers')}<span>{hub.blockedPeople.length}</span></summary><p>{t('Blocked people cannot call or match with you.')}</p><ul>{hub.blockedPeople.map(person => <li key={person.id}><span className="hub-blocked-avatar"><ProfileAvatar src={person.avatarUrl} name={person.name} alt="" /></span><b>@{person.name}</b><button type="button" className="hub-button" disabled={!hub.connected || hub.blockBusy} onClick={() => hub.unblockCaller(person.id)}>{t('Unblock')}</button></li>)}</ul></details> : null}
     <IncomingCall key={hub.invitation?.id ?? 'no-call'} hub={hub} />
     {room ? <>
@@ -93,16 +93,15 @@ export default function SpeakingHub({ hub, invitedRoom, view = 'rooms' }: { hub:
       </div>
       {Object.entries(hub.streams).map(([id, stream]) => <RemoteAudio key={id} stream={stream} />)}
     </> : view === 'hidden' ? null : <>
-      {view === 'partner' ? <>
+      {view === 'partner' ? <div className="zone-partners">
         <section className="zone-partner-start" aria-labelledby="zone-partner-title">
-          <span className="zone-partner-symbol" aria-hidden="true"><Headphones size={30} strokeWidth={1.5} /></span>
+          <span className="zone-partner-symbol" aria-hidden="true"></span>
           <h2 id="zone-partner-title">{t('Speak with a partner')}</h2>
-          <p>{t('Meet someone new and practise English together.')}</p>
+          <p>{t('Start a private one-on-one call.')}</p>
           <button type="button" className="hub-button is-primary" disabled={!canStart || !hub.publicProfile} onClick={() => void hub.match()}><Shuffle size={18} />{t('Find a random partner')}</button>
-          <small><span className="hub-live-dot" />{hub.available.filter(name => name !== hub.selfName).length} {t('Ready to talk')}</small>
         </section>
         <PartnerDiscovery hub={hub} />
-      </> : <section className="hub-lobby" aria-label={t('Live rooms')}>
+      </div> : <section className="hub-lobby" aria-label={t('Live rooms')}>
         <div className="zone-list-heading"><h2>{t('Voice rooms')} <span>{hub.rooms.length}</span></h2><button type="button" className="hub-button is-primary" disabled={!canStart} onClick={() => { hub.clearError(); setCreating(true) }}><Plus size={17} />{t('Create a room')}</button></div>
         {hub.rooms.length || query ? <label className="hub-room-search"><Search size={17} /><input type="search" value={query} onChange={event => setQuery(event.target.value)} placeholder={t('Search rooms or topics')} aria-label={t('Search rooms or topics')} /></label> : null}
         <div className="hub-room-grid">{visible.map(room => <SocialRoomCard key={room.id} room={room} hub={hub} />)}</div>
@@ -123,12 +122,14 @@ function PartnerDiscovery({ hub }: { hub: SpeakingCommunity }) {
   const navigate = useNavigate()
   const [query, setQuery] = useState('')
   const available = hub.available.filter(name => name !== hub.selfName)
-  const partners = available.filter(name => name.toLowerCase().includes(query.trim().toLowerCase()))
+  const search = query.trim().replace(/^@/, '').toLowerCase()
+  const partners = available.filter(name => name.toLowerCase().includes(search))
+  const avatars = new Map(hub.availablePeople.map(person => [person.name, person.avatarUrl]))
   return <section className="hub-partner-discovery" aria-label={t('Partner')}>
-    <div className="zone-list-heading"><h2>{t('Ready to talk')} <span>{available.length}</span></h2>{available.length || query ? <label className="hub-room-search"><Search size={16} /><input type="search" value={query} onChange={event => setQuery(event.target.value)} placeholder={t('Search by nickname')} aria-label={t('Search by nickname')} /></label> : null}</div>
+    <div className="zone-list-heading"><h2>{t('Ready to talk')} <span aria-live="polite">{partners.length}</span></h2>{available.length || query ? <label className="hub-room-search"><Search size={16} /><input type="search" value={query} onChange={event => setQuery(event.target.value)} placeholder={t('Search partners')} aria-label={t('Search by nickname')} /></label> : null}</div>
     <div className="hub-partner-grid">{partners.map(name => <article key={name} className="hub-partner-card">
-      <button type="button" className="zone-partner-profile" onClick={() => navigate('/u/' + encodeURIComponent(name), { state: { from: '/community?mode=partner' } })} aria-label={t('View profile') + ': @' + name}><span className="hub-partner-avatar"><ProfileAvatar src={hub.availablePeople.find(person => person.name === name)?.avatarUrl} name={name} alt="" /><i /></span><span className="hub-partner-identity"><b>@{name}</b><small>{t('Ready to talk')}</small></span></button>
-      <button type="button" className="hub-button zone-call-partner" aria-label={t('Call now') + ': @' + name} disabled={!hub.connected || !hub.publicProfile || hub.activity !== 'idle' || hub.busy || !!hub.invitation} onClick={() => void hub.invite(name)}><Phone size={16} /><span>{t('Call now')}</span></button>
+      <button type="button" className="zone-partner-profile" onClick={() => navigate('/u/' + encodeURIComponent(name), { state: { from: '/community?mode=partner' } })} aria-label={t('View profile') + ': @' + name}><span className="hub-partner-avatar"><ProfileAvatar src={avatars.get(name)} name={name} alt="" /><i /></span><span className="hub-partner-identity"><b>@{name}</b></span></button>
+      <button type="button" className="hub-button zone-call-partner" aria-label={t('Call now') + ': @' + name} disabled={!hub.connected || !hub.publicProfile || hub.activity !== 'idle' || hub.busy || !!hub.invitation} onClick={() => void hub.invite(name)}><Phone size={16} /><span>{t('Call')}</span></button>
     </article>)}</div>
     {!partners.length ? <div className="zone-partner-empty"><p>{t(query.trim() ? 'No partner found' : 'No partners available yet. Try random matching.')}</p>{query.trim() ? <button type="button" className="hub-button" onClick={() => setQuery('')}>{t('Clear search')}</button> : null}</div> : null}
   </section>

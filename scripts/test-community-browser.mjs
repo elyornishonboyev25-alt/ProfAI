@@ -56,7 +56,7 @@ async function main() {
     function Location(){window.navigateCommunity=useNavigate();window.communityPath=useLocation().pathname;return null;}
     root.render(<MemoryRouter initialEntries={['/community']}><Location/><div className="app-shell-community-people"><Community /></div></MemoryRouter>);
   `
-  const bundle = await build({ stdin: { contents: fixture, loader: 'tsx', resolveDir: process.cwd() }, bundle: true, write: false, outfile: join(directory, 'fixture.js'), format: 'iife', tsconfig: 'tsconfig.json', define: { 'import.meta.env': '{}', 'process.env.NODE_ENV': '"production"' }, loader: { '.jpg': 'dataurl', '.png': 'dataurl' } })
+  const bundle = await build({ stdin: { contents: fixture, loader: 'tsx', resolveDir: process.cwd() }, bundle: true, write: false, outfile: join(directory, 'fixture.js'), format: 'iife', tsconfig: 'tsconfig.json', define: { 'import.meta.env': '{}', 'process.env.NODE_ENV': '"production"' }, loader: { '.webp': 'dataurl', '.jpg': 'dataurl', '.png': 'dataurl' } })
   const base = (await postcss([tailwindcss()]).process(await readFile('src/index.css', 'utf8'), { from: 'src/index.css' })).css
   const css = base + '\n' + (bundle.outputFiles.find(file => file.path.endsWith('.css'))?.text ?? '')
   const server = createServer((req, res) => {
@@ -227,19 +227,19 @@ async function main() {
     await host.until("document.querySelector('.zone-partner-empty')?.innerText.includes('No partner found')");
     await host.click('Clear search');
     await host.until("document.querySelector('.hub-partner-card')");
-    await setInput(host,'.hub-partner-discovery input','  gUeSt  ');
+    await setInput(host,'.hub-partner-discovery input','  @gUeSt  ');
     await host.until("document.querySelectorAll('.hub-partner-card').length===1");
-    await host.click('Call now');
+    await host.click('Call');
     await host.until("document.querySelector('.hub-pending.is-inviting')?.innerText.includes('@Guest')");
     await guest.until("document.querySelector('.hub-invitation')?.innerText.includes('Host')");
     await host.click('Cancel');
     await guest.until("!document.querySelector('.hub-invitation')");
     await host.until("!document.querySelector('.hub-pending') && document.querySelector('.hub-partner-card')");
-    await host.click('Call now');
+    await host.click('Call');
     await guest.until("document.querySelector('.hub-invitation')?.innerText.includes('Host')");
     await guest.click('Decline');
     await host.until("!document.querySelector('.hub-pending') && document.querySelector('.hub-partner-card')");
-    await host.click('Call now');
+    await host.click('Call');
     await guest.until("document.querySelector('.hub-invitation')?.innerText.includes('Host')");
     assert.equal(await guest.evaluate("window.captureStreams.every(stream=>stream.getTracks().every(track=>track.readyState==='ended'))"),true,'Ringing leaves the microphone off');
     await guest.click('Block caller');
@@ -254,7 +254,7 @@ async function main() {
     await guest.click('Unblock');
     await guest.until("!document.querySelector('.hub-blocked-callers')");
     await host.until("document.querySelector('.hub-partner-card')?.innerText.includes('Guest')");
-    await host.click('Call now');
+    await host.click('Call');
     await guest.until("document.querySelector('.hub-invitation')?.innerText.includes('Host')");
     await guest.click('Accept & join');
     await host.until("document.querySelector('.hub-room-header')?.innerText.includes('Private room')");

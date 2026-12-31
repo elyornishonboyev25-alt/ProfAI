@@ -1,6 +1,10 @@
 import { useCopy } from './interface'
 
 const copy: Record<string, [string, string]> = {
+  'Back to Explore': ['Bo‘limlarga qaytish', 'К разделам'],
+  'Start a private one-on-one call.': ['Yakkama-yakka suhbat boshlang.', 'Начните разговор один на один.'],
+  'Search partners': ['Suhbatdosh izlash', 'Поиск партнёров'],
+  'Call': ['Qo‘ng‘iroq', 'Позвонить'],
   'Find a partner or create a room.': ['Suhbatdosh toping yoki xona yarating.', 'Найдите собеседника или создайте комнату.'],
   'Speak with a partner': ['Partner bilan suhbat', 'Разговор с партнёром'],
   'Meet someone new and practise English together.': ['Suhbatdosh toping va birga inglizcha mashq qiling.', 'Знакомьтесь и практикуйте английский вместе.'],

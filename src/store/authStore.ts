@@ -15,6 +15,7 @@ function protectStreak(incoming: AuthUser | null, current: AuthUser | null) {
 // Safari can expose localStorage while temporarily throwing on access (private
 // browsing, storage pressure, or a damaged value). Zustand otherwise skips its
 // hydration callback and the application waits on the loading screen forever.
+const AUTH_STORE_KEY = 'smart-test-pro-auth-v2'
 let memoryOnly = false
 const resilientLocalStorage: StateStorage = {
   getItem: (name) => {
@@ -29,6 +30,26 @@ const resilientLocalStorage: StateStorage = {
       window.localStorage.setItem(name, value)
       memoryOnly = false
     } catch {
+      // Photos and billing details are re-fetched after login. Make room for
+      // the credentials first, without deleting the only valid copy on failure.
+      try {
+        const snapshot = JSON.parse(value)
+        const state = snapshot.state
+        if (state?.user && state.refreshToken) {
+          delete state.user.avatarUrl
+          delete state.user.access
+          window.localStorage.setItem(name, JSON.stringify(snapshot))
+          memoryOnly = false
+          return
+        }
+      } catch {
+        try {
+          const previous = JSON.parse(window.localStorage.getItem(name) || 'null')?.state
+          const next = JSON.parse(value).state
+          if (previous?.refreshToken && previous.refreshToken === next.refreshToken &&
+              previous.accessToken === next.accessToken && previous.user?.id === next.user?.id) return
+        } catch { /* Storage is unavailable. */ }
+      }
       // Never restore stale credentials after a quota error.
       memoryOnly = true
       try { window.localStorage.removeItem(name) } catch { /* Storage is blocked. */ }
@@ -47,6 +68,7 @@ export type AuthState = {
   user: AuthUser | null
   accessToken: string | null
   refreshToken: string | null
+  refreshRequestId?: string
   hydrated: boolean
   setSession: (payload: { user: AuthUser; accessToken: string; refreshToken: string }) => void
   updateUserProgress: (payload: { xp?: number; level?: number; currentStreak?: number }) => void
@@ -70,7 +92,7 @@ export const useAuthStore = create<AuthState>()(
         if (!explicitSession) {
           const current = get()
           const saved = readStoredSession()
-          if (current && saved && (saved.accessToken !== current.accessToken || saved.refreshToken !== current.refreshToken)) {
+          if (current && saved && (saved.accessToken !== current.accessToken || saved.refreshToken !== current.refreshToken || saved.refreshRequestId !== current.refreshRequestId)) {
             if (saved.user?.id !== current.user?.id || !saved.accessToken) useAccountUsageStore.getState().resetUsage()
             rawSet({ ...saved, user: protectStreak(saved.user, current.user) })
             // A queued update belongs to the account that initiated it.
@@ -99,6 +121,7 @@ export const useAuthStore = create<AuthState>()(
             },
             accessToken,
             refreshToken,
+            refreshRequestId: globalThis.crypto?.randomUUID?.(),
           })
           // A friend's invitation link is applied once the visitor has an account.
         },
@@ -128,20 +151,21 @@ export const useAuthStore = create<AuthState>()(
             user: null,
             accessToken: null,
             refreshToken: null,
+            refreshRequestId: undefined,
           })
         },
         setHydrated: (value: boolean) => set({ hydrated: value }),
       }
     },
     {
-      // v2 intentionally invalidates old browser sessions once. This rolls every
-      // existing learner through the new login + one-time onboarding contract.
-      name: 'smart-test-pro-auth-v2',
+      // This key belongs to the browser profile, not a particular release.
+      name: AUTH_STORE_KEY,
       storage: createJSONStorage(() => resilientLocalStorage),
       partialize: (state: AuthState) => ({
         user: state.user,
         accessToken: state.accessToken,
         refreshToken: state.refreshToken,
+        refreshRequestId: state.refreshRequestId,
       }),
       onRehydrateStorage: () => (state?: AuthState) => {
         if (state?.user) {
@@ -150,13 +174,15 @@ export const useAuthStore = create<AuthState>()(
             premium: isPremiumUser(state.user),
           }
         }
-        state?.setHydrated(true)
+        // Hydration is a read. Persisting an empty snapshot here could erase
+        // the login after a temporary storage read failure during a reload.
+        if (state) state.hydrated = true
       },
     },
   ),
 )
 
-type StoredSession = Pick<AuthState, 'user' | 'accessToken' | 'refreshToken'>
+type StoredSession = Pick<AuthState, 'user' | 'accessToken' | 'refreshToken' | 'refreshRequestId'>
 
 export function isSessionPersisted() {
   const token = useAuthStore.getState().refreshToken
@@ -166,7 +192,7 @@ export function isSessionPersisted() {
 function readStoredSession(): StoredSession | null {
   if (memoryOnly) return null
   try {
-    const raw = resilientLocalStorage.getItem('smart-test-pro-auth-v2')
+    const raw = resilientLocalStorage.getItem(AUTH_STORE_KEY)
     if (typeof raw !== 'string') return null
     const saved = JSON.parse(raw).state as StoredSession
     if (!saved || !(saved.accessToken === null || typeof saved.accessToken === 'string') ||
@@ -175,6 +201,7 @@ function readStoredSession(): StoredSession | null {
       user: saved.user ? { ...saved.user, premium: isPremiumUser(saved.user) } : null,
       accessToken: saved.accessToken,
       refreshToken: saved.refreshToken,
+      refreshRequestId: saved.refreshRequestId,
     }
   } catch {
     // Unavailable or damaged storage must not destroy the in-memory session.
@@ -188,14 +215,14 @@ export function syncStoredSession() {
   const saved = readStoredSession()
   if (!saved) return
   const current = useAuthStore.getState()
-  if (saved.accessToken === current.accessToken && saved.refreshToken === current.refreshToken) return
+  if (saved.accessToken === current.accessToken && saved.refreshToken === current.refreshToken && saved.refreshRequestId === current.refreshRequestId) return
   if (saved.user?.id !== current.user?.id || !saved.accessToken) useAccountUsageStore.getState().resetUsage()
   useAuthStore.setState(saved)
 }
 
 if (typeof window !== 'undefined' && typeof window.addEventListener === 'function') {
   window.addEventListener('storage', (event) => {
-    if (event.key === 'smart-test-pro-auth-v2' && event.newValue) {
+    if (event.key === AUTH_STORE_KEY && event.newValue) {
       memoryOnly = false
       syncStoredSession()
     }

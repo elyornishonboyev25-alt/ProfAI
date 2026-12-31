@@ -1,11 +1,12 @@
 import assert from 'node:assert/strict'
 import { build } from 'esbuild'
 import vm from 'node:vm'
+import { webcrypto } from 'node:crypto'
 import { readFile } from 'node:fs/promises'
 
 async function main() {
   const bundle = await build({
-    stdin: { contents: "export { apiClient } from './src/lib/apiClient'; export { useAuthStore, isSessionPersisted, syncStoredSession } from './src/store/authStore'; export { useAccountUsageStore } from './src/store/accountUsageStore'", resolveDir: process.cwd() },
+    stdin: { contents: "export { apiClient, waitForSessionRefresh } from './src/lib/apiClient'; export { useAuthStore, isSessionPersisted, syncStoredSession } from './src/store/authStore'; export { useAccountUsageStore } from './src/store/accountUsageStore'", resolveDir: process.cwd() },
     bundle: true, write: false, platform: 'node', format: 'cjs', tsconfig: 'tsconfig.json',
     define: { 'import.meta.env': '{}', 'process.env.NODE_ENV': '"production"' },
   })
@@ -33,7 +34,7 @@ async function main() {
   function tab() {
     const module = { exports: {} }
     vm.runInNewContext(bundle.outputFiles[0].text, {
-      module, exports: module.exports, console, Headers, Response, navigator, AbortController,
+      module, exports: module.exports, crypto: webcrypto, console, Headers, Response, navigator, AbortController,
       setTimeout: scheduleTimeout, clearTimeout: cancelTimeout,
       window: { localStorage, addEventListener() {} },
       fetch: (...args) => fetchHandler(...args),
@@ -121,10 +122,16 @@ async function main() {
   }
   const stalledRequest = a.apiClient.get('/protected')
   await refreshStarted.promise
+  let safeToReload = false
+  const beforeReload = a.waitForSessionRefresh().then(() => { safeToReload = true })
+  await new Promise(resolve => setImmediate(resolve))
+  assert.equal(safeToReload, false, 'Build recovery must wait for a pending session write')
   assert.equal(refreshTimeouts.size, 1, 'The shared refresh has a bounded timeout')
   for (const fn of refreshTimeouts.values()) fn()
   await assert.rejects(stalledRequest, /temporarily unavailable/)
   assert.equal(a.useAuthStore.getState().refreshToken, 'refresh-old', 'Timeout preserves the session')
+  await beforeReload
+  assert.equal(safeToReload, true)
   assert.equal(refreshTimeouts.size, 0)
   captureRefreshTimeout = false
   fetchHandler = async (url, options) => url.endsWith('/auth/refresh') ? json(200, session('new'))
@@ -180,10 +187,44 @@ async function main() {
   await assert.rejects(a.apiClient.get('/protected'))
   assert.equal(a.useAuthStore.getState().refreshToken, 'refresh-new', 'Second endpoint 401 cannot erase valid refresh')
 
-  seed()
-  fetchHandler = async () => json(401)
-  await assert.rejects(a.apiClient.get('/protected'))
-  assert.equal(a.useAuthStore.getState().refreshToken, null, 'Explicit invalid refresh ends session')
+  for (const unexpected of [json(401), new Response('Gateway restarting', { status: 401 }), json(200, {}), json(200, { ...session('wrong'), user: { id: 'other' } })]) {
+    seed()
+    fetchHandler = async url => url.endsWith('/auth/refresh') ? unexpected : json(401)
+    await assert.rejects(a.apiClient.get('/protected'))
+    assert.equal(tab().useAuthStore.getState().refreshToken, 'refresh-old', 'Unrecognized responses preserve the login across reloads')
+  }
+
+  // Start from a pre-update session. The refresh commits on the server, but
+  // the page reloads before its response can be saved.
+  values.set('smart-test-pro-auth-v2', JSON.stringify({ state: session('old'), version: 0 }))
+  const oldPage = tab()
+  assert.equal(oldPage.useAuthStore.getState().hydrated, true)
+  let firstRequest
+  fetchHandler = async (url, options) => {
+    if (!url.endsWith('/auth/refresh')) return json(401)
+    firstRequest = JSON.parse(options.body)
+    throw new Error('Page unloaded')
+  }
+  await assert.rejects(oldPage.apiClient.get('/protected'))
+  assert.ok(firstRequest.requestId)
+  const newPage = tab()
+  assert.equal(newPage.useAuthStore.getState().refreshRequestId, firstRequest.requestId)
+  fetchHandler = async (url, options) => {
+    if (!url.endsWith('/auth/refresh')) return options.headers.get('Authorization') === 'Bearer access-new' ? json(200, { ok: true }) : json(401)
+    assert.deepEqual(JSON.parse(options.body), firstRequest)
+    return json(200, session('new'))
+  }
+  assert.deepEqual(await newPage.apiClient.get('/protected'), { ok: true })
+  assert.equal(tab().useAuthStore.getState().refreshToken, 'refresh-new')
+  assert.notEqual(newPage.useAuthStore.getState().refreshRequestId, firstRequest.requestId)
+
+  for (const rejection of [{ code: 'SESSION_EXPIRED' }, { code: 'SESSION_DEVICE_MISMATCH' }, { message: 'Refresh token expired or revoked.' }]) {
+    seed()
+    fetchHandler = async () => json(401, rejection)
+    await assert.rejects(a.apiClient.get('/protected'))
+    assert.equal(a.useAuthStore.getState().refreshToken, null, 'Explicit invalid refresh ends session')
+    assert.equal(tab().useAuthStore.getState().user, null)
+  }
 
   for (const status of [200, 401]) {
     seed()
@@ -251,6 +292,21 @@ async function main() {
   assert.equal(a.useAuthStore.getState().user.currentStreak, 1)
 
   // Worker activation must clean stale assets without navigating any open page.
+  const originalWrite = localStorage.setItem
+  const originalRead = localStorage.getItem
+  seed()
+  localStorage.getItem = () => { throw new Error('temporarily blocked') }
+  tab()
+  localStorage.getItem = originalRead
+  assert.equal(tab().useAuthStore.getState().refreshToken, 'refresh-old', 'A failed boot read must not persist a logout')
+  localStorage.setItem = (key, value) => {
+    if (value.length > 512) throw new Error('QuotaExceededError')
+    originalWrite(key, value)
+  }
+  a.useAuthStore.getState().setSession({ ...session('compact'), user: { id: 'learner', avatarUrl: 'x'.repeat(4000) } })
+  assert.equal(tab().useAuthStore.getState().refreshToken, 'refresh-compact', 'Credentials take priority over a large cached avatar')
+  localStorage.setItem = originalWrite
+
   let activate
   let navigated = false
   const restricted = tab()

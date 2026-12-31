@@ -445,6 +445,36 @@ test('three devices can sign in; fourth is blocked for password and email code; 
   assert.equal((await post('/login', credentials, deviceHeaders(4))).status, 200)
 })
 
+test('a lost refresh response can be recovered only by the same request and device while its replacement remains active', async () => {
+  await request('REGISTER')
+  const first = await post('/register', { email, password: 'new-password-123', verificationCode: deliveredCode() })
+  const body = { refreshToken: first.body.refreshToken, requestId: crypto.randomUUID() }
+  const rotated = await post('/refresh', body)
+  assert.equal(rotated.status, 200)
+  const expiry = sessions[0].expiresAt.getTime()
+  assert.equal((await post('/refresh', { refreshToken: body.refreshToken })).status, 401)
+  assert.equal((await post('/refresh', { ...body, requestId: crypto.randomUUID() })).status, 401)
+  assert.equal((await post('/refresh', body, { 'X-Device-Id': '22222222-2222-4222-8222-222222222222' })).status, 401)
+  const recovered = await post('/refresh', body)
+  assert.equal(recovered.status, 200)
+  assert.equal(recovered.body.refreshToken, rotated.body.refreshToken)
+  assert.equal(tokens.length, 2)
+  assert.equal(sessions[0].expiresAt.getTime(), expiry)
+  const now = Date.now
+  try {
+    Date.now = () => now() + 301_000
+    assert.equal((await post('/refresh', body)).status, 401, 'A retry outside the five-minute recovery window is rejected')
+  } finally {
+    Date.now = now
+  }
+  const next = { refreshToken: recovered.body.refreshToken, requestId: crypto.randomUUID() }
+  const current = await post('/refresh', next)
+  assert.equal(current.status, 200)
+  assert.equal((await post('/refresh', body)).status, 401, 'A newer rotation ends recovery')
+  assert.equal((await post('/logout', { refreshToken: current.body.refreshToken })).status, 204)
+  assert.equal((await post('/refresh', next)).status, 401, 'Sign-out ends recovery')
+})
+
 test('refresh cannot move a session to another device; expired sessions do not occupy slots', async () => {
   await request('REGISTER')
   const credentials = { email, password: 'new-password-123' }

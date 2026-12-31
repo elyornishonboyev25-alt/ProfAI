@@ -1,3 +1,4 @@
+import { waitForSessionRefresh } from '@/lib/apiClient'
 import { hasActiveTest } from '@/hooks/useActiveTest'
 
 const RECOVERY_KEY = 'profai:stale-build-recovery'
@@ -77,7 +78,7 @@ export async function recoverFromStaleBuild(error?: unknown, force = false) {
   }
 
   window.sessionStorage.setItem(RECOVERY_KEY, String(now))
-  const recovery = Promise.allSettled([clearStaleAssetCaches(), updateServiceWorker()])
+  const recovery = Promise.allSettled([clearStaleAssetCaches(), updateServiceWorker(), waitForSessionRefresh()])
   await Promise.race([
     recovery,
     new Promise<void>((resolve) => window.setTimeout(resolve, 1_500)),

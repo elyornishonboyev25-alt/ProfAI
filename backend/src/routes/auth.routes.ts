@@ -42,6 +42,7 @@ const loginSchema = z.object({
 })
 
 const refreshSchema = z.object({
+  requestId: z.string().uuid().optional(),
   refreshToken: z.string().min(1),
 })
 
@@ -185,6 +186,19 @@ function deriveFullNameFromEmail(email: string) {
     .slice(0, 80)
 }
 
+// A reload can interrupt delivery after the rotation transaction commits.
+// Recreate only that response, using the original issue time and a client
+// nonce. The DB must still contain its exact, active successor hash.
+const REFRESH_RETRY_MS = 5 * 60_000
+
+function replacementToken(userId: string, previousId: string, requestId: string, issuedAt: Date) {
+  return signRefreshToken({
+    sub: userId,
+    tokenId: hashToken(previousId + ':' + requestId),
+    iat: Math.floor(issuedAt.getTime() / 1000),
+  })
+}
+
 async function issueAuthTokens(args: {
   userId: string
   role: 'USER' | 'ADMIN'
@@ -196,9 +210,11 @@ async function issueAuthTokens(args: {
   method: string
   sessionId?: string | null
   previousTokenId?: string
+  requestId?: string
 }) {
   const expiresAt = getTokenExpiryDate(env.REFRESH_TOKEN_EXPIRES_IN)
   return prisma.$transaction(async (tx) => {
+    let refreshToken: string | undefined
     if (args.sessionId) {
       await tx.$queryRaw`SELECT "id" FROM "User" WHERE "id" = ${args.userId} FOR UPDATE`
       const current = await tx.authSession.findUnique({ where: { id: args.sessionId } })
@@ -209,17 +225,40 @@ async function issueAuthTokens(args: {
         throw new AuthSessionError(401, 'SESSION_DEVICE_MISMATCH', 'Please sign in on this device.')
       }
       await assertDeviceAvailable(args.userId, sessionDeviceKey(current), tx)
+      if (args.previousTokenId && args.requestId && current.deviceId === args.deviceId && !args.deviceId.startsWith('unknown-')) {
+        const previous = await tx.refreshToken.findUnique({ where: { id: args.previousTokenId } })
+        if (previous?.revokedAt) {
+          const age = Date.now() - previous.revokedAt.getTime()
+          if (age >= 0 && age <= REFRESH_RETRY_MS && previous.sessionId === current.id &&
+              previous.userId === args.userId && previous.expiresAt > new Date()) {
+            const retry = replacementToken(args.userId, previous.id, args.requestId, previous.revokedAt)
+            const successor = await tx.refreshToken.findUnique({ where: { tokenHash: hashToken(retry) } })
+            if (successor && !successor.revokedAt && successor.userId === args.userId &&
+                successor.sessionId === current.id && successor.expiresAt > new Date()) {
+              return {
+                accessToken: signAccessToken({ sub: args.userId, role: args.role, sid: current.id }),
+                refreshToken: retry,
+              }
+            }
+          }
+          throw new AuthSessionError(401, 'SESSION_EXPIRED', 'Refresh token expired or revoked.')
+        }
+      }
     }
     const session = args.sessionId
       ? await tx.authSession.update({ where: { id: args.sessionId }, data: { expiresAt, lastSeenAt: new Date(), ...(args.idle ? {} : { usageUntil: new Date(Date.now() + DEVICE_USAGE_WINDOW_MS) }) } })
       : await createAuthSession({ ...args, expiresAt }, tx)
     if (args.previousTokenId) {
       // Admission and rotation commit together, so rejection keeps the old token.
-      const claimed = await tx.refreshToken.updateMany({ where: { id: args.previousTokenId, revokedAt: null, expiresAt: { gt: new Date() } }, data: { revokedAt: new Date() } })
+      const rotatedAt = new Date()
+      const claimed = await tx.refreshToken.updateMany({ where: { id: args.previousTokenId, revokedAt: null, expiresAt: { gt: rotatedAt } }, data: { revokedAt: rotatedAt } })
       if (claimed.count !== 1) throw new AuthSessionError(401, 'SESSION_EXPIRED', 'Refresh token expired or revoked.')
+      if (args.requestId && args.sessionId) {
+        refreshToken = replacementToken(args.userId, args.previousTokenId, args.requestId, rotatedAt)
+      }
     }
     const accessToken = signAccessToken({ sub: args.userId, role: args.role, sid: session.id })
-    const refreshToken = signRefreshToken({ sub: args.userId, tokenId: generateTokenId() })
+    refreshToken ??= signRefreshToken({ sub: args.userId, tokenId: generateTokenId() })
     await tx.refreshToken.create({ data: {
       userId: args.userId, tokenHash: hashToken(refreshToken), expiresAt,
       ipAddress: args.ipAddress, userAgent: args.userAgent, sessionId: session.id,
@@ -704,7 +743,7 @@ router.post(
     try {
       payload = verifyRefreshToken(refreshToken)
     } catch {
-      return res.status(401).json({ message: 'Invalid refresh token.' })
+      return res.status(401).json({ code: 'SESSION_EXPIRED', message: 'Invalid refresh token.' })
     }
 
     const tokenHash = hashToken(refreshToken)
@@ -733,11 +772,15 @@ router.post(
       return res.status(401).json({ message: 'This account no longer exists. Create a new account to continue.', code: 'ACCOUNT_DELETED' })
     }
 
-    if (!stored || stored.revokedAt || stored.expiresAt < new Date() || stored.userId !== payload.sub) {
-      return res.status(401).json({ message: 'Refresh token expired or revoked.' })
+    if (!stored || stored.expiresAt <= new Date() || stored.userId !== payload.sub ||
+        (stored.revokedAt && (!req.body.requestId || !stored.sessionId || Date.now() - stored.revokedAt.getTime() > REFRESH_RETRY_MS))) {
+      return res.status(401).json({ code: 'SESSION_EXPIRED', message: 'Refresh token expired or revoked.' })
     }
 
+    // Do all fallible profile/billing work before consuming the credential.
+    const user = await sanitizeUser(stored.user)
     const tokens = await issueAuthTokens({
+      requestId: req.body.requestId,
       userId: stored.user.id,
       role: stored.user.role,
       ipAddress: req.ip,
@@ -750,7 +793,7 @@ router.post(
     })
 
     return res.json({
-      user: await sanitizeUser(stored.user),
+      user,
       ...tokens,
     })
   }),

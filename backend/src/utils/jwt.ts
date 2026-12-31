@@ -9,6 +9,7 @@ type AccessPayload = {
 }
 
 type RefreshPayload = {
+  iat?: number
   sub: string
   tokenId: string
 }

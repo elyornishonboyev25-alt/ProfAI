@@ -49,6 +49,11 @@ type RefreshResult = 'refreshed' | 'rejected' | 'unavailable' | 'superseded' | '
 
 const refreshInFlight = new Map<string, Promise<RefreshResult>>()
 
+/** Let an active rotation save its result before replacing a stale app bundle. */
+export function waitForSessionRefresh() {
+  return Promise.allSettled(refreshInFlight.values())
+}
+
 async function ensureRefreshed(refreshToken: string): Promise<RefreshResult> {
   let pending = refreshInFlight.get(refreshToken)
   if (!pending) {
@@ -194,16 +199,27 @@ async function refreshSession(refreshToken: string): Promise<RefreshResult> {
   const controller = new AbortController()
   const timeout = setTimeout(() => controller.abort(), 10_000)
   try {
+    // On the first refresh after an upgrade, persist the request identifier
+    // under the cross-tab lock *before* the server consumes the old token.
+    let requestId = useAuthStore.getState().refreshRequestId
+    if (!requestId && globalThis.crypto?.randomUUID) {
+      requestId = globalThis.crypto.randomUUID()
+      useAuthStore.setState({ refreshRequestId: requestId })
+      if (useAuthStore.getState().refreshToken !== refreshToken) return 'superseded'
+    }
     const payload = await request<AuthResponse>('/auth/refresh', {
       method: 'POST',
       auth: false,
       retryOnUnauthorized: false,
-      body: { refreshToken },
+      body: { refreshToken, requestId },
       signal: controller.signal,
     })
 
     syncStoredSession()
     if (useAuthStore.getState().refreshToken !== refreshToken) return 'superseded'
+    if (!payload?.user?.id || payload.user.id !== useAuthStore.getState().user?.id ||
+        typeof payload.accessToken !== 'string' || !payload.accessToken ||
+        typeof payload.refreshToken !== 'string' || !payload.refreshToken) return 'unavailable'
     useAuthStore.getState().setSession(payload)
     return 'refreshed'
   } catch (error) {
@@ -214,7 +230,13 @@ async function refreshSession(refreshToken: string): Promise<RefreshResult> {
       if (owner) useAccountUsageStore.getState().setUsage(owner, 'blocked', 0, error.details)
       return 'blocked'
     }
-    if (error instanceof ApiError && error.status === 401) {
+    // Proxies may also return a 401 during a rollout. Only an explicit
+    // credential rejection from the auth API should erase a saved login.
+    if (error instanceof ApiError && error.status === 401 && (
+      error.code === 'SESSION_EXPIRED' || error.code === 'SESSION_DEVICE_MISMATCH' ||
+      error.code === 'ACCOUNT_DELETED' || error.message === 'Invalid refresh token.' ||
+      error.message === 'Refresh token expired or revoked.'
+    )) {
       const owner = useAuthStore.getState().user?.id
       useAuthStore.getState().clearSession()
       if (error.code === 'ACCOUNT_DELETED' && owner) purgeAccountClientData(owner)

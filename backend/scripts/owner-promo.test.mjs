@@ -88,9 +88,9 @@ test('owner-created discounts work immediately in quote totals without changing 
     const code = `new_${percent}`
     const saved = await createOwnerPromo('owner', { code, kind: 'DISCOUNT', percent })
     assert.equal(saved.active, true)
-    const rule = await resolveCheckoutPromotion(code, billingProduct('PRO_1'))
+    const rule = await resolveCheckoutPromotion(code, billingProduct('MAX_1'))
     assert.equal(rule.percent, percent)
-    const product = billingProduct('PRO_1')
+    const product = billingProduct('MAX_1')
     assert.equal(checkoutAmounts(product, 0, rule, 13000).amountUsd, Math.round(product.amountUsd * (100 - percent) / 100))
     assert.deepEqual(await redeemCode('learner', code), { ok: true, kind: 'DISCOUNT', code: code.toUpperCase(), percent })
     saved.active = false
@@ -100,9 +100,9 @@ test('owner-created discounts work immediately in quote totals without changing 
   assert.equal(state.subscriptions.length, 0)
 })
 
-test('weekly and calendar-month rewards have exact durations and each account can claim once', async t => {
+test('weekly rewards and the minimum 30 days per monthly reward apply and each account can claim once', async t => {
   reset(t)
-  for (const [duration, end] of [['WEEK', '2026-02-07'], ['MONTH', '2026-02-28'], ['QUARTER', '2026-04-30']]) {
+  for (const [duration, end] of [['WEEK', '2026-02-07'], ['MONTH', '2026-03-02'], ['QUARTER', '2026-05-01']]) {
     await create(`gift_${duration}`, duration)
     const key = ownerPromoKey(`gift_${duration}`), userId = duration
     const results = await Promise.all([redeemOwnerPromo(userId, key), redeemOwnerPromo(userId, key)])
@@ -161,7 +161,7 @@ test('deletion removes active and inactive codes, preserves rewards, and permits
   state.codes[0].active = false
   await deleteOwnerPromo('remove_20')
   assert.equal(state.codes.length, 0)
-  await assert.rejects(resolveCheckoutPromotion('REMOVE_20', billingProduct('PRO_1')), error => error.code === 'INVALID_PROMO_CODE')
+  await assert.rejects(resolveCheckoutPromotion('REMOVE_20', billingProduct('MAX_1')), error => error.code === 'INVALID_PROMO_CODE')
 
   for (const duration of ['WEEK', 'UNLIMITED']) {
     const code = `DELETE_${duration}`
@@ -229,9 +229,9 @@ test('management endpoints enforce authentication and existing owner access', as
     const page = await (await request('nickname-owner')).json()
     assert.equal(page.total, 1); assert.equal(page.items[0].active, true)
     assert.equal((await request('nickname-owner', 'PATCH', '/HELLO', { active: false })).status, 200)
-    await assert.rejects(resolveCheckoutPromotion('HELLO', billingProduct('PRO_1')))
+    await assert.rejects(resolveCheckoutPromotion('HELLO', billingProduct('MAX_1')))
     assert.equal((await request('owner', 'PATCH', '/HELLO', { active: true })).status, 200)
-    assert.equal((await resolveCheckoutPromotion('HELLO', billingProduct('PRO_1'))).percent, 20)
+    assert.equal((await resolveCheckoutPromotion('HELLO', billingProduct('MAX_1'))).percent, 20)
     assert.equal((await request('owner', 'DELETE', '/HELLO')).status, 200)
     assert.equal((await (await request('owner')).json()).total, 0)
     assert.equal((await request('owner', 'DELETE', '/HELLO')).status, 404)

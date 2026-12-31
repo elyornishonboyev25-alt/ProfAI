@@ -45,10 +45,11 @@ export async function run() {
     assert.equal(remainingOfferSeconds(start,stamp+1080000),0)
     await act(async()=>root.render(<MemoryRouter initialEntries={['/premium']}><LaunchMembership/></MemoryRouter>))
     await settle()
-    assert.equal(document.querySelectorAll('.launch-price-card').length,4)
-    assert.equal(document.querySelector('.launch-price-card.recommended h3')?.textContent,'3 months')
-    assert.match(document.querySelector('.launch-price-grid')!.textContent!,/105 000.*180 000.*480 000/)
-    await act(async()=>document.querySelector<HTMLButtonElement>('.launch-checkout button')!.click())
+    assert.equal(document.querySelectorAll('.pm-plans > *').length,4)
+    assert.equal(document.querySelector('.pm-plans button[aria-pressed="true"] > b')?.textContent,'3 months')
+    assert.equal(document.querySelectorAll('.pm-sale').length,4)
+    assert.match(document.querySelector('.pm-plans')!.textContent!,/105 000.*180 000.*480 000/)
+    await act(async()=>document.querySelector<HTMLButtonElement>('.pm-pay button.pm-action')!.click())
     await settle()
     assert.ok(calls.includes('/billing/quote?product=MAX_3&currency=UZS'))
     const payment=document.querySelector('.billing-click-payment')!
@@ -58,7 +59,7 @@ export async function run() {
     const cancel=Array.from(payment.querySelectorAll('button')).find(button=>button.textContent?.includes('Cancel order'))!
     await act(async()=>cancel.click());await settle()
     assert.equal(document.querySelector('.billing-click-payment'),null)
-    assert.ok(document.querySelector('.launch-checkout button'))
+    assert.ok(document.querySelector('.pm-pay button.pm-action'))
     console.log('PASS: fixed UZS plans, expiring welcome offer, Click order, QR payment, cancel and retry')
   } finally {
     await act(async()=>root.unmount());Object.assign(apiClient,original)

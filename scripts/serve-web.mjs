@@ -89,6 +89,7 @@ export function createWebServer({ dist = resolve('dist'), upstream = process.env
       html ||= extname(file) === '.html'
       const headers = { 'Content-Type': mime[extname(file)] || 'application/octet-stream', 'X-Content-Type-Options': 'nosniff' }
       if (html) {
+        headers['Cross-Origin-Opener-Policy'] = 'same-origin-allow-popups'
         let body = await readFile(file, 'utf8')
         if (pathname !== '/') {
           headers['X-Robots-Tag'] = 'noindex, follow'

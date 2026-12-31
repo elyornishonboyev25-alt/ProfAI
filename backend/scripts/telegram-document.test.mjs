@@ -16,7 +16,11 @@ test('HTML routes work inside Telegram Web and allow the official SDK without al
     const res=await fetch(base+path)
     assert.equal(res.headers.get('x-frame-options'),null)
     const policy=res.headers.get('content-security-policy')
-    assert.match(policy,/script-src 'self' https:\/\/telegram\.org;/)
+    assert.match(policy,/script-src 'self' https:\/\/telegram\.org https:\/\/accounts\.google\.com\/gsi\/client;/)
+    for (const directive of ['connect-src','frame-src']) {
+      assert.ok(policy.includes(directive+" 'self' https://accounts.google.com/gsi/;"))
+    }
+    assert.equal(res.headers.get('cross-origin-opener-policy'),'same-origin-allow-popups')
     assert.match(policy,/frame-ancestors 'self' https:\/\/web\.telegram\.org;/)
     assert.doesNotMatch(policy,/frame-ancestors[^;]*\*/)
   }

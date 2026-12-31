@@ -5,7 +5,7 @@ import { readFile } from 'node:fs/promises'
 
 async function main() {
   const bundle = await build({
-    stdin: { contents: "export { apiClient } from './src/lib/apiClient'; export { useAuthStore } from './src/store/authStore'; export { useAccountUsageStore } from './src/store/accountUsageStore'", resolveDir: process.cwd() },
+    stdin: { contents: "export { apiClient } from './src/lib/apiClient'; export { useAuthStore, isSessionPersisted, syncStoredSession } from './src/store/authStore'; export { useAccountUsageStore } from './src/store/accountUsageStore'", resolveDir: process.cwd() },
     bundle: true, write: false, platform: 'node', format: 'cjs', tsconfig: 'tsconfig.json',
     define: { 'import.meta.env': '{}', 'process.env.NODE_ENV': '"production"' },
   })
@@ -253,6 +253,17 @@ async function main() {
   // Worker activation must clean stale assets without navigating any open page.
   let activate
   let navigated = false
+  const restricted = tab()
+  restricted.useAuthStore.getState().setSession(session('previous'))
+  assert.equal(restricted.isSessionPersisted(), true)
+  const write = localStorage.setItem
+  localStorage.setItem = () => { throw new Error('QuotaExceededError') }
+  restricted.useAuthStore.getState().setSession(session('google'))
+  restricted.syncStoredSession()
+  assert.equal(restricted.isSessionPersisted(), false)
+  assert.equal(restricted.useAuthStore.getState().accessToken, 'access-google')
+  localStorage.setItem = write
+
   const removed = []
   const caches = { keys: async () => ['profai-app-assets-old', 'unrelated'], delete: async (key) => removed.push(key) }
   vm.runInNewContext(await readFile('public/sw-cleanup.js', 'utf8'), {

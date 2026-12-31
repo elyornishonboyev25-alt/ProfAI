@@ -55,7 +55,8 @@ export async function connectGoogleIdentity(handler: CredentialHandler) {
   if (initializedClient !== id) {
     api.initialize({
       client_id: id, ux_mode: 'popup', auto_select: false, context: 'use', itp_support: true,
-      use_fedcm_for_button: true, button_auto_select: false,
+      // Keep the explicit button usable when the browser restricts FedCM.
+      use_fedcm_for_button: false, button_auto_select: false,
       callback: response => {
         const activeHandlers = [...handlers.values()]
         const handle = activeHandlers[activeHandlers.length - 1]

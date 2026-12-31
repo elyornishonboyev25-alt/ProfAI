@@ -3,6 +3,7 @@ import assert from 'node:assert/strict'
 import { createRoot } from 'react-dom/client'
 import { MemoryRouter } from 'react-router-dom'
 import GoogleAuthButton from '../../src/components/auth/GoogleAuthButton'
+import { finishAccountAccess } from '../../src/lib/finishAccountAccess'
 import GoogleOneTap from '../../src/components/auth/GoogleOneTap'
 import EmailCodeForm from '../../src/components/auth/EmailCodeForm'
 import AnalyticsRuntime from '../../src/components/analytics/AnalyticsRuntime'
@@ -12,6 +13,7 @@ import type { GoogleIdentity } from '../../src/lib/googleIdentity'
 import '../../src/i18n'
 
 export async function run() {
+  Object.defineProperty(globalThis, "location", { configurable: true, value: window.location })
   globalThis.sessionStorage = window.sessionStorage
   sessionStorage.clear(); localStorage.clear()
   const root = createRoot(document.getElementById('root')!)
@@ -27,7 +29,7 @@ export async function run() {
   const advance = async (milliseconds: number) => { time += milliseconds; await act(async () => { for (const [id, timer] of timers) if (timer.at <= time) { timers.delete(id); timer.run() }; await Promise.resolve() }) }
   let callback: Parameters<GoogleIdentity['initialize']>[0]['callback'] = () => {}
   window.google = { accounts: { id: {
-    initialize: options => { initializations++; callback = options.callback; assert.equal(options.client_id, 'backend-client'); assert.equal(options.auto_select, false); assert.equal(options.button_auto_select, false) },
+    initialize: options => { initializations++; callback = options.callback; assert.equal(options.client_id, 'backend-client'); assert.equal(options.auto_select, false); assert.equal(options.use_fedcm_for_button, false); assert.equal(options.button_auto_select, false) },
     renderButton: (parent, options) => { assert.equal(options.text, 'continue_with'); assert.equal(options.shape, 'pill'); assert.ok(options.width >= 200 && options.width <= 400); const button = document.createElement('button'); button.textContent = 'Continue with Google'; parent.appendChild(button) },
     prompt: () => { prompts++ }, cancel: () => { cancellations++ },
   } } }
@@ -66,6 +68,16 @@ export async function run() {
     await act(async () => root.render(<MemoryRouter><AnalyticsRuntime /></MemoryRouter>))
     assert.equal(document.querySelector('[role=dialog]'), null)
     assert.equal(document.body.textContent, '', 'No analytics entrance banner is rendered')
+    const storage = Object.getPrototypeOf(window.localStorage)
+    const write = storage.setItem
+    storage.setItem = () => { throw new Error('Storage blocked') }
+    try {
+      await act(async () => {
+        await finishAccountAccess({ user: { id: 'google-user' } as never, accessToken: 'access', refreshToken: 'refresh' }, '/dashboard', 'google')
+      })
+      assert.equal(window.location.pathname, '/dashboard')
+      assert.equal(useAuthStore.getState().user?.id, 'google-user')
+    } finally { storage.setItem = write }
     console.log('Google button, delayed One Tap, lifecycle cancellation, existing sessions, no passwords and removed analytics banner passed.')
   } finally {
     await act(async () => root.unmount())

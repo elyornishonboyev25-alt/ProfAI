@@ -15,6 +15,7 @@ function protectStreak(incoming: AuthUser | null, current: AuthUser | null) {
 // Safari can expose localStorage while temporarily throwing on access (private
 // browsing, storage pressure, or a damaged value). Zustand otherwise skips its
 // hydration callback and the application waits on the loading screen forever.
+let memoryOnly = false
 const resilientLocalStorage: StateStorage = {
   getItem: (name) => {
     try {
@@ -26,8 +27,11 @@ const resilientLocalStorage: StateStorage = {
   setItem: (name, value) => {
     try {
       window.localStorage.setItem(name, value)
+      memoryOnly = false
     } catch {
-      // Keep the in-memory session usable when browser storage is unavailable.
+      // Never restore stale credentials after a quota error.
+      memoryOnly = true
+      try { window.localStorage.removeItem(name) } catch { /* Storage is blocked. */ }
     }
   },
   removeItem: (name) => {
@@ -154,7 +158,13 @@ export const useAuthStore = create<AuthState>()(
 
 type StoredSession = Pick<AuthState, 'user' | 'accessToken' | 'refreshToken'>
 
+export function isSessionPersisted() {
+  const token = useAuthStore.getState().refreshToken
+  return Boolean(token && readStoredSession()?.refreshToken === token)
+}
+
 function readStoredSession(): StoredSession | null {
+  if (memoryOnly) return null
   try {
     const raw = resilientLocalStorage.getItem('smart-test-pro-auth-v2')
     if (typeof raw !== 'string') return null
@@ -185,6 +195,9 @@ export function syncStoredSession() {
 
 if (typeof window !== 'undefined' && typeof window.addEventListener === 'function') {
   window.addEventListener('storage', (event) => {
-    if (event.key === 'smart-test-pro-auth-v2') syncStoredSession()
+    if (event.key === 'smart-test-pro-auth-v2' && event.newValue) {
+      memoryOnly = false
+      syncStoredSession()
+    }
   })
 }

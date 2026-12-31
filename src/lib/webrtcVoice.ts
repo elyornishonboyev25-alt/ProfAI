@@ -46,7 +46,31 @@ export function createVoiceConnection(opts: {
   pc.ontrack = (event) => {
     opts.onRemoteStream(event.streams[0] ?? new MediaStream([event.track]))
   }
-  pc.onconnectionstatechange = () => opts.onStateChange?.(pc.connectionState)
+  // Only the original caller restarts ICE, avoiding simultaneous offers.
+  let restartTimer: number | undefined
+  let retries = 0
+  const restartIce = async () => {
+    if (pc.signalingState !== 'stable' || pc.connectionState === 'connected') return
+    retries++
+    const offer = await pc.createOffer({ iceRestart: true })
+    if (pc.signalingState !== 'stable') return
+    remoteDescriptionSet = false
+    await pc.setLocalDescription(offer)
+    opts.sendSignal({ sdp: { type: offer.type, sdp: offer.sdp } })
+  }
+  pc.onconnectionstatechange = () => {
+    const state = pc.connectionState
+    opts.onStateChange?.(state)
+    window.clearTimeout(restartTimer)
+    if (state === 'connected') retries = 0
+    if (opts.isCaller && retries < 2 && (state === 'failed' || state === 'disconnected')) {
+      restartTimer = window.setTimeout(() => {
+        void restartIce().catch(() => {
+          if (pc.signalingState !== 'closed') opts.onStateChange?.('failed')
+        })
+      }, state === 'failed' ? 500 : 4000)
+    }
+  }
 
   const flushCandidates = async () => {
     while (pendingCandidates.length > 0) {
@@ -119,6 +143,7 @@ export function createVoiceConnection(opts: {
       // Media-stream ownership belongs to the session controller. A debate uses
       // the same microphone track in several peer connections, so stopping it
       // here would mute every remaining speaker when only one peer leaves.
+      window.clearTimeout(restartTimer)
       pc.onicecandidate = null
       pc.ontrack = null
       pc.onconnectionstatechange = null

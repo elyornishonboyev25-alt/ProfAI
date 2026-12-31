@@ -102,8 +102,20 @@ export default function SpeakingHub({ hub, invitedRoom, view = 'rooms' }: { hub:
         </section>
         <PartnerDiscovery hub={hub} />
       </div> : <section className="hub-lobby" aria-label={t('Live rooms')}>
-        <div className="zone-list-heading"><h2>{t('Voice rooms')} <span>{hub.rooms.length}</span></h2><button type="button" className="hub-button is-primary" disabled={!canStart} onClick={() => { hub.clearError(); setCreating(true) }}><Plus size={17} />{t('Create a room')}</button></div>
-        {hub.rooms.length || query ? <label className="hub-room-search"><Search size={17} /><input type="search" value={query} onChange={event => setQuery(event.target.value)} placeholder={t('Search rooms or topics')} aria-label={t('Search rooms or topics')} /></label> : null}
+        <div className="room-actions">
+          <label className="hub-room-search">
+            <Search aria-hidden="true" />
+            <input type="search" value={query} onChange={event => setQuery(event.target.value)}
+              placeholder={t('Search rooms or topics')} aria-label={t('Search rooms or topics')} />
+          </label>
+          <button type="button" className="hub-button is-primary" disabled={!canStart}
+            onClick={() => { hub.clearError(); setCreating(true) }}>
+            <Plus aria-hidden="true" />{t('Create a room')}
+          </button>
+        </div>
+        <div className="zone-list-heading">
+          <h2>{t('Live rooms')} <span aria-live="polite">{visible.length}</span></h2>
+        </div>
         <div className="hub-room-grid">{visible.map(room => <SocialRoomCard key={room.id} room={room} hub={hub} />)}</div>
         {!visible.length ? <div className="hub-lobby-empty"><Mic size={28} strokeWidth={1.5} /><h3>{t(query.trim() ? 'No rooms match yet' : 'No rooms yet')}</h3><p>{t(query.trim() ? 'Try another topic or open your own room.' : 'Create a room and invite others to join.')}</p>{query.trim() ? <button type="button" className="hub-button" onClick={() => setQuery('')}>{t('Clear search')}</button> : null}</div> : null}
       </section>}
@@ -169,11 +181,33 @@ function SocialRoomCard({ room, hub }: { room: SpeakingRoom; hub: SpeakingCommun
   const t = useCommunityCopy()
   const host = room.members.find(member => member.id === room.hostId)
   const full = room.members.length >= room.maxParticipants
-  return <article className="hub-room-card">
-    <div className="zone-room-top"><span className="zone-room-icon"><Mic size={20} strokeWidth={1.5} /></span><span><span className="hub-live-dot" />{room.members.length} {t('in room')}</span></div>
-    <h3>{room.title}</h3><p>{room.topic}</p>
-    <div className="zone-room-bottom"><span className="zone-room-host"><span><ProfileAvatar src={host?.avatarUrl} name={host?.name} alt="" /></span><b>@{host?.name}</b></span><button type="button" className="hub-button" disabled={full || !hub.connected || hub.busy || hub.activity !== 'idle' || !!hub.invitation} onClick={() => void hub.join(room.id)}>{t(full ? 'Room full' : 'Enter room')}<ArrowRight size={15} /></button></div>
-  </article>
+  const subject = room.title + ' ' + room.topic
+  const art = room.kind === 'debate' || /debate|munozara|дебат/i.test(subject) ? 'debate'
+    : room.kind === 'ielts' || /ielts/i.test(subject) ? 'mic'
+    : /travel|journey|abroad|destination|sayohat|путешеств/i.test(subject) ? 'travel' : 'talk'
+  return (
+    <article className="hub-room-card" data-art={art}>
+      <i className="room-art" aria-hidden="true" />
+      <div className="room-copy">
+        <div className="zone-room-top">
+          <h3 title={room.title}>{room.title}</h3>
+          <span><span className="hub-live-dot" />{room.members.length} {t('in room')}</span>
+        </div>
+        <p title={room.topic}>{room.topic}</p>
+        <div className="zone-room-bottom">
+          <span className="zone-room-host">
+            <span><ProfileAvatar src={host?.avatarUrl} name={host?.name} alt="" /></span>
+            <b title={host?.name}>@{host?.name}</b>
+          </span>
+          <button type="button" className="hub-button"
+            disabled={full || !hub.connected || hub.busy || hub.activity !== 'idle' || !!hub.invitation}
+            onClick={() => void hub.join(room.id)}>
+            {t(full ? 'Room full' : 'Enter room')}<ArrowRight aria-hidden="true" />
+          </button>
+        </div>
+      </div>
+    </article>
+  )
 }
 function StageMember({ member, hub }: { member: SpeakingMember; hub: SpeakingCommunity }) {
   const t = useCommunityCopy()
@@ -209,6 +243,32 @@ function RemoteAudio({ stream }: { stream: MediaStream }) {
   const t = useCommunityCopy()
   const audio = useRef<HTMLAudioElement>(null)
   const [blocked, setBlocked] = useState(false)
-  useEffect(() => { const element = audio.current; if (!element) return; element.srcObject = stream; void element.play().catch(() => setBlocked(true)); return () => { element.srcObject = null } }, [stream])
-  return <><audio ref={audio} autoPlay playsInline />{blocked ? <button type="button" className="hub-button" onClick={() => void audio.current?.play().then(() => setBlocked(false)).catch(() => {})}><Headphones size={18} />{t('Tap to play audio')}</button> : null}</>
+  useEffect(() => {
+    const element = audio.current
+    if (!element) return
+    element.srcObject = stream
+    const resume = () => {
+      if (!element.paused) return
+      void element.play().catch(() => {
+        if (element.srcObject === stream && element.paused) setBlocked(true)
+      })
+    }
+    // Browsers can suspend remote playback after an interruption or tab switch.
+    const tracks = stream.getAudioTracks()
+    tracks.forEach(track => track.addEventListener('unmute', resume))
+    const onVisible = () => { if (!document.hidden) resume() }
+    document.addEventListener('visibilitychange', onVisible)
+    resume()
+    return () => {
+      tracks.forEach(track => track.removeEventListener('unmute', resume))
+      document.removeEventListener('visibilitychange', onVisible)
+      element.srcObject = null
+    }
+  }, [stream])
+  return <>
+    <audio ref={audio} autoPlay playsInline onPlaying={() => setBlocked(false)} />
+    {blocked && <button type="button" className="hub-button" onClick={() => void audio.current?.play().catch(() => setBlocked(true))}>
+      <Headphones size={18} />{t('Tap to play audio')}
+    </button>}
+  </>
 }

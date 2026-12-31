@@ -9,6 +9,7 @@ import '@/styles/community.css'
 import '@/styles/speaking-hub.css'
 import '@/styles/speaking-zone-minimal.css'
 import '@/styles/speaking-partners.css'
+import '@/styles/voice-rooms.css'
 
 export type CommunityMode = 'voice' | 'partner'
 

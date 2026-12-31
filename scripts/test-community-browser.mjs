@@ -56,7 +56,7 @@ async function main() {
     function Location(){window.navigateCommunity=useNavigate();window.communityPath=useLocation().pathname;return null;}
     root.render(<MemoryRouter initialEntries={['/community']}><Location/><div className="app-shell-community-people"><Community /></div></MemoryRouter>);
   `
-  const bundle = await build({ stdin: { contents: fixture, loader: 'tsx', resolveDir: process.cwd() }, bundle: true, write: false, outfile: join(directory, 'fixture.js'), format: 'iife', tsconfig: 'tsconfig.json', define: { 'import.meta.env': '{}', 'process.env.NODE_ENV': '"production"' }, loader: { '.webp': 'dataurl', '.jpg': 'dataurl', '.png': 'dataurl' } })
+  const bundle = await build({ stdin: { contents: fixture, loader: 'tsx', resolveDir: process.cwd() }, bundle: true, write: false, outfile: join(directory, 'fixture.js'), format: 'iife', tsconfig: 'tsconfig.json', define: { 'import.meta.env': JSON.stringify({ VITE_WEBRTC_TURN_URL: process.env.COMMUNITY_TEST_TURN_URL, VITE_WEBRTC_TURN_USERNAME: process.env.COMMUNITY_TEST_TURN_USERNAME, VITE_WEBRTC_TURN_CREDENTIAL: process.env.COMMUNITY_TEST_TURN_CREDENTIAL }), 'process.env.NODE_ENV': '"production"' }, loader: { '.webp': 'dataurl', '.jpg': 'dataurl', '.png': 'dataurl' } })
   const base = (await postcss([tailwindcss()]).process(await readFile('src/index.css', 'utf8'), { from: 'src/index.css' })).css
   const css = base + '\n' + (bundle.outputFiles.find(file => file.path.endsWith('.css'))?.text ?? '')
   const server = createServer((req, res) => {
@@ -218,6 +218,10 @@ async function main() {
     await layout(host,'room');
     await host.click('Unmute');
     await assertAudio(guest);
+    await assertAudio(host);
+    for (const page of [host, guest]) {
+      await page.until("[...document.querySelectorAll('audio')].some(a=>!a.paused && a.srcObject?.getAudioTracks().some(t=>t.readyState==='live' && !t.muted))")
+    }
     await guest.click('Leave room');
     await host.click('Leave room');
     await host.click('Partner');

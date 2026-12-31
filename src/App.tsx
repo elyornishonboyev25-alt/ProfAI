@@ -1,4 +1,6 @@
 import '@/styles/study-density.css'
+import StudySidebar from '@/components/layout/StudySidebar'
+import { SidebarActive, isStudyDestination } from '@/components/layout/studyNavigation'
 import { useHasWritingReport, useIsWritingReviewShell } from '@/hooks/useWritingReviewShell'
 import { useCopy } from '@/i18n/interface'
 import '@/styles/catalog-glass-finish.css'
@@ -306,7 +308,12 @@ function App() {
   // the learner is already on a workspace page. Public and focused experiences
   // intentionally keep their standalone layouts.
   const isChallengeMap = /^\/sat\/hard-questions\/?$/.test(pathname) && !new URLSearchParams(location.search).get('q')
-  const hasCrystalHeader = useHasWritingReport(pathname) || /^\/academic-skills\/?$/.test(pathname) || isLeaderboardMode || /^\/sat\/(in-process|calculator)\/?$/.test(pathname) || /^\/sat\/results\/[^/]+\/?$/.test(pathname) || /^\/results\/[^/]+\/?$/.test(pathname) || /^\/profile\/?$/.test(pathname) || isChallengeMap || (/^\/sat\/(mocks|question-bank)\/?$/.test(pathname) && !new URLSearchParams(location.search).get('review')) || isTestLibrary || /^\/dashboard\/?$/.test(pathname) || (pathname === '/' && Boolean(user))
+  const hasWritingReport = useHasWritingReport(pathname)
+  const hasCrystalHeader = hasWritingReport || /^\/academic-skills\/?$/.test(pathname) || isLeaderboardMode || /^\/sat\/(in-process|calculator)\/?$/.test(pathname) || /^\/sat\/results\/[^/]+\/?$/.test(pathname) || /^\/results\/[^/]+\/?$/.test(pathname) || /^\/profile\/?$/.test(pathname) || isChallengeMap || (/^\/sat\/(mocks|question-bank)\/?$/.test(pathname) && !new URLSearchParams(location.search).get('review')) || isTestLibrary || /^\/dashboard\/?$/.test(pathname) || (pathname === '/' && Boolean(user))
+  const sidebar = !isExamModeActive && (hasWritingReport || (
+    (!isTestMode || pathname.startsWith('/results/')) &&
+    ((pathname === '/' && Boolean(user)) || isStudyDestination(pathname))
+  ))
   const practicePage = /^\/(practice|vocabulary|podcast|articles|shadowing-lab|ai-tutor|sat|ielts)(\/|$)/.test(pathname)
   const showStudyHeader =
     !isExamModeActive && !isTestMode && !isWelcome &&
@@ -413,8 +420,10 @@ function App() {
         </>
       ) : null}
 
-      <div className={`relative z-10 flex min-h-screen flex-col ${isAiTutorMode || isVocabularyPracticeMode ? 'h-dvh overflow-hidden' : ''}`}>
-        {showStudyHeader && <div className="ivyCrystal study-top"><CrystalHeader exploring={!practicePage} library={practicePage} /></div>}
+      <SidebarActive.Provider value={sidebar}>
+      <div data-study-layout={sidebar || undefined} className={`relative z-10 flex min-h-screen flex-col ${isAiTutorMode || isVocabularyPracticeMode ? 'h-dvh overflow-hidden' : ''}`}>
+        {sidebar && <StudySidebar />}
+        {!sidebar && showStudyHeader && <div className="ivyCrystal study-top"><CrystalHeader exploring={!practicePage} library={practicePage} /></div>}
         <WorkspaceFrame isAiTutorMode={isAiTutorMode} isVocabularyPracticeMode={isVocabularyPracticeMode}>
             <div
               className={`flex flex-col ${isFullMockExam && !isWritingReview ? 'full-mock-exam-shell' : ''} ${isAiTutorMode || isVocabularyPracticeMode
@@ -423,7 +432,7 @@ function App() {
                   ? location.pathname.startsWith('/results/')
                     ? 'min-h-full min-h-screen overflow-y-auto'
                     : isFullMockExam ? 'min-h-full min-h-screen' : 'min-h-full min-h-[calc(100vh-80px)]'
-                  : showStudyHeader ? 'min-h-0' : 'min-h-full min-h-screen'
+                  : sidebar || showStudyHeader ? 'min-h-0' : 'min-h-full min-h-screen'
               }`}
             >
               {/* Catalog tabs and setup choices update the URL without remounting a healthy page. */}
@@ -759,6 +768,7 @@ function App() {
             </div>
         </WorkspaceFrame>
       </div>
+      </SidebarActive.Provider>
       <ReportIssueModal open={reportOpen} onClose={() => setReportOpen(false)} />
     </div>
   )

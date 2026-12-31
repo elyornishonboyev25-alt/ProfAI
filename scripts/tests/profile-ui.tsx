@@ -1,10 +1,11 @@
+import i18n from '../../src/i18n'
 import React, { act } from 'react'
 import { createRoot } from 'react-dom/client'
 import { MemoryRouter } from 'react-router-dom'
 import assert from 'node:assert/strict'
 import AccountProfile from '../../src/pages/AccountProfile'
 import Dashboard from '../../src/pages/Dashboard'
-import { ProfileAvatar, DEFAULT_PROFILE_AVATAR } from '../../src/components/profile/ProfileAvatar'
+import { ProfileAvatar } from '../../src/components/profile/ProfileAvatar'
 import { Avatar } from '../../src/features/learningCenter/components'
 import { useAuthStore } from '../../src/store/authStore'
 import { useProfileIdentitySync } from '../../src/hooks/useProfileIdentitySync'
@@ -30,27 +31,27 @@ async function render(content: React.ReactNode) {
 }
 
 export async function run() {
-  assert.match(DEFAULT_PROFILE_AVATAR, /^data:image\/jpeg;base64,/, 'Fallback must work without an asset request')
-  await render(<ProfileAvatar src="https://example.test/photo.jpg" />)
+  await i18n.changeLanguage('en')
+  const fallback = () => container.querySelector('.profile-avatar-initials')?.textContent
+  await render(<ProfileAvatar name="Saved Learner" src="https://example.test/photo.jpg" />)
   assert.equal(image().getAttribute('src'), 'https://example.test/photo.jpg')
   assert.equal(image().getAttribute('referrerpolicy'), 'no-referrer')
   await act(async () => image().dispatchEvent(new Event('error')))
-  assert.equal(image().getAttribute('src'), DEFAULT_PROFILE_AVATAR, 'Broken photos use the site avatar')
-  await act(async () => image().dispatchEvent(new Event('error')))
-  assert.equal(image().getAttribute('src'), DEFAULT_PROFILE_AVATAR, 'No fallback retry loop')
-  await render(<ProfileAvatar src="/assets/avatars/learner-v3-01.png" />)
-  assert.equal(image().getAttribute('src'), '/assets/avatars/learner-v3-01.png', 'A new selection replaces a failed photo')
-  await render(<ProfileAvatar src={null} />)
-  assert.equal(image().getAttribute('src'), DEFAULT_PROFILE_AVATAR)
-  await render(<ProfileAvatar src="  " />)
-  assert.equal(image().getAttribute('src'), DEFAULT_PROFILE_AVATAR)
+  assert.equal(fallback(), 'SL', 'Broken photos fall back to initials')
+  assert.equal(image(), null, 'No fallback retry loop')
+  await render(<ProfileAvatar src="/saved-photo.jpg" />)
+  assert.equal(image().getAttribute('src'), '/saved-photo.jpg', 'A new selection replaces a failed photo')
+  for (const src of [null, '  ', '/assets/avatars/learner-v3-01.png']) {
+    await render(<ProfileAvatar src={src} name="Saved Learner" />)
+    assert.equal(fallback(), 'SL')
+  }
   await render(<Avatar name="Learner" url="/missing.jpg" />)
   await act(async () => image().dispatchEvent(new Event('error')))
-  assert.equal(image().getAttribute('src'), DEFAULT_PROFILE_AVATAR, 'Learning center uses the same fallback')
+  assert.equal(fallback(), 'L', 'Learning center uses the same fallback')
 
   const account = {
-    fullName: 'Saved Learner', email: 'learner@example.test', nickname: 'learner',
-    avatarUrl: '/assets/avatars/learner-v3-01.png', level: 1, xp: 0,
+    fullName: 'Saved Learner', email: 'learner@example.test', nickname: null,
+    avatarUrl: '/saved-photo.jpg', level: 1, xp: 0,
     profile: { country: 'Uzbekistan', phone: '12345' },
   }
   let failSave = false
@@ -73,7 +74,7 @@ export async function run() {
     throw new Error(`Unexpected request: ${path}`)
   }
   useAuthStore.setState({ user: {
-    id: 'profile-ui-user', fullName: 'Stale Name', avatarUrl: '/stale.jpg', nickname: 'learner',
+    id: 'profile-ui-user', fullName: 'Stale Name', avatarUrl: '/stale.jpg', nickname: null,
     email: account.email, role: 'USER', premium: false, xp: 0, level: 1, currentStreak: 0, onboardingCompleted: true,
   }, accessToken: 'test-token' })
   const oldStudyProfile = {
@@ -83,10 +84,16 @@ export async function run() {
   saveOnboardingProfile(oldStudyProfile, 'profile-ui-user')
   saveOnboardingProfile({ ...oldStudyProfile, firstName: 'Other' }, 'other-user')
   const page = () => <MemoryRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}><AccountProfile /><section data-testid="dashboard"><Dashboard /></section></MemoryRouter>
-  const greeting = () => container.querySelector('[data-testid="dashboard"] h1')!.textContent!
+  // Current dashboard shows the learner's initial when there is no nickname and the image cannot load.
+  const dashboardInitial = async () => {
+    const avatar = container.querySelector('[data-testid="dashboard"] .study-avatar')!
+    const img = avatar.querySelector('img')
+    if (img) await act(async () => img.dispatchEvent(new Event('error')))
+    return avatar.textContent
+  }
   await render(page())
   assert.equal(container.querySelector('h1')!.textContent, 'Saved Learner')
-  assert.match(greeting(), /Welcome back,\s*Saved/, 'Dashboard ignores the stale onboarding name')
+  assert.equal(await dashboardInitial(), 'S', 'Dashboard ignores the stale onboarding name')
   assert.equal(useAuthStore.getState().user!.avatarUrl, account.avatarUrl, 'Server photo refreshes the shared session')
   assert.equal(input(), null, 'The editor is hidden until the pencil is clicked')
   await click(button('Edit full name'))
@@ -106,7 +113,7 @@ export async function run() {
   assert.deepEqual(writes[0], { fullName: 'Updated Learner' }, 'Saving a name leaves other profile fields alone')
   assert.equal(container.querySelector('h1')!.textContent, 'Updated Learner')
   assert.equal(useAuthStore.getState().user!.fullName, 'Updated Learner')
-  assert.match(greeting(), /Welcome back,\s*Updated/, 'An already mounted dashboard updates immediately after saving')
+  assert.equal(await dashboardInitial(), 'U', 'An already mounted dashboard updates immediately after saving')
   assert.deepEqual(loadOnboardingProfile('profile-ui-user', 'Updated Learner'), {
     ...oldStudyProfile, firstName: 'Updated', lastName: 'Learner',
   }, 'Study setup uses the saved identity while retaining study settings')
@@ -118,7 +125,7 @@ export async function run() {
   await render(null)
   await render(page())
   assert.equal(container.querySelector('h1')!.textContent, 'Updated Learner', 'Saved name survives remounting')
-  assert.match(greeting(), /Welcome back,\s*Updated/, 'Dashboard retains the saved name after returning')
+  assert.equal(await dashboardInitial(), 'U', 'Dashboard retains the saved name after returning')
 
   failSave = true
   await click(button('Edit full name'))

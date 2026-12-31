@@ -11,10 +11,8 @@ import {
   Newspaper,
   Mic,
   AudioLines,
-  Cpu,
   GraduationCap,
   Trophy,
-  UserRound,
   Landmark,
   Search,
   Bookmark,
@@ -31,10 +29,9 @@ import { apiClient } from '@/lib/apiClient'
 import './study-menu.css'
 
 type Group = { title: string; path?: string; items: [string, string, LucideIcon][] }
-export function StudyMenu({ explore }: { explore: boolean }) {
+export function useStudyGroups(explore: boolean) {
   const { c } = useCopy()
   const t = useBillingText()
-  const user = useAuthStore((s) => s.user)
   const library = t('Test Library', 'Testlar kutubxonasi', 'Библиотека тестов')
   const mocks = t('Full Mock Tests', 'To‘liq testlar', 'Пробные экзамены')
   const progress = t('In Progress', 'Tugallanmagan', 'В процессе')
@@ -46,7 +43,6 @@ export function StudyMenu({ explore }: { explore: boolean }) {
             [c('Speaking Zone'), '/community', Mic],
             [c('Classes'), '/learning-center', GraduationCap],
             [c('Leaderboard'), '/leaderboard', Trophy],
-            [t('My Profile', 'Profilim', 'Мой профиль'), user ? '/account' : '/login', UserRound],
           ],
         },
         {
@@ -96,10 +92,14 @@ export function StudyMenu({ explore }: { explore: boolean }) {
             [c('Articles'), '/articles', Newspaper],
             [c('Podcasts'), '/podcast', Mic],
             [c('Shadowing'), '/shadowing-lab', AudioLines],
-            [c('AI Coach'), '/ai-tutor', Cpu],
           ],
         },
       ]
+  return groups
+}
+
+export function StudyMenu({ explore }: { explore: boolean }) {
+  const groups = useStudyGroups(explore)
   return (
     <div className="study-columns">
       {groups.map((group) => (
@@ -147,7 +147,7 @@ export function AccountMenu({ close }: { close: () => void }) {
   return (
     <div className="study-account">
       <Link onClick={close} to={user ? '/account' : '/login'}>
-        {user ? c('Account settings') : t('Log in', 'Kirish', 'Войти')}
+        {user ? t('My Profile', 'Profilim', 'Мой профиль') : t('Log in', 'Kirish', 'Войти')}
       </Link>
       <Link onClick={close} to="/premium">
         Premium

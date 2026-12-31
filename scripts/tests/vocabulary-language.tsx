@@ -1,3 +1,4 @@
+import "../../src/i18n"
 import React, { act, StrictMode } from 'react'
 import assert from 'node:assert/strict'
 import { createRoot } from 'react-dom/client'

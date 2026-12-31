@@ -2776,6 +2776,10 @@
     "uz": "Jami to‘plangan ballar",
     "ru": "Точные заработанные суммы"
   },
+  "Skill power": {
+    "uz": "Ko‘nikma kuchi",
+    "ru": "Сила навыка"
+  },
   "Skill averages": {
     "uz": "Ko‘nikmalar o‘rtachasi",
     "ru": "Средние по навыкам"
@@ -4499,6 +4503,30 @@
   "Your saved words. One personal library, ready to practise.": {
     "uz": "Saqlangan so‘zlaringiz — mashq uchun tayyor shaxsiy kutubxona.",
     "ru": "Сохранённые слова — личная библиотека, готовая к практике."
+  },
+  "Words saved from SAT Full Mock English modules.": {
+    "uz": "SAT sinovining ingliz tili modullaridan saqlangan so‘zlar.",
+    "ru": "Слова из модулей английского языка пробного SAT."
+  },
+  "Words you met in reading passages.": {
+    "uz": "O‘qish matnlarida uchragan so‘zlar.",
+    "ru": "Слова из текстов для чтения."
+  },
+  "Words you met while listening.": {
+    "uz": "Tinglash mashqlarida uchragan so‘zlar.",
+    "ru": "Слова из заданий по аудированию."
+  },
+  "Vocabulary for Writing Task 1 and Task 2 topics.": {
+    "uz": "Writing 1- va 2-topshiriqlari uchun so‘zlar.",
+    "ru": "Лексика для первого и второго заданий Writing."
+  },
+  "Vocabulary for Speaking questions and cue cards.": {
+    "uz": "Speaking savollari va mavzu kartochkalari uchun so‘zlar.",
+    "ru": "Лексика для вопросов и карточек Speaking."
+  },
+  "Words you met inside articles.": {
+    "uz": "Maqolalarda uchragan so‘zlar.",
+    "ru": "Слова из прочитанных статей."
   },
   "words saved": {
     "uz": "ta so‘z saqlangan",

@@ -14,7 +14,7 @@ const requireBackend = createRequire(new URL('../backend/package.json', import.m
 const WebSocket = requireBackend('ws')
 const notificationsOnly = process.argv.includes('--notifications-only')
 const directory = await mkdtemp(join(tmpdir(), 'profai-center-browser-'))
-const bundle = await build({ entryPoints: ['scripts/tests/learning-center-ui.tsx'], bundle: true, write: false, outdir: directory, format: 'iife', tsconfig: 'tsconfig.json', loader: { '.jpg': 'dataurl' }, define: { 'process.env.NODE_ENV': '"development"', 'import.meta.env': '{}' }, plugins: [{ name: 'test-copy', setup(builder) {
+const bundle = await build({ entryPoints: ['scripts/tests/learning-center-ui.tsx'], bundle: true, write: false, outdir: directory, format: 'iife', tsconfig: 'tsconfig.json', loader: { '.webp': 'dataurl', '.jpg': 'dataurl' }, define: { 'process.env.NODE_ENV': '"development"', 'import.meta.env': '{}' }, plugins: [{ name: 'test-copy', setup(builder) {
   builder.onResolve({ filter: /^@\/i18n\/interface$/ }, () => ({ path: 'copy', namespace: 'test-copy' }))
   builder.onLoad({ filter: /.*/, namespace: 'test-copy' }, () => ({ contents: String.raw`export const useCopy = () => ({ c: (text, values = {}) => text.replace(/\{\{\s*([^{}]+?)\s*\}\}/g, (match, key) => String(values[key] ?? match)), language: 'en' })` }))
 } }] })
@@ -192,7 +192,7 @@ try {
   await click('Try again')
   await until(`document.querySelector('.lc-portal-class-card')`)
   // Exercise each inner screen with populated data and real form handlers.
-  await evaluate(`window.syncIelts('listening', { title: 'Listening fixture', duration: 30 }, { testId: 'fixture-1', date: '2026-10-04T10:00:00.000Z', score: 7.5, correctAnswers: 32, totalQuestions: 40, timeSpent: 1800 }, 'listening-assignment')`)
+  await evaluate(`window.syncIelts('listening', { title: 'Listening fixture', totalQuestions: 40, duration: 30 }, { testId: 'fixture-1', date: '2026-10-04T10:00:00.000Z', score: 7.5, correctAnswers: 32, totalQuestions: 40, timeSpent: 1800 }, 'listening-assignment')`)
   assert.equal(await evaluate(`window.calls.find(c => c.action === 'objective-result').input.assignmentId`), 'listening-assignment')
   assert.equal(await evaluate(`window.calls.find(c => c.action === 'objective-result').input.path`), '/tests/listening-sync')
   assert.equal(await evaluate(`window.accountValue('smarttest-listening-sync:owner:fixture-1-2026-10-04T10:00:00.000Z')`), 'ok')

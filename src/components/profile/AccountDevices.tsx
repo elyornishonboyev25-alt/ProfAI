@@ -1,3 +1,4 @@
+import UiText from '@/components/common/UiText'
 import { useCallback, useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { MonitorSmartphone } from 'lucide-react'
@@ -42,7 +43,7 @@ export default function AccountDevices() {
         {data ? <span className="soft-chip">{data.devices.length}/{data.maxDevices} {text.slots}</span> : null}
       </div>
       <p className="mt-2 text-sm text-slate-600">{text.devicesLead}</p>
-      {failed ? <p className="mt-4 text-sm text-red-700" role="alert">{text.devicesError}</p> : null}
+      {failed ? <p className="mt-4 text-sm text-red-700" role="alert">{text.devicesError} <button type="button" className="underline" onClick={() => void load()}><UiText text="Try again" /></button></p> : null}
       {data ? (
         <ul className="account-devices-list">
           {data.devices.map(device => (

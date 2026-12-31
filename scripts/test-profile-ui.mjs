@@ -8,7 +8,7 @@ const requireBackend = createRequire(new URL('../backend/package.json', import.m
 const { JSDOM } = requireBackend('jsdom')
 
 async function main() {
-  await access('public/assets/avatars/profai-neutral.jpg')
+  await access('src/pages/hub/profile-avatar.webp')
   const directory = await mkdtemp(join(tmpdir(), 'profai-profile-ui-'))
   const dom = new JSDOM('<div id="root"></div>', { url: 'http://localhost:5173', pretendToBeVisual: true })
   try {
@@ -27,7 +27,7 @@ async function main() {
     await build({
       entryPoints: ['scripts/tests/profile-ui.tsx'], bundle: true, platform: 'node', format: 'cjs',
       outfile, tsconfig: 'tsconfig.json', define: { 'import.meta.env': '{}' }, external: ['node:assert/strict'],
-      loader: { '.jpg': 'dataurl', '.png': 'dataurl' },
+      loader: { '.jpg': 'dataurl', '.png': 'dataurl', '.webp': 'dataurl', '.woff2': 'dataurl' },
     })
     await createRequire(import.meta.url)(outfile).run()
   } finally {

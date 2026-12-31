@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState, type ClipboardEvent, type DragEvent, type KeyboardEvent } from 'react'
+import { useEffect, useMemo, useRef, useState, type ReactNode, type ClipboardEvent, type DragEvent, type KeyboardEvent } from 'react'
 import { Link } from 'react-router-dom'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import {
@@ -13,29 +13,26 @@ import {
   Copy,
   GraduationCap,
   ImagePlus,
-  Languages,
+  ArrowLeft,
   Lock,
-  Menu,
+  History,
   MessageSquare,
   Mic,
-  PanelLeftClose,
+  Plus,
   Pencil,
-  PenLine,
+  Calculator,
   Search,
   Settings2,
   ShieldCheck,
-  Sigma,
   Sparkles,
   SquarePen,
   Square,
-  Target,
   Trash2,
-  TrendingUp,
   X,
 } from 'lucide-react'
 import ConfirmDialog from '@/components/common/ConfirmDialog'
 import AiMessageContent from './AiMessageContent'
-import CoachMascot from './CoachMascot'
+import novaSticker from '@/pages/hub/coach-nova.webp'
 import CoachConnectionStatus from './CoachConnectionStatus'
 import { useAiTutor } from './useAiTutor'
 import { useSpeechRecognition } from '@/lib/speech'
@@ -49,15 +46,17 @@ import { premiumLanguage, type PremiumLanguage } from '@/i18n/premium'
 import { coachCopy } from '@/services/ai/coachPreferences'
 import { AI_WORKSPACES, type AiWorkspaceId } from '@/services/ai/workspaces'
 import './ai-tutor-workspace.css'
+import './coach-study.css'
 
 const COPY = {
   en: {
     dictate: 'Dictate', stopDictation: 'Stop dictation', listening: 'Listening… tap to stop', dictationUnsupported: 'Dictation needs Chrome, Edge or Safari.',
     micError: 'Microphone is unavailable. Allow microphone access in the address bar and try again.',
-    title: 'AI Tutor', newChat: 'New chat', search: 'Search chats', noChats: 'Your conversations will appear here.', noMatch: 'No chats match your search.', loading: 'Loading chats…',
+    history: 'History', back: 'Back to Practice', topics: ['General', 'IELTS', 'SAT + Math', 'English', 'Admissions'],
+    title: 'AI Coach', newChat: 'New chat', search: 'Search chats', noChats: 'Your conversations will appear here.', noMatch: 'No chats match your search.', loading: 'Loading chats…',
     today: 'Today', yesterday: 'Yesterday', week: 'Previous 7 days', month: 'Previous 30 days', older: 'Older',
-    hero: 'What should we work on today?', heroDetail: 'Review your practice tests, get any SAT or IELTS question explained, practise new questions, or study vocabulary.',
-    placeholder: 'Ask about your tests, any SAT or IELTS question, or vocabulary', followUp: 'Ask a follow-up…', sensitive: 'Don’t share any sensitive information.',
+    hero: 'What should we work on today?', heroDetail: 'Ask Nova a question or choose a starting point.',
+    placeholder: 'Ask Nova about a question, a test or your study plan…', followUp: 'Ask a follow-up…', sensitive: 'Don’t share sensitive information.',
     left: 'left', unlimited: 'Unlimited', balance: 'AI balance remaining', talk: 'Talk', attach: 'Attach image', voice: 'Voice', send: 'Send', stop: 'Stop response',
     rename: 'Rename chat', remove: 'Delete chat', deleteTitle: 'Delete this chat?', deleteDetail: 'This conversation will be removed from your account. This cannot be undone.', deleteConfirm: 'Delete chat', cancel: 'Cancel',
     settings: 'Tutor settings', memory: 'Memory', memoryHint: 'Say “Remember that…” and Nova will use important goals and preferences in future chats.', noMemory: 'No saved memories yet.', forget: 'Forget memory',
@@ -75,9 +74,10 @@ const COPY = {
   uz: {
     dictate: 'Ovoz bilan yozish', stopDictation: 'Diktovkani to‘xtatish', listening: 'Tinglayapman… to‘xtatish uchun bosing', dictationUnsupported: 'Ovoz bilan yozish uchun Chrome, Edge yoki Safari kerak.',
     micError: 'Mikrofon ishlamayapti. Manzil satridan mikrofonga ruxsat bering va qayta urinib ko‘ring.',
-    title: 'AI Tutor', newChat: 'Yangi chat', search: 'Chatlarni qidirish', noChats: 'Suhbatlaringiz shu yerda paydo bo‘ladi.', noMatch: 'Qidiruvga mos chat yo‘q.', loading: 'Chatlar yuklanmoqda…',
+    history: 'Tarix', back: 'Mashqlarga qaytish', topics: ['Umumiy', 'IELTS', 'SAT + Matematika', 'Ingliz tili', 'Qabul'],
+    title: 'AI Coach', newChat: 'Yangi chat', search: 'Chatlarni qidirish', noChats: 'Suhbatlaringiz shu yerda paydo bo‘ladi.', noMatch: 'Qidiruvga mos chat yo‘q.', loading: 'Chatlar yuklanmoqda…',
     today: 'Bugun', yesterday: 'Kecha', week: 'Oxirgi 7 kun', month: 'Oxirgi 30 kun', older: 'Avvalroq',
-    hero: 'Bugun nima ustida ishlaymiz?', heroDetail: 'Testlaringizni tahlil qiling, istalgan SAT yoki IELTS savolini tushuntirib oling, yangi savollar yeching yoki lug‘at o‘rganing.',
+    hero: 'Bugun nima ustida ishlaymiz?', heroDetail: 'Novaga savol bering yoki mavzu tanlang.',
     placeholder: 'Testlaringiz, istalgan SAT yoki IELTS savoli yoki lug‘at haqida so‘rang', followUp: 'Davomini so‘rang…', sensitive: 'Maxfiy ma’lumotlarni yubormang.',
     left: 'qoldi', unlimited: 'Cheksiz', balance: 'Qolgan AI balansi', talk: 'Gaplashish', attach: 'Rasm biriktirish', voice: 'Ovoz', send: 'Yuborish', stop: 'Javobni to‘xtatish',
     rename: 'Nomini o‘zgartirish', remove: 'Chatni o‘chirish', deleteTitle: 'Chat o‘chirilsinmi?', deleteDetail: 'Bu suhbat hisobingizdan butunlay o‘chiriladi. Uni qaytarib bo‘lmaydi.', deleteConfirm: 'Chatni o‘chirish', cancel: 'Bekor qilish',
@@ -96,9 +96,10 @@ const COPY = {
   ru: {
     dictate: 'Диктовка', stopDictation: 'Остановить диктовку', listening: 'Слушаю… нажмите, чтобы остановить', dictationUnsupported: 'Для диктовки нужен Chrome, Edge или Safari.',
     micError: 'Микрофон недоступен. Разрешите доступ в адресной строке и повторите попытку.',
-    title: 'AI Tutor', newChat: 'Новый чат', search: 'Поиск чатов', noChats: 'Здесь появятся ваши разговоры.', noMatch: 'Нет чатов по запросу.', loading: 'Загрузка чатов…',
+    history: 'История', back: 'К практике', topics: ['Общее', 'IELTS', 'SAT + Математика', 'Английский', 'Поступление'],
+    title: 'AI Coach', newChat: 'Новый чат', search: 'Поиск чатов', noChats: 'Здесь появятся ваши разговоры.', noMatch: 'Нет чатов по запросу.', loading: 'Загрузка чатов…',
     today: 'Сегодня', yesterday: 'Вчера', week: 'Последние 7 дней', month: 'Последние 30 дней', older: 'Ранее',
-    hero: 'Над чем поработаем сегодня?', heroDetail: 'Разберите свои тесты, получите объяснение любого вопроса SAT или IELTS, решайте новые задания или учите слова.',
+    hero: 'Над чем поработаем сегодня?', heroDetail: 'Задайте вопрос Нове или выберите тему.',
     placeholder: 'Спросите о своих тестах, любом вопросе SAT или IELTS или о словах', followUp: 'Задайте уточняющий вопрос…', sensitive: 'Не делитесь конфиденциальной информацией.',
     left: 'осталось', unlimited: 'Безлимит', balance: 'Остаток баланса AI', talk: 'Голос', attach: 'Прикрепить изображение', voice: 'Голос', send: 'Отправить', stop: 'Остановить ответ',
     rename: 'Переименовать чат', remove: 'Удалить чат', deleteTitle: 'Удалить этот чат?', deleteDetail: 'Разговор будет удалён из вашего аккаунта без возможности восстановления.', deleteConfirm: 'Удалить чат', cancel: 'Отмена',
@@ -116,9 +117,9 @@ const COPY = {
   },
 } as const
 
-const CHIP_ICONS = [TrendingUp, Target, BookOpen, Languages]
+
 const WORKSPACE_ICONS: Record<AiWorkspaceId, typeof BrainCircuit> = {
-  general: BrainCircuit, ielts: PenLine, sat: Sigma, english: BookOpen, admission: GraduationCap,
+  general: Sparkles, ielts: BookOpen, sat: Calculator, english: MessageSquare, admission: GraduationCap,
 }
 const DEFAULT_TITLES = ['New chat', 'Yangi chat', 'Новый чат', 'Previous conversation']
 
@@ -226,6 +227,19 @@ function TutorBalance({ text }: { text: (typeof COPY)[PremiumLanguage] }) {
   </div>
 }
 
+function CoachDialog({ label, close, children }: { label: string; close: () => void; children: ReactNode }) {
+  const ref = useRef<HTMLDialogElement>(null)
+  useEffect(() => {
+    const dialog = ref.current
+    dialog?.showModal()
+    return () => dialog?.close()
+  }, [])
+  return <dialog className="coach-dialog" ref={ref} aria-label={label} onCancel={close}
+    onClick={event => { if (event.target === ref.current) close() }}>
+    <div className="coach-panel">{children}</div>
+  </dialog>
+}
+
 export default function AITutorWorkspace() {
   const { language } = useCopy()
   const locale = premiumLanguage(language)
@@ -237,14 +251,14 @@ export default function AITutorWorkspace() {
   const {
     user, hasPremium, messages, isSending, error,
     draft, setDraft, images, addImages, removeImage,
-    send, cancelSend, preferredName, conversationLanguage,
+    send, cancelSend, conversationLanguage,
     workspace, pendingActions, approveAction, dismissAction,
-    voiceState, voiceLevel, voiceSupported, isListening, interimTranscript, startVoice, voiceError,
+    voiceSupported, isListening, interimTranscript, startVoice, voiceError,
     chatThreads, activeThread, activeThreadId, threadsLoading, memories,
     createNewChat, selectChat, renameChat, deleteChat, forgetMemory,
   } = useAiTutor()
 
-  const [railOpen, setRailOpen] = useState(false)
+  const [historyOpen, setHistoryOpen] = useState(false)
   const [settingsOpen, setSettingsOpen] = useState(false)
   const [query, setQuery] = useState('')
   const [editing, setEditing] = useState<{ id: string; title: string } | null>(null)
@@ -272,26 +286,15 @@ export default function AITutorWorkspace() {
   useEffect(() => {
     const viewport = viewportRef.current
     if (!viewport || !followLatest.current) return
-    const frame = window.requestAnimationFrame(() => viewport.scrollTo({ top: viewport.scrollHeight }))
+    const frame = window.requestAnimationFrame(() => viewport.scrollTo({ top: empty ? 0 : viewport.scrollHeight }))
     return () => window.cancelAnimationFrame(frame)
-  }, [messages, isSending])
+  }, [empty, messages, isSending])
   useEffect(() => {
     const element = textareaRef.current
     if (!element) return
     element.style.height = 'auto'
     element.style.height = `${Math.min(element.scrollHeight, 220)}px`
   }, [draft])
-  useEffect(() => {
-    if (!railOpen && !settingsOpen) return
-    const close = (event: globalThis.KeyboardEvent) => {
-      if (event.key !== 'Escape') return
-      setRailOpen(false)
-      setSettingsOpen(false)
-    }
-    window.addEventListener('keydown', close)
-    return () => window.removeEventListener('keydown', close)
-  }, [railOpen, settingsOpen])
-
   // Dictation writes speech into the draft live; nothing is sent until the learner sends it.
   const dictation = useSpeechRecognition(conversationLanguage.language === 'en' ? 'en-US' : 'uz-UZ')
   const dictationBase = useRef<string | null>(null)
@@ -346,7 +349,7 @@ export default function AITutorWorkspace() {
     setCreating(true)
     try {
       await createNewChat()
-      setRailOpen(false)
+      setHistoryOpen(false)
       window.requestAnimationFrame(() => textareaRef.current?.focus())
     } finally {
       setCreating(false)
@@ -379,9 +382,9 @@ export default function AITutorWorkspace() {
   }
 
   if (!user || !hasPremium) {
-    return <main className="workspace-page tutor-page tutor-page--locked">
+    return <main className="workspace-page tutor-page coach-study tutor-page--locked">
       <section className="tutor-locked">
-        <span className="tutor-locked-mascot"><CoachMascot state="idle" level={0} size={96} /></span>
+        <span className="tutor-locked-mascot"><img src={novaSticker} alt="" /></span>
         <span className="tutor-kicker"><Lock size={13} /> {text.title}</span>
         <h1>{user ? text.premium : text.signIn}</h1>
         <p>{user ? text.premiumDetail : text.signInDetail}</p>
@@ -419,8 +422,10 @@ export default function AITutorWorkspace() {
         aria-pressed={dictation.listening} aria-label={dictation.listening ? text.stopDictation : text.dictate} title={dictation.listening ? text.stopDictation : text.dictate}
         disabled={isSending} onClick={() => void toggleDictation()}>{dictation.listening ? <Square size={14} /> : <Mic size={18} />}</button>
       {dictation.listening ? <span className="tutor-dictating" role="status"><i /><i /><i />{text.listening}</span> : null}
-      <FocusMenu value={workspace.id} label={coachText.focus} onChange={setWorkspace} openUp={!empty}
-        options={AI_WORKSPACES.map(({ id }) => ({ id, title: coachText[id], detail: coachText[`${id}Detail`] }))} />
+      {empty ? <button type="button" className="coach-talk" onClick={openTalk}>
+        <AudioLines /><span>{text.talk}</span>
+      </button> : <FocusMenu value={workspace.id} label={coachText.focus} onChange={setWorkspace} openUp={!empty}
+        options={AI_WORKSPACES.map(({ id }) => ({ id, title: coachText[id], detail: coachText[`${id}Detail`] }))} />}
       <button
         type="button"
         className={`tutor-send ${isSending ? 'is-stop' : ''}`}
@@ -432,20 +437,15 @@ export default function AITutorWorkspace() {
     {dictationError ? <p className="tutor-dictation-error" role="status">{dictationError}</p> : null}
   </div>
 
-  return <main className="workspace-page tutor-page" onDragOver={(event) => { event.preventDefault(); if (!dragging) setDragging(true) }} onDragLeave={(event) => { if (event.currentTarget === event.target) setDragging(false) }} onDrop={onDrop}>
+  return <main className="workspace-page tutor-page coach-study" onDragOver={(event) => { event.preventDefault(); if (!dragging) setDragging(true) }} onDragLeave={(event) => { if (event.currentTarget === event.target) setDragging(false) }} onDrop={onDrop}>
     <ConfirmDialog open={Boolean(deleting)} title={text.deleteTitle} description={text.deleteDetail} confirmLabel={text.deleteConfirm} cancelLabel={text.cancel} destructive
       onClose={() => setDeleting(null)} onConfirm={() => { if (deleting) void deleteChat(deleting.id); setDeleting(null) }} />
     {dragging ? <div className="tutor-drop" aria-hidden="true"><ImagePlus size={30} />{text.drop}</div> : null}
-    {railOpen ? <button type="button" className="tutor-scrim" aria-label={text.closeChats} onClick={() => setRailOpen(false)} /> : null}
-
-    <aside className={`tutor-rail ${railOpen ? 'is-open' : ''}`} aria-label={text.title}>
-      <div className="tutor-rail-head">
-        <button type="button" className="tutor-rail-brand" onClick={openTalk} aria-label={coachText.voice}>
-          <CoachMascot state={voiceState} level={voiceLevel} size={40} />
-          <span><strong>{text.title}</strong><small>Nova · IvyGoo</small></span>
-        </button>
-        <button type="button" className="tutor-icon-button tutor-rail-close" aria-label={text.closeChats} onClick={() => setRailOpen(false)}><PanelLeftClose size={18} /></button>
-      </div>
+    {historyOpen && !deleting && <CoachDialog label={text.history} close={() => setHistoryOpen(false)}>
+      <header>
+        <h2><History />{text.history}</h2>
+        <button type="button" className="tutor-icon-button" aria-label={text.closeChats} onClick={() => setHistoryOpen(false)}><X /></button>
+      </header>
       <button type="button" className="tutor-new-chat" onClick={() => void startNewChat()} disabled={creating || threadsLoading}><SquarePen size={17} />{text.newChat}</button>
       <label className="tutor-search"><Search size={15} /><input type="search" value={query} placeholder={text.search} aria-label={text.search} onChange={(event) => setQuery(event.target.value)} /></label>
       <nav className="tutor-threads" aria-label={text.title}>
@@ -461,7 +461,7 @@ export default function AITutorWorkspace() {
                 onBlur={finishRename}
                 onKeyDown={(event) => { if (event.key === 'Enter') finishRename(); if (event.key === 'Escape') setEditing(null) }} />
                 : <>
-                  <button type="button" className="tutor-thread-open" aria-current={thread.id === activeThreadId ? 'page' : undefined} onClick={() => { selectChat(thread.id); setRailOpen(false) }} title={title}>
+                  <button type="button" className="tutor-thread-open" aria-current={thread.id === activeThreadId ? 'page' : undefined} onClick={() => { selectChat(thread.id); setHistoryOpen(false) }} title={title}>
                     <MessageSquare size={14} /><span>{title}</span>
                   </button>
                   <span className="tutor-thread-actions">
@@ -473,19 +473,17 @@ export default function AITutorWorkspace() {
           })}
         </section>)}
       </nav>
-      <div className="tutor-rail-foot">
-        <button type="button" onClick={() => { setSettingsOpen(true); setRailOpen(false) }}><Settings2 size={16} /><span>{text.settings}</span>{memories.length ? <b>{memories.length}</b> : null}</button>
-      </div>
-    </aside>
+    </CoachDialog>}
 
     <section className="tutor-main">
-      <header className="tutor-topbar">
-        <button type="button" className="tutor-icon-button tutor-menu" aria-label={text.openChats} aria-expanded={railOpen} onClick={() => setRailOpen(true)}><Menu size={19} /></button>
-        <h1>{empty ? text.newChat : titleOf(activeThread?.title ?? text.newChat)}</h1>
-        <div className="tutor-topbar-actions">
-          <TutorBalance text={text} />
-          <button type="button" className="tutor-talk" onClick={openTalk}><AudioLines size={16} /><span>{text.talk}</span></button>
-          <button type="button" className="tutor-icon-button tutor-new-mobile" aria-label={text.newChat} onClick={() => void startNewChat()} disabled={creating || threadsLoading}><SquarePen size={18} /></button>
+      <Link className="coach-back" to="/practice"><ArrowLeft />{text.back}</Link>
+      <header className="coach-heading">
+        <h1>{empty ? text.title : titleOf(activeThread?.title ?? text.newChat)}</h1>
+        <div className="coach-actions">
+          {!empty && <button type="button" className="coach-talk" onClick={openTalk}><AudioLines /><span>{text.talk}</span></button>}
+          <button type="button" aria-haspopup="dialog" aria-label={text.history} onClick={() => setHistoryOpen(true)}><History /><span>{text.history}</span></button>
+          <button type="button" aria-haspopup="dialog" aria-label={text.settings} title={text.settings} onClick={() => setSettingsOpen(true)}><Settings2 /></button>
+          <button type="button" className="coach-new" aria-label={text.newChat} onClick={() => void startNewChat()} disabled={creating || threadsLoading}><Plus /><span>{text.newChat}</span></button>
         </div>
       </header>
       <CoachConnectionStatus />
@@ -498,17 +496,31 @@ export default function AITutorWorkspace() {
         setShowJump(!following)
       }}>
         {empty ? <div className="tutor-hero">
-          <span className="tutor-hero-badge"><Sparkles size={13} /> Nova · {coachText[workspace.id]}</span>
-          <h2>{preferredName ? <><span>{preferredName},</span> </> : null}{text.hero}</h2>
-          <p>{text.heroDetail}</p>
-          {composer}
-          <p className="tutor-sensitive"><ShieldCheck size={13} />{text.sensitive}</p>
-          <div className="tutor-chips">
-            {text.chips.map((chip, index) => {
-              const Icon = CHIP_ICONS[index]
-              return <button key={chip.label} type="button" disabled={isSending || threadsLoading} onClick={() => submit(chip.prompt)}><Icon size={16} />{chip.label}</button>
-            })}
+          <div className="coach-intro">
+            <img src={novaSticker} alt="" />
+            <div>
+              <h2>{text.hero}</h2>
+              <p>{text.heroDetail}</p>
+              <div className="coach-subjects" role="group" aria-label={coachText.focus}>
+                {AI_WORKSPACES.map(({ id }, index) => {
+                  const Icon = WORKSPACE_ICONS[id]
+                  return <button key={id} type="button" title={coachText[`${id}Detail`]}
+                    aria-pressed={workspace.id === id} onClick={() => setWorkspace(id)}>
+                    <Icon />{text.topics[index]}
+                  </button>
+                })}
+              </div>
+            </div>
           </div>
+          {composer}
+          <div className="tutor-chips">
+            {text.chips.map(chip => (
+              <button key={chip.label} type="button" disabled={isSending || threadsLoading} onClick={() => submit(chip.prompt)}>
+                <i aria-hidden="true" /><span>{chip.label}<ArrowRight /></span>
+              </button>
+            ))}
+          </div>
+          <p className="tutor-sensitive"><ShieldCheck />{text.sensitive}</p>
           {error ? <p className="tutor-error" role="status">{error}</p> : null}
         </div> : <div className="tutor-thread-view">
           {messages.map((message) => <motion.article
@@ -559,10 +571,11 @@ export default function AITutorWorkspace() {
       </div> : voiceError ? <div className="tutor-dock"><div className="tutor-voice-error" role="status"><Mic size={14} /><span>{voiceError}</span>{voiceSupported ? <button type="button" onClick={() => void startVoice()}>{text.enableMic}</button> : null}</div></div> : null}
     </section>
 
-    {settingsOpen ? <div className="tutor-sheet-backdrop" onClick={() => setSettingsOpen(false)}>
-      <section className="tutor-sheet" role="dialog" aria-modal="true" aria-label={text.settings} onClick={(event) => event.stopPropagation()}>
+    {settingsOpen ? <CoachDialog label={text.settings} close={() => setSettingsOpen(false)}>
+      <section className="tutor-sheet">
         <header><h2><Settings2 size={18} />{text.settings}</h2><button type="button" className="tutor-icon-button" aria-label={text.cancel} autoFocus onClick={() => setSettingsOpen(false)}><X size={18} /></button></header>
         <div className="tutor-sheet-body">
+          <TutorBalance text={text} />
           <h3>{coachText.focus}</h3>
           <div className="tutor-focus-list">{AI_WORKSPACES.map(({ id }) => {
             const Icon = WORKSPACE_ICONS[id]
@@ -578,6 +591,6 @@ export default function AITutorWorkspace() {
           </li>)}</ul> : <p className="tutor-rail-note">{text.noMemory}</p>}
         </div>
       </section>
-    </div> : null}
+    </CoachDialog> : null}
   </main>
 }

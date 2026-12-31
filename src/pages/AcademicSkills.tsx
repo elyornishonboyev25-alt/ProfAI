@@ -1,6 +1,5 @@
-import { Link, useNavigate } from 'react-router-dom'
-import { ArrowLeft, ArrowRight } from 'lucide-react'
-import CrystalHeader from '@/components/dashboard/crystal/CrystalHeader'
+import { Link } from 'react-router-dom'
+import { ArrowRight } from 'lucide-react'
 import { useCopy } from '@/i18n/interface'
 import { useBillingText } from '@/features/billing/copy'
 import './academic-skills.css'
@@ -8,7 +7,6 @@ import './academic-skills.css'
 export default function AcademicSkills() {
   const { c } = useCopy()
   const t = useBillingText()
-  const navigate = useNavigate()
   const resources = [
     ['/vocabulary', c('Vocabulary'), c('Review saved words and build lasting recall.')],
     [
@@ -25,24 +23,20 @@ export default function AcademicSkills() {
   ]
   return (
     <div className="skills-page">
-      <div className="ivyCrystal study-top">
-        <CrystalHeader library />
-      </div>
-      <div className="skills-shell">
+      <div className="skills-shell skills-directory">
         <section aria-labelledby="skills-title">
           <header>
-            <button onClick={() => navigate('/practice')}>
-              <ArrowLeft />
-              {t('Back to Practice', 'Mashqlarga qaytish', 'К практике')}
-            </button>
-            <h1 id="skills-title">{c('Academic Skills')}</h1>
-            <p>
-              {t(
-                'Build your English skills with short, focused exercises.',
-                'Qisqa va maqsadli mashqlar bilan ingliz tilingizni rivojlantiring.',
-                'Развивайте английский с помощью коротких упражнений.',
-              )}
-            </p>
+            <i aria-hidden="true" />
+            <div>
+              <h1 id="skills-title">{c('Academic Skills')}</h1>
+              <p>
+                {t(
+                  'Build your English skills with short, focused exercises.',
+                  'Qisqa va maqsadli mashqlar bilan ingliz tilingizni rivojlantiring.',
+                  'Развивайте английский с помощью коротких упражнений.',
+                )}
+              </p>
+            </div>
           </header>
           <div className="skills-cards">
             {resources.map(([path, name, description]) => (
@@ -52,7 +46,7 @@ export default function AcademicSkills() {
                   <h2>{name}</h2>
                   <p>{description}</p>
                   <span>
-                    {c('Open practice')}
+                    {c('Open')}
                     <ArrowRight aria-hidden="true" />
                   </span>
                 </div>

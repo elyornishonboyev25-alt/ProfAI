@@ -1,8 +1,11 @@
+import mathArt from '@/pages/hub/class-math.webp'
+import englishArt from '@/pages/hub/class-book.webp'
+import mixedArt from '@/pages/hub/class-bag.webp'
 import { useCopy } from '@/i18n/interface'
 import UiText from '@/components/common/UiText'
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { ArrowRight, BookOpenCheck, CalendarDays, GraduationCap, Plus, Users } from 'lucide-react'
+import { ArrowRight, CalendarDays, Plus, Users } from 'lucide-react'
 import { useAsyncData } from '@/hooks/useAsyncData'
 import { learningCenterApi } from './api'
 import { Avatar, CenterPageHeading, CenterPanel, CenterSkeleton, EmptyState, ErrorState, inputClass, Modal, primaryButton, secondaryButton } from './components'
@@ -22,11 +25,11 @@ export default function GroupsView({ slug, canManage }: { slug: string; canManag
     <div className="space-y-6">
       <CenterPageHeading eyebrow="Class cohorts" title={uiCopy("Groups")} description={uiCopy("Find your group, teacher, schedule and progress.")} action={canManage ? <button type="button" onClick={openCreate} className={primaryButton}><Plus className="h-4 w-4" /> <UiText text={"Create group"} /></button> : undefined} />
       {loading && !data ? <CenterSkeleton blocks={6} /> : error ? <ErrorState message={error} onRetry={() => void refetch()} /> : data?.groups.length ? (
-        <div className="grid gap-5 lg:grid-cols-2 2xl:grid-cols-3">
+        <div className="grid gap-5 lg:grid-cols-2 xl:grid-cols-3">
           {data.groups.map((group) => (
             <CenterPanel key={group.id} className="group p-5 transition duration-300 hover:-translate-y-1 hover:shadow-[0_24px_70px_rgba(30,64,175,.13)] sm:p-6">
               <div className="flex items-start justify-between gap-3">
-                <span className={`grid h-12 w-12 place-items-center rounded-2xl ${group.examTrack === 'SAT' ? 'bg-slate-100 text-slate-700' : group.examTrack === 'IELTS' ? 'bg-ivy-100 text-ivy-700' : 'bg-ivy-100 text-ivy-700'}`}>{group.examTrack === 'SAT' ? <GraduationCap className="h-6 w-6" /> : <BookOpenCheck className="h-6 w-6" />}</span>
+                <img className="class-track" src={group.examTrack === 'SAT' ? mathArt : group.examTrack === 'IELTS' ? englishArt : mixedArt} alt="" />
                 <span className="rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-slate-500">{group.examTrack}</span>
               </div>
               <h2 className="mt-5 text-xl font-bold tracking-[-.03em] text-slate-950">{group.name}</h2>

@@ -16,6 +16,7 @@ async function main() {
   const directory = await mkdtemp(join(tmpdir(), 'profai-test-vocabulary-browser-'))
   const source = `
     import React from 'react';
+    import './src/i18n';
     import { createRoot } from 'react-dom/client';
     import { BrowserRouter, MemoryRouter, Routes, Route } from 'react-router-dom';
     import IELTSReadingInterface from './src/components/IELTSReadingInterface';
@@ -57,11 +58,11 @@ async function main() {
       root.render(<MemoryRouter key={skill} initialEntries={[path]}><input id='draft-answer' defaultValue='Keep my answer' /><TestVocabulary testId={ids[skill]} variant='link' /></MemoryRouter>);
     };
   `
-  const bundle = await build({ stdin: { contents: source, loader: 'tsx', resolveDir: process.cwd() }, bundle: true, write: false, outfile: 'tmp/ielts-vocabulary-fixture.js', format: 'iife', tsconfig: 'tsconfig.json', define: { 'import.meta.env': '{}', 'process.env.NODE_ENV': '"production"' }, loader: { '.jpg': 'dataurl', '.png': 'dataurl' } })
+  const bundle = await build({ stdin: { contents: source, loader: 'tsx', resolveDir: process.cwd() }, bundle: true, write: false, outfile: 'tmp/ielts-vocabulary-fixture.js', format: 'iife', tsconfig: 'tsconfig.json', define: { 'import.meta.env': '{}', 'process.env.NODE_ENV': '"production"' }, loader: { '.woff2': 'dataurl', '.webp': 'dataurl', '.jpg': 'dataurl', '.png': 'dataurl' } })
   const css = (await postcss([tailwindcss()]).process(await readFile('src/index.css', 'utf8'), { from: 'src/index.css' })).css + bundle.outputFiles.filter((file) => file.path.endsWith('.css')).map((file) => file.text).join('\n')
   const server = createServer((req, res) => {
     res.setHeader('Content-Type', (req.url === '/fixture.js' ? 'application/javascript' : req.url === '/fixture.css' ? 'text/css' : 'text/html') + '; charset=utf-8')
-    res.end(req.url === '/fixture.js' ? bundle.outputFiles.find((file) => file.path.endsWith('.js')).text : req.url === '/fixture.css' ? css : '<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="stylesheet" href="/fixture.css"></head><body><div id="root"></div><script src="/fixture.js"></script></body></html>')
+    res.end(req.url === '/fixture.js' ? bundle.outputFiles.find((file) => file.path.endsWith('.js')).text : req.url === '/fixture.css' ? css : '<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="stylesheet" href="/fixture.css"></head><body><div id="root"></div><script>localStorage.setItem("profai-language","en");localStorage.setItem("profai-language-source","user")</script><script src="/fixture.js"></script></body></html>')
   })
   await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve))
   const browser = spawn(process.env.VOCABULARY_TEST_BROWSER || 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe', ['--headless=new', '--disable-gpu', '--no-first-run', '--no-default-browser-check', '--remote-debugging-port=0', '--user-data-dir=' + directory, 'about:blank'], { windowsHide: true, stdio: 'ignore' })

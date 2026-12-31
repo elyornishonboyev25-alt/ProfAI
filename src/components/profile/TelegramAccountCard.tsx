@@ -61,6 +61,7 @@ export default function TelegramAccountCard() {
           'Привяжите аккаунт для группового Premium и напоминаний.'
         )}
       </p>
+      {status && !status.enabled && !status.linked && <p role="status">{t("Telegram linking is currently unavailable.", "Hozir Telegramni ulash imkoni yo‘q.", "Подключение Telegram пока недоступно.")}</p>}
       {status?.linked ? (
         <div className="launch-device-note">
           <Check size={20} /> {t('Connected', 'Ulangan', 'Подключено')}{' '}

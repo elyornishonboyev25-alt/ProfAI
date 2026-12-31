@@ -52,10 +52,10 @@ const readyKeyboard = (lang: Lang): Keyboard => {
   ]
 }
 
-async function invoice(group: GroupWithMembers, lang: Lang) {
-  const subtotal = `${group.members.length} × ${money(GROUP_LIFETIME_UZS)}`
+async function invoice(group: GroupWithMembers, lang: Lang, total = GROUP_LIFETIME_UZS * group.members.length) {
+  const subtotal = `${group.members.length} × ${money(total / group.members.length)}`
   const payer = localized(lang, 'One payment by the organizer covers every linked learner.', 'Tashkilotchi barcha ulangan o‘quvchilar uchun bir marta to‘laydi.', 'Организатор оплачивает всех привязанных участников одним платежом.')
-  return `<b>IvyGoo · ${localized(lang,'Lifetime Premium invoice','Umrbod Premium to‘lovi','Счёт за бессрочный Premium')}</b>\n\n${payer}\n\n${subtotal}\n\n<b>${localized(lang,'Total','Jami','Итого')}: ${money(GROUP_LIFETIME_UZS * group.members.length)}</b>`
+  return `<b>IvyGoo · ${localized(lang,'Lifetime Premium invoice','Umrbod Premium to‘lovi','Счёт за бессрочный Premium')}</b>\n\n${payer}\n\n${subtotal}\n\n<b>${localized(lang,'Total','Jami','Итого')}: ${money(total)}</b>`
 }
 
 function askUsernames(chatId: string, group: GroupWithMembers, lang: Lang) {
@@ -67,7 +67,7 @@ export async function showGroup(chatId: string, user: TgUser, lang: Lang) {
   const t = tr(lang)
   const group = await leaderGroup(String(user.id))
   if (!group) {
-    return send(chatId, localized(lang, '🎓 <b>Lifetime Premium for groups</b>\n\nInvite at least 10 learners, including yourself. Each learner links an IvyGoo account. As organizer, you pay one CLICK invoice for the entire group.\n\n105 000 UZS per learner · Lifetime Premium', '🎓 <b>Guruh uchun umrbod Premium</b>\n\nO‘zingiz bilan birga kamida 10 o‘quvchi to‘plang. Har bir a’zo IvyGoo hisobini ulaydi. Tashkilotchi sifatida guruh uchun CLICK orqali bir marta to‘laysiz.\n\nHar bir o‘quvchiga 105 000 so‘m · Umrbod Premium', '🎓 <b>Бессрочный Premium для групп</b>\n\nПригласите от 10 участников, включая себя. Каждый привязывает аккаунт IvyGoo. Организатор оплачивает один счёт через CLICK за всю группу.\n\n105 000 сум за участника · Бессрочный Premium'), [[{text:localized(lang,'Create group','Guruh yaratish','Создать группу'),callback_data:'grp:plan:MAX'}]])
+    return send(chatId, localized(lang, '🎓 <b>Lifetime Premium for groups</b>\n\nInvite at least 10 learners, including yourself. Each learner links an IvyGoo account. As organizer, you pay one CLICK invoice for the entire group.\n\n52 500 UZS per learner · Lifetime Premium', '🎓 <b>Guruh uchun umrbod Premium</b>\n\nO‘zingiz bilan birga kamida 10 o‘quvchi to‘plang. Har bir a’zo IvyGoo hisobini ulaydi. Tashkilotchi sifatida guruh uchun CLICK orqali bir marta to‘laysiz.\n\nHar bir o‘quvchiga 52 500 so‘m · Umrbod Premium', '🎓 <b>Бессрочный Premium для групп</b>\n\nПригласите от 10 участников, включая себя. Каждый привязывает аккаунт IvyGoo. Организатор оплачивает один счёт через CLICK за всю группу.\n\n52 500 сум за участника · Бессрочный Premium'), [[{text:localized(lang,'Create group','Guruh yaratish','Создать группу'),callback_data:'grp:plan:MAX'}]])
   }
   if (group.status === 'PAYMENT_PENDING') return payGroup(chatId, group, lang)
   if (group.status === 'COLLECTING') return askUsernames(chatId, group, lang)
@@ -191,10 +191,10 @@ async function payGroup(chatId: string, group: GroupWithMembers, lang: Lang) {
       for(const member of group.members)await tx.purchaseGroupMember.update({where:{id:member.id},data:{accountUserId:accounts.get(member.telegramId!)!}})
       const amountUzs=GROUP_LIFETIME_UZS*group.members.length
       await tx.purchaseGroup.update({where:{id:group.id},data:{status:'PAYMENT_PENDING'}})
-      return tx.paymentRequest.create({data:{userId:leaderId,plan:'GROUP_LIFETIME',audience:'MAX',months:0,amountUzs,amountMinor:amountUzs*100,currency:'UZS',method:'CLICK',reference:`group:${group.id}`}})
+      return tx.paymentRequest.create({data:{userId:leaderId,plan:'GROUP_LIFETIME',audience:'MAX',months:0,discountPercent:50,amountUzs,amountMinor:amountUzs*100,currency:'UZS',method:'CLICK',reference:`group:${group.id}`}})
     })
     const url=order.checkoutUrl??(await checkoutUrl(order)).url
     if(!order.checkoutUrl)await prisma.paymentRequest.updateMany({where:{id:order.id,status:'PENDING'},data:{checkoutUrl:url}})
-    return send(chatId,await invoice(group,lang),[[{text:localized(lang,'Pay for the group · CLICK','Guruh uchun to‘lash · CLICK','Оплатить за группу · CLICK'),url}],[{text:tr(lang).btnOpenAccount,url:`${siteUrl()}/premium?order=${order.id}`} ]])
+    return send(chatId,await invoice(group,lang,order.amountUzs),[[{text:localized(lang,'Pay for the group · CLICK','Guruh uchun to‘lash · CLICK','Оплатить за группу · CLICK'),url}],[{text:tr(lang).btnOpenAccount,url:`${siteUrl()}/premium?order=${order.id}`} ]])
   }catch(error){return send(chatId,escapeHtml(error instanceof Error?error.message:'Payment is unavailable. Please retry.'),readyKeyboard(lang))}
 }

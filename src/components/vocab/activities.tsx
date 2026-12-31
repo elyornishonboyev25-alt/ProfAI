@@ -1,3 +1,4 @@
+import { useBillingText } from '@/features/billing/copy'
 import { useCopy } from '@/i18n/interface'
 import UiText from '@/components/common/UiText'
 import { accountStorage } from '@/utils/accountStorage'
@@ -42,7 +43,7 @@ const VOCAB_DIAMOND_BANK_STORAGE_KEY = 'smarttest_vocab_diamond_bank_v1'
 const MASTERY_STORAGE_KEY = 'smarttest_vocab_mastery_v1'
 
 const EASE = [0.22, 1, 0.36, 1] as const
-const FLIP = { duration: 0.55, ease: EASE }
+const FLIP = { duration: 0.43, ease: [0.33, 0.04, 0.16, 1] as const }
 
 // ---------------------------------------------------------------- shared utils
 function safeParse<T>(value: string | null, fallback: T): T {
@@ -244,7 +245,11 @@ export function FlashcardsActivity({ entries, masteryKey, onComplete }: { entrie
   const { c: uiCopy } = useCopy()
   const language = useVocabularyLanguage()
   const { reducedMotion } = useMotionPreferences()
+  const t = useBillingText()
   const meaningId = useId()
+  const [direction, setDirection] = useState(1)
+  const swipe = useRef<{ x: number; y: number } | null>(null)
+  const ignoreTapUntil = useRef(0)
   const advanceTimer = useRef<ReturnType<typeof setTimeout>>()
   useEffect(() => () => window.clearTimeout(advanceTimer.current), [])
   const [deck, setDeck] = useState(entries)
@@ -276,6 +281,7 @@ export function FlashcardsActivity({ entries, masteryKey, onComplete }: { entrie
         }
         return
       }
+      setDirection(dir)
       setIndex((p) => Math.max(0, Math.min(deck.length - 1, p + dir)))
     },
     [deck, index, finished, onComplete, stop],
@@ -320,7 +326,7 @@ export function FlashcardsActivity({ entries, masteryKey, onComplete }: { entrie
   if (!current) return null
 
   return (
-    <div className="vocab-flashcards">
+    <div className="vocab-flashcards" data-reduced={reducedMotion}>
       <div className="vocab-session-heading"><span className="vocab-session-icon"><Layers size={20} /></span><div><p className="vocab-content-label"><UiText text={"EXPLORE & REMEMBER"} /></p><h2><UiText text={"One word. A new possibility."} /></h2></div></div>
       <section className="vocab-flash-progress">
         <div className="flex items-center justify-between text-sm font-semibold">
@@ -328,7 +334,7 @@ export function FlashcardsActivity({ entries, masteryKey, onComplete }: { entrie
           <p className="inline-flex items-center gap-1 text-emerald-600"><CheckCircle2 className="h-4 w-4" /> {masteredCount} <UiText text={"mastered"} /></p>
         </div>
         <div className="vocab-progress-track" role="progressbar" aria-label={uiCopy("Cards explored")} aria-valuenow={index + 1} aria-valuemin={0} aria-valuemax={deck.length}>
-          <motion.div animate={{ width: `${progress}%` }} transition={{ duration: 0.36, ease: EASE }} className="vocab-progress-fill" />
+          <motion.div animate={{ width: `${progress}%` }} transition={{ duration: reducedMotion ? 0 : 0.36, ease: EASE }} className="vocab-progress-fill" />
         </div>
       </section>
 
@@ -336,14 +342,33 @@ export function FlashcardsActivity({ entries, masteryKey, onComplete }: { entrie
       <div className="vocab-flash-scene">
         <motion.button
           type="button"
-          onClick={() => setFlipped((v) => !v)}
+          onClick={event => {
+            if (!event.detail || performance.now() > ignoreTapUntil.current) setFlipped(v => !v)
+          }}
+          onTouchStart={event => {
+            const touch = event.touches[0]
+            swipe.current = event.touches.length === 1 ? { x: touch.clientX, y: touch.clientY } : null
+          }}
+          onTouchCancel={() => { swipe.current = null }}
+          onTouchEnd={event => {
+            const start = swipe.current
+            swipe.current = null
+            if (!start) return
+            const touch = event.changedTouches[0]
+            const dx = touch.clientX - start.x
+            if (Math.abs(dx) < 55 || Math.abs(dx) < Math.abs(touch.clientY - start.y) * 1.5) return
+            ignoreTapUntil.current = performance.now() + 300
+            if (dx < 0 || index > 0) go(dx < 0 ? 1 : -1)
+          }}
           whileTap={reducedMotion ? undefined : { scale: 0.99 }}
           className="vocab-flash-card"
           aria-label={`${current.term}: ${flipped ? 'show term' : 'show meaning'}`}
           aria-pressed={flipped}
           aria-describedby={flipped ? meaningId : undefined}
         >
-          <motion.div animate={{ rotateY: flipped ? 180 : 0 }} transition={reducedMotion ? { duration: 0 } : FLIP} style={{ transformStyle: 'preserve-3d' }} className="relative h-full w-full">
+          <motion.div key={current.id}
+            initial={reducedMotion ? false : { x: direction * 32, rotateZ: direction * 1.2, rotateY: 0 }}
+            animate={{ x: 0, rotateZ: 0, rotateY: flipped ? 180 : 0 }} transition={reducedMotion ? { duration: 0 } : FLIP} style={{ transformStyle: 'preserve-3d' }} className="relative h-full w-full">
             {/* front */}
             <div style={{ backfaceVisibility: 'hidden' }} aria-hidden={flipped} className="vocab-flash-face vocab-flash-front">
               <div className="flex items-center justify-between pr-24">
@@ -351,8 +376,11 @@ export function FlashcardsActivity({ entries, masteryKey, onComplete }: { entrie
               </div>
               <div className="flex flex-1 flex-col items-center justify-center text-center">
                 <span className="vocab-flash-ornament" aria-hidden="true"><Layers size={30} strokeWidth={1.2} /></span>
-                <p className="vocab-flash-term" lang="en">{current.term}</p>
-                <p className="vocab-flash-instruction"><UiText text={"Tap or press Space to flip"} /></p>
+                <p className="vocab-flash-term" data-long={current.term.length > 14} aria-live="polite" lang="en">{current.term}</p>
+                <p className="vocab-flash-instruction">
+                  <span><UiText text="Tap or press Space to flip" /></span>
+                  <span>{t('Tap to flip · Swipe to navigate', 'Aylantirish uchun bosing · O‘tish uchun suring', 'Нажмите, чтобы перевернуть · Смахните для перехода')}</span>
+                </p>
               </div>
               {known[current.id] ? <span className="absolute bottom-4 left-5 inline-flex items-center gap-1 rounded-full bg-emerald-100 px-2.5 py-1 text-[11px] font-bold text-emerald-700"><Check className="h-3 w-3" /> <UiText text={"Mastered"} /></span> : null}
             </div>
@@ -372,7 +400,9 @@ export function FlashcardsActivity({ entries, masteryKey, onComplete }: { entrie
                 <p className="vocab-flash-definition">{current.definition}</p>
               </div>
               </div>
-              <p className="vocab-flash-detail-note"><UiText text={"Open Meaning & examples for the full word guide."} /></p>
+              {current.example && current.example !== current.sourceExcerpt
+                ? <p className="vocab-flash-example" lang="en">{current.example}</p>
+                : <p className="vocab-flash-detail-note"><UiText text={"Open Meaning & examples for the full word guide."} /></p>}
               {current.synonym ? <p className="vocab-flash-synonym"><span><UiText text={"Synonym"} /></span> {current.synonym}</p> : null}
             </div>
           </motion.div>
@@ -727,7 +757,7 @@ export function QuizActivity({ entries, onComplete }: { entries: VocabularyEntry
           </button>
         ) : null}
       </div>
-      <div className="vocab-quiz-options">
+      <div key={current.id} className="vocab-quiz-options">
         {options.map((opt, optionIndex) => {
           const isCorrect = opt === current.definition
           const isPicked = picked === opt
@@ -833,7 +863,7 @@ export function TypingActivity({ entries, onComplete }: { entries: VocabularyEnt
       </div>
       {checked ? <SaveWordButton entry={current} /> : null}
       <label htmlFor="vocab-typing-answer" className="text-xs font-bold uppercase tracking-[0.14em] text-slate-400"><UiText text={"Type the term that matches this meaning"} /></label>
-      <div className="vocab-typing-prompt">
+      <div key={current.id} className="vocab-typing-prompt">
         <BrainCircuit className="mt-0.5 h-5 w-5 shrink-0 text-sky-600" />
         <p className="text-[15px] font-semibold leading-6 text-slate-800">{current.definition}</p>
       </div>

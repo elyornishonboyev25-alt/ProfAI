@@ -1,4 +1,6 @@
 import '@/styles/study-density.css'
+import StudySidebar from '@/components/layout/StudySidebar'
+import { SidebarActive, isStudyDestination } from '@/components/layout/studyNavigation'
 import { useHasWritingReport, useIsWritingReviewShell } from '@/hooks/useWritingReviewShell'
 import { useCopy } from '@/i18n/interface'
 import '@/styles/catalog-glass-finish.css'
@@ -227,7 +229,6 @@ function App() {
   const isGuestLanding = pathname === '/' && hydrated && !user
   const isAuthPage = pathname === '/login' || pathname === '/register'
   const isLearningCenterMode = pathname === '/learning-center' || pathname.startsWith('/learning-center/')
-  const isClassWorkspaceMode = /^\/learning-center\/(?!join(?:\/|$))[^/]+(?:\/|$)/.test(pathname)
   const isGuestDiagnostic = pathname === '/diagnostic'
   const isWelcome = pathname.startsWith('/welcome')
   const isGuestExperience = isGuestLanding || isGuestDiagnostic || ['/platform', '/about', '/privacy', '/terms'].includes(pathname) || pathname.startsWith('/tools/') || (!user && pathname === '/free-tools') || isWelcome
@@ -306,16 +307,20 @@ function App() {
   // the learner is already on a workspace page. Public and focused experiences
   // intentionally keep their standalone layouts.
   const isChallengeMap = /^\/sat\/hard-questions\/?$/.test(pathname) && !new URLSearchParams(location.search).get('q')
-  const hasCrystalHeader = useHasWritingReport(pathname) || /^\/academic-skills\/?$/.test(pathname) || isLeaderboardMode || /^\/sat\/(in-process|calculator)\/?$/.test(pathname) || /^\/sat\/results\/[^/]+\/?$/.test(pathname) || /^\/results\/[^/]+\/?$/.test(pathname) || /^\/profile\/?$/.test(pathname) || isChallengeMap || (/^\/sat\/(mocks|question-bank)\/?$/.test(pathname) && !new URLSearchParams(location.search).get('review')) || isTestLibrary || /^\/dashboard\/?$/.test(pathname) || (pathname === '/' && Boolean(user))
+  const hasWritingReport = useHasWritingReport(pathname)
+  const hasCrystalHeader = hasWritingReport || /^\/academic-skills\/?$/.test(pathname) || isLeaderboardMode || /^\/sat\/(in-process|calculator)\/?$/.test(pathname) || /^\/sat\/results\/[^/]+\/?$/.test(pathname) || /^\/results\/[^/]+\/?$/.test(pathname) || /^\/profile\/?$/.test(pathname) || isChallengeMap || (/^\/sat\/(mocks|question-bank)\/?$/.test(pathname) && !new URLSearchParams(location.search).get('review')) || isTestLibrary || /^\/dashboard\/?$/.test(pathname) || (pathname === '/' && Boolean(user))
+  const sidebar = !isExamModeActive && (hasWritingReport || (
+    (!isTestMode || pathname.startsWith('/results/')) &&
+    ((pathname === '/' && Boolean(user)) || isStudyDestination(pathname))
+  ))
   const practicePage = /^\/(practice|vocabulary|podcast|articles|shadowing-lab|ai-tutor|sat|ielts)(\/|$)/.test(pathname)
   const showStudyHeader =
     !isExamModeActive && !isTestMode && !isWelcome &&
     !hasCrystalHeader &&
     !isPublicStandalone &&
-    !isClassWorkspaceMode &&
-    (!isFocusContentMode || isSatLibrary || pathname.startsWith('/admission/universities/')) && !isIeltsMockMode
+    (!isFocusContentMode || /^\/vocabulary\/my-words\/[^/]+\/?$/.test(pathname) || isSatLibrary || pathname.startsWith('/admission/universities/')) && !isIeltsMockMode
   const isAiTutorMode = pathname === '/ai-tutor'
-  const isVocabularyPracticeMode = /^\/vocabulary\/my-words\/?$/.test(pathname) || /^\/vocabulary\/(?:ielts\/[^/]+\/[^/]+\/[^/]+|sat\/[^/]+\/[^/]+|articles\/[^/]+|my-words\/[^/]+\/(?:flashcards|matching|quiz|typing))(?:\/(?:flashcards|matching|quiz|typing))?\/?$/.test(pathname)
+  const isVocabularyPracticeMode = /^\/vocabulary\/(?:ielts\/[^/]+\/[^/]+\/[^/]+|sat\/[^/]+\/[^/]+|articles\/[^/]+|my-words\/[^/]+\/(?:flashcards|matching|quiz|typing))(?:\/(?:flashcards|matching|quiz|typing))?\/?$/.test(pathname)
   const showAmbientBackground = !hasCrystalHeader && !isTestMode && !isFocusContentMode && !isLiveCommunityMode && !isGuestDiagnostic
 
   useEffect(() => {
@@ -413,8 +418,10 @@ function App() {
         </>
       ) : null}
 
-      <div className={`relative z-10 flex min-h-screen flex-col ${isAiTutorMode || isVocabularyPracticeMode ? 'h-dvh overflow-hidden' : ''}`}>
-        {showStudyHeader && <div className="ivyCrystal study-top"><CrystalHeader exploring={!practicePage} library={practicePage} /></div>}
+      <SidebarActive.Provider value={sidebar}>
+      <div data-study-layout={sidebar || undefined} className={`relative z-10 flex min-h-screen flex-col ${isAiTutorMode || isVocabularyPracticeMode ? 'h-dvh overflow-hidden' : ''}`}>
+        {sidebar && <StudySidebar />}
+        {!sidebar && showStudyHeader && <div className="ivyCrystal study-top"><CrystalHeader exploring={!practicePage} library={practicePage} /></div>}
         <WorkspaceFrame isAiTutorMode={isAiTutorMode} isVocabularyPracticeMode={isVocabularyPracticeMode}>
             <div
               className={`flex flex-col ${isFullMockExam && !isWritingReview ? 'full-mock-exam-shell' : ''} ${isAiTutorMode || isVocabularyPracticeMode
@@ -423,7 +430,7 @@ function App() {
                   ? location.pathname.startsWith('/results/')
                     ? 'min-h-full min-h-screen overflow-y-auto'
                     : isFullMockExam ? 'min-h-full min-h-screen' : 'min-h-full min-h-[calc(100vh-80px)]'
-                  : showStudyHeader ? 'min-h-0' : 'min-h-full min-h-screen'
+                  : sidebar || showStudyHeader ? 'min-h-0' : 'min-h-full min-h-screen'
               }`}
             >
               {/* Catalog tabs and setup choices update the URL without remounting a healthy page. */}
@@ -751,7 +758,7 @@ function App() {
                 </Suspense>
               </ErrorBoundary>
 
-              {!isAuthPage && !isGuestExperience && !isLearningCenterMode && !isTestMode && !isVocabularyMode && !isTrackMode && !isProfileStandalone && !isAiTutorMode && (
+              {!isAuthPage && !isGuestExperience && !isLearningCenterMode && !isTestMode && !isVocabularyMode && !isTrackMode && !isProfileStandalone && !isAiTutorMode && pathname !== '/premium' && (
                 <div className="mt-14">
                   <Footer />
                 </div>
@@ -759,6 +766,7 @@ function App() {
             </div>
         </WorkspaceFrame>
       </div>
+      </SidebarActive.Provider>
       <ReportIssueModal open={reportOpen} onClose={() => setReportOpen(false)} />
     </div>
   )

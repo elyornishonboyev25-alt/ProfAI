@@ -27,6 +27,7 @@ async function main() {
     const outfile = join(directory, 'suite.cjs')
     await build({
       entryPoints: ['scripts/tests/vocabulary-ui.tsx'], bundle: true, platform: 'node', format: 'cjs',
+      loader: { '.webp': 'dataurl' },
       outfile, tsconfig: 'tsconfig.json', define: { 'import.meta.env': '{}' }, external: ['node:assert/strict'],
     })
     await createRequire(import.meta.url)(outfile).run()

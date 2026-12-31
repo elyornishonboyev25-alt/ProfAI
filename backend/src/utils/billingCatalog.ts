@@ -15,7 +15,8 @@ const PLAN_PRICES_USD = {
 // Groups of five or more people pay this per person for one month.
 export const GROUP_MONTHLY_USD: Record<'PRO' | 'MAX', number> = { PRO: 499, MAX: 999 }
 export const GROUP_MIN_SIZE = 10
-export const GROUP_LIFETIME_UZS = 105_000
+export const GROUP_LIST_UZS = 105_000
+export const GROUP_LIFETIME_UZS = GROUP_LIST_UZS / 2
 
 const UZS_PRICES = { 1: 105_000, 3: 180_000, 12: 480_000 } as const
 const DAILY_PRICES = { 1: 3500, 3: 2000, 12: 1300 } as const

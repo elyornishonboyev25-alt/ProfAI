@@ -1,5 +1,5 @@
 import { ArrowRight, Check, Users, Sparkles } from 'lucide-react'
-import { BILLING_PRODUCTS, membershipPrice, type BillingProduct } from './catalog'
+import { GROUP_LIFETIME_UZS, BILLING_PRODUCTS, membershipPrice, type BillingProduct } from './catalog'
 import { useBillingText } from './copy'
 import '@/styles/launch.css'
 
@@ -81,7 +81,7 @@ export default function LaunchPlans({
         </div>
         <h3>{t('Group lifetime', 'Guruh uchun umrbod', 'Группа навсегда')}</h3>
         <div className="launch-price-big">
-          105 000<small> {t('UZS/person', 'so‘m/kishi', 'сум/чел.')}</small>
+          {money(GROUP_LIFETIME_UZS)}<small> {t('UZS/person', 'so‘m/kishi', 'сум/чел.')}</small>
         </div>
         <p className="launch-price-total">
           {t(

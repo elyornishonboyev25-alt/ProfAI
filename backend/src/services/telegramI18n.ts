@@ -71,7 +71,7 @@ const uz = {
   // Start
   introReferral: (days: number) => `🎁 Do‘stingiz sizni taklif qildi! Ro‘yxatdan o‘tsangiz <b>+${days} kun bepul Premium</b> olasiz.`,
   introDefault: '👋 <b>Ivygoo</b> — IELTS va SAT tayyorgarligi uchun yordamchingiz.',
-  startBody: '🎁 Saytda 50% xush kelibsiz bonusini oching.\n👥 Kamida 10 kishi bilan umrbod Premium — 105 000 so‘m/kishi.',
+  startBody: '🎁 Saytda 50% xush kelibsiz bonusini oching.\n👥 Kamida 10 kishi bilan umrbod Premium — 52 500 so‘m/kishi.',
   btnGetDiscount: '🎡 Chegirma olish',
   btnRegister: 'Ro‘yxatdan o‘tish',
   // Free plan
@@ -137,7 +137,7 @@ const uz = {
     word: 'Bugungi so‘z', streak: 'Streak holatim', language: 'Tilni o‘zgartirish', help: 'Yordam',
   },
   menuButton: '🎡 Baraban',
-  description: '🎓 IvyGoo — IELTS va Digital SAT tayyorgarligi.\n\n🎁 50% xush kelibsiz bonusi\n👥 10+ kishi uchun umrbod Premium — 105 000 so‘m/kishi\n📚 Kunlik so‘zlar va streak eslatmalari\n\nBoshlash uchun Start tugmasini bosing.',
+  description: '🎓 IvyGoo — IELTS va Digital SAT tayyorgarligi.\n\n🎁 50% xush kelibsiz bonusi\n👥 10+ kishi uchun umrbod Premium — 52 500 so‘m/kishi\n📚 Kunlik so‘zlar va streak eslatmalari\n\nBoshlash uchun Start tugmasini bosing.',
   shortDescription: 'IELTS va SAT tayyorgarligi · 50% bonus · 10+ kishi uchun umrbod Premium',
 }
 
@@ -195,7 +195,7 @@ const ru: Messages = {
   streakAlert: (n) => `🔥 <b>Ваша серия из ${n} дн. под угрозой!</b>\nСегодня вы ещё не занимались — хватит одного короткого упражнения.`,
   introReferral: (days) => `🎁 Вас пригласил друг! Зарегистрируйтесь и получите <b>+${days} дн. Premium бесплатно</b>.`,
   introDefault: '👋 <b>Ivygoo</b> — ваш помощник в подготовке к IELTS и SAT.',
-  startBody: '🎁 Откройте приветственную скидку 50% на сайте.\n👥 Бессрочный Premium для групп от 10 человек — 105 000 сум/чел.',
+  startBody: '🎁 Откройте приветственную скидку 50% на сайте.\n👥 Бессрочный Premium для групп от 10 человек — 52 500 сум/чел.',
   btnGetDiscount: '🎡 Получить скидку',
   btnRegister: 'Зарегистрироваться',
   freePlan: '🎓 <b>Попробуйте первый тест бесплатно</b>\n\nВыберите один тест IELTS или SAT. Premium открывает все тесты.\n\nВыберите раздел 👇',
@@ -252,7 +252,7 @@ const ru: Messages = {
     word: 'Слово дня', streak: 'Моя серия', language: 'Сменить язык', help: 'Помощь',
   },
   menuButton: '🎡 Колесо',
-  description: '🎓 IvyGoo — подготовка к IELTS и Digital SAT.\n\n🎁 Приветственный бонус 50%\n👥 Бессрочный Premium для групп от 10 человек — 105 000 сум за участника\n📚 Слово дня и напоминания об учёбе.',
+  description: '🎓 IvyGoo — подготовка к IELTS и Digital SAT.\n\n🎁 Приветственный бонус 50%\n👥 Бессрочный Premium для групп от 10 человек — 52 500 сум за участника\n📚 Слово дня и напоминания об учёбе.',
   shortDescription: 'IELTS и SAT · Бонус 50% · Бессрочный Premium для групп от 10 человек',
 }
 
@@ -308,7 +308,7 @@ const en: Messages = {
   streakAlert: (n) => `🔥 <b>Your ${n}-day streak is at risk!</b>\nYou have not practised today — one short exercise is enough.`,
   introReferral: (days) => `🎁 A friend invited you! Sign up and get <b>+${days} days of free Premium</b>.`,
   introDefault: '👋 <b>Ivygoo</b> — your IELTS and SAT preparation companion.',
-  startBody: '🎁 Unlock your 50% welcome offer on the site.\n👥 Lifetime Premium for groups of 10+ — 105 000 UZS/person.',
+  startBody: '🎁 Unlock your 50% welcome offer on the site.\n👥 Lifetime Premium for groups of 10+ — 52 500 UZS/person.',
   btnGetDiscount: '🎡 Get a discount',
   btnRegister: 'Sign up',
   freePlan: '🎓 <b>Try your first test for free</b>\n\nChoose one IELTS or SAT test. Premium unlocks the entire test library.\n\nPick one 👇',
@@ -365,7 +365,7 @@ const en: Messages = {
     word: 'Word of the day', streak: 'My streak', language: 'Change language', help: 'Help',
   },
   menuButton: '🎡 Wheel',
-  description: '🎓 IvyGoo — IELTS and Digital SAT preparation.\n\n🎁 50% welcome bonus\n👥 Lifetime Premium for groups of 10+ — 105 000 UZS per learner\n📚 Daily vocabulary and study reminders.',
+  description: '🎓 IvyGoo — IELTS and Digital SAT preparation.\n\n🎁 50% welcome bonus\n👥 Lifetime Premium for groups of 10+ — 52 500 UZS per learner\n📚 Daily vocabulary and study reminders.',
   shortDescription: 'IELTS & SAT prep · 50% welcome bonus · Lifetime Premium for groups of 10+',
 }
 

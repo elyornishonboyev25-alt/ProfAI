@@ -20,7 +20,7 @@ test('one Premium plan has three precise UZS prices and lifetime group pricing',
   )
   assert.ok(BILLING_PRODUCTS.every((p) => p.audience === 'MAX' && p.discount === 50))
   assert.equal(GROUP_MIN_SIZE, 10)
-  assert.equal(GROUP_LIFETIME_UZS * 10, 1050000)
+  assert.equal(GROUP_LIFETIME_UZS * 10, 525000)
   assert.equal(PLAN_QUOTAS.MAX.ai, null)
   assert.equal(VOICE_DAILY_SECONDS.MAX, 7200)
   assert.equal(VOICE_DAILY_SECONDS.PRO, 7200)
@@ -145,6 +145,14 @@ test('free reservation is account-wide, survives retries, and group fulfillment 
     })
   assert.equal(await fulfillPayment(tx as any, order as any, 'CLICK'), false)
   assert.equal(state.groupStatus, 'PAID')
+  // New discounted orders and pre-promotion invoices must both settle exactly once.
+  state.grants.clear()
+  state.orderStatus = 'PENDING'
+  state.groupStatus = 'PAYMENT_PENDING'
+  const saleOrder = { ...order, id: 'discounted-order', discountPercent: 50, amountUzs: 525000 }
+  assert.equal(await fulfillPayment(tx as any, saleOrder as any, 'CLICK'), true)
+  assert.equal(state.grants.size, 10)
+  assert.equal(await fulfillPayment(tx as any, saleOrder as any, 'CLICK'), false)
   const { createPaymentQuote, verifyPaymentQuote } = await import('../src/services/billingQuote.service.js')
   const product=BILLING_PRODUCTS[0]
   const stamp=Date.now()
@@ -154,18 +162,16 @@ test('free reservation is account-wide, survives retries, and group fulfillment 
   assert.equal(verifyPaymentQuote(quote.token,product,stamp,context).amountUzs,105000)
   assert.throws(()=>verifyPaymentQuote(quote.token,product,stamp,{...context,amountUzs:1}),{code:'QUOTE_EXPIRED'})
   assert.throws(()=>verifyPaymentQuote(quote.token,product,stamp,{...context,userId:'other'}),{code:'QUOTE_EXPIRED'})
-  const { welcomeQuote } = await import('../src/services/specialOffer.service.js')
-  let claimedAt: Date | null = null
-  tx.welcomeExperience.findUnique = async () => ({ bonusClaimedAt: claimedAt }) as any
-  assert.equal((await welcomeQuote(tx as any, 'u', product)).amountUzs, 210000)
-  claimedAt = new Date()
-  const prices = await Promise.all(BILLING_PRODUCTS.map(plan => welcomeQuote(tx as any, 'u', plan)))
+  const { premiumQuote } = await import('../src/services/specialOffer.service.js')
+  const prices = BILLING_PRODUCTS.map(premiumQuote)
   assert.deepEqual(prices.map(row => row.amountUzs), [105000, 180000, 480000])
   assert.ok(prices.every(row => row.discountPercent === 50))
-  claimedAt = new Date(Date.now() - 600000)
-  const expired = await welcomeQuote(tx as any, 'u', product)
-  assert.equal(expired.discountPercent, 0)
-  assert.equal(expired.amountUzs, 210000)
-  assert.throws(() => verifyPaymentQuote(quote.token, product, stamp, {...context, ...expired}), {code:'QUOTE_EXPIRED'})
+  for (const plan of BILLING_PRODUCTS) {
+    const offer = { ...context, ...premiumQuote(plan) }
+    const signed = createPaymentQuote(plan, { rate: 0, date: '' }, stamp, offer)
+    assert.equal(verifyPaymentQuote(signed.token, plan, stamp, offer).amountUzs, plan.listAmountUzs! / 2)
+  }
+  const discounted = { ...context, ...prices[0] }
+  assert.throws(() => verifyPaymentQuote(quote.token, product, stamp, discounted), {code:'QUOTE_EXPIRED'})
 
 })

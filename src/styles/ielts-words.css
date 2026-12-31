@@ -1,0 +1,601 @@
+.iv-page.workspace-page {
+  background: white;
+  padding: 0;
+  min-height: calc(100dvh - 80px);
+  container-type: inline-size;
+}
+.iv-page .iv {
+  width: min(90%, 1490px);
+  margin: auto;
+  font:
+    800 clamp(16px, 1.57cqw, 26px)/1.15 CrystalInter,
+    sans-serif;
+  letter-spacing: -0.04em;
+  color: #060710;
+  padding: 0.615em 0 2em;
+  & button,
+  & input {
+    letter-spacing: inherit;
+  }
+  & .iv-row,
+  & .iv-tabs button,
+  & .iv-find,
+  & .iv-switch {
+    display: flex;
+    align-items: center;
+    gap: 0.615em;
+  }
+  & .iv-row {
+    justify-content: space-between;
+  }
+  & .mw-back {
+    margin: 0;
+    font-size: 0.923em;
+  }
+  & .iv-top,
+  & .iv-tools {
+    flex-wrap: wrap;
+  }
+  & [role='group']:not(.iv-switch) {
+    display: inline-flex;
+    gap: 0.26em;
+    padding: 0.21em;
+    font-size: 0.73em;
+    border-radius: 2em;
+    border: 1px solid #94b4ff;
+    background: linear-gradient(#fff, #dde3ef);
+    box-shadow: 0 3px 7px #15284632;
+  }
+  & [role='group']:not(.iv-switch) button {
+    padding: 0.37em 0.95em;
+    border-radius: 2em;
+    font: inherit;
+    color: #13192d;
+    line-height: 1.15;
+  }
+  & [role='group']:not(.iv-switch) button[aria-pressed='true'] {
+    background: var(--mw-gloss);
+    color: white;
+  }
+  & .iv-hero {
+    justify-content: start;
+    gap: 1.077em;
+    margin-bottom: 0.54em;
+  }
+  & .iv-cover {
+    font-size: 0.3846em;
+    width: 17em;
+    height: 15.25em;
+    background: url(../pages/vocabulary-art.webp) -1.8em -16.4em/76.8em auto;
+    flex: none;
+  }
+  & .iv-hero h1 {
+    font-size: 2.77em;
+    margin-bottom: 0.097em;
+  }
+  & .iv-hero p {
+    color: #1a2d64;
+    font-size: 1.154em;
+  }
+  & .iv-my {
+    margin-left: auto;
+    border: 2px solid var(--mw-blue);
+    padding: 0.54em 0.923em;
+    border-radius: 2em;
+    color: var(--mw-blue);
+    gap: 0.385em;
+  }
+  & .iv-tabs button {
+    flex: 1;
+    justify-content: center;
+    font-weight: 925;
+    font-size: 1.269em;
+    border: 1.5px solid #82a3ff;
+    border-radius: 0.7em;
+    height: 3.425em;
+  }
+  & .iv-tabs button[aria-current] {
+    border: 3px solid var(--mw-blue);
+    background: linear-gradient(130deg, #f9fcff, #d5e5ff);
+    color: #0035e2;
+  }
+  & .iv-tabs i {
+    width: 3.42em;
+    height: 3.06em;
+  }
+  & .iv-tools {
+    margin: 0.923em 0 0.615em;
+  }
+  & .iv-tools h2 {
+    font-size: 1.5em;
+  }
+  & .iv-tools h2 span {
+    color: #123398;
+    font-size: 0.615em;
+    margin-left: 0.33em;
+  }
+  & .iv-find {
+    color: #425681;
+    border: 1.5px solid #8ba9ff;
+    border-radius: 2em;
+    width: 23em;
+    font-size: 0.885em;
+    padding: 0.52em 0.87em;
+    background: #f8fbff;
+  }
+  & .iv-find svg {
+    color: var(--mw-blue);
+  }
+  & .iv-find input {
+    width: 100%;
+    min-width: 0;
+    background: transparent;
+    font: inherit;
+    color: #101a40;
+    border: 0;
+    outline: 0;
+    padding: 0;
+  }
+  & .iv-find input::placeholder {
+    color: #425681;
+  }
+  & .iv-find:focus-within {
+    box-shadow: 0 0 0 3px #004cff42;
+  }
+  & .iv-panel {
+    padding: 0 0.923em;
+    border: 1.6px solid #92afff;
+    border-radius: 0.846em;
+    margin-bottom: 0.5em;
+  }
+  & .iv-active {
+    border: 2px solid var(--mw-blue);
+  }
+  & .iv-test {
+    width: 100%;
+    text-align: left;
+    padding: 0.654em 0;
+  }
+  & .iv-test span {
+    margin-left: auto;
+    color: #24386b;
+    font-size: 0.846em;
+    white-space: nowrap;
+  }
+  & .iv-test svg {
+    color: var(--mw-blue);
+  }
+  & .iv-test[aria-expanded='true'] svg {
+    transform: rotate(180deg);
+  }
+  & .iv-panel b {
+    font-size: 1.192em;
+    font-weight: 920;
+  }
+  & .iv-parts {
+    display: grid;
+    grid-auto-columns: minmax(0, 1fr);
+    grid-auto-flow: column;
+    gap: 0.615em;
+    padding-bottom: 0.77em;
+  }
+  & .iv-part {
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+    min-width: 0;
+    background: linear-gradient(150deg, #f7faff, #e8f1ff);
+    padding: 0.654em 0.808em;
+    border-radius: 0.73em;
+    border: 1px solid #b5cdfd;
+  }
+  & .iv-part > span:first-of-type {
+    font-size: 0.846em;
+    color: #1b3061;
+    margin: 0.32em 0 0.82em;
+    letter-spacing: -0.03em;
+    overflow-wrap: anywhere;
+  }
+  & .iv-foot {
+    margin-top: auto;
+    width: 100%;
+    font-size: 0.808em;
+    color: #1d3978;
+  }
+  & .iv-foot .mw-primary {
+    padding: 0.36em 1.09em;
+    gap: 0.45em;
+    font-size: 1.048em;
+  }
+  & .iv-selection {
+    scroll-margin-top: 0.8em;
+  }
+  & .iv-selection .iv-panel {
+    padding: 0.78em 1em;
+  }
+  & .iv-switch {
+    flex-wrap: wrap;
+    margin-bottom: 0.7em;
+  }
+  & .iv-switch button {
+    border: 1px solid #99b5ff;
+    padding: 0.47em 1.1em;
+    border-radius: 2em;
+    font-size: 0.88em;
+  }
+  & .iv-topic h3 {
+    font-size: 1.12em;
+  }
+  & .iv-topic p,
+  & details {
+    font-size: 0.8em;
+    color: #24386b;
+    margin-top: 0.45em;
+  }
+  & summary {
+    cursor: pointer;
+    color: var(--mw-blue);
+    margin-bottom: 0.32em;
+  }
+  & .iv-topic .mw-primary {
+    flex: none;
+    font-size: 0.9em;
+    padding: 0.59em 1em;
+  }
+  & .iv-words {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.65em;
+  }
+  & .iv-part:hover,
+  & .iv-tabs button:hover,
+  & .iv-my:hover {
+    background-color: #edf5ff;
+    border-color: #003aff;
+  }
+  & .iv-test:hover {
+    color: #003aff;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    & .iv-test svg,
+    & .iv-part,
+    & .iv-tabs i {
+      transition:
+        transform 0.19s ease,
+        border-color 0.19s ease;
+    }
+    & .iv-tabs button:hover i {
+      transform: translateY(-0.07em) rotate(-4deg);
+    }
+  }
+  @media (max-width: 1020px) {
+    width: 94%;
+    & .iv-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+    & .iv-words {
+      grid-template-columns: 1fr 1fr;
+    }
+    & .iv-top {
+      margin-bottom: 0.58em;
+    }
+    & .iv-hero h1 {
+      font-size: 2.15em;
+    }
+    & .iv-hero p {
+      font-size: 1em;
+    }
+    & .iv-hero {
+      gap: 0.58em;
+    }
+    & .iv-hero .iv-my {
+      font-size: 0.9em;
+    }
+    & .iv-tools {
+      gap: 0.65em;
+    }
+    & .iv-find {
+      max-width: 100%;
+    }
+  }
+  @media (max-width: 740px) {
+    & .iv-top {
+      gap: 0.65em;
+    }
+    & .iv-cover {
+      font-size: 4.45px;
+    }
+    & .iv-hero {
+      flex-wrap: wrap;
+    }
+    & .iv-hero > div {
+      flex: 1;
+    }
+    & .iv-hero h1 {
+      font-size: clamp(20px, 6vw, 32px);
+    }
+    & .iv-hero p {
+      font-size: 0.84em;
+    }
+    & .iv-hero .iv-my {
+      margin: 0;
+      justify-content: center;
+      width: 100%;
+      min-height: 40px;
+    }
+    & .iv-tabs button {
+      font-size: clamp(14px, 4.3vw, 20px);
+      gap: 0.22em;
+    }
+    & .iv-tabs i {
+      width: 2.77em;
+      height: 2.65em;
+    }
+    & .iv-parts,
+    & .iv-words {
+      grid-template-columns: minmax(0, 1fr);
+      grid-auto-flow: row;
+    }
+    & .iv-parts {
+      gap: 0.5em;
+    }
+    & .iv-panel {
+      padding: 0 0.65em;
+    }
+    & .iv-panel b {
+      font-size: 1.03em;
+    }
+    & .iv-test span {
+      font-size: 0.78em;
+    }
+    & .iv-test {
+      gap: 0.4em;
+      min-height: 3.42em;
+    }
+    & .iv-part > span:first-of-type {
+      margin-bottom: 0.53em;
+      font-size: 0.96em;
+    }
+    & .iv-find {
+      font-size: 16px;
+      width: 100%;
+      min-height: 44px;
+    }
+    & .iv-topic {
+      flex-direction: column;
+      align-items: stretch;
+    }
+    & .iv-switch {
+      gap: 0.35em;
+    }
+    & .iv-switch button {
+      min-height: 40px;
+    }
+    & .iv-tools h2 {
+      font-size: 1.37em;
+    }
+    & [role='group']:not(.iv-switch) button {
+      min-height: 34px;
+    }
+    & .iv-top .mw-back {
+      font-size: 0.88em;
+    }
+  }
+}
+.iv-words,
+.vocab-practice[data-collection] {
+  --ivy-primary-600-rgb: 0 58 255;
+  --ivy-primary-500-rgb: 0 78 255;
+  --ivy-primary-800-rgb: 12 39 124;
+  & .ielts-vocab-word {
+    font:
+      570 clamp(15px, 1.15vw, 19px)/1.45 CrystalInter,
+      sans-serif;
+    letter-spacing: -0.015em;
+    border: 1px solid #92afff;
+    border-radius: 1.2em;
+    padding: 1.1em;
+    background: white;
+    box-shadow: none;
+    gap: 0.8em;
+  }
+  & .ielts-vocab-word h3 {
+    font-size: 1.33em;
+    font-weight: 920;
+    color: #060711;
+  }
+  & .ielts-vocab-word > div:first-child [lang] {
+    font-size: 1em;
+    font-weight: 800;
+    color: #123bbb;
+  }
+  & .ielts-vocab-word > div:nth-child(2) > p {
+    font-size: 1em;
+    line-height: 1.38;
+  }
+  & .ielts-vocab-context {
+    color: #053ae1;
+  }
+}
+:is(.iv-page, .vocab-practice[data-collection]) .ielts-vocab-word {
+  height: auto;
+  overflow: visible;
+  & p,
+  & blockquote p[lang] {
+    display: block;
+    -webkit-line-clamp: unset;
+    max-height: none;
+    overflow-wrap: anywhere;
+    overflow: visible;
+  }
+  & blockquote.vocab-content-example {
+    flex: none;
+    overflow: visible;
+  }
+  & .ielts-vocab-synonym {
+    flex-wrap: wrap;
+  }
+}
+.vocab-practice[data-collection] {
+  & .iv-practice-head {
+    border-bottom: 1px solid var(--vocab-line);
+    padding-bottom: 0.4em;
+  }
+  & .iv-practice-links,
+  & .vocab-practice-heading,
+  & .iv-practice-links > a {
+    display: flex;
+    align-items: center;
+    gap: 0.65em;
+    flex-wrap: wrap;
+  }
+  & .iv-practice-links > a {
+    color: #043bdf;
+    font-weight: 830;
+  }
+  & .iv-practice-links [role='group'] {
+    margin-left: auto;
+  }
+  & .vocab-practice-heading {
+    margin: 0;
+    padding: 0;
+    flex-wrap: nowrap;
+  }
+  & .vocab-practice-heading h1 {
+    font-weight: 920;
+    color: black;
+  }
+  & .vocab-practice-heading strong {
+    margin-left: auto;
+    flex: none;
+    color: #13388a;
+  }
+  & .vocab-practice-heading i {
+    width: 5em;
+    height: 4.3em;
+    flex: none;
+  }
+  & .vocab-activity-card,
+  & .vocab-word-list {
+    border-color: #94afff;
+    background: white;
+    box-shadow: none;
+  }
+  & .vocab-activity-card h4 {
+    font-weight: 920;
+    color: #060713;
+  }
+  & .vocab-activity-arrow {
+    color: white;
+    background: linear-gradient(#0086ff, #002fff);
+  }
+  & .vocab-activity-card:hover {
+    border-color: #003aff;
+  }
+  & .vocab-practice-intro h2 {
+    font-weight: 900;
+  }
+  @media (max-width: 650px), (max-height: 670px) {
+    & .iv-practice-links {
+      font-size: 13px;
+      gap: 0.4em;
+    }
+    & .iv-practice-links [role='group'] button {
+      padding: 0.46em;
+    }
+    & .vocab-practice-heading strong {
+      display: none;
+    }
+    & .vocab-practice-heading i {
+      width: 3em;
+      height: 2.7em;
+    }
+    & .vocab-practice-heading h1 {
+      font-size: 16px;
+    }
+  }
+}
+.iv-page .iv [role='group']:not(.iv-switch) button {
+  min-height: 0;
+  letter-spacing: -0.04em;
+}
+.iv-page .iv .iv-tabs button {
+  gap: 0.485em;
+}
+.iv-page .iv .iv-panel .iv-test {
+  padding: 0.615em 0;
+}
+.iv-page .iv .iv-panel .iv-parts {
+  padding-bottom: 0.74em;
+}
+.iv-page .iv .iv-selection .test-vocab-return {
+  margin-top: 0.4em;
+}
+:is(.iv-page, .vocab-practice[data-collection]) article.ielts-vocab-word {
+  & h3,
+  & p[lang],
+  & .ielts-vocab-synonym p,
+  & .ielts-vocab-panel p {
+    -webkit-line-clamp: unset;
+    display: block;
+    max-height: none;
+    overflow: visible;
+    overflow-wrap: anywhere;
+  }
+  & .ielts-vocab-panel p:last-child {
+    max-height: 13em;
+    overflow: auto;
+    overscroll-behavior: contain;
+    line-height: 1.55;
+  }
+  & button[aria-label] {
+    color: #184fbc;
+  }
+  & button[data-word-saved='true'] {
+    color: #003aff;
+  }
+}
+.vocab-practice[data-collection] {
+  & .vocab-activity-card {
+    --card-accent: #123dbe;
+    --card-soft: #eaf2ff;
+  }
+  & .vocab-activity-description {
+    color: #344771;
+    font-weight: 640;
+  }
+  & .vocab-activity-step,
+  & .vocab-xp-chip,
+  .vocab-word-list {
+    color: #13357a;
+  }
+  & .vocab-xp-chip {
+    background: #eef4ff;
+  }
+  & .vocab-practice-intro p {
+    color: #344771;
+  }
+  & .vocab-inline-library article.ielts-vocab-word {
+    min-height: 360px;
+  }
+  @media (min-width: 1024px) and (min-height: 730px) {
+    & .vocab-activity-card h4 {
+      font-size: clamp(22px, 1.8vw, 29px);
+    }
+    & .vocab-activity-description,
+    & .vocab-activity-card-footer {
+      font-size: 14px;
+    }
+    & .vocab-activity-step,
+    & .vocab-xp-chip {
+      font-size: 11px;
+    }
+    & .vocab-practice-intro h2 {
+      font-size: 24px;
+    }
+    & .vocab-practice-intro p {
+      font-size: 13px;
+    }
+  }
+}

@@ -229,7 +229,6 @@ function App() {
   const isGuestLanding = pathname === '/' && hydrated && !user
   const isAuthPage = pathname === '/login' || pathname === '/register'
   const isLearningCenterMode = pathname === '/learning-center' || pathname.startsWith('/learning-center/')
-  const isClassWorkspaceMode = /^\/learning-center\/(?!join(?:\/|$))[^/]+(?:\/|$)/.test(pathname)
   const isGuestDiagnostic = pathname === '/diagnostic'
   const isWelcome = pathname.startsWith('/welcome')
   const isGuestExperience = isGuestLanding || isGuestDiagnostic || ['/platform', '/about', '/privacy', '/terms'].includes(pathname) || pathname.startsWith('/tools/') || (!user && pathname === '/free-tools') || isWelcome
@@ -319,10 +318,9 @@ function App() {
     !isExamModeActive && !isTestMode && !isWelcome &&
     !hasCrystalHeader &&
     !isPublicStandalone &&
-    !isClassWorkspaceMode &&
-    (!isFocusContentMode || isSatLibrary || pathname.startsWith('/admission/universities/')) && !isIeltsMockMode
+    (!isFocusContentMode || /^\/vocabulary\/my-words\/[^/]+\/?$/.test(pathname) || isSatLibrary || pathname.startsWith('/admission/universities/')) && !isIeltsMockMode
   const isAiTutorMode = pathname === '/ai-tutor'
-  const isVocabularyPracticeMode = /^\/vocabulary\/my-words\/?$/.test(pathname) || /^\/vocabulary\/(?:ielts\/[^/]+\/[^/]+\/[^/]+|sat\/[^/]+\/[^/]+|articles\/[^/]+|my-words\/[^/]+\/(?:flashcards|matching|quiz|typing))(?:\/(?:flashcards|matching|quiz|typing))?\/?$/.test(pathname)
+  const isVocabularyPracticeMode = /^\/vocabulary\/(?:ielts\/[^/]+\/[^/]+\/[^/]+|sat\/[^/]+\/[^/]+|articles\/[^/]+|my-words\/[^/]+\/(?:flashcards|matching|quiz|typing))(?:\/(?:flashcards|matching|quiz|typing))?\/?$/.test(pathname)
   const showAmbientBackground = !hasCrystalHeader && !isTestMode && !isFocusContentMode && !isLiveCommunityMode && !isGuestDiagnostic
 
   useEffect(() => {
@@ -760,7 +758,7 @@ function App() {
                 </Suspense>
               </ErrorBoundary>
 
-              {!isAuthPage && !isGuestExperience && !isLearningCenterMode && !isTestMode && !isVocabularyMode && !isTrackMode && !isProfileStandalone && !isAiTutorMode && (
+              {!isAuthPage && !isGuestExperience && !isLearningCenterMode && !isTestMode && !isVocabularyMode && !isTrackMode && !isProfileStandalone && !isAiTutorMode && pathname !== '/premium' && (
                 <div className="mt-14">
                   <Footer />
                 </div>

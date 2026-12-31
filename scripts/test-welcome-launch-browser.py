@@ -50,20 +50,20 @@ with sync_playwright() as p:
         page.screenshot(path=str(OUT/'bonus-desktop.png'))
         page.get_by_role('button',name='Claim my discount').click()
         page.wait_for_url('**/premium?welcome=1')
-        page.locator('.launch-countdown').wait_for()
-        assert page.locator('.launch-price-card').count()==4
+        page.locator('.pm-plans').wait_for()
+        assert page.locator('.pm-plans > *').count()==4
         for amount in ['105 000','180 000','480 000']:
-            assert amount in page.locator('.launch-price-grid').inner_text()
+            assert amount in page.locator('.pm-plans').inner_text()
         original_claim=state['bonusClaimedAt']
-        page.reload(wait_until='domcontentloaded');page.locator('.launch-countdown').wait_for(timeout=120000)
+        page.reload(wait_until='domcontentloaded');page.locator('.pm-plans').wait_for(timeout=120000)
         assert state['bonusClaimedAt']==original_claim
         page.screenshot(path=str(OUT/'plans-desktop.png'))
         state['bonusClaimedAt']=(datetime.now(timezone.utc)-timedelta(minutes=11)).isoformat()
         page.reload(wait_until='domcontentloaded')
-        page.locator('.launch-price-grid').wait_for(timeout=120000)
-        assert page.locator('.launch-countdown').count()==0
-        for amount in ['210 000','360 000','960 000']:
-            assert amount in page.locator('.launch-price-grid').inner_text()
+        page.locator('.pm-plans').wait_for(timeout=120000)
+        assert page.locator('.pm-sale').count()==4
+        for amount in ['105 000','180 000','480 000','52 500']:
+            assert amount in page.locator('.pm-plans').inner_text()
         page.set_viewport_size({'width':390,'height':844})
         page.screenshot(path=str(OUT/'plans-mobile.png'))
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1')

@@ -1,7 +1,10 @@
 import { useCopy } from '@/i18n/interface'
+import '@/styles/my-vocabulary.css'
+import '@/styles/ielts-words.css'
+import '@/styles/word-games.css'
 import UiText from '@/components/common/UiText'
 import { useLayoutEffect, useMemo, useRef, useState } from 'react'
-import { ArrowLeft, BookOpenCheck, RotateCcw, Sparkles, X } from 'lucide-react'
+import { ArrowLeft, BookOpenCheck, Sparkles, X } from 'lucide-react'
 import { Link, Navigate, useLocation, useParams, useSearchParams } from 'react-router-dom'
 import VocabularyTestReturn from '@/components/vocab/VocabularyTestReturn'
 import { getIeltsVocabularyReturnTo, withVocabularyReturnTo } from '@/utils/ieltsTestVocabulary'
@@ -29,10 +32,10 @@ type Selection = {
   entries: VocabularyEntry[]
   basePath: string
   trackPath: string
-  trackLabel: string
+  skill?: VocabContext
   rewardKey: string
   masteryKey: string
-  accent: 'red' | 'blue'
+  accent: 'blue'
 }
 
 const ACTIVITY_LABELS: Record<ActivityMode, string> = {
@@ -66,10 +69,9 @@ function findSelection(params: Record<string, string | undefined>): Selection | 
       entries: article.vocabulary,
       basePath: `/vocabulary/articles/${article.slug}`,
       trackPath: '/vocabulary/articles',
-      trackLabel: 'Articles Vocabulary',
       rewardKey: `article:${article.slug}`,
       masteryKey: `article:${article.slug}`,
-      accent: 'red',
+      accent: 'blue',
     }
   }
 
@@ -82,10 +84,9 @@ function findSelection(params: Record<string, string | undefined>): Selection | 
       entries,
       basePath: `/vocabulary/my-words/${wordsContext}`,
       trackPath: `/vocabulary/my-words/${wordsContext}`,
-      trackLabel: 'My Words',
       rewardKey: `mywords:${wordsContext}`,
       masteryKey: `mywords:${wordsContext}`,
-      accent: 'red',
+      accent: 'blue',
     }
   }
 
@@ -123,11 +124,11 @@ function findSelection(params: Record<string, string | undefined>): Selection | 
       subtitle: `${book.title} · ${section.entries.length} terms`,
       entries: section.entries,
       basePath: `/vocabulary/ielts/${book.id}/${test.id}/${section.id}`,
-      trackPath: `/vocabulary/ielts?skill=${book.skill}&test=${book.tests.indexOf(test) + 1}&part=${test.sections.indexOf(section) + 1}`,
-      trackLabel: 'IELTS Vocabulary Track',
+      trackPath: `/vocabulary/ielts?skill=${book.skill}&test=${test.id.split('_').pop()}&part=${test.sections.indexOf(section) + 1}`,
+      skill: book.skill,
       rewardKey: `ielts:${book.id}:${test.id}:${section.id}`,
       masteryKey: `ielts:${book.id}:${test.id}:${section.id}`,
-      accent: 'red',
+      accent: 'blue',
     }
   }
 
@@ -141,8 +142,7 @@ function findSelection(params: Record<string, string | undefined>): Selection | 
       subtitle: `${section.entries.length} terms`,
       entries: section.entries,
       basePath: `/vocabulary/sat/${pack.id}/${section.id}`,
-      trackPath: '/vocabulary/sat',
-      trackLabel: 'SAT Vocabulary Track',
+      trackPath: `/vocabulary/sat?mock=${pack.id}&module=${section.id}`,
       rewardKey: `sat:${pack.id}:${section.id}`,
       masteryKey: `sat:${pack.id}:${section.id}`,
       accent: 'blue',
@@ -158,13 +158,14 @@ export default function VocabularyActivity() {
   const location = useLocation()
   const [searchParams] = useSearchParams()
   const returnTo = params.bookId ? getIeltsVocabularyReturnTo(searchParams.get('returnTo')) : null
-  const navigationState = params.packId && (location.state as { from?: string } | null)?.from === '/sat'
+  const articleList = params.articleSlug && typeof location.state?.articleList === 'string' ? location.state.articleList : ''
+  const navigationState = articleList ? { articleList } : params.packId && (location.state as { from?: string } | null)?.from === '/sat'
     ? { from: '/sat' }
     : undefined
   const user = useAuthStore((state) => state.user)
   const updateUserProgress = useAuthStore((state) => state.updateUserProgress)
   const activity = resolveActivity(params.activity)
-  const [xpStatus, setXpStatus] = useState<{ key: string; message: string; retry?: () => void } | null>(null)
+  const [xpStatus, setXpStatus] = useState<{ key: string; message: string; earned?: number; retry?: () => void } | null>(null)
   const [expandedLibrary, setExpandedLibrary] = useState<string | null>(null)
   const pageRef = useRef<HTMLDivElement>(null)
   const pendingXp = useRef(new Set<string>())
@@ -204,10 +205,8 @@ export default function VocabularyActivity() {
   if (!selection) return <Navigate to="/vocabulary" replace />
   if (params.activity && !activity) return <Navigate to={selection.basePath} state={navigationState} replace />
 
-  const { title, subtitle, entries, basePath, trackPath, trackLabel, rewardKey, masteryKey, accent } = selection
-  const isBlue = accent === 'blue'
-  const backClass = isBlue ? 'premium-back-btn-sm-blue' : 'premium-back-btn-sm'
-  const chipClass = isBlue ? 'premium-top-chip-blue' : 'premium-top-chip'
+  const { title, entries, basePath, rewardKey, masteryKey, accent } = selection
+  const trackPath = articleList ? selection.trackPath + "?" + new URLSearchParams(articleList) : selection.trackPath
   const awardVocabulary = (mode: ActivityMode, accuracy: number) => {
     if (useAuthStore.getState().user?.id !== user?.id) return
     if (accuracy < 80) {
@@ -236,7 +235,7 @@ export default function VocabularyActivity() {
     }).then((reward) => {
       if (useAuthStore.getState().user?.id !== user.id) return
       updateUserProgress({ xp: reward.totalXp, level: reward.level, currentStreak: reward.currentStreak })
-      setXpStatus({ key: rewardKey, message: reward.duplicate
+      setXpStatus({ key: rewardKey, earned: reward.duplicate ? 0 : reward.xpEarned, message: reward.duplicate
         ? 'XP for this activity has already been collected.'
         : reward.xpEarned > 0 ? `+${reward.xpEarned} XP earned!` : 'Daily vocabulary XP limit reached (120 XP).' })
     }).catch(() => {
@@ -266,39 +265,39 @@ export default function VocabularyActivity() {
 
   return (
     <WordSaveProvider value={saveContext}>
-      <div ref={pageRef} className="workspace-page vocab-practice" data-mode={activity ?? 'picker'} data-accent={accent} data-library-open={libraryOpen}>
+      <div ref={pageRef} data-collection={params.wordsContext ?? (params.bookId ? 'ielts' : params.packId ? 'sat' : 'article')} className="workspace-page vocab-practice" data-mode={activity ?? 'picker'} data-accent={accent} data-library-open={libraryOpen}>
 
         <div className="vocab-practice-shell">
           {/* hero */}
-          <header className="vocab-practice-header">
-            <div className="premium-top-controls">
-              <Link to={withVocabularyReturnTo(activity ? basePath : trackPath, returnTo)} state={navigationState} className={`${backClass} group`}>
-                <ArrowLeft className="h-4 w-4 transition-transform duration-300 group-hover:-translate-x-0.5" />
-                {activity ? <UiText text={"Activities"} /> : <UiText text={"Back"} />}
-              </Link>
-              <span className={`${chipClass} gap-1`}>
-                <Sparkles className="h-3.5 w-3.5" />
-                <UiText text={trackLabel} />
-              </span>
-              {activity ? (
-                <Link to={withVocabularyReturnTo(trackPath, returnTo)} state={navigationState} className={backClass}>
-                  <RotateCcw className="mr-1 h-4 w-4" />
-                   <UiText text={"Track"} /> </Link>
-              ) : null}
-              <VocabularyTestReturn returnTo={returnTo} />
-              <VocabularyLanguageToggle accent={accent} />
-            </div>
-            <div className="vocab-practice-heading">
-              <p className="vocab-header-eyebrow"><UiText text={"YOUR VOCABULARY WORKSPACE"} /></p>
-              <h1>{title}</h1>
-              <p>{subtitle}</p>
-            </div>
-            <div className="vocab-header-stamp" aria-hidden="true"><BookOpenCheck size={26} strokeWidth={1.4} /><span><UiText text={"SMALL STEPS"} /><br /><strong><UiText text={"LASTING KNOWLEDGE"} /></strong></span></div>
-          </header>
+          {params.wordsContext && activity ? <header className="mw-game">
+            <Link to={basePath}><ArrowLeft size={19}/><i aria-hidden="true" className="mw-art" data-art={params.wordsContext}/><UiText text={contextLabel(params.wordsContext as VocabContext)}/></Link>
+            <h1><UiText text={ACTIVITY_LABELS[activity]}/></h1>
+            <VocabularyLanguageToggle accent="blue"/>
+          </header> : (
+            <header className="iv-practice-head">
+              <div className="iv-practice-links">
+                <Link state={navigationState} to={withVocabularyReturnTo(activity ? basePath : trackPath, returnTo)}>
+                  <ArrowLeft size={19}/><UiText text={activity ? 'Activities' : 'Back'}/>
+                </Link>
+                {activity && <Link state={navigationState} to={withVocabularyReturnTo(trackPath, returnTo)}><UiText text="Track"/></Link>}
+                <VocabularyTestReturn returnTo={returnTo}/>
+                <VocabularyLanguageToggle accent="blue"/>
+              </div>
+              <div className="vocab-practice-heading">
+                <i aria-hidden="true" className="mw-art" data-art={selection.skill ?? params.wordsContext ?? (params.packId ? 'sat' : 'article')}/>
+                <h1>{title}</h1>
+                <strong>{entries.length} <UiText text="terms"/></strong>
+              </div>
+            </header>
+          )}
 
           {xpStatus?.key === rewardKey ? (
             <div role="status" className="vocab-xp-status flex flex-wrap items-center gap-3 rounded-xl border border-blue-100 bg-blue-50 p-2 text-xs font-semibold text-blue-800">
-              {xpStatus.message}
+              {xpStatus.earned && xpStatus.earned > 0 ? (
+                <span className="vocab-earned" role="img" aria-label={`+${xpStatus.earned} XP earned`}>
+                  <Sparkles size={22} aria-hidden="true" /> {xpStatus.message}
+                </span>
+              ) : xpStatus.message}
               {xpStatus.retry ? <button onClick={xpStatus.retry} className="rounded-lg bg-blue-600 px-3 py-1.5 text-white"><UiText text={"Retry XP"} /></button> : null}
               <button type="button" onClick={() => setXpStatus(null)} aria-label={uiCopy("Close XP notification")} className="ml-auto rounded-lg p-1.5"><X className="h-4 w-4" /></button>
             </div>

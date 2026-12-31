@@ -1,198 +1,842 @@
-.account-profile-page {
-  overflow-x: clip;
-  color: #172339;
-}
-
-.app-shell .account-profile-page .account-profile-hero {
-  border: 1px solid rgba(255, 255, 255, .98);
-  border-radius: 34px;
-  background:
-    radial-gradient(circle at 96% 8%, rgba(190, 217, 255, .39), transparent 35%),
-    radial-gradient(circle at 4% 95%, rgb(var(--ivy-primary-100-rgb) / 0.5), transparent 39%),
-    linear-gradient(125deg, rgb(var(--ivy-primary-50-rgb) / 1) 12%, #f8faff 58%, #edf4ff 100%);
-  box-shadow: 0 22px 58px rgba(40, 62, 96, .11), inset 0 1px 0 #fff;
-}
-
-.account-profile-page .premium-top-chip {
-  border-color: rgb(var(--ivy-primary-200-rgb) / 1);
-  color: rgb(var(--ivy-primary-700-rgb) / 1);
-  background: rgba(255, 255, 255, .85);
-  box-shadow: inset 0 1px 0 #fff;
-  font-size: 11px;
-  letter-spacing: .14em;
-}
-
-.account-profile-page .account-profile-logout {
-  border-color: #dae5f3;
-  color: #485b76;
-  background: rgba(255, 255, 255, .86);
-  box-shadow: 0 7px 18px rgba(45, 64, 93, .07), inset 0 1px 0 #fff;
-}
-
-.account-profile-page .account-profile-logout:hover {
-  border-color: rgb(var(--ivy-primary-300-rgb) / 1);
-  color: rgb(var(--ivy-primary-700-rgb) / 1);
+.me-page {
+  --ink: #09184b;
+  --blue: #003cff;
+  --silver: linear-gradient(#fff, #d7e0ef);
+  --rim: 1px solid #98b1d7;
+  --lift: 0 0.16em 0.24em #193c7a2e, inset 0 1px 2px #fff9;
+  --action: linear-gradient(#0876ff, #003bff 65%, #002ad7);
   background: #fff;
-}
-
-.account-profile-page .account-profile-avatar-frame {
-  background: linear-gradient(145deg, #f4f8ff, #dce8f7);
-  box-shadow: 0 0 0 4px #e2eafa, 0 18px 38px rgba(49, 75, 109, .16);
-}
-
-.account-profile-page .account-profile-hero h1 {
-  color: #101828;
-  letter-spacing: -.045em;
-}
-
-.account-profile-page .account-profile-hero :is(.rounded-full.border-blue-200, .rounded-full.border-slate-200) {
-  border-color: #dce6f3;
-  background: rgba(255, 255, 255, .9);
-}
-
-.account-profile-page .account-profile-quick-actions {
-  min-width: 214px;
-}
-
-.account-profile-page .arena-primary-btn {
-  border: 1px solid rgb(var(--ivy-primary-600-rgb) / 1);
-  border-radius: 16px;
-  background: linear-gradient(115deg, rgb(var(--ivy-primary-700-rgb) / 1), rgb(var(--ivy-primary-600-rgb) / 1) 70%, rgb(var(--ivy-primary-500-rgb) / 1));
-  box-shadow: 0 12px 26px rgb(var(--ivy-primary-600-rgb) / 0.2), inset 0 1px 0 rgba(255, 255, 255, .35);
-  font-size: 14px;
-  font-weight: 750;
-}
-
-.account-profile-page .arena-secondary-btn {
-  border: 1px solid #d8e4f2;
-  border-radius: 16px;
-  color: #344760;
-  background: linear-gradient(145deg, #fff, #f4f8fd);
-  box-shadow: 0 8px 20px rgba(48, 70, 103, .07), inset 0 1px 0 #fff;
-  font-size: 14px;
-  font-weight: 750;
-}
-
-.account-profile-page .arena-secondary-btn:hover {
-  border-color: #c6d7ea;
-  color: rgb(var(--ivy-primary-700-rgb) / 1);
-  background: #fff;
-}
-
-.account-profile-page .account-profile-tabs {
-  border-color: #e1e9f5;
-  background: rgba(249, 251, 255, .92);
-  box-shadow: 0 12px 32px rgba(44, 64, 95, .09), inset 0 1px 0 #fff;
-  scrollbar-width: thin;
-}
-
-.account-profile-page .account-profile-tabs a {
-  display: inline-flex;
-  align-items: center;
-  border: 1px solid transparent;
-  color: #53647c;
-  font-size: 12px;
-  font-weight: 750;
-}
-
-.account-profile-page .account-profile-tabs a:hover {
-  color: rgb(var(--ivy-primary-700-rgb) / 1);
-  background: #fff;
-}
-
-.account-profile-page .account-profile-tabs a.is-active {
-  border-color: rgb(var(--ivy-primary-200-rgb) / 1);
-  color: rgb(var(--ivy-primary-700-rgb) / 1);
-  background: linear-gradient(145deg, #fff, rgb(var(--ivy-primary-50-rgb) / 1));
-  box-shadow: 0 4px 12px rgb(var(--ivy-primary-600-rgb) / 0.08);
-}
-
-.app-shell .account-profile-page .account-profile-card {
-  border: 1px solid rgba(255, 255, 255, .96);
-  border-radius: 28px;
-  background: linear-gradient(140deg, rgba(255, 255, 255, .98), rgba(247, 250, 255, .92));
-  box-shadow: 0 16px 42px rgba(46, 67, 99, .08), inset 0 1px 0 #fff;
-}
-
-.account-profile-page .account-profile-card h2 {
-  color: #19263a;
-  font-weight: 750;
-  letter-spacing: -.025em;
-}
-
-.account-profile-page .account-profile-card h2 > svg {
-  color: rgb(var(--ivy-primary-600-rgb) / 1);
-}
-
-.account-profile-page .input,
-.account-profile-page .account-profile-nickname-field {
-  border-color: #d7e3f1;
-  border-radius: 13px;
-  background: #fff;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .96);
-}
-
-.account-profile-page .input:focus,
-.account-profile-page .account-profile-nickname-field:focus-within {
-  border-color: rgb(var(--ivy-primary-500-rgb) / 1);
-  outline: 2px solid rgb(var(--ivy-primary-500-rgb) / 0.13);
-  outline-offset: 1px;
-}
-
-.account-profile-page #identity p button {
+  color: var(--ink);
   min-height: 0;
-  padding: 0;
-  color: rgb(var(--ivy-primary-700-rgb) / 1);
+  font-family: CrystalInter, sans-serif;
+  & .me-wrap {
+    width: min(88%, 75em);
+    margin: auto;
+    padding: 1em 0 0.75em;
+    font-size: clamp(12px, min(1.2vw, 2.07dvh), 22px);
+    line-height: 1.15;
+    font-weight: 800;
+    letter-spacing: -0.035em;
+  }
+  &
+    :is(
+      .me-back,
+      .me-top,
+      .me-actions,
+      .me-silver,
+      .me-primary,
+      .me-camera,
+      .me-tabs,
+      .me-tabs a,
+      .me-handle,
+      .me-security,
+      .me-access
+    ) {
+    display: flex;
+    align-items: center;
+    gap: 0.45em;
+  }
+  &
+    :is(
+      .me-back,
+      .me-silver,
+      .me-primary,
+      .me-tabs a,
+      .me-fields > label,
+      .me-fields > div > span,
+      .me-security
+    )
+    svg {
+    width: 1.2em;
+    height: 1.2em;
+    stroke-width: 2.35;
+    flex: none;
+    display: inline-block;
+  }
+  & .me-back {
+    width: fit-content;
+    margin-left: 1em;
+    font-size: 1.22em;
+    gap: 0.25em;
+    color: var(--blue);
+  }
+  & .me-top {
+    margin: 0.43em 0.96em 0.35em;
+    gap: 1.45em;
+  }
+  & .me-avatar {
+    width: 10.68em;
+    aspect-ratio: 1;
+    position: relative;
+    flex: none;
+  }
+  & .me-avatar > img,
+  & .me-photo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+    filter: drop-shadow(0 0.14em 0.13em #162d652b);
+  }
+  & .me-photo {
+    border: 4px solid white;
+    box-shadow: 0 0 0 1px #c1cff3;
+  }
+  & .me-camera,
+  & .me-silver,
+  & .me-tabs,
+  & .me-handle {
+    border: var(--rim);
+    background: var(--silver);
+    color: #060918;
+    box-shadow: var(--lift);
+  }
+  & .me-camera {
+    position: absolute;
+    bottom: 0.07em;
+    right: -0.25em;
+    width: 3.15em;
+    aspect-ratio: 1;
+    justify-content: center;
+    border-radius: 50%;
+    color: var(--blue);
+  }
+  & .me-camera svg {
+    width: 60%;
+    height: 60%;
+    stroke-width: 2.7;
+  }
+  & .me-name {
+    min-width: 0;
+    flex: 1;
+    overflow-wrap: anywhere;
+  }
+  & .me-name h1 {
+    font:
+      950 3.45em/1.06 CrystalInter,
+      sans-serif;
+    letter-spacing: -0.032em;
+    color: black;
+  }
+  & .me-name > p {
+    font-size: 1.82em;
+    letter-spacing: -0.038em;
+    margin-top: 0.14em;
+    color: #09195d;
+  }
+  & .me-name button {
+    color: var(--ink);
+    width: 2.45em;
+    height: 2.45em;
+  }
+  & .me-name button svg {
+    width: 1.86em;
+    height: 1.86em;
+  }
+  & .me-actions {
+    gap: 0.85em;
+  }
+  & .me-silver,
+  & .me-primary {
+    font-size: 1.26em;
+    min-height: 2.41em;
+    justify-content: center;
+    letter-spacing: -0.032em;
+    font-weight: 860;
+    padding: 0.4em 0.94em;
+    border-radius: 1.8em;
+  }
+  & .me-primary {
+    background: var(--action);
+    border: 1px solid #125afe;
+    color: white;
+    box-shadow: var(--lift);
+  }
+  & .me-tabs {
+    gap: 0;
+    justify-content: space-between;
+    padding: 0.19em;
+    margin: 0 0.42em 1.45em;
+    border-radius: 2em;
+  }
+  & .me-tabs a {
+    position: relative;
+    justify-content: center;
+    flex: 1 auto;
+    min-height: 2.29em;
+    padding: 0.32em 0.58em;
+    font-size: 1.14em;
+    line-height: 1.05;
+    font-weight: 850;
+    letter-spacing: -0.034em;
+    border-radius: 1.6em;
+  }
+  & .me-tabs a:hover {
+    background: white;
+  }
+  & .me-tabs a[aria-current] {
+    background: var(--action);
+    color: white;
+    box-shadow: var(--lift);
+  }
+  & .me-tabs a:not([aria-current]) + a:not([aria-current]):before {
+    position: absolute;
+    content: '';
+    left: 0;
+    top: 14%;
+    height: 72%;
+    border-left: 1px solid #97aed1;
+  }
+  & .me-grid {
+    display: grid;
+    grid-template-columns: 37.2fr 61fr;
+    gap: 1em;
+  }
+  & .me-panel,
+  & #devices,
+  & #telegram {
+    border: 1.5px solid #2453ff !important;
+    border-radius: 1.1em;
+    background: white !important;
+    min-width: 0;
+    padding: 1.25em 1.42em;
+    box-shadow: 0 0.1em 0.22em #12307211;
+    margin: 0;
+    backdrop-filter: none;
+  }
+  & .me-panel + .me-panel {
+    margin-top: 1em;
+  }
+  & .me-panel h2,
+  & #devices h2,
+  & #telegram h2 {
+    display: flex;
+    align-items: center;
+    gap: 0.42em;
+    color: black;
+    font:
+      940 2.15em/1.08 CrystalInter,
+      sans-serif;
+    letter-spacing: -0.044em;
+  }
+  & .me-panel h2 img {
+    width: 2.72em;
+    height: 2.24em;
+    object-fit: contain;
+    flex: none;
+  }
+  & .me-nick,
+  & .me-personal,
+  & .me-invite > section {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  & .me-grid .me-panel {
+    margin: 0;
+  }
+  & .me-nick > img,
+  & .me-invite > section > img {
+    height: 11.1em;
+    width: 100%;
+    object-fit: contain;
+    margin: 0.65em auto;
+  }
+  & .me-nick form,
+  & .me-invite > section {
+    display: grid;
+    gap: 0.72em;
+  }
+  & .me-handle {
+    min-width: 0;
+    gap: 0.32em;
+    padding: 0 0.82em;
+    font-size: 1.52em;
+    min-height: 2.14em;
+    border-radius: 0.61em;
+    box-shadow: 0 0.07em 0.13em #172f5421;
+    background: linear-gradient(white, #e6edf7);
+  }
+  & .me-handle > span,
+  & .me-handle input {
+    font:
+      900 1em/1.1 CrystalInter,
+      sans-serif;
+    color: black;
+    min-width: 0;
+    padding: 0;
+    letter-spacing: -0.03em;
+  }
+  & .me-valid {
+    color: white;
+    background: #10bd35;
+    border-radius: 50%;
+    padding: 0.09em;
+    stroke-width: 3;
+    width: 1.05em;
+    height: 1.05em;
+    flex: none;
+  }
+  & .me-nick button,
+  & .me-personal button[type='submit'],
+  & .me-study button[type='submit'],
+  & .me-invite .me-primary {
+    font-size: 1.43em;
+    min-height: 2em;
+    border-radius: 0.62em;
+    width: 100%;
+  }
+  & .me-nick button:disabled {
+    cursor: default;
+    color: #333a52;
+  }
+  & .me-personal button[type='submit'] {
+    min-height: 2.32em;
+    font-size: 1.49em;
+    margin-top: 1em;
+  }
+  & .me-personal {
+    padding-top: 0.52em;
+  }
+  & .me-personal h2 {
+    font-size: 2.28em;
+  }
+  & .me-fields {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.65em 1.1em;
+  }
+  & .me-fields > label,
+  & .me-fields > div {
+    font:
+      820 1.3em/1.18 CrystalInter,
+      sans-serif;
+    color: #02081f;
+    min-width: 0;
+    letter-spacing: -0.035em;
+  }
+  & .me-fields > label > svg,
+  & .me-fields > div > span > svg {
+    color: var(--blue);
+    margin-right: 0.35em;
+  }
+  & .me-fields .input,
+  & .me-invite .input,
+  & .me-study textarea {
+    font:
+      800 1.05em/1.2 CrystalInter,
+      sans-serif;
+    color: #040919;
+    width: 100%;
+    min-width: 0;
+    padding: 0.35em 0.62em;
+    border: 1px solid #97abd1;
+    border-radius: 0.48em;
+    min-height: 2.12em;
+    letter-spacing: -0.027em;
+    background: linear-gradient(white, #e2e9f4);
+    box-shadow: 0 0.1em 0.18em #1735651a;
+  }
+  & .me-personal .input {
+    margin-top: 0.26em;
+  }
+  & .me-personal [role='combobox'] {
+    margin: 0;
+  }
+  & .me-study .me-fields {
+    margin: 1em 0;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1em;
+  }
+  & .me-study .me-fields > label {
+    font-size: clamp(14px, 1em, 21px);
+  }
+  & .me-study .input {
+    display: block;
+    font-size: 1em;
+    min-height: 44px;
+  }
+  & .me-study button[type='submit'] {
+    margin-top: 0.64em;
+  }
+  & .me-panel > p,
+  & #telegram p,
+  & #devices p {
+    font-size: 1em;
+    line-height: 1.38;
+    color: #3c4d71;
+    font-weight: 650;
+  }
+  & .me-privacy > div {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.8em;
+  }
+  & .me-privacy button {
+    border: var(--rim);
+    margin: 0;
+    padding: 1em;
+    border-radius: 0.8em;
+  }
+  & .me-privacy button p:first-child {
+    font-size: 1.13em;
+    font-weight: 850;
+  }
+  & .me-privacy button p + p {
+    font-size: 0.9em;
+    line-height: 1.35;
+  }
+  & .me-privacy button[aria-pressed='true'] {
+    background: #f4f8ff;
+  }
+  & .me-privacy button[aria-pressed='true'] > span {
+    background: var(--blue);
+  }
+  & .me-privacy button[aria-pressed='true'] > span > span {
+    background: white;
+  }
+  & .me-invite {
+    grid-template-columns: 1fr 1fr;
+  }
+  & .me-invite > section {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  & #telegram {
+    display: flex;
+    justify-content: center;
+    gap: 1em;
+  }
+  & #telegram .launch-device-note {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.8em;
+  }
+  & #telegram button {
+    border-radius: 0.85em;
+    padding: 0.75em 1em;
+    font-size: 1em;
+  }
+  & #telegram .launch-primary {
+    background: var(--action);
+    color: white;
+  }
+  & #devices li {
+    border: var(--rim);
+    padding: 1em;
+    border-radius: 1em;
+  }
+  & #devices li.is-current {
+    background: #eff5ff;
+  }
+  & .me-access {
+    flex-wrap: wrap;
+    justify-content: space-between;
+  }
+  & .me-access button,
+  & .me-access a {
+    font-weight: 800;
+    font-size: 0.9em;
+    min-height: 40px;
+    padding: 0.4em 0.8em;
+    border: var(--rim);
+    border-radius: 1em;
+  }
+  & .me-security {
+    overflow-wrap: anywhere;
+    min-width: 0;
+    flex-wrap: wrap;
+  }
+  & .account-profile-summary .surface-card {
+    border: var(--rim);
+    border-radius: 1em;
+  }
+  & .account-profile-danger {
+    border: 1px solid #fbccd2;
+    margin: 1em 0;
+    background: white;
+  }
+  & :is(button, a, input, select, textarea):focus-visible,
+  & .me-handle:focus-within {
+    outline: 3px solid #497eff;
+    outline-offset: 2px;
+  }
+  & .me-handle input:focus-visible {
+    outline: none;
+  }
+  & button:disabled {
+    cursor: not-allowed;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    & :is(a, button) {
+      transition:
+        filter 0.16s,
+        transform 0.16s;
+    }
+    & :is(a, button):not(:disabled):hover {
+      filter: brightness(0.95);
+    }
+    & :is(.me-silver, .me-primary):not(:disabled):active {
+      transform: scale(0.98);
+    }
+    & .me-content {
+      animation: profile-in 0.18s ease-out;
+    }
+  }
+  @media (max-width: 1150px) {
+    & .me-wrap {
+      width: 94%;
+    }
+    & .me-tabs a {
+      padding-inline: 0.38em;
+      font-size: 1.07em;
+    }
+  }
+  @media (max-width: 930px) {
+    & .me-top {
+      margin-inline: 0;
+      gap: 0.8em;
+    }
+    & .me-name h1 {
+      font-size: 2.64em;
+    }
+    & .me-actions {
+      flex-direction: column;
+      align-items: stretch;
+    }
+    & .me-avatar {
+      width: 8em;
+    }
+    & .me-tabs {
+      border-radius: 1.2em;
+      flex-wrap: wrap;
+      gap: 0.13em;
+    }
+    & .me-tabs a {
+      flex: 1 0 21%;
+      min-height: 44px;
+    }
+    & .me-tabs a:before {
+      display: none;
+    }
+    & .me-study .me-fields {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    & .me-grid {
+      gap: 0.65em;
+    }
+    & .me-fields {
+      gap: 0.82em;
+    }
+    & .me-panel {
+      padding: 1.1em;
+    }
+    & .me-panel h2 {
+      font-size: 1.84em;
+    }
+    & .me-panel .input {
+      min-height: 42px;
+    }
+    & .me-nick button,
+    & .me-personal button[type='submit'] {
+      min-height: 44px;
+    }
+  }
+  @media (max-width: 720px) {
+    & .me-top {
+      flex-wrap: wrap;
+      margin: 0.6em 0 1em;
+    }
+    & .me-name h1 {
+      font-size: clamp(20px, 6vw, 31px);
+    }
+    & .me-name > p {
+      font-size: 1.28em;
+    }
+    & .me-name > div {
+      gap: 0.22em;
+    }
+    & .me-actions {
+      flex-direction: row;
+      width: 100%;
+      gap: 0.5em;
+    }
+    & .me-actions a,
+    & .me-actions button {
+      flex: auto;
+      min-height: 42px;
+      font-size: clamp(12px, 3.45vw, 16px);
+      padding: 0.45em;
+    }
+    & .me-avatar {
+      width: 6.8em;
+    }
+    & .me-camera {
+      width: 2.55em;
+    }
+    & .me-back {
+      margin: 0;
+    }
+    & .me-tabs {
+      margin: 0 0 0.85em;
+    }
+    & .me-tabs a {
+      font-size: clamp(11px, 3vw, 15px);
+      flex-direction: column;
+      gap: 0.26em;
+      border-radius: 0.94em;
+      min-height: 50px;
+      text-align: center;
+    }
+    & .me-tabs a svg {
+      width: 1.5em;
+      height: 1.5em;
+    }
+    & .me-grid,
+    & .me-privacy > div {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    & .me-nick {
+      display: grid;
+      grid-template-columns: 25% 1fr;
+      column-gap: 0.7em;
+      align-items: center;
+      row-gap: 0.6em;
+    }
+    & .me-nick h2,
+    & .me-nick p {
+      grid-column: 1/-1;
+    }
+    & .me-nick > img {
+      height: auto;
+      margin: 0;
+    }
+    & .me-nick form {
+      gap: 0.45em;
+      min-width: 0;
+    }
+    & .me-handle {
+      font-size: 16px;
+      min-height: 42px;
+    }
+    & .me-nick button {
+      font-size: 15px;
+    }
+    & .me-fields > label,
+    & .me-fields > div {
+      font-size: 14px;
+    }
+    & .me-fields .input {
+      font-size: 16px;
+    }
+    & .me-personal h2 {
+      margin-bottom: 0.42em;
+    }
+    & .me-panel > p,
+    & #devices p,
+    & #telegram p,
+    & .me-privacy button p + p {
+      font-size: 14px;
+    }
+    & .me-invite > section > img {
+      height: 7em;
+    }
+    & #devices h2,
+    & #telegram h2 {
+      font-size: 1.72em;
+    }
+  }
+  @media (max-width: 480px) {
+    & .me-study .me-fields {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    & .me-study .me-fields .sm\:col-span-2 {
+      grid-column: 1;
+    }
+    & .me-personal .me-fields > div {
+      grid-column: 1/-1;
+      grid-row: 1;
+    }
+    & .me-personal .me-fields > label:first-child {
+      grid-column: 1/-1;
+    }
+  }
+}
+@keyframes profile-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+.me-page {
+  --ivy-primary-50-rgb: 239 246 255;
+  --ivy-primary-100-rgb: 219 234 254;
+  --ivy-primary-500-rgb: 18 109 255;
+  --ivy-primary-600-rgb: 0 61 255;
+  --ivy-primary-700-rgb: 0 47 191;
+  & .me-avatar {
+    width: 11.15em;
+  }
+  & .me-actions :is(.me-primary, .me-silver) {
+    font-size: 1.36em;
+  }
+  & .me-nick > img {
+    transform: scale(1.1);
+  }
+  & .me-nick > p {
+    color: #aa243d;
+    font-size: 0.83em;
+    margin-top: 0.45em;
+  }
+  & .me-panel .me-handle input {
+    box-shadow: none;
+    border: none;
+    background: transparent;
+  }
+  & #devices .soft-chip {
+    background: #e1edff;
+    color: var(--blue);
+    padding: 0.4em 0.7em;
+    border-radius: 1em;
+  }
+  & #devices h2 svg,
+  & #telegram h2 svg {
+    width: 1.16em;
+    height: 1.16em;
+    color: var(--blue);
+  }
+  & #devices .account-devices-list {
+    display: grid;
+    gap: 0.7em;
+    margin-top: 1em;
+  }
+  & #devices li {
+    display: flex;
+    align-items: center;
+    gap: 0.8em;
+    flex-wrap: wrap;
+  }
+  & #devices li > div {
+    display: grid;
+    flex: 1;
+    min-width: 7em;
+    overflow-wrap: anywhere;
+  }
+  & #devices li > div strong {
+    font-size: 1.06em;
+  }
+  & #devices li button {
+    border: var(--rim);
+    padding: 0.5em 1em;
+    border-radius: 1.5em;
+    min-height: 40px;
+    font-weight: 800;
+  }
+  & .me-panel .achievement-glass {
+    border: var(--rim);
+    background: linear-gradient(145deg, #edf5ff, #fff);
+  }
+  & .me-panel .achievement-glass p {
+    font-size: 1em;
+    line-height: 1.45;
+  }
+  & .me-panel .achievement-glass p:first-of-type {
+    font-size: 1.4em;
+    color: var(--ink);
+  }
+  & .account-profile-summary .surface-card {
+    background: #f1f6ff;
+    border-color: #88abff;
+    box-shadow: none;
+  }
+  & .account-profile-summary .surface-card p:first-child {
+    font-size: 0.8em;
+    letter-spacing: 0.04em;
+  }
+  & .me-access .account-profile-logout {
+    color: var(--ink);
+    background: var(--silver);
+    border-radius: 2em;
+  }
+  @media (max-width: 930px) {
+    & .me-avatar {
+      width: 8em;
+    }
+    & .me-actions :is(.me-primary, .me-silver) {
+      font-size: 1.17em;
+    }
+  }
+  @media (max-width: 720px) {
+    & .me-avatar {
+      width: 6.3em;
+    }
+    & .me-actions :is(.me-primary, .me-silver) {
+      font-size: clamp(12px, 3.45vw, 16px);
+    }
+    & .me-wrap {
+      padding-top: 0.58em;
+    }
+    & .me-panel {
+      padding: 0.9em;
+    }
+    & .me-top {
+      margin: 0.32em 0 0.5em;
+      gap: 0.55em;
+    }
+    & .me-nick {
+      row-gap: 0.4em;
+    }
+    & .me-content .me-nick img {
+      transform: none;
+    }
+    & .me-personal h2 {
+      font-size: 1.65em;
+      margin: 0 0 0.2em;
+    }
+    & .me-personal .me-fields {
+      gap: 0.6em;
+    }
+    & .me-personal button[type='submit'] {
+      margin-top: 0.6em;
+    }
+    & .me-tabs a {
+      min-height: 46px;
+    }
+    & .me-panel .achievement-glass p {
+      font-size: 14px;
+    }
+  }
+  @media (min-width: 370px) and (max-width: 480px) {
+    & .me-personal .me-fields > div,
+    & .me-personal .me-fields > label:first-child {
+      grid-column: auto;
+      grid-row: auto;
+    }
+    & .me-personal .me-fields .input {
+      font-size: 14px;
+      padding-inline: 0.32em;
+    }
+    & .me-personal [role='combobox'] {
+      padding-left: 1.98em !important;
+      padding-right: 1.82em !important;
+    }
+    & .me-personal [role='combobox'] + button {
+      width: 1.45em;
+    }
+    & .me-personal .me-fields > div .relative > span {
+      left: 0.32em;
+    }
+    & .me-personal [role='listbox'] {
+      font-size: 14px;
+    }
+  }
 }
 
-.account-profile-page .account-profile-privacy-toggle {
-  border-color: #dee8f4;
-  background: linear-gradient(145deg, #fff, #f8faff);
-  transition: border-color 180ms, box-shadow 180ms, transform 180ms;
-}
-
-.account-profile-page .account-profile-privacy-toggle:hover {
-  border-color: #c8d8eb;
-  box-shadow: 0 7px 20px rgba(48, 70, 103, .07);
-  transform: translateY(-1px);
-}
-
-.account-profile-page .account-profile-privacy-toggle[aria-pressed='true'] > span {
-  border-color: rgb(var(--ivy-primary-300-rgb) / 1);
-  background: rgb(var(--ivy-primary-100-rgb) / 1);
-}
-
-.account-profile-page .account-profile-privacy-toggle[aria-pressed='false'] > span {
-  border-color: #cbd5e1;
-  background: #e8edf4;
-}
-
-.account-profile-page .account-profile-danger {
-  border-color: #f0d7dc;
-  background: linear-gradient(130deg, #fff, #fff7f8);
-  box-shadow: 0 14px 36px rgba(93, 54, 68, .07);
-}
-
-.account-profile-page .account-profile-note {
-  border-color: #dce8e2;
-  background: linear-gradient(120deg, #f2fbf7, #fff);
-}
-
-.account-profile-page .account-profile-summary .surface-card {
-  border-color: #e4ebf5;
-  background: linear-gradient(145deg, #fff, #f6f9fe);
-}
-
-.account-profile-page .account-profile-summary .text-blue-700 {
-  color: rgb(var(--ivy-primary-700-rgb) / 1);
-}
-
-@media (max-width: 767px) {
-  .account-profile-page .account-profile-quick-actions { min-width: 0; }
-  .account-profile-page .account-profile-hero { border-radius: 26px; }
-  .account-profile-page .account-profile-tabs { top: 8px; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .account-profile-page .account-profile-privacy-toggle { transition: none; }
+/* Keep the profile controls reachable while a save confirmation is visible. */
+body:has(.me-page) .fixed.pointer-events-none.top-24:has(> [role='status']) {
+  top: auto;
+  bottom: 1rem;
+  & > [role='status'] {
+    pointer-events: none;
+  }
 }

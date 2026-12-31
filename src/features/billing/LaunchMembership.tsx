@@ -1,16 +1,28 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
-import { ArrowLeft, ArrowRight, CheckCircle2, CreditCard, ShieldCheck, Sparkles } from 'lucide-react'
-import { BrandLogo } from '@/components/brand/BrandLogo'
+import { ArrowLeft, ArrowRight, Check, LockKeyhole, Send } from 'lucide-react'
+import CrystalHeader from '@/components/dashboard/crystal/CrystalHeader'
 import { apiClient } from '@/lib/apiClient'
 import { useAuthStore } from '@/store/authStore'
 import { useBillingStore, type BillingOrder } from './store'
-import { BILLING_PRODUCTS, membershipPrice, remainingOfferSeconds, extendBillingExpiry, type BillingProduct } from './catalog'
+import {
+  BILLING_PRODUCTS,
+  membershipPrice,
+  GROUP_LIFETIME_UZS,
+  GROUP_LIST_UZS,
+  GROUP_MIN_SIZE,
+  extendBillingExpiry,
+  type BillingProduct,
+} from './catalog'
 import { useBillingText } from './copy'
-import LaunchPlans, { money } from './LaunchPlans'
+import { GROUP_BOT_URL, money } from './LaunchPlans'
 import ClickPayment from './ClickPayment'
-import '@/styles/launch.css'
-import '@/styles/studio-membership.css'
+import plane from './plane.webp'
+import rocket from './rocket.webp'
+import cup from './cup.webp'
+import caps from './caps.webp'
+import crown from './crown.webp'
+import './premium.css'
 
 export { remainingOfferSeconds } from './catalog'
 const pendingStatuses = ['PENDING', 'PROCESSING', 'SUBMITTED']
@@ -19,18 +31,15 @@ export default function LaunchMembership() {
     navigate = useNavigate(),
     [params] = useSearchParams(),
     user = useAuthStore((s) => s.user)
-  const { wallet, refresh, userId } = useBillingStore()
+  const { wallet, refresh, userId, error: walletError } = useBillingStore()
   const [selected, setSelected] = useState<BillingProduct | undefined>(
-    () => BILLING_PRODUCTS.find((p) => p.code === params.get('plan')) ?? BILLING_PRODUCTS[1]
+    () => BILLING_PRODUCTS.find((p) => p.code === params.get('plan')) ?? BILLING_PRODUCTS[1],
   )
-  const [claim, setClaim] = useState<string | null>(null),
-    [now, setNow] = useState(Date.now()),
-    [offset, setOffset] = useState(0),
-    [busy, setBusy] = useState(false),
-    [error, setError] = useState('')
-  const [pricedUser, setPricedUser] = useState<string | null>(null)
-  const [providerReady, setProviderReady] = useState(false)
-  const [createdOrder, setCreatedOrder] = useState<{userId:string;order:BillingOrder}|null>(null)
+  const [retry, setRetry] = useState(0)
+  const [busy, setBusy] = useState(false)
+  const [error, setError] = useState('')
+  const [providerReady, setProviderReady] = useState<boolean | null>(null)
+  const [createdOrder, setCreatedOrder] = useState<{ userId: string; order: BillingOrder } | null>(null)
   const checkoutPanel = useRef<HTMLDivElement>(null)
   const choose = (product: BillingProduct) => {
     setSelected(product)
@@ -38,50 +47,33 @@ export default function LaunchMembership() {
       checkoutPanel.current?.scrollIntoView({
         behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
         block: 'center',
-      })
+      }),
     )
   }
   const account = userId === user?.id ? wallet : null
-  const lifetime = account?.access?.kind === 'UNLIMITED'
-  const knownCreated = account?.orders.find(o=>o.id===createdOrder?.order.id)
-  const current = account?.orders.find((o) => pendingStatuses.includes(o.status)) ?? (!knownCreated && createdOrder?.userId===user?.id ? createdOrder?.order : undefined)
+  const lifetime = account?.access?.active && account.access.kind === 'UNLIMITED'
+  const knownCreated = account?.orders.find((o) => o.id === createdOrder?.order.id)
+  const current =
+    account?.orders.find((o) => pendingStatuses.includes(o.status)) ??
+    (!knownCreated && createdOrder?.userId === user?.id ? createdOrder?.order : undefined)
   const returned = account?.orders.find((o) => o.id === params.get('order'))
-  const remaining = claim ? remainingOfferSeconds(claim, now + offset) : 0
   useEffect(() => {
     let alive = true
-    setClaim(null)
-    setPricedUser(null)
+    setError('')
+    setProviderReady(null)
+    if (user?.id) void refresh()
     void apiClient
       .get<{ providers: { code: string; enabled: boolean }[] }>('/billing/plans', { auth: false })
       .then((data) => {
-        if (alive) setProviderReady(Boolean(data.providers.find((p) => p.code === 'CLICK')?.enabled))
+        if (alive) setProviderReady(data.providers.some((p) => p.code === 'CLICK' && p.enabled))
       })
-      .catch((e) => {
-        if (alive) setError(e.message)
+      .catch(() => {
+        if (alive) setProviderReady(false)
       })
-    if (user) {
-      void refresh()
-      void apiClient
-        .get<{ bonusClaimedAt: string | null; serverNow: string }>('/billing/welcome')
-        .then((data) => {
-          if (alive) {
-            setClaim(data.bonusClaimedAt)
-            setPricedUser(user.id)
-            const receivedAt = Date.now()
-            setNow(receivedAt)
-            setOffset(Date.parse(data.serverNow) - receivedAt)
-          }
-        })
-        .catch((e) => { if (alive) setError(e.message) })
-    }
     return () => {
       alive = false
     }
-  }, [user?.id, refresh])
-  useEffect(() => {
-    const id = window.setInterval(() => setNow(Date.now()), 1000)
-    return () => clearInterval(id)
-  }, [])
+  }, [user?.id, refresh, retry])
   useEffect(() => {
     if (!current) return
     const id = window.setInterval(() => {
@@ -90,7 +82,8 @@ export default function LaunchMembership() {
     return () => clearInterval(id)
   }, [current?.id, refresh])
   async function checkout() {
-    if (!selected || busy) return
+    if (!selected || busy || current || lifetime || (user && (!providerReady || !account || walletError)))
+      return
     if (!user) {
       navigate('/register', { state: { from: { pathname: '/premium', search: `?plan=${selected.code}` } } })
       return
@@ -99,10 +92,16 @@ export default function LaunchMembership() {
     setError('')
     try {
       const quote = await apiClient.get<{ token: string; amountUzs: number }>(
-        `/billing/quote?product=${selected.code}&currency=UZS`
+        `/billing/quote?product=${selected.code}&currency=UZS`,
       )
-      if (quote.amountUzs !== membershipPrice(selected, remaining > 0)) {
-        throw new Error(t('Your price has changed. Review the total before continuing.', 'Narx yangilandi. Davom etishdan oldin summani tekshiring.', 'Цена изменилась. Проверьте сумму перед оплатой.'))
+      if (quote.amountUzs !== membershipPrice(selected, true)) {
+        throw new Error(
+          t(
+            'Your price has changed. Review the total before continuing.',
+            'Narx yangilandi. Davom etishdan oldin summani tekshiring.',
+            'Цена изменилась. Проверьте сумму перед оплатой.',
+          ),
+        )
       }
       const order = await apiClient.post<{ id: string; url: string }>('/billing/checkout', {
         product: selected.code,
@@ -110,9 +109,25 @@ export default function LaunchMembership() {
         provider: 'CLICK',
         quote: quote.token,
       })
-      setCreatedOrder({userId:user.id,order:{id:order.id,plan:selected.code,currency:'UZS',amountMinor:(quote.amountUzs ?? membershipPrice(selected, remaining > 0))*100,status:'PENDING',method:'CLICK',checkoutUrl:order.url,createdAt:new Date().toISOString()}})
+      setCreatedOrder({
+        userId: user.id,
+        order: {
+          id: order.id,
+          plan: selected.code,
+          currency: 'UZS',
+          amountMinor: quote.amountUzs * 100,
+          status: 'PENDING',
+          method: 'CLICK',
+          checkoutUrl: order.url,
+          createdAt: new Date().toISOString(),
+        },
+      })
       await refresh()
-      requestAnimationFrame(()=>document.querySelector('.billing-click-payment')?.scrollIntoView({block:'center',behavior:'smooth'}))
+      requestAnimationFrame(() =>
+        document
+          .querySelector('.billing-click-payment')
+          ?.scrollIntoView({ block: 'center', behavior: 'smooth' }),
+      )
     } catch (e) {
       setError(e instanceof Error ? e.message : 'Could not create payment.')
     } finally {
@@ -126,144 +141,193 @@ export default function LaunchMembership() {
       await apiClient.delete(`/billing/requests/${current.id}`)
       setCreatedOrder(null)
       await refresh()
-      window.dispatchEvent(new Event("billing:payment-canceled"))
+      window.dispatchEvent(new Event('billing:payment-canceled'))
     } catch (e) {
       setError(e instanceof Error ? e.message : 'Could not cancel the order.')
     } finally {
       setBusy(false)
     }
   }
+  const duration = (months: number) => months + ' ' + t(months === 1 ? 'month' : 'months', 'oy', 'мес.')
+  const date = (d: Date) =>
+    d.toLocaleDateString(t('en-GB', 'uz-UZ', 'ru-RU'), { year: 'numeric', month: 'short', day: 'numeric' })
+  const prices = (list: number, price: number) => (
+    <>
+      <div className="pm-sale">
+        <s>{money(list)} UZS</s>
+        <span>{t('50% OFF', '50% chegirma', '−50%')}</span>
+      </div>
+      <strong>{money(price)} UZS</strong>
+    </>
+  )
+  const retryButton = (
+    <button className="pm-retry" onClick={() => setRetry((x) => x + 1)}>
+      {t('Try again', 'Qayta urinish', 'Повторить')}
+    </button>
+  )
   return (
-    <div className="launch-membership launch-page">
-      <header className="launch-membership-header">
-        <Link to={user ? '/dashboard' : '/'}>
-          <ArrowLeft size={17} /> {t('Back', 'Orqaga', 'Назад')}
-        </Link>
-        <BrandLogo height={42} />
-        <Link to={user ? '/welcome/free' : '/register'}>
-          {t('Continue free', 'Bepul davom etish', 'Продолжить бесплатно')}
-        </Link>
-      </header>
-      <main className="launch-section launch-membership-content">
-        {remaining > 0 && (
-          <div className="launch-offer">
-            <Sparkles size={24} />
-            <div>
-              <strong>
-                {t('Your 50% welcome offer', '50% xush kelibsiz taklifi', 'Ваш приветственный бонус 50%')}
-              </strong>
-              <small>
-                {t(
-                  'Discount expires in',
-                  'Chegirma tugashigacha',
-                  'До окончания скидки'
-                )}
-              </small>
-            </div>
-            <strong className="launch-countdown">
-              {String(Math.floor(remaining / 60)).padStart(2, '0')}:{String(remaining % 60).padStart(2, '0')}
-            </strong>
-          </div>
-        )}
-        {claim && remaining === 0 && <p className="launch-device-note" role="status">{t(
-          'Your welcome offer has ended. Standard prices apply to new orders.',
-          'Bonus muddati tugadi. Yangi buyurtmalarga asosiy narx amal qiladi.',
-          'Срок скидки истёк. Для новых заказов действуют обычные цены.'
-        )}</p>}
-        <div className="launch-section-head">
-          <h2>
-            {t('Choose the best plan for you', 'O‘zingizga mos tarifni tanlang', 'Выберите подходящий тариф')}
-          </h2>
-          <p>
-            {t(
-              'All tests, all study tools and two hours of Live AI every day.',
-              'Barcha testlar, vositalar va har kuni 2 soat Live AI.',
-              'Все тесты, инструменты и два часа Live AI каждый день.'
-            )}
-          </p>
+    <div className="pm-screen">
+      <div className="ivyCrystal study-top">
+        <CrystalHeader exploring />
+      </div>
+      <main className="pm-body">
+        <div className="pm-nav">
+          <Link to={user ? '/explore' : '/'}>
+            <ArrowLeft />
+            {user
+              ? t('Back to Explore', 'Bo‘limlarga qaytish', 'К разделам')
+              : t('Home', 'Asosiy', 'Главная')}
+          </Link>
+          {(!user || params.has('welcome')) && (
+            <Link to={user ? '/welcome/free' : '/register'}>
+              {t('Continue free', 'Bepul davom etish', 'Продолжить бесплатно')}
+            </Link>
+          )}
         </div>
+        <h1>
+          IvyGoo Premium <img src={crown} alt="" />
+        </h1>
+        <div className="pm-benefits">
+          {[
+            t('Unlimited IELTS & SAT tests', 'Cheksiz IELTS va SAT testlari', 'Все тесты IELTS и SAT'),
+            t('Writing & Speaking feedback', 'Writing va Speaking tahlili', 'Разбор Writing и Speaking'),
+            t('Live AI · 2 hours/day', 'Live AI · kuniga 2 soat', 'Live AI · 2 часа в день'),
+          ].map((b) => (
+            <span key={b}>
+              <Check />
+              {b}
+            </span>
+          ))}
+        </div>
+        {returned?.status === 'APPROVED' && (
+          <p role="status">{t('Payment confirmed.', 'To‘lov tasdiqlandi.', 'Оплата подтверждена.')}</p>
+        )}
         {account?.access?.active && (
-          <div className="launch-bonus-notice">
-            <CheckCircle2 size={20} />{' '}
+          <p role="status">
             {account.access.expiresAt
-              ? `${t('Premium active until', 'Premium amal qiladi', 'Premium действует до')} ${new Date(account.access.expiresAt).toLocaleDateString()}`
+              ? (account.access.kind === 'TRIAL'
+                  ? t('Trial until', 'Sinov muddati', 'Пробный доступ до')
+                  : t('Premium active until', 'Premium muddati', 'Premium действует до')) +
+                ' ' +
+                date(new Date(account.access.expiresAt))
               : t(
                   'Your lifetime Premium is active.',
                   'Umrbod Premium faol.',
-                  'Ваш бессрочный Premium активен.'
+                  'Ваш бессрочный Premium активен.',
                 )}
-          </div>
+          </p>
         )}
-        {returned?.status === 'APPROVED' && (
-          <div className="launch-bonus-notice" role="status">
-            <CheckCircle2 />
-            Payment confirmed. Premium is active.
-          </div>
+        {!lifetime && !current && (
+          <>
+            <div className="pm-plans">
+              {BILLING_PRODUCTS.map((p, i) => {
+                const active = selected?.code === p.code
+                return (
+                  <button
+                    key={p.code}
+                    type="button"
+                    aria-pressed={active}
+                    disabled={busy}
+                    onClick={() => choose(p)}
+                  >
+                    {p.months === 3 && (
+                      <span className="pm-ribbon">{t('Recommended', 'Tavsiya etiladi', 'Рекомендуем')}</span>
+                    )}
+                    <img alt="" src={[plane, rocket, cup][i]} />
+                    <b>{duration(p.months)}</b>
+                    {prices(p.listAmountUzs!, membershipPrice(p, true))}
+                    <span className="pm-action">
+                      {active ? (
+                        <>
+                          <Check />
+                          {t('Selected', 'Tanlangan', 'Выбрано')}
+                        </>
+                      ) : (
+                        t('Select', 'Tanlash', 'Выбрать')
+                      )}
+                    </span>
+                  </button>
+                )
+              })}
+              <a href={GROUP_BOT_URL} target="_blank" rel="noopener noreferrer">
+                <img src={caps} alt="" />
+                <b>{t('Group lifetime', 'Umrbod guruh', 'Группа навсегда')}</b>
+                {prices(GROUP_LIST_UZS, GROUP_LIFETIME_UZS)}
+                <small>
+                  {t('Per person', 'Kishi boshiga', 'За человека')} · {GROUP_MIN_SIZE}+{' '}
+                  {t('learners', 'o‘quvchi', 'участников')}
+                </small>
+                <span className="pm-action">
+                  <Send />
+                  Telegram
+                </span>
+              </a>
+            </div>
+            {selected && (
+              <div ref={checkoutPanel} className="pm-pay">
+                <span>
+                  <LockKeyhole />
+                  {t('Secure payment with CLICK', 'CLICK orqali xavfsiz to‘lov', 'Безопасная оплата CLICK')}
+                </span>
+                <div aria-live="polite">
+                  {duration(selected.months)} · {money(membershipPrice(selected, true))} UZS
+                  <small>
+                    {t(
+                      'If paid today, access through',
+                      'Bugun to‘lasangiz, kirish muddati',
+                      'При оплате сегодня доступ до',
+                    )}{' '}
+                    {date(
+                      extendBillingExpiry(
+                        selected.months,
+                        account?.access?.expiresAt ? new Date(account.access.expiresAt) : null,
+                        new Date(),
+                      ),
+                    )}
+                  </small>
+                </div>
+                <button
+                  className="pm-action"
+                  disabled={busy || Boolean(user && (!providerReady || !account || walletError))}
+                  onClick={() => void checkout()}
+                >
+                  {busy
+                    ? t('Opening checkout…', 'To‘lov ochilmoqda…', 'Открываем оплату…')
+                    : t('Get my plan', 'Tarifni olish', 'Получить тариф')}
+                  <ArrowRight />
+                </button>
+              </div>
+            )}
+            {user && providerReady === false && (
+              <p role="status">
+                {t(
+                  'CLICK is temporarily unavailable.',
+                  'CLICK vaqtincha ishlamayapti.',
+                  'CLICK временно недоступен.',
+                )}{' '}
+                {retryButton}
+              </p>
+            )}
+          </>
         )}
-        <LaunchPlans welcomeOffer={remaining > 0} selected={selected?.code} onChoose={choose} disabled={busy || Boolean(current) || lifetime} />
         {current?.method === 'CLICK' ? (
           <ClickPayment order={current} busy={busy} onRefresh={refresh} onCancel={() => void cancel()} />
-        ) : current ? (
-          <div className="launch-checkout">
-            <strong>Existing payment in progress</strong>
-            <button className="launch-secondary" onClick={() => void cancel()} disabled={busy}>
-              Cancel order
-            </button>
-          </div>
         ) : (
-          selected && !lifetime && (
-            <div ref={checkoutPanel} className="launch-checkout">
-              <div>
-                <CreditCard size={24} />
-                <div>
-                  <strong>
-                    {t('Secure payment with CLICK', 'CLICK orqali xavfsiz to‘lov', 'Безопасная оплата CLICK')}
-                  </strong>
-                  <p>
-                    {selected.months} {t('months of Premium', 'oy Premium', 'мес. Premium')} ·{' '}
-                    {money(membershipPrice(selected, remaining > 0))} UZS
-                  </p>
-                  <p className="plan-expiry">{t('If paid today, access through', 'Bugun to‘lasangiz, kirish muddati', 'При оплате сегодня доступ до')} {extendBillingExpiry(
-                    selected.months, account?.access?.expiresAt ? new Date(account.access.expiresAt) : null,
-                    new Date(now + offset)
-                  ).toLocaleDateString(t('en-GB','uz-UZ','ru-RU'), { year:'numeric', month:'short', day:'numeric' })}</p>
-                </div>
-              </div>
-              <button
-                className="launch-primary"
-                disabled={busy || (!!user && (!providerReady || pricedUser !== user.id))}
-                onClick={() => void checkout()}
-              >
-                {busy
-                  ? t('Opening checkout…', 'To‘lov ochilmoqda…', 'Открываем оплату…')
-                  : t('Get my plan', 'Tarifni olish', 'Получить тариф')}
-                <ArrowRight size={18} />
+          current && (
+            <p>
+              {t('Existing payment in progress', 'To‘lov jarayonda', 'Оплата в процессе')}{' '}
+              <button disabled={busy} onClick={() => void cancel()}>
+                {t('Cancel order', 'Bekor qilish', 'Отменить заказ')}
               </button>
-            </div>
+            </p>
           )
         )}
-        {error && (
-          <p className="launch-payment-error" role="alert">
-            {error}
+        {user && walletError && (
+          <p role="alert">
+            {walletError} {retryButton}
           </p>
         )}
-        {user && !providerReady && !current && !lifetime && (
-          <p role="status" className="launch-payment-error">
-            {t(
-              'Click is temporarily unavailable. Please try again later.',
-              'Click vaqtincha mavjud emas. Keyinroq qayta urinib ko‘ring.',
-              'CLICK временно недоступен. Попробуйте позднее.'
-            )}
-          </p>
-        )}
-        <div className="launch-device-note">
-          <ShieldCheck size={17} />
-          {t(
-            'Access activates after confirmed payment. Your saved results stay with your account.',
-            'Tasdiqlangan to‘lovdan keyin Premium ochiladi. Natijalaringiz saqlanadi.',
-            'Доступ откроется после подтверждения платежа. Результаты сохраняются.'
-          )}
-        </div>
+        {error && <p role="alert">{error}</p>}
       </main>
     </div>
   )

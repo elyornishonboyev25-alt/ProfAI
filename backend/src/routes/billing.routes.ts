@@ -17,7 +17,7 @@ import { voiceUsageSnapshot } from '../services/voiceAllowance.service.js'
 import { createPaymentQuote, verifyPaymentQuote } from '../services/billingQuote.service.js'
 import { createOwnerPromo, deleteOwnerPromo, ownerPromoKey } from '../services/ownerPromo.service.js'
 import { cancelExpiredUserClickPayments } from '../services/paymentExpiry.service.js'
-import { welcomeQuote } from '../services/specialOffer.service.js'
+import { premiumQuote } from '../services/specialOffer.service.js'
 import welcomeRoutes from './welcome.routes.js'
 
 const router = Router()
@@ -52,7 +52,7 @@ router.get('/quote', requireAuth, asyncHandler(async (req, res) => {
   const payload = z.object({ product: z.string().max(50), currency: z.literal('UZS').default('UZS') }).parse(req.query)
   const product = billingProduct(payload.product)
   if (!product) throw new BillingError('INVALID_PLAN', 'Choose a valid plan.', 400)
-  const offer = await welcomeQuote(prisma, req.user!.id, product)
+  const offer = premiumQuote(product)
   return res.json({ ...createPaymentQuote(product, { rate: 0, date: '' }, Date.now(), {
     currency: 'UZS', userId: req.user!.id, promoCode: offer.promoCode, amountUzs: offer.amountUzs,
   }), discountPercent: offer.discountPercent, listAmountUzs: product.listAmountUzs })
@@ -96,7 +96,7 @@ router.post('/checkout', requireAuth, asyncHandler(async (req, res) => {
     await cancelExpiredUserClickPayments(req.user!.id, new Date(), tx)
     const existing = await tx.paymentRequest.findFirst({ where: { userId: req.user!.id, status: { in: ['PENDING', 'SUBMITTED', 'PROCESSING'] } } })
     if (existing) throw new BillingError('REQUEST_OPEN', 'Finish or cancel your existing order first.', 409)
-    const { amountUzs, promoCode, discountPercent } = await welcomeQuote(tx, req.user!.id, product)
+    const { amountUzs, promoCode, discountPercent } = premiumQuote(product)
     verifyPaymentQuote(payload.quote, product, Date.now(), { currency: 'UZS', userId: req.user!.id, promoCode, amountUzs })
     const order = await tx.paymentRequest.create({ data: { userId: req.user!.id, plan: product.code, audience: product.audience, months: product.months,
       currency: 'UZS', amountUzs, discountPercent, reference: promoCode || null, amountMinor: amountUzs * 100, method: 'CLICK' } })

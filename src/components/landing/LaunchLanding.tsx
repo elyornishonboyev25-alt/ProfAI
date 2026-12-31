@@ -36,7 +36,7 @@ const faq = [
   ],
   [
     'How does group lifetime access work?',
-    'At least 10 learners join a group in our Telegram bot. One payment of 105,000 UZS per learner opens lifetime Premium for each linked account.',
+    'At least 10 learners join a group in our Telegram bot. One payment of 52,500 UZS per learner opens lifetime Premium for each linked account.',
   ],
   [
     'Can I use IvyGoo on my phone and laptop?',
@@ -70,7 +70,7 @@ const faqUz = [
   ],
   [
     'Guruh uchun umrbod Premium qanday ishlaydi?',
-    'Telegram botda kamida 10 kishi to‘planadi. Tashkilotchi har bir a’zo uchun 105 000 so‘mdan bir marta to‘laydi. Ulangan akkauntlarga umrbod Premium ochiladi.',
+    'Telegram botda kamida 10 kishi to‘planadi. Tashkilotchi har bir a’zo uchun 52 500 so‘mdan bir marta to‘laydi. Ulangan akkauntlarga umrbod Premium ochiladi.',
   ],
   [
     'Telefon va noutbukdan foydalanish mumkinmi?',
@@ -104,7 +104,7 @@ const faqRu = [
   ],
   [
     'Как работает групповой бессрочный Premium?',
-    'Минимум 10 участников объединяются в Telegram-боте. Организатор один раз платит 105 000 сум за каждого, и привязанные аккаунты получают бессрочный Premium.',
+    'Минимум 10 участников объединяются в Telegram-боте. Организатор один раз платит 52 500 сум за каждого, и привязанные аккаунты получают бессрочный Premium.',
   ],
   [
     'Можно пользоваться с телефона и ноутбука?',

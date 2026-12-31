@@ -1,6 +1,6 @@
 import { Prisma, type PaymentRequest } from '@prisma/client'
 import { prisma } from '../lib/prisma.js'
-import { PLAN_QUOTAS, GROUP_MIN_SIZE, GROUP_LIFETIME_UZS, extendBillingExpiry, type AccessFeature, type PlanTier } from '../utils/billingCatalog.js'
+import { PLAN_QUOTAS, GROUP_MIN_SIZE, GROUP_LIST_UZS, GROUP_LIFETIME_UZS, extendBillingExpiry, type AccessFeature, type PlanTier } from '../utils/billingCatalog.js'
 import { resolveAccountAccess } from '../utils/accessEntitlement.js'
 import { isPremiumUser } from '../utils/premium.js'
 import { isFreeStudyResource } from '../utils/studyAccess.js'
@@ -139,7 +139,9 @@ export async function fulfillPayment(tx: Tx, order: PaymentRequest, source: stri
     const groupId = order.reference.slice(6)
     const group = await tx.purchaseGroup.findUnique({ where: { id: groupId }, include: { members: true } })
     const accounts = group?.members.map(member => member.accountUserId).filter((id): id is string => Boolean(id)) ?? []
-    if (!group || group.status !== 'PAYMENT_PENDING' || accounts.length !== group.members.length || new Set(accounts).size !== accounts.length || accounts.length < GROUP_MIN_SIZE || order.amountUzs !== GROUP_LIFETIME_UZS * accounts.length) {
+    // Older pending invoices retain their original price when CLICK confirms them.
+    const unitPrice = order.discountPercent === 50 ? GROUP_LIFETIME_UZS : GROUP_LIST_UZS
+    if (!group || group.status !== 'PAYMENT_PENDING' || accounts.length !== group.members.length || new Set(accounts).size !== accounts.length || accounts.length < GROUP_MIN_SIZE || order.amountUzs !== unitPrice * accounts.length) {
       throw new BillingError('INVALID_GROUP_ORDER', 'The group payment could not be matched to its members.', 409)
     }
     for (const userId of accounts) {

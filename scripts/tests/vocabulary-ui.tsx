@@ -1,3 +1,5 @@
+import { accountStorage } from '../../src/utils/accountStorage'
+import "../../src/i18n"
 import React, { act, StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { MemoryRouter, Routes, Route } from 'react-router-dom'
@@ -109,8 +111,8 @@ export async function run() {
   await act(async () => container.querySelector('input')!.dispatchEvent(new window.KeyboardEvent('keydown', { key: 'Enter', bubbles: true })))
   assert.ok(button('Check').disabled, 'Empty Enter does not submit a wrong answer')
   assert.doesNotMatch(container.textContent!, /Answer:/)
-  window.localStorage.removeItem('smarttest_vocab_matching_rewards_v2')
-  window.localStorage.removeItem('smarttest_vocab_diamond_bank_v1')
+  accountStorage.removeItem('smarttest_vocab_matching_rewards_v2')
+  accountStorage.removeItem('smarttest_vocab_diamond_bank_v1')
 
   const ieltsRoutes = <Routes>
     <Route path="/vocabulary/:track" element={<Vocabulary />} />
@@ -121,7 +123,7 @@ export async function run() {
   for (const book of vocabularyCollections.ielts) {
     await render(ieltsRoutes, `/vocabulary/ielts?skill=${book.skill}`)
     assert.doesNotMatch(container.textContent!, /Reading Days|Day 1-30|Coming soon/)
-    assert.equal(container.querySelectorAll('button[aria-label^="Open "]').length, 30)
+    assert.equal(container.querySelectorAll('button[aria-label^="Open "]').length, book.tests.length)
     assert.equal(container.querySelector(`button[aria-label="Open ${book.tests[0].title}"]`)?.getAttribute('aria-expanded'), 'true')
     await click(container.querySelector(`button[aria-label="Open ${book.tests[29].title}"]`))
     assert.equal(container.querySelectorAll('button[aria-expanded="true"]').length, 1)
@@ -156,7 +158,7 @@ export async function run() {
     await click(button('I know it'))
     await wait(180)
     await click(container.querySelector(`a[href='/vocabulary/ielts/${book.id}/${book.tests[29].id}/${selected.id}']`))
-    await click([...container.querySelectorAll('a')].find((link) => link.getAttribute('href') === `/vocabulary/ielts?skill=${book.skill}&test=30&part=1`))
+    await click([...container.querySelectorAll('a')].find((link) => link.getAttribute('href') === `/vocabulary/ielts?skill=${book.skill}&test=${book.tests[29].id.split('_').pop()}&part=1`))
     assert.ok(container.textContent!.includes(book.tests[29].title), 'Activity back navigation restores the selected test')
     await render(ieltsRoutes, `/vocabulary/my-words/${book.skill}`)
     assert.ok(container.textContent!.includes(selected.entries[0].term))
@@ -164,13 +166,15 @@ export async function run() {
   // Switch skills using the visible controls, clearing the selected test.
   await render(ieltsRoutes, '/vocabulary/ielts?skill=reading&test=30&part=3')
   await click(container.querySelector('button[aria-label="Writing"]'))
-  assert.equal(container.querySelectorAll('button[aria-label^="Open Writing Full Test "]').length, 30)
+  assert.equal(container.querySelectorAll('button[aria-label^="Open Writing Full Test "]').length, vocabularyCollections.ielts.find(book => book.skill === "writing")!.tests.length)
   assert.equal(container.querySelectorAll('button[aria-label^="Pronounce "]').length, 0)
   await render(ieltsRoutes, '/vocabulary/ielts/reading_full_track/reading_full_test_1/reading_full_test_1_passage_1')
-  assert.match(container.textContent!, /Reading Full Test 13/)
+  const readingTitle = (id: number) => vocabularyCollections.ielts.find(book => book.skill === 'reading')!
+    .tests.find(test => test.id === `reading_full_test_${id}`)!.title
+  assert.equal(container.querySelector('.vocab-practice-heading h1')?.textContent, readingTitle(13) + ' · Part 1')
   assert.equal(container.querySelectorAll('.vocab-inline-library article').length, 0)
   await render(ieltsRoutes, '/vocabulary/ielts/reading_days_track/reading_day_26/reading_day_26_passage_2')
-  assert.match(container.textContent!, /Reading Full Test 10 · Part 3/)
+  assert.equal(container.querySelector('.vocab-practice-heading h1')?.textContent, readingTitle(10) + ' · Part 3')
   window.localStorage.clear()
 
   const origin = {
@@ -194,10 +198,10 @@ export async function run() {
   )
   for (const fromArena of [true, false]) {
     const entry = fromArena ? { pathname: '/vocabulary/sat', state: { from: '/sat' } } : '/vocabulary'
-    const backLabel = fromArena ? 'Back to SAT Arena' : 'Back to Vocabulary'
+    const backLabel = fromArena ? 'Back to SAT Arena' : 'Back to Vocabulary Arena'
     await render(navigationRoutes, entry)
     if (!fromArena) {
-      await click([...container.querySelectorAll('button')].find((element) => element.querySelector('h2')?.textContent?.trim() === 'SAT Vocabulary'))
+      await click([...container.querySelectorAll('a')].find((element) => element.querySelector('h2')?.textContent?.trim() === 'SAT Vocabulary'))
     }
     assert.ok(button(backLabel))
     await click(button(backLabel))
@@ -206,17 +210,18 @@ export async function run() {
     for (const mode of ['flashcards', 'matching', 'quiz', 'typing']) {
       await render(navigationRoutes, entry)
       if (!fromArena) {
-        await click([...container.querySelectorAll('button')].find((element) => element.querySelector('h2')?.textContent?.trim() === 'SAT Vocabulary'))
+        await click([...container.querySelectorAll('a')].find((element) => element.querySelector('h2')?.textContent?.trim() === 'SAT Vocabulary'))
       }
       await click(button('Start Module 1'))
       await click(container.querySelector(`a[href='${origin.path}']`))
       await click(container.querySelector(`a[href='${origin.path}/${mode}']`))
       if (mode === 'typing') {
-        await click(container.querySelector("a[href='/vocabulary/sat']"))
+        await click([...container.querySelectorAll('a')].find(a => a.getAttribute('href') === '/vocabulary/sat?mock=sat_full_mock_1&module=sat_full_mock_1_rw1'))
       } else {
         await click(container.querySelector(`a[href='${origin.path}']`))
-        await click(container.querySelector("a[href='/vocabulary/sat']"))
+        await click([...container.querySelectorAll('a')].find(a => a.getAttribute('href') === '/vocabulary/sat?mock=sat_full_mock_1&module=sat_full_mock_1_rw1'))
       }
+      assert.ok(container.querySelector(".iv-switch button[aria-pressed=true]"), "Return restores the selected SAT module")
       await click(button(backLabel))
       assert.match(container.textContent!, fromArena ? /SAT Arena destination/ : /Vocabulary Arena/)
     }
@@ -238,12 +243,44 @@ export async function run() {
   assert.ok(button('Saved to My Words').disabled)
   await render(<Routes><Route path="*" element={<MyWordsVocabulary />} /></Routes>)
   assert.match(container.textContent!, /SAT/)
+  for (const key of ['sat','reading','listening','writing','speaking','article']) {
+    assert.ok(container.querySelector(`a[href="/vocabulary/my-words/${key}"]`))
+  }
   await render(
     <Routes><Route path="/vocabulary/my-words/:wordsContext" element={<MyWordsVocabulary />} /></Routes>,
     '/vocabulary/my-words/sat',
   )
   assert.match(container.textContent!, /From: SAT Full Mock 1 · English Module 1/)
   assert.ok(container.querySelector(`a[href='${origin.path}']`))
+
+  for (const mode of ['flashcards', 'matching', 'quiz', 'typing']) {
+    assert.ok(container.querySelector(`a[href="/vocabulary/my-words/sat/${mode}"]`))
+  }
+  async function fillWordField(selector: string, value: string) {
+    const input = container.querySelector<HTMLInputElement>(selector)!
+    await act(async () => {
+      Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, 'value')!.set!.call(input, value)
+      input.dispatchEvent(new window.Event('input', { bubbles: true }))
+    })
+  }
+  for (const definition of ['A financial institution', 'The side of a river']) {
+    await fillWordField('.mw-form input', 'bank')
+    await fillWordField('.mw-form input[aria-label="Definition"]', definition)
+    await click(button('Add to set'))
+  }
+  assert.equal(getSavedWords('sat', 'manual').length, 2)
+  await fillWordField('input[type=search]', 'RIVER')
+  assert.equal(container.querySelectorAll('.my-vocabulary-word').length, 1)
+  await click(container.querySelector('.mw-filters button:nth-child(2)'))
+  assert.equal(container.querySelectorAll('.my-vocabulary-word').length, 0)
+  await click(container.querySelector('.mw-filters button:first-child'))
+  await fillWordField('input[type=search]', 'bank')
+  for (let left = 2; left > 0; left--) {
+    await click(button('Remove bank'))
+    assert.equal(getSavedWords('sat','manual').length, left)
+    await click(container.querySelector('.mw-delete'))
+  }
+  assert.equal(getSavedWords('sat').length, 1)
 
   let completions: number[] = []
   await render(
@@ -262,13 +299,13 @@ export async function run() {
   await matchAll()
   assert.deepEqual(completions, [100])
   assert.match(container.textContent!, /All groups matched/)
-  const bank = window.localStorage.getItem('smarttest_vocab_diamond_bank_v1')
+  const bank = accountStorage.getItem('smarttest_vocab_diamond_bank_v1')
   assert.equal(bank, '9', 'Four groups plus the five-diamond completion bonus')
   completions = []
   await render(<MatchingActivity entries={entries} rewardKey="ui-matching" onComplete={(accuracy) => completions.push(accuracy)} />)
   await matchAll()
   assert.deepEqual(completions, [100], 'Replay still asks the server to reconcile XP')
-  assert.equal(window.localStorage.getItem('smarttest_vocab_diamond_bank_v1'), bank)
+  assert.equal(accountStorage.getItem('smarttest_vocab_diamond_bank_v1'), bank)
 
   completions = []
   await render(<FlashcardsActivity entries={entries} masteryKey="ui-flashcards" onComplete={(accuracy) => completions.push(accuracy)} />)

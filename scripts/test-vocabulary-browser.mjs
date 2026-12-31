@@ -16,6 +16,7 @@ async function main() {
   const directory = await mkdtemp(join(tmpdir(), 'profai-vocabulary-browser-'))
   const source = `
     import React from 'react';
+    import './src/i18n';
     import { createRoot } from 'react-dom/client';
     import { MemoryRouter, Routes, Route } from 'react-router-dom';
     import VocabularyActivity from './src/pages/VocabularyActivity';
@@ -54,13 +55,13 @@ async function main() {
     window.stressText = 'A longer source extract with every word retained and readable on a small screen. '.repeat(80);
     window.showStress = () => root.render(<TextDetailsButton text={window.stressText} label="Read stress text" />);
   `
-  const bundle = await build({ stdin: { contents: source + extraFixture, loader: 'tsx', resolveDir: process.cwd() }, bundle: true, write: false, outfile: 'tmp/vocabulary-fixture.js', format: 'iife', tsconfig: 'tsconfig.json', define: { 'import.meta.env': '{}', 'process.env.NODE_ENV': '"production"' }, loader: { '.jpg': 'dataurl', '.png': 'dataurl' } })
+  const bundle = await build({ stdin: { contents: source + extraFixture, loader: 'tsx', resolveDir: process.cwd() }, bundle: true, write: false, outfile: 'tmp/vocabulary-fixture.js', format: 'iife', tsconfig: 'tsconfig.json', define: { 'import.meta.env': '{}', 'process.env.NODE_ENV': '"production"' }, loader: { '.woff2': 'dataurl', '.webp': 'dataurl', '.jpg': 'dataurl', '.png': 'dataurl' } })
   const styles = await Promise.all(['src/index.css'].map((file) => readFile(file, 'utf8')))
   const css = (await postcss([tailwindcss()]).process(styles[0], { from: 'src/index.css' })).css + '\n' + bundle.outputFiles.filter(f=>f.path.endsWith('.css')).map(f=>f.text).join('\n')
   const server = createServer((req, res) => {
     if (req.url === '/') {
       res.setHeader('Content-Type', 'text/html')
-      res.end(`<meta name="viewport" content="width=device-width,initial-scale=1"><style>${css}</style><div id="root"></div><script src="/fixture.js"></script>`)
+      res.end(`<meta name="viewport" content="width=device-width,initial-scale=1"><style>${css}</style><div id="root"></div><script>localStorage.setItem("profai-language","en");localStorage.setItem("profai-language-source","user")</script><script src="/fixture.js"></script>`)
     } else if (req.url === '/fixture.js') { res.setHeader('Content-Type', 'text/javascript'); res.end(bundle.outputFiles[0].text) }
     else { res.writeHead(404); res.end() }
   })
@@ -190,8 +191,8 @@ async function main() {
           assert.equal(library.count, library.expected, 'Every word is present in the inline list')
           assert.equal(library.expanded, 'true')
           assert.equal(library.modal, false, 'Vocabulary expands inside the page')
-          assert.ok(library.heights.every(cardHeight => cardHeight === 360), 'Cards use the same height as the IELTS/SAT catalog')
-          assert.equal(library.accent, mode === 'sat-picker' ? 'blue' : 'red')
+          assert.ok(library.heights.every(cardHeight => mode === 'picker' ? cardHeight >= 360 : cardHeight === 360), 'IELTS cards grow for longer content while other cards retain catalog size')
+          assert.equal(library.accent, mode === 'article-picker' ? 'red' : 'blue')
           assert.ok(Math.abs(library.pickerHeight - pickerHeight) <= 1, `${width} ${mode}: unfolding preserves activity card sizes ${JSON.stringify(library)}`)
           assert.ok(library.horizontal && library.scrollable && library.reachable && library.scrollTop > 0, `${width} ${mode}: words scroll down without horizontal overflow ${JSON.stringify(library)}`)
           await evaluate(`document.querySelector('.vocab-inline-library').scrollIntoView({block:'start',behavior:'instant'})`)

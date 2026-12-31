@@ -1,0 +1,130 @@
+.iv-page .iv-sat .iv-cover {
+  background-position: -39.25em -16.4em;
+  font-size: 0.423em;
+}
+.iv-page .iv-articles .iv-cover {
+  background-position: -1.8em -33.15em;
+}
+.iv-page .iv-sat .iv-panel .iv-test {
+  padding-block: 0.74em;
+}
+.iv-page .iv-sat .iv-part em {
+  display: inline-block;
+  font-style: normal;
+  color: #143a8c;
+  border: 1px solid #adc7ff;
+  padding: 0.3em 0.64em;
+  border-radius: 2em;
+  margin: 0.18em 0.48em 0.1em 0;
+  background: white;
+}
+.iv-page .iv-sat .iv-part em[data-match='true'] {
+  color: white;
+  background: #064aff;
+}
+@container (max-width: 720px) {
+  .iv-page .iv-sat .iv-cover {
+    font-size: 4.45px;
+  }
+  .iv-page .iv-sat .iv-test span {
+    max-width: 9em;
+    text-align: right;
+  }
+  .iv-page .iv-sat .iv-switch button {
+    flex: 1;
+    font-size: 14px;
+    padding-inline: 0.45em;
+  }
+}
+.iv-articles-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+  gap: 0.8em;
+}
+.iv-articles-grid .iv-article {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid #92b3fa;
+  border-radius: 1em;
+  overflow: hidden;
+  box-shadow: 0 4px 9px #1235770d;
+}
+.iv-articles-grid .iv-article:hover {
+  border-color: #004aff;
+  box-shadow: 0 6px 16px #064aff1c;
+}
+.iv-articles-grid .iv-article small {
+  font-size: 0.68em;
+  color: #1642be;
+  margin: 1em 1.3em 0;
+}
+.iv-articles-grid .iv-article h3 {
+  font:
+    900 1.08em/1.15 CrystalInter,
+    sans-serif;
+  margin: 0.38em 0.8em 1em;
+}
+.iv-articles-grid .iv-article .iv-foot {
+  padding: 0 1em 1em;
+}
+.iv-page .iv-sat .iv-hero + .iv-tools {
+  margin-top: 0.7em;
+}
+.iv-articles .iv-article i {
+  display: block;
+  align-self: center;
+  font-size: 9px;
+  width: 13em;
+  height: 13em;
+  margin-top: 1em;
+  background: url(../pages/reading-topics.webp) 0 0/200% 200% no-repeat;
+}
+.iv-articles i[data-topic='Psychology'] {
+  background-position: 100% 0;
+}
+.iv-articles i[data-topic='Productivity'] {
+  background-position: 0 100%;
+}
+.iv-articles i[data-topic='Career'] {
+  background-position: 100% 100%;
+}
+.iv-articles
+  i:is([data-topic='Mindset'], [data-topic='Science'], [data-topic='Learning'], [data-topic='Society']) {
+  width: 17em;
+  height: 13.4em;
+  background-image: url(../pages/reading-library.webp);
+  background-size: 76.8em 51.2em;
+}
+.iv-articles i[data-topic='Mindset'] {
+  width: 16.42em;
+  background-position: -1.9em -21.8em;
+}
+.iv-articles i[data-topic='Science'] {
+  width: 16.8em;
+  background-position: -39.13em -21.8em;
+}
+.iv-articles i[data-topic='Society'] {
+  background-position: -1.8em -36.38em;
+}
+.iv-articles i[data-topic='Learning'] {
+  background-position: -39.1em -36.38em;
+  width: 18.1em;
+}
+.iv-articles .learning-pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1em;
+  font-size: 0.85em;
+  margin-top: 1.2em;
+}
+.iv-articles .learning-pagination button {
+  display: flex;
+  align-items: center;
+  gap: 0.25em;
+  color: #043bdf;
+  min-height: 44px;
+}
+.iv-articles .learning-pagination button:disabled {
+  opacity: 0.45;
+}

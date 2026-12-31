@@ -1,3 +1,4 @@
+import { useStudyActivity } from '@/features/planner/activity'
 import { translateInterface, useCopy } from '@/i18n/interface'
 import { textOffsets, clipTextRange } from '@/utils/textRanges'
 import { BrandLogo } from '@/components/brand/BrandLogo'
@@ -171,6 +172,7 @@ function renderRichText(
 export default function ArticleReader() {
   const { c: uiCopy } = useCopy()
   const { slug } = useParams<{ slug: string }>()
+  useStudyActivity(slug?'article:'+slug:'')
   const article = slug ? getArticleBySlug(slug) : undefined
 
   const [prefs, setPrefs] = useState(getReaderPrefs)

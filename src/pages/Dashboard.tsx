@@ -1,3 +1,4 @@
+import DailyPlan from '@/features/planner/DailyPlan'
 import { fetchAccount } from '@/lib/profileApi'
 import { resolveScoreGoals } from '@/utils/scoreGoals'
 import CrystalHeader from '@/components/dashboard/crystal/CrystalHeader'
@@ -187,6 +188,7 @@ export default function Dashboard() {
   return (
     <div className="ivyCrystal">
       <CrystalHeader name={firstName} />
+      <DailyPlan/>
       <div className="ic-title">
         <h1>{t('Study overview', 'O‘qish statistikasi', 'Обзор занятий')}</h1>
         <button className="ic-black" onClick={() => navigate('/practice')}>

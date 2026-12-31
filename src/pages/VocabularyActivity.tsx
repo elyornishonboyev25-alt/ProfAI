@@ -1,3 +1,4 @@
+import { useStudyActivity,studyEvent } from '@/features/planner/activity'
 import { useCopy } from '@/i18n/interface'
 import UiText from '@/components/common/UiText'
 import { useLayoutEffect, useMemo, useRef, useState } from 'react'
@@ -155,6 +156,7 @@ function findSelection(params: Record<string, string | undefined>): Selection | 
 export default function VocabularyActivity() {
   const { c: uiCopy } = useCopy()
   const params = useParams()
+  useStudyActivity(params.articleSlug?'article:'+params.articleSlug:'')
   const location = useLocation()
   const [searchParams] = useSearchParams()
   const returnTo = params.bookId ? getIeltsVocabularyReturnTo(searchParams.get('returnTo')) : null
@@ -210,6 +212,8 @@ export default function VocabularyActivity() {
   const chipClass = isBlue ? 'premium-top-chip-blue' : 'premium-top-chip'
   const awardVocabulary = (mode: ActivityMode, accuracy: number) => {
     if (useAuthStore.getState().user?.id !== user?.id) return
+    if (params.articleSlug) void studyEvent('article:' + params.articleSlug, 'words')
+    if (params.packId && mode === 'quiz') void studyEvent('sat-words:' + params.sectionId, 'words')
     if (accuracy < 80) {
       setXpStatus({ key: rewardKey, message: 'Reach at least 80% to earn XP. Try again!' })
       return

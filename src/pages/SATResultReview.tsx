@@ -1,3 +1,4 @@
+import { useStudyActivity } from '@/features/planner/activity'
 import { useEffect, useState } from 'react'
 import { Navigate, useLocation, useNavigate, useParams } from 'react-router-dom'
 import { testReturnLabel, testReturnPath } from '@/utils/testNavigation'
@@ -22,6 +23,8 @@ export default function SATResultReview() {
   const entry = loadSATAttemptHistory().find((saved) => saved.id === attemptId)
   const test = entry && getSATReviewTests().find((saved) => saved.id === entry.attempt.testId)
 
+  const section = test && test.modules.every(m=>m.section===test.modules[0].section) ? test.modules[0].section : null
+  useStudyActivity(test?(section?`review:test:sat:${test.mockId}:${section}`:`review:mock:sat:${test.mockId}`):'',!!entry)
   useEffect(() => { window.scrollTo(0, 0) }, [attemptId])
   useEffect(() => {
     if (!diagnostic || !user || !entry || !test) return

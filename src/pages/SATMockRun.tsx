@@ -1,3 +1,4 @@
+import { studyEvent } from '@/features/planner/activity'
 import { useCopy } from '@/i18n/interface'
 import { hasSATCountdown } from '@/features/sat/configuration'
 import { isSATLeaderboardEligible } from '@/features/sat/leaderboardEligibility'
@@ -239,6 +240,11 @@ function SATMockRunContent() {
       timerPausedAt: undefined,
     }
     saveSATAttempt(completed, owner)
+    const performance = scoreSATModules(modules, completed.answers)
+    void studyEvent(section ? `test:sat:${mockId}:${section}` : `mock:sat:${mockId}`, 'test', {
+      attempt:completed.attemptId,
+      weak:section?undefined:performance.mathRaw/44<performance.readingWritingRaw/54?'math':'reading-writing'
+    })
     reportCompletedExam(section ? `test:sat:${mockId}:${section}` : `mock:sat:${mockId}`, section ? `SAT ${section}` : 'SAT Full Mock')
     persistUpdate(() => completed)
     setModuleComplete(false)

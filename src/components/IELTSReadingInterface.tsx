@@ -1,3 +1,4 @@
+import { useStudyActivity,studyEvent } from '@/features/planner/activity'
 import { useCheckpointState } from '@/hooks/useCheckpointState'
 import { presentCambridgeListeningTest } from '@/data/cambridgeListeningPresentation'
 import { presentCambridgeReadingSection } from '@/data/cambridgeReadingPresentation'
@@ -243,6 +244,7 @@ export default function IELTSReadingInterface({
   const { c: uiCopy } = useCopy()
   const test = useMemo(() => presentCambridgeListeningTest(sourceTest), [sourceTest])
   const isReviewMode = Boolean(reviewPayload?.result)
+  useStudyActivity('review:'+test.id,isReviewMode)
   const isListening = test.module === 'Listening'
   const startRequestRef = useRef(false)
   const awardBadge = useBadgeStore((s) => s.awardIfEligible)
@@ -1694,6 +1696,13 @@ export default function IELTSReadingInterface({
         : undefined
 
     launchPresetAppliedRef.current = true
+    const study = new URLSearchParams(window.location.search).get('study')
+    if(!isListening && !fullMockId && desiredMode==='practice' && study && /^(1|2|3|12)$/.test(study)){
+      const minutes=study==='12'?45:study==='1'&&desiredDuration===20?20:-1
+      void handleStartTest({mode:'practice',selectedParts:Array.from(study,part=>Number(part)-1),customTime:minutes})
+        .then(started=>{if(!started)launchPresetAppliedRef.current=false})
+      return
+    }
     if (!fullMockId && (desiredPart || launchPreset?.setupOnly)) {
       // Catalog presets only preselect the setup. The learner chooses a mode first.
       setTestMode(desiredMode)
@@ -1743,6 +1752,11 @@ export default function IELTSReadingInterface({
       eligibilityNoticeAcknowledged,
       leaderboardMinimumSeconds: minimumLeaderboardTimeSec,
     }
+    if(!fullMockId && !isReviewMode)void studyEvent(test.id,'test',{
+      correct:correctCount,total:totalQuestions,
+      parts:activeSections.map(section=>test.sections.findIndex(s=>s.id===section.id)+1),
+      minutes:testMode==='simulation'?examDurationMinutes:customTime
+    })
     onComplete(result)
     // Full simulation (not partial-part practice) → award an IELTS Reading/Listening
     // band badge with celebration. Practice mode never awards a badge.

@@ -1,3 +1,5 @@
+import prompts from '../../backend/src/data/conversationPrompts.json'
+import { useStudyActivity,studyEvent } from '@/features/planner/activity'
 import { createPortal } from 'react-dom'
 import UiText from '@/components/common/UiText'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
@@ -234,6 +236,7 @@ const SHORTCUTS: { keys: string; action: string }[] = [
 export default function Podcast() {
   const [studySearchParams] = useSearchParams()
   const plannedPodcast = studySearchParams.get('video')
+  const [track,setTrack]=useState(studySearchParams.get('track')||'all')
   const navigate = useNavigate()
   const { minimalMotion } = useMotionPreferences()
   const { c } = useCopy()
@@ -286,6 +289,11 @@ export default function Podcast() {
   const [started, setStarted] = useState(false)
   const [ended, setEnded] = useState(false)
   const [playing, setPlaying] = useState(false)
+  useStudyActivity('pod:'+episode.youtubeId,playing,()=>playerRef.current?.getCurrentTime())
+  const exercise=(prompts as Record<string,string[]>)[episode.youtubeId]
+  const noteKey='ivygoo:episode-notes:'+episode.youtubeId
+  const [note,setNote]=useState('')
+  useEffect(()=>{setNote(accountStorage.getItem(noteKey)||'')},[noteKey])
   const [duration, setDuration] = useState(0)
   const [currentTime, setCurrentTime] = useState(episode.startSeconds)
   const [buffered, setBuffered] = useState(0)
@@ -365,7 +373,7 @@ export default function Podcast() {
   }, [])
   useEffect(() => {
     const item = plannedPodcast ? PODCAST_EPISODES.find(item => item.youtubeId === plannedPodcast) : PODCAST_EPISODES[0]
-    if (item) void openEpisode(item)
+    if (item) {if(plannedPodcast)setExpanded(true);void openEpisode(item)}
   }, [plannedPodcast, openEpisode])
 
   useEffect(() => {
@@ -487,6 +495,7 @@ export default function Podcast() {
               setCurrentTime(progressRef.current.position)
               persistProgress()
             } else if (state === YTState.ENDED) {
+              void studyEvent('pod:'+episode.youtubeId,'ended',{position:event.target.getCurrentTime()})
               setPlaying(false)
               progressRef.current.position = event.target.getCurrentTime()
               setCurrentTime(progressRef.current.position)
@@ -885,12 +894,13 @@ export default function Podcast() {
 
 
   const visibleEpisodes = useMemo(() => {
-    const matches = filterMedia(episodes, item => PODCAST_METADATA.get(item.youtubeId)!, libraryQuery, activeLevel, activeCategory)
+    const pool=episodes.filter(item=>track==='long'?item.durationSec>=900&&item.durationSec<=2400:track==='speaking'?Object.prototype.hasOwnProperty.call(prompts,item.youtubeId):track==='listening'?!Object.prototype.hasOwnProperty.call(prompts,item.youtubeId):true)
+    const matches = filterMedia(pool, item => PODCAST_METADATA.get(item.youtubeId)!, libraryQuery, activeLevel, activeCategory)
       .filter(item => matchesMediaDuration(item.durationSec, activeDuration) &&
         (tab === 'Saved' ? saved.includes(item.id) : tab === 'All' || item.level === tab))
-    if (tab !== 'All' || libraryQuery || activeCategory !== 'All' || activeDuration !== 'All' || activeLevel !== 'All') return matches
+    if (track!=='all'||tab !== 'All' || libraryQuery || activeCategory !== 'All' || activeDuration !== 'All' || activeLevel !== 'All') return matches
     return matches.filter(item => item.id !== episode.id)
-  }, [episodes, libraryQuery, activeLevel, activeCategory, activeDuration, saved, tab, episode.id])
+  }, [episodes, track, libraryQuery, activeLevel, activeCategory, activeDuration, saved, tab, episode.id])
   const pageEpisodes = useMemo(() => visibleEpisodes.slice((libraryPage - 1) * LIBRARY_PAGE_SIZE, libraryPage * LIBRARY_PAGE_SIZE), [visibleEpisodes, libraryPage])
   const savedPositions = useMemo(() => new Map(pageEpisodes.map(item => [item.id, loadProgress(item.id).position])), [pageEpisodes, episode.id])
 
@@ -1459,6 +1469,9 @@ export default function Podcast() {
           <p>{episodes.length} {t('episodes to build your listening skills.', 'epizod bilan tinglab tushunishni rivojlantiring.', 'выпусков для развития восприятия речи на слух.')}</p>
           <i className="pod-headset" />
         </header>
+        <div className="study-track" role="group" aria-label="Podcast practice">
+          {['all','listening','speaking','long'].map((v,i)=><button key={v} aria-pressed={track===v} onClick={()=>{setTrack(v);setLibraryPage(1);setTab('All');setLibraryQuery('');setActiveLevel('All');setActiveCategory('All');setActiveDuration('All')}}>{['All episodes','Listening','Speaking · Conversations','15–40 min'][i]}</button>)}
+        </div>
         <div className="pod-tabs">
           <label><Search/><input type="search" aria-label={searchLabel} placeholder={searchLabel} value={libraryQuery} onChange={e => setLibraryQuery(e.target.value)} /></label>
           {Object.entries(tabs).map(([key,label]) => <button key={key} aria-pressed={tab === key} onClick={() => { setTab(key); setActiveLevel('All') }}>
@@ -1553,13 +1566,17 @@ export default function Podcast() {
         </div>
       </div>
       <div className="pod-home">
+            <label className="episode-notes">My notes · {exercise?.[0]||shortTitle(episode)}
+            {exercise&&<span>{exercise[1]} Try using “{exercise[2]}” in your own answer.</span>}
+            <textarea value={note} rows={3} maxLength={12000} onChange={e=>{setNote(e.target.value);accountStorage.setItem(noteKey,e.target.value)}} placeholder="Write down a phrase, then use it in your own answer."/>
+            </label>
         <h2 id="podcast-library">{t('More episodes','Boshqa epizodlar','Другие выпуски')}</h2>
         <div className="pod-rows">
           {pageEpisodes.map(item => (
             <button className="pod-episode-row" key={item.id} aria-pressed={episode.id === item.id}
               onClick={() => item.id === episode.id ? startCurrent() : void openEpisode(item, false, true)}>
               <Cover item={item}/>
-              <span><b className="podcast-episode-title">{shortTitle(item)}</b><small>{formatTime(item.durationSec)}{savedPositions.get(item.id) ? ' · ' + formatTime(savedPositions.get(item.id)!) : ''}</small></span>
+              <span><b className="podcast-episode-title">{(prompts as Record<string,string[]>)[item.youtubeId]?.[0]||shortTitle(item)}</b><small>{formatTime(item.durationSec)}{savedPositions.get(item.id) ? ' · ' + formatTime(savedPositions.get(item.id)!) : ''}</small></span>
               <span className="pod-blue">{episode.id === item.id && playing ? <Pause/> : <Play/>}</span>
             </button>
           ))}
@@ -1574,7 +1591,7 @@ export default function Podcast() {
             </div>
             <LibraryControls query={libraryQuery} onQuery={setLibraryQuery} level={activeLevel} onLevel={value => { setTab('All'); setActiveLevel(value) }} category={activeCategory} onCategory={value => setActiveCategory(value as PodcastCategory)} duration={activeDuration} onDuration={setActiveDuration} categories={CATEGORIES.filter(item => item.label !== 'All').map(item => item.label)} />
             <div className="podcast-filter-actions">
-              <button type="button" onClick={() => { setTab('All'); setLibraryQuery(''); setActiveLevel('All'); setActiveCategory('All'); setActiveDuration('All'); setLibraryPage(1) }}>{c('Reset filters')}</button>
+              <button type="button" onClick={() => { setTrack('all'); setTab('All'); setLibraryQuery(''); setActiveLevel('All'); setActiveCategory('All'); setActiveDuration('All'); setLibraryPage(1) }}>{c('Reset filters')}</button>
               <button type="button" aria-expanded={showSources} onClick={() => setShowSources(value => !value)}>{c('Podcast sources')}</button>
             </div>
             {showSources && <div className="podcast-sources">{Array.from(new Map(PODCAST_CATALOG.map(item => [item.source, item.channelUrl])).entries()).map(([source, url]) => <a key={source} href={url} target="_blank" rel="noopener noreferrer">{source} ↗</a>)}</div>}

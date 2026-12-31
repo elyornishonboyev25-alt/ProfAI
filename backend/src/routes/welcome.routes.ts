@@ -4,7 +4,16 @@ import { prisma } from '../lib/prisma.js'
 import { requireAuth } from '../middleware/auth.js'
 import { requireOwner } from '../middleware/owner.js'
 import { asyncHandler } from '../utils/asyncHandler.js'
-import { lockBilling } from '../services/billing.service.js'
+import {
+  planInput,
+  eventInput,
+  createPlan,
+  snapshot,
+  record,
+  rollDay,
+  type Plan,
+} from '../services/studyPlan.js'
+import { lockBilling, accountOverview } from '../services/billing.service.js'
 
 const router = Router()
 const goalSchema = z
@@ -12,11 +21,19 @@ const goalSchema = z
     exam: z.enum(['IELTS', 'SAT', 'BOTH']),
     ielts: z.number().min(4).max(9).multipleOf(0.5).nullable(),
     sat: z.number().int().min(400).max(1600).multipleOf(10).nullable(),
+    plan: planInput.optional(),
     timeframe: z.enum(['MONTH', 'QUARTER', 'HALF_YEAR', 'UNDECIDED']),
   })
   .refine(
+    (v) =>
+      !v.plan ||
+      (['IELTS', 'SAT', 'BOTH'][v.plan.exam] === v.exam &&
+        (v.exam === 'SAT' || v.plan.band === v.ielts) &&
+        (v.exam === 'IELTS' || v.plan.score === v.sat)),
+  )
+  .refine(
     (v) => (v.exam === 'SAT' || v.ielts !== null) && (v.exam === 'IELTS' || v.sat !== null),
-    'Choose a target for each exam.'
+    'Choose a target for each exam.',
   )
 
 router.use(requireAuth)
@@ -35,7 +52,7 @@ router.get(
       targetExam: profile?.targetExam ?? null,
       serverNow: new Date().toISOString(),
     })
-  })
+  }),
 )
 
 router.post(
@@ -50,12 +67,71 @@ router.post(
       targetExam: goal.exam,
       ...(goal.exam !== 'SAT' && { targetIeltsScore: goal.ielts }),
       ...(goal.exam !== 'IELTS' && { targetSatScore: goal.sat }),
-      examDate: months ? date.toISOString().slice(0, 10) : null,
+      examDate: goal.plan
+        ? goal.plan.dates.filter(Boolean).sort()[0]!
+        : months
+          ? date.toISOString().slice(0, 10)
+          : null,
       onboardingCompletedAt: new Date(),
     }
-    await prisma.userProfile.upsert({ where: { userId }, create: { userId, ...data }, update: data })
+    await prisma.$transaction(async (tx) => {
+      await lockBilling(tx, userId)
+      await tx.userProfile.upsert({ where: { userId }, create: { userId, ...data }, update: data })
+      if (goal.plan) {
+        const old = await tx.welcomeExperience.findUnique({ where: { userId } })
+        const studyPlan = createPlan(goal.plan, old?.studyPlan as Plan | null)
+        await tx.welcomeExperience.upsert({
+          where: { userId },
+          create: { userId, studyPlan },
+          update: { studyPlan },
+        })
+      }
+    })
     res.json({ saved: true })
-  })
+  }),
+)
+
+router.get(
+  '/plan',
+  asyncHandler(async (req, res) => {
+    const userId = req.user!.id
+    const offset = z.coerce
+      .number()
+      .int()
+      .min(0)
+      .max(3650000)
+      .parse(req.query.day ?? 0)
+    res.setHeader('Cache-Control', 'no-store')
+    const data = await prisma.$transaction(async (tx) => {
+      await lockBilling(tx, userId)
+      const row = await tx.welcomeExperience.findUnique({ where: { userId } })
+      const p = row?.studyPlan as Plan | null
+      const paid = (await accountOverview(userId, tx)).access.active
+      if (!p) return { paid, g: null }
+      if (rollDay(p)) await tx.welcomeExperience.update({ where: { userId }, data: { studyPlan: p } })
+      const view = snapshot(p, offset)
+      return paid ? { ...view, paid } : { paid, g: view.g, tasks: [] }
+    })
+    res.json(data)
+  }),
+)
+router.post(
+  '/activity',
+  asyncHandler(async (req, res) => {
+    const userId = req.user!.id,
+      event = eventInput.parse(req.body)
+    const status = await prisma.$transaction(async (tx) => {
+      await lockBilling(tx, userId)
+      const row = await tx.welcomeExperience.findUnique({ where: { userId } })
+      const p = row?.studyPlan as Plan | null
+      if (!p || !(await accountOverview(userId, tx)).access.active) return { tracked: false }
+      rollDay(p)
+      const tracked = record(p, event)
+      if (tracked) await tx.welcomeExperience.update({ where: { userId }, data: { studyPlan: p } })
+      return { tracked, done: p.items[event.resource]?.done === true }
+    })
+    res.json(status)
+  }),
 )
 
 router.post(
@@ -74,7 +150,7 @@ router.post(
       })
     })
     res.json({ bonusClaimedAt: state.bonusClaimedAt, percent: 50, serverNow: new Date().toISOString() })
-  })
+  }),
 )
 
 const completedSchema = z.object({
@@ -104,7 +180,7 @@ router.post(
       return true
     })
     res.json({ show })
-  })
+  }),
 )
 
 router.post(
@@ -118,7 +194,7 @@ router.post(
       data: { rating: data.rating, comment: data.comment || null, ratedAt: new Date() },
     })
     res.json({ saved: saved.count === 1 })
-  })
+  }),
 )
 
 router.get(
@@ -156,7 +232,7 @@ router.get(
       page,
       distribution: distribution.map((row) => ({ rating: row.rating, count: row._count._all })),
     })
-  })
+  }),
 )
 
 export default router

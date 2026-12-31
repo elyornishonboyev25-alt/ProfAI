@@ -1,3 +1,4 @@
+import { useStudyActivity } from '@/features/planner/activity'
 import { createPortal } from 'react-dom'
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { ArrowLeft, ArrowRight, Check, ChevronDown, ChevronUp, Download, Headphones, Loader2, Mic, Pause, Play, RotateCcw, Share2, Square } from 'lucide-react'
@@ -26,6 +27,7 @@ export default function ShadowingPlayer({ video, onBack }: Props) {
   const [ready, setReady] = useState({ video: false, audio: false })
   const [errors, setErrors] = useState({ video: false, audio: false })
   const [playing, setPlaying] = useState(false)
+  useStudyActivity('shadow:'+video.youtubeId,playing)
   const [activeAudio, setActiveAudio] = useState<number | null>(null)
   const [position, setPosition] = useState(0)
   const [showFullTranscript, setShowFullTranscript] = useState(false)

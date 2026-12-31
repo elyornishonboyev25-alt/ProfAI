@@ -4,36 +4,46 @@ export type AuthCodePurpose = 'REGISTER' | 'RESET_PASSWORD' | 'SIGN_IN' | 'CLASS
 
 function emailCopy(purpose: AuthCodePurpose, code: string) {
   const isRegistration = purpose === 'REGISTER'
-  const title = purpose === 'CLASSROOM' ? 'Confirm your IvyGoo classroom email' : purpose === 'SIGN_IN' ? 'Sign in to Ivygoo' : isRegistration ? 'Confirm your Ivygoo account' : 'Reset your Ivygoo password'
+  const title = purpose === 'CLASSROOM' ? 'Confirm your IvyGoo classroom email' : purpose === 'SIGN_IN' ? 'Sign in to IvyGoo' : isRegistration ? 'Confirm your IvyGoo account' : 'Reset your IvyGoo password'
   const lead = purpose === 'CLASSROOM' ? 'Enter this code only in the official @IvyGoo_bot to confirm your own email for Classes or Premium. Joining a class lets its teacher see your learning results.' : purpose === 'SIGN_IN'
-    ? 'Use this verification code to sign in or create your Ivygoo account.'
+    ? 'Use this verification code to sign in or create your IvyGoo account.'
     : isRegistration
-    ? 'Use this verification code to finish creating your Ivygoo account.'
-    : 'Use this verification code to choose a new Ivygoo password.'
+    ? 'Use this verification code to finish creating your IvyGoo account.'
+    : 'Use this verification code to choose a new IvyGoo password.'
 
   return {
-    subject: `${code} is your Ivygoo verification code`,
+    subject: `${code} is your IvyGoo verification code`,
     text: `${title}\n\n${lead}\n\nVerification code: ${code}\n\nThis code expires in 10 minutes. If you did not request it, you can ignore this email.`,
     html: `<!doctype html>
-      <html lang="en">
-        <body style="margin:0;background:#edf0f5;font-family:Inter,Arial,sans-serif;color:#0f172a">
-          <div style="max-width:560px;margin:0 auto;padding:36px 18px">
-            <div style="overflow:hidden;border:1px solid #e0e5ed;border-radius:28px;background:#ffffff;box-shadow:0 22px 60px rgba(47,57,76,.10)">
-              <div style="height:5px;background:linear-gradient(90deg,#dfe4ed,#bb2c44,#9c2038)"></div>
-              <div style="padding:34px">
-                <div style="display:inline-block;border-radius:12px;background:#f8edf0;padding:8px 12px;font-size:12px;font-weight:800;letter-spacing:.12em;color:#a7213a">IVYGOO SECURITY</div>
-                <h1 style="margin:22px 0 8px;font-size:28px;line-height:1.15">${title}</h1>
-                <p style="margin:0;color:#64748b;font-size:15px;line-height:1.7">${lead}</p>
-                <div style="margin:26px 0;border:1px solid #d5dce6;border-radius:20px;background:#f4f6fa;padding:22px;text-align:center">
-                  <div style="font-size:12px;font-weight:800;letter-spacing:.16em;color:#64748b">VERIFICATION CODE</div>
-                  <div style="margin-top:10px;font-size:38px;font-weight:900;letter-spacing:.22em;color:#a7213a">${code}</div>
-                </div>
-                <p style="margin:0;color:#64748b;font-size:13px;line-height:1.6">This code expires in 10 minutes and can be used only once. Never share it with anyone.</p>
-              </div>
-            </div>
-          </div>
-        </body>
-      </html>`,
+<html lang="en"><head>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>${title}</title>
+  <style>
+    @media (prefers-color-scheme:dark){
+      body,.canvas{background:#0b1323!important}
+      .card{background:#14213a!important;border-color:#334669!important}
+      .brand,h1{color:#f6f9ff!important}
+      .codebox{background:#20365c!important}
+      .copy,.fine{color:#c3d3eb!important}
+      .key{color:#c1daff!important}
+    }
+  </style>
+</head><body style="margin:0;background:#f1f5fc;color:#112346;font-family:Arial,sans-serif">
+  <div style="display:none;max-height:0;overflow:hidden">Use this code within 10 minutes. Keep it private.</div>
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" class="canvas"><tr><td align="center" style="padding:32px 12px">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" class="card" style="max-width:504px;border:1px solid #dce6f4;background:#fff;border-radius:24px">
+  <tr><td style="padding:30px 24px;text-align:left">
+    <div class="brand" style="font-size:25px;font-weight:800;letter-spacing:-1px;color:#112346">Ivy<span class="key" style="color:#164fd8">Goo</span></div>
+    <h1 style="font-size:25px;line-height:1.22;letter-spacing:-.7px;margin:30px 0 12px">${title}</h1>
+    <p class="copy" style="margin:0;font-size:16px;line-height:1.55;color:#4a607e">${lead}</p>
+    <div class="codebox" style="background:#edf4ff;border-radius:16px;margin:24px 0;padding:22px 4px;text-align:center">
+      <div class="key" style="font:700 34px/1.25 'Courier New',monospace;letter-spacing:5px;color:#133fa4;white-space:nowrap">${code}</div>
+      <div class="copy" style="margin-top:8px;font-size:14px;color:#405d82">Valid for 10 minutes</div>
+    </div>
+    <p class="fine" style="color:#506582;font-size:14px;line-height:1.55;margin:0">Use this code once. Never share it with anyone. If you didn’t request it, you can ignore this email.</p>
+  </td></tr></table></td></tr></table>
+</body></html>`,
   }
 }
 

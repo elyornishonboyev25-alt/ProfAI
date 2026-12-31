@@ -1,4 +1,4 @@
-import { useAuthStore } from '@/store/authStore'
+import { isSessionPersisted, useAuthStore } from '@/store/authStore'
 import { captureAnalyticsEvent } from '@/lib/analytics'
 import { claimStoredGuestDiagnostic, peekGuestDiagnosticDestination, takeGuestDiagnosticDestination } from '@/lib/guestDiagnostic'
 import type { EmailAuthSession } from '@/components/auth/EmailCodeForm'
@@ -11,12 +11,19 @@ export async function finishAccountAccess(payload: EmailAuthSession, redirectPat
     try { await saveGoals() }
     catch {
       // The welcome screen retries the account-bound draft and exposes any save error.
-      window.location.replace('/welcome')
+      redirectAfterLogin('/welcome')
       return
     }
   }
   captureAnalyticsEvent(payload.isNewUser ? 'signup_completed' : 'login_completed', { method })
   if (diagnosticClaimed) captureAnalyticsEvent('diagnostic_claimed', { method })
   const destination = peekGuestDiagnosticDestination() ? takeGuestDiagnosticDestination(redirectPath) : redirectPath
-  window.location.replace(destination)
+  redirectAfterLogin(destination)
+}
+
+// A reload would discard the only copy of the session in storage-restricted browsers.
+function redirectAfterLogin(destination: string) {
+  if (isSessionPersisted()) return window.location.replace(destination)
+  window.history.replaceState({ ...window.history.state, usr: null }, '', destination)
+  window.dispatchEvent(new window.PopStateEvent('popstate', { state: window.history.state }))
 }

@@ -51,5 +51,14 @@ for (let i = 1; i <= 15; i++) {
   const task = c.getWritingTaskById('writing-topic-' + i)
   assert.equal(task.taskType, 'task1')
   assert.ok(task.prompt && fs.existsSync('public' + task.imageUrl))
+  const svg = new JSDOM(fs.readFileSync('public' + task.imageUrl, 'utf8'), { contentType: 'image/svg+xml' })
+  const labels = [...svg.window.document.querySelectorAll('text')]
+  assert.ok(labels.length, task.id)
+  if (i === 13) {
+    const rows = new Set(labels.filter(el => ['Nigeria', 'Chad', 'Congo', 'Somalia'].includes(el.textContent)).map(el => el.getAttribute('y')))
+    assert.equal(rows.size, 4, 'Oil production table must have four separate country rows')
+    for (const y of rows) assert.equal(labels.filter(el => el.getAttribute('y') === y).length, 6)
+  }
+  svg.window.close()
 }
 console.log(tests.length, 'papers checked, 15 standalone tasks')

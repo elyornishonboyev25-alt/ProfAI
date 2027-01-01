@@ -4,19 +4,19 @@
 <rect x="12" y="48" width="442" height="350" fill="white" rx="0" stroke="#222" stroke-width="1.5"/>
 <rect x="122" y="48" width="189" height="46" fill="white" rx="0" stroke="#222" stroke-width="1.5"/>
 <text x="216.5" y="75.76" font-size="14" font-weight="400" text-anchor="middle" transform="rotate(0 216.5 75.76)">Book shelves</text>
-<rect x="12" y="180" width="108" height="91" fill="white" rx="0" stroke="#222" stroke-width="1.5"/>
-<text x="66.0" y="229.92" font-size="13" font-weight="400" text-anchor="middle" transform="rotate(0 66.0 229.92)">Classroom</text>
-<rect x="12" y="271" width="108" height="66" fill="white" rx="0" stroke="#222" stroke-width="1.5"/>
-<text x="66.0" y="308.42" font-size="13" font-weight="400" text-anchor="middle" transform="rotate(0 66.0 308.42)">Meeting room</text>
-<rect x="12" y="337" width="108" height="61" fill="white" rx="0" stroke="#222" stroke-width="1.5"/>
-<text x="66.0" y="364.64" font-size="13" font-weight="400" text-anchor="middle" transform="rotate(0 66.0 364.64)">Borrowing and</text>
-<text x="66.0" y="379.2" font-size="13" font-weight="400" text-anchor="middle" transform="rotate(0 66.0 364.64)">returning desk</text>
-<rect x="337" y="48" width="117" height="128" fill="white" rx="0" stroke="#222" stroke-width="1.5"/>
-<text x="395.5" y="116.42" font-size="13" font-weight="400" text-anchor="middle" transform="rotate(0 395.5 116.42)"></text>
-<text x="396" y="119.0" font-size="12" font-weight="400" text-anchor="middle" transform="rotate(90 396 119)">Desks for computers</text>
-<rect x="337" y="179" width="117" height="219" fill="white" rx="0" stroke="#222" stroke-width="1.5"/>
-<text x="395.5" y="285.42" font-size="14" font-weight="400" text-anchor="middle" transform="rotate(0 395.5 285.42)">Library</text>
-<text x="395.5" y="301.1" font-size="14" font-weight="400" text-anchor="middle" transform="rotate(0 395.5 285.42)">office</text>
+<rect x="12" y="239" width="108" height="53" fill="white" rx="0" stroke="#222" stroke-width="1.5"/>
+<text x="66.0" y="269.58" font-size="12" font-weight="400" text-anchor="middle" transform="rotate(0 66.0 269.58)">Classroom</text>
+<rect x="12" y="292" width="108" height="53" fill="white" rx="0" stroke="#222" stroke-width="1.5"/>
+<text x="66.0" y="322.58" font-size="12" font-weight="400" text-anchor="middle" transform="rotate(0 66.0 322.58)">Meeting room</text>
+<rect x="12" y="345" width="108" height="53" fill="white" rx="0" stroke="#222" stroke-width="1.5"/>
+<text x="66.0" y="368.85999999999996" font-size="12" font-weight="400" text-anchor="middle" transform="rotate(0 66.0 368.85999999999996)">Borrowing and</text>
+<text x="66.0" y="382.29999999999995" font-size="12" font-weight="400" text-anchor="middle" transform="rotate(0 66.0 368.85999999999996)">returning desk</text>
+<rect x="411" y="48" width="43" height="180" fill="white" rx="0" stroke="#222" stroke-width="1.5"/>
+<text x="432.5" y="142.76" font-size="14" font-weight="400" text-anchor="middle" transform="rotate(0 432.5 142.76)"></text>
+<text x="429" y="138.0" font-size="12" font-weight="400" text-anchor="middle" transform="rotate(90 429 138)">Desks for computers</text>
+<rect x="337" y="274" width="117" height="124" fill="white" rx="0" stroke="#222" stroke-width="1.5"/>
+<text x="395.5" y="332.92" font-size="14" font-weight="400" text-anchor="middle" transform="rotate(0 395.5 332.92)">Library</text>
+<text x="395.5" y="348.6" font-size="14" font-weight="400" text-anchor="middle" transform="rotate(0 395.5 332.92)">office</text>
 <rect x="126" y="337" width="182" height="61" fill="white" rx="0" stroke="#222" stroke-width="1.5"/>
 <text x="217.0" y="372.26" font-size="14" font-weight="400" text-anchor="middle" transform="rotate(0 217.0 372.26)">Book shelves</text>
 <rect x="163" y="141" width="40" height="19" fill="white" rx="0" stroke="#222" stroke-width="1.5"/>
@@ -28,31 +28,28 @@
 <rect x="490" y="48" width="442" height="350" fill="white" rx="0" stroke="#222" stroke-width="1.5"/>
 <rect x="600" y="48" width="189" height="46" fill="white" rx="0" stroke="#222" stroke-width="1.5"/>
 <text x="694.5" y="75.76" font-size="14" font-weight="400" text-anchor="middle" transform="rotate(0 694.5 75.76)">Book shelves</text>
-<rect x="490" y="180" width="108" height="91" fill="white" rx="0" stroke="#222" stroke-width="1.5"/>
-<text x="544.0" y="229.92" font-size="13" font-weight="400" text-anchor="middle" transform="rotate(0 544.0 229.92)">Recording studio</text>
-<rect x="490" y="271" width="108" height="66" fill="white" rx="0" stroke="#222" stroke-width="1.5"/>
-<text x="544.0" y="308.42" font-size="13" font-weight="400" text-anchor="middle" transform="rotate(0 544.0 308.42)">Meeting room</text>
-<rect x="490" y="337" width="108" height="61" fill="white" rx="0" stroke="#222" stroke-width="1.5"/>
-<text x="544.0" y="371.92" font-size="13" font-weight="400" text-anchor="middle" transform="rotate(0 544.0 371.92)">Borrowing</text>
-<rect x="815" y="48" width="117" height="128" fill="white" rx="0" stroke="#222" stroke-width="1.5"/>
-<text x="873.5" y="116.42" font-size="13" font-weight="400" text-anchor="middle" transform="rotate(0 873.5 116.42)"></text>
-<text x="874" y="119.0" font-size="12" font-weight="400" text-anchor="middle" transform="rotate(90 874 119)">Desks for laptops</text>
-<rect x="815" y="179" width="117" height="219" fill="white" rx="0" stroke="#222" stroke-width="1.5"/>
-<text x="873.5" y="285.42" font-size="14" font-weight="400" text-anchor="middle" transform="rotate(0 873.5 285.42)">Conference</text>
-<text x="873.5" y="301.1" font-size="14" font-weight="400" text-anchor="middle" transform="rotate(0 873.5 285.42)">room</text>
+<rect x="490" y="182" width="108" height="54" fill="white" rx="0" stroke="#222" stroke-width="1.5"/>
+<text x="544.0" y="213.08" font-size="12" font-weight="400" text-anchor="middle" transform="rotate(0 544.0 213.08)">Recording studio</text>
+<rect x="490" y="236" width="108" height="54" fill="white" rx="0" stroke="#222" stroke-width="1.5"/>
+<text x="544.0" y="267.08" font-size="12" font-weight="400" text-anchor="middle" transform="rotate(0 544.0 267.08)">Meeting room</text>
+<rect x="490" y="290" width="108" height="54" fill="white" rx="0" stroke="#222" stroke-width="1.5"/>
+<text x="544.0" y="321.08" font-size="12" font-weight="400" text-anchor="middle" transform="rotate(0 544.0 321.08)">Borrowing</text>
+<rect x="490" y="344" width="108" height="54" fill="white" rx="0" stroke="#222" stroke-width="1.5"/>
+<text x="544.0" y="375.08" font-size="12" font-weight="400" text-anchor="middle" transform="rotate(0 544.0 375.08)">Returning</text>
+<rect x="889" y="48" width="43" height="180" fill="white" rx="0" stroke="#222" stroke-width="1.5"/>
+<text x="910.5" y="142.76" font-size="14" font-weight="400" text-anchor="middle" transform="rotate(0 910.5 142.76)"></text>
+<text x="907" y="138.0" font-size="12" font-weight="400" text-anchor="middle" transform="rotate(90 907 138)">Desks for students’ laptops</text>
+<rect x="815" y="274" width="117" height="124" fill="white" rx="0" stroke="#222" stroke-width="1.5"/>
+<text x="873.5" y="332.92" font-size="14" font-weight="400" text-anchor="middle" transform="rotate(0 873.5 332.92)">Conference</text>
+<text x="873.5" y="348.6" font-size="14" font-weight="400" text-anchor="middle" transform="rotate(0 873.5 332.92)">room</text>
 <rect x="604" y="337" width="182" height="61" fill="white" rx="0" stroke="#222" stroke-width="1.5"/>
 <text x="695.0" y="364.42" font-size="14" font-weight="400" text-anchor="middle" transform="rotate(0 695.0 364.42)">Desks for students’</text>
 <text x="695.0" y="380.1" font-size="14" font-weight="400" text-anchor="middle" transform="rotate(0 695.0 364.42)">laptops</text>
-<rect x="618" y="141" width="40" height="19" fill="white" rx="0" stroke="#222" stroke-width="1.5"/>
-<rect x="618" y="252" width="40" height="19" fill="white" rx="0" stroke="#222" stroke-width="1.5"/>
-<rect x="668" y="141" width="40" height="19" fill="white" rx="0" stroke="#222" stroke-width="1.5"/>
-<rect x="668" y="252" width="40" height="19" fill="white" rx="0" stroke="#222" stroke-width="1.5"/>
-<rect x="718" y="141" width="40" height="19" fill="white" rx="0" stroke="#222" stroke-width="1.5"/>
-<rect x="718" y="252" width="40" height="19" fill="white" rx="0" stroke="#222" stroke-width="1.5"/>
-<rect x="768" y="141" width="40" height="19" fill="white" rx="0" stroke="#222" stroke-width="1.5"/>
-<rect x="768" y="252" width="40" height="19" fill="white" rx="0" stroke="#222" stroke-width="1.5"/>
+<rect x="631" y="141" width="40" height="19" fill="white" rx="0" stroke="#222" stroke-width="1.5"/>
+<rect x="631" y="252" width="40" height="19" fill="white" rx="0" stroke="#222" stroke-width="1.5"/>
+<rect x="694" y="141" width="40" height="19" fill="white" rx="0" stroke="#222" stroke-width="1.5"/>
+<rect x="694" y="252" width="40" height="19" fill="white" rx="0" stroke="#222" stroke-width="1.5"/>
+<rect x="757" y="141" width="40" height="19" fill="white" rx="0" stroke="#222" stroke-width="1.5"/>
+<rect x="757" y="252" width="40" height="19" fill="white" rx="0" stroke="#222" stroke-width="1.5"/>
 <text x="701" y="209.0" font-size="14" font-weight="700" text-anchor="middle" transform="rotate(0 701 209)">Private studying tables</text>
-<rect x="490" y="48" width="108" height="115" fill="white" rx="0" stroke="#222" stroke-width="1.5"/>
-<text x="544.0" y="102.64" font-size="13" font-weight="400" text-anchor="middle" transform="rotate(0 544.0 102.64)">Borrowing and</text>
-<text x="544.0" y="117.2" font-size="13" font-weight="400" text-anchor="middle" transform="rotate(0 544.0 102.64)">returning desk</text>
 </g></svg>

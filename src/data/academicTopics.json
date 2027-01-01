@@ -187,7 +187,7 @@
     "imageUrl": "/ielts-figures/topic-10.svg",
     "imageAlt": "The maps below show a part of a village in 1910 and the same part of the village in 2010.",
     "available": true,
-    "visualContext": "Shalton village in 1910 N Key House High Street School Road London Road School Butcher Grocer Baker Large house Shalton village in 2010 N Key House High Street School Road London Road School Parking Supermarket Bank Café Baker Post office"
+    "visualContext": "Shalton village in 1910 N Post office Key House High Street School Road London Road School Butcher Grocer Baker Large house Shalton village in 2010 N Post office Key House High Street School Road London Road School Parking Supermarket Bank Café"
   },
   {
     "id": "writing-topic-11",
@@ -225,7 +225,7 @@
     "imageUrl": "/ielts-figures/topic-12.svg",
     "imageAlt": "The diagrams below show how the layout of a school library has changed.",
     "available": true,
-    "visualContext": "5 YEARS AGO Book shelves Classroom Meeting room Borrowing and returning desk Desks for computers Library office Book shelves Studying tables CURRENT PLAN Book shelves Recording studio Meeting room Borrowing Desks for laptops Conference room Desks for students’ laptops Private studying tables Borrowing and returning desk"
+    "visualContext": "5 YEARS AGO Book shelves Classroom Meeting room Borrowing and returning desk Desks for computers Library office Book shelves Studying tables CURRENT PLAN Book shelves Recording studio Meeting room Borrowing Returning Desks for students’ laptops Conference room Desks for students’ laptops Private studying tables"
   },
   {
     "id": "writing-topic-13",

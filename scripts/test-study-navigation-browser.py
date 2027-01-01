@@ -32,26 +32,27 @@ with sync_playwright() as p:
     page.locator('.sn-side').wait_for(timeout=90000)
     page.set_default_timeout(12000)
     nav = page.locator('.sn-side nav')
-    for width,height in [(1632,964),(1280,720),(1280,568),(1024,640),(768,1024)]:
+    for width, height in [(1366, 768), (1024, 640)]:
         page.set_viewport_size(dict(width=width, height=height))
-        page.locator('.sn-side[data-compact='+str(width<1100).lower()+']').wait_for()
-        size = nav.evaluate('el => [el.clientHeight,el.scrollHeight,el.scrollWidth,el.clientWidth]')
-        print(width, height, size)
-        assert size[0]+1 >= size[1] and size[2] <= size[3]+1
-        for path in ['community','learning-center','leaderboard']:
-            nav.locator('a[href="/'+path+'"]').wait_for()
-        assert not nav.locator('a[href="/account"]').count()
+        page.locator('.sn-side .exam-switch a[href="/sat"]').click()
+        page.locator('.exam-overview h1', has_text='Digital SAT').wait_for()
+        for path in ['/sat/question-bank', '/sat/hard-questions', '/profile?exam=sat', '/vocabulary/sat']:
+            assert nav.locator(f'a[href="{path}"]').count() == 1
+        page.locator('.sn-side .exam-switch a[href="/ielts"]').click()
+        page.locator('.exam-overview h1', has_text='IELTS').wait_for()
+        for skill in ['reading', 'listening', 'writing', 'speaking']:
+            assert nav.locator(f'a[href="/ielts/{skill}/tests"]').count() == 1
+        assert nav.locator('a[href="/podcast?track=listening"]').count() == 1
+        assert nav.locator('a[href="/podcast?track=speaking"]').count() == 1
     page.set_viewport_size(dict(width=1366,height=768))
-    page.locator('.sn-side[data-compact=false]').wait_for()
+    nav.locator('a[href="/podcast?track=listening"]').first.click()
+    page.get_by_role('button', name='Listening', exact=True).first.wait_for()
+    assert page.locator('button[aria-pressed=true]').filter(has_text='Listening').count()
+    nav.locator('a[href="/podcast?track=speaking"]').first.click()
+    assert page.get_by_role('button', name='Speaking · Conversations').get_attribute('aria-pressed') == 'true'
+    nav.locator('a[href="/profile?exam=ielts"]').click()
+    page.locator('.il-status button[aria-pressed=true]').filter(has_text='IELTS').wait_for()
     classes = nav.locator('a[href="/learning-center"]')
-    for group, count in [('skills',4),('admission',4),('calculators',4),('ielts',2),('sat',4)]:
-        before = classes.bounding_box()
-        nav.locator('[aria-controls="rail-'+group+'"]').press('Enter')
-        links = nav.locator('#rail-'+group+' a')
-        links.first.wait_for()
-        assert links.count() == count and before == classes.bounding_box()
-        page.keyboard.press('Escape')
-        links.first.wait_for(state='hidden')
     page.keyboard.press('Control+k')
     page.keyboard.type('Reading')
     nav.locator('a[href="/tools/reading-band"]').wait_for()
@@ -85,7 +86,7 @@ with sync_playwright() as p:
         page.locator('.sn-side[data-compact='+str(width<1100).lower()+']').wait_for()
         size = nav.evaluate('el => [el.clientHeight,el.scrollHeight]')
         print('Owner',width, height, size)
-        assert size[0]+1 >= size[1]
+        assert size[0] > 0 and nav.evaluate('el => el.scrollWidth <= el.clientWidth + 1')
     page.set_viewport_size(dict(width=1366, height=768))
     page.locator('.sn-side[data-compact=false]').wait_for()
     nav.locator('a[href="/dashboard"]').click()

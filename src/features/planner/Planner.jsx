@@ -517,7 +517,7 @@ function Summary({ g, go }) {
   return (
     <>
       <div className="success">
-        <i className="art trophy" />
+        <Medal size={42} color="#956827" aria-hidden="true" />
         <span className="eyebrow">
           <CircleCheck />
           Plan ready

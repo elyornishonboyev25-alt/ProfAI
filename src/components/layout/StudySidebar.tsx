@@ -1,11 +1,10 @@
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import {
-  Bot,
   Calculator,
-  ChartNoAxesColumn,
+
   ChevronDown,
-  GraduationCap,
+
   House,
   Landmark,
   Library,
@@ -26,6 +25,7 @@ import { hasOwnerAccess } from '@/utils/ownerAccess'
 import { useCopy } from '@/i18n/interface'
 import { StudyAccount } from '../dashboard/crystal/CrystalHeader'
 import { useStudyGroups } from '../dashboard/crystal/StudyMenu'
+import { useExamNavigation, type Exam } from './examNavigation'
 import './study-sidebar.css'
 
 type Section = {
@@ -48,7 +48,7 @@ function screenMode() {
 function Brand() {
   return (
     <Link className="sn-logo" to="/dashboard">
-      <i aria-hidden="true" />
+      <img src="/favicon-32x32.png" width="28" height="28" alt="" />
       IvyGoo
     </Link>
   )
@@ -59,14 +59,22 @@ export default function StudySidebar() {
   const { pathname, search, hash } = location
   const t = useBillingText()
   const { c } = useCopy()
-  const [ielts, sat, skills] = useStudyGroups(false)
+  const [, , skills] = useStudyGroups(false)
   const [community, admissions, calculators] = useStudyGroups(true)
   const isOwner = useAuthStore(({ user }) => hasOwnerAccess(user?.email, user?.nickname))
+  const routeExam = pathname.match(/^\/(?:vocabulary\/|mock\/)?(ielts|sat)(?:\/|$)/)?.[1] ?? new URLSearchParams(search).get('exam')
+  const [recentExam, setRecentExam] = useState<Exam>(() => {
+    try { return localStorage.getItem('ivygoo:sidebar-exam') === 'sat' ? 'sat' : 'ielts' }
+    catch { return 'ielts' }
+  })
+  const exam = routeExam === 'sat' || routeExam === 'ielts' ? routeExam : recentExam
+  useEffect(() => {
+    setRecentExam(exam)
+    try { localStorage.setItem('ivygoo:sidebar-exam', exam) } catch { /* Session preference */ }
+  }, [exam])
+  const groups = useExamNavigation(exam)
   const primary: Section[] = [
-    { id: 'home', label: t('Home', 'Asosiy', 'Главная'), icon: House, path: '/dashboard' },
-    { id: 'ielts', label: 'IELTS', icon: BookOpen, path: '/ielts/tests', links: ielts.items.slice(1) },
-    { id: 'sat', label: 'SAT', icon: GraduationCap, path: '/sat/mocks', links: sat.items.slice(1) },
-    { id: 'results', label: t('Results', 'Natijalar', 'Итоги'), icon: ChartNoAxesColumn, path: '/profile' },
+    { id: 'home', label: c('Dashboard'), icon: House, path: '/' + exam },
   ]
   if (isOwner) {
     primary.push({ id: 'owner', label: c('Owner dashboard'), icon: ShieldCheck, path: '/owner' })
@@ -88,7 +96,6 @@ export default function StudySidebar() {
     },
     { id: 'calculators', label: calculators.title, icon: Calculator, links: calculators.items },
   ]
-  const coach: Section = { id: 'coach', label: c('AI Coach'), icon: Bot, path: '/ai-tutor' }
   const premium: Section = { id: 'premium', label: 'Premium', icon: Sparkles, path: '/premium' }
   const social: Section[] = community.items.map(([label, path, icon]) => ({
     id: path.slice(1),
@@ -96,7 +103,7 @@ export default function StudySidebar() {
     path,
     icon,
   }))
-  const sections = [...primary, ...tools, coach, ...social, premium]
+  const sections = [...primary, ...groups.flatMap(group => group.items.map(([label,path,icon]) => ({ id: path, label, path, icon } as Section))), ...tools, ...social, premium]
   const mode = useSyncExternalStore(subscribeScreen, screenMode, () => 'desktop')
   const current = pathname === '/' ? '/dashboard' : pathname.replace(/\/$/, '')
   const active = /^\/(profile|results|sat\/results|ielts\/analysis)(\/|$)/.test(current)
@@ -209,7 +216,12 @@ export default function StudySidebar() {
     ])
     .filter((item) => item.label.toLowerCase().includes(normalized))
   function row({ id, label, icon: Icon, path, links }: Section, drawer: boolean) {
-    const selected = active === id
+    const catalogSkill = current === '/ielts/tests' ? hash.slice(1) || 'listening' : ''
+    const selected = path === current + search + hash ||
+      (path === current && !search && !hash) ||
+      (catalogSkill && path === '/ielts/' + catalogSkill + '/tests') ||
+      (id === active && Boolean(links)) ||
+      (path === '/sat/mocks?collection=full' && current === '/sat/mocks' && !search)
     const controlled = (drawer ? 'drawer-' : 'rail-') + id
     const show = expanded === controlled
     const subActive = links?.find(
@@ -294,6 +306,9 @@ export default function StudySidebar() {
             {drawer ? <X /> : <PanelLeftClose />}
           </button>
         </header>
+        <div className="exam-switch" data-exam={exam}>
+          {(['sat','ielts'] as const).map(value => <Link key={value} to={'/' + value} aria-label={value.toUpperCase()} aria-current={value === exam ? 'true' : undefined}>{value.toUpperCase()}</Link>)}
+        </div>
         {!drawer && rail && (
           <button className="sn-find" aria-label={searchLabel} onClick={() => open(true)}>
             <Search />
@@ -327,7 +342,7 @@ export default function StudySidebar() {
         >
           {normalized ? (
             choices.length ? (
-              choices.map(({ label, path, icon: Icon }) => (
+              choices.filter((item,index) => choices.findIndex(other => other.path === item.path) === index).map(({ label, path, icon: Icon }) => (
                 <Link key={path} to={path} onClick={close}>
                   <Icon />
                   {label}
@@ -339,16 +354,20 @@ export default function StudySidebar() {
           ) : (
             <>
               {primary.map((s) => row(s, drawer))}
+              <div className="exam-groups" key={exam}>{groups.map(group => <section key={group.title}>
+                <h2>{group.title}</h2>
+                {group.items.map(([label,path,icon]) => row({ id: path, label, path, icon }, drawer))}
+              </section>)}</div>
               <h2>{t('Tools', 'Vositalar', 'Инструменты')}</h2>
               {tools.map((s) => row(s, drawer))}
-              {row(coach, drawer)}
+
               <h2>{community.title}</h2>
-              {social.map((s) => row(s, drawer))}
-              <hr />
-              {row(premium, drawer)}
+              {social.filter(s => !groups.some(g => g.items.some(item => item[1] === s.path))).map(s => row(s, drawer))}
+
             </>
           )}
         </nav>
+        <div className="sn-membership">{row(premium, drawer)}</div>
       </>
     )
   }

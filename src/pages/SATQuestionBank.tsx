@@ -561,7 +561,7 @@ function QuestionBankWorkspace({ userId }: { userId: string }) {
                             setError('')
                           }}
                         />
-                        <i className="qb-art" />
+                        <Layers3 aria-hidden="true" />
                         <strong>
                           <UiText text={label} />
                         </strong>
@@ -684,7 +684,7 @@ function QuestionBankWorkspace({ userId }: { userId: string }) {
                 ) : null}
               </section>
               <aside className="qb-box qb-summary">
-                <i className="qb-art" />
+                <Layers3 aria-hidden="true" />
                 <h2>{t('Your practice set', 'Mashq to‘plamingiz', 'Ваш набор заданий')}</h2>
                 <div aria-live="polite">
                   <p>

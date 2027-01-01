@@ -1,6 +1,6 @@
 import { useEffect, useRef, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
-import { Search, ArrowUpRight } from 'lucide-react'
+import { Search, ArrowUpRight, Layers, Database, Target } from 'lucide-react'
 import CrystalHeader from '@/components/dashboard/crystal/CrystalHeader'
 import { useBillingText } from '@/features/billing/copy'
 import UiText from '@/components/common/UiText'
@@ -45,7 +45,7 @@ export default function SATLibraryShell({
         <div className="il-title">
           <h1>
             {t('SAT test library', 'SAT testlari', 'Тесты SAT')}
-            <i className="sat-sticker" />
+            <Layers aria-hidden="true" />
           </h1>
           <label>
             <Search />
@@ -59,7 +59,7 @@ export default function SATLibraryShell({
               onChange={(e) => setQuery(e.target.value)}
             />
           </label>
-          <Link to="/profile">
+          <Link to="/profile?exam=sat">
             <UiText text="My Results" />
             <ArrowUpRight size={18} />
           </Link>
@@ -71,7 +71,7 @@ export default function SATLibraryShell({
               to={['/sat/mocks', '/sat/question-bank', '/sat/hard-questions'][i]}
               aria-current={i === (challenge ? 2 : bank ? 1 : 0) ? 'page' : undefined}
             >
-              <i className="sat-sticker" />
+              {i === 0 ? <Layers /> : i === 1 ? <Database /> : <Target />}
               <UiText text={name} />
             </Link>
           ))}

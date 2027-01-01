@@ -6,7 +6,6 @@
   --ice: #edf4ff;
   --art: url('../../components/dashboard/crystal/practice.webp');
   --bonus: url('../../pages/welcome-art.webp');
-  --stick: url('../../components/dashboard/crystal/stickers.webp');
 }
 * {
   box-sizing: border-box;
@@ -24,7 +23,7 @@ select {
 }
 :host {
   margin: 0;
-  background: linear-gradient(110deg, #f6f9ff, #fff 58%, #f8fbff);
+  background: #f8f5ec;
   min-height: 0;
 }
 h1,
@@ -746,12 +745,7 @@ div.dates button {
   margin-bottom: 11px;
   gap: 14px;
 }
-.trophy {
-  background: var(--stick) -13.2em -0.2em/39em 26em no-repeat;
-  width: 13em;
-  height: 12.4em;
-  font-size: 6px;
-}
+
 .summary {
   padding: 0 22px;
 }

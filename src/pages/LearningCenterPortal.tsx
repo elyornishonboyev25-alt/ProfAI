@@ -33,22 +33,12 @@ import type { CenterWorkspace } from '@/features/learningCenter/types'
 import { useAuthStore } from '@/store/authStore'
 import ClassCoverEditor from '@/features/learningCenter/ClassCoverEditor'
 import '@/features/learningCenter/learning-center.css'
-import backpack from './hub/class-bag.webp'
-import dictionary from './hub/class-book.webp'
-import calculator from './hub/class-math.webp'
-import microphone from './hub/class-voice.webp'
 import '@/features/learningCenter/portal.css'
 import { useBillingStore } from '@/features/billing/store'
 import { useBillingText } from '@/features/billing/copy'
 import '@/features/billing/billing.css'
 
 type ClassView = 'all' | 'teaching' | 'learning'
-
-function classArt(name: string) {
-  if (/speaking|voice|listen|conversation|podcast|разговор/i.test(name)) return microphone
-  if (/\b(sat|act|stem)\b|math|algebra|matemat|математ/i.test(name)) return calculator
-  return dictionary
-}
 
 export default function LearningCenterPortal() {
   const { c: uiCopy } = useCopy()
@@ -108,7 +98,7 @@ export default function LearningCenterPortal() {
           </Link>
         )}
         <header className="lc-portal-header">
-          <img src={backpack} alt="" />
+          <GraduationCap size={40} aria-hidden="true" />
           <div className="lc-portal-heading-copy">
             <h1>{text('Your classes', 'Sinflaringiz', 'Ваши классы')}</h1>
             {user && workspaces.length > 0 && (
@@ -329,7 +319,7 @@ function ClassCard({ workspace }: { workspace: CenterWorkspace }) {
         {cover ? (
           <img src={cover} alt="" loading="lazy" onError={() => setFailedCover(cover)} />
         ) : (
-          <img className="class-sticker" src={classArt(workspace.name)} alt="" />
+          <Presentation size={32} aria-hidden="true" />
         )}
       </div>
       <div className="lc-portal-class-body">

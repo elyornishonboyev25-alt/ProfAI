@@ -6,6 +6,11 @@ import {
   ArrowLeft,
   ArrowRight,
   Bookmark,
+  BookOpen,
+  Headphones,
+  Mic,
+  Newspaper,
+  PenLine,
   Plus,
   Trash2,
   Volume2,
@@ -86,8 +91,10 @@ function useWords(context?: VocabContext) {
   return useMemo(() => (context ? getSavedWords(context) : getAllSavedWords()), [context, version, owner])
 }
 
-function Sticker({ name }: { name: VocabContext | 'dictionary' }) {
-  return <i aria-hidden="true" className="mw-art" data-art={name} />
+function WordIcon({ name }: { name: VocabContext | 'dictionary' }) {
+  const icons: Partial<Record<typeof name, typeof BookOpen>> = { listening: Headphones, speaking: Mic, writing: PenLine, article: Newspaper }
+  const Icon = icons[name] ?? BookOpen
+  return <Icon aria-hidden="true" size={24} />
 }
 
 function Overview() {
@@ -110,7 +117,7 @@ function Overview() {
           {t('Back to Vocabulary Arena', 'Vocabulary Arena’ga qaytish', 'К словарной арене')}
         </Link>
         <header className="mw-hero">
-          <Sticker name="dictionary" />
+          <WordIcon name="dictionary" />
           <div>
             <h1>
               <UiText text="My Words" />
@@ -133,7 +140,7 @@ function Overview() {
             const count = words.filter((w) => w.context === c.key).length
             return (
               <Link key={c.key} data-context={c.key} to={'/vocabulary/my-words/' + c.key}>
-                <Sticker name={c.key} />
+                <WordIcon name={c.key} />
                 <div>
                   <h2>
                     <UiText text={c.label} />
@@ -304,7 +311,7 @@ function Collection({ context }: { context: VocabContext }) {
           <VocabularyLanguageToggle accent="blue" />
         </div>
         <header>
-          <Sticker name={context} />
+          <WordIcon name={context} />
           <div>
             <h1>
               <UiText text={meta.label} />

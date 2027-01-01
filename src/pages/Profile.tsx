@@ -50,14 +50,9 @@ import { ArrowRight } from 'lucide-react'
 import '@/components/catalog/library.css'
 import '@/components/results/history.css'
 const art: Record<ResultSkill, number> = { reading: 6, listening: 5, writing: 8, speaking: 7, mock: 0, sat: 1 }
-function Sticker({ index }: { index: number }) {
-  return (
-    <i
-      aria-hidden="true"
-      className="rs-art"
-      style={{ backgroundPosition: (index % 3) * 50 + '% ' + Math.floor(index / 3) * 50 + '%' }}
-    />
-  )
+function ResultIcon({ index }: { index: number }) {
+  const Icon = [Trophy, BookOpen, CheckCircle2, Trophy, BookOpen, Headphones, BookOpen, Mic, PenLine][index] ?? BookOpen
+  return <Icon aria-hidden="true" />
 }
 const MOCK_SECTION_ICONS: Record<MockSectionKey, typeof BookOpen> = {
   listening: Headphones,
@@ -118,7 +113,10 @@ export default function Profile() {
     () => (userId ? apiClient.get('/profile/overview') : Promise.resolve(null)),
     [userId],
   )
-  const [filter, setFilter] = useState<ResultFilterKey>('all')
+  const requestedExam = new URLSearchParams(location.search).get('exam')
+  const initialFilter = requestedExam === 'sat' || requestedExam === 'ielts' ? requestedExam : 'all'
+  const [filter, setFilter] = useState<ResultFilterKey>(initialFilter)
+  useEffect(() => setFilter(initialFilter), [initialFilter])
   const [query, setQuery] = useState('')
   const [newestFirst, setNewestFirst] = useState(true)
   const [writingEntry, setWritingEntry] = useState<WritingAnalysisEntry | null>(null)
@@ -284,7 +282,7 @@ export default function Profile() {
         <div className="il-title">
           <h1>
             {c('My Results')}
-            <Sticker index={0} />
+            <ResultIcon index={0} />
           </h1>
           <label>
             <Search />
@@ -304,7 +302,7 @@ export default function Profile() {
         <div className="rs-stats">
           {stats.map(([value, label], i) => (
             <div key={label} title={i === 3 && latest ? formatDate(latest.completedAt) : undefined}>
-              <Sticker index={i + 1} />
+              <ResultIcon index={i + 1} />
               <span>
                 <b>{value}</b>
                 {label}
@@ -387,7 +385,7 @@ export default function Profile() {
                     <li className="rs-item" key={record.id}>
                       <div className="rs-line">
                         <div className="rs-test">
-                          <Sticker index={art[record.skill]} />
+                          <ResultIcon index={art[record.skill]} />
                           <div>
                             <details>
                               <summary>

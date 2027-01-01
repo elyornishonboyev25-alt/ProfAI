@@ -7,7 +7,7 @@ body:has(.app-shell[data-warm-workspace="true"]) {
   --skill-amber: #aa7200;
   --skill-violet: #8750bd;
   --skill-indigo: #5756b7;
-  --ivy-background: #faf9f6;
+  --ivy-background: #f8f5ec;
   --ivy-background-light: #fff8f0;
   --ivy-background-medium: #f4eee7;
   --ivy-background-deep: #eee6dd;
@@ -45,7 +45,7 @@ body:has(.app-shell[data-warm-workspace="true"]) {
   --ivy-glass-medium: #fffaf5dc;
   --ivy-glass-subtle: #fff3e9aa;
   --ivy-glass-border: #e9e3df;
-  --ivy-canvas: #faf9f6;
+  --ivy-canvas: #f8f5ec;
   --ivy-frost: #ffffff;
   --ivy-elevated: #ffffff;
   --ivy-control: #ffffff;
@@ -63,12 +63,12 @@ body:has(.app-shell[data-warm-workspace="true"]) {
   --liquid-line: #e7e2df;
   --liquid-control: #ffffff;
   --liquid-shadow: var(--ivy-shadow);
-  --workspace-canvas: #faf9f6;
+  --workspace-canvas: #f8f5ec;
   color: var(--ivy-text-primary);
   font-family: "DM Sans", system-ui, sans-serif;
 }
 .app-shell[data-warm-workspace="true"] {
-  background: #faf9f6 !important;
+  background: #f8f5ec !important;
 }
 .app-shell[data-warm-workspace="true"] :is(h1, h2, h3, h4) {
   font-family: "Nunito", system-ui, sans-serif;
@@ -82,7 +82,7 @@ body:has(.app-shell[data-warm-workspace="true"]) {
 }
 .app-shell[data-warm-workspace="true"]
   :is(.launch-page, .studio-access, .tl-page, .ss-page) {
-  background: #faf9f6 !important;
+  background: #f8f5ec !important;
   color: var(--ivy-text-primary);
 }
 .app-shell[data-warm-workspace="true"] .ivy-landing .studio-intro h1 {
@@ -439,7 +439,7 @@ html
 .app-shell[data-warm-workspace="true"] .studio-access {
   background:
     radial-gradient(ellipse at 8% 8%, #ffebe5, transparent 48%),
-    radial-gradient(ellipse at 95% 20%, #fff3d6, transparent 44%), #faf9f6 !important;
+    radial-gradient(ellipse at 95% 20%, #fff3d6, transparent 44%), #f8f5ec !important;
 }
 .app-shell[data-warm-workspace="true"] .study-goal-summary > div {
   background: #fffaf4;
@@ -551,4 +551,24 @@ html
   color: var(--track-accent);
 }
 html:has(.app-shell[data-warm-workspace='true']),
-body:has(.app-shell[data-warm-workspace='true']){background:#faf9f6}
+body:has(.app-shell[data-warm-workspace='true']){background:#f8f5ec}
+
+.app-shell[data-warm-workspace="true"] [data-study-layout],
+.app-shell[data-warm-workspace="true"] [data-study-layout] :is(.workspace-main,.ivyCrystal,.study-home) {
+  background: #f8f5ec !important;
+}
+.app-shell[data-warm-workspace="true"] {
+  --ivy-primary-50-rgb: 242 245 251;
+  --ivy-primary-100-rgb: 228 235 247;
+  --ivy-primary-200-rgb: 201 215 236;
+  --ivy-primary-300-rgb: 164 185 215;
+  --ivy-primary-400-rgb: 118 148 187;
+  --ivy-primary-500-rgb: 76 112 161;
+  --ivy-primary-600-rgb: 54 85 130;
+  --ivy-primary-700-rgb: 43 69 107;
+  --ivy-primary-800-rgb: 34 54 82;
+  --ivy-primary-900-rgb: 27 42 64;
+  --ivy-navy-material:#293e59;
+  --ivy-study-action:#31577d;
+  --ivy-progress:linear-gradient(90deg,#74a899,#31756a);
+}

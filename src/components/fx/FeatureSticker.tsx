@@ -2,11 +2,11 @@ import type { ComponentType } from 'react'
 type StickerTone = 'amber' | 'red' | 'rose' | 'emerald' | 'blue'
 
 const tones: Record<StickerTone, string> = {
-  amber: 'border-amber-200 bg-amber-50 text-amber-700 shadow-[0_8px_20px_rgba(217,119,6,.1)]',
-  red: 'border-ivy-200 bg-ivy-50 text-ivy-700 shadow-[0_8px_20px_rgb(var(--ivy-primary-600-rgb)/0.1)]',
-  rose: 'border-ivy-200 bg-ivy-50 text-ivy-700 shadow-[0_8px_20px_rgb(var(--ivy-primary-600-rgb)/0.1)]',
-  emerald: 'border-emerald-200 bg-emerald-50 text-emerald-700 shadow-[0_8px_20px_rgba(5,150,105,.1)]',
-  blue: 'border-blue-200 bg-blue-50 text-blue-700 shadow-[0_8px_20px_rgba(37,99,235,.1)]',
+  amber: 'bg-amber-50 text-amber-700',
+  red: 'bg-ivy-50 text-ivy-700',
+  rose: 'bg-ivy-50 text-ivy-700',
+  emerald: 'bg-emerald-50 text-emerald-700',
+  blue: 'bg-blue-50 text-blue-700',
 }
 
 export default function FeatureSticker({
@@ -25,9 +25,8 @@ export default function FeatureSticker({
 
   return (
     <span
-      className={`relative inline-flex shrink-0 items-center justify-center border ${dimensions} ${tones[tone]} ${className}`}
+      className={`relative inline-flex shrink-0 items-center justify-center ${dimensions} ${tones[tone]} ${className}`}
     >
-      <span className="absolute inset-[3px] rounded-[inherit] border border-white/80" />
       <Icon className={`relative ${iconSize}`} />
     </span>
   )

@@ -234,9 +234,14 @@ const SHORTCUTS: { keys: string; action: string }[] = [
 
 /* ── Component ───────────────────────────────────────────────────── */
 export default function Podcast() {
-  const [studySearchParams] = useSearchParams()
+  const [studySearchParams, setStudySearchParams] = useSearchParams()
   const plannedPodcast = studySearchParams.get('video')
-  const [track,setTrack]=useState(studySearchParams.get('track')||'all')
+  const track = studySearchParams.get('track') || 'all'
+  function setTrack(value: string) {
+    const params = new URLSearchParams(studySearchParams)
+    params.set('track', value)
+    setStudySearchParams(params, { replace: true })
+  }
   const navigate = useNavigate()
   const { minimalMotion } = useMotionPreferences()
   const { c } = useCopy()

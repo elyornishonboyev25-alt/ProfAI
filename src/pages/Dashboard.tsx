@@ -2,7 +2,7 @@ import DailyPlan from '@/features/planner/DailyPlan'
 import { fetchAccount } from '@/lib/profileApi'
 import { resolveScoreGoals } from '@/utils/scoreGoals'
 import CrystalHeader from '@/components/dashboard/crystal/CrystalHeader'
-import { ArrowLeft, ArrowRight, ArrowUpRight, Plus, BookOpen } from 'lucide-react'
+import { ArrowLeft, ArrowRight, ArrowUpRight, Plus, BookOpen, Trophy, Flame, Calculator, Headphones } from 'lucide-react'
 
 import { useBillingText } from '@/features/billing/copy'
 import { useSpeakingStore } from '@/store/speakingStore'
@@ -219,7 +219,7 @@ export default function Dashboard() {
         <Activity log={siteTimeLog} streak={Math.max(overview.metrics.currentStreak, user?.currentStreak ?? 0)} />
         <section className="ic-practice" aria-busy={pending}>
           <div className="ic-intro">
-            <i className={'ic-sticker ' + (active ? art(active.detail, active.exam, true) : 'cover')} />
+            <SkillIcon skill={active?.detail} exam={active?.exam} />
             <strong>{active ? t('In progress', 'Jarayonda', 'В процессе') : practice}</strong>
             <h2>{active ? draftName(active) : 'IELTS'}</h2>
             <p>
@@ -281,7 +281,7 @@ export default function Dashboard() {
       <div className="ic-bottom">
         <section>
           <h2>
-            {t('Score goals', 'Maqsadlar', 'Цели')} <i className="ic-sticker cup" />
+            {t('Score goals', 'Maqsadlar', 'Цели')} <Trophy aria-hidden="true" />
           </h2>
           <div className="ic-goals">
             {goals.map(({ exam, current, target }) => (
@@ -326,7 +326,7 @@ export default function Dashboard() {
                 }
                 state={a?.type === 'ielts-result' ? { result: a.result, returnTo: '/dashboard' } : undefined}
               >
-                <i className={'ic-sticker ' + art(r.skill, r.exam)} />
+                <SkillIcon skill={r.skill} exam={r.exam} />
                 <strong>{uiCopy(r.skillLabel)}</strong>
                 <b>{r.score?.value ?? '—'}</b>
                 <span>
@@ -395,10 +395,9 @@ function draftName(a: InProcessAttempt) {
   if (a.exam === 'SAT') return /math/i.test(a.title) ? 'SAT Math' : 'SAT'
   return a.mockId ? 'IELTS Mock' : 'IELTS ' + a.detail
 }
-function art(skill: string, exam: string, cover = false) {
-  if (exam === 'SAT') return 'calc'
-  if (skill.toLowerCase() === 'listening' || skill.toLowerCase() === 'speaking') return 'audio'
-  return cover && skill === 'Reading' ? 'cover' : 'book'
+function SkillIcon({ skill, exam }: { skill?: string; exam?: string }) {
+  const Icon = exam === 'SAT' ? Calculator : /listening|speaking/i.test(skill ?? '') ? Headphones : BookOpen
+  return <Icon aria-hidden="true" />
 }
 function Trend({ results, exam }: { results: ResultRecord[]; exam: string }) {
   const scores = results
@@ -501,7 +500,7 @@ function Activity({ log, streak }: { log: Record<string, number>; streak: number
           {formatStudyTime(days.reduce((sum, d) => sum + d.seconds, 0))} {t('studied', 'o‘qildi', 'занятий')}
         </b>
         <strong>
-          <i className="ic-sticker fire" />
+          <Flame aria-hidden="true" />
           {streak} {t('day streak', 'kun ketma-ket', 'дн. подряд')}
         </strong>
       </div>

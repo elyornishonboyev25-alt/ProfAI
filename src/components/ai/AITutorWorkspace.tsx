@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode, type ClipboardEvent, type DragEvent, type KeyboardEvent } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useSearchParams } from 'react-router-dom'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import {
   ArrowDown,
@@ -32,7 +32,6 @@ import {
 } from 'lucide-react'
 import ConfirmDialog from '@/components/common/ConfirmDialog'
 import AiMessageContent from './AiMessageContent'
-import novaSticker from '@/pages/hub/coach-nova.webp'
 import CoachConnectionStatus from './CoachConnectionStatus'
 import { useAiTutor } from './useAiTutor'
 import { useSpeechRecognition } from '@/lib/speech'
@@ -248,6 +247,11 @@ export default function AITutorWorkspace() {
   const reducedMotion = useReducedMotion()
   const openTalk = useAiAssistantStore((state) => state.openTalk)
   const setWorkspace = useAiAssistantStore((state) => state.setActiveWorkspace)
+  const [parameters] = useSearchParams()
+  const requestedExam = parameters.get('exam')
+  useEffect(() => {
+    if (requestedExam === 'ielts' || requestedExam === 'sat') setWorkspace(requestedExam)
+  }, [requestedExam, setWorkspace])
   const {
     user, hasPremium, messages, isSending, error,
     draft, setDraft, images, addImages, removeImage,
@@ -384,7 +388,7 @@ export default function AITutorWorkspace() {
   if (!user || !hasPremium) {
     return <main className="workspace-page tutor-page coach-study tutor-page--locked">
       <section className="tutor-locked">
-        <span className="tutor-locked-mascot"><img src={novaSticker} alt="" /></span>
+        <span className="tutor-locked-mascot"><BrainCircuit aria-hidden="true" size={36} /></span>
         <span className="tutor-kicker"><Lock size={13} /> {text.title}</span>
         <h1>{user ? text.premium : text.signIn}</h1>
         <p>{user ? text.premiumDetail : text.signInDetail}</p>
@@ -497,7 +501,7 @@ export default function AITutorWorkspace() {
       }}>
         {empty ? <div className="tutor-hero">
           <div className="coach-intro">
-            <img src={novaSticker} alt="" />
+            <BrainCircuit aria-hidden="true" size={36} />
             <div>
               <h2>{text.hero}</h2>
               <p>{text.heroDetail}</p>

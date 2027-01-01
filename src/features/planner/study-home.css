@@ -1,9 +1,9 @@
 :host {
-  --ink: #101f39;
+  --ink: #282b29;
   --sub: #536785;
-  --blue: #154ed6;
-  --line: #dfe8f5;
-  --ice: #eff5ff;
+  --blue: #355f89;
+  --line: #e3dfd5;
+  --ice: #f4f1e8;
   --pad: clamp(18px, 2cqw, 28px);
   display: block;
   container-type: inline-size;

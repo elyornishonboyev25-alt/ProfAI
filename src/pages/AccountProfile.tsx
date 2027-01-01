@@ -817,7 +817,7 @@ export default function AccountProfile() {
             <p className="my-4 text-slate-600">
               <UiText text="Your saved information is unchanged. Please try again." />
             </p>
-            <button className="liquid-button primary" onClick={() => setLoadAttempt((value) => value + 1)}>
+            <button className="me-primary" onClick={() => setLoadAttempt((value) => value + 1)}>
               <UiText text="Try again" />
             </button>
           </section>

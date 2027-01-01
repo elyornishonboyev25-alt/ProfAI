@@ -65,7 +65,7 @@ try {
   }
   await send('Runtime.enable')
   await send('Page.navigate', { url: `http://127.0.0.1:${server.address().port}` })
-  await until('document.querySelectorAll(".owner-navigation button").length===6')
+  await until('document.querySelectorAll(".owner-navigation button").length===7')
   await mkdir(screenshots, { recursive: true })
   for (const [width, height] of [[1440, 1000], [390, 844]]) {
     await send('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile: width < 640 })

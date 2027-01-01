@@ -64,6 +64,18 @@ function PremiumCatalog({ search, resetSearch, ...props }: Props & { search: str
   const [savedOnly, setSavedOnly] = useState(false)
   const Icon = icons[section]
   const text = useBillingText()
+  const detailLabel = (value: string) => {
+    const count = value.split(' ')[0]
+    if (/^\d+ questions$/.test(value)) return text(value, count + ' ta savol', count + ' вопросов')
+    if (/^\d+\+ words$/.test(value)) return text(value, count + ' ta so‘z', count + ' слов')
+    switch (value) {
+      case '3 passages': return text(value, '3 ta matn', '3 текста')
+      case '3 parts': return text(value, '3 ta qism', '3 части')
+      case '4 parts': return text(value, '4 ta qism', '4 части')
+      case '2 tasks': return text(value, '2 ta topshiriq', '2 задания')
+      default: return uiCopy(value)
+    }
+  }
   const labels = {
     all: text('All tests', 'Barcha testlar', 'Все тесты'),
     new: text('Not started', 'Boshlanmagan', 'Не начаты'),
@@ -256,7 +268,7 @@ function PremiumCatalog({ search, resetSearch, ...props }: Props & { search: str
               )
               const details = row.detail?.split(' · ')
               const description = (section === 'listening' || section === 'reading' ? details?.reverse() : details)
-                ?.map((s) => uiCopy(s))
+                ?.map(detailLabel)
                 .join(' · ')
               return (
                 <article className="il-card" key={row.id}>

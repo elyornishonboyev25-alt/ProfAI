@@ -1,15 +1,11 @@
 .sat-library .il-body {
   & .sat-sticker {
     display: block;
-    width: 4em;
+    width: 2.8em;
     aspect-ratio: 1;
     background: url('./stickers.webp') 0 0 / 200% 200%;
     filter: drop-shadow(0 1px 0 #25355830) drop-shadow(0 2px 1.5px #17294724);
     flex: none;
-  }
-  & h1 .sat-sticker {
-    width: 2.22em;
-    margin-block: -0.35em;
   }
   & .sat-links {
     display: grid;
@@ -22,13 +18,13 @@
     justify-content: center;
     gap: 0.32em;
     color: inherit;
-    font-weight: 820;
-    font-size: clamp(16px, 2vw, 31px);
+    font-weight: 680;
+    font-size: clamp(16px, 1.4vw, 21px);
     text-decoration: none;
     padding: 0.2em 0;
     position: relative;
   }
-  & .sat-links a:hover {
+  & .sat-links a:is(:hover, [aria-current]) {
     color: var(--azure);
   }
   & .sat-links [aria-current]::after {
@@ -36,7 +32,7 @@
     position: absolute;
     bottom: -2px;
     inset-inline: 10%;
-    height: 5px;
+    height: 3px;
     border-radius: 5px;
     background: var(--azure);
   }
@@ -51,7 +47,11 @@
   }
   & .il-controls .il-tag {
     margin: 0;
-    padding: 0.65em;
+    display: grid;
+    place-items: center;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0.5em;
   }
   & .il-controls .il-tag:is([aria-expanded='true'], [data-filtered='true']) {
     color: var(--azure);
@@ -104,31 +104,6 @@
 
 @media (min-width: 1051px) {
   .sat-library .il-body {
-    & .il-title {
-      margin: 1.15em 0 0.45em;
-    }
-    & .il-title h1 .sat-sticker {
-      width: 2.6em;
-      margin: -0.65em 0;
-      transform: translateY(0.04em);
-    }
-    & .sat-links a {
-      font-size: min(2.14vw, 32px);
-      line-height: 1.12;
-      min-height: 3.28em;
-      padding: 0;
-    }
-    & .sat-links .sat-sticker {
-      width: 4.25em;
-      margin: -0.45em 0;
-    }
-    & .sat-links [aria-current]:after {
-      inset-inline: 11%;
-      height: 6px;
-    }
-    & .il-controls {
-      padding: 0.22em 0;
-    }
     & .il-card small {
       margin-top: 0.22em;
     }

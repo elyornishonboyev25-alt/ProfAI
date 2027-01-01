@@ -97,10 +97,11 @@ function ToolScene({
   )
 }
 export default function FreeToolsPage() {
+  const signedIn = useAuthStore((s) => Boolean(s.user))
   const t = useBillingText()
   return (
     <div className="launch-page ivy-landing tools-cinema">
-      <LaunchHeader />
+      {!signedIn && <LaunchHeader />}
       <main>
         <section className="tools-cinema-intro">
           <ProductObject kind="target" />

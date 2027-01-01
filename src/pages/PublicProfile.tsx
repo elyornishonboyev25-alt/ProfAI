@@ -116,6 +116,9 @@ export default function PublicProfile() {
       return fetchPublicProfile(nickname)
         .then((payload) => {
           if (!active || version !== requestVersion) return
+          if (!payload?.profile || !payload.visibility || !Number.isFinite(payload.profile.xp)) {
+            throw new Error(t('Please try again.', 'Qayta urinib ko‘ring.', 'Попробуйте ещё раз.'))
+          }
           setSnapshot({ key: requestKey, payload })
           setError(null)
         })

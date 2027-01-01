@@ -553,8 +553,8 @@
   }
 }
 
-/* IELTS shares the catalog primitives with SAT and Results. */
-.il-shell.ielts-library {
+/* Shared catalog and result history controls. */
+.il-shell:is(.ielts-library, .sat-library, .rs) {
   --ink: #101c34;
   --silver: #ced9eb;
   background: linear-gradient(180deg, #f4f8ff, #fff 34rem);
@@ -569,7 +569,7 @@
       font-weight: 780;
       letter-spacing: -0.04em;
     }
-    & .il-title .cover {
+    & .il-title :is(.cover, .sat-sticker) {
       width: 1.55em;
       margin: 0;
     }
@@ -580,7 +580,7 @@
     & .il-title input::placeholder {
       color: #61708a;
     }
-    & :is(.il-title label, .il-title a, .il-sort, .catalog-filter-trigger, .il-status button, .il-primary, .il-outline) {
+    & :is(.il-title label, .il-title a, .rs-practice, .il-sort, .catalog-filter-trigger, .il-controls > .il-status button, .il-primary, .il-outline) {
       min-height: 44px;
       padding-block: 0.5em;
       border-radius: 11px;
@@ -602,13 +602,13 @@
     & .il-controls {
       margin-block: 1.15em;
     }
-    & .il-status {
+    & .il-controls > .il-status {
       padding: 4px;
       background: #eaf0fa;
       border-radius: 13px;
       gap: 3px;
     }
-    & .il-status button {
+    & .il-controls > .il-status button {
       background: transparent;
       box-shadow: none;
       border: 0;
@@ -616,7 +616,7 @@
       min-height: 36px;
       border-radius: 9px;
     }
-    & .il-status button[aria-pressed='true'] {
+    & .il-controls > .il-status button[aria-pressed='true'] {
       background: white;
       color: var(--azure);
       box-shadow: 0 1px 4px #14244622;
@@ -668,11 +668,12 @@
       padding-top: 1em;
       font-size: 0.94em;
     }
-    & .il-primary {
+    & .il-primary,
+    & .mr-empty .mr-button.primary {
       background: var(--azure);
       box-shadow: 0 2px 4px #1245ad26;
     }
-    & .il-primary:enabled:hover {
+    & :is(.il-primary, .mr-empty .mr-button.primary):enabled:hover {
       background: #002dc4;
     }
     & .il-pages {
@@ -687,7 +688,7 @@
 }
 
 @media (max-width: 760px) {
-  .il-shell.ielts-library .il-body {
+  .il-shell:is(.ielts-library, .sat-library, .rs) .il-body {
     & .il-tabs[role] {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -701,7 +702,7 @@
       line-height: 1.2;
       min-height: 66px;
     }
-    & .il-status button {
+    & .il-controls > .il-status button {
       min-height: 40px;
       min-width: 0;
       overflow-wrap: anywhere;
@@ -715,8 +716,8 @@
   }
 }
 @media (max-width: 420px) {
-  .il-shell.ielts-library .il-body {
-    & .il-title .cover {
+  .il-shell:is(.ielts-library, .sat-library, .rs) .il-body {
+    & .il-title :is(.cover, .sat-sticker) {
       display: none;
     }
     & .il-title h1 {

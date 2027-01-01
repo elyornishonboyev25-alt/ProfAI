@@ -20,10 +20,10 @@
   --sn-ink: #0a1734;
   --row: clamp(33px, 4.78dvh, 49px);
   font:
-    750 clamp(14px, 1.1vw, 16px)/1.22 CrystalInter,
+    650 clamp(14px, 1.1vw, 16px)/1.22 CrystalInter,
     Arial,
     sans-serif;
-  letter-spacing: -0.035em;
+  letter-spacing: -0.018em;
   color: var(--sn-ink);
   background: white;
   & :is(button, a, input, h2) {
@@ -142,9 +142,9 @@
     font-size: 11px;
     letter-spacing: 0.105em;
     text-transform: uppercase;
-    color: #667796;
+    color: #50617e;
     margin: clamp(10px, 1.55dvh, 22px) 12px 6px;
-    font-weight: 850;
+    font-weight: 730;
   }
   & nav hr {
     border: 0;
@@ -584,5 +584,48 @@ body:has([data-study-layout]) dialog.study-popup[data-menu='account'][open] {
     & .leaderboard-heading { gap: 6px 12px; }
     & .leaderboard-goal-number { font-size: 1.55em; }
     & .leaderboard-empty { margin-block: 5px; padding-block: 6px; }
+  }
+}
+
+/* Keep workspace controls distinct from the public landing page palette. */
+@media (forced-colors: none) {
+  [data-study-layout] {
+    --ivy-navy-material: #152b50;
+    --ivy-study-action: #093ff3;
+    --ivy-shadow-navy: 0 3px 8px #1426421a;
+    --ivy-study-action-shadow: 0 2px 5px #144cff22;
+  }
+}
+.sn {
+  & [data-selected='true'] .sn-row {
+    font-weight: 730;
+  }
+  & [data-selected='true'] .sn-row :focus-visible {
+    outline-color: white;
+  }
+}
+.sn-mobile, .sn-drawer {
+  & :is(.profai-notifications-bell, .study-avatar, .sn-more, header button),
+  &.sn-mobile > button {
+    min-width: 44px;
+    min-height: 44px;
+    justify-content: center;
+  }
+  & .sn-search input {
+    font-size: 16px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sn .sn-row .sn-caret {
+    transition: none;
+  }
+}
+[data-study-layout] .workspace-main :where(a, button, select, summary, [role='tab']):focus-visible {
+  outline: 3px solid #235be2;
+  outline-offset: 2px;
+}
+@media (max-width: 759px) {
+  [data-study-layout] .workspace-main :where(a, button, input, select, textarea, [tabindex]) {
+    scroll-margin-block-start: 66px;
   }
 }

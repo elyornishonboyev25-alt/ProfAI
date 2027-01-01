@@ -27,8 +27,9 @@
     font-size: 4.45px;
   }
   .iv-page .iv-sat .iv-test span {
-    max-width: 9em;
+    white-space: normal;
     text-align: right;
+    text-wrap: balance;
   }
   .iv-page .iv-sat .iv-switch button {
     flex: 1;
@@ -127,4 +128,20 @@
 }
 .iv-articles .learning-pagination button:disabled {
   opacity: 0.45;
+}
+
+@container (max-width: 440px) {
+  .iv-page .iv-sat .iv-panel .iv-test {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 4px 12px;
+  }
+  .iv-page .iv-sat .iv-test span {
+    grid-column: 1;
+    margin: 0;
+    text-align: left;
+  }
+  .iv-page .iv-sat .iv-test svg {
+    grid-area: 1 / 2 / 3 / 3;
+  }
 }

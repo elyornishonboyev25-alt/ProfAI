@@ -1,3 +1,4 @@
+import ExamEntry from '@/components/ielts/ExamEntry'
 import WritingSubmissionFailure from '@/components/writing/WritingSubmissionFailure'
 import { useCheckpointState } from '@/hooks/useCheckpointState'
 import { useSessionCheckpoint } from '@/hooks/useSessionCheckpoint'
@@ -13,7 +14,7 @@ import { useIeltsAttemptResume } from '@/hooks/useIeltsAttemptResume'
 import { accountStorageFor } from '@/utils/accountStorage'
 import { useState, useEffect, useLayoutEffect, useCallback, useRef } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { ArrowLeft, Clock, RotateCcw, Send, Timer, TimerOff, Sparkles, Pen, AlertCircle, Crown, Lock } from 'lucide-react'
+import { RotateCcw, Send, Sparkles, AlertCircle, Crown, Lock } from 'lucide-react'
 import { evaluateWriting, type WritingEvaluation } from '@/services/geminiAI'
 import { writingVisualContext } from '@/lib/writingScoring'
 import { saveWritingAnalysis } from '@/utils/writingAnalysisStorage'
@@ -410,133 +411,8 @@ export default function IELTSWritingTestInterface({
   }, [handleSubmit, phase, timeRemaining, timerEnabled, awaitingStart])
 
   if (phase === 'landing') {
-    return (
-      <div className="min-h-screen bg-[linear-gradient(160deg,#fff7f7_0%,#fee2e2_52%,#fff_100%)] flex items-center justify-center p-6 relative overflow-hidden">
-
-        <div className="pointer-events-none absolute inset-0">
-          <div className="absolute -left-32 -top-32 h-96 w-96 rounded-full bg-ivy-200/40 blur-3xl" />
-          <div className="absolute -bottom-32 -right-32 h-96 w-96 rounded-full bg-orange-200/30 blur-3xl" />
-        </div>
-
-        <div className="max-w-4xl w-full relative z-10">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="text-center mb-12"
-          >
-            <h1 className="text-4xl lg:text-5xl font-black mb-4 tracking-tight bg-gradient-to-r from-ivy-600 via-ivy-500 to-orange-400 bg-clip-text text-transparent">
-              IELTS Writing {task.taskType === 'task1' ? 'Task 1' : 'Task 2'}
-            </h1>
-            <p className="text-slate-500 text-base font-light max-w-xl mx-auto">
-              {task.taskType === 'task1'
-                ? 'Summarise visual information in at least 150 words. Choose your preferred mode below.'
-                : 'Write an essay of at least 250 words in response to a point of view, argument, or problem.'}
-            </p>
-          </motion.div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <motion.button
-              type="button"
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.1 }}
-              whileHover={{ y: -4, scale: 1.01 }}
-              whileTap={{ scale: 0.98 }}
-              onClick={() => handleStart(true)}
-              className="group relative overflow-hidden rounded-3xl border border-ivy-100 bg-white/95 p-8 text-left shadow-[0_24px_55px_-36px_rgb(var(--ivy-primary-500-rgb)/0.45)] backdrop-blur-xl transition-all cursor-pointer"
-            >
-              <div className="absolute inset-0 bg-gradient-to-br from-ivy-600 to-ivy-600 opacity-0 group-hover:opacity-5 transition-opacity duration-500" />
-              <div className="relative z-10">
-                <div className="flex items-center gap-3 mb-6">
-                  <div className="w-12 h-12 bg-gradient-to-br from-ivy-500 to-ivy-500 rounded-2xl flex items-center justify-center shadow-lg shadow-ivy-500/20 group-hover:scale-110 transition-transform">
-                    <Timer className="w-6 h-6 text-white" />
-                  </div>
-                  <div>
-                    <h3 className="text-xl font-bold text-slate-900"><UiText text={"Simulation Mode"} /></h3>
-                    <span className="text-[10px] font-bold text-ivy-500 uppercase tracking-widest">
-                      <UiText text={"Exam Simulation"} />
-                    </span>
-                  </div>
-                </div>
-                <p className="text-slate-600 text-sm leading-relaxed mb-6 italic">
-                  <UiText text={"Practice under real exam conditions with a"} /> {task.durationMinutes}<UiText text={"-minute countdown timer. Build your time management skills."} />
-                </p>
-                <div className="space-y-3 mb-8">
-                  <div className="flex items-center gap-2 text-xs font-semibold text-ivy-400">
-                    <div className="w-1.5 h-1.5 rounded-full bg-ivy-500 animate-pulse" />
-                    <UiText text={"Strict"} /> {task.durationMinutes}<UiText text={"-minute limit"} />
-                  </div>
-                  <div className="flex items-center gap-2 text-xs font-semibold text-slate-500">
-                    <div className="w-1.5 h-1.5 rounded-full bg-ivy-500" />
-                    <UiText text={"Real-time word counter"} />
-                  </div>
-                </div>
-                <div className="w-full py-3.5 bg-gradient-to-r from-ivy-600 to-ivy-600 rounded-2xl text-white text-sm font-bold flex items-center justify-center shadow-lg shadow-ivy-500/25 group-hover:from-ivy-500 group-hover:to-ivy-500 transition-all">
-                  <UiText text={"Start Simulation"} />
-                </div>
-              </div>
-            </motion.button>
-
-            <motion.button
-              type="button"
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.2 }}
-              whileHover={{ y: -4, scale: 1.01 }}
-              whileTap={{ scale: 0.98 }}
-              onClick={() => handleStart(false)}
-              className="group relative overflow-hidden rounded-3xl border border-ivy-100 bg-white/95 p-8 text-left shadow-[0_24px_55px_-36px_rgb(var(--ivy-primary-500-rgb)/0.35)] backdrop-blur-xl transition-all cursor-pointer"
-            >
-              <div className="absolute inset-0 bg-gradient-to-br from-orange-500 to-amber-500 opacity-0 group-hover:opacity-5 transition-opacity duration-500" />
-              <div className="relative z-10">
-                <div className="flex items-center gap-3 mb-6">
-                  <div className="w-12 h-12 bg-gradient-to-br from-orange-500 to-amber-500 rounded-2xl flex items-center justify-center shadow-lg shadow-orange-500/20 group-hover:scale-110 transition-transform">
-                    <TimerOff className="w-6 h-6 text-white" />
-                  </div>
-                  <div>
-                    <h3 className="text-xl font-bold text-slate-900"><UiText text={"Practice Mode"} /></h3>
-                    <span className="text-[10px] font-bold text-orange-500 uppercase tracking-widest">
-                      <UiText text={"No Time Limit"} />
-                    </span>
-                  </div>
-                </div>
-                <p className="text-slate-600 text-sm leading-relaxed mb-6 italic">
-                  <UiText text={"Write at your own pace without time pressure. Perfect for learning structure and vocabulary."} />
-                </p>
-                <div className="space-y-3 mb-8">
-                  <div className="flex items-center gap-2 text-xs font-semibold text-slate-500">
-                    <div className="w-1.5 h-1.5 rounded-full bg-orange-500" />
-                    <UiText text={"Unlimited writing time"} />
-                  </div>
-                  <div className="flex items-center gap-2 text-xs font-semibold text-slate-500">
-                    <div className="w-1.5 h-1.5 rounded-full bg-amber-500" />
-                    <UiText text={"Focus on quality and structure"} />
-                  </div>
-                </div>
-                <div className="w-full py-3.5 bg-gradient-to-r from-orange-500 to-amber-500 rounded-2xl text-white text-sm font-bold flex items-center justify-center shadow-lg shadow-orange-500/25 group-hover:from-orange-400 group-hover:to-amber-400 transition-all">
-                  <UiText text={"Start Practice"} />
-                </div>
-              </div>
-            </motion.button>
-          </div>
-
-          <motion.div
-            className="mt-12 text-center"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.4 }}
-          >
-            <button
-              type="button"
-              onClick={onExit}
-              className="text-sm text-slate-500 hover:text-ivy-600 transition-colors flex items-center gap-2 mx-auto px-6 py-2 rounded-full border border-slate-200 hover:border-ivy-200 hover:bg-ivy-50/30"
-            >
-              <ArrowLeft className="w-4 h-4" /> <UiText text={"Return to Writing Tests"} />
-            </button>
-          </motion.div>
-        </div>
-      </div>
-    )
+    return <ExamEntry skill="Writing" title={task.title} minutes={effectiveDuration}
+      onExit={onExit} onSelect={mode => handleStart(mode === 'simulation')} />
   }
 
   if (phase === 'submitted') {

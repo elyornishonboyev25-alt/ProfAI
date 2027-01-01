@@ -206,17 +206,6 @@ export default function StudySidebar() {
               {arrow}
             </button>
           )}
-          {links && path && (
-            <button
-              className="sn-more"
-              aria-label={label + ' ' + menuLabel}
-              aria-expanded={show}
-              aria-controls={controlled}
-              onClick={toggle}
-            >
-              {arrow}
-            </button>
-          )}
         </div>
         {links && (
           <div id={controlled} className="sn-sub" hidden={!show}>

@@ -57,7 +57,7 @@ with sync_playwright() as p:
         tools = nav.locator('[data-id=tools] button')
         assert tools.get_attribute('aria-expanded') == 'false'
         tools.click()
-        for path in ['/academic-skills','/ai-tutor?exam=ielts','/community','/articles','/podcast','/shadowing-lab']:
+        for path in ['/ai-tutor?exam=ielts','/community','/articles','/podcast','/shadowing-lab']:
             nav.locator(f'a[href="{path}"]').wait_for()
         page.keyboard.press('Escape')
         assert tools.get_attribute('aria-expanded') == 'false'
@@ -75,7 +75,7 @@ with sync_playwright() as p:
     nav.locator('a[href="/profile?exam=ielts"]').click()
     page.locator('.il-status button[aria-pressed=true]').filter(has_text='IELTS').wait_for()
     classes = nav.locator('a[href="/learning-center"]')
-    page.locator('.rs-stats .rs-art').first.wait_for()
+    page.locator('.rs-stats .result-icon').first.wait_for()
     page.locator('.sn-side header button').click()
     page.locator('.sn-side[data-compact=true] .sn-expand').click()
     classes.click()
@@ -88,12 +88,10 @@ with sync_playwright() as p:
     for width, height in [(667, 375), (320, 568), (390, 844)]:
         page.set_viewport_size(dict(width=width, height=height))
         assert page.locator('.sn-drawer').evaluate('el => el.scrollHeight <= el.clientHeight')
-    page.locator('.sn-drawer a[href="/academic-skills"]').click()
-    page.wait_for_url('**/academic-skills')
-    page.locator('.skills-directory').wait_for()
-    assert page.locator('.skills-directory a').evaluate_all(
-        'links => links.map(link => link.pathname)'
-    ) == ['/community', '/articles', '/podcast', '/shadowing-lab']
+    assert not page.locator('a[href="/academic-skills"]').count()
+    page.locator('.sn-drawer a[href="/articles"]').click()
+    page.wait_for_url('**/articles')
+    page.locator('.read-library').wait_for()
     assert not page.locator('.sn-drawer[open], .ic-head').count()
     assert not page.locator('nav a[href="/owner"]').count()
     page.goto(BASE+'/owner', wait_until='domcontentloaded')
@@ -118,8 +116,13 @@ with sync_playwright() as p:
     page.locator('.sn-side[data-compact=false]').wait_for()
     nav.locator('a[href="/dashboard?view=plan"]').click()
     nav.locator('a[href="/dashboard?view=plan"][aria-current="page"]').wait_for()
+    page.locator('.sn-side .study-avatar').click()
+    account = page.locator('.study-popup[open] .study-account')
+    account.locator('a[href="/account"]').wait_for()
+    assert not account.locator('a[href="/premium"], a[href="/owner"]').count()
+    page.keyboard.press('Escape')
     page.locator('.sn-owner-bar a').click()
     page.locator('.owner-dashboard h1').wait_for()
     assert not errors, errors
     browser.close()
-    print('PASS: compact sidebar, Tools, sticker views, owner access and mobile drawer')
+    print('PASS: compact sidebar, Tools, results, account menu, owner access and mobile drawer')

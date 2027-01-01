@@ -1,25 +1,179 @@
+.exam-entry,
 .ielts-ready {
-  position: fixed; inset: 0; z-index: 240; display: grid; place-items: center; overflow-y: auto;
-  padding: 38px 24px; background: rgb(12 21 34 / .79); color: #fff; isolation: isolate;
-  font-family: Arial, Helvetica, sans-serif; text-align: center; overscroll-behavior: contain;
+  background: #f5f7fa;
+  color: #17283e;
+  font:
+    16px/1.55 Arial,
+    Helvetica,
+    sans-serif;
+  min-height: 100dvh;
 }
-.ielts-ready__content { width: min(960px, 100%); margin: auto; display: flex; flex-direction: column; align-items: center; }
-.ielts-ready__identity { max-width: 100%; margin-bottom: clamp(24px, 4vh, 46px); }
-.ielts-ready__identity > span { display: block; font-size: 14px; font-weight: 700; color: #d4e7ff; }
-.ielts-ready__identity p { margin: 8px 0 0; font-size: 13px; font-weight: 500; color: #d2dce8; line-height: 1.5; overflow-wrap: anywhere; }
-.ielts-ready__icon { width: clamp(78px, 9vw, 112px); height: clamp(78px, 9vw, 112px); margin-bottom: clamp(28px, 5vh, 52px); flex: none; }
-.ielts-ready__instructions { max-width: 850px; font-size: clamp(17px, 1.65vw, 22px); font-weight: 500; line-height: 1.65; text-wrap: pretty; }
-.ielts-ready__instructions p { margin: 0; }
-.ielts-ready__instructions p + p { margin-top: 8px; }
-.ielts-ready__prompt { margin: 28px 0 30px; font-size: clamp(16px, 1.6vw, 21px); font-weight: 600; line-height: 1.5; }
-.ielts-ready__start { display: inline-flex; justify-content: center; align-items: center; gap: 13px; min-width: 154px; min-height: 64px; padding: 16px 30px; border: 1px solid #d3e5ff87; border-radius: 10px; background: var(--ivy-study-action, linear-gradient(150deg, #425b76, #152236)); box-shadow: inset 0 1px 0 #ffffff4d, 0 12px 35px #06101e40; color: #fff; font: 700 19px/1.3 Arial, Helvetica, sans-serif; cursor: pointer; }
-.ielts-ready__start:hover:not(:disabled) { border-color: #fff; filter: brightness(1.16); }
-.ielts-ready button:focus-visible { outline: 3px solid #d5e8ff; outline-offset: 6px; }
-.ielts-ready button:disabled { cursor: wait; opacity: .7; }
-.ielts-ready__back { margin-top: 22px; padding: 9px 16px; border: 0; background: transparent; color: #dce7f4; font-size: 13px; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
-.ielts-ready__error { max-width: 680px; margin: 22px 0 0; padding: 12px 16px; border: 1px solid #fecaca60; border-radius: 9px; background: #301722b3; color: #ffe3e3; font-size: 14px; line-height: 1.6; }
-.ielts-ready__permission { max-width: 580px; margin: 20px 0 0; font-size: 14px; line-height: 1.6; color: #dfebfa; }
-.ielts-ready__spinner { animation: ielts-ready-spin 1s linear infinite; }
-@keyframes ielts-ready-spin { to { transform: rotate(360deg); } }
-@media (max-width: 540px) { .ielts-ready { padding: 26px 22px; } .ielts-ready__identity { margin-bottom: 28px; } .ielts-ready__identity p { font-size: 12px; } .ielts-ready__icon { margin-bottom: 28px; } .ielts-ready__prompt { margin: 22px 0 26px; } .ielts-ready__start { min-height: 58px; font-size: 18px; } }
-@media (prefers-reduced-motion: reduce) { .ielts-ready__spinner { animation: none; } }
+.ielts-ready {
+  position: fixed;
+  inset: 0;
+  z-index: 240;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: clamp(16px, 8vh, 90px) 16px;
+}
+.exam-entry > header,
+.ielts-ready__identity {
+  background: #17283e;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  padding: 15px 24px;
+  gap: 10px;
+}
+.exam-entry > header button,
+.ielts-ready__back {
+  background: none;
+  border: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.exam-entry > section,
+.ielts-ready__content {
+  width: min(800px, 100%);
+  margin: auto;
+  overflow-wrap: anywhere;
+}
+.exam-entry > section {
+  padding: clamp(24px, 7vh, 72px) 18px;
+}
+.exam-entry h1 {
+  font: 700 26px/1.3 Arial;
+  margin: 0;
+}
+.exam-entry p {
+  margin: 6px 0 20px;
+  color: #465b70;
+}
+.exam-options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr));
+  gap: 16px;
+}
+.exam-options article,
+.ielts-ready__content {
+  background: white;
+  border: 1px solid #d3dde7;
+  border-radius: 8px;
+  padding: 24px;
+  box-shadow: 0 3px 10px #14295408;
+}
+.exam-options article {
+  display: flex;
+  flex-direction: column;
+}
+.exam-options h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font: 700 19px/1.4 Arial;
+  margin: 0;
+}
+.exam-options button,
+.ielts-ready__start {
+  margin-top: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  color: white;
+  background: #195cb9;
+  border: 1px solid #195cb9;
+  min-height: 44px;
+  border-radius: 5px;
+  padding: 8px 20px;
+  font: 600 16px/1.35 Arial;
+  cursor: pointer;
+}
+.exam-options article:first-child button {
+  background: #f5faff;
+  color: #174d96;
+}
+.ielts-ready__identity {
+  margin: -24px -24px 24px;
+  border-radius: 7px 7px 0 0;
+}
+.ielts-ready__identity span {
+  font-weight: bold;
+  font-size: 20px;
+}
+.ielts-ready__identity p {
+  margin: 0;
+  font-size: 15px;
+}
+.ielts-ready__icon {
+  width: 28px;
+  height: 28px;
+  color: #31547a;
+  margin-bottom: 14px;
+}
+.ielts-ready__instructions p {
+  margin: 0 0 12px;
+  line-height: 1.65;
+}
+.ielts-ready__prompt {
+  margin: 22px 0 18px;
+  border-top: 1px solid #dde5ef;
+  padding-top: 18px;
+  font-weight: 600;
+}
+.ielts-ready__back {
+  margin: 10px;
+  color: #204b80;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.ielts-ready__permission,
+.ielts-ready__error,
+.exam-entry [role='alert'] {
+  margin: 16px 0;
+  padding: 12px;
+  color: #264365;
+  background: #eff6ff;
+}
+.ielts-ready__error,
+.exam-entry [role='alert'] {
+  background: #fff2f2;
+  color: #982534;
+}
+:is(.exam-entry, .ielts-ready) button:hover:enabled {
+  filter: brightness(0.9);
+}
+:is(.exam-entry, .ielts-ready) button:focus-visible {
+  outline: 3px solid #689cf0;
+  outline-offset: 3px;
+}
+:is(.exam-entry, .ielts-ready) button:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ielts-ready__spinner {
+    animation: ielts-ready-spin 1s linear infinite;
+  }
+}
+@keyframes ielts-ready-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* A test player can be shorter than the two stacked mode cards. */
+.reading-shell .exam-entry {
+  min-height: 0;
+  flex: 1;
+  overflow-y: auto;
+}
+.reading-shell .exam-entry h1 {
+  font-size: clamp(22px, 3vw, 26px);
+}

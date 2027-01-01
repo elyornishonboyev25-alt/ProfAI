@@ -1,3 +1,4 @@
+import ExamEntry from '@/components/ielts/ExamEntry'
 import { useStudyActivity,studyEvent } from '@/features/planner/activity'
 import { useCheckpointState } from '@/hooks/useCheckpointState'
 import { presentCambridgeListeningTest } from '@/data/cambridgeListeningPresentation'
@@ -21,8 +22,6 @@ import {
   ArrowPathIcon,
   BookmarkIcon,
   ChatBubbleBottomCenterTextIcon,
-  LightBulbIcon,
-  ComputerDesktopIcon,
   CheckIcon,
   ChevronDownIcon,
   XMarkIcon,
@@ -59,7 +58,6 @@ import BrandPageLoader from './common/BrandPageLoader'
 import { ReadingExamHeader, ReadingExamNavigation, ReadingExamArrows } from './ielts/ReadingExamChrome'
 import NotesPanel from './NotesPanel'
 import WordLookupModal from './vocab/WordLookupModal'
-import { useMotionPreferences } from '@/hooks/useMotionPreferences'
 import ListeningDiagram from './ListeningDiagram'
 import SourceListeningMap from './ielts/SourceListeningMap'
 import { listeningMapLayoutFor } from './ielts/listeningMapLayouts'
@@ -193,41 +191,6 @@ function CompactSelect({ options, value, onChange, disabled = false, label = 'Ch
         return <option key={option} value={token} title={option}>{token}</option>
       })}
     </select>
-  )
-}
-
-function PremiumCard({ children, onClick, className = "", gradient = "from-ivy-500 to-ivy-500" }: { children: React.ReactNode, onClick?: () => void, className?: string, gradient?: string }) {
-  const { reducedMotion, allowHoverMotion } = useMotionPreferences()
-  const divRef = useRef<HTMLDivElement>(null)
-  const [position, setPosition] = useState({ x: 0, y: 0 })
-
-  const handleMouseMove = (e: ReactMouseEvent<HTMLDivElement>) => {
-    if (!divRef.current) return
-    const rect = divRef.current.getBoundingClientRect()
-    setPosition({ x: e.clientX - rect.left, y: e.clientY - rect.top })
-  }
-
-  return (
-    <motion.div
-      ref={divRef}
-      onMouseMove={handleMouseMove}
-      onClick={onClick}
-      initial={reducedMotion ? false : { opacity: 0, y: 18 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.45, delay: 0.06 }}
-      whileHover={allowHoverMotion ? { y: -5 } : undefined}
-      whileTap={reducedMotion ? undefined : { scale: 0.98 }}
-      className={`relative overflow-hidden rounded-3xl border border-ivy-100 bg-white/95 backdrop-blur-xl shadow-[0_24px_55px_-36px_rgb(var(--ivy-primary-500-rgb)/0.45)] transition-all duration-300 group cursor-pointer ${className}`}
-    >
-      <div
-        className="pointer-events-none absolute -inset-px opacity-0 transition duration-300 group-hover:opacity-100"
-        style={{
-          background: `radial-gradient(600px circle at ${position.x}px ${position.y}px, rgb(var(--ivy-primary-500-rgb)/0.16), transparent)`,
-        }}
-      />
-      <div className={`absolute inset-0 bg-gradient-to-br ${gradient} opacity-0 group-hover:opacity-5 transition-opacity duration-500`} />
-      <div className="relative h-full z-10">{children}</div>
-    </motion.div>
   )
 }
 
@@ -3294,85 +3257,21 @@ export default function IELTSReadingInterface({
   }
 
   const renderStartScreen = () => (
-    <div className="ielts-start-screen h-full min-h-0 flex items-start justify-center p-4 sm:p-6 relative overflow-y-auto overflow-x-hidden w-full">
-      <div className="my-auto max-w-5xl w-full shrink-0 relative z-10">
-        <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="text-center mb-8">
-          <h1 className="text-5xl lg:text-6xl font-black mb-6 tracking-tight bg-gradient-to-r from-ivy-600 via-ivy-500 to-orange-400 bg-clip-text text-transparent">
-            {isListening ? <UiText text={"Academic Listening Test"} /> : <UiText text={"Academic Reading Test"} />}
-          </h1>
-          <p className="text-slate-600 text-lg font-light max-w-2xl mx-auto italic">
-            <UiText text={"Experience the authentic IELTS Computer-Delivered environment with Ivygoo precision."} />
-          </p>
-        </motion.div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          <PremiumCard onClick={() => { setTestMode('practice'); setShowModeModal(true); }} gradient="from-ivy-600 to-ivy-600" className="p-10">
-            <div className="flex items-center gap-4 mb-8">
-              <div className="w-14 h-14 bg-gradient-to-br from-ivy-500 to-ivy-500 rounded-2xl flex items-center justify-center shadow-lg shadow-ivy-500/20 group-hover:scale-110 transition-transform">
-                <LightBulbIcon className="w-8 h-8 text-white" />
-              </div>
-              <div>
-                <h3 className="text-2xl font-bold text-slate-900"><UiText text={"Practice Mode"} /></h3>
-                <span className="text-xs font-bold text-ivy-500 uppercase tracking-widest"><UiText text={"Casual Learning"} /></span>
-              </div>
-            </div>
-            <p className="text-slate-600 text-[15px] leading-relaxed mb-8 flex-1 italic group-hover:text-slate-700 transition-colors">
-              <UiText text={"Focus on accuracy and comprehension at your own pace. Perfect for initial preparation and understanding complex question types."} />
-            </p>
-            <div className="space-y-4 mb-10">
-              <div className="flex items-center gap-3 text-xs font-semibold text-slate-500">
-                <div className="w-1.5 h-1.5 rounded-full bg-ivy-500" /> {isListening ? <UiText text="Audio followed by 2 minutes to check answers" /> : <UiText text={"Customizable session time"} />}
-              </div>
-              <div className="flex items-center gap-3 text-xs font-semibold text-slate-500">
-                <div className="w-1.5 h-1.5 rounded-full bg-ivy-500" /> <UiText text={"Select specific parts to practice"} />
-              </div>
-            </div>
-            <div className="flex items-center gap-3">
-              <button type="button" disabled={startAccess?.busy} onClick={(event) => { event.stopPropagation(); setTestMode('practice'); setShowModeModal(true); }} className="w-full px-3 py-4 bg-gradient-to-r from-ivy-600 to-ivy-600 border border-ivy-500 rounded-2xl text-white text-sm font-bold flex items-center justify-center shadow-lg shadow-ivy-500/25 group-hover:from-ivy-500 group-hover:to-ivy-500 transition-all disabled:opacity-50">
-                <UiText text={"Enter Practice Library"} />
-              </button>
-
-            </div>
-          </PremiumCard>
-
-          <PremiumCard onClick={() => handleStartTest({ mode: 'simulation' })} gradient="from-ivy-700 to-ivy-600" className="p-10 border-ivy-200">
-            <div className="flex items-center gap-4 mb-8">
-              <div className="w-14 h-14 bg-gradient-to-br from-ivy-600 to-ivy-500 rounded-2xl flex items-center justify-center shadow-lg shadow-ivy-500/20 group-hover:scale-110 transition-transform">
-                <ComputerDesktopIcon className="w-8 h-8 text-white" />
-              </div>
-              <div>
-                <h3 className="text-2xl font-bold text-slate-900"><UiText text={"Simulation Mode"} /></h3>
-                <span className="text-xs font-bold text-ivy-600 uppercase tracking-widest"><UiText text={"Exam Simulation"} /></span>
-              </div>
-            </div>
-            <p className="text-slate-600 text-[15px] leading-relaxed mb-8 flex-1 italic group-hover:text-slate-700 transition-colors">
-              <UiText text={"Authentic IELTS CD environment. Replicates the high-pressure conditions of the real exam with strict timing and official layout standards."} />
-            </p>
-            <div className="space-y-4 mb-10">
-              <div className="flex items-center gap-3 text-xs font-bold text-ivy-400">
-                <div className="w-1.5 h-1.5 rounded-full bg-ivy-500 animate-pulse" /> {isListening ? <UiText text="Finishes 2 minutes after the audio ends" /> : <UiText text={"Strict {{value1}}-minute limit"} values={{ value1: String(test.duration) }} />}
-              </div>
-              <div className="flex items-center gap-3 text-xs font-semibold text-slate-500">
-                <div className="w-1.5 h-1.5 rounded-full bg-ivy-500" /> <UiText text={"Official scoring algorithms"} />
-              </div>
-            </div>
-            <div className="flex items-center gap-3">
-              <button type="button" disabled={startAccess?.busy} aria-busy={startAccess?.busy} onClick={event => { event.stopPropagation(); void handleStartTest({ mode: 'simulation' }) }} className="w-full px-3 py-4 bg-gradient-to-r from-ivy-600 to-ivy-600 rounded-2xl text-white text-sm font-bold flex items-center justify-center shadow-lg shadow-ivy-500/20 transform group-hover:scale-[1.02] transition-all disabled:opacity-50">
-                <UiText text={"Launch Final Simulation"} />
-              </button>
-
-            </div>
-          </PremiumCard>
-        </div>
-        {startAccess?.error && <p role="alert" className="mt-4 text-sm text-red-600"><UiText text={startAccess.error} /></p>}
-
-        <motion.div className="mt-16 text-center" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.5 }}>
-          <button type="button" onClick={onExit} className="text-sm text-slate-500 hover:text-ivy-600 transition-colors flex items-center gap-2 mx-auto px-6 py-2 rounded-full border border-white/5 hover:bg-white/5">
-            <ArrowLeftIcon className="w-4 h-4" /> <UiText text={"Return to"} /> {isListening ? <UiText text={"Listening"} /> : <UiText text={"Reading"} />} <UiText text={"Tests"} />
-          </button>
-        </motion.div>
-      </div>
-    </div>
+    <ExamEntry
+      skill={isListening ? 'Listening' : 'Reading'}
+      title={test.title}
+      minutes={isListening ? undefined : examDurationMinutes}
+      busy={startAccess?.busy}
+      error={startAccess?.error}
+      onExit={onExit}
+      onSelect={(mode) => {
+        if (mode === 'simulation') void handleStartTest({ mode })
+        else {
+          setTestMode(mode)
+          setShowModeModal(true)
+        }
+      }}
+    />
   )
 
   const selectionToolbarWidth = testMode === 'practice' && !isReviewMode && askAiEnabled ? 272 : 190
@@ -6510,7 +6409,7 @@ export default function IELTSReadingInterface({
       }}
       className={`reading-shell ielts-exam-workspace reading-scale-120 ${isTestActive ? 'reading-reference-workspace' : ''} ${isReviewMode && !isListening ? 'ielts-reading-review' : ''} reading-exam-typography ${isListening ? 'ielts-listening-workspace' : ''} ${contrastClass} reading-size-${textSizeMode} reading-font-${readingFont} flex flex-col h-dvh overflow-hidden relative z-50 bg-[linear-gradient(160deg,#ffffff_0%,#fff5f5_52%,#fffaf8_100%)] text-slate-900 transition-colors duration-300 font-sans`}
     >
-      {!isTestActive ? fullMockId ? (
+      {!isTestActive ? fullMockId ? !startAccess?.error ? <BrandPageLoader /> : (
         <div className="flex flex-1 items-center justify-center p-6" role="status">
           <div className="max-w-md text-center">
             <h1 className="text-2xl font-black text-slate-900"><UiText text={"Preparing your"} /> <span className="text-ivy-600">{isListening ? <UiText text={"Listening"} /> : <UiText text={"Reading"} />} <UiText text={"test"} /></span></h1>

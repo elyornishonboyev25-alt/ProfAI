@@ -317,3 +317,26 @@ dialog.study-popup {
   border-radius: 16px;
   font-weight: 780;
 }
+
+dialog.study-popup[data-menu='account'] .study-panel {
+  padding: 12px;
+  border-radius: 16px;
+  border: 1px solid #dce5f0;
+  box-shadow: 0 16px 54px #16264421;
+  & h2 { font-size: 18px; color: #14243f; }
+  & .study-account > * {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+    font: 540 14px/1.4 CrystalInter, Arial, sans-serif;
+    color: #304666;
+    padding: 10px;
+    border: 0;
+    border-radius: 9px;
+    justify-content: flex-start;
+  }
+  & .study-account svg { width: 17px; height: 17px; }
+  & .study-account select { margin-left: auto; font-size: 14px; }
+  & .study-account > :hover { background: #f2f6fd; }
+}

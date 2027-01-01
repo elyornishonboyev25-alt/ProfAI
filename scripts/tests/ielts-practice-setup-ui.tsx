@@ -25,7 +25,7 @@ export async function run() {
   const start = () => [...container.querySelectorAll<HTMLButtonElement>('button')].find(button => button.textContent?.trim() === 'Start Training Session')!
   try {
     await mount()
-    assert.equal(container.querySelector('[role="dialog"]'), null, 'Opening a full test shows the mode choice first')
+    assert.equal(Boolean(container.querySelector('[role="dialog"]')), false, 'Opening a full test shows the mode choice first')
     const practice = [...container.querySelectorAll<HTMLButtonElement>('button')].find(button => button.textContent?.trim() === 'Enter Practice Library')!
     await act(async () => practice.click())
     assert.ok(container.querySelector('[role="dialog"]'), 'Practice opens session settings')
@@ -44,16 +44,20 @@ export async function run() {
     await changeTime('23')
     assert.equal(start().disabled, false)
     await act(async () => start().click())
+    const ready = container.querySelector<HTMLButtonElement>('.ielts-ready__start')
+    assert.ok(ready, 'Confirm the practice instructions before timing the selected passage')
+    await act(async () => ready.click())
     await act(async () => { await new Promise(resolve => setTimeout(resolve, 400)) })
     await act(async () => window.dispatchEvent(new Event('pagehide')))
     const saved = JSON.parse(storage.getItem(key)!)
     assert.deepEqual(saved.selectedParts, [1], 'Only the selected original passage is delivered')
     assert.equal(saved.customTime, 23)
+    assert.ok(saved.deadline > Date.now(), 'Reading timer starts after confirmation')
     const deadline = saved.deadline
     await act(async () => root.unmount())
     root = createRoot(container)
     await mount()
-    assert.equal(container.querySelector('[role="dialog"]'), null, 'Resume does not reopen or reset setup')
+    assert.equal(Boolean(container.querySelector('[role="dialog"]')), false, 'Resume does not reopen or reset setup')
     await act(async () => window.dispatchEvent(new Event('pagehide')))
     assert.equal(JSON.parse(storage.getItem(key)!).deadline, deadline)
     assert.deepEqual(JSON.parse(storage.getItem(key)!).selectedParts, [1])

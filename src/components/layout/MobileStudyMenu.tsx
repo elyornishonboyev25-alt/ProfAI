@@ -15,7 +15,7 @@ export default function MobileStudyMenu({ owner }: { owner: boolean }) {
     else if (!open && dialog.current?.open) dialog.current.close()
   }, [open])
   const links = [
-    { path: '/academic-skills', label: 'Academic Skills', icon: BookOpen },
+    { path: '/vocabulary/ielts', label: 'Vocabulary', icon: BookOpen },
     { path: '/ai-tutor', label: 'AI Coach', icon: Bot },
     { path: '/community', label: 'Speaking Zone', icon: Users },
     { path: '/leaderboard', label: 'Leaderboard', icon: Trophy },

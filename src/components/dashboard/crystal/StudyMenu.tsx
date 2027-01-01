@@ -2,6 +2,10 @@ import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import {
   ArrowRight,
+  UserRound,
+  Languages,
+  Flag,
+  LogOut,
   Layers,
   ClipboardCheck,
   CircleCheck,
@@ -24,12 +28,11 @@ import {
 import { useBillingText } from '@/features/billing/copy'
 import { useCopy } from '@/i18n/interface'
 import { useAuthStore } from '@/store/authStore'
-import { hasOwnerAccess } from '@/utils/ownerAccess'
 import { apiClient } from '@/lib/apiClient'
 import './study-menu.css'
 
 type Group = { title: string; path?: string; items: [string, string, LucideIcon][] }
-export function useAcademicSkills(): Group['items'] {
+export function useStudyTools(): Group['items'] {
   const { c } = useCopy()
   return [
     [c('Speaking Zone'), '/community', Mic],
@@ -40,7 +43,7 @@ export function useAcademicSkills(): Group['items'] {
 }
 
 export function useStudyGroups(explore: boolean) {
-  const skills = useAcademicSkills()
+  const skills = useStudyTools()
   const { c } = useCopy()
   const t = useBillingText()
   const library = t('Test Library', 'Testlar kutubxonasi', 'Библиотека тестов')
@@ -96,8 +99,7 @@ export function useStudyGroups(explore: boolean) {
           ],
         },
         {
-          title: c('Academic Skills'),
-          path: '/academic-skills',
+          title: t('Tools', 'Vositalar', 'Инструменты'),
           items: skills,
         },
       ]
@@ -153,17 +155,11 @@ export function AccountMenu({ close }: { close: () => void }) {
   return (
     <div className="study-account">
       <Link onClick={close} to={user ? '/account' : '/login'}>
+        <UserRound />
         {user ? t('My Profile', 'Profilim', 'Мой профиль') : t('Log in', 'Kirish', 'Войти')}
       </Link>
-      <Link onClick={close} to="/premium">
-        Premium
-      </Link>
-      {hasOwnerAccess(user?.email, user?.nickname) && (
-        <Link onClick={close} to="/owner">
-          {c('Owner dashboard')}
-        </Link>
-      )}
       <label>
+        <Languages />
         {t('Language', 'Til', 'Язык')}
         <select value={i18n.language.slice(0, 2)} onChange={(e) => void i18n.changeLanguage(e.target.value)}>
           <option value="en">English</option>
@@ -177,6 +173,7 @@ export function AccountMenu({ close }: { close: () => void }) {
           window.dispatchEvent(new Event('profai:report-issue'))
         }}
       >
+        <Flag />
         {c('Report an issue')}
       </button>
       {user && (
@@ -186,6 +183,7 @@ export function AccountMenu({ close }: { close: () => void }) {
             void logout()
           }}
         >
+          <LogOut />
           {t('Log out', 'Chiqish', 'Выйти')}
         </button>
       )}

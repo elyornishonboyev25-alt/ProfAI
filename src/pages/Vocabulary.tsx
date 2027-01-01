@@ -167,9 +167,9 @@ export default function Vocabulary() {
       <div className="skills-page">
         <section className="skills-shell vocabulary-arena" aria-labelledby="arena-title">
           <header>
-            <button type="button" onClick={() => navigate('/academic-skills')}>
+            <button type="button" onClick={() => navigate('/ielts')}>
               <ArrowLeft aria-hidden="true" />
-              {c('Back to Academic Skills')}
+              {c('Dashboard')}
             </button>
             <h1 id="arena-title">{c('Vocabulary Arena')}</h1>
             <p>

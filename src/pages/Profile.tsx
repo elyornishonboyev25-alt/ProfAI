@@ -46,18 +46,13 @@ import WritingResultRow from '@/components/results/WritingResultRow'
 
 import CrystalHeader from '@/components/dashboard/crystal/CrystalHeader'
 import { useBillingText } from '@/features/billing/copy'
-import { ArrowRight } from 'lucide-react'
+import { ArrowRight, ClipboardCheck, GraduationCap, CalendarDays } from 'lucide-react'
 import '@/components/catalog/library.css'
 import '@/components/results/history.css'
 const art: Record<ResultSkill, number> = { reading: 6, listening: 5, writing: 8, speaking: 7, mock: 0, sat: 1 }
-function Sticker({ index }: { index: number }) {
-  return (
-    <i
-      aria-hidden="true"
-      className="rs-art"
-      style={{ backgroundPosition: (index % 3) * 50 + '% ' + Math.floor(index / 3) * 50 + '%' }}
-    />
-  )
+function ResultIcon({ index }: { index: number }) {
+  const Icon = [Trophy, ClipboardCheck, BookOpen, GraduationCap, CalendarDays, Headphones, BookOpen, Mic, PenLine][index]
+  return <Icon aria-hidden="true" className="result-icon" />
 }
 const MOCK_SECTION_ICONS: Record<MockSectionKey, typeof BookOpen> = {
   listening: Headphones,
@@ -289,7 +284,7 @@ export default function Profile() {
         <div className="il-title">
           <h1>
             {c('My Results')}
-            <Sticker index={0} />
+            <ResultIcon index={0} />
           </h1>
           <label>
             <Search />
@@ -309,7 +304,7 @@ export default function Profile() {
         <div className="rs-stats">
           {stats.map(([value, label], i) => (
             <div key={label} title={label === c('Last test') && latest ? formatDate(latest.completedAt) : undefined}>
-              <Sticker index={i === stats.length - 1 ? 4 : exam === 'SAT' && i === 1 ? 3 : i + 1} />
+              <ResultIcon index={i === stats.length - 1 ? 4 : exam === 'SAT' && i === 1 ? 3 : i + 1} />
               <span>
                 <b>{value}</b>
                 {label}
@@ -392,7 +387,7 @@ export default function Profile() {
                     <li className="rs-item" key={record.id}>
                       <div className="rs-line">
                         <div className="rs-test">
-                          <Sticker index={art[record.skill]} />
+                          <ResultIcon index={art[record.skill]} />
                           <div>
                             <details>
                               <summary>

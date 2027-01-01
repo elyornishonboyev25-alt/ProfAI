@@ -1,3 +1,5 @@
+import BrandPageLoader from '@/components/common/BrandPageLoader'
+import ExamEntry from '@/components/ielts/ExamEntry'
 import WritingSubmissionFailure from '@/components/writing/WritingSubmissionFailure'
 import type { FullMockSectionResult } from '@/utils/ieltsMockCatalog'
 import { useCheckpointState } from '@/hooks/useCheckpointState'
@@ -15,11 +17,9 @@ import { permitExamRetake } from '@/features/billing/ExperienceFeedback'
 import { accountStorageFor } from '@/utils/accountStorage'
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import { AlertCircle, ArrowLeft, ArrowRight, CheckCircle2, Crown, Lightbulb, Maximize2, Monitor, RotateCcw, Send } from 'lucide-react'
+import { AlertCircle, ArrowRight, Crown, Maximize2, RotateCcw, Send } from 'lucide-react'
 
-import { AnimatedBackground } from '@/components/AnimatedBackground'
 import IeltsReadyOverlay from '@/components/ielts/IeltsReadyOverlay'
-import { useMotionPreferences } from '@/hooks/useMotionPreferences'
 import WritingTaskDiagram from '@/components/writing/WritingTaskDiagram'
 import WritingDataVisual from '@/components/writing/WritingDataVisual'
 import WritingTaskImage from '@/components/writing/WritingTaskImage'
@@ -420,51 +420,9 @@ export default function IELTSWritingFullTestInterface({
   }, [handleSubmit, phase, timeRemaining, timerEnabled, awaitingStart])
 
   if (phase === 'landing') {
-    if (inFullMock) return <div className="flex min-h-dvh items-center justify-center bg-white p-6 text-center" role="status"><h1 className="text-2xl font-black text-slate-900"><UiText text={"Preparing your"} /> <span className="text-ivy-600"><UiText text={"Writing test"} /></span></h1></div>
-    return (
-      <div className="relative flex min-h-screen w-full items-center justify-center overflow-hidden bg-[linear-gradient(160deg,#fff7f7_0%,#fee2e2_52%,#fff_100%)] p-6">
-        <AnimatedBackground />
-
-        <div className="relative z-10 w-full max-w-5xl">
-          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="mb-16 text-center">
-            <h1 className="mb-6 bg-gradient-to-r from-ivy-600 via-ivy-500 to-orange-400 bg-clip-text text-5xl font-black tracking-tight text-transparent lg:text-6xl">
-              {fullTest.title}
-            </h1>
-            <p className="mx-auto max-w-2xl text-lg font-light italic text-slate-600">
-              <UiText text={"Experience the authentic IELTS Computer-Delivered environment with Ivygoo precision."} />
-            </p>
-          </motion.div>
-
-          <div className="grid grid-cols-1 gap-8 md:grid-cols-2">
-            <ModeCard
-              icon={<Lightbulb className="h-8 w-8" />}
-              title={uiCopy("Practice Mode")}
-              eyebrow="Casual Learning"
-              description={uiCopy("Write at your own pace without time pressure. Perfect for learning structure and vocabulary.")}
-              features={['Unlimited writing time', 'Task 1: 150+ words · Task 2: 250+ words']}
-              buttonLabel={uiCopy("Start Practice")}
-              onClick={() => handleStart(false)}
-            />
-            <ModeCard
-              icon={<Monitor className="h-8 w-8" />}
-              title={uiCopy("Simulation Mode")}
-              eyebrow="Exam Simulation"
-              description={uiCopy("Authentic IELTS CD environment. Replicates the high-pressure conditions of the real exam with strict timing and official layout standards.")}
-              features={[`Strict ${effectiveDuration}-minute limit across both tasks`, 'IELTS Writing band scoring']}
-              buttonLabel={uiCopy("Launch Final Simulation")}
-              simulation
-              onClick={() => handleStart(true)}
-            />
-          </div>
-
-          <motion.div className="mt-16 text-center" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.4 }}>
-            <button type="button" onClick={onExit} className="mx-auto flex items-center gap-2 rounded-full border border-white/5 px-6 py-2 text-sm text-slate-500 transition-colors hover:bg-white/5 hover:text-ivy-600">
-              <ArrowLeft className="h-4 w-4" /> <UiText text={"Return to Writing Tests"} />
-            </button>
-          </motion.div>
-        </div>
-      </div>
-    )
+    if (inFullMock) return <BrandPageLoader />
+    return <ExamEntry skill="Writing" title={fullTest.title} minutes={effectiveDuration}
+      onExit={onExit} onSelect={mode => handleStart(mode === 'simulation')} />
   }
 
   if (phase === 'submitted') {
@@ -564,34 +522,6 @@ export default function IELTSWritingFullTestInterface({
         </div>
       ) : null}
     </div>
-  )
-}
-
-function ModeCard({ icon, title, eyebrow, description, features, buttonLabel, simulation = false, onClick }: { icon: React.ReactNode; title: string; eyebrow: string; description: string; features: string[]; buttonLabel: string; simulation?: boolean; onClick: () => void }) {
-  const { reducedMotion, allowHoverMotion } = useMotionPreferences()
-  return (
-    <motion.div initial={reducedMotion ? false : { opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.45, delay: simulation ? 0.12 : 0.06 }} whileHover={allowHoverMotion ? { y: -5 } : undefined} className={`group relative flex h-full flex-col overflow-hidden rounded-3xl border bg-white/95 p-6 text-left shadow-[0_24px_55px_-36px_rgb(var(--ivy-primary-500-rgb)/0.45)] backdrop-blur-xl transition-all duration-300 sm:p-10 ${simulation ? 'border-ivy-200' : 'border-ivy-100'}`}>
-      <div className={`pointer-events-none absolute inset-0 bg-gradient-to-br opacity-0 transition-opacity duration-500 group-hover:opacity-5 ${simulation ? 'from-ivy-700 to-ivy-600' : 'from-ivy-600 to-ivy-600'}`} />
-      <div className="relative z-10 flex h-full w-full flex-col">
-        <div className="mb-8 flex items-center gap-4">
-          <span className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br to-ivy-500 text-white shadow-lg shadow-ivy-500/20 transition-transform group-hover:scale-110 ${simulation ? 'from-ivy-600' : 'from-ivy-500'}`}>{icon}</span>
-          <div>
-            <h2 className="text-2xl font-bold text-slate-900"><UiText text={title} /></h2>
-            <p className={`text-xs font-bold uppercase tracking-widest ${simulation ? 'text-ivy-600' : 'text-ivy-500'}`}><UiText text={eyebrow} /></p>
-          </div>
-        </div>
-        <p className="mb-8 flex-1 text-[15px] italic leading-relaxed text-slate-600 transition-colors group-hover:text-slate-700"><UiText text={description} /></p>
-        <ul className="mb-10 space-y-4">
-          {features.map((feature, index) => (
-            <li key={feature} className={`flex items-center gap-3 text-xs ${simulation && index === 0 ? 'font-bold text-ivy-400' : 'font-semibold text-slate-500'}`}>
-              <span className={`h-1.5 w-1.5 shrink-0 rounded-full ${index === 0 && simulation ? 'animate-pulse bg-ivy-500' : index === 1 && !simulation ? 'bg-ivy-500' : 'bg-ivy-500'}`} />
-              <UiText text={feature} />
-            </li>
-          ))}
-        </ul>
-        <button type="button" onClick={onClick} className={`flex w-full items-center justify-center rounded-2xl bg-gradient-to-r from-ivy-600 to-ivy-600 py-4 text-center text-sm font-bold text-white shadow-lg transition-all ${simulation ? 'shadow-ivy-500/20 group-hover:scale-[1.02]' : 'border border-ivy-500 shadow-ivy-500/25 group-hover:from-ivy-500 group-hover:to-ivy-500'}`}><UiText text={buttonLabel} /></button>
-      </div>
-    </motion.div>
   )
 }
 

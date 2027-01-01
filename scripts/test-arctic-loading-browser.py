@@ -2,6 +2,7 @@
 
 Local synthetic fixtures only. Screenshots are excluded from source commits.
 """
+import os
 import ast
 import asyncio
 import json
@@ -31,7 +32,7 @@ async def fixtures(route):
 
 async def main():
  async with async_playwright() as p:
-  browser=await p.chromium.launch(channel='msedge',headless=True)
+  browser=await p.chromium.launch(executable_path=os.getenv('CHROME_BIN'),headless=True)
   async def context():
    ctx=await browser.new_context(viewport={'width':1600,'height':945},reduced_motion='reduce')
    await ctx.route('**/api/**',fixtures)
@@ -43,23 +44,23 @@ async def main():
     await release.wait(); await route.continue_()
    await page.route('**/src/main.tsx*',hold_main)
    await page.goto(BASE+'/dashboard',wait_until='commit',timeout=180000)
-   await page.locator('#profai-boot .brand-loading-icon').wait_for()
+   await page.locator('#profai-boot .page-skeleton').wait_for()
    await page.wait_for_function("[...document.querySelectorAll('#profai-boot img')].every(i=>i.complete&&i.naturalWidth>0)")
    geometry=[]
    for width,height in [(1920,1080),(1600,945),(1440,900),(1280,800),(768,1024),(390,844)]:
     await page.set_viewport_size({'width':width,'height':height})
-    box=await page.locator('.brand-loading-composition').bounding_box()
+    box=await page.locator('.page-skeleton').bounding_box()
     assert abs(box['x']+box['width']/2-width/2)<1
-    assert abs(box['y']+box['height']/2-height/2)<1
-    assert box['width']==(136 if width<=480 else 150)
-    assert await page.locator('.brand-loading-icon').evaluate('e=>getComputedStyle(e).animationName')=='none'
-    assert await page.locator('.brand-loading-fill').evaluate('e=>getComputedStyle(e).animationName')=='none'
+    assert 0 < box['width'] <= width
+    assert await page.locator('#profai-boot img, #profai-boot svg').count()==0
+    assert await page.locator('.page-skeleton').get_attribute('data-layout')=='overview'
+    assert await page.locator('.page-skeleton').evaluate('e=>getComputedStyle(e).animationName')=='none'
     await page.screenshot(path=str(OUT/f'startup-{width}.png'))
     geometry.append({'width':width,'height':height,'composition':box})
    (OUT/'geometry.json').write_text(json.dumps(geometry,indent=2),encoding='utf8')
    print('PASS: six centered startup sizes and reduced motion',flush=True)
    release.set()
-   await page.wait_for_selector('.dashboard-target-card',state='attached',timeout=180000)
+   await page.wait_for_selector('[data-exam-dashboard] h1',state='attached',timeout=180000)
    assert await page.locator('#profai-boot').count()==0
    print('PASS: real startup request release',flush=True)
    await ctx.close()
@@ -75,25 +76,16 @@ async def main():
    assert await page.locator('[aria-valuenow]').count()==0
    await page.screenshot(path=str(OUT/'route-pending.png'))
    await page.emulate_media(reduced_motion='no-preference')
-   assert await page.locator('.brand-loading-fill:visible').evaluate('e=>getComputedStyle(e).animationDuration')=='1.4s'
-   assert await page.locator('.brand-loading-icon:visible').evaluate('e=>getComputedStyle(e).animationName')=='none'
+   assert await page.locator('.page-skeleton:visible').evaluate('e=>getComputedStyle(e).animationName')=='skeleton-breathe'
    release.set()
-   await page.wait_for_selector('.dashboard-target-card',timeout=120000)
+   await page.wait_for_selector('[data-exam-dashboard] h1',timeout=120000)
    assert await page.locator('.brand-page-loader:visible').count()==0
    await page.emulate_media(reduced_motion='reduce')
-   await page.locator('.liquid-sidebar .brand-logo-artwork').evaluate('i=>i.decode()')
+   await page.locator('.sn-side').wait_for()
    await page.screenshot(path=str(OUT/'sidebar-expanded.png'))
-   await page.get_by_role('button',name='Collapse sidebar',exact=True).click()
-   assert await page.locator('.liquid-sidebar .brand-mark').is_visible()
-   assert await page.locator('.liquid-sidebar .brand-logo:visible').count()==0
-   mark=await page.locator('.liquid-sidebar .brand-mark').bounding_box()
-   toggle=await page.get_by_role('button',name='Expand sidebar',exact=True).bounding_box()
-   assert mark['y']>=toggle['y'] and mark['y']+mark['height']<=toggle['y']+toggle['height']
-   await page.screenshot(path=str(OUT/'sidebar-collapsed.png'))
-   await page.get_by_role('button',name='Expand sidebar',exact=True).click()
-   await page.evaluate("document.documentElement.classList.add('dark')")
-   assert await page.locator('.liquid-sidebar .brand-logo-artwork').is_visible()
-   await page.screenshot(path=str(OUT/'dashboard-dark.png'))
+   await page.locator('.sn-side header button').click()
+   await page.locator('.sn-side[data-compact=true] .sn-expand').click()
+   await page.locator('.sn-side[data-compact=false]').wait_for()
    for size in (16,32,48):
     href=await page.locator(f'link[rel=icon][sizes="{size}x{size}"]').get_attribute('href')
     response=await ctx.request.get(BASE+href)
@@ -106,11 +98,11 @@ async def main():
    await page.goto(BASE+'/dashboard',wait_until='domcontentloaded',timeout=180000)
    await page.get_by_role('button',name='Try again',exact=True).wait_for(timeout=20000)
    assert await page.locator('#profai-boot').get_attribute('aria-busy')=='false'
-   assert not await page.locator('.brand-loading-track').is_visible()
+   assert not await page.locator('#profai-boot .page-skeleton').is_visible()
    await page.screenshot(path=str(OUT/'startup-error-retry.png'))
    await ctx.close()
    (OUT/'geometry.json').write_text(json.dumps(geometry,indent=2),encoding='utf8')
-   print('PASS: six centered startup sizes, genuine lazy-route release, one status, stable logo, reduced motion, sidebar variants, PNG responses, startup failure/retry.')
+   print('PASS: six centered startup sizes, genuine lazy-route release, one status, unbranded skeletons, reduced motion, sidebar variants, PNG responses, startup failure/retry.')
   finally:
    await browser.close()
 

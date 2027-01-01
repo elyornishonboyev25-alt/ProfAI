@@ -105,32 +105,13 @@ export default function ShadowingLab() {
   )
   const first = featured === SHADOWING_CATALOG[0]
   const search = t('Search lessons', 'Dars qidirish', 'Поиск уроков')
-  function art(item: typeof featured) {
-    const index = SHADOWING_CATALOG.indexOf(item)
-    return (
-      <span className="lab-art" aria-hidden="true">
-        {index < 3 ? (
-          <i className={['film', 'speech', 'award'][index]} />
-        ) : (
-          <img
-            src={item.thumbnailUrl}
-            loading="lazy"
-            alt=""
-            onError={(e) => {
-              e.currentTarget.hidden = true
-            }}
-          />
-        )}
-      </span>
-    )
-  }
   return (
     <div className="lab-library bg-white">
       <div className="pod-home lab-home">
         <header>
-          <Link to="/academic-skills">
+          <Link to="/ielts">
             <ArrowLeft />
-            {t('Back to Academic Skills', 'Academic Skills’ga qaytish', 'Назад к Academic Skills')}
+            {t('Dashboard', 'Bosh sahifa', 'Главная')}
           </Link>
           <h1>{c('Shadowing Lab')}</h1>
           <p>
@@ -183,7 +164,6 @@ export default function ShadowingLab() {
         {featured && (
           <>
             <section className="pod-feature">
-              {art(featured)}
               <div>
                 <strong>{t('Featured lesson', 'Tanlangan dars', 'Урок дня')}</strong>
                 <h2>{first ? 'What Makes a Good Director' : featured.title}</h2>
@@ -221,7 +201,6 @@ export default function ShadowingLab() {
                   className="pod-episode-row"
                   onClick={() => void openVideo(item.youtubeId)}
                 >
-                  {art(item)}
                   <span>{item.title}</span>
                   <span className="pod-blue">
                     <Play />

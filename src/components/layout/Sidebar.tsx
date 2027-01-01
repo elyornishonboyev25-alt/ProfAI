@@ -78,7 +78,7 @@ export function Sidebar({ concealed = false, collapsed = false, onToggle }: { co
       </NavLink>)}
       <details className="liquid-secondary-nav">
         <summary>{c('Study tools')}<ChevronDown size={15} /></summary>
-        <NavLink to="/academic-skills"><Languages size={18} />{c('Academic Skills')}</NavLink>
+        <NavLink to="/vocabulary/ielts"><Languages size={18} />{c('Vocabulary')}</NavLink>
         <NavLink to="/ai-tutor"><Bot size={18} />{c('AI Coach')}</NavLink>
         <NavLink to="/community"><Users size={18} />{c('Speaking Zone')}</NavLink>
         <NavLink to="/leaderboard"><Trophy size={18} />{c('Leaderboard')}</NavLink>

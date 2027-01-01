@@ -86,11 +86,6 @@
     text-align: left;
     border-radius: inherit;
   }
-  & .sn-row .sn-more {
-    width: 35px;
-    justify-content: center;
-    border-radius: 10px;
-  }
   & .sn-row .sn-caret {
     width: 16px;
     color: inherit;
@@ -109,9 +104,6 @@
   & .sn-row:has([aria-expanded='true']) {
     background: #edf3ff;
     color: #093bcc;
-  }
-  & .sn-row .sn-more:hover {
-    background: #749cff30;
   }
   & [data-selected='true'] .sn-row {
     background: #edf3ff;
@@ -225,7 +217,7 @@
 }
 .sn-side[data-compact='true'] {
   padding-inline: 9px;
-  & :is(header, .sn-name, .sn-more, .sn-caret, .sn-row span) {
+  & :is(header, .sn-name, .sn-caret, .sn-row span) {
     display: none;
   }
   & .sn-expand {
@@ -306,9 +298,6 @@ body:has(.sn-drawer[open]) {
 }
 .sn-drawer .sn-sub a {
   min-height: 42px;
-}
-.sn-drawer .sn-row .sn-more {
-  width: 48px;
 }
 @media (min-width: 760px) {
   [data-study-layout]
@@ -496,8 +485,20 @@ body:has([data-study-layout]) dialog.study-popup[data-menu='account'][open] {
   & .sn-membership {
     border-top: 1px solid #e5e9f0;
     padding-top: 4px;
-    height: var(--row);
+    height: 50px;
     flex: none;
+    & .sn-set { height: 100%; }
+    & .sn-row {
+      background: linear-gradient(115deg, #f0f5ff, #f7f6ff);
+      border: 1px solid #e0e7f8;
+      color: #304b80;
+      font-weight: 630;
+    }
+    & [data-selected=true] .sn-row, & .sn-row:hover {
+      background: #e7efff;
+      border-color: #c2d5fb;
+      color: #184aad;
+    }
   }
   & .sn-membership svg {
     color: #8260cd;
@@ -597,18 +598,14 @@ body:has([data-study-layout]) dialog.study-popup[data-menu='account'][open] {
   overflow: clip;
 }
 .sn-drawer nav:has([aria-expanded='true']) {
-  --rows: 15;
+  --rows: 14;
   &:has([href='/sat/question-bank']) {
     --rows: 13;
   }
   & .sn-set:has([aria-expanded='true']) {
     display: grid;
-    grid-row: span 7;
-    grid-template-rows: 1fr 6fr;
-  }
-  & .sn-set:has(.sn-more[aria-expanded='true']) {
-    grid-row: span 5;
-    grid-template-rows: 1fr 4fr;
+    grid-row: span 6;
+    grid-template-rows: 1fr 5fr;
   }
   & .sn-sub {
     display: grid;
@@ -653,10 +650,7 @@ body:has([data-study-layout]) dialog.study-popup[data-menu='account'][open] {
   }
   .sn-drawer nav:has([aria-expanded='true']) .sn-set:has([aria-expanded='true']) {
     grid-column: 2;
-    grid-row: 1 / span 7;
-    &:has(.sn-more) {
-      grid-row: 1 / span 5;
-    }
+    grid-row: 1 / span 6;
   }
   .sn-drawer .sn-sub {
     margin-left: 4px;

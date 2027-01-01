@@ -1,10 +1,10 @@
 :host {
-  --ink: #282b29;
+  --ink: #14243f;
   --sub: #536785;
   --blue: #355f89;
-  --line: #e3dfd5;
+  --line: #dce5f0;
   --ice: #f5f7fa;
-  --pad: clamp(18px, 2cqw, 28px);
+  --pad: clamp(14px, 1.65cqw, 21px);
   display: block;
   container-type: inline-size;
   font:
@@ -33,13 +33,13 @@ b {
   font-weight: 730;
 }
 h1 {
-  font-size: clamp(24px, 3cqw, 35px);
+  font-size: clamp(22px, 2.7cqw, 29px);
   letter-spacing: -0.055em;
   line-height: 1.17;
   overflow-wrap: anywhere;
 }
 h2 {
-  font-size: 23px;
+  font-size: 20px;
   line-height: 1.22;
   letter-spacing: -0.045em;
 }
@@ -188,35 +188,25 @@ header > div:first-child {
   margin-left: auto;
 }
 .summit {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  border-radius: 26px;
-  background: linear-gradient(113deg, #e1edff, #edf4ff 43%, #c8daf7);
-  box-shadow: 0 8px 25px #2449860b;
-  min-height: clamp(228px, 22cqw, 294px);
-  display: flex;
-  align-items: center;
-  padding: clamp(26px, 3cqw, 42px) clamp(23px, 3.6cqw, 50px);
+  border: 1px solid #d6e4fa;
+  background: linear-gradient(115deg, #eff5ff, #f8fbff);
+  padding: var(--pad);
+  border-radius: 16px;
 }
-.summit:before,
-.summit:after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  border-radius: inherit;
-}
-.summit:before {
-  left: 46%;
-  background: url('./skyline.webp') 0 11% / 190% auto no-repeat;
-  mask-image: linear-gradient(90deg, transparent, black 41%);
-}
-.summit:after {
-  box-shadow: inset 0 0 0 1px #96b4df47;
-}
-.summit > div {
-  width: 56%;
+@container (min-width: 660px) {
+  .summit>div {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 24px;
+  }
+  .summit .hero-actions {
+    grid-column: 2;
+    grid-row: 1 / span 3;
+    align-self: center;
+    margin-top: 0;
+    flex-direction: column;
+    align-items: stretch;
+  }
 }
 .kicker {
   font-size: 12px;
@@ -234,16 +224,16 @@ header > div:first-child {
   margin-inline: 4px;
 }
 .summit h2 {
-  font-size: clamp(33px, 3.75cqw, 50px);
+  font-size: clamp(20px, 2.4cqw, 25px);
   line-height: 1.08;
   letter-spacing: -0.056em;
-  margin: 11px 0 9px;
+  margin: 7px 0 5px;
   overflow-wrap: anywhere;
   text-wrap: balance;
 }
 .summit p {
   max-width: 485px;
-  font-size: clamp(15px, 1.42cqw, 18px);
+  font-size: 14px;
   color: #374f71;
   line-height: 1.45;
 }
@@ -253,7 +243,7 @@ header > div:first-child {
   gap: 12px 22px;
 }
 .hero-actions .dark {
-  min-height: 47px;
+  min-height: 42px;
   padding: 0 22px;
   gap: 15px;
   font-size: 15px;
@@ -274,7 +264,7 @@ aside,
 .box {
   background: #ffffffed;
   border: 1px solid var(--line);
-  border-radius: 22px;
+  border-radius: 15px;
   box-shadow:
     0 6px 22px #23447707,
     0 1px 2px #1a427706;
@@ -316,7 +306,7 @@ aside,
   display: grid;
   grid-template-columns: repeat(7, 1fr);
   gap: 8px;
-  margin: 20px 0;
+  margin: 14px 0;
 }
 .week button {
   flex-direction: column;
@@ -326,7 +316,7 @@ aside,
   font-weight: 550;
   border-radius: 14px;
   font-size: 13px;
-  padding: 10px 0;
+  padding: 7px 0;
 }
 .week b {
   font-size: 18px;
@@ -334,7 +324,7 @@ aside,
 }
 .week button[aria-pressed='true'],
 .week button[aria-pressed='true']:hover:enabled {
-  background: linear-gradient(135deg, #3267fb, #1144d7);
+  background: #2458c8;
   color: white;
   box-shadow: 0 4px 10px #1945d32b;
 }
@@ -381,7 +371,7 @@ aside,
 }
 .lesson {
   width: 100%;
-  padding: 15px 10px;
+  padding: 11px 10px;
   gap: 14px;
   border-radius: 14px;
   position: relative;
@@ -492,7 +482,7 @@ aside,
   gap: 17px;
 }
 .meter {
-  width: clamp(68px, 7cqw, 90px);
+  width: 62px;
   aspect-ratio: 1;
   border-radius: 50%;
   background: conic-gradient(#2157ee var(--value), #e9effa 0);
@@ -575,7 +565,7 @@ aside,
   border-top: 1px solid var(--line);
 }
 .links p {
-  padding: 10px 0;
+  padding: 7px 0;
 }
 .lock {
   gap: 16px;
@@ -619,13 +609,18 @@ aside,
   font-weight: 480;
 }
 .placeholder {
-  padding: 30px;
   min-height: 260px;
-  border-radius: 22px;
-  background: linear-gradient(125deg, #e0ecfc, #f7faff);
-  color: var(--sub);
+  border-radius: 15px;
+  font-size: 0;
+  background: linear-gradient(#edf3fc 0 0) top / 100% 110px no-repeat,
+    repeating-linear-gradient(#f0f4fa 0 18px, transparent 18px 38px) left bottom / 74% 125px no-repeat;
 }
-
+@media (prefers-reduced-motion: no-preference) {
+  .placeholder { animation: plan-loading 1.3s ease-in-out infinite alternate; }
+  .week button:hover:enabled, .lesson:hover:enabled { transform: translateY(-1px); }
+  .week button:active:enabled, .lesson:active:enabled { transform: translateY(0); }
+  @keyframes plan-loading { to { opacity: .55; } }
+}
 @container (max-width: 930px) {
   .columns {
     gap: 14px;
@@ -659,10 +654,6 @@ aside,
   }
   .box p {
     font-size: 13px;
-  }
-  .summit:before {
-    left: 43%;
-    background-size: max(190%, 680px) auto;
   }
   .links {
     padding-block: 6px;
@@ -725,14 +716,6 @@ aside,
   .actions button span {
     display: none;
   }
-  .summit:before {
-    left: 45%;
-    background-size: auto 135%;
-    mask-image: linear-gradient(90deg, transparent, black 46%);
-  }
-  .summit h2 {
-    font-size: 30px;
-  }
 }
 @container (max-width: 560px) {
   header {
@@ -759,28 +742,6 @@ aside,
     width: 37px;
     min-height: 38px;
     border-radius: 11px;
-  }
-  .summit {
-    border-radius: 19px;
-    padding: 22px 18px;
-    min-height: 211px;
-  }
-  .summit:before {
-    left: 52%;
-    background-size: auto 115%;
-    background-position: 4% 25%;
-    mask-image: linear-gradient(90deg, transparent 0%, #0002 26%, black 61%);
-  }
-  .summit > div {
-    width: 70%;
-  }
-  .summit h2 {
-    font-size: clamp(25px, 7.35cqw, 32px);
-    margin: 9px 0 7px;
-  }
-  .summit p {
-    font-size: 13px;
-    font-weight: 550;
   }
   .kicker {
     font-size: 10px;
@@ -829,7 +790,7 @@ aside,
     font-size: 16px;
   }
   .control {
-    padding: 10px 0;
+    padding: 7px 0;
     gap: 6px;
     flex-wrap: wrap;
   }
@@ -900,12 +861,6 @@ aside,
   }
 }
 @container (max-width: 335px) {
-  .summit:before {
-    background-position: 8% 25%;
-  }
-  .summit > div {
-    width: 79%;
-  }
   .control small {
     margin-left: 4px;
   }

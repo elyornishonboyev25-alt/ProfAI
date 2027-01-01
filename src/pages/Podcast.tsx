@@ -201,13 +201,6 @@ function shortTitle(item: PodcastEpisode) {
   return item.title.replace(/ Real Easy English$/, '')
 }
 
-function Cover({ item }: { item: PodcastEpisode }) {
-  const art = ['school', 'job', 'meeting'][PODCAST_EPISODES.findIndex(ep => ep.id === item.id)]
-  return <span className="pod-cover" aria-hidden="true">
-    {art ? <i className={art} /> : <img loading="lazy" src={episodeArtwork(item)} onError={event => handleArtworkError(event,item)} alt="" />}
-  </span>
-}
-
 const LISTEN_STEPS = [
   { icon: Ear, title: 'Listen once', detail: 'Play through and catch the gist — no captions yet.' },
   { icon: Captions, title: 'Turn on CC', detail: 'Replay with English captions and read along.' },
@@ -1469,7 +1462,7 @@ export default function Podcast() {
 
       <div className="pod-home">
         <header>
-          <button onClick={() => navigate('/academic-skills')}><ArrowLeft />{t('Back to Academic Skills','Academic Skills’ga qaytish','Назад к Academic Skills')}</button>
+          <button onClick={() => navigate('/ielts')}><ArrowLeft />{t('Dashboard', 'Bosh sahifa', 'Главная')}</button>
           <h1>{c('English Podcasts')}</h1>
           <p>{episodes.length} {t('episodes to build your listening skills.', 'epizod bilan tinglab tushunishni rivojlantiring.', 'выпусков для развития восприятия речи на слух.')}</p>
           <i className="pod-headset" />
@@ -1484,7 +1477,6 @@ export default function Podcast() {
           </button>)}
         </div>
         <section className="pod-feature">
-          <Cover item={episode}/>
           <div>
             <strong>{c('Featured episode')}</strong>
             <h2>{shortTitle(episode)}</h2>
@@ -1580,7 +1572,6 @@ export default function Podcast() {
           {pageEpisodes.map(item => (
             <button className="pod-episode-row" key={item.id} aria-pressed={episode.id === item.id}
               onClick={() => item.id === episode.id ? startCurrent() : void openEpisode(item, false, true)}>
-              <Cover item={item}/>
               <span><b className="podcast-episode-title">{(prompts as Record<string,string[]>)[item.youtubeId]?.[0]||shortTitle(item)}</b><small>{formatTime(item.durationSec)}{savedPositions.get(item.id) ? ' · ' + formatTime(savedPositions.get(item.id)!) : ''}</small></span>
               <span className="pod-blue">{episode.id === item.id && playing ? <Pause/> : <Play/>}</span>
             </button>

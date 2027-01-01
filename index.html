@@ -7,10 +7,8 @@
     <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png?v=ivy-rise-blue-v1" />
     <link rel="shortcut icon" href="/favicon.ico?v=ivy-rise-blue-v1" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=ivy-rise-blue-v1" />
-    <link rel="stylesheet" href="/brand/brand-loading.css?v=ivy-rise-blue-v1" />
+    <link rel="stylesheet" href="/brand/brand-loading.css?v=layout-1" />
     <link rel="preload" as="font" type="font/ttf" href="/fonts/nunito-900.ttf" crossorigin />
-    <link rel="preload" as="image" href="/brand/ivygoo-symbol.png?v=ivy-rise-blue-v1" />
-    <link rel="preload" as="image" href="/brand/ivygoo-wordmark.png?v=ivy-rise-blue-v1" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>IvyGoo — Your Path to Top Universities Abroad</title>
     <meta name="description" content="IvyGoo: prepare for SAT and IELTS, improve English, research universities and build a step-by-step study-abroad application plan with AI." />
@@ -85,7 +83,7 @@
     </script>
 
     <style>
-      .profai-boot-copy{display:none;margin:16px -70px 0;font:12px/1.5 system-ui,sans-serif;color:#64748b;text-align:center}
+      .profai-boot-copy{display:none;margin:16px auto 0;font:12px/1.5 system-ui,sans-serif;color:#64748b;text-align:center}
       .profai-boot-retry{display:none;margin:18px auto 0;padding:10px 18px;border:1px solid #1455d944;border-radius:14px;background:#1455d9;color:#fff;font:700 13px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;cursor:pointer}
     </style>
     <script>
@@ -112,7 +110,7 @@
           if (button) button.style.display = 'block';
           var boot = document.getElementById('profai-boot');
           if (boot) boot.setAttribute('aria-busy', 'false');
-          var progress = document.querySelector('#profai-boot .brand-loading-track');
+          var progress = document.querySelector('#profai-boot .page-skeleton');
           if (progress) progress.style.display = 'none';
         }
 
@@ -179,12 +177,26 @@
   <body>
     <noscript><main style="max-width:48rem;margin:3rem auto;padding:1.5rem;font-family:system-ui,sans-serif;line-height:1.7"><h1>IvyGoo - IELTS, SAT and Study Abroad</h1><p>Prepare for IELTS Academic, IELTS General Training and the Digital SAT. Practice English with an AI coach, review your results and plan your university journey.</p><p>Enable JavaScript to use your learning workspace.</p><a href="/register">Create an account</a> | <a href="/login">Sign in</a></main></noscript>
     <div id="root">
-      <div id="profai-boot" class="brand-loading-screen" role="status" aria-label="Loading IvyGoo" aria-busy="true">
-        <div class="brand-loading-composition">
-          <img class="brand-loading-icon" src="/brand/ivygoo-symbol.png?v=ivy-rise-blue-v1" width="72" height="72" alt="" />
-          <img class="brand-loading-wordmark" src="/brand/ivygoo-wordmark.png?v=ivy-rise-blue-v1" width="372" height="108" alt="" />
+      <div id="profai-boot" class="brand-loading-screen" role="status" aria-label="Loading" aria-busy="true">
+        <div>
+          <div class="page-skeleton" aria-hidden="true">
+            <i></i><i></i><i></i><section><b></b><b></b><b></b><b></b><b></b><b></b></section>
+          </div>
+          <script>
+            // Classify the initial route before the application bundle loads.
+            window.loadingLayout = function (path, search) {
+              if (/^\/(test\/|tests\/.+\/attempt|mock\/|ielts\/[^/]+\/test\/|sat\/mock\/)/.test(path)) return 'exam';
+              if (/^\/(login|register|reset-password|welcome|diagnostic)/.test(path)) return 'form';
+              if (path === '/ai-tutor') return 'chat';
+              if (path === '/dashboard' && new URLSearchParams(search).get('view') === 'plan') return 'plan';
+              if (/^\/(profile|results|leaderboard|account|owner|articles|podcast|shadowing-lab)/.test(path)) return 'list';
+              if (/^\/(sat\/question-bank|community|admission|vocabulary|premium)/.test(path)) return 'split';
+              if (/^\/(ielts|sat|dashboard)$/.test(path) || path === '/') return 'overview';
+              return 'cards';
+            };
+            document.querySelector('#profai-boot .page-skeleton').dataset.layout = window.loadingLayout(location.pathname, location.search);
+          </script>
           <p class="profai-boot-copy"></p>
-          <div class="brand-loading-track" aria-hidden="true"><div class="brand-loading-fill"></div></div>
           <button id="profai-boot-retry" class="profai-boot-retry" type="button" onclick="window.__profaiRetryBoot()">Try again</button>
         </div>
       </div>

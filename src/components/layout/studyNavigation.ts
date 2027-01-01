@@ -8,7 +8,6 @@ const studyRoots = new Set([
   'owner',
   'practice',
   'explore',
-  'academic-skills',
   'vocabulary',
   'articles',
   'podcast',

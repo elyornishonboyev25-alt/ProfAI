@@ -10,7 +10,7 @@ import {
 
 export type ProductPillarId =
   | 'test-preparation'
-  | 'academic-skills'
+  | 'vocabulary'
   | 'universities'
   | 'applications'
   | 'ai-coach'
@@ -47,14 +47,13 @@ export const PRODUCT_NAVIGATION: ProductNavigationItem[] = [
     ].some((prefix) => matchesPrefix(pathname, prefix)),
   },
   {
-    id: 'academic-skills',
-    label: 'Academic Skills',
-    mobileLabel: 'Skills',
+    id: 'vocabulary',
+    label: 'Vocabulary',
+    mobileLabel: 'Vocab',
     description: 'English for study',
-    path: '/academic-skills',
+    path: '/vocabulary/ielts',
     icon: Languages,
     matches: (pathname) => [
-      '/academic-skills',
       '/vocabulary',
       '/articles',
       '/podcast',

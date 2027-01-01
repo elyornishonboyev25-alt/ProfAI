@@ -60,7 +60,6 @@ const WelcomeFreeTest = lazy(() => import('@/pages/WelcomeFreeTest'))
 const FreeToolsPage = lazy(() => import('@/pages/FreeToolsPage'))
 const StartOnboarding = lazy(() => import('@/pages/StartOnboarding'))
 const AboutIvyGoo = lazy(() => import('@/pages/AboutIvyGoo'))
-const AcademicSkills = lazy(() => import('@/pages/AcademicSkills'))
 const SAT = lazy(() => import('@/pages/SAT'))
 const SATSection = lazy(() => import('@/pages/SATLibrary'))
 const SATQuestionBankRun = lazy(() => import('@/pages/SATQuestionBankRun'))
@@ -245,7 +244,6 @@ function App() {
     pathname === '/free-tools' ||
     (pathname === '/' && Boolean(user)) ||
     pathname.startsWith('/mock') ||
-    pathname === '/academic-skills' ||
     pathname === '/speaking-community' ||
     pathname.startsWith('/speaker/') ||
     pathname === '/community' ||
@@ -308,7 +306,7 @@ function App() {
   // intentionally keep their standalone layouts.
   const isChallengeMap = /^\/sat\/hard-questions\/?$/.test(pathname) && !new URLSearchParams(location.search).get('q')
   const hasWritingReport = useHasWritingReport(pathname)
-  const hasCrystalHeader = hasWritingReport || /^\/academic-skills\/?$/.test(pathname) || isLeaderboardMode || /^\/sat\/(in-process|calculator)\/?$/.test(pathname) || /^\/sat\/results\/[^/]+\/?$/.test(pathname) || /^\/results\/[^/]+\/?$/.test(pathname) || /^\/profile\/?$/.test(pathname) || isChallengeMap || (/^\/sat\/(mocks|question-bank)\/?$/.test(pathname) && !new URLSearchParams(location.search).get('review')) || isTestLibrary || /^\/dashboard\/?$/.test(pathname) || (pathname === '/' && Boolean(user))
+  const hasCrystalHeader = hasWritingReport || isLeaderboardMode || /^\/sat\/(in-process|calculator)\/?$/.test(pathname) || /^\/sat\/results\/[^/]+\/?$/.test(pathname) || /^\/results\/[^/]+\/?$/.test(pathname) || /^\/profile\/?$/.test(pathname) || isChallengeMap || (/^\/sat\/(mocks|question-bank)\/?$/.test(pathname) && !new URLSearchParams(location.search).get('review')) || isTestLibrary || /^\/dashboard\/?$/.test(pathname) || (pathname === '/' && Boolean(user))
   const sidebar = !isExamModeActive && (hasWritingReport || (
     (!isTestMode || pathname.startsWith('/results/')) &&
     ((pathname === '/' && Boolean(user)) || isStudyDestination(pathname))
@@ -459,7 +457,7 @@ function App() {
                       <Route path="/partners" element={<Navigate to="/premium" replace />} />
                       <Route
                         path="/academic-skills"
-                        element={<AnimatedRoute><AcademicSkills /></AnimatedRoute>}
+                        element={<Navigate to="/ielts" replace />}
                       />
                       <Route
                         path="/tests/:id/attempt"

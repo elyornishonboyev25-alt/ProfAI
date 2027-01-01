@@ -8,7 +8,6 @@ import { useBillingText } from '@/features/billing/copy'
 import { LibraryPagination, LIBRARY_PAGE_SIZE } from '@/components/learning/LibraryControls'
 import './reading-library.css'
 
-const featuredArticles = new Set(articles.slice(0, 4).map((article) => article.slug))
 const featured: ArticleCategory[] = ['Mindset', 'Science', 'Society', 'Learning']
 const more = articleCategories.filter(
   (category) => !featured.includes(category) && articles.some((a) => a.category === category),
@@ -48,9 +47,9 @@ export default function Articles() {
       <section aria-labelledby="library-title">
         <header>
           <div>
-            <Link to="/academic-skills">
+            <Link to="/ielts">
               <ArrowLeft />
-              {c('Back to Academic Skills')}
+              {c('Dashboard')}
             </Link>
             <h1 id="library-title">{c('Reading Library')}</h1>
             <p>
@@ -134,12 +133,10 @@ export default function Articles() {
                     {c(article.category)} {read && <CheckCircle2 />}
                   </strong>
                   <h2>{article.title}</h2>
-                  {!featuredArticles.has(article.slug) && (
-                    <small>
-                      {article.readMinutes} {c('min')} · {articleWordCount(article).toLocaleString(language)}{' '}
-                      {c('words')}
-                    </small>
-                  )}
+                  <small>
+                    {article.readMinutes} {c('min')} · {articleWordCount(article).toLocaleString(language)}{' '}
+                    {c('words')}
+                  </small>
                   {percent > 0 && <progress value={percent} max={100} aria-label={c('Reading progress')} />}
                   <span>
                     {read ? c('Read again') : percent ? c('Continue') : t('Read article', 'O‘qish', 'Читать')}

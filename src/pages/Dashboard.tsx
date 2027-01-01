@@ -58,7 +58,7 @@ function formatStudyTime(seconds: number) {
 export default function Dashboard({ exam }: { exam?: 'IELTS' | 'SAT' }) {
   const [params] = useSearchParams()
   let selected = exam
-  if (!selected && params.get('view') !== 'plan') {
+  if (!selected && params.get('view') !== 'plan' && params.get('view') !== 'overview') {
     try { selected = localStorage.getItem('ivygoo:sidebar-exam') === 'sat' ? 'SAT' : 'IELTS' }
     catch { selected = 'IELTS' }
   }
@@ -227,7 +227,7 @@ function StudyDashboard({ exam }: { exam?: 'IELTS' | 'SAT' }) {
   return (
     <div className="ivyCrystal" data-exam-dashboard={exam}>
       <CrystalHeader name={firstName} />
-      {user && !exam && <Link to="/dashboard" className="home-return"><ArrowLeft size={17} /> My study plan</Link>}
+      {user && !exam && <Link to="/dashboard?view=plan" className="home-return"><ArrowLeft size={17} /> My study plan</Link>}
       <div className="ic-title">
         <h1>{exam && exam + ' · '}{t('Study overview', 'O‘qish statistikasi', 'Обзор занятий')}</h1>
         <button className="ic-black" onClick={() => navigate(exam ? practicePath : '/practice')}>

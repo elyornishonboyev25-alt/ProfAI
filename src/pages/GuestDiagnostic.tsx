@@ -1,3 +1,4 @@
+import BrandPageLoader from '@/components/common/BrandPageLoader'
 import { useCopy } from '@/i18n/interface'
 import { SAT_TARGET_SCORE_MIN } from '@/features/sat/scoreGoals'
 import UiText from '@/components/common/UiText'
@@ -270,7 +271,7 @@ export default function GuestDiagnostic() {
   }
 
   if (status === 'loading') {
-    return <main className="grid min-h-screen place-items-center bg-[radial-gradient(circle_at_10%_15%,rgb(var(--ivy-primary-100-rgb)/1),transparent_35%),radial-gradient(circle_at_90%_20%,#dbeafe,transparent_38%),#f8fafc]"><div className="text-center"><BrandMark size={64} /><Loader2 className="mx-auto mt-5 h-6 w-6 animate-spin text-blue-600" /><p className="mt-3 text-sm font-bold text-slate-600"><UiText text={"Opening your private diagnostic…"} /></p></div></main>
+    return <BrandPageLoader fullscreen />
   }
 
   if (status === 'error') {

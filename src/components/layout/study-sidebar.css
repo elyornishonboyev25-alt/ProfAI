@@ -641,9 +641,12 @@ body:has([data-study-layout]) dialog.study-popup[data-menu='account'][open] {
     max-height: none;
     grid-auto-flow: dense;
   }
-  .sn-drawer nav .sn-set:has([aria-expanded='true']) {
+  .sn-drawer nav:has([aria-expanded='true']) .sn-set:has([aria-expanded='true']) {
     grid-column: 2;
-    grid-row-start: 1;
+    grid-row: 1 / span 4;
+    &:has(.sn-more) {
+      grid-row: 1 / span 5;
+    }
   }
   .sn-drawer .sn-sub {
     margin-left: 4px;
@@ -715,33 +718,33 @@ body:has([data-study-layout]) dialog.study-popup[data-menu='account'][open] {
 }
 
 @media (hover: hover) {
-  .sn nav {
+  .sn-side nav {
     position: relative;
     isolation: isolate;
   }
-  .sn nav::before {
+  .sn-side nav::before {
     content: '';
     pointer-events: none;
     position: absolute;
     inset: 0 auto auto 0;
     z-index: -1;
     opacity: 0;
-    width: var(--hover-width, 0);
-    height: var(--hover-height, 0);
-    transform: translate(var(--hover-x), var(--hover-y));
+    width: 100%;
+    height: calc(100% / var(--rows, 8) - 3px);
+    transform: translateY(calc(var(--hover-index, 0) * (100% + 3px) + 2px));
     background: #f1f5fc;
     box-shadow: 0 3px 10px #2339600f;
     border-radius: 10px;
   }
-  .sn nav:has(.sn-row:hover)::before {
+  .sn-side nav:has(.sn-row:hover)::before {
     opacity: 1;
   }
-  .sn nav .sn-set:not([data-selected='true']) .sn-row:hover {
+  .sn-side nav .sn-set:not([data-selected='true']) .sn-row:hover {
     background: transparent;
     box-shadow: none;
   }
   @media (prefers-reduced-motion: no-preference) {
-    html:not([data-effects='reduced']) .sn nav::before {
+    html:not([data-effects='reduced']) .sn-side nav::before {
       transition:
         transform 0.21s var(--ease),
         opacity 0.16s;

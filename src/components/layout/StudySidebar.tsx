@@ -221,14 +221,12 @@ export default function StudySidebar() {
           aria-label={menuLabel}
           key={exam}
           onPointerOver={(event) => {
-            if (event.pointerType !== 'mouse' || !(event.target instanceof Element)) return
-            const row = event.target.closest<HTMLElement>('.sn-row')
-            if (!row) return
-            const style = event.currentTarget.style
-            style.setProperty('--hover-y', row.offsetTop + 'px')
-            style.setProperty('--hover-x', row.offsetLeft + 'px')
-            style.setProperty('--hover-width', row.offsetWidth + 'px')
-            style.setProperty('--hover-height', row.offsetHeight + 'px')
+            if (drawer || event.pointerType !== 'mouse' || !(event.target instanceof Element)) return
+            const item = event.target.closest('.sn-set')
+            if (!item) return
+            const nav = event.currentTarget
+            const index = Array.from(nav.children).indexOf(item)
+            nav.style.setProperty('--hover-index', String(index))
           }}
         >
           {items.map((item) => row(item, drawer))}

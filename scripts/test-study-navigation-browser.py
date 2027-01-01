@@ -67,12 +67,10 @@ with sync_playwright() as p:
     nav.locator('a[href="/ielts/tests"]').click()
     page.locator('.il-art.cover').wait_for()
     assert page.locator('.il-tabs .il-art').count() == 6
-    page.screenshot(path='/tmp/library.png')
     nav.locator('a[href="/profile?exam=ielts"]').click()
     page.locator('.il-status button[aria-pressed=true]').filter(has_text='IELTS').wait_for()
     classes = nav.locator('a[href="/learning-center"]')
     page.locator('.rs-stats .rs-art').first.wait_for()
-    page.screenshot(path='/tmp/results.png')
     page.locator('.sn-side header button').click()
     page.locator('.sn-side[data-compact=true] .sn-expand').click()
     classes.click()
@@ -82,7 +80,9 @@ with sync_playwright() as p:
     page.set_viewport_size(dict(width=390,height=844))
     page.locator('.sn-mobile>button').click()
     page.locator('.sn-drawer [data-id=tools] button').click()
-    page.screenshot(path='/tmp/menu.png')
+    for width, height in [(667, 375), (320, 568), (390, 844)]:
+        page.set_viewport_size(dict(width=width, height=height))
+        assert page.locator('.sn-drawer').evaluate('el => el.scrollHeight <= el.clientHeight')
     page.locator('.sn-drawer a[href="/academic-skills"]').click()
     page.wait_for_url('**/academic-skills')
     assert not page.locator('.sn-drawer[open], .ic-head').count()

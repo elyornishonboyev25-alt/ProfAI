@@ -41,9 +41,9 @@ async function main() {
     visibleTitles[skill] = titles
   }
   const canonical = {
-    listening: tracks.getIeltsFullTestCatalog('listening').map((entry) => ({ id: entry.testId, test: resolveIeltsTestById(entry.testId) })),
+    listening: tracks.getIeltsFullTestCatalog('listening').filter(entry => !entry.testId.startsWith('keeb-')).map((entry) => ({ id: entry.testId, test: resolveIeltsTestById(entry.testId) })),
     // Keep curated pack IDs stable; new papers receive words only from a verified identical source.
-    reading: tracks.getIeltsReadingUnifiedCatalog().filter(entry => entry.source !== 'cambridge').map((entry) => ({ id: entry.testId, index: entry.index, test: resolveIeltsTestById(entry.testId) })),
+    reading: tracks.getIeltsReadingUnifiedCatalog().filter(entry => entry.source !== 'cambridge' && !entry.testId.startsWith('keeb-')).map((entry) => ({ id: entry.testId, index: entry.index, test: resolveIeltsTestById(entry.testId) })),
     // Cambridge source papers have no curated vocabulary pack yet, just as in
     // Reading above. Never attach an old pack by its now-reused display number.
     writing: getWritingFullTestCatalog().filter(test => !test.cambridge).map((test) => ({ id: test.id, test })),

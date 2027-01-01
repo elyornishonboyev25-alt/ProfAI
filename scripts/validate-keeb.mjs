@@ -13,6 +13,8 @@ const module = { exports: {} }
 new Function('module', 'exports', bundled.outputFiles[0].text)(module, module.exports)
 const c = module.exports
 const tests = c.listKnownIeltsTests().filter(test => test.id.startsWith('keeb-'))
+assert.equal(tests.filter(t => t.module === 'Reading').length, 10)
+assert.equal(tests.filter(t => t.module === 'Listening').length, 6)
 for (const test of tests) {
   const skill = test.module.toLowerCase()
   assert.equal(c.resolveIeltsTestById(test.id).id, test.id)

@@ -168,7 +168,7 @@ export function createCambridgeCatalogEntries(
     ...entry,
     index: pairs.length ? CAMBRIDGE_TEST_COUNT + offset + 1 : entry.index,
     title: pairs.length ? `${label} Full Test ${CAMBRIDGE_TEST_COUNT + offset + 1}` : entry.title,
-    coverNumber: entry.index,
+    coverNumber: entry.testId.startsWith('keeb-') ? (entry.index - 1) % 30 + 1 : entry.index,
   })))
   return entries
 }

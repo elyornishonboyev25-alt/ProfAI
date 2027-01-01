@@ -9,7 +9,7 @@ import { sourceBlocks, resolveAnswerEvidence } from '../../src/utils/answerEvide
 
 export function run() {
   // This fixture records the original 105 passages; Cambridge has its own source suite.
-  const catalog = getIeltsReadingUnifiedCatalog().filter(entry => entry.source !== 'cambridge')
+  const catalog = getIeltsReadingUnifiedCatalog().filter(entry => entry.source !== 'cambridge' && !entry.testId.startsWith('keeb-'))
   assert.equal(catalog.length, 35, 'retiring a slot never renumbers later tests')
   assert.equal(catalog.filter(card => isAvailableIeltsTrackTest('reading', card.testId)).length, 34)
   const tests = catalog.map(card => resolveIeltsTestById(card.testId)!)

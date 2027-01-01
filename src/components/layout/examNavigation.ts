@@ -5,7 +5,7 @@ import { useCopy } from '@/i18n/interface'
 
 export type Exam = 'ielts' | 'sat'
 type Item = [string, string, LucideIcon]
-type Group = { title: string; items: Item[] }
+type Group = { title: string; items: Item[]; collapsible?: boolean }
 
 export function useExamNavigation(exam: Exam): Group[] {
   const t = useBillingText()
@@ -23,10 +23,10 @@ export function useExamNavigation(exam: Exam): Group[] {
     [t('Listening podcasts', 'Tinglash podkastlari', 'Подкасты для аудирования'), '/podcast?track=listening', Headphones],
     [t('Speaking podcasts', 'Suhbat podkastlari', 'Подкасты для речи'), '/podcast?track=speaking', Radio])
   const groups: Group[] = [
-    { title: t('Practice', 'Mashq', 'Практика'), items: practice },
-    { title: c('Academic Skills'), items: skills },
+    { title: t('Practice', 'Mashq', 'Практика'), items: ielts ? practice : [...practice, ...skills] },
+    ...(ielts ? [{ title: c('Academic Skills'), items: skills, collapsible: true }] : []),
     { title: t('Progress', 'O‘zlashtirish', 'Прогресс'), items: [
-      [t('Study plan', 'O‘quv rejasi', 'Учебный план'), '/dashboard', CalendarDays],
+      [t('Study plan', 'O‘quv rejasi', 'Учебный план'), '/dashboard?view=plan', CalendarDays],
       [c('Results'), '/profile?exam=' + exam, ChartColumn],
     ] },
   ]

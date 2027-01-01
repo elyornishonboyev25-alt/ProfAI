@@ -25,6 +25,12 @@ with sync_playwright() as p:
         localStorage.setItem('profai-language-source','user')
         localStorage.setItem('ivygoo:companion:v2',JSON.stringify({installed:true,audiences:{}}))
     """.replace('AUTH', json.dumps(auth)))
+    recent = [
+        {'id': exam, 'test': {'category': exam, 'title': exam + ' Reading'}, 'percentage': score,
+         'completedAt': '2026-11-26T10:00:00Z'}
+        for exam, score in [('IELTS', 75), ('SAT', 90)]
+    ]
+    context.route('**/profile/overview', lambda route: route.fulfill(json={'recentAttempts': recent}))
     page = context.new_page()
     errors = []
     page.on('pageerror', lambda error: errors.append(str(error)))
@@ -35,16 +41,23 @@ with sync_playwright() as p:
     for width, height in [(1366, 768), (1024, 640)]:
         page.set_viewport_size(dict(width=width, height=height))
         page.locator('.sn-side .exam-switch a[href="/sat"]').click()
-        page.locator('.exam-overview h1', has_text='Digital SAT').wait_for()
+        page.locator('[data-exam-dashboard] h1', has_text='SAT').wait_for()
+        assert nav.locator('a[href="/admission"]').count() == 1
+        page.locator('.ic-result[title="SAT Reading"]').wait_for()
+        assert not page.locator('.ic-result[title="IELTS Reading"]').count()
         for path in ['/sat/question-bank', '/sat/hard-questions', '/profile?exam=sat', '/vocabulary/sat']:
             assert nav.locator(f'a[href="{path}"]').count() == 1
         page.locator('.sn-side .exam-switch a[href="/ielts"]').click()
-        page.locator('.exam-overview h1', has_text='IELTS').wait_for()
+        page.locator('[data-exam-dashboard] h1', has_text='IELTS').wait_for()
+        page.locator('.ic-result[title="IELTS Reading"]').wait_for()
+        assert not page.locator('.ic-result[title="SAT Reading"]').count()
         for skill in ['reading', 'listening', 'writing', 'speaking']:
             assert nav.locator(f'a[href="/ielts/{skill}/tests"]').count() == 1
         assert nav.locator('a[href="/podcast?track=listening"]').count() == 1
         assert nav.locator('a[href="/podcast?track=speaking"]').count() == 1
     page.set_viewport_size(dict(width=1366,height=768))
+    assert not nav.locator('a[href="/admission"]').count()
+    nav.locator('.sn-resources summary').click()
     nav.locator('a[href="/podcast?track=listening"]').first.click()
     page.get_by_role('button', name='Listening', exact=True).first.wait_for()
     assert page.locator('button[aria-pressed=true]').filter(has_text='Listening').count()
@@ -63,9 +76,9 @@ with sync_playwright() as p:
     page.locator('.leaderboard-studio').wait_for()
     page.set_viewport_size(dict(width=390,height=844))
     page.locator('.sn-mobile>button').click()
-    page.locator('.sn-drawer [aria-controls=drawer-skills]').click()
-    page.locator('#drawer-skills a[href="/vocabulary"]').click()
-    page.locator('.vocabulary-arena').wait_for()
+    page.locator('.sn-drawer .sn-resources summary').click()
+    page.locator('.sn-drawer a[href="/vocabulary/ielts"]').click()
+    page.wait_for_url('**/vocabulary/ielts')
     assert not page.locator('.sn-drawer[open], .ic-head').count()
     assert not page.locator('nav a[href="/owner"]').count()
     page.goto(BASE+'/owner', wait_until='domcontentloaded')
@@ -89,8 +102,8 @@ with sync_playwright() as p:
         assert size[0] > 0 and nav.evaluate('el => el.scrollWidth <= el.clientWidth + 1')
     page.set_viewport_size(dict(width=1366, height=768))
     page.locator('.sn-side[data-compact=false]').wait_for()
-    nav.locator('a[href="/dashboard"]').click()
-    nav.locator('a[href="/dashboard"][aria-current="page"]').wait_for()
+    nav.locator('a[href="/dashboard?view=plan"]').click()
+    nav.locator('a[href="/dashboard?view=plan"][aria-current="page"]').wait_for()
     page.keyboard.press('Control+k')
     page.keyboard.type('Owner')
     page.locator('.sn-side .sn-found a[href="/owner"]').click()

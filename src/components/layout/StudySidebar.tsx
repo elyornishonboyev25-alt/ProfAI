@@ -59,10 +59,9 @@ export default function StudySidebar() {
   const { pathname, search, hash } = location
   const t = useBillingText()
   const { c } = useCopy()
-  const [, , skills] = useStudyGroups(false)
   const [community, admissions, calculators] = useStudyGroups(true)
   const isOwner = useAuthStore(({ user }) => hasOwnerAccess(user?.email, user?.nickname))
-  const routeExam = pathname.match(/^\/(?:vocabulary\/|mock\/)?(ielts|sat)(?:\/|$)/)?.[1] ?? new URLSearchParams(search).get('exam')
+  const routeExam = pathname.startsWith('/admission') ? 'sat' : pathname.match(/^\/(?:vocabulary\/|mock\/)?(ielts|sat)(?:\/|$)/)?.[1] ?? new URLSearchParams(search).get('exam')
   const [recentExam, setRecentExam] = useState<Exam>(() => {
     try { return localStorage.getItem('ivygoo:sidebar-exam') === 'sat' ? 'sat' : 'ielts' }
     catch { return 'ielts' }
@@ -80,24 +79,17 @@ export default function StudySidebar() {
     primary.push({ id: 'owner', label: c('Owner dashboard'), icon: ShieldCheck, path: '/owner' })
   }
   const tools: Section[] = [
-    {
-      id: 'skills',
-      label: t('Skills', 'Ko‘nikmalar', 'Навыки'),
-      icon: Library,
-      path: skills.path,
-      links: skills.items,
-    },
-    {
+    ...(exam === 'sat' ? [{
       id: 'admission',
       label: admissions.title,
       icon: Landmark,
       path: admissions.path,
       links: admissions.items,
-    },
-    { id: 'calculators', label: calculators.title, icon: Calculator, links: calculators.items },
+    }] : []),
+    { id: 'calculators', label: calculators.title, icon: Calculator, links: calculators.items.filter(([, path]) => exam === 'sat' ? path.startsWith('/sat/') : path.startsWith('/tools/')) },
   ]
   const premium: Section = { id: 'premium', label: 'Premium', icon: Sparkles, path: '/premium' }
-  const social: Section[] = community.items.map(([label, path, icon]) => ({
+  const social: Section[] = community.items.filter(([, path]) => path === '/learning-center' && exam === 'ielts').map(([label, path, icon]) => ({
     id: path.slice(1),
     label,
     path,
@@ -217,7 +209,7 @@ export default function StudySidebar() {
     .filter((item) => item.label.toLowerCase().includes(normalized))
   function row({ id, label, icon: Icon, path, links }: Section, drawer: boolean) {
     const catalogSkill = current === '/ielts/tests' ? hash.slice(1) || 'listening' : ''
-    const selected = path === current + search + hash ||
+    const selected = (id === 'home' && current === '/dashboard' && !search) || path === current + search + hash ||
       (path === current && !search && !hash) ||
       (catalogSkill && path === '/ielts/' + catalogSkill + '/tests') ||
       (id === active && Boolean(links)) ||
@@ -354,14 +346,19 @@ export default function StudySidebar() {
           ) : (
             <>
               {primary.map((s) => row(s, drawer))}
-              <div className="exam-groups" key={exam}>{groups.map(group => <section key={group.title}>
-                <h2>{group.title}</h2>
+              <div className="exam-groups" key={exam}>{groups.map(group => group.collapsible && (drawer || !rail) ? (
+                <details key={group.title} className="sn-resources" open={group.items.some(([, path]) => path === pathname + search)}>
+                  <summary><BookOpen aria-hidden="true" />{group.title}<ChevronDown aria-hidden="true" /></summary>
+                  {group.items.map(([label,path,icon]) => row({ id: path, label, path, icon }, drawer))}
+                </details>
+              ) : <section key={group.title}>
+                {group.items.length > 1 && <h2>{group.title}</h2>}
                 {group.items.map(([label,path,icon]) => row({ id: path, label, path, icon }, drawer))}
               </section>)}</div>
-              <h2>{t('Tools', 'Vositalar', 'Инструменты')}</h2>
+              <hr />
               {tools.map((s) => row(s, drawer))}
 
-              <h2>{community.title}</h2>
+
               {social.filter(s => !groups.some(g => g.items.some(item => item[1] === s.path))).map(s => row(s, drawer))}
 
             </>

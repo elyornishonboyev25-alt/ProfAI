@@ -722,3 +722,15 @@
   font-size: 0.94em;
   color: #264f94;
 }
+
+.ivyCrystal[data-exam-dashboard] { width:100%; max-width:1360px; margin-inline:auto; padding-top:clamp(12px,2vw,36px); --gap:clamp(16px,2vw,32px); }
+.ivyCrystal[data-exam-dashboard] .ic-title h1 { font-size:clamp(24px,3vw,42px); letter-spacing:-.045em; }
+.ivyCrystal[data-exam-dashboard] :is(.ic-activity,.ic-practice,.ic-bottom section) { border:1px solid #e2e6ea; border-radius:16px; padding:clamp(16px,2vw,28px); box-shadow:0 3px 14px #25334506; background:#fff; }
+.ivyCrystal[data-exam-dashboard] .ic-intro { padding-right:0; }
+.ivyCrystal[data-exam-dashboard] .ic-intro > svg { float:right; color:#728196; }
+.ivyCrystal[data-exam-dashboard] .ic-goals { grid-template-columns:1fr; }
+.ivyCrystal[data-exam-dashboard] .ic-map [data-level] { border-radius:5px; box-shadow:none; }
+.ivyCrystal[data-exam-dashboard] [data-level='0'] { background:#f0f3f6; }
+.ivyCrystal[data-exam-dashboard] .exam-performance dl { display:flex; flex-wrap:wrap; gap:32px; margin:16px 0; }
+.exam-performance dt { font-size:.85em; color:#586475; }
+.exam-performance dd { font-size:1.4em; font-weight:700; margin:4px 0; }

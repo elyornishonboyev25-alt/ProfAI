@@ -1,5 +1,5 @@
-import ExamDashboard from '@/components/layout/ExamDashboard'
+import Dashboard from './Dashboard'
 
 export default function SAT() {
-  return <ExamDashboard exam="sat" />
+  return <Dashboard exam="SAT" />
 }

@@ -55,7 +55,17 @@ function formatStudyTime(seconds: number) {
   return `${totalMinutes}m`
 }
 
-export default function Dashboard() {
+export default function Dashboard({ exam }: { exam?: 'IELTS' | 'SAT' }) {
+  const [params] = useSearchParams()
+  let selected = exam
+  if (!selected && params.get('view') !== 'plan') {
+    try { selected = localStorage.getItem('ivygoo:sidebar-exam') === 'sat' ? 'SAT' : 'IELTS' }
+    catch { selected = 'IELTS' }
+  }
+  return <StudyDashboard exam={selected} />
+}
+
+function StudyDashboard({ exam }: { exam?: 'IELTS' | 'SAT' }) {
   const { c: uiCopy } = useCopy()
   const navigate = useNavigate()
   const user = useAuthStore((state: AuthState) => state.user)
@@ -175,18 +185,33 @@ export default function Dashboard() {
       history?.results.getResultsHistory(user?.id, sessions, profileHistory.data?.recentAttempts).reverse() ?? [],
     [user, history, accountRevision, sessions, overview, profileHistory.data],
   )
-  const [active, second] = drafts
+  const examResults = exam ? results.filter(row => row.exam === exam) : results
+  const completed = examResults.filter(row => !row.partial && (!row.mock || row.mock.complete))
+  const completedDays: Record<string, number> = {}
+  for (const row of completed) {
+    const date = new Date(row.completedAt)
+    const key = [date.getFullYear(), String(date.getMonth()+1).padStart(2,'0'), String(date.getDate()).padStart(2,'0')].join('-')
+    completedDays[key] = (completedDays[key] ?? 0) + 1
+  }
+  const scored = completed.filter(row => row.scoreRatio != null)
+  const meanScore = scored.length
+    ? Math.round(100 * scored.reduce((sum, row) => sum + (row.scoreRatio ?? 0), 0) / scored.length)
+    : null
+  const [active, second] = exam ? drafts.filter(row => row.exam === exam) : drafts
+  const homePath = exam ? '/' + exam.toLowerCase() : '/dashboard'
+  const resultsPath = exam ? '/profile?exam=' + exam.toLowerCase() : '/profile'
+  const practicePath = exam === 'SAT' ? '/sat/mocks' : '/ielts/tests'
   const resume = (a: InProcessAttempt) =>
     navigate(
       { pathname: a.pathname, search: a.search },
-      { state: { ...(a.state as object), resumeIntent: true, returnTo: '/dashboard' } },
+      { state: { ...(a.state as object), resumeIntent: true, returnTo: homePath } },
     )
   const practice = t('Practice', 'Mashq', 'Практика')
   const goals = [
     { exam: 'IELTS', current: ieltsCurrent, target: ieltsTarget },
     { exam: 'SAT', current: satCurrent, target: satTarget },
   ]
-  if (user && searchParams.get('view') !== 'overview') {
+  if (!exam && user && searchParams.get('view') !== 'overview') {
     return (
       <div className="ivyCrystal study-home">
         <CrystalHeader name={firstName} />
@@ -200,12 +225,12 @@ export default function Dashboard() {
     )
   }
   return (
-    <div className="ivyCrystal">
+    <div className="ivyCrystal" data-exam-dashboard={exam}>
       <CrystalHeader name={firstName} />
-      {user && <Link to="/dashboard" className="home-return"><ArrowLeft size={17} /> My study plan</Link>}
+      {user && !exam && <Link to="/dashboard" className="home-return"><ArrowLeft size={17} /> My study plan</Link>}
       <div className="ic-title">
-        <h1>{t('Study overview', 'O‘qish statistikasi', 'Обзор занятий')}</h1>
-        <button className="ic-black" onClick={() => navigate('/practice')}>
+        <h1>{exam && exam + ' · '}{t('Study overview', 'O‘qish statistikasi', 'Обзор занятий')}</h1>
+        <button className="ic-black" onClick={() => navigate(exam ? practicePath : '/practice')}>
           <Plus />
           {t('New practice', 'Yangi mashq', 'Начать')}
         </button>
@@ -216,12 +241,12 @@ export default function Dashboard() {
         </button>
       )}
       <div className="ic-top">
-        <Activity log={siteTimeLog} streak={Math.max(overview.metrics.currentStreak, user?.currentStreak ?? 0)} />
+        <Activity counts={Boolean(exam)} log={exam ? completedDays : siteTimeLog} streak={Math.max(overview.metrics.currentStreak, user?.currentStreak ?? 0)} />
         <section className="ic-practice" aria-busy={pending}>
           <div className="ic-intro">
             <SkillIcon skill={active?.detail} exam={active?.exam} />
             <strong>{active ? t('In progress', 'Jarayonda', 'В процессе') : practice}</strong>
-            <h2>{active ? draftName(active) : 'IELTS'}</h2>
+            <h2>{active ? draftName(active) : exam ?? 'IELTS'}</h2>
             <p>
               {active?.title ??
                 t(
@@ -252,7 +277,7 @@ export default function Dashboard() {
           <button
             className="ic-blue"
             disabled={pending}
-            onClick={() => (active ? resume(active) : navigate('/ielts/tests'))}
+            onClick={() => (active ? resume(active) : navigate(practicePath))}
           >
             {pending
               ? t('Loading…', 'Yuklanmoqda…', 'Загрузка…')
@@ -261,7 +286,7 @@ export default function Dashboard() {
                 : t('Start practice', 'Boshlash', 'Начать')}{' '}
             <ArrowRight />
           </button>
-          <button
+          {(!exam || second) && <button
             className="ic-next"
             onClick={() =>
               second ? resume(second) : navigate(active?.exam === 'SAT' ? '/ielts/tests' : '/sat/mocks')
@@ -275,7 +300,7 @@ export default function Dashboard() {
               </span>
             )}
             <ArrowRight />
-          </button>
+          </button>}
         </section>
       </div>
       <div className="ic-bottom">
@@ -284,7 +309,7 @@ export default function Dashboard() {
             {t('Score goals', 'Maqsadlar', 'Цели')} <Trophy aria-hidden="true" />
           </h2>
           <div className="ic-goals">
-            {goals.map(({ exam, current, target }) => (
+            {goals.filter(goal => !exam || goal.exam === exam).map(({ exam, current, target }) => (
               <Link key={exam} to="/account">
                 {exam}
                 <div>
@@ -307,9 +332,9 @@ export default function Dashboard() {
         <section>
           <div className="ic-row">
             <h2>{t('Recent results', 'So‘nggi natijalar', 'Результаты')}</h2>
-            <Link to="/profile">{uiCopy('View all')}</Link>
+            <Link to={resultsPath}>{uiCopy('View all')}</Link>
           </div>
-          {results.slice(0, 2).map((r) => {
+          {examResults.slice(0, 2).map((r) => {
             const a = r.analyze
             const direct = a?.type === 'sat' || a?.type === 'ielts-result'
             return (
@@ -322,9 +347,9 @@ export default function Dashboard() {
                     ? '/sat/results/' + encodeURIComponent(a.attemptId)
                     : a?.type === 'ielts-result'
                       ? '/results/' + a.testId
-                      : '/profile'
+                      : resultsPath
                 }
-                state={a?.type === 'ielts-result' ? { result: a.result, returnTo: '/dashboard' } : undefined}
+                state={a?.type === 'ielts-result' ? { result: a.result, returnTo: homePath } : undefined}
               >
                 <SkillIcon skill={r.skill} exam={r.exam} />
                 <strong>{uiCopy(r.skillLabel)}</strong>
@@ -335,12 +360,12 @@ export default function Dashboard() {
               </Link>
             )
           })}
-          {!results.length && (
+          {!examResults.length && (
             <p>
               {pending || profileHistory.loading ? (
                 '…'
               ) : historyError || profileHistory.error ? (
-                <Link to="/profile">{uiCopy('My Results')} ↗</Link>
+                <Link to={resultsPath}>{uiCopy('My Results')} ↗</Link>
               ) : (
                 t(
                   'Your first result will appear here.',
@@ -352,7 +377,14 @@ export default function Dashboard() {
           )}
         </section>
       </div>
-      <details>
+      {exam && <details className="exam-performance">
+        <summary>{uiCopy('Full performance')}</summary>
+        <dl>
+          <div><dt>{uiCopy('Practices completed')}</dt><dd>{completed.length}</dd></div>
+          <div><dt>{uiCopy('Average score')}</dt><dd>{meanScore == null ? '—' : meanScore + '%'}</dd></div>
+        </dl>
+      </details>}
+      {!exam && <details>
         <summary>
           {uiCopy('Full performance')} · {uiCopy('Leaderboard')}
         </summary>
@@ -386,7 +418,7 @@ export default function Dashboard() {
             </Link>
           ))}
         </div>
-      </details>
+      </details>}
     </div>
   )
 }
@@ -425,7 +457,7 @@ function Trend({ results, exam }: { results: ResultRecord[]; exam: string }) {
   )
 }
 
-function Activity({ log, streak }: { log: Record<string, number>; streak: number }) {
+function Activity({ log, streak, counts }: { counts: boolean; log: Record<string, number>; streak: number }) {
   const [weeks, setWeeks] = useState(12)
   const t = useBillingText()
   const locale = t('en-US', 'uz-UZ', 'ru-RU')
@@ -471,7 +503,7 @@ function Activity({ log, streak }: { log: Record<string, number>; streak: number
             {days
               .filter((_, i) => i % 7 === index)
               .map(({ date, key, seconds, future }, i) => {
-                const hint = label.format(date) + ' · ' + formatStudyTime(seconds)
+                const hint = label.format(date) + ' · ' + (counts ? seconds + " · " + t("Completed tests","Yakunlangan testlar","Завершённые тесты") : formatStudyTime(seconds))
                 return (
                   <button
                     key={key}
@@ -480,7 +512,7 @@ function Activity({ log, streak }: { log: Record<string, number>; streak: number
                     aria-label={hint}
                     data-hint={hint}
                     data-level={
-                      seconds >= 3600 ? 4 : seconds >= 1800 ? 3 : seconds >= 900 ? 2 : seconds > 0 ? 1 : 0
+                      counts ? Math.min(4, seconds) : seconds >= 3600 ? 4 : seconds >= 1800 ? 3 : seconds >= 900 ? 2 : seconds > 0 ? 1 : 0
                     }
                   />
                 )
@@ -497,12 +529,12 @@ function Activity({ log, streak }: { log: Record<string, number>; streak: number
           {t('More', 'Ko‘p', 'Больше')}
         </div>
         <b>
-          {formatStudyTime(days.reduce((sum, d) => sum + d.seconds, 0))} {t('studied', 'o‘qildi', 'занятий')}
+          {counts ? days.reduce((sum, day) => sum + day.seconds, 0) + ' · ' + t('Completed tests','Yakunlangan testlar','Завершённые тесты') : formatStudyTime(days.reduce((sum, day) => sum + day.seconds, 0)) + ' ' + t('studied', 'o‘qildi', 'занятий')}
         </b>
-        <strong>
+        {!counts && <strong>
           <Flame aria-hidden="true" />
           {streak} {t('day streak', 'kun ketma-ket', 'дн. подряд')}
-        </strong>
+        </strong>}
       </div>
     </section>
   )

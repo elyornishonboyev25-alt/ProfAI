@@ -1114,7 +1114,7 @@ export function StudyHome({ data, day, D, retry, loading, ...profile }) {
   const edit = () => navigate('/welcome/setup', { state: { editing: true, goals: g } })
   const launch = (task) => {
     if (!day && !loading && task?.url && !task.blocked)
-      navigate(task.url, { state: { returnTo: '/dashboard' } })
+      navigate(task.url, { state: { returnTo: '/dashboard?view=plan' } })
   }
   const max = g ? remaining(g) : 0
   const next = tasks.find((task) => !task.done && !task.blocked && task.url)

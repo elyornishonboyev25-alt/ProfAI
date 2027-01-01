@@ -1,5 +1,5 @@
-import ExamDashboard from '@/components/layout/ExamDashboard'
+import Dashboard from './Dashboard'
 
 export default function IELTS() {
-  return <ExamDashboard exam="ielts" />
+  return <Dashboard exam="IELTS" />
 }

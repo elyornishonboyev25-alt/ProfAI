@@ -167,7 +167,9 @@ export default function Profile() {
   const satRecords = records.filter((record) => record.exam === 'SAT')
   const bestIelts = bestScore(ieltsRecords)
   const bestSat = bestScore(satRecords.filter((record) => record.score?.label === 'SAT score'))
-  const latest = records[records.length - 1] ?? null
+  const exam = RESULT_FILTERS.find((item) => item.key === filter)?.exam ?? 'all'
+  const summaryRecords = exam === 'IELTS' ? ieltsRecords : exam === 'SAT' ? satRecords : records
+  const latest = summaryRecords[summaryRecords.length - 1] ?? null
 
   const visible = useMemo(() => {
     const needle = query.trim().toLowerCase()
@@ -251,17 +253,16 @@ export default function Profile() {
     )
   if (writingEntry) return <WritingResultModal entry={writingEntry} onClose={() => setWritingEntry(null)} />
 
-  const exam = RESULT_FILTERS.find((item) => item.key === filter)?.exam ?? 'all'
   const tabs = RESULT_FILTERS.slice(0, 3)
   const skills = RESULT_FILTERS.slice(3).filter((item) => exam === 'all' || item.exam === exam)
   const lastDate = latest ? new Date(latest.completedAt) : null
   const stats = [
     [
-      records.filter((row) => !row.partial && (!row.mock || row.mock.complete)).length,
+      summaryRecords.filter((row) => !row.partial && (!row.mock || row.mock.complete)).length,
       t('Tests completed', 'Tugallangan testlar', 'Тесты пройдены'),
     ],
-    [bestIelts?.score?.value ?? '—', c('Best IELTS band')],
-    [bestSat?.score?.value ?? '—', c('Best SAT score')],
+    ...(exam === 'SAT' ? [] : [[bestIelts?.score?.value ?? '—', c('Best IELTS band')]]),
+    ...(exam === 'IELTS' ? [] : [[bestSat?.score?.value ?? '—', c('Best SAT score')]]),
     [
       lastDate
         ? lastDate.toDateString() === new Date().toDateString()
@@ -301,7 +302,7 @@ export default function Profile() {
         </div>
         <div className="rs-stats">
           {stats.map(([value, label], i) => (
-            <div key={label} title={i === 3 && latest ? formatDate(latest.completedAt) : undefined}>
+            <div key={label} title={label === c('Last test') && latest ? formatDate(latest.completedAt) : undefined}>
               <ResultIcon index={i + 1} />
               <span>
                 <b>{value}</b>

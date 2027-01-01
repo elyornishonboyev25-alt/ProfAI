@@ -637,7 +637,7 @@ body:has([data-study-layout]) dialog.study-popup[data-menu='account'][open] {
   grid-template-columns: 1fr 1fr;
   padding: 4px;
   margin: 4px 4px 12px;
-  background: #f2f0eb;
+  background: #f2f4f7;
   border-radius: 13px;
 }
 .exam-switch::before {
@@ -657,29 +657,33 @@ body:has([data-study-layout]) dialog.study-popup[data-menu='account'][open] {
 .sn[data-compact='true'] .exam-switch { grid-template-columns: 1fr; margin-inline: 0; }
 .sn[data-compact='true'] .exam-switch::before { display: none; }
 .sn[data-compact='true'] .exam-switch [aria-current] { background: white; }
-.sn .sn-row, .exam-grid a { transition: background .18s, box-shadow .18s, transform .18s; }
+.sn .sn-row { transition: background .18s, box-shadow .18s, transform .18s; }
 .sn .sn-row svg { color: #66645f; stroke-width: 1.7; }
-.sn .sn-row:hover, .exam-grid a:hover { background: #faf8f2; box-shadow: 0 3px 10px #47371512; transform: translateY(-1px); }
+.sn .sn-row:hover { background: #f3f6fa; box-shadow: 0 3px 10px #47371512; transform: translateY(-1px); }
 .sn [data-selected='true'] .sn-row { color: #244b94; background: #eaf0fa; box-shadow: inset 3px 0 #577aba; }
 .sn nav h2 { color: #565247; text-transform: none; letter-spacing: .015em; font-size: 12px; }
 .sn nav { min-height: 0; overflow-y: auto; }
-.exam-groups, .exam-overview { animation: exam-enter .22s ease-out; }
+.exam-groups { animation: exam-enter .22s ease-out; }
 @keyframes exam-enter { from { opacity: .55; transform: translateY(4px); } to { opacity: 1; transform: none; } }
-.exam-overview { width: min(100%, 1140px); margin-inline: auto; padding: clamp(20px,4vw,60px); color: #252925; }
-.exam-overview h1 { font-size: clamp(36px,5vw,62px); }
-.exam-overview section { margin-top: 30px; }
-.exam-overview h2 { font-size: 20px; margin-bottom: 12px; }
-.exam-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(210px,100%),1fr)); gap: 10px; }
-.exam-grid a { display:flex; align-items:center; gap:12px; padding:18px; background:#fffefb; border:1px solid #e1ddd3; border-radius:14px; font-weight:650; }
-.exam-grid svg:first-child { color:#34766d; width:20px; }
-.exam-overview section:nth-of-type(2) svg:first-child { color:#92662b; }
-.exam-overview section:nth-of-type(3) svg:first-child { color:#77628c; }
-.exam-grid svg:last-child { margin-left:auto; width:15px; color:#78786d; }
 @media(prefers-reduced-motion:reduce) {
-  .sn .sn-row, .exam-grid a, .exam-switch::before { transition:none; }
-  .exam-groups, .exam-overview { animation:none; }
-  .sn .sn-row:hover, .exam-grid a:hover { transform:none; }
+  .sn .sn-row, .exam-switch::before { transition:none; }
+  .exam-groups { animation:none; }
+  .sn .sn-row:hover { transform:none; }
 }
 .sn .sn-membership { border-top:1px solid #e4e0d8; flex:none; padding-top:6px; }
 .sn .sn-membership .sn-row { background:#eff2f9; color:#233d69; }
 .sn .sn-membership .sn-row svg { color:inherit; }
+
+/* A quiet white rail, with resources collected in a single disclosure. */
+.sn.sn-side,.sn.sn-drawer { background:#fff; border-color:#e4e7eb; box-shadow:none; color:#343b44; font-weight:530; }
+.sn .sn-row { min-height:38px; border-radius:7px; }
+.sn .sn-row svg,.sn .sn-resources svg { width:17px; height:17px; stroke-width:1.65; color:#586472; }
+.sn .sn-row:hover,.sn .sn-resources summary:hover { background:#f4f6f8; box-shadow:none; transform:none; }
+.sn [data-selected='true'] .sn-row { box-shadow:none; background:#edf3fb; color:#234a80; }
+.sn nav h2 { font:650 11px/1.4 system-ui; color:#697382; letter-spacing:.055em; text-transform:uppercase; margin:17px 12px 5px; }
+.sn .sn-resources { margin-block:7px; border-block:1px solid #edf0f3; padding-block:4px; }
+.sn .sn-resources summary { display:flex; align-items:center; gap:10px; padding:10px 12px; cursor:pointer; border-radius:7px; }
+.sn .sn-resources summary svg:last-child { margin-left:auto; width:14px; transition:transform .16s; }
+.sn .sn-resources[open] summary svg:last-child { transform:rotate(180deg); }
+.sn .sn-resources .sn-set { margin-left:12px; }
+.sn .sn-membership .sn-row { background:#f5f6f8; color:#323d4b; }

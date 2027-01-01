@@ -442,7 +442,7 @@ function App() {
                       <Route path="/practice" element={<AnimatedRoute><StudyHub /></AnimatedRoute>} />
                       <Route path="/explore" element={<AnimatedRoute><StudyHub explore /></AnimatedRoute>} />
                       <Route path="/dashboard" element={<AnimatedRoute dashboardEntrance><Dashboard /></AnimatedRoute>} />
-                      <Route path="/journey-plan" element={<Navigate to="/dashboard" replace />} />
+                      <Route path="/journey-plan" element={<Navigate to="/dashboard?view=plan" replace />} />
                       <Route path="/owner" element={<ProtectedRoute><OwnerRoute><AnimatedRoute><OwnerDashboard /></AnimatedRoute></OwnerRoute></ProtectedRoute>} />
                       <Route path="/partner" element={<Navigate to="/premium" replace />} />
                       <Route path="/platform" element={<AnimatedRoute><PlatformTour /></AnimatedRoute>} />

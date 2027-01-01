@@ -5,7 +5,7 @@ import { useCopy } from '@/i18n/interface'
 
 import { lazy, Suspense, useEffect, useRef, useState, type KeyboardEvent } from 'react'
 import { useLocation, useNavigate, useParams } from 'react-router-dom'
-import { ArrowUpRight, Search, BookOpen, Headphones, Mic, PenLine, Layers, Timer } from 'lucide-react'
+import { ArrowUpRight, Search } from 'lucide-react'
 const InProcessPanel = lazy(() => import('@/components/tests/InProcessPanel'))
 import BrandPageLoader from '@/components/common/BrandPageLoader'
 import { Link } from 'react-router-dom'
@@ -18,12 +18,12 @@ const IELTSSpeakingTests = lazy(() => import('./IELTSSpeakingTests'))
 const MockIELTS = lazy(() => import('./MockIELTS'))
 
 const skills = [
-  { id: 'listening', label: 'Listening', icon: Headphones },
-  { id: 'reading', label: 'Reading', icon: BookOpen },
-  { id: 'writing', label: 'Writing', icon: PenLine },
-  { id: 'speaking', label: 'Speaking', icon: Mic },
-  { id: 'mocks', label: 'Full Mocks', icon: Layers },
-  { id: 'in-process', label: 'In progress', icon: Timer },
+  { id: 'listening', label: 'Listening', icon: 'audio' },
+  { id: 'reading', label: 'Reading', icon: 'book' },
+  { id: 'writing', label: 'Writing', icon: 'pencil' },
+  { id: 'speaking', label: 'Speaking', icon: 'microphone' },
+  { id: 'mocks', label: 'Full Mocks', icon: 'clipboard' },
+  { id: 'in-process', label: 'In progress', icon: 'alarm' },
 ] as const
 
 type TabId = (typeof skills)[number]['id']
@@ -116,7 +116,7 @@ export default function IELTSTestLibraryPremium() {
         <div className="il-title">
           <h1>
             {t('IELTS test library', 'IELTS testlari', 'Тесты IELTS')}
-            <BookOpen aria-hidden="true" />
+            <i className="il-art cover" />
           </h1>
           {activeSkill !== 'in-process' && (
             <label>
@@ -142,7 +142,7 @@ export default function IELTSTestLibraryPremium() {
           ref={tabList}
           aria-label={uiCopy('IELTS skills')}
         >
-          {skills.map(({ id, label, icon: Icon }) => (
+          {skills.map(({ id, label, icon }) => (
             <button
               type="button"
               role="tab"
@@ -154,7 +154,7 @@ export default function IELTSTestLibraryPremium() {
               onClick={() => selectTab(id)}
               onKeyDown={(e) => handleTabKeyDown(e, id)}
             >
-              <Icon aria-hidden="true" />
+              <i className={'il-art ' + icon} />
               {id === 'in-process' ? t(label, 'Jarayonda', 'В процессе') : uiCopy(label)}
             </button>
           ))}

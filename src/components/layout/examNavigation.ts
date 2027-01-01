@@ -1,35 +1,80 @@
-import { AudioLines, BookOpen, Bot, CalendarDays, ChartColumn, ClipboardList, Database, Headphones, Layers, Library, Mic, Newspaper, PenLine, Radio, Trophy, Users } from 'lucide-react'
-import type { LucideIcon } from 'lucide-react'
+import {
+  BookOpen,
+  Bot,
+  CalendarDays,
+  ChartColumn,
+  ClipboardList,
+  Database,
+  GraduationCap,
+  House,
+  Landmark,
+  Layers,
+  Library,
+  PanelsTopLeft,
+  Trophy,
+  Users,
+  type LucideIcon,
+} from 'lucide-react'
 import { useBillingText } from '@/features/billing/copy'
 import { useCopy } from '@/i18n/interface'
+import { useStudyGroups } from '../dashboard/crystal/StudyMenu'
 
 export type Exam = 'ielts' | 'sat'
-type Item = [string, string, LucideIcon]
-type Group = { title: string; items: Item[]; collapsible?: boolean }
+export type Section = {
+  label: string
+  icon: LucideIcon
+  path?: string
+  links?: [string, string, LucideIcon][]
+}
 
-export function useExamNavigation(exam: Exam): Group[] {
+export function useExamNavigation(exam: Exam): Section[] {
   const t = useBillingText()
   const { c } = useCopy()
-  const ielts = exam === 'ielts'
-  const practice: Item[] = [[t('Full Mock Tests', 'To‘liq sinovlar', 'Пробные экзамены'), ielts ? '/ielts/tests#mocks' : '/sat/mocks?collection=full', Layers]]
-  if (ielts) {
-    practice.push([c('Listening'), '/ielts/listening/tests', Headphones], [c('Reading'), '/ielts/reading/tests', BookOpen],
-      [c('Writing'), '/ielts/writing/tests', PenLine], [c('Speaking'), '/ielts/speaking/tests', Mic])
+  const [, admissions] = useStudyGroups(true)
+  const items: Section[] = [{ label: c('Dashboard'), icon: House, path: '/' + exam }]
+  if (exam === 'ielts') {
+    items.push({ label: t('Practice', 'Mashq', 'Практика'), icon: BookOpen, path: '/ielts/tests' })
   } else {
-    practice.push([c('Question Bank'), '/sat/question-bank', Database], [c('Hard Questions'), '/sat/hard-questions', ClipboardList])
+    items.push(
+      {
+        label: t('Full Mock Tests', 'To‘liq sinovlar', 'Пробные экзамены'),
+        icon: Layers,
+        path: '/sat/mocks?collection=full',
+      },
+      { label: c('Question Bank'), icon: Database, path: '/sat/question-bank' },
+      { label: c('Hard Questions'), icon: ClipboardList, path: '/sat/hard-questions' },
+      { label: c('Vocabulary'), icon: Library, path: '/vocabulary/sat' },
+    )
   }
-  const skills: Item[] = [[c('Vocabulary'), '/vocabulary/' + exam, Library]]
-  if (ielts) skills.push([c('Shadowing'), '/shadowing-lab', AudioLines], [c('Articles'), '/articles', Newspaper],
-    [t('Listening podcasts', 'Tinglash podkastlari', 'Подкасты для аудирования'), '/podcast?track=listening', Headphones],
-    [t('Speaking podcasts', 'Suhbat podkastlari', 'Подкасты для речи'), '/podcast?track=speaking', Radio])
-  const groups: Group[] = [
-    { title: t('Practice', 'Mashq', 'Практика'), items: ielts ? practice : [...practice, ...skills] },
-    ...(ielts ? [{ title: c('Academic Skills'), items: skills, collapsible: true }] : []),
-    { title: t('Progress', 'O‘zlashtirish', 'Прогресс'), items: [
-      [t('Study plan', 'O‘quv rejasi', 'Учебный план'), '/dashboard?view=plan', CalendarDays],
-      [c('Results'), '/profile?exam=' + exam, ChartColumn],
-    ] },
-  ]
-  if (ielts) groups.push({ title: c('Community'), items: [[c('Speaking Zone'), '/community', Users], [c('Leaderboard'), '/leaderboard', Trophy]] })
-  return [...groups, { title: 'AI', items: [[c('AI Coach'), '/ai-tutor?exam=' + exam, Bot]] }]
+  const tutor = t('AI Tutor', 'AI ustoz', 'ИИ-репетитор')
+  items.push(
+    {
+      label: t('Study Plan', 'O‘quv rejasi', 'Учебный план'),
+      icon: CalendarDays,
+      path: '/dashboard?view=plan',
+    },
+    { label: c('Results'), icon: ChartColumn, path: '/profile?exam=' + exam },
+  )
+  if (exam === 'ielts') {
+    items.push(
+      { label: c('Leaderboard'), icon: Trophy, path: '/leaderboard' },
+      { label: c('Classes'), icon: GraduationCap, path: '/learning-center' },
+      { label: t('Application', 'Ariza', 'Поступление'), icon: Landmark, path: '/admission' },
+      {
+        label: t('Tools', 'Vositalar', 'Инструменты'),
+        icon: PanelsTopLeft,
+        links: [
+          [c('Academic Skills'), '/academic-skills', BookOpen],
+          [tutor, '/ai-tutor?exam=ielts', Bot],
+          [c('Speaking Zone'), '/community', Users],
+        ],
+      },
+    )
+  } else {
+    items.push(
+      { label: tutor, icon: Bot, path: '/ai-tutor?exam=sat' },
+      { label: admissions.title, icon: Landmark, path: admissions.path, links: admissions.items },
+    )
+  }
+  return items
 }

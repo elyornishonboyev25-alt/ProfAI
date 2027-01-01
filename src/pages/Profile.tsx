@@ -50,9 +50,14 @@ import { ArrowRight } from 'lucide-react'
 import '@/components/catalog/library.css'
 import '@/components/results/history.css'
 const art: Record<ResultSkill, number> = { reading: 6, listening: 5, writing: 8, speaking: 7, mock: 0, sat: 1 }
-function ResultIcon({ index }: { index: number }) {
-  const Icon = [Trophy, BookOpen, CheckCircle2, Trophy, BookOpen, Headphones, BookOpen, Mic, PenLine][index] ?? BookOpen
-  return <Icon aria-hidden="true" />
+function Sticker({ index }: { index: number }) {
+  return (
+    <i
+      aria-hidden="true"
+      className="rs-art"
+      style={{ backgroundPosition: (index % 3) * 50 + '% ' + Math.floor(index / 3) * 50 + '%' }}
+    />
+  )
 }
 const MOCK_SECTION_ICONS: Record<MockSectionKey, typeof BookOpen> = {
   listening: Headphones,
@@ -253,6 +258,7 @@ export default function Profile() {
     )
   if (writingEntry) return <WritingResultModal entry={writingEntry} onClose={() => setWritingEntry(null)} />
 
+  const practicePath = exam === 'SAT' ? '/sat/mocks' : exam === 'IELTS' ? '/ielts/tests' : '/practice'
   const tabs = RESULT_FILTERS.slice(0, 3)
   const skills = RESULT_FILTERS.slice(3).filter((item) => exam === 'all' || item.exam === exam)
   const lastDate = latest ? new Date(latest.completedAt) : null
@@ -283,7 +289,7 @@ export default function Profile() {
         <div className="il-title">
           <h1>
             {c('My Results')}
-            <ResultIcon index={0} />
+            <Sticker index={0} />
           </h1>
           <label>
             <Search />
@@ -295,7 +301,7 @@ export default function Profile() {
               aria-label={c('Search tests')}
             />
           </label>
-          <button className="rs-practice" onClick={() => navigate('/practice')}>
+          <button className="rs-practice" onClick={() => navigate(practicePath)}>
             {c('Practice')}
             <ArrowUpRight size={18} />
           </button>
@@ -303,7 +309,7 @@ export default function Profile() {
         <div className="rs-stats">
           {stats.map(([value, label], i) => (
             <div key={label} title={label === c('Last test') && latest ? formatDate(latest.completedAt) : undefined}>
-              <ResultIcon index={i + 1} />
+              <Sticker index={i === stats.length - 1 ? 4 : exam === 'SAT' && i === 1 ? 3 : i + 1} />
               <span>
                 <b>{value}</b>
                 {label}
@@ -386,7 +392,7 @@ export default function Profile() {
                     <li className="rs-item" key={record.id}>
                       <div className="rs-line">
                         <div className="rs-test">
-                          <ResultIcon index={art[record.skill]} />
+                          <Sticker index={art[record.skill]} />
                           <div>
                             <details>
                               <summary>
@@ -568,7 +574,7 @@ export default function Profile() {
                   <UiText text="Show all results" />
                 </button>
               ) : (
-                <button type="button" className="mr-button primary" onClick={() => navigate('/practice')}>
+                <button type="button" className="mr-button primary" onClick={() => navigate(practicePath)}>
                   <UiText text="Browse tests" /> <ArrowUpRight aria-hidden="true" />
                 </button>
               )}

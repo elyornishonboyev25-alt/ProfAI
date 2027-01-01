@@ -26,7 +26,7 @@
 .brand-loading-icon { display: block; width: var(--brand-loader-icon-size); height: var(--brand-loader-icon-size); object-fit: contain; }
 .brand-loading-wordmark { display: block; width: var(--brand-loader-wordmark-width); height: auto; margin-top: var(--brand-loader-logo-gap); object-fit: contain; }
 .brand-loading-track { display: block; width: var(--brand-loader-progress-width); height: var(--brand-loader-progress-height); margin-top: var(--brand-loader-progress-gap); overflow: hidden; border-radius: 9999px; background: rgb(38 59 83 / 12%); box-shadow: inset 0 1px 1px rgb(255 255 255 / 70%); }
-.brand-loading-fill { display: block; width: 64%; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #425b76, #263b53, #152236, #37659c); box-shadow: inset 0 1px 1px rgb(255 255 255 / 28%), 0 2px 8px rgb(55 101 156 / 15%); animation: brand-loader-progress 1.4s ease-in-out infinite; }
+.brand-loading-fill { display: block; width: 64%; height: 100%; border-radius: inherit; background: #1455d9; box-shadow: inset 0 1px 1px rgb(255 255 255 / 28%), 0 2px 8px rgb(55 101 156 / 15%); animation: brand-loader-progress 1.4s ease-in-out infinite; }
 .arctic-inline-loader { display: inline-flex; flex: none; vertical-align: middle; color: inherit; }
 .arctic-inline-loader > svg { animation: arctic-inline-turn 1.2s linear infinite; }
 :where(.lucide-loader-circle, .lucide-loader-2, .lucide-loader).animate-spin { animation-duration: 1.2s; }
@@ -37,6 +37,4 @@
 @media (max-width: 480px) { :root { --brand-loader-icon-size: 64px; --brand-loader-wordmark-width: 112px; --brand-loader-progress-width: 136px; } }
 @media (prefers-reduced-motion: reduce) { .brand-loading-composition, .brand-loading-fill, .arctic-inline-loader > svg, .animate-spin { animation: none !important; } }
 @media (forced-colors: active) { .brand-loading-track { background: Canvas; border: 1px solid CanvasText; } .brand-loading-fill { background: CanvasText; } }
-.brand-loading-screen { background:radial-gradient(ellipse at 50% 45%,#fff7ee,#ffebe4)!important; }
-.brand-loading-fill { background:#ef5147!important; }
 @media(prefers-reduced-motion:no-preference) { .brand-loading-icon { animation:brand-hover 2.5s ease-in-out infinite; } @keyframes brand-hover{50%{transform:translateY(-8px) rotate(-4deg)}} }

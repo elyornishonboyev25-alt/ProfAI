@@ -67,13 +67,6 @@
   & header button svg {
     color: #56678a;
   }
-  & .sn-logo {
-    font-weight: 920;
-    font-size: 1.72em;
-    letter-spacing: -0.065em;
-    gap: 0.52em;
-    color: #030613;
-  }
   & nav {
     min-height: 0;
     flex: 1;
@@ -203,6 +196,26 @@
   box-shadow: 3px 0 18px #15386806;
   z-index: 40;
 }
+@media (min-width: 1100px) {
+  [data-study-layout]:not(.overflow-hidden) {
+    overflow-x: clip;
+  }
+  .sn.sn-side {
+    background: transparent;
+    border-right-color: transparent;
+    box-shadow: none;
+  }
+  .sn-side::before {
+    content: '';
+    position: absolute;
+    inset: 0 -1px 0 auto;
+    width: clamp(216px, 16.5vw, 250px);
+    z-index: -1;
+    background: white;
+    border-right: 1px solid #e5e9f0;
+    pointer-events: none;
+  }
+}
 .sn-side .ic-user {
   flex-direction: row-reverse;
   flex: none;
@@ -262,8 +275,8 @@ body:has(.sn-drawer[open]) {
   [data-study-layout] {
     --sn-width: 0px;
   }
-  .sn-mobile .sn-logo {
-    font-size: 22px;
+  .sn-mobile .sn-logo .brand-logo {
+    max-width: 30vw;
   }
   .sn-mobile .study-avatar > :first-child {
     width: 30px;
@@ -272,7 +285,7 @@ body:has(.sn-drawer[open]) {
 }
 .sn-side .sn-sub:not([hidden]) {
   position: fixed;
-  top: clamp(8px, var(--sn-y), calc(100dvh - 252px));
+  top: clamp(8px, var(--sn-y), calc(100dvh - 288px));
   left: calc(var(--sn-width) + 6px);
   background: #fff;
   border-radius: 16px;
@@ -455,11 +468,8 @@ body:has([data-study-layout]) dialog.study-popup[data-menu='account'][open] {
   & nav {
     display: grid;
     grid-auto-rows: minmax(0, 1fr);
-    max-height: calc(var(--rows, 8) * var(--row));
+    max-height: calc(var(--rows, 9) * var(--row));
     margin-bottom: auto;
-  }
-  & nav:has([href='/sat/question-bank']) {
-    --rows: 9;
   }
   & .sn-row {
     height: calc(100% - 3px);
@@ -587,14 +597,14 @@ body:has([data-study-layout]) dialog.study-popup[data-menu='account'][open] {
   overflow: clip;
 }
 .sn-drawer nav:has([aria-expanded='true']) {
-  --rows: 11;
+  --rows: 15;
   &:has([href='/sat/question-bank']) {
     --rows: 13;
   }
   & .sn-set:has([aria-expanded='true']) {
     display: grid;
-    grid-row: span 4;
-    grid-template-rows: 1fr 3fr;
+    grid-row: span 7;
+    grid-template-rows: 1fr 6fr;
   }
   & .sn-set:has(.sn-more[aria-expanded='true']) {
     grid-row: span 5;
@@ -643,7 +653,7 @@ body:has([data-study-layout]) dialog.study-popup[data-menu='account'][open] {
   }
   .sn-drawer nav:has([aria-expanded='true']) .sn-set:has([aria-expanded='true']) {
     grid-column: 2;
-    grid-row: 1 / span 4;
+    grid-row: 1 / span 7;
     &:has(.sn-more) {
       grid-row: 1 / span 5;
     }
@@ -660,12 +670,6 @@ body:has([data-study-layout]) dialog.study-popup[data-menu='account'][open] {
 }
 @media (prefers-reduced-motion: no-preference) {
   html:not([data-effects='reduced']) {
-    & [data-study-layout] {
-      transition: padding-inline-start 0.32s cubic-bezier(0.22, 0.75, 0.25, 1);
-    }
-    & .sn-side {
-      transition: width 0.32s var(--ease);
-    }
     & .sn :is(.sn-row, .sn-sub a, header button, .sn-expand, .exam-switch a, svg) {
       transition:
         background-color 0.2s,
@@ -692,6 +696,19 @@ body:has([data-study-layout]) dialog.study-popup[data-menu='account'][open] {
     & .sn-sub:not([hidden]),
     & .sn-side[data-compact='false'] .sn-row span {
       animation: sn-enter 0.28s var(--ease);
+    }
+    & .sn-drawer::backdrop {
+      opacity: 0;
+      transition:
+        opacity 0.22s ease,
+        display 0.22s allow-discrete,
+        overlay 0.22s allow-discrete;
+    }
+    & .sn-drawer[open]::backdrop {
+      opacity: 1;
+      @starting-style {
+        opacity: 0;
+      }
     }
     & .sn-drawer {
       transform: translateX(-100%);
@@ -730,7 +747,7 @@ body:has([data-study-layout]) dialog.study-popup[data-menu='account'][open] {
     z-index: -1;
     opacity: 0;
     width: 100%;
-    height: calc(100% / var(--rows, 8) - 3px);
+    height: calc(100% / var(--rows, 9) - 3px);
     transform: translateY(calc(var(--hover-index, 0) * (100% + 3px) + 2px));
     background: #f1f5fc;
     box-shadow: 0 3px 10px #2339600f;

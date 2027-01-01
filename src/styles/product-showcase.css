@@ -3,7 +3,7 @@
   font-size: 11px;
   letter-spacing: 0.14em;
   font-weight: 700;
-  color: #bd5045;
+  color: #1455d9;
   margin-bottom: 14px;
 }
 .product-showcase .launch-section-head p {
@@ -26,7 +26,7 @@
   min-height: 44px;
 }
 .product-tabs button[aria-selected='true'] {
-  background: #d93b32;
+  background: #1455d9;
   color: white;
 }
 .product-browser {
@@ -116,7 +116,7 @@
   place-items: center;
 }
 .tools-cinema {
-  background: #faf9f6;
+  background: #fafbfe;
 }
 .tools-cinema-intro {
   position: relative;

@@ -1,7 +1,7 @@
 /* Shared non-exam materials. Category accents communicate the learning context. */
 .app-shell[data-warm-workspace="true"],
 body:has(.app-shell[data-warm-workspace="true"]) {
-  --skill-coral: #ef5147;
+  --brand-blue: #1455d9;
   --skill-teal: #087f8c;
   --skill-orange: #d95b0c;
   --skill-amber: #aa7200;
@@ -11,56 +11,56 @@ body:has(.app-shell[data-warm-workspace="true"]) {
   --ivy-background-light: #ffffff;
   --ivy-background-medium: #f8f9fb;
   --ivy-background-deep: #edf0f3;
-  --ivy-primary-50-rgb: 255 243 240;
-  --ivy-primary-100-rgb: 255 225 219;
-  --ivy-primary-200-rgb: 255 197 187;
-  --ivy-primary-300-rgb: 249 156 141;
-  --ivy-primary-400-rgb: 246 118 100;
-  --ivy-primary-500-rgb: 217 59 50;
-  --ivy-primary-600-rgb: 213 57 48;
-  --ivy-primary-700-rgb: 184 44 36;
-  --ivy-primary-800-rgb: 143 39 33;
-  --ivy-primary-900-rgb: 96 29 26;
-  --ivy-arctic-50: #fff3f0;
-  --ivy-arctic-100: #ffe1db;
-  --ivy-arctic-200: #ffc5bb;
-  --ivy-arctic-300: #f99c8d;
-  --ivy-arctic-400: #f67664;
-  --ivy-arctic-500: #ef5147;
-  --ivy-arctic-600: #d53930;
-  --ivy-arctic-700: #b82c24;
-  --ivy-navy-950: #231f28;
-  --ivy-navy-900: #632c2b;
-  --ivy-navy-850: #933b35;
-  --ivy-navy-800: #b82c24;
-  --ivy-navy-700: #d53930;
-  --ivy-navy-600: #ef5147;
-  --ivy-navy-500: #f67664;
+  --ivy-primary-50-rgb: 239 245 255;
+  --ivy-primary-100-rgb: 222 235 255;
+  --ivy-primary-200-rgb: 189 214 255;
+  --ivy-primary-300-rgb: 145 186 255;
+  --ivy-primary-400-rgb: 89 143 250;
+  --ivy-primary-500-rgb: 50 113 235;
+  --ivy-primary-600-rgb: 20 85 217;
+  --ivy-primary-700-rgb: 18 70 176;
+  --ivy-primary-800-rgb: 20 59 134;
+  --ivy-primary-900-rgb: 20 47 96;
+  --ivy-arctic-50: #eff5ff;
+  --ivy-arctic-100: #deebff;
+  --ivy-arctic-200: #bdd6ff;
+  --ivy-arctic-300: #91baff;
+  --ivy-arctic-400: #598ffa;
+  --ivy-arctic-500: #3271eb;
+  --ivy-arctic-600: #1455d9;
+  --ivy-arctic-700: #1246b0;
+  --ivy-navy-950: #101c33;
+  --ivy-navy-900: #142f60;
+  --ivy-navy-850: #163875;
+  --ivy-navy-800: #143b86;
+  --ivy-navy-700: #1246b0;
+  --ivy-navy-600: #1455d9;
+  --ivy-navy-500: #3271eb;
   --ivy-text-primary: #24212a;
   --ivy-text-secondary: #53515b;
   --ivy-text-muted: #74717b;
-  --ivy-line: #e7e2df;
+  --ivy-line: #e4e9f1;
   --ivy-input-line: #aaa3a1;
   --ivy-glass-light: #ffffffed;
-  --ivy-glass-medium: #fffaf5dc;
-  --ivy-glass-subtle: #fff3e9aa;
-  --ivy-glass-border: #e9e3df;
+  --ivy-glass-medium: #f8faffdc;
+  --ivy-glass-subtle: #edf4ffaa;
+  --ivy-glass-border: #e4e9f1;
   --ivy-canvas: #ffffff;
   --ivy-frost: #ffffff;
   --ivy-elevated: #ffffff;
   --ivy-control: #ffffff;
-  --ivy-navy-material: #d93b32;
-  --ivy-navy-panel: #d53930;
-  --ivy-study-action: #ef5147;
-  --ivy-study-action-shadow: 0 4px 10px #e84b3520;
-  --ivy-progress: linear-gradient(90deg, #f8937b, #ef5147);
+  --ivy-navy-material: #1455d9;
+  --ivy-navy-panel: #1246b0;
+  --ivy-study-action: #1455d9;
+  --ivy-study-action-shadow: 0 4px 10px #1455d920;
+  --ivy-progress: linear-gradient(90deg, #598ffa, #1455d9);
   --ivy-shadow: 0 3px 12px #39302a06;
   --ivy-shadow-hover: 0 9px 24px #39302a10;
   --ivy-shadow-elevated: 0 12px 32px #39302a12;
-  --ivy-shadow-navy: 0 5px 14px #df4a3520;
+  --ivy-shadow-navy: 0 5px 14px #1455d920;
   --liquid-ink: #24212a;
   --liquid-muted: #74717b;
-  --liquid-line: #e7e2df;
+  --liquid-line: #e4e9f1;
   --liquid-control: #ffffff;
   --liquid-shadow: var(--ivy-shadow);
   --workspace-canvas: #ffffff;
@@ -92,21 +92,21 @@ body:has(.app-shell[data-warm-workspace="true"]) {
 }
 .app-shell[data-warm-workspace="true"] .studio-intro h1 em {
   font: inherit;
-  color: var(--skill-coral);
+  color: var(--brand-blue);
 }
 .app-shell[data-warm-workspace="true"] :is(.launch-primary, .gmail-code-submit),
 .app-shell[data-warm-workspace="true"] .ivy-landing .launch-primary,
 .app-shell[data-warm-workspace="true"] .studio-access .gmail-code-submit {
-  background: #d93b32;
+  background: #1455d9;
   color: white;
   border: 1px solid transparent;
   border-radius: 14px;
-  box-shadow: 0 4px 10px #e84b3518;
+  box-shadow: 0 4px 10px #1455d918;
   min-height: 44px;
   font-weight: 700;
 }
 .app-shell[data-warm-workspace="true"] .launch-primary:hover {
-  background: #d53930;
+  background: #1246b0;
 }
 .app-shell[data-warm-workspace="true"] .launch-secondary {
   background: #fff;
@@ -116,25 +116,25 @@ body:has(.app-shell[data-warm-workspace="true"]) {
 }
 .app-shell[data-warm-workspace="true"] .launch-header {
   background: #ffffffed;
-  border-color: #e9e3df;
+  border-color: #e4e9f1;
   backdrop-filter: blur(16px);
 }
 .app-shell[data-warm-workspace="true"] .launch-menu-button {
-  background: #fff0eb;
-  color: #a4362b;
+  background: #edf4ff;
+  color: #143b86;
 }
 .app-shell[data-warm-workspace="true"] .launch-price-card {
   background: white;
-  border-color: #e7e2df;
+  border-color: #e4e9f1;
   border-radius: 24px;
   box-shadow: var(--ivy-shadow);
 }
 .app-shell[data-warm-workspace="true"] .launch-price-card.recommended {
-  background: #fff4ef;
-  border-color: #ef5147;
+  background: #f3f7ff;
+  border-color: #1455d9;
 }
 .app-shell[data-warm-workspace="true"] .launch-recommend {
-  background: #d93b32;
+  background: #1455d9;
 }
 .app-shell[data-warm-workspace="true"] .launch-price-card li svg {
   color: #15866d;
@@ -152,7 +152,7 @@ body:has(.app-shell[data-warm-workspace="true"]) {
 }
 .app-shell[data-warm-workspace="true"] .launch-checkout {
   background: white;
-  border-color: #e7e2df;
+  border-color: #e4e9f1;
 }
 .app-shell[data-warm-workspace="true"] .launch-section-head h2,
 .app-shell[data-warm-workspace="true"] .launch-faq h2 {
@@ -160,7 +160,7 @@ body:has(.app-shell[data-warm-workspace="true"]) {
 }
 .app-shell[data-warm-workspace="true"] .launch-faq details {
   background: white;
-  border-color: #e7e2df;
+  border-color: #e4e9f1;
   border-radius: 18px;
 }
 .app-shell[data-warm-workspace="true"] .launch-faq details[open] {
@@ -169,7 +169,7 @@ body:has(.app-shell[data-warm-workspace="true"]) {
 .app-shell[data-warm-workspace="true"] .landing-review-card,
 body:has(.app-shell[data-warm-workspace="true"]) .landing-comment-dialog {
   background: #fff;
-  border-color: #e7e2df;
+  border-color: #e4e9f1;
   box-shadow: var(--ivy-shadow);
 }
 .app-shell[data-warm-workspace="true"] .studio-workspace {
@@ -214,7 +214,7 @@ body:has(.app-shell[data-warm-workspace="true"]) .landing-comment-dialog {
 .app-shell[data-warm-workspace="true"]
   .score-switch
   button[aria-pressed="true"] {
-  background: #d93b32;
+  background: #1455d9;
   color: white;
 }
 .app-shell[data-warm-workspace="true"] .studio-scene {
@@ -249,8 +249,8 @@ body:has(.app-shell[data-warm-workspace="true"]) .landing-comment-dialog {
   --tl-shadow: var(--ivy-shadow);
   --ss-ink: #24212a;
   --ss-secondary: #74717b;
-  --ss-line: #e7e2df;
-  --library-navy: #ef5147;
+  --ss-line: #e4e9f1;
+  --library-navy: #1455d9;
 }
 .app-shell[data-warm-workspace="true"] .tl-background-waves {
   display: none;
@@ -264,8 +264,8 @@ html
   box-shadow: var(--ivy-shadow);
 }
 .app-shell[data-warm-workspace="true"] [data-skill="listening"] {
-  --category: #ef5147;
-  --category-soft: #fff0ed;
+  --category: #1455d9;
+  --category-soft: #edf4ff;
 }
 .app-shell[data-warm-workspace="true"] [data-skill="reading"] {
   --category: #087f8c;
@@ -293,7 +293,7 @@ html
 .app-shell[data-warm-workspace="true"]
   .tl-skill-tabs
   [data-skill][aria-selected="true"] {
-  background: var(--category, #ef5147);
+  background: var(--category, #1455d9);
   color: #fff;
   border-color: transparent;
   box-shadow: none;
@@ -323,7 +323,7 @@ html
     .podcast-episode-card
   ) {
   background: white;
-  border-color: #e7e2df;
+  border-color: #e4e9f1;
   box-shadow: var(--ivy-shadow);
   border-radius: 20px;
 }
@@ -332,14 +332,14 @@ html
   .app-shell.app-shell[data-warm-workspace="true"]
   :is(.liquid-sidebar, .liquid-mobile-nav) {
   background: #fffffff2;
-  border-color: #e7e2df;
+  border-color: #e4e9f1;
 }
 html
   body
   .app-shell.app-shell[data-warm-workspace="true"]
   .liquid-sidebar
   .liquid-nav-item.is-current {
-  background: #d93b32;
+  background: #1455d9;
   box-shadow: none;
 }
 html
@@ -348,25 +348,25 @@ html
   .liquid-secondary-nav
   summary {
   background: #faf8f5;
-  border-color: #e7e2df;
+  border-color: #e4e9f1;
 }
 body:has(.app-shell[data-warm-workspace="true"])
   :is(.language-menu, .companion-dialog) {
   background: #fff;
   color: #35303b;
-  border-color: #e7e2df;
+  border-color: #e4e9f1;
 }
 body:has(.app-shell[data-warm-workspace="true"]) .companion-preview {
   background: linear-gradient(135deg, #fff0e9, #f5ecfc);
 }
 body:has(.app-shell[data-warm-workspace="true"]) .companion-primary {
-  background: #d93b32;
+  background: #1455d9;
   box-shadow: none;
 }
 body:has(.app-shell[data-warm-workspace="true"])
   .language-menu
   > button[aria-checked="true"] {
-  background: #d93b32;
+  background: #1455d9;
   color: white;
 }
 .app-shell[data-warm-workspace="true"] .ss-page::before {
@@ -375,7 +375,7 @@ body:has(.app-shell[data-warm-workspace="true"])
 html body .app-shell[data-warm-workspace="true"] .ss-glass,
 html body .app-shell[data-warm-workspace="true"] .tl-glass {
   background: #fff;
-  border-color: #e7e2df;
+  border-color: #e4e9f1;
   box-shadow: 0 3px 12px #39302a06;
   backdrop-filter: none;
 }
@@ -468,7 +468,7 @@ html
 }
 .app-shell[data-warm-workspace="true"] .wr-glass {
   background: white;
-  border-color: #e7e2df;
+  border-color: #e4e9f1;
   box-shadow: var(--ivy-shadow);
   backdrop-filter: none;
 }
@@ -556,16 +556,6 @@ body:has(.app-shell[data-warm-workspace='true']){background:#ffffff}
   background: #ffffff !important;
 }
 .app-shell[data-warm-workspace="true"] {
-  --ivy-primary-50-rgb: 242 245 251;
-  --ivy-primary-100-rgb: 228 235 247;
-  --ivy-primary-200-rgb: 201 215 236;
-  --ivy-primary-300-rgb: 164 185 215;
-  --ivy-primary-400-rgb: 118 148 187;
-  --ivy-primary-500-rgb: 76 112 161;
-  --ivy-primary-600-rgb: 54 85 130;
-  --ivy-primary-700-rgb: 43 69 107;
-  --ivy-primary-800-rgb: 34 54 82;
-  --ivy-primary-900-rgb: 27 42 64;
   --ivy-navy-material:#293e59;
   --ivy-study-action:#31577d;
   --ivy-progress:linear-gradient(90deg,#74a899,#31756a);

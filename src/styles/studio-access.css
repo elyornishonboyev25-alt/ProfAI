@@ -306,8 +306,8 @@
 /* Shared access journey */
 .launch-flow.studio-access {
   background:
-    radial-gradient(ellipse at 10% 5%, #ffebe5, transparent 48%),
-    radial-gradient(ellipse at 95% 20%, #fff3d6, transparent 44%), #faf9f6;
+    radial-gradient(ellipse at 10% 5%, #e8f1ff, transparent 48%),
+    radial-gradient(ellipse at 95% 20%, #f1f6ff, transparent 44%), #fafbfe;
   color: #24212a;
 }
 .access-layout:has(.access-rail) {
@@ -357,12 +357,12 @@
   font-weight: 700;
 }
 .access-rail .is-current {
-  color: #d64036;
+  color: #1455d9;
 }
 .access-rail .is-current > span {
   color: white;
-  background: #d93b32;
-  border-color: #ef5147;
+  background: #1455d9;
+  border-color: #1455d9;
 }
 .access-rail .is-complete > span {
   background: #e6f4ed;
@@ -445,10 +445,10 @@
   color: #65565a;
 }
 .access-steps progress::-webkit-progress-value {
-  background: #d93b32;
+  background: #1455d9;
 }
 .access-steps progress::-moz-progress-bar {
-  background: #d93b32;
+  background: #1455d9;
 }
 .studio-access .launch-exam-choices button,
 .studio-access .launch-score-options button {
@@ -459,26 +459,26 @@
 .studio-access .launch-exam-choices button:hover,
 .studio-access .launch-score-options button:hover,
 .studio-access .access-panel button[aria-pressed="true"] {
-  border-color: #ef5147;
-  background: #fff0ed;
+  border-color: #1455d9;
+  background: #edf4ff;
 }
 .studio-access .gmail-code-submit,
 .studio-access .launch-primary {
-  background: #d93b32;
+  background: #1455d9;
   border-radius: 14px;
   color: white;
   min-height: 48px;
 }
 .studio-access .gmail-code-input-wrap:focus-within {
-  border-color: #ef5147;
-  box-shadow: 0 0 0 3px #ef51471a;
+  border-color: #1455d9;
+  box-shadow: 0 0 0 3px #1455d91a;
 }
 .studio-access .gmail-code-input-wrap input:focus {
   outline: 0 !important;
   box-shadow: none !important;
 }
 .access-tabs a.is-active {
-  background: #d93b32;
+  background: #1455d9;
 }
 .study-goal-summary {
   background: #fff1e5;

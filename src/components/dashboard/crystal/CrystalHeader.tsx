@@ -1,3 +1,4 @@
+import { BrandLogo } from '@/components/brand/BrandLogo'
 import { useContext, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ChartNoAxesColumn, Compass, Dumbbell, House, X } from 'lucide-react'
@@ -32,8 +33,7 @@ export default function CrystalHeader({
     <>
       <div className="ic-head">
         <Link to="/dashboard" className="ic-brand">
-          <span />
-          IvyGoo
+          <BrandLogo height={30} />
         </Link>
         <nav>
           <Link aria-current={current === 'home' ? 'page' : undefined} to="/dashboard">

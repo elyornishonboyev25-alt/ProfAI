@@ -43,6 +43,7 @@ with sync_playwright() as p:
         page.locator('.sn-side .exam-switch a[href="/sat"]').click()
         page.locator('[data-exam-dashboard] h1', has_text='SAT').wait_for()
         assert nav.locator('a[href="/admission"]').count() == 1
+        assert not nav.locator('a[href="/vocabulary/ielts"]').count()
         page.locator('.ic-result[title="SAT Reading"]').wait_for()
         assert not page.locator('.ic-result[title="IELTS Reading"]').count()
         for path in ['/sat/question-bank', '/sat/hard-questions', '/profile?exam=sat', '/vocabulary/sat']:
@@ -56,11 +57,15 @@ with sync_playwright() as p:
         tools = nav.locator('[data-id=tools] button')
         assert tools.get_attribute('aria-expanded') == 'false'
         tools.click()
-        for path in ['/academic-skills','/ai-tutor?exam=ielts','/community']:
+        for path in ['/academic-skills','/ai-tutor?exam=ielts','/community','/articles','/podcast','/shadowing-lab']:
             nav.locator(f'a[href="{path}"]').wait_for()
         page.keyboard.press('Escape')
         assert tools.get_attribute('aria-expanded') == 'false'
     page.set_viewport_size(dict(width=1366,height=768))
+    nav.get_by_role('link', name='Vocab', exact=True).click()
+    page.locator('.iv-hero h1', has_text='IELTS Vocabulary').wait_for()
+    nav.locator('a[href="/vocabulary/ielts"][aria-current=page]').wait_for()
+    assert not nav.locator('a[href="/vocabulary/sat"]').count()
     nav.locator('a[href="/admission"]').click()
     page.wait_for_url('**/admission')
     page.locator('.sn-side .exam-switch[data-exam=ielts]').wait_for()
@@ -85,6 +90,10 @@ with sync_playwright() as p:
         assert page.locator('.sn-drawer').evaluate('el => el.scrollHeight <= el.clientHeight')
     page.locator('.sn-drawer a[href="/academic-skills"]').click()
     page.wait_for_url('**/academic-skills')
+    page.locator('.skills-directory').wait_for()
+    assert page.locator('.skills-directory a').evaluate_all(
+        'links => links.map(link => link.pathname)'
+    ) == ['/community', '/articles', '/podcast', '/shadowing-lab']
     assert not page.locator('.sn-drawer[open], .ic-head').count()
     assert not page.locator('nav a[href="/owner"]').count()
     page.goto(BASE+'/owner', wait_until='domcontentloaded')

@@ -78,6 +78,9 @@
     height: 14.8em;
     background: var(--art) -3em -16.65em /76.8em 51.2em no-repeat;
   }
+  & a[href='/community'] i {
+    background: url(./hub/class-voice.webp) center / contain no-repeat;
+  }
   & a:nth-child(2) i {
     width: 16.9em;
     background-position: -39.9em -16.65em;

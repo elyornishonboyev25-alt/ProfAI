@@ -27,11 +27,11 @@ export function BrandLogo({ height = 48, className }: BrandLogoProps) {
       className={cn('brand-logo', className)}
       style={{ '--brand-logo-height': `${height}px` } as CSSProperties}
       role="img"
-      aria-label="ivyGoo"
+      aria-label="IvyGoo"
     >
       <img
         className="brand-logo-artwork"
-        src="/brand/ivygoo-logo-peach-v3.png?v=studio-peach-v3"
+        src="/brand/ivygoo-logo.png?v=ivy-rise-blue-v1"
         width={552}
         height={150}
         alt=""
@@ -44,7 +44,7 @@ export function BrandLogo({ height = 48, className }: BrandLogoProps) {
 }
 
 export function BrandMark({ size = 44, className }: BrandMarkProps) {
-  return <img src="/brand/ivygoo-symbol-peach-v3.png?v=studio-peach-v3" width={size} height={size} alt="" aria-hidden="true" className={cn('brand-mark inline-block shrink-0 object-contain', className)} />
+  return <img src="/brand/ivygoo-symbol.png?v=ivy-rise-blue-v1" width={size} height={size} alt="" aria-hidden="true" className={cn('brand-mark inline-block shrink-0 object-contain', className)} />
 }
 
 export function BrandLockup({

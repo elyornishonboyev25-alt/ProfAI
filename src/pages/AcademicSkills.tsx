@@ -8,7 +8,11 @@ export default function AcademicSkills() {
   const { c } = useCopy()
   const t = useBillingText()
   const resources = [
-    ['/vocabulary', c('Vocabulary'), c('Review saved words and build lasting recall.')],
+    [
+      '/community',
+      c('Speaking Zone'),
+      t('Practice speaking with other learners.', 'Boshqalar bilan suhbatlashib mashq qiling.', 'Практикуйте речь с другими учениками.'),
+    ],
     [
       '/articles',
       c('Articles'),

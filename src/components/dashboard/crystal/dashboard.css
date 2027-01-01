@@ -87,19 +87,6 @@
     justify-self: start;
     gap: 0.38em;
   }
-  & .ic-brand span {
-    width: 0.32em;
-    height: 0.32em;
-    background: #073aff;
-    box-shadow:
-      0 -0.32em #408aff,
-      0.32em -0.64em #073aff,
-      0.32em 0 #316bff,
-      -0.32em 0.32em #0345ff,
-      0 0.64em #649bff,
-      0 0.32em #0041eb;
-    margin: 0 0.34em;
-  }
   & nav {
     background: linear-gradient(#edf0f5, #d6dbe2);
     border-radius: 17px;

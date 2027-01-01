@@ -5,8 +5,8 @@ from pathlib import Path
 from PIL import Image
 
 masters = {
- 'ivygoo-app-icon-master.png': '88a40df8fab34ee4adae54187438496c53b12d032e32c1d1d2860a9eb72c7e85',
- 'ivygoo-logo-master.png': '04372112ffef64834790657e904b95133bd1f47fe88d1cfd29bf627df562562f',
+ 'ivygoo-app-icon-master.png': 'f902525877d9f178472d19b449d7ed23dccaf8aa3494cc93d5c7db88fc8fa53e',
+ 'ivygoo-logo-master.png': '82c7ebf1904a242d9272db0da24280cb4a51c41dc9d6c026332983725df19a91',
 }
 for name, digest in masters.items():
  assert hashlib.sha256((Path('public/brand') / name).read_bytes()).hexdigest() == digest, name
@@ -24,7 +24,7 @@ for name in ('ivygoo-logo.png', 'ivygoo-horizontal.png', 'ivygoo-symbol.png', 'i
 html = Path('index.html').read_text(encoding='utf8')
 assert html.count('rel="icon"') == 3
 for size in (16,32,48):
- assert f'href="/favicon-{size}x{size}.png?v=studio-tern-v1"' in html
+ assert f'href="/favicon-{size}x{size}.png?v=ivy-rise-blue-v1"' in html
 assert 'class="brand-loading-screen"' in html and 'brand/brand-loading.css?v=' in html
 assert 'ivygoo-loader.svg' not in html
 assert not list(Path('public/brand').glob('*.svg')), 'Retired redraws must not ship'
@@ -33,7 +33,7 @@ if manifest_path.exists():
  manifest = json.loads(manifest_path.read_text(encoding='utf8'))
  assert any(item.get('purpose') == 'maskable' for item in manifest['icons'])
  for item in manifest['icons']:
-  assert 'studio-tern-v1' in item['src']
+  assert 'ivy-rise-blue-v1' in item['src']
   path = Path('dist') / item['src'].split('?')[0].lstrip('/')
   with Image.open(path) as im:
    assert im.size == tuple(map(int,item['sizes'].split('x')))

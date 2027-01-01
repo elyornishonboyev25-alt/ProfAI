@@ -1,10 +1,11 @@
-import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { ChevronDown, ChevronsLeft, Menu, ShieldCheck, Sparkles, X } from 'lucide-react'
 import { useBillingText } from '@/features/billing/copy'
 import { useAuthStore } from '@/store/authStore'
 import { hasOwnerAccess } from '@/utils/ownerAccess'
 import { useCopy } from '@/i18n/interface'
+import { BrandLogo } from '@/components/brand/BrandLogo'
 import { StudyAccount } from '../dashboard/crystal/CrystalHeader'
 import { useExamNavigation, type Exam, type Section } from './examNavigation'
 import './study-sidebar.css'
@@ -21,8 +22,7 @@ function screenMode() {
 function Brand() {
   return (
     <Link className="sn-logo" to="/dashboard">
-      <img src="/favicon-32x32.png" width="28" height="28" alt="" />
-      IvyGoo
+      <BrandLogo height={30} />
     </Link>
   )
 }
@@ -74,7 +74,50 @@ export default function StudySidebar() {
   useEffect(() => {
     close()
   }, [location.key, mode])
+  // Measure the visible positions, including any unfinished motion on a rapid reversal.
+  const previous = useRef<{ left: number; navTop: number } | null>(null)
+  const workspace = () =>
+    desktop.current?.parentElement?.querySelector<HTMLElement>(':scope > .workspace-main')
+  useLayoutEffect(() => {
+    const before = previous.current
+    previous.current = null
+    const main = workspace()
+    const side = desktop.current
+    const nav = side?.querySelector('nav')
+    const toggle = side?.querySelector<HTMLButtonElement>(compact ? '.sn-expand' : 'header button')
+    if (!before || !main || !side || !nav || !toggle || mode !== 'desktop') return
+    toggle.focus({ preventScroll: true })
+
+    // Lay out the new workspace once, then move the two surfaces together.
+    const delta = before.left - main.getBoundingClientRect().left
+    const rise = before.navTop - nav.getBoundingClientRect().top
+    const timing = { duration: 260, easing: 'cubic-bezier(.22,.75,.25,1)' }
+    const slide = [{ transform: `translateX(${delta}px)` }, { transform: 'none' }]
+    const animations = [
+      main.animate(slide, timing),
+      toggle.animate(slide, timing),
+      side.animate(slide, { ...timing, pseudoElement: '::before' }),
+      nav.animate([{ transform: `translateY(${rise}px)` }, { transform: 'none' }], timing),
+    ]
+    if (delta < 0) {
+      animations.push(
+        side.animate([{ clipPath: `inset(0 ${-delta}px 0 0)` }, { clipPath: 'inset(0)' }], timing),
+      )
+    }
+    return () => animations.forEach((animation) => animation.cancel())
+  }, [compact, mode])
+
   function toggleSize() {
+    const main = workspace()
+    const nav = desktop.current?.querySelector('nav')
+    if (
+      main &&
+      nav &&
+      document.documentElement.dataset.effects !== 'reduced' &&
+      window.matchMedia('(prefers-reduced-motion: no-preference)').matches
+    ) {
+      previous.current = { left: main.getBoundingClientRect().left, navTop: nav.getBoundingClientRect().top }
+    }
     close()
     try {
       localStorage.setItem('ivygoo:compact-sidebar', compact ? '0' : '1')

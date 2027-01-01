@@ -29,7 +29,18 @@ import { apiClient } from '@/lib/apiClient'
 import './study-menu.css'
 
 type Group = { title: string; path?: string; items: [string, string, LucideIcon][] }
+export function useAcademicSkills(): Group['items'] {
+  const { c } = useCopy()
+  return [
+    [c('Speaking Zone'), '/community', Mic],
+    [c('Articles'), '/articles', Newspaper],
+    [c('Podcasts'), '/podcast', Headphones],
+    [c('Shadowing'), '/shadowing-lab', AudioLines],
+  ]
+}
+
 export function useStudyGroups(explore: boolean) {
+  const skills = useAcademicSkills()
   const { c } = useCopy()
   const t = useBillingText()
   const library = t('Test Library', 'Testlar kutubxonasi', 'Библиотека тестов')
@@ -87,12 +98,7 @@ export function useStudyGroups(explore: boolean) {
         {
           title: c('Academic Skills'),
           path: '/academic-skills',
-          items: [
-            [c('Vocabulary'), '/vocabulary', BookOpen],
-            [c('Articles'), '/articles', Newspaper],
-            [c('Podcasts'), '/podcast', Mic],
-            [c('Shadowing'), '/shadowing-lab', AudioLines],
-          ],
+          items: skills,
         },
       ]
   return groups

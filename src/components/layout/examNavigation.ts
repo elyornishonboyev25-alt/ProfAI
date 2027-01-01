@@ -12,12 +12,11 @@ import {
   Library,
   PanelsTopLeft,
   Trophy,
-  Users,
   type LucideIcon,
 } from 'lucide-react'
 import { useBillingText } from '@/features/billing/copy'
 import { useCopy } from '@/i18n/interface'
-import { useStudyGroups } from '../dashboard/crystal/StudyMenu'
+import { useAcademicSkills, useStudyGroups } from '../dashboard/crystal/StudyMenu'
 
 export type Exam = 'ielts' | 'sat'
 export type Section = {
@@ -30,10 +29,14 @@ export type Section = {
 export function useExamNavigation(exam: Exam): Section[] {
   const t = useBillingText()
   const { c } = useCopy()
+  const skills = useAcademicSkills()
   const [, admissions] = useStudyGroups(true)
   const items: Section[] = [{ label: c('Dashboard'), icon: House, path: '/' + exam }]
   if (exam === 'ielts') {
-    items.push({ label: t('Practice', 'Mashq', 'Практика'), icon: BookOpen, path: '/ielts/tests' })
+    items.push(
+      { label: t('Practice', 'Mashq', 'Практика'), icon: BookOpen, path: '/ielts/tests' },
+      { label: t('Vocab', 'Lug‘at', 'Словарь'), icon: Library, path: '/vocabulary/ielts' },
+    )
   } else {
     items.push(
       {
@@ -66,7 +69,7 @@ export function useExamNavigation(exam: Exam): Section[] {
         links: [
           [c('Academic Skills'), '/academic-skills', BookOpen],
           [tutor, '/ai-tutor?exam=ielts', Bot],
-          [c('Speaking Zone'), '/community', Users],
+          ...skills,
         ],
       },
     )

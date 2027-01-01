@@ -30,7 +30,7 @@ export async function run() {
     const legacy = buildStages({ mode: 'full_mock', mockSeed: { ...seed, sourceQuestionsOnly: false } })
     assert.ok(legacy[0].moves.some(move => move.type === 'followup'), 'Existing examiner behaviour remains available')
   }
-  assert.equal(getIeltsFullTestCatalog('listening').length, 34 + 6)
+  assert.equal(getIeltsFullTestCatalog('listening').length, 34 + 9)
   assert.equal(getIeltsReadingUnifiedCatalog().length, 35 + 10)
   assert.equal(getIeltsSpeakingFullMockCatalog().filter(test => !test.cambridge).length, 35)
   assert.equal(getWritingFullTestCatalog().filter(test => !test.cambridge).length, 35)

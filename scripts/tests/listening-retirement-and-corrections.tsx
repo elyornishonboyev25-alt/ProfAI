@@ -12,7 +12,7 @@ import { accountStorageFor } from '../../src/utils/accountStorage'
 export async function run() {
   assert.equal(mockListeningTests.length, 34)
   const catalog = getIeltsFullTestCatalog('listening')
-  assert.equal(catalog.length, 34 + 6)
+  assert.equal(catalog.length, 34 + 9)
   assert.equal(catalog.some(entry => entry.index === 19), false)
   assert.equal(isAvailableIeltsTrackTest('listening', 'ielts-listening-19'), false)
   assert.equal(getIeltsTestVocabulary('ielts-listening-19'), null)

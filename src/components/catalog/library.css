@@ -737,3 +737,55 @@ body:has(.ielts-library .catalog-filter-trigger[aria-expanded='true']) > .catalo
     font-size: 14px;
   }
 }
+
+.ielts-library .il-body {
+  & .il-meta > span:first-child {
+    font-weight: 680;
+    letter-spacing: 0;
+  }
+  & .il-meta .il-new {
+    background: #d8f8eb;
+    color: #066345;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: .06em;
+    border-radius: 6px;
+    padding: 4px 8px;
+  }
+  & .il-practice {
+    display: grid;
+    margin: 14px 0 2px;
+    border-top: 1px solid #dce6f6;
+  }
+  & .il-practice button {
+    display: flex;
+    gap: 9px;
+    align-items: center;
+    min-height: 41px;
+    padding: 7px 4px;
+    border-bottom: 1px solid #e4ecf8;
+    font-size: 14px;
+    line-height: 1.35;
+    text-align: left;
+    color: #283d60;
+  }
+  & .il-practice button > span:first-child {
+    color: #1348c2;
+    font-size: 12px;
+    font-weight: 720;
+    white-space: nowrap;
+  }
+  & .il-practice svg {
+    flex: none;
+    margin-left: auto;
+    color: #5675a6;
+  }
+  & .il-practice button:is(:hover, :focus-visible, .is-match) {
+    background: #e8f1ff;
+    color: #073594;
+    border-radius: 7px;
+  }
+  @media (pointer: coarse) {
+    & .il-practice button { min-height: 46px; }
+  }
+}

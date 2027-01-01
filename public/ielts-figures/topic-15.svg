@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 510" width="960" height="510">
+<title>Topic 15</title><defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z"/></marker></defs>
+<rect width="100%" height="100%" fill="white"/><g font-family="Arial,sans-serif" fill="#171717"><text x="480" y="24.0" font-size="18" font-weight="700" text-anchor="middle" transform="rotate(0 480 24)">Percentage of people of different age groups who went to the cinema once a month or more</text>
+<path d="M80 454.0L915 454.0" stroke="#c9c9c9" stroke-width="1" fill="none" stroke-dasharray="none" />
+<text x="68" y="459.0" font-size="14" font-weight="400" text-anchor="end" transform="rotate(0 68 459.0)">0</text>
+<path d="M80 388.3333333333333L915 388.3333333333333" stroke="#c9c9c9" stroke-width="1" fill="none" stroke-dasharray="none" />
+<text x="68" y="393.3333333333333" font-size="14" font-weight="400" text-anchor="end" transform="rotate(0 68 393.3333333333333)">10</text>
+<path d="M80 322.66666666666663L915 322.66666666666663" stroke="#c9c9c9" stroke-width="1" fill="none" stroke-dasharray="none" />
+<text x="68" y="327.66666666666663" font-size="14" font-weight="400" text-anchor="end" transform="rotate(0 68 327.66666666666663)">20</text>
+<path d="M80 257.0L915 257.0" stroke="#c9c9c9" stroke-width="1" fill="none" stroke-dasharray="none" />
+<text x="68" y="262.0" font-size="14" font-weight="400" text-anchor="end" transform="rotate(0 68 262.0)">30</text>
+<path d="M80 191.33333333333331L915 191.33333333333331" stroke="#c9c9c9" stroke-width="1" fill="none" stroke-dasharray="none" />
+<text x="68" y="196.33333333333331" font-size="14" font-weight="400" text-anchor="end" transform="rotate(0 68 196.33333333333331)">40</text>
+<path d="M80 125.66666666666669L915 125.66666666666669" stroke="#c9c9c9" stroke-width="1" fill="none" stroke-dasharray="none" />
+<text x="68" y="130.66666666666669" font-size="14" font-weight="400" text-anchor="end" transform="rotate(0 68 130.66666666666669)">50</text>
+<path d="M80 60.0L915 60.0" stroke="#c9c9c9" stroke-width="1" fill="none" stroke-dasharray="none" />
+<text x="68" y="65.0" font-size="14" font-weight="400" text-anchor="end" transform="rotate(0 68 65.0)">60</text>
+<path d="M80 60v394h835" stroke="#202020" stroke-width="1" fill="none" stroke-dasharray="none" />
+<text x="22" y="260.0" font-size="15" font-weight="700" text-anchor="middle" transform="rotate(-90 22 260)">Percentage</text>
+<path d="M80.00 388.33L155.91 348.93L231.82 375.20L307.73 375.20L383.64 342.37L459.55 335.80L535.45 362.07L611.36 355.50L687.27 257.00L763.18 296.40L839.09 204.47L915.00 257.00" stroke="#202020" stroke-width="3" fill="none" stroke-dasharray="none" />
+<path d="M80.00 342.37L139.64 316.10L199.29 296.40L258.93 283.27L318.57 237.30L378.21 243.87L437.86 165.07L497.50 230.73L557.14 125.67L616.79 211.03L676.43 211.03L736.07 119.10L795.71 112.53L855.36 79.70L915.00 112.53" stroke="#202020" stroke-width="3" fill="none" stroke-dasharray="10 6" />
+<path d="M80.00 421.17L132.19 408.03L184.38 408.03L236.56 401.47L288.75 394.90L340.94 388.33L393.12 381.77L445.31 362.07L497.50 362.07L549.69 322.67L601.88 296.40L654.06 335.80L706.25 335.80L758.44 237.30L810.62 243.87L862.81 296.40L915.00 257.00" stroke="#202020" stroke-width="3" fill="none" stroke-dasharray="2 5" />
+<path d="M80.00 447.43L135.67 440.87L191.33 447.43L247.00 440.87L302.67 440.87L358.33 434.30L414.00 427.73L469.67 421.17L525.33 408.03L581.00 414.60L636.67 401.47L692.33 394.90L748.00 388.33L803.67 388.33L859.33 381.77L915.00 368.63" stroke="#202020" stroke-width="3" fill="none" stroke-dasharray="12 5 2 5" />
+<text x="80.0" y="479.0" font-size="15" font-weight="400" text-anchor="middle" transform="rotate(0 80.0 479)">2000</text>
+<text x="155.9090909090909" y="479.0" font-size="15" font-weight="400" text-anchor="middle" transform="rotate(0 155.9090909090909 479)">2001</text>
+<text x="231.8181818181818" y="479.0" font-size="15" font-weight="400" text-anchor="middle" transform="rotate(0 231.8181818181818 479)">2002</text>
+<text x="307.72727272727275" y="479.0" font-size="15" font-weight="400" text-anchor="middle" transform="rotate(0 307.72727272727275 479)">2003</text>
+<text x="383.6363636363636" y="479.0" font-size="15" font-weight="400" text-anchor="middle" transform="rotate(0 383.6363636363636 479)">2004</text>
+<text x="459.54545454545456" y="479.0" font-size="15" font-weight="400" text-anchor="middle" transform="rotate(0 459.54545454545456 479)">2005</text>
+<text x="535.4545454545455" y="479.0" font-size="15" font-weight="400" text-anchor="middle" transform="rotate(0 535.4545454545455 479)">2006</text>
+<text x="611.3636363636364" y="479.0" font-size="15" font-weight="400" text-anchor="middle" transform="rotate(0 611.3636363636364 479)">2007</text>
+<text x="687.2727272727273" y="479.0" font-size="15" font-weight="400" text-anchor="middle" transform="rotate(0 687.2727272727273 479)">2008</text>
+<text x="763.1818181818181" y="479.0" font-size="15" font-weight="400" text-anchor="middle" transform="rotate(0 763.1818181818181 479)">2009</text>
+<text x="839.0909090909091" y="479.0" font-size="15" font-weight="400" text-anchor="middle" transform="rotate(0 839.0909090909091 479)">2010</text>
+<text x="915.0" y="479.0" font-size="15" font-weight="400" text-anchor="middle" transform="rotate(0 915.0 479)">2011</text>
+<text x="858" y="68.0" font-size="15" font-weight="700" text-anchor="middle" transform="rotate(0 858 68)">15–24</text>
+<text x="702" y="244.0" font-size="15" font-weight="700" text-anchor="middle" transform="rotate(0 702 244)">7–14</text>
+<text x="753" y="318.0" font-size="15" font-weight="700" text-anchor="middle" transform="rotate(0 753 318)">25–35</text>
+<text x="804" y="421.0" font-size="15" font-weight="700" text-anchor="middle" transform="rotate(0 804 421)">35 and over</text>
+</g></svg>

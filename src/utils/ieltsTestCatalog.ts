@@ -22,6 +22,8 @@ import { readingEvidenceKeyConflicts } from '../data/readingAnswerEvidence'
 import { cambridgeIeltsPairs } from '../data/cambridgeIeltsTests'
 import { presentCambridgeListeningTest } from '../data/cambridgeListeningPresentation'
 
+import { keebListening, keebReading } from '../data/keebPapers'
+
 const CATALOG: IELTSTest[] = [
   ...cambridgeIeltsPairs.flatMap(pair => [pair.reading.paper, pair.listening.paper]),
   ...cambridge1ReadingTests,
@@ -37,6 +39,8 @@ const CATALOG: IELTSTest[] = [
   fullReadingTest10,
   ...readingFullTests23to30,
   ...telegramReadingTests,
+  ...keebReading,
+  ...keebListening,
   ...mockReadingTests,
   ...mockListeningTests,
 ]

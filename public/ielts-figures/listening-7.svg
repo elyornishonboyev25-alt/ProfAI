@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 530 475" width="530" height="475">
+<title>Places</title><defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z"/></marker></defs>
+<rect width="100%" height="100%" fill="white"/><g font-family="Arial,sans-serif" fill="#171717"><rect x="35" y="46" width="385" height="404" fill="white" rx="0" stroke="#222" stroke-width="1.5"/>
+<rect x="55" y="83" width="339" height="111" fill="white" rx="18" stroke="#222" stroke-width="1.5"/>
+<path d="M70 95H380V181H70Z" stroke="#202020" stroke-width="1.4" fill="none" stroke-dasharray="4 3" />
+<rect x="345" y="120" width="29" height="44" fill="white" rx="0" stroke="#222" stroke-width="1.5"/>
+<rect x="251" y="33" width="42" height="13" fill="white" rx="0" stroke="#222" stroke-width="1.5"/>
+<rect x="258" y="46" width="28" height="37" fill="white" rx="0" stroke="#222" stroke-width="1.5"/>
+<path d="M142 229Q142 262 183 284Q235 310 228 450H256L251 375Q331 355 374 326L420 309V282Q391 286 357 309Q318 333 249 349Q238 289 199 274Q168 254 168 229Z" stroke="#202020" stroke-width="2" fill="white" stroke-dasharray="none" />
+<rect x="136" y="200" width="35" height="4" fill="black" rx="0" stroke="#222" stroke-width="1.5"/>
+<rect x="136" y="208" width="35" height="4" fill="black" rx="0" stroke="#222" stroke-width="1.5"/>
+<rect x="136" y="216" width="35" height="4" fill="black" rx="0" stroke="#222" stroke-width="1.5"/>
+<rect x="136" y="224" width="35" height="4" fill="black" rx="0" stroke="#222" stroke-width="1.5"/>
+<rect x="85" y="201" width="41" height="25" fill="white" rx="0" stroke="#222" stroke-width="1.5"/>
+<rect x="179" y="201" width="28" height="25" fill="white" rx="0" stroke="#222" stroke-width="1.5"/>
+<rect x="207" y="201" width="27" height="25" fill="white" rx="0" stroke="#222" stroke-width="1.5"/>
+<rect x="420" y="274" width="14" height="37" fill="white" rx="0" stroke="#222" stroke-width="1.5"/>
+<rect x="379" y="329" width="34" height="25" fill="white" rx="0" stroke="#222" stroke-width="1.5"/>
+<rect x="215" y="450" width="49" height="13" fill="white" rx="0" stroke="#222" stroke-width="1.5"/>
+<rect x="316" y="431" width="21" height="19" fill="white" rx="0" stroke="#222" stroke-width="1.5"/>
+<rect x="337" y="431" width="21" height="19" fill="white" rx="0" stroke="#222" stroke-width="1.5"/>
+<rect x="358" y="431" width="21" height="19" fill="white" rx="0" stroke="#222" stroke-width="1.5"/>
+<rect x="379" y="431" width="21" height="19" fill="white" rx="0" stroke="#222" stroke-width="1.5"/>
+<rect x="400" y="431" width="21" height="19" fill="white" rx="0" stroke="#222" stroke-width="1.5"/>
+<path d="M193.0 377.0L209.0 377.0L209.0 395.0L193.0 395.0Z" stroke="#202020" stroke-width="1" fill="white" stroke-dasharray="none" />
+<path d="M191.20319397786864 393.2457713659401L205.05960043841964 398.36577136594L196.05960043841964 413.9542286340599L182.20319397786864 408.83422863405997Z" stroke="#202020" stroke-width="1" fill="white" stroke-dasharray="none" />
+<path d="M177.29422863405995 407.5500441458359L185.29422863405995 416.41814428058854L169.70577136594005 425.41814428058854L161.70577136594005 416.5500441458359Z" stroke="#202020" stroke-width="1" fill="white" stroke-dasharray="none" />
+<path d="M155.0 416.08L155.0 426.32L137.0 426.32L137.0 416.08Z" stroke="#202020" stroke-width="1" fill="white" stroke-dasharray="none" />
+<path d="M130.29422863405995 416.5500441458359L122.29422863405996 425.4181442805886L106.70577136594007 416.4181442805886L114.70577136594007 407.5500441458359Z" stroke="#202020" stroke-width="1" fill="white" stroke-dasharray="none" />
+<path d="M109.79680602213138 408.83422863405997L95.94039956158036 413.9542286340599L86.94039956158036 398.36577136594L100.79680602213138 393.2457713659401Z" stroke="#202020" stroke-width="1" fill="white" stroke-dasharray="none" />
+<path d="M99.0 395.0L83.0 395.0L83.0 377.0L99.0 377.0Z" stroke="#202020" stroke-width="1" fill="white" stroke-dasharray="none" />
+<path d="M100.79680602213138 378.75422863406L86.94039956158036 373.63422863406L95.94039956158036 358.0457713659401L109.79680602213138 363.1657713659401Z" stroke="#202020" stroke-width="1" fill="white" stroke-dasharray="none" />
+<path d="M114.70577136594002 364.4499558541641L106.70577136594002 355.58185571941146L122.29422863405992 346.58185571941146L130.29422863405992 355.4499558541641Z" stroke="#202020" stroke-width="1" fill="white" stroke-dasharray="none" />
+<path d="M137.0 355.92L137.0 345.68L155.0 345.68L155.0 355.92Z" stroke="#202020" stroke-width="1" fill="white" stroke-dasharray="none" />
+<path d="M161.70577136594005 355.4499558541641L169.70577136594005 346.58185571941146L185.29422863405995 355.58185571941146L177.29422863405995 364.4499558541641Z" stroke="#202020" stroke-width="1" fill="white" stroke-dasharray="none" />
+<path d="M182.2031939778686 363.16577136594003L196.0596004384196 358.04577136594L205.0596004384196 373.6342286340599L191.2031939778686 378.7542286340599Z" stroke="#202020" stroke-width="1" fill="white" stroke-dasharray="none" />
+<path d="M290 397v-31m0 19l-13 -16m13 13l14 -18m-14 13l-8 -20" stroke="#202020" stroke-width="4" fill="none" stroke-dasharray="none" />
+<path d="M323 383v-31m0 19l-13 -16m13 13l14 -18m-14 13l-8 -20" stroke="#202020" stroke-width="4" fill="none" stroke-dasharray="none" />
+<path d="M352 370v-31m0 19l-13 -16m13 13l14 -18m-14 13l-8 -20" stroke="#202020" stroke-width="4" fill="none" stroke-dasharray="none" />
+<text x="125" y="390.0" font-size="14" font-weight="700" text-anchor="start" transform="rotate(0 125 390)">11 ..........</text>
+<text x="45" y="247.0" font-size="14" font-weight="700" text-anchor="start" transform="rotate(0 45 247)">12 ..........</text>
+<text x="200" y="247.0" font-size="14" font-weight="700" text-anchor="start" transform="rotate(0 200 247)">13 ..........</text>
+<text x="267" y="26.0" font-size="14" font-weight="700" text-anchor="start" transform="rotate(0 267 26)">14 ..........</text>
+<text x="445" y="297.0" font-size="14" font-weight="700" text-anchor="start" transform="rotate(0 445 297)">15 ..........</text>
+<text x="334" y="383.0" font-size="14" font-weight="700" text-anchor="start" transform="rotate(0 334 383)">16 ..........</text>
+<text x="332" y="425.0" font-size="14" font-weight="700" text-anchor="start" transform="rotate(0 332 425)">17 ..........</text>
+<text x="308" y="219.0" font-size="13" font-weight="700" text-anchor="middle" transform="rotate(0 308 219)">INFORMATION POINT</text>
+<text x="179" y="466.0" font-size="12" font-weight="700" text-anchor="middle" transform="rotate(0 179 466)">MAIN GATE</text>
+<path d="M103 218L78 235 M190 219L201 234 M235 215H245 M390 347L373 366" stroke="#202020" stroke-width="2" fill="none" stroke-dasharray="none" />
+</g></svg>

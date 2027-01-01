@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 950 640" width="950" height="640">
+<title>Topic 7</title><defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z"/></marker></defs>
+<rect width="100%" height="100%" fill="white"/><g font-family="Arial,sans-serif" fill="#171717"><text x="173" y="36.0" font-size="16" font-weight="700" text-anchor="middle" transform="rotate(0 173 36)">Stage 1</text>
+<text x="173" y="53.92" font-size="16" font-weight="700" text-anchor="middle" transform="rotate(0 173 36)">Water cleaning</text>
+<text x="595" y="36.0" font-size="16" font-weight="700" text-anchor="middle" transform="rotate(0 595 36)">Stage 2</text>
+<text x="595" y="53.92" font-size="16" font-weight="700" text-anchor="middle" transform="rotate(0 595 36)">Heating, evaporation and carbonation</text>
+<path d="M10 135l53 -32 53 32v35H10Z" stroke="#202020" stroke-width="2" fill="#d0d0d0" stroke-dasharray="none" />
+<text x="62" y="198.0" font-size="15" font-weight="400" text-anchor="middle" transform="rotate(0 62 198)">Raw water</text>
+<rect x="116" y="141" width="514" height="14" fill="#d0d0d0" rx="0" stroke="#222" stroke-width="1.5"/>
+<rect x="135" y="128" width="46" height="38" fill="white" rx="0" stroke="#222" stroke-width="1.5"/>
+<text x="158.0" y="151.08" font-size="12" font-weight="400" text-anchor="middle" transform="rotate(0 158.0 151.08)">Filter</text>
+<rect x="198" y="118" width="113" height="63" fill="#eee" rx="7" stroke="#222" stroke-width="1.5"/>
+<rect x="213" y="106" width="20" height="39" fill="#d0d0d0" rx="0" stroke="#222" stroke-width="1.5"/>
+<text x="223" y="80.0" font-size="11" font-weight="400" text-anchor="middle" transform="rotate(0 223 80)">Water</text>
+<text x="223" y="92.32" font-size="11" font-weight="400" text-anchor="middle" transform="rotate(0 223 80)">softener</text>
+<rect x="273" y="106" width="20" height="39" fill="#d0d0d0" rx="0" stroke="#222" stroke-width="1.5"/>
+<text x="283" y="80.0" font-size="11" font-weight="400" text-anchor="middle" transform="rotate(0 283 80)">Chemicals</text>
+<rect x="328" y="121" width="50" height="49" fill="white" rx="0" stroke="#222" stroke-width="1.5"/>
+<text x="353.0" y="150.26" font-size="14" font-weight="400" text-anchor="middle" transform="rotate(0 353.0 150.26)">Pump</text>
+<rect x="407" y="113" width="78" height="83" fill="#ddd" rx="8" stroke="#222" stroke-width="1.5"/>
+<rect x="423" y="151" width="4" height="31" fill="#333" rx="0" stroke="#222" stroke-width="1.5"/>
+<rect x="433" y="151" width="4" height="31" fill="#333" rx="0" stroke="#222" stroke-width="1.5"/>
+<rect x="443" y="151" width="4" height="31" fill="#333" rx="0" stroke="#222" stroke-width="1.5"/>
+<rect x="453" y="151" width="4" height="31" fill="#333" rx="0" stroke="#222" stroke-width="1.5"/>
+<rect x="463" y="151" width="4" height="31" fill="#333" rx="0" stroke="#222" stroke-width="1.5"/>
+<rect x="473" y="151" width="4" height="31" fill="#333" rx="0" stroke="#222" stroke-width="1.5"/>
+<text x="445" y="217.0" font-size="13" font-weight="400" text-anchor="middle" transform="rotate(0 445 217)">Electric heaters</text>
+<text x="561" y="109.0" font-size="15" font-weight="400" text-anchor="middle" transform="rotate(0 561 109)">Cooling pipe</text>
+<path d="M485 135h31v-15h89v26h36" stroke="#202020" stroke-width="9" fill="none" stroke-dasharray="none" />
+<rect x="642" y="94" width="108" height="163" fill="white" rx="14" stroke="#222" stroke-width="1.5"/>
+<rect x="642" y="187" width="108" height="69" fill="#d0d0d0" rx="10" stroke="#222" stroke-width="1.5"/>
+<circle cx="656" cy="106" r="7" fill="white" stroke="#111" stroke-width="1.6"/><circle cx="679" cy="125" r="7" fill="white" stroke="#111" stroke-width="1.6"/><circle cx="702" cy="144" r="7" fill="white" stroke="#111" stroke-width="1.6"/><circle cx="725" cy="163" r="7" fill="white" stroke="#111" stroke-width="1.6"/><circle cx="670" cy="107" r="7" fill="white" stroke="#111" stroke-width="1.6"/><circle cx="693" cy="126" r="7" fill="white" stroke="#111" stroke-width="1.6"/><circle cx="716" cy="145" r="7" fill="white" stroke="#111" stroke-width="1.6"/><circle cx="661" cy="164" r="7" fill="white" stroke="#111" stroke-width="1.6"/><circle cx="684" cy="108" r="7" fill="white" stroke="#111" stroke-width="1.6"/><circle cx="707" cy="127" r="7" fill="white" stroke="#111" stroke-width="1.6"/><circle cx="730" cy="146" r="7" fill="white" stroke="#111" stroke-width="1.6"/><circle cx="675" cy="165" r="7" fill="white" stroke="#111" stroke-width="1.6"/><circle cx="698" cy="109" r="7" fill="white" stroke="#111" stroke-width="1.6"/><path d="M860 145L751 145" stroke="#202020" stroke-width="2" fill="none" stroke-dasharray="none" marker-end="url(#a)"/>
+<text x="840" y="112.0" font-size="15" font-weight="400" text-anchor="middle" transform="rotate(0 840 112)">Carbon</text>
+<text x="840" y="128.8" font-size="15" font-weight="400" text-anchor="middle" transform="rotate(0 840 112)">dioxide</text>
+<path d="M650 240L309 391" stroke="#202020" stroke-width="18" fill="none" stroke-dasharray="none" />
+<path d="M650 240L309 391" stroke="white" stroke-width="15" fill="none" stroke-dasharray="none" />
+<text x="480" y="319.0" font-size="13" font-weight="400" text-anchor="middle" transform="rotate(-24 480 319)">Carbonated water</text>
+<path d="M590 316L530 342" stroke="#202020" stroke-width="2" fill="none" stroke-dasharray="none" marker-end="url(#a)"/>
+<text x="184" y="303.0" font-size="16" font-weight="700" text-anchor="middle" transform="rotate(0 184 303)">Stage 3</text>
+<text x="184" y="320.92" font-size="16" font-weight="700" text-anchor="middle" transform="rotate(0 184 303)">Mixing</text>
+<rect x="84" y="359" width="225" height="173" fill="white" rx="24" stroke="#222" stroke-width="1.5"/>
+<path d="M120 359v-25h53v25M184 340v174M137 489l12 -35h75l10 35M116 420h133" stroke="#202020" stroke-width="5" fill="none" stroke-dasharray="none" />
+<rect x="104" y="536" width="34" height="59" fill="#f3b24a" rx="0" stroke="#222" stroke-width="1.5"/>
+<text x="121" y="616.0" font-size="13" font-weight="400" text-anchor="middle" transform="rotate(0 121 616)">Colouring</text>
+<rect x="169" y="536" width="34" height="59" fill="#64a9df" rx="0" stroke="#222" stroke-width="1.5"/>
+<text x="186" y="616.0" font-size="13" font-weight="400" text-anchor="middle" transform="rotate(0 186 616)">Syrup</text>
+<rect x="234" y="536" width="34" height="59" fill="#92b957" rx="0" stroke="#222" stroke-width="1.5"/>
+<text x="251" y="616.0" font-size="13" font-weight="400" text-anchor="middle" transform="rotate(0 251 616)">Flavour</text>
+<text x="490" y="377.0" font-size="16" font-weight="700" text-anchor="middle" transform="rotate(0 490 377)">Stage 4</text>
+<text x="490" y="394.92" font-size="16" font-weight="700" text-anchor="middle" transform="rotate(0 490 377)">Filtering and filling</text>
+<path d="M310 445L352 445" stroke="#202020" stroke-width="2" fill="none" stroke-dasharray="none" marker-end="url(#a)"/>
+<text x="374" y="419.0" font-size="13" font-weight="400" text-anchor="middle" transform="rotate(0 374 419)">Filter</text>
+<rect x="356" y="428" width="35" height="38" fill="#d0d0d0" rx="0" stroke="#222" stroke-width="1.5"/>
+<path d="M449 477v-34l7 -10v-12h10v12l7 10v34Z" stroke="#202020" stroke-width="2" fill="#407ec2" stroke-dasharray="none" />
+<rect x="449" y="449" width="24" height="10" fill="white" rx="0" stroke="none" stroke-width="1.5"/>
+<rect x="449" y="525" width="26" height="47" fill="#407ec2" rx="5" stroke="#222" stroke-width="1.5"/>
+<path d="M498 477v-34l7 -10v-12h10v12l7 10v34Z" stroke="#202020" stroke-width="2" fill="#407ec2" stroke-dasharray="none" />
+<rect x="498" y="449" width="24" height="10" fill="white" rx="0" stroke="none" stroke-width="1.5"/>
+<rect x="498" y="525" width="26" height="47" fill="#407ec2" rx="5" stroke="#222" stroke-width="1.5"/>
+<path d="M547 477v-34l7 -10v-12h10v12l7 10v34Z" stroke="#202020" stroke-width="2" fill="#407ec2" stroke-dasharray="none" />
+<rect x="547" y="449" width="24" height="10" fill="white" rx="0" stroke="none" stroke-width="1.5"/>
+<rect x="547" y="525" width="26" height="47" fill="#407ec2" rx="5" stroke="#222" stroke-width="1.5"/>
+<text x="511" y="496.0" font-size="15" font-weight="400" text-anchor="middle" transform="rotate(0 511 496)">Bottles</text>
+<text x="511" y="595.0" font-size="15" font-weight="400" text-anchor="middle" transform="rotate(0 511 595)">Cans</text>
+<path d="M393 443L438 443" stroke="#202020" stroke-width="2" fill="none" stroke-dasharray="none" marker-end="url(#a)"/>
+<path d="M391 453L440 546" stroke="#202020" stroke-width="2" fill="none" stroke-dasharray="none" marker-end="url(#a)"/>
+<text x="677" y="378.0" font-size="16" font-weight="700" text-anchor="middle" transform="rotate(0 677 378)">Stage 5</text>
+<text x="677" y="395.92" font-size="16" font-weight="700" text-anchor="middle" transform="rotate(0 677 378)">Packaging</text>
+<path d="M582 449L635 449" stroke="#202020" stroke-width="2" fill="none" stroke-dasharray="none" marker-end="url(#a)"/>
+<rect x="644" y="430" width="66" height="48" fill="#dd9453" rx="0" stroke="#222" stroke-width="1.5"/>
+<path d="M644 430l23 -15h66l-23 15Z" stroke="#202020" stroke-width="2" fill="#f6c585" stroke-dasharray="none" />
+<path d="M710 430l23 -15v48l-23 15Z" stroke="#202020" stroke-width="2" fill="#b67432" stroke-dasharray="none" />
+<path d="M582 550L635 550" stroke="#202020" stroke-width="2" fill="none" stroke-dasharray="none" marker-end="url(#a)"/>
+<rect x="644" y="531" width="66" height="48" fill="#dd9453" rx="0" stroke="#222" stroke-width="1.5"/>
+<path d="M644 531l23 -15h66l-23 15Z" stroke="#202020" stroke-width="2" fill="#f6c585" stroke-dasharray="none" />
+<path d="M710 531l23 -15v48l-23 15Z" stroke="#202020" stroke-width="2" fill="#b67432" stroke-dasharray="none" />
+<rect x="771" y="447" width="88" height="66" fill="#528bba" rx="0" stroke="#222" stroke-width="1.5"/>
+<rect x="859" y="470" width="49" height="43" fill="#387dcc" rx="0" stroke="#222" stroke-width="1.5"/>
+<rect x="865" y="476" width="33" height="17" fill="white" rx="0" stroke="#222" stroke-width="1.5"/>
+<circle cx="789" cy="517" r="11" fill="#333" stroke="#111" stroke-width="1.6"/><circle cx="834" cy="517" r="11" fill="#333" stroke="#111" stroke-width="1.6"/><circle cx="883" cy="517" r="11" fill="#333" stroke="#111" stroke-width="1.6"/><path d="M748 540L920 540" stroke="#202020" stroke-width="2" fill="none" stroke-dasharray="none" marker-end="url(#a)"/>
+<text x="838" y="565.0" font-size="15" font-weight="400" text-anchor="middle" transform="rotate(0 838 565)">Supermarket</text>
+</g></svg>

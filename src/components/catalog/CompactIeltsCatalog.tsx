@@ -32,6 +32,9 @@ export type CompactIeltsTestRow = IeltsCatalogResult & {
   number: number
   title: string
   subtitle: string
+  practice?: { label: string; part: number; taskId?: string }[]
+  keywords?: string
+  isNew?: boolean
   badge: string
   durationMinutes?: number
   detail?: string
@@ -47,7 +50,7 @@ type CompactIeltsCatalogProps = {
   searchTerm: string
   onSearchChange: (value: string) => void
   onBack: () => void
-  onLaunch: (row: CompactIeltsTestRow) => void
+  onLaunch: (row: CompactIeltsTestRow, part?: number) => void
   headerExtra?: ReactNode
   contentFilters?: ReactNode
   contentFilterCount?: number

@@ -33,6 +33,11 @@ import { useCopy } from '@/i18n/interface'
 import '@/styles/test-library-responsive.css'
 import '@/styles/library-layout.css'
 
+function normalizeSearch(value: string) {
+  return value.normalize('NFKD').toLowerCase().replace(/\p{M}/gu, '').replace(/[’‘'ʻ]/g, '')
+    .replace(/[^\p{L}0-9]+/gu, ' ').trim()
+}
+
 type Props = ComponentProps<typeof CompactIeltsCatalog>
 const icons = { listening: AudioLines, reading: BookOpenText, writing: PenLine, speaking: Mic2 }
 type Status = 'all' | 'new' | 'completed' | 'cambridge' | 'free' | 'active'
@@ -89,8 +94,13 @@ function PremiumCatalog({ search, resetSearch, ...props }: Props & { search: str
       ? section[0].toUpperCase() + section.slice(1) + ' Test ' + row.cambridge.test
       : row.title.replace(' Full Test ', ' Test ')
   const source = (row: CompactIeltsTestRow) =>
-    row.cambridge ? 'Cambridge ' + row.cambridge.book : uiCopy(row.badge)
-  const query = `${search} ${props.searchTerm}`.trim().toLowerCase()
+    row.cambridge ? 'Cambridge ' + row.cambridge.book : row.id.startsWith('keeb-') ? 'KEEB · Test ' + row.id.split('-').pop() : uiCopy(row.badge)
+  const query = normalizeSearch(`${search} ${props.searchTerm}`)
+  const words = query.split(' ')
+  const matches = (value: string) => {
+    const haystack = normalizeSearch(value)
+    return words.every(word => /^\d+$/.test(word) ? haystack.split(' ').includes(word) : haystack.includes(word))
+  }
   const resumeFor = (row: CompactIeltsTestRow) =>
     savedAttempts.find(
       (attempt) =>
@@ -115,10 +125,10 @@ function PremiumCatalog({ search, resetSearch, ...props }: Props & { search: str
   }
   const matchingRows = rows.filter(
     (row) =>
-      (!query ||
-        `${source(row)} ${title(row)} ${row.title} ${row.subtitle} ${row.badge} ${section}`
-          .toLowerCase()
-          .includes(query)) &&
+      (!query || matches([
+        source(row), title(row), row.title, row.subtitle, row.badge, section, row.keywords,
+        ...row.practice?.map(item => `${section === 'writing' ? 'Task' : 'Part'} ${item.part} ${item.label}`) ?? [],
+      ].join(' '))) &&
       (!savedOnly || bookmarks.includes(`${section}:${row.id}`)),
   )
   const visible = matchingRows
@@ -129,8 +139,7 @@ function PremiumCatalog({ search, resetSearch, ...props }: Props & { search: str
     )
     .sort((a, b) =>
       sort === 'newest'
-        ? (b.cambridge?.book ?? 0) - (a.cambridge?.book ?? 0) ||
-          (a.cambridge && b.cambridge ? a.cambridge.test - b.cambridge.test : b.number - a.number)
+        ? b.number - a.number
         : sort === 'title'
           ? a.title.localeCompare(b.title, undefined, { numeric: true })
           : a.number - b.number,
@@ -143,7 +152,7 @@ function PremiumCatalog({ search, resetSearch, ...props }: Props & { search: str
     )
     setBookmarkRevision((value) => value + 1)
   }
-  const launch = (row: CompactIeltsTestRow) => {
+  const launch = (row: CompactIeltsTestRow, part?: number) => {
     if (!access.open(`test:${section}:${row.id}`)) return
     const saved = resumeFor(row)
     if (saved) {
@@ -159,7 +168,7 @@ function PremiumCatalog({ search, resetSearch, ...props }: Props & { search: str
       )
     } else {
       prepareIeltsRetake(section, row.id, owner)
-      onLaunch(row)
+      onLaunch(row, part)
     }
   }
 
@@ -274,6 +283,7 @@ function PremiumCatalog({ search, resetSearch, ...props }: Props & { search: str
                 <article className="il-card" key={row.id}>
                   <div className="il-meta">
                     <span>{source(row)}</span>
+                    {row.isNew && <span className="il-new">NEW</span>}
                     <StudyAccessChip resource={'test:' + section + ':' + row.id} />
                     <button
                       aria-label={uiCopy(saved ? 'Remove bookmark' : 'Bookmark test')}
@@ -293,6 +303,27 @@ function PremiumCatalog({ search, resetSearch, ...props }: Props & { search: str
                   </p>
                   {section === 'writing' && description && !/^Cambridge IELTS/.test(row.subtitle) && (
                     <p>{row.subtitle}</p>
+                  )}
+                  {row.available && !!row.practice?.length && (
+                    <div className="il-practice">
+                      {row.practice.map(item => {
+                        const prefix = section === 'writing' ? 'Task' : 'Part'
+                        const label = `${prefix} ${item.part}`
+                        const practiceRow = item.taskId ? { ...row, id: item.taskId } : row
+                        const blocked = !item.taskId && !!resume
+                        return (
+                          <button key={item.part} type="button"
+                            className={query && matches(label + ' ' + item.label) ? 'is-match' : undefined}
+                            aria-label={[title(row), label, item.label].filter(Boolean).join(' · ')}
+                            title={blocked ? uiCopy('Resume') : item.label || label}
+                            onClick={() => launch(practiceRow, item.part)}>
+                            <span>{label}</span>
+                            {item.label && <span>{item.label}</span>}
+                            {blocked ? uiCopy('Resume') : <ArrowUpRight size={15} aria-hidden />}
+                          </button>
+                        )
+                      })}
+                    </div>
                   )}
                   {row.assessmentPending && <p>{uiCopy('Assessment pending')}</p>}
                   {resume && resume.total > 0 && (

@@ -1,11 +1,16 @@
 ﻿export type IeltsTrackType = 'reading' | 'listening'
 
 import { telegramListeningTests, telegramReadingTests } from '@/data/telegramIeltsPapers'
+import { keebListening, keebReading } from '@/data/keebPapers'
+
 import { isRetiredCambridge1ReadingTest } from '@/data/cambridge1ReadingTests'
 import type { IELTSTest } from '@/types/ieltsTypes'
 import { hasIncompleteListeningRecording } from '@/data/listeningContentIntegrity'
 import { cambridgeIeltsPairs, cambridgeReplacedTestIds, findCambridgeIeltsSource, findCambridgeIeltsTest } from '@/data/cambridgeIeltsTests'
 import { createCambridgeCatalogEntries } from './cambridgeIelts'
+
+const additionalReading = [...telegramReadingTests, ...keebReading]
+const additionalListening = [...telegramListeningTests, ...keebListening]
 
 export type PassageDifficulty = 'Easy' | 'Medium' | 'Hard'
 
@@ -237,7 +242,7 @@ function createFullTestEntry(track: IeltsTrackType, index: number): IeltsFullTes
     index,
     title: `${trackLabel} Full Test ${index}`,
     premiumOnly: false,
-    testId: seededTestId ?? (track === 'reading' ? telegramReadingTests : telegramListeningTests)[index - 31]?.id ?? `${track}-full-${index}`,
+    testId: seededTestId ?? (track === 'reading' ? additionalReading : additionalListening)[index - 31]?.id ?? `${track}-full-${index}`,
   }
 }
 
@@ -247,7 +252,7 @@ export function getIeltsPassageCatalog(track: IeltsTrackType): IeltsPassageEntry
 
 export function getIeltsFullTestCatalog(track: IeltsTrackType): IeltsFullTestEntry[] {
   if (track === 'reading') return getIeltsReadingUnifiedCatalog()
-  const extra = telegramListeningTests
+  const extra = additionalListening
   return Array.from({ length: 30 + extra.length }, (_, index) => createFullTestEntry(track, index + 1))
     .filter(entry => track !== 'listening' || entry.index !== 19)
 }
@@ -284,7 +289,7 @@ export function getIeltsReadingUnifiedCatalog(): IeltsReadingUnifiedEntry[] {
     source: 'library',
   }))
 
-  const telegramTests: IeltsReadingUnifiedEntry[] = telegramReadingTests.map((test, offset) => ({
+  const telegramTests: IeltsReadingUnifiedEntry[] = additionalReading.map((test, offset) => ({
     id: `reading-unified-${offset + 31}`, index: offset + 31, title: `Reading Full Test ${offset + 31}`,
     premiumOnly: false, testId: test.id, source: 'library',
   }))
@@ -318,7 +323,7 @@ export function getIeltsVisibleFullTestCatalog(track: IeltsTrackType) {
 export function withReadingCatalogTitle(test: IELTSTest): IELTSTest {
   if (test.module !== 'Reading' && test.module !== 'Listening') return test
   const track = test.module.toLowerCase() as IeltsTrackType
-  if (findCambridgeIeltsSource(test.id)) return test
+  if (findCambridgeIeltsSource(test.id) || test.id.startsWith('keeb-')) return test
   const entry = getIeltsVisibleFullTestCatalog(track).find(item => item.testId === test.id)
   const topics = test.title.replace(/^(?:IELTS\s+)?(?:Reading|Listening)\s+(?:Full\s+)?Test\s+\d+\s*(?:[-–—·]\s*)?/i, '').trim()
   if (!entry) return isRetiredCambridge1ReadingTest(test.id) && topics ? { ...test, title: topics } : test
@@ -335,7 +340,7 @@ export function isAvailableIeltsTrackTest(track: IeltsTrackType, testId: string)
   // Keep the withdrawn paper resolvable for saved attempts, but never launch it.
   if (track === 'reading' && testId === 'reading-roadmap-full-10') return false
   return CURRENTLY_AVAILABLE_TRACK_TESTS[track].has(testId)
-    || (track === 'reading' ? telegramReadingTests : telegramListeningTests).some(test => test.id === testId)
+    || (track === 'reading' ? additionalReading : additionalListening).some(test => test.id === testId)
 }
 
 export function isPremiumIeltsTrackTest(track: IeltsTrackType, testId: string): boolean {

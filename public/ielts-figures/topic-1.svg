@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 570" width="820" height="570">
+<title>Topic 1</title><defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z"/></marker></defs>
+<rect width="100%" height="100%" fill="white"/><g font-family="Arial,sans-serif" fill="#171717"><text x="410" y="28.0" font-size="19" font-weight="700" text-anchor="middle" transform="rotate(0 410 28)">Dairy production in MT* – top three world producers, 2012</text>
+<rect x="15" y="47" width="790" height="121" fill="#eeeeee" rx="0" stroke="none" stroke-width="1.5"/>
+<text x="500" y="67.0" font-size="16" font-weight="700" text-anchor="middle" transform="rotate(0 500 67)">Milk</text>
+<text x="38" y="93.0" font-size="15" font-weight="400" text-anchor="start" transform="rotate(0 38 93)">EU**</text>
+<text x="241" y="93.0" font-size="15" font-weight="400" text-anchor="end" transform="rotate(0 241 93)">142,970</text>
+<rect x="260" y="77" width="516.0" height="23" fill="#222" rx="0" stroke="none" stroke-width="1.5"/>
+<text x="38" y="122.0" font-size="15" font-weight="400" text-anchor="start" transform="rotate(0 38 122)">India</text>
+<text x="241" y="122.0" font-size="15" font-weight="400" text-anchor="end" transform="rotate(0 241 122)">127,000</text>
+<rect x="260" y="106" width="458.3618941036581" height="23" fill="#696969" rx="0" stroke="none" stroke-width="1.5"/>
+<text x="38" y="151.0" font-size="15" font-weight="400" text-anchor="start" transform="rotate(0 38 151)">United States</text>
+<text x="241" y="151.0" font-size="15" font-weight="400" text-anchor="end" transform="rotate(0 241 151)">90,038</text>
+<rect x="260" y="135" width="324.96053717563126" height="23" fill="#bdbdbd" rx="0" stroke="none" stroke-width="1.5"/>
+<rect x="15" y="168" width="790" height="121" fill="white" rx="0" stroke="none" stroke-width="1.5"/>
+<text x="500" y="188.0" font-size="16" font-weight="700" text-anchor="middle" transform="rotate(0 500 188)">Cheese</text>
+<text x="38" y="214.0" font-size="15" font-weight="400" text-anchor="start" transform="rotate(0 38 214)">EU**</text>
+<text x="241" y="214.0" font-size="15" font-weight="400" text-anchor="end" transform="rotate(0 241 214)">7,120</text>
+<rect x="260" y="198" width="516.0" height="23" fill="#222" rx="0" stroke="none" stroke-width="1.5"/>
+<text x="38" y="243.0" font-size="15" font-weight="400" text-anchor="start" transform="rotate(0 38 243)">United States</text>
+<text x="241" y="243.0" font-size="15" font-weight="400" text-anchor="end" transform="rotate(0 241 243)">4,925</text>
+<rect x="260" y="227" width="356.9241573033708" height="23" fill="#696969" rx="0" stroke="none" stroke-width="1.5"/>
+<text x="38" y="272.0" font-size="15" font-weight="400" text-anchor="start" transform="rotate(0 38 272)">Brazil</text>
+<text x="241" y="272.0" font-size="15" font-weight="400" text-anchor="end" transform="rotate(0 241 272)">700</text>
+<rect x="260" y="256" width="50.73033707865169" height="23" fill="#bdbdbd" rx="0" stroke="none" stroke-width="1.5"/>
+<rect x="15" y="289" width="790" height="121" fill="#eeeeee" rx="0" stroke="none" stroke-width="1.5"/>
+<text x="500" y="309.0" font-size="16" font-weight="700" text-anchor="middle" transform="rotate(0 500 309)">Butter</text>
+<text x="38" y="335.0" font-size="15" font-weight="400" text-anchor="start" transform="rotate(0 38 335)">India</text>
+<text x="241" y="335.0" font-size="15" font-weight="400" text-anchor="end" transform="rotate(0 241 335)">7,500</text>
+<rect x="260" y="319" width="516.0" height="23" fill="#222" rx="0" stroke="none" stroke-width="1.5"/>
+<text x="38" y="364.0" font-size="15" font-weight="400" text-anchor="start" transform="rotate(0 38 364)">EU**</text>
+<text x="241" y="364.0" font-size="15" font-weight="400" text-anchor="end" transform="rotate(0 241 364)">2,040</text>
+<rect x="260" y="348" width="140.352" height="23" fill="#696969" rx="0" stroke="none" stroke-width="1.5"/>
+<text x="38" y="393.0" font-size="15" font-weight="400" text-anchor="start" transform="rotate(0 38 393)">United States</text>
+<text x="241" y="393.0" font-size="15" font-weight="400" text-anchor="end" transform="rotate(0 241 393)">810</text>
+<rect x="260" y="377" width="55.728" height="23" fill="#bdbdbd" rx="0" stroke="none" stroke-width="1.5"/>
+<rect x="15" y="410" width="790" height="121" fill="white" rx="0" stroke="none" stroke-width="1.5"/>
+<text x="500" y="430.0" font-size="16" font-weight="700" text-anchor="middle" transform="rotate(0 500 430)">Milk powder</text>
+<text x="38" y="456.0" font-size="15" font-weight="400" text-anchor="start" transform="rotate(0 38 456)">China</text>
+<text x="241" y="456.0" font-size="15" font-weight="400" text-anchor="end" transform="rotate(0 241 456)">1,200</text>
+<rect x="260" y="440" width="516.0" height="23" fill="#222" rx="0" stroke="none" stroke-width="1.5"/>
+<text x="38" y="485.0" font-size="15" font-weight="400" text-anchor="start" transform="rotate(0 38 485)">New Zealand</text>
+<text x="241" y="485.0" font-size="15" font-weight="400" text-anchor="end" transform="rotate(0 241 485)">1,110</text>
+<rect x="260" y="469" width="477.3" height="23" fill="#696969" rx="0" stroke="none" stroke-width="1.5"/>
+<text x="38" y="514.0" font-size="15" font-weight="400" text-anchor="start" transform="rotate(0 38 514)">EU**</text>
+<text x="241" y="514.0" font-size="15" font-weight="400" text-anchor="end" transform="rotate(0 241 514)">770</text>
+<rect x="260" y="498" width="331.1" height="23" fill="#bdbdbd" rx="0" stroke="none" stroke-width="1.5"/>
+<text x="405" y="556.0" font-size="14" font-weight="400" text-anchor="middle" transform="rotate(0 405 556)">*MT = metric tons; 1 MT = 1,000 kg                       **EU = European Union</text>
+</g></svg>

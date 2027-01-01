@@ -1,0 +1,287 @@
+[
+  {
+    "id": "writing-topic-1",
+    "day": null,
+    "fullTestIndex": null,
+    "taskType": "task1",
+    "title": "Topic 1",
+    "subtitle": "Writing Task 1",
+    "prompt": "The charts below give information about the world’s top three producers of four different dairy products (milk, cheese, butter and milk powder) in 2012.\n\nSummarise the information by selecting and reporting the main features and make comparisons where relevant.",
+    "suggestedWordCount": {
+      "min": 150,
+      "max": 200
+    },
+    "maxWordCount": 1000,
+    "durationMinutes": 20,
+    "imageUrl": "/ielts-figures/topic-1.svg",
+    "imageAlt": "The charts below give information about the world’s top three producers of four different dairy products (milk, cheese, butter and milk powder) in 2012.",
+    "available": true,
+    "visualContext": "Dairy production in MT* – top three world producers, 2012 Milk EU** 142,970 India 127,000 United States 90,038 Cheese EU** 7,120 United States 4,925 Brazil 700 Butter India 7,500 EU** 2,040 United States 810 Milk powder China 1,200 New Zealand 1,110 EU** 770 *MT = metric tons; 1 MT = 1,000 kg                       **EU = European Union"
+  },
+  {
+    "id": "writing-topic-2",
+    "day": null,
+    "fullTestIndex": null,
+    "taskType": "task1",
+    "title": "Topic 2",
+    "subtitle": "Writing Task 1",
+    "prompt": "The maps below show the changes in a school from 1985 to the present time.\n\nSummarise the information by selecting and reporting the main features and make comparisons where relevant.",
+    "suggestedWordCount": {
+      "min": 150,
+      "max": 200
+    },
+    "maxWordCount": 1000,
+    "durationMinutes": 20,
+    "imageUrl": "/ielts-figures/topic-2.svg",
+    "imageAlt": "The maps below show the changes in a school from 1985 to the present time.",
+    "available": true,
+    "visualContext": "Entrance Exit Car park Car park Office Library Classrooms Classroom block (2 storeys) Playing fields School in 1985 (School population: 1,500 students) Entrance Exit Car park Office Learning Resources Centre       Computer room Classroom block (3 storeys) Classrooms Classrooms Pool Fitness centre Trees Road School now (School population: 2,300 students)"
+  },
+  {
+    "id": "writing-topic-3",
+    "day": null,
+    "fullTestIndex": null,
+    "taskType": "task1",
+    "title": "Topic 3",
+    "subtitle": "Writing Task 1",
+    "prompt": "The first chart below shows the percentage of school-aged girls and boys who were at secondary school in four regions of the world in 2000. The second chart shows the percentages of college-aged men and women in higher education in the same year.\n\nSummarise the information by selecting and reporting the main features and make comparisons where relevant.",
+    "suggestedWordCount": {
+      "min": 150,
+      "max": 200
+    },
+    "maxWordCount": 1000,
+    "durationMinutes": 20,
+    "imageUrl": "/ielts-figures/topic-3.svg",
+    "imageAlt": "The first chart below shows the percentage of school-aged girls and boys who were at secondary school in four regions of the world in 2000. The second chart shows the percentages of college-aged men and women in higher education in the same year.",
+    "available": true,
+    "visualContext": "Secondary Education 0 20 40 60 80 100 120 % of school-aged population Europe Sub-Saharan Africa Latin America East Asia Male Female Higher Education (Colleges / Universities) 0 10 20 30 40 50 60 70 80 % of college-aged population Europe Sub-Saharan Africa Latin America East Asia Male Female"
+  },
+  {
+    "id": "writing-topic-4",
+    "day": null,
+    "fullTestIndex": null,
+    "taskType": "task1",
+    "title": "Topic 4",
+    "subtitle": "Writing Task 1",
+    "prompt": "The maps below show the town of Huntingdon as it is now and the changes planned for the future.\n\nSummarise the information by selecting and reporting the main features and make comparisons where relevant.",
+    "suggestedWordCount": {
+      "min": 150,
+      "max": 200
+    },
+    "maxWordCount": 1000,
+    "durationMinutes": 20,
+    "imageUrl": "/ielts-figures/topic-4.svg",
+    "imageAlt": "The maps below show the town of Huntingdon as it is now and the changes planned for the future.",
+    "available": true,
+    "visualContext": "Huntingdon as it is now N Built-up area (homes, shops, etc) Airfield Town centre RING ROAD A14 A1 A1 BRAMPTON ROAD Railway station Huntingdon, showing future changes N Built-up area Industrial estate Town centre RING ROAD A14 Roundabout A1 A1 BRAMPTON ROAD Railway station"
+  },
+  {
+    "id": "writing-topic-5",
+    "day": null,
+    "fullTestIndex": null,
+    "taskType": "task1",
+    "title": "Topic 5",
+    "subtitle": "Writing Task 1",
+    "prompt": "The diagram below shows how one type of coal is used to produce electricity.\n\nSummarise the information by selecting and reporting the main features and make comparisons where relevant.",
+    "suggestedWordCount": {
+      "min": 150,
+      "max": 200
+    },
+    "maxWordCount": 1000,
+    "durationMinutes": 20,
+    "imageUrl": "/ielts-figures/topic-5.svg",
+    "imageAlt": "The diagram below shows how one type of coal is used to produce electricity.",
+    "available": true,
+    "visualContext": "Producing electricity from coal Mine Coal Crusher Gasifier Heat Gas Cooling Waste heat Cleaning Gas power plant Waste heat Electricity Electricity"
+  },
+  {
+    "id": "writing-topic-6",
+    "day": null,
+    "fullTestIndex": null,
+    "taskType": "task1",
+    "title": "Topic 6",
+    "subtitle": "Writing Task 1",
+    "prompt": "The diagram below illustrates the process of producing soft cheese.\n\nSummarise the information by selecting and reporting the main features and make comparisons where relevant.",
+    "suggestedWordCount": {
+      "min": 150,
+      "max": 200
+    },
+    "maxWordCount": 1000,
+    "durationMinutes": 20,
+    "imageUrl": "/ielts-figures/topic-6.svg",
+    "imageAlt": "The diagram below illustrates the process of producing soft cheese.",
+    "available": true,
+    "visualContext": "Process for making soft cheese mixing cooling 9°C (2 hours) fermentation 37°C (6 hours) evaporation 100°C (8 hours) cooling 5°C (8 hours) soft cheese water milk salt steam waste water Liquid to thick mixture mixer heat filter"
+  },
+  {
+    "id": "writing-topic-7",
+    "day": null,
+    "fullTestIndex": null,
+    "taskType": "task1",
+    "title": "Topic 7",
+    "subtitle": "Writing Task 1",
+    "prompt": "The diagram below gives information about the process of making carbonated drinks.\n\nSummarise the information by selecting and reporting the main features and make comparisons where relevant.",
+    "suggestedWordCount": {
+      "min": 150,
+      "max": 200
+    },
+    "maxWordCount": 1000,
+    "durationMinutes": 20,
+    "imageUrl": "/ielts-figures/topic-7.svg",
+    "imageAlt": "The diagram below gives information about the process of making carbonated drinks.",
+    "available": true,
+    "visualContext": "Stage 1 Water cleaning Stage 2 Heating, evaporation and carbonation Raw water Filter Water softener Chemicals Pump Electric heaters Cooling pipe Carbon dioxide Carbonated water Stage 3 Mixing Colouring Syrup Flavour Stage 4 Filtering and filling Filter Bottles Cans Stage 5 Packaging Supermarket"
+  },
+  {
+    "id": "writing-topic-8",
+    "day": null,
+    "fullTestIndex": null,
+    "taskType": "task1",
+    "title": "Topic 8",
+    "subtitle": "Writing Task 1",
+    "prompt": "The diagram below shows the process of growing and preparing pineapples and pineapple products.\n\nSummarise the information by selecting and reporting the main features and make comparisons where relevant.",
+    "suggestedWordCount": {
+      "min": 150,
+      "max": 200
+    },
+    "maxWordCount": 1000,
+    "durationMinutes": 20,
+    "imageUrl": "/ielts-figures/topic-8.svg",
+    "imageAlt": "The diagram below shows the process of growing and preparing pineapples and pineapple products.",
+    "available": true,
+    "visualContext": "The process of growing and preparing pineapples and pineapple products 23°C–30°C crown 26cm 2kg 7 months 5 months 30cm ethylene extractor juice wax export"
+  },
+  {
+    "id": "writing-topic-9",
+    "day": null,
+    "fullTestIndex": null,
+    "taskType": "task1",
+    "title": "Topic 9",
+    "subtitle": "Writing Task 1",
+    "prompt": "The plans below show the ground floor of a library in 2001 and how it was developed in 2009.\n\nSummarise the information by selecting and reporting the main features and make comparisons where relevant.",
+    "suggestedWordCount": {
+      "min": 150,
+      "max": 200
+    },
+    "maxWordCount": 1000,
+    "durationMinutes": 20,
+    "imageUrl": "/ielts-figures/topic-9.svg",
+    "imageAlt": "The plans below show the ground floor of a library in 2001 and how it was developed in 2009.",
+    "available": true,
+    "visualContext": "Ground floor 2001 Entrance Librarian’s desk Stairs History Self-help Fiction Tables Newspapers &amp; Periodicals Ground floor 2009 Entrance Librarian’s desk Stairs Law Economics Kitchen Self-help Fiction History Tables Children’s area Tables Films &amp; DVDs Computers"
+  },
+  {
+    "id": "writing-topic-10",
+    "day": null,
+    "fullTestIndex": null,
+    "taskType": "task1",
+    "title": "Topic 10",
+    "subtitle": "Writing Task 1",
+    "prompt": "The maps below show a part of a village in 1910 and the same part of the village in 2010.\n\nSummarise the information by selecting and reporting the main features and make comparisons where relevant.",
+    "suggestedWordCount": {
+      "min": 150,
+      "max": 200
+    },
+    "maxWordCount": 1000,
+    "durationMinutes": 20,
+    "imageUrl": "/ielts-figures/topic-10.svg",
+    "imageAlt": "The maps below show a part of a village in 1910 and the same part of the village in 2010.",
+    "available": true,
+    "visualContext": "Shalton village in 1910 N Key House High Street School Road London Road School Butcher Grocer Baker Large house Shalton village in 2010 N Key House High Street School Road London Road School Parking Supermarket Bank Café Baker Post office"
+  },
+  {
+    "id": "writing-topic-11",
+    "day": null,
+    "fullTestIndex": null,
+    "taskType": "task1",
+    "title": "Topic 11",
+    "subtitle": "Writing Task 1",
+    "prompt": "The graph below shows the production levels of the main kinds of fuel in the UK from 1981 to 2000.\n\nSummarise the information by selecting and reporting the main features and make comparisons where relevant.",
+    "suggestedWordCount": {
+      "min": 150,
+      "max": 200
+    },
+    "maxWordCount": 1000,
+    "durationMinutes": 20,
+    "imageUrl": "/ielts-figures/topic-11.svg",
+    "imageAlt": "The graph below shows the production levels of the main kinds of fuel in the UK from 1981 to 2000.",
+    "available": true,
+    "visualContext": "Production levels of the main fuels in the UK between 1981 and 2000 0 20 40 60 80 100 120 140 160 Energy units* 1981 1986 1991 1996 2000 Petroleum Coal Natural gas * 1 energy unit: energy from one million tonnes of oil"
+  },
+  {
+    "id": "writing-topic-12",
+    "day": null,
+    "fullTestIndex": null,
+    "taskType": "task1",
+    "title": "Topic 12",
+    "subtitle": "Writing Task 1",
+    "prompt": "The diagrams below show how the layout of a school library has changed.\n\nSummarise the information by selecting and reporting the main features and make comparisons where relevant.",
+    "suggestedWordCount": {
+      "min": 150,
+      "max": 200
+    },
+    "maxWordCount": 1000,
+    "durationMinutes": 20,
+    "imageUrl": "/ielts-figures/topic-12.svg",
+    "imageAlt": "The diagrams below show how the layout of a school library has changed.",
+    "available": true,
+    "visualContext": "5 YEARS AGO Book shelves Classroom Meeting room Borrowing and returning desk Desks for computers Library office Book shelves Studying tables CURRENT PLAN Book shelves Recording studio Meeting room Borrowing Desks for laptops Conference room Desks for students’ laptops Private studying tables Borrowing and returning desk"
+  },
+  {
+    "id": "writing-topic-13",
+    "day": null,
+    "fullTestIndex": null,
+    "taskType": "task1",
+    "title": "Topic 13",
+    "subtitle": "Writing Task 1",
+    "prompt": "The table below shows daily oil production in 4 countries from 2000 to 2004.\n\nSummarise the information by selecting and reporting the main features and make comparisons where relevant.",
+    "suggestedWordCount": {
+      "min": 150,
+      "max": 200
+    },
+    "maxWordCount": 1000,
+    "durationMinutes": 20,
+    "imageUrl": "/ielts-figures/topic-13.svg",
+    "imageAlt": "The table below shows daily oil production in 4 countries from 2000 to 2004.",
+    "available": true,
+    "visualContext": "Daily oil production in 4 countries, 2000–2004 2000 2001 2002 2003 2004 Nigeria 205,000 201,000 190,000 210,000 213,000 Chad 0 0 0 8,000 50,000 Congo 275,000 234,000 222,000 215,000 203,000 Somalia 5,000 8,000 17,000 21,000 50,000"
+  },
+  {
+    "id": "writing-topic-14",
+    "day": null,
+    "fullTestIndex": null,
+    "taskType": "task1",
+    "title": "Topic 14",
+    "subtitle": "Writing Task 1",
+    "prompt": "The graphs below show changes in the trends of the urban and rural population and by different age groups from 1950 to 2040.\n\nSummarise the information by selecting and reporting the main features and make comparisons where relevant.",
+    "suggestedWordCount": {
+      "min": 150,
+      "max": 200
+    },
+    "maxWordCount": 1000,
+    "durationMinutes": 20,
+    "imageUrl": "/ielts-figures/topic-14.svg",
+    "imageAlt": "The graphs below show changes in the trends of the urban and rural population and by different age groups from 1950 to 2040.",
+    "available": true,
+    "visualContext": "Urban and rural population trends 0 5 10 15 20 25 30 35 40 45 50 1950 1980 2000 2040 ■ total ○ urban ▲ rural Trends in Age Structure 0 5 10 15 20 25 30 1950 1980 2000 2040 ■ total ○ urban ▲ rural"
+  },
+  {
+    "id": "writing-topic-15",
+    "day": null,
+    "fullTestIndex": null,
+    "taskType": "task1",
+    "title": "Topic 15",
+    "subtitle": "Writing Task 1",
+    "prompt": "The chart below shows the percentage of people of different age groups who went to the cinema once a month or more in one European country from 2000 to 2011.\n\nSummarise the information by selecting and reporting the main features and make comparisons where relevant.",
+    "suggestedWordCount": {
+      "min": 150,
+      "max": 200
+    },
+    "maxWordCount": 1000,
+    "durationMinutes": 20,
+    "imageUrl": "/ielts-figures/topic-15.svg",
+    "imageAlt": "The chart below shows the percentage of people of different age groups who went to the cinema once a month or more in one European country from 2000 to 2011.",
+    "available": true,
+    "visualContext": "Percentage of people of different age groups who went to the cinema once a month or more 0 10 20 30 40 50 60 Percentage 2000 2001 2002 2003 2004 2005 2006 2007 2008 2009 2010 2011 15–24 7–14 25–35 35 and over"
+  }
+]

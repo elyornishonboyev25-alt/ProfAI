@@ -106,6 +106,13 @@ export function writingCategories(mode: WritingCatalogMode): readonly WritingCat
 }
 
 export function getWritingTaskCategory(task: WritingTask): WritingCategory | undefined {
+  if (task.id.startsWith('writing-topic-')) {
+    const topic = Number(task.id.slice('writing-topic-'.length))
+    const category = [2, 4, 9, 10, 12].includes(topic) ? 'map'
+      : [5, 6, 7, 8].includes(topic) ? 'processes'
+      : [1, 3].includes(topic) ? 'comparative-chart' : 'change-chart'
+    return WRITING_TASK1_CATEGORIES.find(item => item.id === category)
+  }
   if (task.id === 'writing-day-1') return WRITING_TASK1_CATEGORIES[0]
   const cambridge = /^cambridge-(\d+)-test-([1-4])-writing-task-([12])$/.exec(task.id)
   if (cambridge) {

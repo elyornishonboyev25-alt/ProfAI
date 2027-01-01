@@ -126,7 +126,7 @@ export default function IELTSTestLibraryPremium() {
                 ref={searchInput}
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                placeholder={t('Search tests', 'Testni qidirish', 'Поиск тестов')}
+                placeholder={t('Search tests or topics', 'Test yoki mavzu nomi', 'Найти тест или тему')}
                 aria-label={t('Search tests', 'Testni qidirish', 'Поиск тестов')}
               />
             </label>

@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 954 416" width="954" height="416">
+<title>Topic 10</title><defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z"/></marker></defs>
+<rect width="100%" height="100%" fill="white"/><g font-family="Arial,sans-serif" fill="#171717"><text x="236" y="24.0" font-size="17" font-weight="700" text-anchor="middle" transform="rotate(0 236 24)">Shalton village in 1910</text>
+<rect x="12" y="41" width="450" height="359" fill="white" rx="0" stroke="#222" stroke-width="1.5"/>
+<path d="M442 99L442 65" stroke="#202020" stroke-width="2" fill="none" stroke-dasharray="none" marker-end="url(#a)"/>
+<text x="442" y="59.0" font-size="13" font-weight="700" text-anchor="middle" transform="rotate(0 442 59)">N</text>
+<text x="34" y="61.0" font-size="12" font-weight="400" text-anchor="middle" transform="rotate(0 34 61)">Key</text>
+<rect x="26" y="71" width="20" height="12" fill="#999" rx="0" stroke="#222" stroke-width="1.5"/>
+<text x="36.0" y="81.76" font-size="14" font-weight="400" text-anchor="middle" transform="rotate(0 36.0 81.76)"></text>
+<text x="72" y="81.0" font-size="12" font-weight="400" text-anchor="middle" transform="rotate(0 72 81)">House</text>
+<path d="M12 297L462 297" stroke="#202020" stroke-width="2" fill="none" stroke-dasharray="none" />
+<path d="M12 331L462 331" stroke="#202020" stroke-width="2" fill="none" stroke-dasharray="none" />
+<text x="236" y="319.0" font-size="14" font-weight="700" text-anchor="middle" transform="rotate(0 236 319)">High Street</text>
+<path d="M54 297L232 57L439 297M91 297L234 107L401 297M52 331l-6 29M435 331l7 29" stroke="#202020" stroke-width="2" fill="none" stroke-dasharray="none" />
+<text x="152" y="184.0" font-size="14" font-weight="700" text-anchor="middle" transform="rotate(-53 152 184)">School Road</text>
+<text x="328" y="187.0" font-size="14" font-weight="700" text-anchor="middle" transform="rotate(50 328 187)">London Road</text>
+<rect x="198" y="353" width="23" height="14" fill="#999" rx="0" stroke="#222" stroke-width="1.5"/>
+<rect x="328" y="353" width="23" height="14" fill="#999" rx="0" stroke="#222" stroke-width="1.5"/>
+<g transform="translate(55 256) rotate(-53)"><rect x="-29" y="-10" width="58" height="20" fill="white" rx="0" stroke="#222" stroke-width="1.5"/>
+<text x="0.0" y="3.4000000000000004" font-size="10" font-weight="400" text-anchor="middle" transform="rotate(0 0.0 3.4000000000000004)">School</text>
+</g><g transform="translate(138 145) rotate(-53)"><rect x="-29" y="-10" width="58" height="20" fill="white" rx="0" stroke="#222" stroke-width="1.5"/>
+<text x="0.0" y="3.4000000000000004" font-size="10" font-weight="400" text-anchor="middle" transform="rotate(0 0.0 3.4000000000000004)">Butcher</text>
+</g><rect x="150" y="261" width="53" height="22" fill="white" rx="0" stroke="#222" stroke-width="1.5"/>
+<text x="176.5" y="276.42" font-size="13" font-weight="400" text-anchor="middle" transform="rotate(0 176.5 276.42)">Grocer</text>
+<rect x="239" y="261" width="24" height="15" fill="#999" rx="0" stroke="#222" stroke-width="1.5"/>
+<rect x="300" y="261" width="53" height="22" fill="white" rx="0" stroke="#222" stroke-width="1.5"/>
+<text x="326.5" y="276.42" font-size="13" font-weight="400" text-anchor="middle" transform="rotate(0 326.5 276.42)">Baker</text>
+<rect x="212" y="157" width="50" height="36" fill="white" rx="0" stroke="#222" stroke-width="1.5"/>
+<text x="237.0" y="172.36" font-size="12" font-weight="400" text-anchor="middle" transform="rotate(0 237.0 172.36)">Large</text>
+<text x="237.0" y="185.8" font-size="12" font-weight="400" text-anchor="middle" transform="rotate(0 237.0 172.36)">house</text>
+<circle cx="223" cy="143" r="6" fill="black" stroke="#111" stroke-width="1.6"/><circle cx="249" cy="143" r="6" fill="black" stroke="#111" stroke-width="1.6"/><circle cx="217" cy="215" r="6" fill="black" stroke="#111" stroke-width="1.6"/><circle cx="244" cy="215" r="6" fill="black" stroke="#111" stroke-width="1.6"/><circle cx="269" cy="215" r="6" fill="black" stroke="#111" stroke-width="1.6"/><circle cx="294" cy="215" r="6" fill="black" stroke="#111" stroke-width="1.6"/><circle cx="193" cy="215" r="6" fill="black" stroke="#111" stroke-width="1.6"/><circle cx="278" cy="184" r="6" fill="black" stroke="#111" stroke-width="1.6"/><text x="714" y="24.0" font-size="17" font-weight="700" text-anchor="middle" transform="rotate(0 714 24)">Shalton village in 2010</text>
+<rect x="490" y="41" width="450" height="359" fill="white" rx="0" stroke="#222" stroke-width="1.5"/>
+<path d="M920 99L920 65" stroke="#202020" stroke-width="2" fill="none" stroke-dasharray="none" marker-end="url(#a)"/>
+<text x="920" y="59.0" font-size="13" font-weight="700" text-anchor="middle" transform="rotate(0 920 59)">N</text>
+<text x="512" y="61.0" font-size="12" font-weight="400" text-anchor="middle" transform="rotate(0 512 61)">Key</text>
+<rect x="504" y="71" width="20" height="12" fill="#999" rx="0" stroke="#222" stroke-width="1.5"/>
+<text x="514.0" y="81.76" font-size="14" font-weight="400" text-anchor="middle" transform="rotate(0 514.0 81.76)"></text>
+<text x="550" y="81.0" font-size="12" font-weight="400" text-anchor="middle" transform="rotate(0 550 81)">House</text>
+<path d="M490 297L940 297" stroke="#202020" stroke-width="2" fill="none" stroke-dasharray="none" />
+<path d="M490 331L940 331" stroke="#202020" stroke-width="2" fill="none" stroke-dasharray="none" />
+<text x="714" y="319.0" font-size="14" font-weight="700" text-anchor="middle" transform="rotate(0 714 319)">High Street</text>
+<path d="M532 297L710 57L917 297M569 297L712 107L879 297M530 331l-6 29M913 331l7 29" stroke="#202020" stroke-width="2" fill="none" stroke-dasharray="none" />
+<text x="630" y="184.0" font-size="14" font-weight="700" text-anchor="middle" transform="rotate(-53 630 184)">School Road</text>
+<text x="806" y="187.0" font-size="14" font-weight="700" text-anchor="middle" transform="rotate(50 806 187)">London Road</text>
+<rect x="676" y="353" width="23" height="14" fill="#999" rx="0" stroke="#222" stroke-width="1.5"/>
+<rect x="806" y="353" width="23" height="14" fill="#999" rx="0" stroke="#222" stroke-width="1.5"/>
+<g transform="translate(524 274) rotate(-53)"><rect x="-29" y="-10" width="58" height="20" fill="white" rx="0" stroke="#222" stroke-width="1.5"/>
+<text x="0.0" y="3.4000000000000004" font-size="10" font-weight="400" text-anchor="middle" transform="rotate(0 0.0 3.4000000000000004)">School</text>
+</g><g transform="translate(559 227) rotate(-53)"><rect x="-29" y="-10" width="58" height="20" fill="white" rx="0" stroke="#222" stroke-width="1.5"/>
+<text x="0.0" y="3.4000000000000004" font-size="10" font-weight="400" text-anchor="middle" transform="rotate(0 0.0 3.4000000000000004)">Parking</text>
+</g><g transform="translate(602 166) rotate(-53)"><rect x="-29" y="-10" width="58" height="20" fill="white" rx="0" stroke="#222" stroke-width="1.5"/>
+<text x="0.0" y="3.4000000000000004" font-size="10" font-weight="400" text-anchor="middle" transform="rotate(0 0.0 3.4000000000000004)">Supermarket</text>
+</g><g transform="translate(657 93) rotate(-53)"><rect x="-29" y="-10" width="58" height="20" fill="white" rx="0" stroke="#222" stroke-width="1.5"/>
+<text x="0.0" y="3.4000000000000004" font-size="10" font-weight="400" text-anchor="middle" transform="rotate(0 0.0 3.4000000000000004)">Bank</text>
+</g><rect x="628" y="261" width="53" height="22" fill="white" rx="0" stroke="#222" stroke-width="1.5"/>
+<text x="654.5" y="276.42" font-size="13" font-weight="400" text-anchor="middle" transform="rotate(0 654.5 276.42)">Café</text>
+<rect x="717" y="261" width="24" height="15" fill="#999" rx="0" stroke="#222" stroke-width="1.5"/>
+<rect x="778" y="261" width="53" height="22" fill="white" rx="0" stroke="#222" stroke-width="1.5"/>
+<text x="804.5" y="276.42" font-size="13" font-weight="400" text-anchor="middle" transform="rotate(0 804.5 276.42)">Baker</text>
+<g transform="translate(691 157) rotate(-30)"><rect x="0" y="0" width="25" height="16" fill="#aaa" rx="0" stroke="#222" stroke-width="1.5"/>
+</g><g transform="translate(714 144) rotate(-30)"><rect x="0" y="0" width="25" height="16" fill="#aaa" rx="0" stroke="#222" stroke-width="1.5"/>
+</g><g transform="translate(641 220) rotate(-30)"><rect x="0" y="0" width="25" height="16" fill="#aaa" rx="0" stroke="#222" stroke-width="1.5"/>
+</g><g transform="translate(736 195) rotate(-30)"><rect x="0" y="0" width="25" height="16" fill="#aaa" rx="0" stroke="#222" stroke-width="1.5"/>
+</g><g transform="translate(839 147) rotate(-30)"><rect x="0" y="0" width="25" height="16" fill="#aaa" rx="0" stroke="#222" stroke-width="1.5"/>
+</g><rect x="858" y="54" width="60" height="35" fill="white" rx="0" stroke="#222" stroke-width="1.5"/>
+<text x="888.0" y="68.86" font-size="12" font-weight="400" text-anchor="middle" transform="rotate(0 888.0 68.86)">Post</text>
+<text x="888.0" y="82.3" font-size="12" font-weight="400" text-anchor="middle" transform="rotate(0 888.0 68.86)">office</text>
+</g></svg>

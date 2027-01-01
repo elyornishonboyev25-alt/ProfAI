@@ -17,6 +17,7 @@ import {
   type IeltsTrackType,
 } from '@/utils/ieltsTrackCatalog'
 import { useAuthStore, type AuthState } from '@/store/authStore'
+import { getPracticeSections } from '@/utils/ieltsPracticeSections'
 import { findCambridgeIeltsSource } from '@/data/cambridgeIeltsTests'
 
 const CARD_EASE = [0.22, 1, 0.36, 1] as const
@@ -46,6 +47,8 @@ export default function IELTSSectionTests({ sectionOverride, embedded = false }:
     if (track === 'reading') {
       const liveRows = entries.map((entry) => ({
         id: entry.testId,
+        isNew: entry.testId.startsWith('keeb-'),
+        practice: getPracticeSections(entry.testId),
         number: entry.index,
         title: entry.title,
         cambridge: entry.cambridge,
@@ -65,6 +68,8 @@ export default function IELTSSectionTests({ sectionOverride, embedded = false }:
 
     return entries.map((entry) => ({
       id: entry.testId,
+        isNew: entry.testId.startsWith('keeb-'),
+        practice: getPracticeSections(entry.testId),
       number: entry.index,
       title: entry.title,
       cambridge: entry.cambridge,
@@ -85,6 +90,7 @@ export default function IELTSSectionTests({ sectionOverride, embedded = false }:
     const filteredByPart = partNumber
       ? rows.map((row) => ({
           ...row,
+          practice: row.practice?.filter(item => item.part === partNumber),
           title: `${track === 'listening' ? 'Listening' : 'Reading'} Part ${partNumber} · Test ${row.number}`,
           subtitle: row.available ? row.cambridge ? `Cambridge IELTS ${row.cambridge.book} · Test ${row.cambridge.test} · Part ${partNumber}`
             : `Practice Part ${partNumber} from this test` : row.subtitle,
@@ -104,14 +110,14 @@ export default function IELTSSectionTests({ sectionOverride, embedded = false }:
 
   if (!validSection) return <Navigate to="/ielts" replace />
 
-  const handleLaunch = (row: CompactIeltsTestRow) => {
+  const handleLaunch = (row: CompactIeltsTestRow, selectedPart?: number) => {
     if (!row.available) return
     if (trial.locked) {
       setShowTrialGate(true)
       return
     }
     trial.consume()
-    const partNumber = activeFilter === 'full' ? null : Number(activeFilter.slice(5))
+    const partNumber = selectedPart ?? (activeFilter === 'full' ? null : Number(activeFilter.slice(5)))
     const context = fromMock
       ? { entry: 'mock-ielts', from: navigationState?.from ?? 'tests', catalogFilter: activeFilter, catalogSkill: track }
       : { entry: 'ielts-catalog', catalogFilter: activeFilter, catalogSkill: track }

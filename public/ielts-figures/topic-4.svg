@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 550" width="1000" height="550">
+<title>Topic 4</title><defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z"/></marker></defs>
+<rect width="100%" height="100%" fill="white"/><g font-family="Arial,sans-serif" fill="#171717"><text x="250" y="27.0" font-size="19" font-weight="700" text-anchor="middle" transform="rotate(0 250 27)">Huntingdon as it is now</text>
+<rect x="15" y="45" width="470" height="478" fill="#efefef" rx="14" stroke="#222" stroke-width="1.5"/>
+<rect x="121" y="222" width="363" height="266" fill="#dcdcdc" rx="25" stroke="#999" stroke-width="1"/>
+<path d="M437 114L437 80" stroke="#202020" stroke-width="2" fill="none" stroke-dasharray="none" marker-end="url(#a)"/>
+<text x="437" y="74.0" font-size="13" font-weight="700" text-anchor="middle" transform="rotate(0 437 74)">N</text>
+<text x="290" y="275.0" font-size="15" font-weight="400" text-anchor="middle" transform="rotate(0 290 275)">Built-up area</text>
+<text x="290" y="291.8" font-size="15" font-weight="400" text-anchor="middle" transform="rotate(0 290 275)">(homes, shops, etc)</text>
+<path d="M65 46V522" stroke="#202020" stroke-width="20" fill="none" stroke-dasharray="none" />
+<path d="M65 46V522" stroke="white" stroke-width="18" fill="none" stroke-dasharray="none" />
+<path d="M65 110H162" stroke="#202020" stroke-width="20" fill="none" stroke-dasharray="none" />
+<path d="M65 110H162" stroke="white" stroke-width="18" fill="none" stroke-dasharray="none" />
+<rect x="140" y="84" width="187" height="49" fill="white" rx="0" stroke="#222" stroke-width="1.5"/>
+<text x="233.5" y="113.26" font-size="14" font-weight="400" text-anchor="middle" transform="rotate(0 233.5 113.26)">Airfield</text>
+<path d="M331 46L238 351V522" stroke="black" stroke-width="4" fill="none" stroke-dasharray="15 6" />
+<path d="M65 348H380" stroke="#202020" stroke-width="20" fill="none" stroke-dasharray="none" />
+<path d="M65 348H380" stroke="white" stroke-width="18" fill="none" stroke-dasharray="none" />
+<path d="M484 298H380c-56 0 -56 95 0 95h104" stroke="#202020" stroke-width="20" fill="none" stroke-dasharray="none" />
+<path d="M484 298H380c-56 0 -56 95 0 95h104" stroke="white" stroke-width="18" fill="none" stroke-dasharray="none" />
+<text x="417" y="351.0" font-size="15" font-weight="400" text-anchor="middle" transform="rotate(0 417 351)">Town</text>
+<text x="417" y="367.8" font-size="15" font-weight="400" text-anchor="middle" transform="rotate(0 417 351)">centre</text>
+<text x="425" y="427.0" font-size="12" font-weight="700" text-anchor="middle" transform="rotate(0 425 427)">RING ROAD</text>
+<path d="M65 174Q177 234 238 345L370 522" stroke="#202020" stroke-width="20" fill="none" stroke-dasharray="none" />
+<path d="M65 174Q177 234 238 345L370 522" stroke="white" stroke-width="18" fill="none" stroke-dasharray="none" />
+<text x="345" y="477.0" font-size="13" font-weight="700" text-anchor="middle" transform="rotate(54 345 477)">A14</text>
+<circle cx="65" cy="174" r="20" fill="white" stroke="#111" stroke-width="1.6"/><circle cx="65" cy="174" r="10" fill="white" stroke="#111" stroke-width="1.6"/><text x="35" y="110.0" font-size="13" font-weight="700" text-anchor="middle" transform="rotate(0 35 110)">A1</text>
+<text x="35" y="472.0" font-size="13" font-weight="700" text-anchor="middle" transform="rotate(0 35 472)">A1</text>
+<text x="129" y="345.0" font-size="11" font-weight="700" text-anchor="middle" transform="rotate(0 129 345)">BRAMPTON ROAD</text>
+<rect x="219" y="368" width="39" height="43" fill="none" rx="0" stroke="#222" stroke-width="1.5"/>
+<text x="163" y="390.0" font-size="13" font-weight="400" text-anchor="middle" transform="rotate(0 163 390)">Railway</text>
+<text x="163" y="404.56" font-size="13" font-weight="400" text-anchor="middle" transform="rotate(0 163 390)">station</text>
+<text x="750" y="27.0" font-size="19" font-weight="700" text-anchor="middle" transform="rotate(0 750 27)">Huntingdon, showing future changes</text>
+<rect x="515" y="45" width="470" height="478" fill="#efefef" rx="14" stroke="#222" stroke-width="1.5"/>
+<rect x="621" y="222" width="363" height="266" fill="#dcdcdc" rx="25" stroke="#999" stroke-width="1"/>
+<path d="M937 114L937 80" stroke="#202020" stroke-width="2" fill="none" stroke-dasharray="none" marker-end="url(#a)"/>
+<text x="937" y="74.0" font-size="13" font-weight="700" text-anchor="middle" transform="rotate(0 937 74)">N</text>
+<text x="790" y="275.0" font-size="15" font-weight="400" text-anchor="middle" transform="rotate(0 790 275)">Built-up area</text>
+<path d="M565 46V522" stroke="#202020" stroke-width="20" fill="none" stroke-dasharray="none" />
+<path d="M565 46V522" stroke="white" stroke-width="18" fill="none" stroke-dasharray="none" />
+<path d="M565 110H662" stroke="#202020" stroke-width="20" fill="none" stroke-dasharray="none" />
+<path d="M565 110H662" stroke="white" stroke-width="18" fill="none" stroke-dasharray="none" />
+<rect x="640" y="84" width="119" height="49" fill="white" rx="0" stroke="#222" stroke-width="1.5"/>
+<text x="699.5" y="105.42" font-size="14" font-weight="400" text-anchor="middle" transform="rotate(0 699.5 105.42)">Industrial</text>
+<text x="699.5" y="121.10000000000001" font-size="14" font-weight="400" text-anchor="middle" transform="rotate(0 699.5 105.42)">estate</text>
+<path d="M831 46L738 351V522" stroke="black" stroke-width="4" fill="none" stroke-dasharray="15 6" />
+<path d="M565 348H880" stroke="#202020" stroke-width="20" fill="none" stroke-dasharray="none" />
+<path d="M565 348H880" stroke="white" stroke-width="18" fill="none" stroke-dasharray="none" />
+<path d="M984 298H880c-56 0 -56 95 0 95h104" stroke="#202020" stroke-width="20" fill="none" stroke-dasharray="none" />
+<path d="M984 298H880c-56 0 -56 95 0 95h104" stroke="white" stroke-width="18" fill="none" stroke-dasharray="none" />
+<text x="917" y="351.0" font-size="15" font-weight="400" text-anchor="middle" transform="rotate(0 917 351)">Town</text>
+<text x="917" y="367.8" font-size="15" font-weight="400" text-anchor="middle" transform="rotate(0 917 351)">centre</text>
+<text x="925" y="427.0" font-size="12" font-weight="700" text-anchor="middle" transform="rotate(0 925 427)">RING ROAD</text>
+<path d="M565 174Q676 237 738 345Q658 412 690 460" stroke="#202020" stroke-width="20" fill="none" stroke-dasharray="none" />
+<path d="M565 174Q676 237 738 345Q658 412 690 460" stroke="white" stroke-width="18" fill="none" stroke-dasharray="none" />
+<path d="M515 421Q538 461 619 461H983" stroke="#202020" stroke-width="26" fill="none" stroke-dasharray="none" />
+<path d="M515 421Q538 461 619 461H983" stroke="white" stroke-width="24" fill="none" stroke-dasharray="none" />
+<text x="826" y="491.0" font-size="14" font-weight="700" text-anchor="middle" transform="rotate(0 826 491)">A14</text>
+<circle cx="738" cy="345" r="17" fill="white" stroke="#111" stroke-width="1.6"/><path d="M762 325L792 306" stroke="#202020" stroke-width="2" fill="none" stroke-dasharray="none" />
+<text x="829" y="304.0" font-size="12" font-weight="400" text-anchor="middle" transform="rotate(0 829 304)">Roundabout</text>
+<rect x="783" y="95" width="13" height="18" fill="#555" rx="0" stroke="#222" stroke-width="1.5"/>
+<rect x="802" y="90" width="13" height="18" fill="#555" rx="0" stroke="#222" stroke-width="1.5"/>
+<rect x="813" y="76" width="13" height="18" fill="#555" rx="0" stroke="#222" stroke-width="1.5"/>
+<rect x="827" y="91" width="13" height="18" fill="#555" rx="0" stroke="#222" stroke-width="1.5"/>
+<circle cx="565" cy="174" r="20" fill="white" stroke="#111" stroke-width="1.6"/><circle cx="565" cy="174" r="10" fill="white" stroke="#111" stroke-width="1.6"/><text x="535" y="110.0" font-size="13" font-weight="700" text-anchor="middle" transform="rotate(0 535 110)">A1</text>
+<text x="535" y="472.0" font-size="13" font-weight="700" text-anchor="middle" transform="rotate(0 535 472)">A1</text>
+<text x="629" y="345.0" font-size="11" font-weight="700" text-anchor="middle" transform="rotate(0 629 345)">BRAMPTON ROAD</text>
+<rect x="719" y="368" width="39" height="43" fill="none" rx="0" stroke="#222" stroke-width="1.5"/>
+<text x="802" y="390.0" font-size="13" font-weight="400" text-anchor="middle" transform="rotate(0 802 390)">Railway</text>
+<text x="802" y="404.56" font-size="13" font-weight="400" text-anchor="middle" transform="rotate(0 802 390)">station</text>
+</g></svg>

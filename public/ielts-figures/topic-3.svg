@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 664" width="860" height="664">
+<title>Topic 3</title><defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z"/></marker></defs>
+<rect width="100%" height="100%" fill="white"/><g font-family="Arial,sans-serif" fill="#171717"><text x="445" y="25.0" font-size="18" font-weight="700" text-anchor="middle" transform="rotate(0 445 25)">Secondary Education</text>
+<path d="M102 258.0L822 258.0" stroke="#c9c9c9" stroke-width="1" fill="none" stroke-dasharray="none" />
+<text x="90" y="263.0" font-size="14" font-weight="400" text-anchor="end" transform="rotate(0 90 263.0)">0</text>
+<path d="M102 223.0L822 223.0" stroke="#c9c9c9" stroke-width="1" fill="none" stroke-dasharray="none" />
+<text x="90" y="228.0" font-size="14" font-weight="400" text-anchor="end" transform="rotate(0 90 228.0)">20</text>
+<path d="M102 188.0L822 188.0" stroke="#c9c9c9" stroke-width="1" fill="none" stroke-dasharray="none" />
+<text x="90" y="193.0" font-size="14" font-weight="400" text-anchor="end" transform="rotate(0 90 193.0)">40</text>
+<path d="M102 153.0L822 153.0" stroke="#c9c9c9" stroke-width="1" fill="none" stroke-dasharray="none" />
+<text x="90" y="158.0" font-size="14" font-weight="400" text-anchor="end" transform="rotate(0 90 158.0)">60</text>
+<path d="M102 118.0L822 118.0" stroke="#c9c9c9" stroke-width="1" fill="none" stroke-dasharray="none" />
+<text x="90" y="123.0" font-size="14" font-weight="400" text-anchor="end" transform="rotate(0 90 123.0)">80</text>
+<path d="M102 83.0L822 83.0" stroke="#c9c9c9" stroke-width="1" fill="none" stroke-dasharray="none" />
+<text x="90" y="88.0" font-size="14" font-weight="400" text-anchor="end" transform="rotate(0 90 88.0)">100</text>
+<path d="M102 48.0L822 48.0" stroke="#c9c9c9" stroke-width="1" fill="none" stroke-dasharray="none" />
+<text x="90" y="53.0" font-size="14" font-weight="400" text-anchor="end" transform="rotate(0 90 53.0)">120</text>
+<path d="M102 48v210h720" stroke="#202020" stroke-width="1" fill="none" stroke-dasharray="none" />
+<text x="34" y="155.0" font-size="14" font-weight="700" text-anchor="middle" transform="rotate(-90 34 155)">% of school-aged population</text>
+<text x="192" y="280.0" font-size="14" font-weight="400" text-anchor="middle" transform="rotate(0 192 280)">Europe</text>
+<rect x="150" y="86.5" width="41" height="171.5" fill="#444" rx="0" stroke="none" stroke-width="1.5"/>
+<rect x="193" y="83.0" width="41" height="175.0" fill="#aaa" rx="0" stroke="none" stroke-width="1.5"/>
+<text x="372" y="280.0" font-size="14" font-weight="400" text-anchor="middle" transform="rotate(0 372 280)">Sub-Saharan Africa</text>
+<rect x="330" y="205.5" width="41" height="52.5" fill="#444" rx="0" stroke="none" stroke-width="1.5"/>
+<rect x="373" y="223.0" width="41" height="35.0" fill="#aaa" rx="0" stroke="none" stroke-width="1.5"/>
+<text x="552" y="280.0" font-size="14" font-weight="400" text-anchor="middle" transform="rotate(0 552 280)">Latin America</text>
+<rect x="510" y="170.5" width="41" height="87.5" fill="#444" rx="0" stroke="none" stroke-width="1.5"/>
+<rect x="553" y="153.0" width="41" height="105.0" fill="#aaa" rx="0" stroke="none" stroke-width="1.5"/>
+<text x="732" y="280.0" font-size="14" font-weight="400" text-anchor="middle" transform="rotate(0 732 280)">East Asia</text>
+<rect x="690" y="153.0" width="41" height="105.0" fill="#444" rx="0" stroke="none" stroke-width="1.5"/>
+<rect x="733" y="161.75" width="41" height="96.25" fill="#aaa" rx="0" stroke="none" stroke-width="1.5"/>
+<rect x="374" y="296" width="13" height="13" fill="#444" rx="0" stroke="none" stroke-width="1.5"/>
+<text x="394" y="308.0" font-size="13" font-weight="400" text-anchor="start" transform="rotate(0 394 308)">Male</text>
+<rect x="462" y="296" width="13" height="13" fill="#aaa" rx="0" stroke="none" stroke-width="1.5"/>
+<text x="482" y="308.0" font-size="13" font-weight="400" text-anchor="start" transform="rotate(0 482 308)">Female</text>
+<text x="445" y="355.0" font-size="18" font-weight="700" text-anchor="middle" transform="rotate(0 445 355)">Higher Education (Colleges / Universities)</text>
+<path d="M102 588.0L822 588.0" stroke="#c9c9c9" stroke-width="1" fill="none" stroke-dasharray="none" />
+<text x="90" y="593.0" font-size="14" font-weight="400" text-anchor="end" transform="rotate(0 90 593.0)">0</text>
+<path d="M102 561.75L822 561.75" stroke="#c9c9c9" stroke-width="1" fill="none" stroke-dasharray="none" />
+<text x="90" y="566.75" font-size="14" font-weight="400" text-anchor="end" transform="rotate(0 90 566.75)">10</text>
+<path d="M102 535.5L822 535.5" stroke="#c9c9c9" stroke-width="1" fill="none" stroke-dasharray="none" />
+<text x="90" y="540.5" font-size="14" font-weight="400" text-anchor="end" transform="rotate(0 90 540.5)">20</text>
+<path d="M102 509.25L822 509.25" stroke="#c9c9c9" stroke-width="1" fill="none" stroke-dasharray="none" />
+<text x="90" y="514.25" font-size="14" font-weight="400" text-anchor="end" transform="rotate(0 90 514.25)">30</text>
+<path d="M102 483.0L822 483.0" stroke="#c9c9c9" stroke-width="1" fill="none" stroke-dasharray="none" />
+<text x="90" y="488.0" font-size="14" font-weight="400" text-anchor="end" transform="rotate(0 90 488.0)">40</text>
+<path d="M102 456.75L822 456.75" stroke="#c9c9c9" stroke-width="1" fill="none" stroke-dasharray="none" />
+<text x="90" y="461.75" font-size="14" font-weight="400" text-anchor="end" transform="rotate(0 90 461.75)">50</text>
+<path d="M102 430.5L822 430.5" stroke="#c9c9c9" stroke-width="1" fill="none" stroke-dasharray="none" />
+<text x="90" y="435.5" font-size="14" font-weight="400" text-anchor="end" transform="rotate(0 90 435.5)">60</text>
+<path d="M102 404.25L822 404.25" stroke="#c9c9c9" stroke-width="1" fill="none" stroke-dasharray="none" />
+<text x="90" y="409.25" font-size="14" font-weight="400" text-anchor="end" transform="rotate(0 90 409.25)">70</text>
+<path d="M102 378.0L822 378.0" stroke="#c9c9c9" stroke-width="1" fill="none" stroke-dasharray="none" />
+<text x="90" y="383.0" font-size="14" font-weight="400" text-anchor="end" transform="rotate(0 90 383.0)">80</text>
+<path d="M102 378v210h720" stroke="#202020" stroke-width="1" fill="none" stroke-dasharray="none" />
+<text x="34" y="485.0" font-size="14" font-weight="700" text-anchor="middle" transform="rotate(-90 34 485)">% of college-aged population</text>
+<text x="192" y="610.0" font-size="14" font-weight="400" text-anchor="middle" transform="rotate(0 192 610)">Europe</text>
+<rect x="150" y="430.5" width="41" height="157.5" fill="#444" rx="0" stroke="none" stroke-width="1.5"/>
+<rect x="193" y="404.25" width="41" height="183.75" fill="#aaa" rx="0" stroke="none" stroke-width="1.5"/>
+<text x="372" y="610.0" font-size="14" font-weight="400" text-anchor="middle" transform="rotate(0 372 610)">Sub-Saharan Africa</text>
+<rect x="330" y="535.5" width="41" height="52.5" fill="#444" rx="0" stroke="none" stroke-width="1.5"/>
+<rect x="373" y="561.75" width="41" height="26.25" fill="#aaa" rx="0" stroke="none" stroke-width="1.5"/>
+<text x="552" y="610.0" font-size="14" font-weight="400" text-anchor="middle" transform="rotate(0 552 610)">Latin America</text>
+<rect x="510" y="561.75" width="41" height="26.25" fill="#444" rx="0" stroke="none" stroke-width="1.5"/>
+<rect x="553" y="561.75" width="41" height="26.25" fill="#aaa" rx="0" stroke="none" stroke-width="1.5"/>
+<text x="732" y="610.0" font-size="14" font-weight="400" text-anchor="middle" transform="rotate(0 732 610)">East Asia</text>
+<rect x="690" y="535.5" width="41" height="52.5" fill="#444" rx="0" stroke="none" stroke-width="1.5"/>
+<rect x="733" y="540.75" width="41" height="47.25" fill="#aaa" rx="0" stroke="none" stroke-width="1.5"/>
+<rect x="374" y="626" width="13" height="13" fill="#444" rx="0" stroke="none" stroke-width="1.5"/>
+<text x="394" y="638.0" font-size="13" font-weight="400" text-anchor="start" transform="rotate(0 394 638)">Male</text>
+<rect x="462" y="626" width="13" height="13" fill="#aaa" rx="0" stroke="none" stroke-width="1.5"/>
+<text x="482" y="638.0" font-size="13" font-weight="400" text-anchor="start" transform="rotate(0 482 638)">Female</text>
+</g></svg>

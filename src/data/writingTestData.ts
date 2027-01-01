@@ -1,5 +1,6 @@
 import { WRITING_TESTS_5_TO_30 } from './writingFullTests5to30'
 
+import academicTopics from './academicTopics.json'
 import { telegramWritingTests } from './telegramIeltsPapers'
 import { cambridgeWritingTests } from './cambridgeProductiveTests'
 import type { CambridgeCoordinate } from '@/utils/cambridgeIelts'
@@ -378,7 +379,11 @@ export function getWritingFullTestCatalog(): WritingFullTest[] {
   return [...tests, ...telegramWritingTests, ...cambridgeWritingTests]
 }
 
+// These are independent Task 1 prompts. Never pair them with unrelated essays.
+export const standaloneWritingTasks = academicTopics as WritingTask[]
+
 export function getWritingTaskById(id: string): WritingTask | null {
+  if (id.startsWith('writing-topic-')) return standaloneWritingTasks.find(task => task.id === id) ?? null
   if (id === 'writing-day-1') return DAY_1_TASK
 
   const fullTestTask = getWritingFullTestCatalog().flatMap(test => test.tasks).find(

@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 480" width="940" height="480">
+<title>Topic 6</title><defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z"/></marker></defs>
+<rect width="100%" height="100%" fill="white"/><g font-family="Arial,sans-serif" fill="#171717"><text x="470" y="30.0" font-size="21" font-weight="700" text-anchor="middle" transform="rotate(0 470 30)">Process for making soft cheese</text>
+<rect x="15" y="48" width="910" height="415" fill="none" rx="0" stroke="#222" stroke-width="1.5"/>
+<rect x="108" y="238" width="673" height="24" fill="#d0d0d0" rx="0" stroke="#222" stroke-width="1.5"/>
+<text x="104" y="169.0" font-size="15" font-weight="700" text-anchor="middle" transform="rotate(0 104 169)">mixing</text>
+<rect x="47" y="187" width="114" height="118" fill="#d0d0d0" rx="24" stroke="#222" stroke-width="1.5"/>
+<text x="104" y="330.0" font-size="15" font-weight="400" text-anchor="middle" transform="rotate(0 104 330)"></text>
+<path d="M104 187v65l-18 17h36l-18 -17m0 -19l-14 -14 14 -14 14 14Z" stroke="#202020" stroke-width="2" fill="#555" stroke-dasharray="none" />
+<text x="296" y="169.0" font-size="15" font-weight="700" text-anchor="middle" transform="rotate(0 296 169)">cooling</text>
+<rect x="239" y="187" width="114" height="118" fill="#d0d0d0" rx="24" stroke="#222" stroke-width="1.5"/>
+<text x="296" y="330.0" font-size="15" font-weight="400" text-anchor="middle" transform="rotate(0 296 330)">9°C</text>
+<text x="296" y="346.8" font-size="15" font-weight="400" text-anchor="middle" transform="rotate(0 296 330)">(2 hours)</text>
+<path d="M296 187v65l-18 17h36l-18 -17m0 -19l-14 -14 14 -14 14 14Z" stroke="#202020" stroke-width="2" fill="#555" stroke-dasharray="none" />
+<text x="447" y="169.0" font-size="15" font-weight="700" text-anchor="middle" transform="rotate(0 447 169)">fermentation</text>
+<rect x="390" y="187" width="114" height="118" fill="#d0d0d0" rx="24" stroke="#222" stroke-width="1.5"/>
+<text x="447" y="330.0" font-size="15" font-weight="400" text-anchor="middle" transform="rotate(0 447 330)">37°C</text>
+<text x="447" y="346.8" font-size="15" font-weight="400" text-anchor="middle" transform="rotate(0 447 330)">(6 hours)</text>
+<path d="M447 187v65l-18 17h36l-18 -17m0 -19l-14 -14 14 -14 14 14Z" stroke="#202020" stroke-width="2" fill="#555" stroke-dasharray="none" />
+<path d="M392 199q14 -10 28 0t28 0 28 0 25 0" stroke="#202020" stroke-width="1" fill="none" stroke-dasharray="none" />
+<path d="M392 214q14 -10 28 0t28 0 28 0 25 0" stroke="#202020" stroke-width="1" fill="none" stroke-dasharray="none" />
+<path d="M392 229q14 -10 28 0t28 0 28 0 25 0" stroke="#202020" stroke-width="1" fill="none" stroke-dasharray="none" />
+<path d="M392 244q14 -10 28 0t28 0 28 0 25 0" stroke="#202020" stroke-width="1" fill="none" stroke-dasharray="none" />
+<path d="M392 259q14 -10 28 0t28 0 28 0 25 0" stroke="#202020" stroke-width="1" fill="none" stroke-dasharray="none" />
+<path d="M392 274q14 -10 28 0t28 0 28 0 25 0" stroke="#202020" stroke-width="1" fill="none" stroke-dasharray="none" />
+<path d="M392 289q14 -10 28 0t28 0 28 0 25 0" stroke="#202020" stroke-width="1" fill="none" stroke-dasharray="none" />
+<path d="M420 308l9 -10 9 10 9 -10 9 10 9 -10 9 10" stroke="#202020" stroke-width="3" fill="none" stroke-dasharray="none" />
+<text x="602" y="169.0" font-size="15" font-weight="700" text-anchor="middle" transform="rotate(0 602 169)">evaporation</text>
+<rect x="545" y="187" width="114" height="118" fill="#d0d0d0" rx="24" stroke="#222" stroke-width="1.5"/>
+<text x="602" y="330.0" font-size="15" font-weight="400" text-anchor="middle" transform="rotate(0 602 330)">100°C</text>
+<text x="602" y="346.8" font-size="15" font-weight="400" text-anchor="middle" transform="rotate(0 602 330)">(8 hours)</text>
+<path d="M547 199q14 -10 28 0t28 0 28 0 25 0" stroke="#202020" stroke-width="1" fill="none" stroke-dasharray="none" />
+<path d="M547 214q14 -10 28 0t28 0 28 0 25 0" stroke="#202020" stroke-width="1" fill="none" stroke-dasharray="none" />
+<path d="M547 229q14 -10 28 0t28 0 28 0 25 0" stroke="#202020" stroke-width="1" fill="none" stroke-dasharray="none" />
+<path d="M547 244q14 -10 28 0t28 0 28 0 25 0" stroke="#202020" stroke-width="1" fill="none" stroke-dasharray="none" />
+<path d="M547 259q14 -10 28 0t28 0 28 0 25 0" stroke="#202020" stroke-width="1" fill="none" stroke-dasharray="none" />
+<path d="M547 274q14 -10 28 0t28 0 28 0 25 0" stroke="#202020" stroke-width="1" fill="none" stroke-dasharray="none" />
+<path d="M547 289q14 -10 28 0t28 0 28 0 25 0" stroke="#202020" stroke-width="1" fill="none" stroke-dasharray="none" />
+<path d="M575 308l9 -10 9 10 9 -10 9 10 9 -10 9 10" stroke="#202020" stroke-width="3" fill="none" stroke-dasharray="none" />
+<text x="836" y="102.0" font-size="15" font-weight="700" text-anchor="middle" transform="rotate(0 836 102)">cooling</text>
+<rect x="779" y="120" width="114" height="185" fill="#d0d0d0" rx="24" stroke="#222" stroke-width="1.5"/>
+<text x="836" y="330.0" font-size="15" font-weight="400" text-anchor="middle" transform="rotate(0 836 330)">5°C</text>
+<text x="836" y="346.8" font-size="15" font-weight="400" text-anchor="middle" transform="rotate(0 836 330)">(8 hours)</text>
+<text x="836" y="210.0" font-size="17" font-weight="700" text-anchor="middle" transform="rotate(0 836 210)">soft</text>
+<text x="836" y="229.04" font-size="17" font-weight="700" text-anchor="middle" transform="rotate(0 836 210)">cheese</text>
+<text x="70" y="102.0" font-size="15" font-weight="400" text-anchor="middle" transform="rotate(0 70 102)">water</text>
+<path d="M70 111L105 152" stroke="#202020" stroke-width="2" fill="none" stroke-dasharray="none" marker-end="url(#a)"/>
+<text x="140" y="102.0" font-size="15" font-weight="400" text-anchor="middle" transform="rotate(0 140 102)">milk</text>
+<path d="M140 111L105 152" stroke="#202020" stroke-width="2" fill="none" stroke-dasharray="none" marker-end="url(#a)"/>
+<text x="370" y="177.0" font-size="15" font-weight="400" text-anchor="middle" transform="rotate(0 370 177)">salt</text>
+<path d="M370 184L370 235" stroke="#202020" stroke-width="2" fill="none" stroke-dasharray="none" marker-end="url(#a)"/>
+<path d="M602 151L602 116" stroke="#202020" stroke-width="2" fill="none" stroke-dasharray="none" marker-end="url(#a)"/>
+<text x="583" y="104.0" font-size="15" font-weight="400" text-anchor="middle" transform="rotate(0 583 104)">steam</text>
+<path d="M611 160q-21 -18 0 -34t0 -24" stroke="#202020" stroke-width="1" fill="none" stroke-dasharray="none" />
+<rect x="713" y="215" width="16" height="67" fill="#555" rx="6" stroke="#222" stroke-width="1.5"/>
+<path d="M721 279v92M773 249v104H721" stroke="#202020" stroke-width="7" fill="none" stroke-dasharray="none" />
+<text x="722" y="400.0" font-size="15" font-weight="400" text-anchor="middle" transform="rotate(0 722 400)">waste</text>
+<text x="722" y="416.8" font-size="15" font-weight="400" text-anchor="middle" transform="rotate(0 722 400)">water</text>
+<rect x="148" y="381" width="28" height="22" fill="#d0d0d0" rx="6" stroke="#222" stroke-width="1.5"/>
+<text x="162" y="425.0" font-size="15" font-weight="400" text-anchor="middle" transform="rotate(0 162 425)">Liquid to thick mixture</text>
+<rect x="300" y="381" width="28" height="22" fill="#555" rx="6" stroke="#222" stroke-width="1.5"/>
+<text x="314" y="425.0" font-size="15" font-weight="400" text-anchor="middle" transform="rotate(0 314 425)">mixer</text>
+<rect x="452" y="381" width="28" height="22" fill="#222" rx="6" stroke="#222" stroke-width="1.5"/>
+<text x="466" y="425.0" font-size="15" font-weight="400" text-anchor="middle" transform="rotate(0 466 425)">heat</text>
+<rect x="604" y="381" width="28" height="22" fill="#555" rx="6" stroke="#222" stroke-width="1.5"/>
+<text x="618" y="425.0" font-size="15" font-weight="400" text-anchor="middle" transform="rotate(0 618 425)">filter</text>
+</g></svg>

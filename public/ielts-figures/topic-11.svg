@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 466" width="900" height="466">
+<title>Topic 11</title><defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z"/></marker></defs>
+<rect width="100%" height="100%" fill="white"/><g font-family="Arial,sans-serif" fill="#171717"><text x="450" y="28.0" font-size="20" font-weight="700" text-anchor="middle" transform="rotate(0 450 28)">Production levels of the main fuels in the UK between 1981 and 2000</text>
+<path d="M88 393.0L854 393.0" stroke="#c9c9c9" stroke-width="1" fill="none" stroke-dasharray="none" />
+<text x="76" y="398.0" font-size="14" font-weight="400" text-anchor="end" transform="rotate(0 76 398.0)">0</text>
+<path d="M88 350.5L854 350.5" stroke="#c9c9c9" stroke-width="1" fill="none" stroke-dasharray="none" />
+<text x="76" y="355.5" font-size="14" font-weight="400" text-anchor="end" transform="rotate(0 76 355.5)">20</text>
+<path d="M88 308.0L854 308.0" stroke="#c9c9c9" stroke-width="1" fill="none" stroke-dasharray="none" />
+<text x="76" y="313.0" font-size="14" font-weight="400" text-anchor="end" transform="rotate(0 76 313.0)">40</text>
+<path d="M88 265.5L854 265.5" stroke="#c9c9c9" stroke-width="1" fill="none" stroke-dasharray="none" />
+<text x="76" y="270.5" font-size="14" font-weight="400" text-anchor="end" transform="rotate(0 76 270.5)">60</text>
+<path d="M88 223.0L854 223.0" stroke="#c9c9c9" stroke-width="1" fill="none" stroke-dasharray="none" />
+<text x="76" y="228.0" font-size="14" font-weight="400" text-anchor="end" transform="rotate(0 76 228.0)">80</text>
+<path d="M88 180.5L854 180.5" stroke="#c9c9c9" stroke-width="1" fill="none" stroke-dasharray="none" />
+<text x="76" y="185.5" font-size="14" font-weight="400" text-anchor="end" transform="rotate(0 76 185.5)">100</text>
+<path d="M88 138.0L854 138.0" stroke="#c9c9c9" stroke-width="1" fill="none" stroke-dasharray="none" />
+<text x="76" y="143.0" font-size="14" font-weight="400" text-anchor="end" transform="rotate(0 76 143.0)">120</text>
+<path d="M88 95.5L854 95.5" stroke="#c9c9c9" stroke-width="1" fill="none" stroke-dasharray="none" />
+<text x="76" y="100.5" font-size="14" font-weight="400" text-anchor="end" transform="rotate(0 76 100.5)">140</text>
+<path d="M88 53.0L854 53.0" stroke="#c9c9c9" stroke-width="1" fill="none" stroke-dasharray="none" />
+<text x="76" y="58.0" font-size="14" font-weight="400" text-anchor="end" transform="rotate(0 76 58.0)">160</text>
+<path d="M88 53v340h766" stroke="#202020" stroke-width="1" fill="none" stroke-dasharray="none" />
+<text x="28" y="220.0" font-size="15" font-weight="700" text-anchor="middle" transform="rotate(-90 28 220)">Energy units*</text>
+<path d="M88.00 201.75L128.32 159.25L168.63 138.00L208.95 95.50L249.26 95.50L289.58 93.38L329.89 95.50L370.21 116.75L410.53 155.00L450.84 180.50L491.16 176.25L531.47 169.88L571.79 138.00L612.11 114.62L652.42 97.62L692.74 93.38L733.05 95.50L773.37 93.38L813.68 84.88L854.00 93.38" stroke="#202020" stroke-width="3" fill="none" stroke-dasharray="none" />
+<path d="M88.00 314.38L128.32 308.00L168.63 310.12L208.95 308.00L249.26 310.12L289.58 308.00L329.89 308.00L370.21 305.88L410.53 305.88L450.84 303.75L491.16 301.62L531.47 286.75L571.79 265.50L612.11 248.50L652.42 233.62L692.74 212.38L733.05 208.12L773.37 216.62L813.68 199.62L854.00 174.12" stroke="#202020" stroke-width="3" fill="none" stroke-dasharray="10 6" />
+<path d="M88.00 223.00L128.32 227.25L168.63 223.00L208.95 297.38L249.26 265.50L289.58 276.12L329.89 265.50L370.21 276.12L410.53 286.75L450.84 293.12L491.16 297.38L531.47 318.62L571.79 308.00L612.11 325.00L652.42 318.62L692.74 316.50L733.05 318.62L773.37 320.75L813.68 322.88L854.00 325.00" stroke="#202020" stroke-width="3" fill="none" stroke-dasharray="2 5" />
+<text x="88.0" y="416.0" font-size="15" font-weight="400" text-anchor="middle" transform="rotate(0 88.0 416)">1981</text>
+<text x="289.57894736842104" y="416.0" font-size="15" font-weight="400" text-anchor="middle" transform="rotate(0 289.57894736842104 416)">1986</text>
+<text x="491.1578947368421" y="416.0" font-size="15" font-weight="400" text-anchor="middle" transform="rotate(0 491.1578947368421 416)">1991</text>
+<text x="692.7368421052631" y="416.0" font-size="15" font-weight="400" text-anchor="middle" transform="rotate(0 692.7368421052631 416)">1996</text>
+<text x="854.0" y="416.0" font-size="15" font-weight="400" text-anchor="middle" transform="rotate(0 854.0 416)">2000</text>
+<text x="206" y="82.0" font-size="15" font-weight="700" text-anchor="middle" transform="rotate(0 206 82)">Petroleum</text>
+<text x="364" y="231.0" font-size="15" font-weight="700" text-anchor="middle" transform="rotate(0 364 231)">Coal</text>
+<text x="638" y="199.0" font-size="15" font-weight="700" text-anchor="middle" transform="rotate(0 638 199)">Natural gas</text>
+<text x="255" y="447.0" font-size="13" font-weight="400" text-anchor="middle" transform="rotate(0 255 447)">* 1 energy unit: energy from one million tonnes of oil</text>
+</g></svg>

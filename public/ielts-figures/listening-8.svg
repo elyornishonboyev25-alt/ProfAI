@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 530 442" width="530" height="442">
+<title>A–F</title><defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z"/></marker></defs>
+<rect width="100%" height="100%" fill="white"/><g font-family="Arial,sans-serif" fill="#171717"><path d="M17 402V22H514V402H412V358H293V402Z" stroke="#202020" stroke-width="2" fill="none" stroke-dasharray="none" />
+<path d="M91 402Q134 372 130 299C111 86 465 127 406 357H373C420 170 148 139 166 300L170 402Z" stroke="#202020" stroke-width="3" fill="white" stroke-dasharray="none" />
+<rect x="42" y="303" width="63" height="69" fill="white" rx="0" stroke="#222" stroke-width="1.5"/>
+<text x="73.5" y="343.96" font-size="19" font-weight="400" text-anchor="middle" transform="rotate(0 73.5 343.96)">A</text>
+<rect x="466" y="154" width="40" height="45" fill="white" rx="0" stroke="#222" stroke-width="1.5"/>
+<text x="486.0" y="182.96" font-size="19" font-weight="400" text-anchor="middle" transform="rotate(0 486.0 182.96)">B</text>
+<rect x="425" y="300" width="60" height="73" fill="white" rx="0" stroke="#222" stroke-width="1.5"/>
+<text x="455.0" y="342.96" font-size="19" font-weight="400" text-anchor="middle" transform="rotate(0 455.0 342.96)">C</text>
+<rect x="377" y="123" width="49" height="73" fill="white" rx="0" stroke="#222" stroke-width="1.5"/>
+<text x="401.5" y="165.96" font-size="19" font-weight="400" text-anchor="middle" transform="rotate(0 401.5 165.96)">D</text>
+<rect x="229" y="88" width="66" height="65" fill="white" rx="0" stroke="#222" stroke-width="1.5"/>
+<text x="262.0" y="126.96000000000001" font-size="19" font-weight="400" text-anchor="middle" transform="rotate(0 262.0 126.96000000000001)">F</text>
+<rect x="65" y="136" width="68" height="28" fill="white" rx="0" stroke="#222" stroke-width="1.5"/>
+<text x="99.0" y="156.46" font-size="19" font-weight="400" text-anchor="middle" transform="rotate(0 99.0 156.46)">Toilet</text>
+<circle cx="73" cy="211" r="42" fill="white" stroke="#111" stroke-width="1.6"/><text x="73" y="218.0" font-size="22" font-weight="700" text-anchor="middle" transform="rotate(0 73 218)">E</text>
+<path d="M107 387H168" stroke="#202020" stroke-width="2" fill="none" stroke-dasharray="none" />
+<path d="M123 360H168" stroke="#202020" stroke-width="2" fill="none" stroke-dasharray="none" />
+<path d="M130 330H166" stroke="#202020" stroke-width="2" fill="none" stroke-dasharray="none" />
+<path d="M130 300H166" stroke="#202020" stroke-width="2" fill="none" stroke-dasharray="none" />
+<path d="M131 268L167 271" stroke="#202020" stroke-width="2" fill="none" stroke-dasharray="none" />
+<path d="M140 235L178 245" stroke="#202020" stroke-width="2" fill="none" stroke-dasharray="none" />
+<path d="M160 201L190 223" stroke="#202020" stroke-width="2" fill="none" stroke-dasharray="none" />
+<path d="M191 178L211 206" stroke="#202020" stroke-width="2" fill="none" stroke-dasharray="none" />
+<path d="M223 165L234 196" stroke="#202020" stroke-width="2" fill="none" stroke-dasharray="none" />
+<path d="M260 162L264 192" stroke="#202020" stroke-width="2" fill="none" stroke-dasharray="none" />
+<path d="M294 162L292 193" stroke="#202020" stroke-width="2" fill="none" stroke-dasharray="none" />
+<path d="M327 168L318 197" stroke="#202020" stroke-width="2" fill="none" stroke-dasharray="none" />
+<path d="M359 180L343 206" stroke="#202020" stroke-width="2" fill="none" stroke-dasharray="none" />
+<path d="M388 202L364 226" stroke="#202020" stroke-width="2" fill="none" stroke-dasharray="none" />
+<path d="M406 230L378 248" stroke="#202020" stroke-width="2" fill="none" stroke-dasharray="none" />
+<path d="M414 260L385 272" stroke="#202020" stroke-width="2" fill="none" stroke-dasharray="none" />
+<path d="M415 295H383" stroke="#202020" stroke-width="2" fill="none" stroke-dasharray="none" />
+<path d="M412 327H379" stroke="#202020" stroke-width="2" fill="none" stroke-dasharray="none" />
+<text x="134" y="429.0" font-size="21" font-weight="700" text-anchor="middle" transform="rotate(0 134 429)">Exit</text>
+<text x="352" y="390.0" font-size="20" font-weight="700" text-anchor="middle" transform="rotate(0 352 390)">Entrance</text>
+<path d="M459 94L459 60" stroke="#202020" stroke-width="2" fill="none" stroke-dasharray="none" marker-end="url(#a)"/>
+<text x="459" y="54.0" font-size="13" font-weight="700" text-anchor="middle" transform="rotate(0 459 54)">N</text>
+<text x="459" y="108.0" font-size="15" font-weight="400" text-anchor="middle" transform="rotate(0 459 108)">S</text>
+<text x="430" y="82.0" font-size="15" font-weight="400" text-anchor="middle" transform="rotate(0 430 82)">W</text>
+<text x="488" y="82.0" font-size="15" font-weight="400" text-anchor="middle" transform="rotate(0 488 82)">E</text>
+<path d="M441 76L478 76" stroke="#202020" stroke-width="2" fill="none" stroke-dasharray="none" />
+</g></svg>

@@ -5,7 +5,7 @@ import CompactIeltsCatalog from '@/components/catalog/TestLibraryCatalog'
 import WritingCatalogFilters from '@/components/catalog/WritingCatalogFilters'
 import { getWritingTaskCategory, readWritingCatalogFilters, writingTaskTopic, type WritingCatalogMode, type WritingCategoryId } from '@/utils/writingCatalogCategories'
 import type { CompactIeltsTestRow } from '@/components/catalog/CompactIeltsCatalog'
-import { getWritingFullTestCatalog } from '@/data/writingTestData'
+import { getWritingFullTestCatalog, standaloneWritingTasks } from '@/data/writingTestData'
 import { orderProductiveLibrary } from '@/data/cambridgeProductiveTests'
 import { useAuthStore, type AuthState } from '@/store/authStore'
 import { getWritingAnalysisHistory } from '@/utils/writingAnalysisStorage'
@@ -37,6 +37,11 @@ export default function IELTSWritingTests({ embedded = false }: { embedded?: boo
         if (category) counts[category.id] = (counts[category.id] ?? 0) + 1
       }
     }
+    for (const task of standaloneWritingTasks) {
+      modeCounts.task1++
+      const category = getWritingTaskCategory(task)
+      if (category) counts[category.id] = (counts[category.id] ?? 0) + 1
+    }
     return { counts, modeCounts }
   }, [catalog])
   const selectFilters = (mode: WritingCatalogMode, category: WritingCategoryId | 'all') => {
@@ -57,7 +62,8 @@ export default function IELTSWritingTests({ embedded = false }: { embedded?: boo
   const mockResults = useMemo(() => getCatalogMockResults(user?.id, 'writing'), [user?.id, revision])
 
   const rows = useMemo<CompactIeltsTestRow[]>(
-    () => orderProductiveLibrary(catalog).flatMap(({ test, number, coverNumber }) => {
+    () => {
+      const full = orderProductiveLibrary(catalog).flatMap<CompactIeltsTestRow>(({ test, number, coverNumber }) => {
       if (activeFilter !== 'full') {
         return test.tasks
           .filter((task) => task.taskType === activeFilter && (activeCategory === 'all' || getWritingTaskCategory(task)?.id === activeCategory))
@@ -77,6 +83,12 @@ export default function IELTSWritingTests({ embedded = false }: { embedded?: boo
       }
       return [{
         id: test.id,
+        practice: test.tasks.filter(task => task.available).map(task => ({
+          part: task.taskType === 'task1' ? 1 : 2,
+          label: writingTaskTopic(task),
+          taskId: task.id,
+        })),
+        keywords: test.tasks.map(task => task.prompt).join(' '),
         number,
         cambridge: test.cambridge,
         coverNumber,
@@ -89,7 +101,22 @@ export default function IELTSWritingTests({ embedded = false }: { embedded?: boo
         available: test.available,
         ...writingCatalogResult(history, test, undefined, mockResults),
       }]
-    }),
+      })
+      if (activeFilter === 'task2') return full
+      const topics = standaloneWritingTasks.flatMap<CompactIeltsTestRow>((task, i) => {
+        const category = getWritingTaskCategory(task)
+        if (activeFilter !== 'full' && activeCategory !== 'all' && activeCategory !== category?.id) return []
+        return [{
+          id: task.id, number: catalog.length + i + 1, isNew: true,
+          title: task.title, subtitle: task.prompt.split('\n')[0],
+          badge: 'Writing Task 1', detail: '150+ words',
+          durationMinutes: task.durationMinutes, available: task.available,
+          keywords: category?.label,
+          ...writingCatalogResult(history, { id: task.id, tasks: [task] }, task.id, mockResults),
+        }]
+      })
+      return [...full, ...topics]
+    },
     [catalog, activeFilter, activeCategory, history, mockResults],
   )
 
@@ -111,7 +138,7 @@ export default function IELTSWritingTests({ embedded = false }: { embedded?: boo
       contentFilters={<WritingCatalogFilters mode={activeFilter} category={activeCategory} counts={counts} modeCounts={modeCounts} onChange={selectFilters} />}
       onResetFilters={() => selectFilters('full', 'all')}
       onBack={() => navigate(fromMock ? '/ielts/tests#mocks' : '/ielts', fromMock ? { state: { from: navigationState?.from } } : undefined)}
-      onLaunch={(row) => row.available && navigate(`/ielts/writing/test/${row.id}`, { state: { ...navigationState, catalogFilter: activeFilter, catalogSkill: 'writing', returnTo: `${location.pathname}${location.search}${location.hash}` } })}
+      onLaunch={(row) => row.available && navigate(`/ielts/writing/test/${row.id}`, { state: { ...navigationState, catalogFilter: row.id.startsWith('writing-topic-') ? 'task1' : activeFilter, catalogSkill: 'writing', returnTo: `${location.pathname}${location.search}${location.hash}` } })}
     />
   )
 }

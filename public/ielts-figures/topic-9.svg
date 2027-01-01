@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 890 515" width="890" height="515">
+<title>Topic 9</title><defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z"/></marker></defs>
+<rect width="100%" height="100%" fill="white"/><g font-family="Arial,sans-serif" fill="#171717"><text x="225" y="30.0" font-size="18" font-weight="700" text-anchor="middle" transform="rotate(0 225 30)">Ground floor 2001</text>
+<path d="M149 471H25V53h398v418h-170" stroke="#202020" stroke-width="2" fill="none" stroke-dasharray="none" />
+<text x="199" y="499.0" font-size="14" font-weight="700" text-anchor="middle" transform="rotate(0 199 499)">Entrance</text>
+<rect x="141" y="425" width="128" height="37" fill="#d0d0d0" rx="0" stroke="#222" stroke-width="1.5"/>
+<text x="205.0" y="448.26" font-size="14" font-weight="400" text-anchor="middle" transform="rotate(0 205.0 448.26)">Librarian’s desk</text>
+<rect x="355" y="422" width="58" height="40" fill="white" rx="0" stroke="#222" stroke-width="1.5"/>
+<text x="384.0" y="446.08" font-size="12" font-weight="400" text-anchor="middle" transform="rotate(0 384.0 446.08)">Stairs</text>
+<rect x="38" y="64" width="34" height="195" fill="#d0d0d0" rx="0" stroke="#222" stroke-width="1.5"/>
+<text x="59" y="161.5" font-size="11" font-weight="400" text-anchor="middle" transform="rotate(-90 59 161.5)">History</text>
+<rect x="38" y="264" width="34" height="195" fill="#d0d0d0" rx="0" stroke="#222" stroke-width="1.5"/>
+<text x="59" y="361.5" font-size="11" font-weight="400" text-anchor="middle" transform="rotate(-90 59 361.5)">Self-help</text>
+<rect x="97" y="64" width="309" height="45" fill="#d0d0d0" rx="0" stroke="#222" stroke-width="1.5"/>
+<text x="251.5" y="91.26" font-size="14" font-weight="400" text-anchor="middle" transform="rotate(0 251.5 91.26)">Fiction</text>
+<rect x="150" y="161" width="50" height="30" fill="#d0d0d0" rx="0" stroke="#222" stroke-width="1.5"/>
+<rect x="150" y="211" width="50" height="30" fill="#d0d0d0" rx="0" stroke="#222" stroke-width="1.5"/>
+<rect x="150" y="261" width="50" height="30" fill="#d0d0d0" rx="0" stroke="#222" stroke-width="1.5"/>
+<rect x="150" y="311" width="50" height="30" fill="#d0d0d0" rx="0" stroke="#222" stroke-width="1.5"/>
+<rect x="230" y="161" width="50" height="30" fill="#d0d0d0" rx="0" stroke="#222" stroke-width="1.5"/>
+<rect x="230" y="211" width="50" height="30" fill="#d0d0d0" rx="0" stroke="#222" stroke-width="1.5"/>
+<rect x="230" y="261" width="50" height="30" fill="#d0d0d0" rx="0" stroke="#222" stroke-width="1.5"/>
+<rect x="230" y="311" width="50" height="30" fill="#d0d0d0" rx="0" stroke="#222" stroke-width="1.5"/>
+<text x="214" y="248.0" font-size="12" font-weight="700" text-anchor="middle" transform="rotate(0 214 248)">Tables</text>
+<rect x="359" y="181" width="35" height="159" fill="#d0d0d0" rx="0" stroke="#222" stroke-width="1.5"/>
+<text x="381" y="260.0" font-size="12" font-weight="400" text-anchor="middle" transform="rotate(-90 381 260)">Newspapers &amp; Periodicals</text>
+<text x="662" y="30.0" font-size="18" font-weight="700" text-anchor="middle" transform="rotate(0 662 30)">Ground floor 2009</text>
+<path d="M586 471H462V53h398v418h-170" stroke="#202020" stroke-width="2" fill="none" stroke-dasharray="none" />
+<text x="636" y="499.0" font-size="14" font-weight="700" text-anchor="middle" transform="rotate(0 636 499)">Entrance</text>
+<rect x="578" y="425" width="128" height="37" fill="#d0d0d0" rx="0" stroke="#222" stroke-width="1.5"/>
+<text x="642.0" y="448.26" font-size="14" font-weight="400" text-anchor="middle" transform="rotate(0 642.0 448.26)">Librarian’s desk</text>
+<rect x="792" y="422" width="58" height="40" fill="white" rx="0" stroke="#222" stroke-width="1.5"/>
+<text x="821.0" y="446.08" font-size="12" font-weight="400" text-anchor="middle" transform="rotate(0 821.0 446.08)">Stairs</text>
+<rect x="475" y="64" width="34" height="62" fill="#d0d0d0" rx="0" stroke="#222" stroke-width="1.5"/>
+<text x="496" y="95.0" font-size="11" font-weight="400" text-anchor="middle" transform="rotate(-90 496 95.0)">Law</text>
+<rect x="475" y="131" width="34" height="62" fill="#d0d0d0" rx="0" stroke="#222" stroke-width="1.5"/>
+<text x="496" y="162.0" font-size="11" font-weight="400" text-anchor="middle" transform="rotate(-90 496 162.0)">Economics</text>
+<rect x="475" y="198" width="34" height="62" fill="#d0d0d0" rx="0" stroke="#222" stroke-width="1.5"/>
+<text x="496" y="229.0" font-size="11" font-weight="400" text-anchor="middle" transform="rotate(-90 496 229.0)">Kitchen</text>
+<rect x="475" y="265" width="34" height="62" fill="#d0d0d0" rx="0" stroke="#222" stroke-width="1.5"/>
+<text x="496" y="296.0" font-size="11" font-weight="400" text-anchor="middle" transform="rotate(-90 496 296.0)">Self-help</text>
+<rect x="475" y="332" width="34" height="62" fill="#d0d0d0" rx="0" stroke="#222" stroke-width="1.5"/>
+<text x="496" y="363.0" font-size="11" font-weight="400" text-anchor="middle" transform="rotate(-90 496 363.0)">Fiction</text>
+<rect x="475" y="399" width="34" height="62" fill="#d0d0d0" rx="0" stroke="#222" stroke-width="1.5"/>
+<text x="496" y="430.0" font-size="11" font-weight="400" text-anchor="middle" transform="rotate(-90 496 430.0)">History</text>
+<rect x="534" y="64" width="309" height="45" fill="#d0d0d0" rx="0" stroke="#222" stroke-width="1.5"/>
+<text x="688.5" y="91.26" font-size="14" font-weight="400" text-anchor="middle" transform="rotate(0 688.5 91.26)">Tables</text>
+<text x="661" y="139.0" font-size="14" font-weight="700" text-anchor="middle" transform="rotate(0 661 139)">Children’s area</text>
+<rect x="581" y="160" width="127" height="22" fill="#d0d0d0" rx="0" stroke="#222" stroke-width="1.5"/>
+<rect x="581" y="193" width="127" height="22" fill="#d0d0d0" rx="0" stroke="#222" stroke-width="1.5"/>
+<rect x="581" y="226" width="127" height="22" fill="#d0d0d0" rx="0" stroke="#222" stroke-width="1.5"/>
+<rect x="581" y="259" width="127" height="22" fill="#d0d0d0" rx="0" stroke="#222" stroke-width="1.5"/>
+<text x="744" y="219.0" font-size="15" font-weight="400" text-anchor="middle" transform="rotate(0 744 219)">Tables</text>
+<rect x="783" y="151" width="37" height="159" fill="#d0d0d0" rx="0" stroke="#222" stroke-width="1.5"/>
+<text x="806" y="230.0" font-size="13" font-weight="400" text-anchor="middle" transform="rotate(-90 806 230)">Films &amp; DVDs</text>
+<text x="699" y="355.0" font-size="15" font-weight="400" text-anchor="middle" transform="rotate(0 699 355)">Computers</text>
+<rect x="666" y="366" width="42" height="22" fill="#d0d0d0" rx="0" stroke="#222" stroke-width="1.5"/>
+<rect x="716" y="366" width="42" height="22" fill="#d0d0d0" rx="0" stroke="#222" stroke-width="1.5"/>
+</g></svg>

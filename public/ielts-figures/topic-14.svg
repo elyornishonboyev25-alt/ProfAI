@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 668" width="780" height="668">
+<title>Topic 14</title><defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z"/></marker></defs>
+<rect width="100%" height="100%" fill="white"/><g font-family="Arial,sans-serif" fill="#171717"><rect x="14" y="18" width="752" height="310" fill="white" rx="15" stroke="#aaa" stroke-width="1.5"/>
+<text x="390" y="40.0" font-size="19" font-weight="700" text-anchor="middle" transform="rotate(0 390 40)">Urban and rural population trends</text>
+<path d="M86 242.0L716 242.0" stroke="#c9c9c9" stroke-width="1" fill="none" stroke-dasharray="none" />
+<text x="74" y="247.0" font-size="14" font-weight="400" text-anchor="end" transform="rotate(0 74 247.0)">0</text>
+<path d="M86 223.7L716 223.7" stroke="#c9c9c9" stroke-width="1" fill="none" stroke-dasharray="none" />
+<text x="74" y="228.7" font-size="14" font-weight="400" text-anchor="end" transform="rotate(0 74 228.7)">5</text>
+<path d="M86 205.4L716 205.4" stroke="#c9c9c9" stroke-width="1" fill="none" stroke-dasharray="none" />
+<text x="74" y="210.4" font-size="14" font-weight="400" text-anchor="end" transform="rotate(0 74 210.4)">10</text>
+<path d="M86 187.1L716 187.1" stroke="#c9c9c9" stroke-width="1" fill="none" stroke-dasharray="none" />
+<text x="74" y="192.1" font-size="14" font-weight="400" text-anchor="end" transform="rotate(0 74 192.1)">15</text>
+<path d="M86 168.8L716 168.8" stroke="#c9c9c9" stroke-width="1" fill="none" stroke-dasharray="none" />
+<text x="74" y="173.8" font-size="14" font-weight="400" text-anchor="end" transform="rotate(0 74 173.8)">20</text>
+<path d="M86 150.5L716 150.5" stroke="#c9c9c9" stroke-width="1" fill="none" stroke-dasharray="none" />
+<text x="74" y="155.5" font-size="14" font-weight="400" text-anchor="end" transform="rotate(0 74 155.5)">25</text>
+<path d="M86 132.2L716 132.2" stroke="#c9c9c9" stroke-width="1" fill="none" stroke-dasharray="none" />
+<text x="74" y="137.2" font-size="14" font-weight="400" text-anchor="end" transform="rotate(0 74 137.2)">30</text>
+<path d="M86 113.9L716 113.9" stroke="#c9c9c9" stroke-width="1" fill="none" stroke-dasharray="none" />
+<text x="74" y="118.9" font-size="14" font-weight="400" text-anchor="end" transform="rotate(0 74 118.9)">35</text>
+<path d="M86 95.6L716 95.6" stroke="#c9c9c9" stroke-width="1" fill="none" stroke-dasharray="none" />
+<text x="74" y="100.6" font-size="14" font-weight="400" text-anchor="end" transform="rotate(0 74 100.6)">40</text>
+<path d="M86 77.30000000000001L716 77.30000000000001" stroke="#c9c9c9" stroke-width="1" fill="none" stroke-dasharray="none" />
+<text x="74" y="82.30000000000001" font-size="14" font-weight="400" text-anchor="end" transform="rotate(0 74 82.30000000000001)">45</text>
+<path d="M86 59.0L716 59.0" stroke="#c9c9c9" stroke-width="1" fill="none" stroke-dasharray="none" />
+<text x="74" y="64.0" font-size="14" font-weight="400" text-anchor="end" transform="rotate(0 74 64.0)">50</text>
+<path d="M86 59v183h630" stroke="#202020" stroke-width="1" fill="none" stroke-dasharray="none" />
+<path d="M156.00 205.40L319.33 168.80L482.67 143.18L646.00 84.62" stroke="#202020" stroke-width="3" fill="none" stroke-dasharray="none" />
+<rect x="151.0" y="200.4" width="10" height="10" fill="#111" rx="0" stroke="#222" stroke-width="1.5"/>
+<rect x="314.33333333333337" y="163.8" width="10" height="10" fill="#111" rx="0" stroke="#222" stroke-width="1.5"/>
+<rect x="477.6666666666667" y="138.18" width="10" height="10" fill="#111" rx="0" stroke="#222" stroke-width="1.5"/>
+<rect x="641.0" y="79.62" width="10" height="10" fill="#111" rx="0" stroke="#222" stroke-width="1.5"/>
+<path d="M156.00 212.72L319.33 187.10L482.67 168.80L646.00 121.22" stroke="#202020" stroke-width="3" fill="none" stroke-dasharray="10 6" />
+<circle cx="156.0" cy="212.72" r="6" fill="white" stroke="#111" stroke-width="1.6"/><circle cx="319.33333333333337" cy="187.1" r="6" fill="white" stroke="#111" stroke-width="1.6"/><circle cx="482.6666666666667" cy="168.8" r="6" fill="white" stroke="#111" stroke-width="1.6"/><circle cx="646.0" cy="121.22" r="6" fill="white" stroke="#111" stroke-width="1.6"/><path d="M156.00 232.85L319.33 223.70L482.67 214.55L646.00 205.40" stroke="#202020" stroke-width="3" fill="none" stroke-dasharray="2 5" />
+<path d="M156.0 226.85l-6 12h12Z" stroke="#202020" stroke-width="2" fill="black" stroke-dasharray="none" />
+<path d="M319.33333333333337 217.7l-6 12h12Z" stroke="#202020" stroke-width="2" fill="black" stroke-dasharray="none" />
+<path d="M482.6666666666667 208.55l-6 12h12Z" stroke="#202020" stroke-width="2" fill="black" stroke-dasharray="none" />
+<path d="M646.0 199.4l-6 12h12Z" stroke="#202020" stroke-width="2" fill="black" stroke-dasharray="none" />
+<text x="156.0" y="263.0" font-size="15" font-weight="700" text-anchor="middle" transform="rotate(0 156.0 263)">1950</text>
+<text x="319.33333333333337" y="263.0" font-size="15" font-weight="700" text-anchor="middle" transform="rotate(0 319.33333333333337 263)">1980</text>
+<text x="482.6666666666667" y="263.0" font-size="15" font-weight="700" text-anchor="middle" transform="rotate(0 482.6666666666667 263)">2000</text>
+<text x="646.0" y="263.0" font-size="15" font-weight="700" text-anchor="middle" transform="rotate(0 646.0 263)">2040</text>
+<path d="M181 297L225 297" stroke="#202020" stroke-width="2" fill="none" stroke-dasharray="none" />
+<text x="203" y="301.0" font-size="17" font-weight="700" text-anchor="middle" transform="rotate(0 203 301)">■</text>
+<text x="256" y="302.0" font-size="15" font-weight="400" text-anchor="middle" transform="rotate(0 256 302)">total</text>
+<path d="M336 297L380 297" stroke="#202020" stroke-width="2" fill="none" stroke-dasharray="8 4" />
+<text x="358" y="301.0" font-size="17" font-weight="700" text-anchor="middle" transform="rotate(0 358 301)">○</text>
+<text x="411" y="302.0" font-size="15" font-weight="400" text-anchor="middle" transform="rotate(0 411 302)">urban</text>
+<path d="M491 297L535 297" stroke="#202020" stroke-width="2" fill="none" stroke-dasharray="2 4" />
+<text x="513" y="301.0" font-size="17" font-weight="700" text-anchor="middle" transform="rotate(0 513 301)">▲</text>
+<text x="566" y="302.0" font-size="15" font-weight="400" text-anchor="middle" transform="rotate(0 566 302)">rural</text>
+<rect x="14" y="348" width="752" height="310" fill="white" rx="15" stroke="#aaa" stroke-width="1.5"/>
+<text x="390" y="370.0" font-size="19" font-weight="700" text-anchor="middle" transform="rotate(0 390 370)">Trends in Age Structure</text>
+<path d="M86 572.0L716 572.0" stroke="#c9c9c9" stroke-width="1" fill="none" stroke-dasharray="none" />
+<text x="74" y="577.0" font-size="14" font-weight="400" text-anchor="end" transform="rotate(0 74 577.0)">0</text>
+<path d="M86 541.5L716 541.5" stroke="#c9c9c9" stroke-width="1" fill="none" stroke-dasharray="none" />
+<text x="74" y="546.5" font-size="14" font-weight="400" text-anchor="end" transform="rotate(0 74 546.5)">5</text>
+<path d="M86 511.0L716 511.0" stroke="#c9c9c9" stroke-width="1" fill="none" stroke-dasharray="none" />
+<text x="74" y="516.0" font-size="14" font-weight="400" text-anchor="end" transform="rotate(0 74 516.0)">10</text>
+<path d="M86 480.5L716 480.5" stroke="#c9c9c9" stroke-width="1" fill="none" stroke-dasharray="none" />
+<text x="74" y="485.5" font-size="14" font-weight="400" text-anchor="end" transform="rotate(0 74 485.5)">15</text>
+<path d="M86 450.0L716 450.0" stroke="#c9c9c9" stroke-width="1" fill="none" stroke-dasharray="none" />
+<text x="74" y="455.0" font-size="14" font-weight="400" text-anchor="end" transform="rotate(0 74 455.0)">20</text>
+<path d="M86 419.5L716 419.5" stroke="#c9c9c9" stroke-width="1" fill="none" stroke-dasharray="none" />
+<text x="74" y="424.5" font-size="14" font-weight="400" text-anchor="end" transform="rotate(0 74 424.5)">25</text>
+<path d="M86 389.0L716 389.0" stroke="#c9c9c9" stroke-width="1" fill="none" stroke-dasharray="none" />
+<text x="74" y="394.0" font-size="14" font-weight="400" text-anchor="end" transform="rotate(0 74 394.0)">30</text>
+<path d="M86 389v183h630" stroke="#202020" stroke-width="1" fill="none" stroke-dasharray="none" />
+<path d="M156.00 529.30L319.33 492.70L482.67 431.70L646.00 404.25" stroke="#202020" stroke-width="3" fill="none" stroke-dasharray="none" />
+<rect x="151.0" y="524.3" width="10" height="10" fill="#111" rx="0" stroke="#222" stroke-width="1.5"/>
+<rect x="314.33333333333337" y="487.7" width="10" height="10" fill="#111" rx="0" stroke="#222" stroke-width="1.5"/>
+<rect x="477.6666666666667" y="426.7" width="10" height="10" fill="#111" rx="0" stroke="#222" stroke-width="1.5"/>
+<rect x="641.0" y="399.25" width="10" height="10" fill="#111" rx="0" stroke="#222" stroke-width="1.5"/>
+<path d="M156.00 547.60L319.33 541.50L482.67 529.30L646.00 535.40" stroke="#202020" stroke-width="3" fill="none" stroke-dasharray="10 6" />
+<circle cx="156.0" cy="547.6" r="6" fill="white" stroke="#111" stroke-width="1.6"/><circle cx="319.33333333333337" cy="541.5" r="6" fill="white" stroke="#111" stroke-width="1.6"/><circle cx="482.6666666666667" cy="529.3" r="6" fill="white" stroke="#111" stroke-width="1.6"/><circle cx="646.0" cy="535.4" r="6" fill="white" stroke="#111" stroke-width="1.6"/><path d="M156.00 559.80L319.33 550.65L482.67 541.50L646.00 517.10" stroke="#202020" stroke-width="3" fill="none" stroke-dasharray="2 5" />
+<path d="M156.0 553.8l-6 12h12Z" stroke="#202020" stroke-width="2" fill="black" stroke-dasharray="none" />
+<path d="M319.33333333333337 544.65l-6 12h12Z" stroke="#202020" stroke-width="2" fill="black" stroke-dasharray="none" />
+<path d="M482.6666666666667 535.5l-6 12h12Z" stroke="#202020" stroke-width="2" fill="black" stroke-dasharray="none" />
+<path d="M646.0 511.1l-6 12h12Z" stroke="#202020" stroke-width="2" fill="black" stroke-dasharray="none" />
+<text x="156.0" y="593.0" font-size="15" font-weight="700" text-anchor="middle" transform="rotate(0 156.0 593)">1950</text>
+<text x="319.33333333333337" y="593.0" font-size="15" font-weight="700" text-anchor="middle" transform="rotate(0 319.33333333333337 593)">1980</text>
+<text x="482.6666666666667" y="593.0" font-size="15" font-weight="700" text-anchor="middle" transform="rotate(0 482.6666666666667 593)">2000</text>
+<text x="646.0" y="593.0" font-size="15" font-weight="700" text-anchor="middle" transform="rotate(0 646.0 593)">2040</text>
+<path d="M181 627L225 627" stroke="#202020" stroke-width="2" fill="none" stroke-dasharray="none" />
+<text x="203" y="631.0" font-size="17" font-weight="700" text-anchor="middle" transform="rotate(0 203 631)">■</text>
+<text x="256" y="632.0" font-size="15" font-weight="400" text-anchor="middle" transform="rotate(0 256 632)">total</text>
+<path d="M336 627L380 627" stroke="#202020" stroke-width="2" fill="none" stroke-dasharray="8 4" />
+<text x="358" y="631.0" font-size="17" font-weight="700" text-anchor="middle" transform="rotate(0 358 631)">○</text>
+<text x="411" y="632.0" font-size="15" font-weight="400" text-anchor="middle" transform="rotate(0 411 632)">urban</text>
+<path d="M491 627L535 627" stroke="#202020" stroke-width="2" fill="none" stroke-dasharray="2 4" />
+<text x="513" y="631.0" font-size="17" font-weight="700" text-anchor="middle" transform="rotate(0 513 631)">▲</text>
+<text x="566" y="632.0" font-size="15" font-weight="400" text-anchor="middle" transform="rotate(0 566 632)">rural</text>
+</g></svg>

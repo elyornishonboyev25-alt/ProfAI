@@ -1,3 +1,5 @@
+import { clearTabCopy, readSessionValue, saveTabCopy } from './sessionStorageFallback'
+
 const KEY = 'profai-device-id-v1'
 let fallback: string | undefined
 let hints: string | undefined
@@ -14,16 +16,20 @@ function createId() {
 /** A browser profile identifier, shared by tabs and kept across sign-outs. */
 export function deviceIdentity(): string {
   if (typeof window === 'undefined') return ''
-  try {
-    const saved = window.localStorage.getItem(KEY)
-    if (saved && /^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/i.test(saved)) return saved
-    const id = createId()
-    window.localStorage.setItem(KEY, id)
-    return id
-  } catch {
-    fallback ??= createId()
-    return fallback
+  const saved = readSessionValue(KEY)
+  if (saved && /^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/i.test(saved)) {
+    fallback = saved
+    return saved
   }
+  fallback ??= createId()
+  try {
+    window.localStorage.setItem(KEY, fallback)
+    clearTabCopy(KEY)
+  } catch {
+    // A different ID after Ctrl+F5 would invalidate the same browser's session.
+    saveTabCopy(KEY, fallback)
+  }
+  return fallback
 }
 
 const GPU_VENDORS: Array<[RegExp, string]> = [

@@ -6,7 +6,7 @@ import { readFile } from 'node:fs/promises'
 
 async function main() {
   const bundle = await build({
-    stdin: { contents: "export { apiClient, waitForSessionRefresh } from './src/lib/apiClient'; export { useAuthStore, isSessionPersisted, syncStoredSession } from './src/store/authStore'; export { useAccountUsageStore } from './src/store/accountUsageStore'", resolveDir: process.cwd() },
+    stdin: { contents: "export { deviceIdentity } from './src/lib/deviceIdentity'; export { apiClient, waitForSessionRefresh } from './src/lib/apiClient'; export { useAuthStore, isSessionPersisted, syncStoredSession } from './src/store/authStore'; export { useAccountUsageStore } from './src/store/accountUsageStore'", resolveDir: process.cwd() },
     bundle: true, write: false, platform: 'node', format: 'cjs', tsconfig: 'tsconfig.json',
     define: { 'import.meta.env': '{}', 'process.env.NODE_ENV': '"production"' },
   })
@@ -31,12 +31,12 @@ async function main() {
     return setTimeout(fn, ms)
   }
   const cancelTimeout = id => { if (!refreshTimeouts.delete(id)) clearTimeout(id) }
-  function tab() {
+  function tab(sessionStorage) {
     const module = { exports: {} }
     vm.runInNewContext(bundle.outputFiles[0].text, {
       module, exports: module.exports, crypto: webcrypto, console, Headers, Response, navigator, AbortController,
       setTimeout: scheduleTimeout, clearTimeout: cancelTimeout,
-      window: { localStorage, addEventListener() {} },
+      window: { localStorage, sessionStorage, addEventListener() {} },
       fetch: (...args) => fetchHandler(...args),
     })
     return module.exports
@@ -319,6 +319,40 @@ async function main() {
   assert.equal(restricted.isSessionPersisted(), false)
   assert.equal(restricted.useAuthStore.getState().accessToken, 'access-google')
   localStorage.setItem = write
+
+  // Reload a fresh JS context with the same tab storage. No login is reseeded.
+  const tabValues = new Map()
+  const storage = {
+    getItem: key => tabValues.get(key) ?? null,
+    setItem: (key, value) => tabValues.set(key, value),
+    removeItem: key => tabValues.delete(key),
+  }
+  values.clear()
+  localStorage.setItem = () => { throw new Error('QuotaExceededError') }
+  const login = tab(storage)
+  const device = login.deviceIdentity()
+  login.useAuthStore.getState().setSession(session('overflow'))
+  assert.equal(login.isSessionPersisted(), true)
+  const reloaded = tab(storage)
+  assert.equal(reloaded.deviceIdentity(), device, 'Reload must not create a second device')
+  assert.equal(reloaded.useAuthStore.getState().accessToken, 'access-overflow')
+  assert.equal(tab().useAuthStore.getState().user, null, 'Fallback remains private to this tab')
+  reloaded.useAuthStore.getState().setSession(session('rotated'))
+  assert.equal(tab(storage).useAuthStore.getState().refreshToken, 'refresh-rotated')
+  reloaded.useAuthStore.getState().clearSession()
+  assert.equal(tab(storage).useAuthStore.getState().user, null, 'Logout clears fallback credentials')
+  login.useAuthStore.getState().setSession(session('local'))
+  localStorage.setItem = write
+  tab().useAuthStore.getState().clearSession()
+  assert.equal(tab(storage).useAuthStore.getState().user, null, 'Shared sign-out wins over tab credentials')
+  tab().useAuthStore.getState().setSession(session('primary'))
+  let reads = 0
+  localStorage.getItem = key => {
+    if (reads++ === 0) throw new Error('Transient storage read failure')
+    return originalRead(key)
+  }
+  assert.equal(tab(storage).useAuthStore.getState().accessToken, 'access-primary')
+  localStorage.getItem = originalRead
 
   const removed = []
   const caches = { keys: async () => ['profai-app-assets-old', 'unrelated'], delete: async (key) => removed.push(key) }

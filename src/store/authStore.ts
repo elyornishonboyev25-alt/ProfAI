@@ -1,3 +1,4 @@
+import { clearTabCopy, readSessionValue, saveTabCopy } from '@/lib/sessionStorageFallback'
 import { create } from 'zustand'
 import { createJSONStorage, persist, type StateStorage } from 'zustand/middleware'
 import type { AuthUser } from '@/types/platform'
@@ -18,44 +19,44 @@ function protectStreak(incoming: AuthUser | null, current: AuthUser | null) {
 const AUTH_STORE_KEY = 'smart-test-pro-auth-v2'
 let memoryOnly = false
 const resilientLocalStorage: StateStorage = {
-  getItem: (name) => {
-    try {
-      return typeof window === 'undefined' ? null : window.localStorage.getItem(name)
-    } catch {
-      return null
-    }
-  },
+  getItem: readSessionValue,
   setItem: (name, value) => {
-    try {
-      window.localStorage.setItem(name, value)
-      memoryOnly = false
-    } catch {
-      // Photos and billing details are re-fetched after login. Make room for
-      // the credentials first, without deleting the only valid copy on failure.
+    const persistShared = (data: string) => {
       try {
-        const snapshot = JSON.parse(value)
-        const state = snapshot.state
-        if (state?.user && state.refreshToken) {
-          delete state.user.avatarUrl
-          delete state.user.access
-          window.localStorage.setItem(name, JSON.stringify(snapshot))
+        window.localStorage.setItem(name, data)
+        clearTabCopy(name)
+        memoryOnly = false
+        return true
+      } catch { return false }
+    }
+    if (persistShared(value)) return
+    const snapshot = JSON.parse(value)
+    const state = snapshot.state
+    const signedIn = Boolean(state?.user && state.accessToken && state.refreshToken)
+    if (signedIn) {
+      // Drop optional heavy profile data before falling back to the current tab.
+      delete state.user.avatarUrl
+      delete state.user.access
+      const compact = JSON.stringify(snapshot)
+      if (persistShared(compact)) return
+      try {
+        const previous = JSON.parse(window.localStorage.getItem(name) || 'null')?.state
+        if (previous?.refreshToken === state.refreshToken && previous.accessToken === state.accessToken &&
+            previous.user?.id === state.user.id && previous.refreshRequestId === state.refreshRequestId) {
           memoryOnly = false
           return
         }
-      } catch {
-        try {
-          const previous = JSON.parse(window.localStorage.getItem(name) || 'null')?.state
-          const next = JSON.parse(value).state
-          if (previous?.refreshToken && previous.refreshToken === next.refreshToken &&
-              previous.accessToken === next.accessToken && previous.user?.id === next.user?.id) return
-        } catch { /* Storage is unavailable. */ }
-      }
-      // Never restore stale credentials after a quota error.
+      } catch { /* Unavailable primary store. */ }
+      memoryOnly = !saveTabCopy(name, compact)
+    } else {
+      clearTabCopy(name)
       memoryOnly = true
-      try { window.localStorage.removeItem(name) } catch { /* Storage is blocked. */ }
     }
+    // A previous account or consumed token must not win on the next boot.
+    try { window.localStorage.removeItem(name) } catch { /* Storage is blocked. */ }
   },
   removeItem: (name) => {
+    clearTabCopy(name)
     try {
       window.localStorage.removeItem(name)
     } catch {
@@ -223,6 +224,7 @@ export function syncStoredSession() {
 if (typeof window !== 'undefined' && typeof window.addEventListener === 'function') {
   window.addEventListener('storage', (event) => {
     if (event.key === AUTH_STORE_KEY && event.newValue) {
+      // Re-read the current value. This event can predate a newer tab-local session.
       memoryOnly = false
       syncStoredSession()
     }

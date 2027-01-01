@@ -108,7 +108,7 @@ export default function IELTSTestLibraryPremium() {
   }
 
   return (
-    <div className="il-shell">
+    <div className="il-shell ielts-library">
       <div className="ivyCrystal">
         <CrystalHeader library />
       </div>

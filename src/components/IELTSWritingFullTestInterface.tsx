@@ -478,11 +478,7 @@ export default function IELTSWritingFullTestInterface({
         answer={activeAnswer}
         onAnswerChange={value => setAnswers(current => ({ ...current, [activeTask.id]: value }))}
         textareaRef={textareaRef}
-        action={activeTaskIndex < tasks.length - 1 ? (
-          <button type="button" onClick={() => setActiveTaskIndex(activeTaskIndex + 1)} className="writing-primary"><UiText text={"Next: Task 2"} /> <ArrowRight size={15} /></button>
-        ) : (
-          <button type="button" onClick={() => setShowSubmitConfirm(true)} className="writing-primary"><Send size={15} /><UiText text={"Submit Full Test"} /></button>
-        )}
+        onSubmit={() => setShowSubmitConfirm(true)}
         prompt={<>
           <WritingTaskPrompt task={activeTask} />
           {activeTask.imageUrl ? (

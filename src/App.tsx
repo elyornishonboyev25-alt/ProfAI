@@ -1,3 +1,4 @@
+import { storedPaperPath } from '@/utils/academicRoutes'
 import '@/styles/study-density.css'
 import StudySidebar from '@/components/layout/StudySidebar'
 import { SidebarActive, isStudyDestination } from '@/components/layout/studyNavigation'
@@ -434,7 +435,7 @@ function App() {
               {/* Catalog tabs and setup choices update the URL without remounting a healthy page. */}
               <ErrorBoundary key={`${user?.id ?? 'guest'}:${preserveSelectionPage ? pathname : location.key}`} resetKey={accountData.revision}>
                 <Suspense fallback={<RouteLoader />}>
-                    <BillingBoundary>{!accountData.ready ? <RouteLoader /> : <Routes location={location}>
+                    <BillingBoundary>{!accountData.ready ? <RouteLoader /> : <Routes location={{ ...location, pathname: storedPaperPath(location.pathname) }}>
                       <Route path="/" element={<AnimatedRoute dashboardEntrance={Boolean(user)}>{user ? <Dashboard /> : <Landing />}</AnimatedRoute>} />
                       <Route path="/diagnostic" element={<Navigate to="/register" replace />} />
                       <Route path="/practice" element={<AnimatedRoute><StudyHub /></AnimatedRoute>} />

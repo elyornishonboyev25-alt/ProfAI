@@ -1,0 +1,71 @@
+.ielts-writing-workspace .writing-desk {
+  --exam-selected:#eee; --exam-muted:#666; --exam-line:#ddd;
+  position:relative; gap:0; padding:0; color:#000; background:white;
+  font:16px/1.5 Arial,Helvetica,sans-serif; letter-spacing:normal;
+}
+.writing-desk .reading-reference-header {
+  flex:none; display:flex; align-items:center; padding:0 16px; gap:30px; height:56px;
+  background:white; color:#333; border-bottom:1px solid #c1c1c1;
+}
+.writing-desk .writing-desk-clock {margin-inline:auto; border:none; background:white; font-weight:bold; font-variant-numeric:tabular-nums}
+.writing-desk .reading-reference-banner {padding:10px 16px; background:#f1f2ec; color:#000; font:inherit}
+.writing-desk .writing-desk-body {margin:16px 0; grid-template-columns:minmax(0,calc(var(--writing-split) - 6px)) 12px minmax(0,1fr)}
+.writing-desk .writing-question-pane {padding:32px 16px 80px; scrollbar-color:#999 white; scrollbar-width:auto}
+.writing-desk .writing-desk-divider {border-radius:0; background:white; color:#555; z-index:1}
+.writing-desk .writing-desk-divider::before {inset:0 auto; width:2px; height:auto; background:#888}
+.writing-desk .writing-desk-divider svg {opacity:1; flex:none; width:36px; height:36px; border:2px solid #555; padding:6px; background:#fafafa}
+.ielts-writing-workspace .writing-desk :is(.writing-exam-card,.writing-source-visual) {
+  padding:0; border:0; border-radius:0; box-shadow:none; background:white; color:#000; font:inherit;
+}
+.writing-desk .writing-prompt-card p {margin:0 0 24px; white-space:pre-line; font:inherit; color:inherit; user-select:text}
+.writing-desk .writing-prompt-card .exam-statement {font-weight:bold}
+.writing-desk .writing-source-visual {max-width:94%; position:relative}
+.writing-source-visual > div.flex.justify-end {position:absolute; right:0; top:0; z-index:1}
+.writing-desk .writing-response-pane {
+  position:relative; margin:0; padding:56px 4.7vw 0 12px; border:0; border-radius:0; box-shadow:none; overflow:auto;
+}
+.ielts-writing-workspace .writing-desk .nova-annotated-editor {
+  flex:none; height:clamp(160px,22vh,280px); min-height:0; border-radius:3px;
+  border:1px solid #888; overflow:hidden; resize:vertical; max-height:calc(100% - 110px);
+}
+.ielts-writing-workspace .writing-desk .nova-annotated-editor:focus-within {outline:2px solid #418ec8}
+.ielts-writing-workspace .writing-desk .nova-annotated-editor :is(textarea,.nova-editor-overlay) {
+  padding:10px; line-height:1.5; min-height:0; border-radius:0; resize:none;
+}
+.writing-desk .paper-count {text-align:right; padding:6px 3px; font-variant-numeric:tabular-nums}
+.paper-arrows {display:flex; justify-content:end; gap:2px; margin:auto calc(28px - 4.7vw) 18px 0}
+.paper-arrows button {display:grid; place-items:center; background:black; color:white; width:56px; height:56px; border-radius:3px}
+.paper-arrows button:first-child {background:#4c4c4c}
+.paper-arrows button:disabled {background:#ddd}
+.paper-arrows svg {width:30px; height:30px; stroke-width:4}
+.paper-bottom {display:flex; flex:none; height:54px; gap:2px}
+.paper-bottom button {display:flex; align-items:center; padding:0 20px; gap:14px; flex:1; border-top:3px solid transparent}
+.paper-bottom button[aria-current] {border-color:#d9d9d9; font-weight:bold}
+.paper-bottom span {color:#666; font-size:14px}
+.paper-bottom .paper-finish {flex:0 0 76px; background:#eee; color:#555; justify-content:center}
+.paper-finish svg {stroke-width:4}
+.paper-bottom button:hover,.paper-panel button:hover {background:#e4e4e4}
+.paper-panel {position:absolute; top:56px; right:12px; width:min(320px,95%); max-height:75%; overflow:auto; z-index:50; padding:18px; background:white; box-shadow:0 4px 18px #0002; border:1px solid #aaa; border-radius:4px}
+.paper-panel button {display:flex; align-items:center; padding:10px; gap:8px; margin:8px 0; border:1px solid #ddd}
+.paper-panel .paper-close {float:right; padding:4px; margin:0; border:none}
+.paper-panel blockquote {overflow-wrap:anywhere; border-left:3px solid #418ec8; padding-left:8px}
+.paper-panel textarea {padding:8px; border:1px solid #888; width:100%; min-height:100px}
+@media(max-width:767px) {
+  .writing-desk .reading-reference-header {height:48px; padding:0 8px; gap:6px}
+  .writing-desk .reading-reference-candidate,.writing-desk .writing-desk-clock svg {display:none}
+  .writing-desk .writing-desk-clock {padding:0; font-size:14px}
+  .writing-desk .reading-reference-banner {font-size:14px; padding:6px 10px}
+  .writing-desk .writing-desk-body {margin:0}
+  .writing-desk .writing-mobile-panels {margin:6px 8px}
+  .writing-desk .writing-question-pane,.writing-desk .writing-response-pane {padding:12px; flex:1}
+  .writing-desk .writing-desk-body .writing-response-pane .nova-annotated-editor {flex:1; min-height:120px; max-height:none}
+  .paper-arrows {margin:0}
+  .paper-arrows button {width:44px; height:44px}
+  .paper-bottom {height:48px}
+  .paper-bottom button {padding:0 10px; gap:6px; font-size:14px}
+  .paper-bottom .paper-finish {flex-basis:50px}
+}
+@media(max-height:550px){
+  .writing-desk .writing-response-pane,.writing-desk .writing-question-pane {padding-top:8px}
+  .writing-desk .writing-desk-body {margin:4px 0}
+}

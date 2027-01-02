@@ -557,7 +557,7 @@ export default function IELTSWritingTestInterface({
         answer={answer}
         onAnswerChange={setAnswer}
         textareaRef={textareaRef}
-        action={<button type="button" onClick={() => setShowSubmitConfirm(true)} className="writing-primary"><Send size={15} /><UiText text={"Submit"} /></button>}
+        onSubmit={() => setShowSubmitConfirm(true)}
         prompt={<>
           <WritingTaskPrompt task={task} />
 

@@ -1,3 +1,4 @@
+import { publicPaperPath } from '@/utils/academicRoutes'
 import { useAuthStore } from '@/store/authStore'
 import React from 'react'
 import ReactDOM from 'react-dom/client'
@@ -39,6 +40,11 @@ function AccountNavigation({ owner, children }: { owner: string; children: React
   try { entryOwner = window.sessionStorage.getItem(`profai:history-entry:${location.key}`) } catch { /* History payloads remain optional. */ }
   const foreign = !!location.state && (entryOwner ? entryOwner !== owner : navigationType === 'POP')
   React.useLayoutEffect(() => {
+    const path = publicPaperPath(location.pathname)
+    if (!foreign && path !== location.pathname) {
+      navigate(path + location.search + location.hash, { replace: true, state: location.state })
+      return
+    }
     if (foreign) {
       navigate(location.pathname + location.search + location.hash, { replace: true, state: null })
       return

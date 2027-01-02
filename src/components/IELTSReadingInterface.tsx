@@ -1,4 +1,5 @@
 import ExamEntry from '@/components/ielts/ExamEntry'
+import { Highlighter as ExamHighlighter } from 'lucide-react'
 import { useStudyActivity,studyEvent } from '@/features/planner/activity'
 import { useCheckpointState } from '@/hooks/useCheckpointState'
 import { presentCambridgeListeningTest } from '@/data/cambridgeListeningPresentation'
@@ -3295,7 +3296,7 @@ export default function IELTSReadingInterface({
               className="group flex h-9 items-center gap-2 rounded-xl border border-ivy-200 bg-white px-3 text-xs font-semibold text-slate-700 transition hover:border-ivy-300 hover:bg-ivy-50/60"
               title={uiCopy("Highlight")}
             >
-              <div className="h-4 w-4 rounded bg-[#f3c85b] shadow-[0_4px_10px_rgba(243,200,91,0.4)]" />
+              <ExamHighlighter aria-hidden="true" />
               <UiText text={"Highlight"} />
             </button>
             <button

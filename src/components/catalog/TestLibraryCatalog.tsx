@@ -94,7 +94,7 @@ function PremiumCatalog({ search, resetSearch, ...props }: Props & { search: str
       ? section[0].toUpperCase() + section.slice(1) + ' Test ' + row.cambridge.test
       : row.title.replace(' Full Test ', ' Test ')
   const source = (row: CompactIeltsTestRow) =>
-    row.cambridge ? 'Cambridge ' + row.cambridge.book : row.id.startsWith('keeb-') ? 'KEEB · Test ' + row.id.split('-').pop() : uiCopy(row.badge)
+    row.cambridge ? 'Cambridge ' + row.cambridge.book : row.id.startsWith('keeb-') ? 'Test ' + row.id.split('-').pop() : uiCopy(row.badge)
   const query = normalizeSearch(`${search} ${props.searchTerm}`)
   const words = query.split(' ')
   const matches = (value: string) => {

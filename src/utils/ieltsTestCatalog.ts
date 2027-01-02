@@ -57,6 +57,10 @@ export function resolveIeltsTestById(testId: string, result?: Pick<TestResult, '
   )) return archivedListeningFullTest3
   const known = CATALOG.find((test) => test.id === normalized) ?? resolveGeneratedTestById(normalized)
   const repairVerifiedCorrections = (paper: IELTSTest): IELTSTest => {
+    if (known && normalized.startsWith('keeb-')) {
+      paper = { ...paper, title: known.title, sections: paper.sections.map(section =>
+        known.sections.find(current => current.id === section.id) ?? section) }
+    }
     if (paper.module === 'Listening' && known) {
       const presented = presentCambridgeListeningTest(paper)
       if (presented !== paper) return presented

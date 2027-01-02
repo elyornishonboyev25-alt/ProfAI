@@ -2,10 +2,10 @@ import { useState, type ReactNode } from 'react'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
 import { useBillingText } from '@/features/billing/copy'
 
-export default function LibraryPages<T>({ items, children }: { items: T[]; children: (shown: T[]) => ReactNode }) {
+export default function LibraryPages<T>({ items, children, size = 6 }: { size?: number; items: T[]; children: (shown: T[]) => ReactNode }) {
   const [selected, setSelected] = useState(1)
   const t = useBillingText()
-  const count = Math.ceil(items.length / 6)
+  const count = Math.ceil(items.length / size)
   const page = Math.min(selected, count)
   if (!count) return null
   const numbers = Array.from({ length: count }, (_, i) => i + 1).filter(
@@ -23,7 +23,7 @@ export default function LibraryPages<T>({ items, children }: { items: T[]; child
   }
   return (
     <>
-      {children(items.slice((page - 1) * 6, page * 6))}
+      {children(items.slice((page - 1) * size, page * size))}
       {count > 1 && (
         <nav className="il-pages" aria-label={t('Test pages', 'Test sahifalari', 'Страницы тестов')}>
           <button

@@ -1,5 +1,12 @@
 /** Reviewed quotations from the existing passages. Keys survive mock renumbering. */
 export const readingAnswerEvidence: Record<string, string[]> = {
+  'keeb-reading-10-q14': ['The rates of technological progress are far exceeding rates of psychological evolution, leaving us ill-equipped to cope with our lifestyle, which in turn leads to increased stress.'],
+  'keeb-reading-10-q15': ['the box-like blocks of flats designed by his contemporary Le Corbusier'],
+  'keeb-reading-10-q16': ['avoid or minimize harmful impacts on the natural environment, and to provide and restore beneficial contacts between people and nature in the built environment'],
+  'keeb-reading-10-q17': ['Ancient architects built for their cultures, which were almost always more in touch with the earth than western society of the present.'],
+  'keeb-reading-10-q18': ['architects have put creative originality before the needs of the people'],
+  'keeb-reading-10-q24': ["The wall purifies the air and has the potential to fulfill the building's fresh air intake requirements."],
+  'keeb-reading-10-q25': ['comfortable space for students, while ensuring the surrounding environment was undamaged', 'help to redefine the relationship between humankind and the environment'],
   'tomato-v9-q24': ["For instance, the tomato strains grown for supermarkets have lost much of their flavour."],
   'day20-katherine-q6': ["Mansfield did not actively support the suffragette movement in the UK."],
   'day3-q37': ["Theme parks are undergoing other changes, too, as they try to present more serious social and cultural issues, and move away from fantasy.", "This development is a response to market forces"],

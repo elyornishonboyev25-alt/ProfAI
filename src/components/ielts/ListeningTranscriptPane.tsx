@@ -1,3 +1,4 @@
+import { useReadingAnnotations } from '@/hooks/useReadingAnnotations'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useCopy } from '@/i18n/interface'
 import type { Section } from '@/types/ieltsTypes'
@@ -8,6 +9,9 @@ import { getQuestionSlotCount } from '@/utils/ieltsQuestionSlots'
 import '@/styles/listening-transcript.css'
 
 type Props = {
+  annotationKey?: string
+  owner?: string
+  onMarkClick?: React.MouseEventHandler<HTMLDivElement>
   section: Section
   audioUrl?: string
   focusedQuestionId?: string
@@ -21,7 +25,7 @@ function timestamp(seconds: number) {
   return [Math.floor(whole / 60), whole % 60].map(value => String(value).padStart(2, '0')).join(':')
 }
 
-export default function ListeningTranscriptPane({ section, audioUrl, focusedQuestionId, onQuestionFocus, playbackSeconds, onSeek }: Props) {
+export default function ListeningTranscriptPane({ annotationKey, owner, onMarkClick, section, audioUrl, focusedQuestionId, onQuestionFocus, playbackSeconds, onSeek }: Props) {
   const { c } = useCopy()
   const recordingSection = useMemo(() => audioUrl ? { ...section, audioUrl } : section, [section, audioUrl])
   const [loaded, setLoaded] = useState<{ sectionId: string; audioUrl: string | undefined; transcript: ListeningTranscript | null } | null>(null)
@@ -32,6 +36,8 @@ export default function ListeningTranscriptPane({ section, audioUrl, focusedQues
     return () => { active = false }
   }, [recordingSection])
   const current = loaded?.sectionId === section.id && loaded.audioUrl === recordingSection.audioUrl ? loaded : null
+  const annotationRoot = useRef<HTMLDivElement>(null)
+  useReadingAnnotations(annotationRoot, annotationKey ?? '', owner ?? 'guest', Boolean(current?.transcript && annotationKey))
   const questions = new Map(section.questions.map(question => [question.id, question]))
   useEffect(() => {
     if (!focusedQuestionId) return
@@ -54,7 +60,7 @@ export default function ListeningTranscriptPane({ section, audioUrl, focusedQues
     {!current ? <p className="listening-transcript-notice" role="status">{c('Loading transcript…')}</p>
       : !current.transcript ? <p className="listening-transcript-notice">{c('A verified transcript is not available for this recording yet.')}</p>
         : <>
-          <div className="listening-transcript-turns">
+          <div ref={annotationRoot}><div className="listening-transcript-turns" data-reading-markable="1" onClick={onMarkClick}>
             {current.transcript.turns.map((turn, index) => <section className="listening-transcript-turn" key={index}
               data-playing={playbackSeconds !== undefined && turn.startSeconds !== undefined && turn.endSeconds !== undefined
                 && playbackSeconds >= turn.startSeconds && playbackSeconds < turn.endSeconds}>
@@ -80,7 +86,7 @@ export default function ListeningTranscriptPane({ section, audioUrl, focusedQues
               </div>}
             </section>)}
           </div>
-          <footer className="listening-transcript-source">{c('Source')}: {current.transcript.source.url
+          </div><footer className="listening-transcript-source">{c('Source')}: {current.transcript.source.url
             ? <a href={current.transcript.source.url} target="_blank" rel="noreferrer">{current.transcript.source.label}</a>
             : current.transcript.source.label}</footer>
         </>}

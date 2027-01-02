@@ -39,6 +39,7 @@ import { IELTSTest, TestResult, Section, Question, ListeningGroup, ListeningBloc
 
 // Components
 import SplitScreen from './SplitScreen'
+import { reviewSupport } from '@/utils/reviewSupport'
 import AnswerEvidencePane from './ielts/AnswerEvidencePane'
 import IELTSPracticeSetup from './ielts/IELTSPracticeSetup'
 import ListeningTranscriptPane from './ielts/ListeningTranscriptPane'
@@ -183,8 +184,14 @@ function filledArrayItemsCount(value: unknown): number {
 }
 
 function CompactSelect({ options, value, onChange, disabled = false, label = 'Choose answer' }: { options: string[], value: unknown, onChange: (val: string) => void, disabled?: boolean, label?: string }) {
+  if (options.length && options.every(item => /^(YES|NO|TRUE|FALSE|NOT GIVEN|[A-Z]|[ivx]+)$/i.test(item))) {
+    return <span className="answer-strip" role="group" aria-label={label}>
+      {options.map(item => <button type="button" key={item} disabled={disabled} aria-pressed={value === item}
+        onClick={() => onChange(value === item ? '' : item)}>{item}</button>)}
+    </span>
+  }
   return (
-    <select className="ielts-answer-select" aria-label={label} value={String(value ?? '')}
+    <select className="ielts-answer-select"  aria-label={label} value={String(value ?? '')}
       disabled={disabled} onChange={event => onChange(event.target.value)}>
       <option value="">—</option>
       {options.map(option => {
@@ -526,8 +533,9 @@ export default function IELTSReadingInterface({
       try { personalStorage.setItem(sessionKey, JSON.stringify({ ...sessionData, answers: answersCheckpoint.current, currentSectionIndex: sectionCheckpoint.current, lastActiveQuestionIndex: questionCheckpoint.current, flaggedQuestions: flagsCheckpoint.current, elapsedSeconds: readActiveSeconds() })) } catch { /* Keep the in-memory attempt usable. */ }
     }
     latestSessionRef.current = pendingSessionRef.current
-    if (sessionSaveTimerRef.current) clearTimeout(sessionSaveTimerRef.current)
-    flushSession()
+    const editingText = document.activeElement?.matches('input:not([type]), input[type="text"], textarea')
+    if (!editingText) flushSession()
+    else if (!sessionSaveTimerRef.current) sessionSaveTimerRef.current = setTimeout(flushSession, 120)
   }, [
     contrastMode, textSizeMode, readingFont, showNotes, timerHidden, simulationPart,
     currentSectionIndex,
@@ -594,11 +602,17 @@ export default function IELTSReadingInterface({
   const originalSection = activeSections[currentSectionIndex] || activeSections[0]
   const currentSection = useMemo(() => presentCambridgeReadingSection(originalSection), [originalSection])
   const isDayOneCurieSection = currentSection?.id === 'day1-curie-p1'
-  useReadingAnnotations(testShellRef, `${sessionKey}:annotations:${currentSection.id}`, badgeUserId ?? 'guest', isTestActive && !isReviewMode)
+  const annotationKey = (sectionId: string, date?: string) => date
+    ? `ielts-review-marks:${test.id}:${date}:${sectionId}`
+    : `${sessionKey}:annotations:${sectionId}`
+  const flushAnnotations = useReadingAnnotations(testShellRef, annotationKey(currentSection.id, reviewPayload?.result.date), badgeUserId ?? 'guest', isTestActive)
 
   const currentPassageNumber = resolvePassageNumber(currentSection, currentSectionIndex + 1)
 
   // ---- Listening audio playlist ----
+  const passageMarkup = useMemo(() => ({
+    __html: sanitizeSourcePaper(currentSection?.sourcePassageHtml || '').replace(/<(b|strong)>([A-Z])<\/\1>/g, '<$1 class="passage-letter">$2</$1> ')
+  }), [currentSection?.sourcePassageHtml])
   const listeningAudioSources = useMemo(
     () => (isListening ? (test.continuousAudioUrl ? [test.continuousAudioUrl] : activeSections.map((section) => section.audioUrl ?? '')) : []),
     [isListening, activeSections, test.continuousAudioUrl],
@@ -898,7 +912,7 @@ export default function IELTSReadingInterface({
   const reviewFocusedQuestionId = sectionMeta[currentSectionIndex]?.questionIds[
     lastActiveQuestionIndex - (sectionMeta[currentSectionIndex]?.startIndex ?? 0)
   ]
-  const reviewFocusedQuestion = currentSection?.questions.find(question => question.id === reviewFocusedQuestionId)
+  const reviewFocusedQuestion = currentSection?.questions.find(question => question.id === reviewFocusedQuestionId) ?? currentSection?.questions[0]
 
   useLayoutEffect(() => {
     const shell = testShellRef.current
@@ -908,7 +922,6 @@ export default function IELTSReadingInterface({
     card?.setAttribute('data-current-question', 'true')
     card?.closest('[data-source-row]')?.setAttribute('data-current-question', 'true')
   }, [reviewFocusedQuestionId, isTestActive, currentSection.id])
-    ?? currentSection?.questions[0]
   const reviewRouteKey = useLocation().key
   const initialReviewQuestionId = reviewPayload?.initialQuestionId
   const reviewFocusKey = `ielts-review-focus:${badgeUserId ?? 'guest'}:${test.id}:${reviewPayload?.result.date ?? ''}:${reviewRouteKey}`
@@ -1069,11 +1082,12 @@ export default function IELTSReadingInterface({
     const meta = reviewQuestionMap.get(question.id)
     if (!meta) return null
     if (!isListening) {
+      const support = reviewSupport(currentSection, question)
       const active = reviewFocusedQuestion?.id === question.id
       const status = meta.status === 'correct' ? 'Correct' : meta.status === 'skipped' ? 'Unanswered' : 'Incorrect'
       const tone = meta.status === 'correct' ? 'border-emerald-200 bg-emerald-50 text-emerald-800'
         : meta.status === 'skipped' ? 'border-slate-200 bg-slate-100 text-slate-600' : 'border-ivy-200 bg-ivy-50 text-ivy-700'
-      return <div className={`${className} reading-review-feedback rounded-lg border ${active ? 'border-slate-300' : 'border-slate-200'} bg-slate-50 px-3 py-3`}>
+      return <div data-annotation-ignore="true" className={`${className} reading-review-feedback rounded-lg border ${active ? 'border-slate-300' : 'border-slate-200'} bg-slate-50 px-3 py-3`}>
         <div className="flex flex-wrap items-center justify-between gap-2">
           <span className="text-xs font-semibold text-slate-600"><UiText text={"Question"} /> {question.number}</span>
           <span className={`inline-flex items-center gap-1 rounded border px-2 py-0.5 text-[11px] font-semibold ${tone}`}>
@@ -1084,38 +1098,31 @@ export default function IELTSReadingInterface({
           <dt className="text-slate-500"><UiText text={"Your answer"} /></dt><dd className="break-words font-medium text-slate-800">{formatUserAnswer(answers[question.id], question.options)}</dd>
           <dt className="text-slate-500"><UiText text={"Correct answer"} /></dt><dd className="break-words font-semibold text-emerald-800">{formatCorrectAnswer(meta.correctAnswer)}</dd>
         </dl>
-        <button type="button" aria-label={uiCopy("Show evidence for question {{value1}}", { value1: String(question.number) })} aria-pressed={active}
+        {support.ranges.length > 0 && <button type="button" aria-label={uiCopy("Show evidence for question {{value1}}", { value1: String(question.number) })} aria-pressed={active}
           onClick={() => {
             const section = sectionMeta[currentSectionIndex]
             setLastActiveQuestionIndex(section.startIndex + section.questionIds.indexOf(question.id))
+            if (active) document.querySelector('[data-answer-evidence]')?.scrollIntoView?.({ block: 'center' })
           }} className={`mt-3 inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1.5 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ivy-500 focus-visible:ring-offset-2 ${active ? 'border-ivy-200 bg-ivy-50 text-ivy-700' : 'border-slate-200 bg-white text-slate-700 hover:border-ivy-200 hover:text-ivy-700'}`}>
-          <DocumentTextIcon className="h-3.5 w-3.5" />{active ? <UiText text={"Evidence selected"} /> : <UiText text={"View in passage"} />}
-        </button>
+          <DocumentTextIcon className="h-3.5 w-3.5" />Show in text
+        </button>}
+        {support.paragraph && <strong>{support.related ? 'Related text · ' : ''}Paragraph {support.paragraph}</strong>}
+        <p>{question.explanation || (support.state === 'not-given' ? 'The passage neither confirms nor contradicts this statement.' :
+          support.state === 'key-conflict' ? 'The stored key conflicts with this passage.' :
+          support.quote || question.location || 'The answer key provides no verified passage reference.')}</p>
+
       </div>
     }
-    if (meta.status === 'correct') {
-      return (
-        <div className={`${className} rounded-xl border border-emerald-300 bg-emerald-50 px-3 py-2 shadow-[0_8px_18px_rgba(16,185,129,0.16)]`}>
-          <p className="text-xs font-black uppercase tracking-[0.1em] text-emerald-700">
-            <UiText text={"Question"} /> {question.number} <UiText text={"- Correct"} />
-          </p>
-        </div>
-      )
-    }
-    const correct = Array.isArray(meta.correctAnswer) ? meta.correctAnswer.join(', ') : String(meta.correctAnswer)
-    return (
-      <div className={`${className} rounded-xl border border-ivy-300 bg-ivy-50 px-3 py-2 shadow-[0_8px_18px_rgb(var(--ivy-primary-500-rgb)/0.16)]`}>
-        <p className="text-xs font-black uppercase tracking-[0.1em] text-ivy-700">
-          <UiText text={"Question"} /> {question.number} <UiText text={"- Wrong"} />
-        </p>
-        <p className="mt-1 text-xs font-bold text-slate-700">
-          <UiText text={"Correct answer:"} />{' '}
-          <span className="rounded-md border border-emerald-200 bg-emerald-100 px-1.5 py-0.5 text-emerald-800">
-            {correct}
-          </span>
-        </p>
-      </div>
-    )
+    return <div data-annotation-ignore="true" className={`reading-review-feedback ${className}`}>
+      <strong>Q{question.number} · {meta.status} · {formatCorrectAnswer(meta.correctAnswer)}</strong>
+      {question.explanation && <p>{question.explanation}</p>}
+      <button type="button" onClick={() => {
+        setLastActiveQuestionIndex(getCurrentSectionGlobalIndex(question.id))
+        const match = Array.from(document.querySelectorAll<HTMLElement>('[data-transcript-questions]'))
+          .find(mark => mark.dataset.transcriptQuestions?.split(' ').includes(question.id))
+        match?.scrollIntoView?.({ block: 'center' })
+      }}>Show transcript</button>
+    </div>
   }
 
   const unwrapMarkedNode = (node: HTMLElement) => {
@@ -1721,6 +1728,13 @@ export default function IELTSReadingInterface({
       parts:activeSections.map(section=>test.sections.findIndex(s=>s.id===section.id)+1),
       minutes:testMode==='simulation'?examDurationMinutes:customTime
     })
+    flushAnnotations()
+    for (const section of activeSections) {
+      try {
+        const marks = personalStorage.getItem(annotationKey(section.id))
+        if (marks) personalStorage.setItem(annotationKey(section.id, result.date), marks)
+      } catch { /* Submission remains available if local storage is full. */ }
+    }
     onComplete(result)
     // Full simulation (not partial-part practice) → award an IELTS Reading/Listening
     // band badge with celebration. Practice mode never awards a badge.
@@ -1789,7 +1803,7 @@ export default function IELTSReadingInterface({
 
   const handleAnswerChange = (qId: string, value: string | number | string[]) => {
     if (isReviewMode) return
-    setAnswers(prev => ({ ...prev, [qId]: value }))
+    setAnswers(prev => prev[qId] === value ? prev : ({ ...prev, [qId]: value }))
   }
 
   const assignDragDropAnswer = (qId: string, slotIndex: number, value: string, slotCount: number) => {
@@ -1924,7 +1938,7 @@ export default function IELTSReadingInterface({
                       className={`mt-1 rounded-md p-1 transition ${isFlagged ? 'bg-ivy-100 text-ivy-700' : 'text-slate-400 hover:bg-ivy-50 hover:text-ivy-600'}`}
                       title={uiCopy("Flag question {{value1}}", { value1: String(question.number) })}
                     >
-                      <BookmarkIcon className={`h-4 w-4 ${isFlagged ? 'fill-current' : ''}`} />
+                      <BookmarkIcon data-inline-bookmark="" className={`h-4 w-4 ${isFlagged ? 'fill-current' : ''}`} />
                     </button>
                     <span className="pt-0.5 select-none text-slate-600">•</span>
                     <span className="flex-1">
@@ -1985,7 +1999,7 @@ export default function IELTSReadingInterface({
               className={`mt-0.5 rounded-md p-1 transition ${isFlagged ? 'bg-ivy-100 text-ivy-700' : 'text-slate-400 hover:bg-ivy-50 hover:text-ivy-600'}`}
               title={uiCopy("Flag question {{value1}}", { value1: String(question.number) })}
             >
-              <BookmarkIcon className={`h-4 w-4 ${isFlagged ? 'fill-current' : ''}`} />
+              <BookmarkIcon data-inline-bookmark="" className={`h-4 w-4 ${isFlagged ? 'fill-current' : ''}`} />
             </button>
             <span className="pt-0.5 select-none text-slate-600">•</span>
             <p className="flex-1 text-[15px] leading-relaxed text-slate-900">
@@ -2288,7 +2302,7 @@ export default function IELTSReadingInterface({
               onClick={() => handleFlagQuestion(globalIdx)}
               className={`mt-0.5 rounded-md p-1 transition ${isFlagged ? 'bg-ivy-100 text-ivy-700' : 'text-slate-400 hover:bg-ivy-50 hover:text-ivy-600'}`}
             >
-              <BookmarkIcon className={`h-4 w-4 ${isFlagged ? 'fill-current' : ''}`} />
+              <BookmarkIcon data-inline-bookmark="" className={`h-4 w-4 ${isFlagged ? 'fill-current' : ''}`} />
             </button>
             <p className="flex-1 text-[15px] leading-relaxed text-slate-900">
               {prefix}
@@ -2405,7 +2419,7 @@ export default function IELTSReadingInterface({
                           onClick={() => handleFlagQuestion(globalIdx)}
                           className={`mt-0.5 rounded-md p-1 transition ${isFlagged ? 'bg-ivy-100 text-ivy-700' : 'text-slate-400 hover:bg-ivy-50 hover:text-ivy-600'}`}
                         >
-                          <BookmarkIcon className={`h-4 w-4 ${isFlagged ? 'fill-current' : ''}`} />
+                          <BookmarkIcon data-inline-bookmark="" className={`h-4 w-4 ${isFlagged ? 'fill-current' : ''}`} />
                         </button>
                         <p className="text-[15px] leading-snug text-slate-900">
                           <QuestionNumber>{question.number}</QuestionNumber>
@@ -2512,7 +2526,7 @@ export default function IELTSReadingInterface({
                     onClick={() => handleFlagQuestion(globalIdx)}
                     className={`mt-0.5 rounded-md p-1 transition ${isFlagged ? 'bg-ivy-100 text-ivy-700' : 'text-slate-400 hover:bg-ivy-50 hover:text-ivy-600'}`}
                   >
-                    <BookmarkIcon className={`h-4 w-4 ${isFlagged ? 'fill-current' : ''}`} />
+                    <BookmarkIcon data-inline-bookmark="" className={`h-4 w-4 ${isFlagged ? 'fill-current' : ''}`} />
                   </button>
                   <span className="pt-0.5 select-none text-slate-600">•</span>
                   <p className="flex-1 text-[15px] leading-relaxed text-slate-900">
@@ -2572,7 +2586,7 @@ export default function IELTSReadingInterface({
                     aria-pressed={isFlagged}
                     className={`mt-0.5 rounded-md p-1 transition ${isFlagged ? 'bg-ivy-100 text-ivy-700' : 'text-slate-400 hover:bg-ivy-50 hover:text-ivy-600'}`}
                   >
-                    <BookmarkIcon className={`h-4 w-4 ${isFlagged ? 'fill-current' : ''}`} />
+                    <BookmarkIcon data-inline-bookmark="" className={`h-4 w-4 ${isFlagged ? 'fill-current' : ''}`} />
                   </button>
                   <QuestionNumber>{question.number}</QuestionNumber>
                   <p className="min-w-0 flex-1 text-[15px] leading-relaxed text-slate-900">
@@ -2631,7 +2645,7 @@ export default function IELTSReadingInterface({
                     onClick={() => handleFlagQuestion(globalIdx)}
                     className={`mt-0.5 rounded-md p-1 transition ${isFlagged ? 'bg-ivy-100 text-ivy-700' : 'text-slate-400 hover:bg-ivy-50 hover:text-ivy-600'}`}
                   >
-                    <BookmarkIcon className={`h-4 w-4 ${isFlagged ? 'fill-current' : ''}`} />
+                    <BookmarkIcon data-inline-bookmark="" className={`h-4 w-4 ${isFlagged ? 'fill-current' : ''}`} />
                   </button>
                   <QuestionNumber>{question.number}</QuestionNumber>
                   <div className="min-w-0 flex-1">
@@ -2696,7 +2710,7 @@ export default function IELTSReadingInterface({
                       className={`mt-1 rounded-md p-1 transition ${isFlagged ? 'bg-ivy-100 text-ivy-700' : 'text-slate-400 hover:bg-ivy-50 hover:text-ivy-600'}`}
                       title={uiCopy("Flag question {{value1}}", { value1: String(question.number) })}
                     >
-                      <BookmarkIcon className={`h-4 w-4 ${isFlagged ? 'fill-current' : ''}`} />
+                      <BookmarkIcon data-inline-bookmark="" className={`h-4 w-4 ${isFlagged ? 'fill-current' : ''}`} />
                     </button>
                     <span className="pt-0.5 select-none text-slate-600">•</span>
                     <span className="flex-1">
@@ -2855,7 +2869,7 @@ export default function IELTSReadingInterface({
                     aria-pressed={isFlagged}
                     className={`rounded-md p-1 transition ${isFlagged ? 'bg-ivy-100 text-ivy-700' : 'text-slate-400 hover:bg-ivy-50 hover:text-ivy-600'}`}
                   >
-                    <BookmarkIcon className={`h-4 w-4 ${isFlagged ? 'fill-current' : ''}`} />
+                    <BookmarkIcon data-inline-bookmark="" className={`h-4 w-4 ${isFlagged ? 'fill-current' : ''}`} />
                   </button>
                 </div>
                 {reviewHint(question, 'mt-2')}
@@ -3067,7 +3081,7 @@ export default function IELTSReadingInterface({
                     onClick={() => handleFlagQuestion(globalIdx)}
                     className={`rounded-md p-1 transition ${isFlagged ? 'bg-ivy-100 text-ivy-700' : 'text-slate-400 hover:bg-ivy-50 hover:text-ivy-600'}`}
                   >
-                    <BookmarkIcon className={`h-4 w-4 ${isFlagged ? 'fill-current' : ''}`} />
+                    <BookmarkIcon data-inline-bookmark="" className={`h-4 w-4 ${isFlagged ? 'fill-current' : ''}`} />
                   </button>
                   <p className={isDayOneLayout ? 'text-[13.5px] font-medium leading-[1.55] text-slate-900' : 'text-[15px] font-bold leading-relaxed text-slate-950'}>
                     <QuestionNumber>{question.number}</QuestionNumber>
@@ -3393,7 +3407,7 @@ export default function IELTSReadingInterface({
           <p className="text-base font-bold sm:text-lg">{passageDisplayTitle(currentSection) || currentSection?.title}</p>
         </div>
         {currentSection.sourcePassageHtml ? (
-          <div className="ielts-source-paper" dangerouslySetInnerHTML={{ __html: sanitizeSourcePaper(currentSection.sourcePassageHtml) }} />
+          <div className="ielts-source-paper" dangerouslySetInnerHTML={passageMarkup} />
         ) : currentSection?.paragraphs ? (
           (() => {
             const showLabels = sectionHasLabeledParagraphs(currentSection)
@@ -3476,7 +3490,7 @@ export default function IELTSReadingInterface({
             <button type="button" aria-label={uiCopy("Flag question {{value1}}", { value1: String(number) })} aria-pressed={flaggedQuestions.includes(getCurrentSectionGlobalIndex(question.id))} onClick={() => handleFlagQuestion(getCurrentSectionGlobalIndex(question.id))}
               style={{ top: 4 }}
               className="absolute left-full ml-1.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-md text-slate-400 transition-colors hover:bg-ivy-50 hover:text-ivy-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ivy-300">
-              <BookmarkIcon className={`pointer-events-none h-3.5 w-3.5 ${flaggedQuestions.includes(getCurrentSectionGlobalIndex(question.id)) ? 'fill-ivy-500 text-ivy-500' : ''}`} />
+              <BookmarkIcon data-inline-bookmark="" className={`pointer-events-none h-3.5 w-3.5 ${flaggedQuestions.includes(getCurrentSectionGlobalIndex(question.id)) ? 'fill-ivy-500 text-ivy-500' : ''}`} />
             </button>
           ) : null}
           {isReviewMode && reviewShowCorrectAnswers && correctAnswerText ? (
@@ -3529,7 +3543,7 @@ export default function IELTSReadingInterface({
                     className={`rounded-md p-1 transition ${isFlagged ? 'bg-ivy-100 text-ivy-700' : 'text-slate-400 hover:bg-ivy-50 hover:text-ivy-600'}`}
                     aria-label={uiCopy("Flag question {{value1}}", { value1: String(row.blank) })}
                   >
-                    <BookmarkIcon className={`h-4 w-4 ${isFlagged ? 'fill-current' : ''}`} />
+                    <BookmarkIcon data-inline-bookmark="" className={`h-4 w-4 ${isFlagged ? 'fill-current' : ''}`} />
                   </button>
                   <p className="min-w-0 flex-1 basis-[120px] text-[15px] leading-snug text-slate-900">
                     <QuestionNumber>{row.blank}</QuestionNumber>{row.label}
@@ -3571,7 +3585,7 @@ export default function IELTSReadingInterface({
                           onClick={() => handleFlagQuestion(globalIdx)}
                           className={`mt-0.5 rounded-md p-1 transition ${isFlagged ? 'bg-ivy-100 text-ivy-700' : 'text-slate-400 hover:bg-ivy-50 hover:text-ivy-600'}`}
                         >
-                          <BookmarkIcon className={`h-4 w-4 ${isFlagged ? 'fill-current' : ''}`} />
+                          <BookmarkIcon data-inline-bookmark="" className={`h-4 w-4 ${isFlagged ? 'fill-current' : ''}`} />
                         </button>
                         <p className="text-[15px] leading-snug text-slate-900">
                           <QuestionNumber>{row.blank}</QuestionNumber>
@@ -3651,34 +3665,6 @@ export default function IELTSReadingInterface({
       )
     }
 
-    const renderMapAnswers = (block: Extract<ListeningBlock, { kind: 'grid' }>) => (
-      <div className="listening-map-answers">
-        {block.options?.map(option => (
-          <p key={option.letter}><strong>{option.letter}</strong> {option.text}</p>
-        ))}
-        {block.rows.map(row => {
-          const question = listeningQuestionByNumber.get(row.blank)
-          if (!question) return null
-          const index = getCurrentSectionGlobalIndex(question.id)
-          const flagged = flaggedQuestions.includes(index)
-          return <div key={question.id} className="listening-map-answer" id={`question-card-${question.id}`}>
-            {!isReviewMode && <button type="button" className="rounded-md p-1 text-slate-500 hover:bg-ivy-50"
-              aria-label={uiCopy("Flag question {{value1}}", { value1: String(row.blank) })} aria-pressed={flagged}
-              onClick={() => handleFlagQuestion(index)}><BookmarkIcon className={`h-4 w-4 ${flagged ? 'fill-current' : ''}`} /></button>}
-            <label htmlFor={`map-answer-${question.id}`}><QuestionNumber>{row.blank}</QuestionNumber>{row.label}</label>
-            <select id={`map-answer-${question.id}`} value={getSelectedChoiceTokens(question)[0] ?? ''} disabled={isReviewMode}
-              className="ielts-answer-select"
-              onFocus={() => setLastActiveQuestionIndex(index)}
-              onChange={event => handleAnswerChange(question.id, event.target.value)}>
-              <option value="">—</option>
-              {block.columns.map(letter => <option key={letter} value={letter}>{letter}</option>)}
-            </select>
-            {reviewHint(question, 'listening-map-answer-review')}
-          </div>
-        })}
-      </div>
-    )
-
     const renderMcq = (block: Extract<ListeningBlock, { kind: 'mcq' }>) => {
       const question = listeningQuestionByNumber.get(block.blank)
       if (!question) return null
@@ -3692,7 +3678,7 @@ export default function IELTSReadingInterface({
               onClick={() => handleFlagQuestion(globalIdx)}
               className={`mt-0.5 rounded-md p-1 transition ${isFlagged ? 'bg-ivy-100 text-ivy-700' : 'text-slate-400 hover:bg-ivy-50 hover:text-ivy-600'}`}
             >
-              <BookmarkIcon className={`h-4 w-4 ${isFlagged ? 'fill-current' : ''}`} />
+              <BookmarkIcon data-inline-bookmark="" className={`h-4 w-4 ${isFlagged ? 'fill-current' : ''}`} />
             </button>
             <p className="text-[15px] font-bold leading-relaxed text-slate-950">
               <QuestionNumber>{block.blank}</QuestionNumber>
@@ -3766,7 +3752,7 @@ export default function IELTSReadingInterface({
               className={`mt-0.5 rounded-md p-1 transition ${isFlagged ? 'bg-ivy-100 text-ivy-700' : 'text-slate-400 hover:bg-ivy-50 hover:text-ivy-600'}`}
               aria-label={uiCopy("Flag questions {{value1}}", { value1: String(block.blanks.join(' and ')) })}
             >
-              <BookmarkIcon className={`h-4 w-4 ${isFlagged ? 'fill-current' : ''}`} />
+              <BookmarkIcon data-inline-bookmark="" className={`h-4 w-4 ${isFlagged ? 'fill-current' : ''}`} />
             </button>
             <p className="text-[15px] font-bold leading-relaxed text-slate-950">
               <span className="mr-2 font-black">{block.blanks.join('–')}.</span>{block.prompt}
@@ -3905,7 +3891,7 @@ export default function IELTSReadingInterface({
               onQuestionFocus={id => setLastActiveQuestionIndex(getCurrentSectionGlobalIndex(id))}
               renderFlag={question => <button type="button" className="source-question-flag" aria-label={uiCopy("Flag question {{value1}}", { value1: String(question.number) })}
                 aria-pressed={flaggedQuestions.includes(getCurrentSectionGlobalIndex(question.id))}
-                onClick={() => handleFlagQuestion(getCurrentSectionGlobalIndex(question.id))}><BookmarkIcon className="h-4 w-4" /></button>}
+                onClick={() => handleFlagQuestion(getCurrentSectionGlobalIndex(question.id))}><BookmarkIcon data-inline-bookmark="" className="h-4 w-4" /></button>}
               review={isReviewMode} showCorrectAnswers={reviewShowCorrectAnswers} reviewQuestions={reviewQuestionMap} />
           </div>
           return <ListeningDiagram key={key} src={block.src} alt={block.alt} caption={block.caption} />
@@ -3953,7 +3939,10 @@ export default function IELTSReadingInterface({
             if ((block.kind === 'drawing' || (block.kind === 'image' && block !== mapImage)) && next?.kind === 'grid') {
               return <div key={index} className="listening-map-workspace">
                 <div className="listening-map-preview">{renderBlock(block, index)}</div>
-                {next.inputMode ? renderGrid(next) : renderMapAnswers(next)}
+                <div className="map-grid-panel">
+                  {!next.inputMode && next.options?.map(option => <p key={option.letter}><b>{option.letter}</b> {option.text}</p>)}
+                  {renderGrid(next)}
+                </div>
               </div>
             }
             const previous = blocks[index - 1]
@@ -3991,7 +3980,7 @@ export default function IELTSReadingInterface({
             onClick={handleMarkPaneClick}
           >
             {currentSection.sourceQuestionsHtml ? (
-              <SourceQuestionLayout html={currentSection.sourceQuestionsHtml} questions={currentSection.questions} answers={answers}
+              <SourceQuestionLayout renderReview={reviewHint} html={currentSection.sourceQuestionsHtml} questions={currentSection.questions} answers={answers}
                 onAnswer={handleAnswerChange} onQuestionFocus={id => setLastActiveQuestionIndex(getCurrentSectionGlobalIndex(id))}
                 flaggedQuestionIds={new Set(currentSection.questions.filter(question => flaggedQuestions.includes(getCurrentSectionGlobalIndex(question.id))).map(question => question.id))}
                 onFlagQuestion={id => handleFlagQuestion(getCurrentSectionGlobalIndex(id))}
@@ -4022,7 +4011,7 @@ export default function IELTSReadingInterface({
       </div>
       <div className="space-y-8 pb-20">
         {currentSection.sourceQuestionsHtml ? (
-          <SourceQuestionLayout html={currentSection.sourceQuestionsHtml} questions={currentSection.questions} answers={answers}
+          <SourceQuestionLayout renderReview={reviewHint} html={currentSection.sourceQuestionsHtml} questions={currentSection.questions} answers={answers}
             onAnswer={handleAnswerChange} onQuestionFocus={id => setLastActiveQuestionIndex(getCurrentSectionGlobalIndex(id))}
             flaggedQuestionIds={new Set(currentSection.questions.filter(question => flaggedQuestions.includes(getCurrentSectionGlobalIndex(question.id))).map(question => question.id))}
             onFlagQuestion={id => handleFlagQuestion(getCurrentSectionGlobalIndex(id))}
@@ -5988,7 +5977,7 @@ export default function IELTSReadingInterface({
                 <div className="flex items-start gap-3 mb-3">
                   <QuestionNumber>{questionRangeDisplay}</QuestionNumber>
                   <button type="button" onClick={(e) => { e.stopPropagation(); handleFlagQuestion(globalIdx); }} className={`p-1.5 rounded-lg shrink-0 transition-all ${isFlagged ? 'text-ivy-600 bg-ivy-50' : 'text-slate-400 hover:text-slate-600 hover:bg-ivy-50/70'}`} title={uiCopy("Flag")}>
-                    <BookmarkIcon className={`w-4 h-4 ${isFlagged ? 'fill-current' : ''}`} />
+                    <BookmarkIcon data-inline-bookmark="" className={`w-4 h-4 ${isFlagged ? 'fill-current' : ''}`} />
                   </button>
                 </div>
 
@@ -6418,7 +6407,7 @@ export default function IELTSReadingInterface({
         </div>
       ) : renderStartScreen() : (
         <>
-          <ReadingExamHeader
+          <ReadingExamHeader title={test.title}
             player={isListening && (testMode === 'practice' || isReviewMode || audioError) ? renderListeningAudioPanel() : null}
             review={isReviewMode} showAnswers={reviewShowCorrectAnswers} fullscreen={isFullscreen} fullscreenSupported={fullscreenSupported} notesOpen={showNotes} onRetake={onRetake}
             onExit={handleExitTest} onFullscreen={toggleFullscreen}
@@ -6444,10 +6433,11 @@ export default function IELTSReadingInterface({
             const localIndex = id ? meta?.questionIds.indexOf(id) : -1
             if (localIndex !== undefined && localIndex >= 0) setLastActiveQuestionIndex(meta.startIndex + localIndex)
           }}>
+            {isReviewMode && (!isListening || reviewShowCorrectAnswers) && renderMarkTools()}
             {isReviewMode && !isListening && currentSection ? (
-              <SplitScreen left={<AnswerEvidencePane section={currentSection} question={reviewFocusedQuestion} showAnswers={reviewShowCorrectAnswers} showParagraphLabels={sectionHasLabeledParagraphs(currentSection)} />} right={renderRightPanel()} fillHeight className="h-full" />
+              <SplitScreen left={<AnswerEvidencePane key={currentSection.id} onClick={handleMarkPaneClick} section={currentSection} question={reviewFocusedQuestion} showAnswers={reviewShowCorrectAnswers} showParagraphLabels={sectionHasLabeledParagraphs(currentSection)} />} right={renderRightPanel()} fillHeight className="h-full" />
             ) : isListening && isReviewMode && reviewShowCorrectAnswers && currentSection ? (
-              <SplitScreen left={<ListeningTranscriptPane section={currentSection} audioUrl={test.continuousAudioUrl} focusedQuestionId={reviewFocusedQuestion?.id}
+              <SplitScreen left={<ListeningTranscriptPane key={currentSection.id} annotationKey={annotationKey(currentSection.id, reviewPayload?.result.date) + ':transcript'} owner={badgeUserId ?? 'guest'} onMarkClick={handleMarkPaneClick} section={currentSection} audioUrl={test.continuousAudioUrl} focusedQuestionId={reviewFocusedQuestion?.id}
                 playbackSeconds={audioCurrentTime} onSeek={playFromTranscript} onQuestionFocus={id => {
                 setLastActiveQuestionIndex(getCurrentSectionGlobalIndex(id))
                 document.getElementById(`question-card-${id}`)?.scrollIntoView({ block: 'center', behavior: 'smooth' })

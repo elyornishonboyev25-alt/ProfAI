@@ -1,6 +1,7 @@
 import { apiClient } from '@/lib/apiClient'
 
 export type SharedSectionSummary = {
+  answers?: Array<{ number: string; given: string; key: string; status: 'correct' | 'incorrect' | 'skipped' }>
   title: string
   correctAnswers: number
   totalQuestions: number

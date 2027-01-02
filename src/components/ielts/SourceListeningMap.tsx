@@ -93,23 +93,20 @@ export default function SourceListeningMap({ map, alt, questions, answers, onAns
 
   return <figure className="source-map" data-source-map-kind={map.kind}>
     {map.kind === 'locations' && !answerBesideQuestion && <p className="source-map-help" id={helpId} aria-label={instructions} data-instructions={instructions} />}
-    {map.kind === 'locations' && <div className="source-map-question-key" data-annotation-ignore="true" role="group" aria-label="Map questions">
-      {mapQuestions.map(question => <div key={question.id} className="source-map-key-item">{answerBesideQuestion ? <div className="source-map-question-answer">
-        <label htmlFor={`question-card-${question.id}`}><strong>{question.number}</strong><span>{question.text.replace(new RegExp(`^${question.number}\\s*`), '')}</span></label>
-        <select id={`question-card-${question.id}`} data-map-answer-select={question.id} disabled={review}
-          aria-label={`Question ${question.number}: ${question.text.replace(new RegExp(`^${question.number}\\s*`), '')}`}
-          value={String(answers[question.id] ?? '').toUpperCase()} data-review-status={statusFor(question)}
-          onFocus={() => onQuestionFocus?.(question.id)} onChange={event => { if (!review) onAnswer(question.id, event.target.value) }}>
-          <option value="">—</option>{map.points.map(point => <option key={point.label} value={point.label}>{point.label}</option>)}
-        </select>
-        {review && showCorrectAnswers && statusFor(question) !== 'correct' && <span className="source-map-question-correct">Correct: {formatCorrectAnswer(reviewQuestions?.get(question.id)?.correctAnswer ?? question.correctAnswer)}</span>}
-      </div> : <button type="button" id={`question-card-${question.id}`}
-        aria-pressed={selectedQuestion === question.id} disabled={review}
-        data-map-question-key={question.id} data-review-status={statusFor(question)}
-        onFocus={() => onQuestionFocus?.(question.id)}
-        onClick={() => { setSelectedQuestion(question.id); onQuestionFocus?.(question.id) }}>
-        <strong>{question.number}</strong><span>{question.text.replace(new RegExp(`^${question.number}\\s*`), '')}</span><b>{String(answers[question.id] || '—')}</b>
-      </button>}{!review && renderFlag?.(question)}</div>)}
+    {answerBesideQuestion && <div className="source-map-question-key" data-annotation-ignore="true">
+      <table className="choice-matrix"><thead><tr><th aria-label="Questions" />{map.points.map(point => <th key={point.label}>{point.label}</th>)}</tr></thead>
+        <tbody>{mapQuestions.map(question => <tr id={`question-card-${question.id}`} key={question.id}>
+          <td><b>{question.number}</b> {question.text.replace(new RegExp('^' + question.number + '(?![0-9])[. )]*'), '')}</td>
+          {map.points.map(({ label }) => {
+            const checked = answers[question.id] === label
+            const state = review && showCorrectAnswers ? [question.correctAnswer].flat().includes(label) ? 'correct' : checked ? 'incorrect' : '' : checked ? 'selected' : ''
+            return <td key={label}><label data-source-option-state={state}>
+              <input type="radio" name={question.id} aria-label={`Question ${question.number} · ${label}`} value={label} disabled={review}
+                checked={checked} onFocus={() => onQuestionFocus?.(question.id)} onChange={() => onAnswer(question.id, label)} />
+            </label></td>
+          })}
+        </tr>)}</tbody>
+      </table>
     </div>}
     {error && <p className="source-map-help" role="alert" aria-label={error} data-instructions={error} />}
     <div className="source-map-scroll" tabIndex={0} aria-label={alt}>

@@ -10,7 +10,7 @@ import '@/components/catalog/library.css'
 import '@/components/results/attempt.css'
 import '@/styles/ielts-results.css'
 import ResultBoundary from '@/components/ielts/ResultBoundary'
-import { downloadTestResult } from '@/utils/downloadTestResult'
+import { downloadResultImage } from '@/utils/resultImage'
 import { waitForIeltsClassSync } from '@/features/learningCenter/ieltsResultSync'
 import { useEffect, useMemo, useState } from 'react'
 import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
@@ -163,6 +163,22 @@ function ResultsContent() {
       : bandScore
     ).toFixed(1),
   )
+  const [displayBand, setDisplayBand] = useState(0)
+  useEffect(() => {
+    if (!window.requestAnimationFrame || window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
+      setDisplayBand(effectiveBandScore)
+      return
+    }
+    const start = performance.now()
+    let frame = 0
+    const tick = (now: number) => {
+      const fraction = Math.max(0, Math.min(1, (now - start) / 950))
+      setDisplayBand(effectiveBandScore * (1 - (1 - fraction) ** 3))
+      if (fraction < 1) frame = requestAnimationFrame(tick)
+    }
+    frame = requestAnimationFrame(tick)
+    return () => cancelAnimationFrame(frame)
+  }, [effectiveBandScore])
   const reviewedResult = useMemo(
     () =>
       result
@@ -343,6 +359,15 @@ function ResultsContent() {
     })
   }
 
+  const reportSections = analysis.sectionSummaries.map(section => ({
+    title: section.sectionTitle?.trim().slice(0, 100) || 'Part ' + section.partNumber,
+    correctAnswers: section.correctAnswers, totalQuestions: section.totalQuestions, accuracy: section.accuracy,
+    answers: section.questions.map(q => ({
+      number: q.displayNumber, status: q.status,
+      given: formatUserAnswer(q.userAnswer, questionMetaMap.get(q.questionId)?.question.options),
+      key: formatCorrectAnswer(q.correctAnswer),
+    })),
+  }))
   const shareResult = async () => {
     if (!result || !test || sharingResult) return
     setSharingResult(true)
@@ -361,13 +386,8 @@ function ResultsContent() {
         skippedAnswers: analysis.summary.skippedAnswers,
         totalQuestions: analysis.summary.totalQuestions,
         timeSpentSec: Math.max(0, Math.round(result.timeSpent || 0)),
-        sectionSummaries: analysis.sectionSummaries.map((section) => ({
-          title: section.sectionTitle,
-          correctAnswers: section.correctAnswers,
-          totalQuestions: section.totalQuestions,
-          accuracy: section.accuracy,
-        })),
-        recommendations: [],
+        sectionSummaries: reportSections,
+        recommendations: [analysis.summary.incorrectAnswers ? 'Review the incorrect answers below and retry those questions.' : analysis.summary.skippedAnswers ? 'Practise the unanswered questions under timed conditions.' : 'Keep practising with another timed test.'],
       })
 
       const url = new URL(response.path, window.location.origin).toString()
@@ -387,7 +407,7 @@ function ResultsContent() {
           message: 'Anyone with the link can open this result page.',
         })
       } else {
-        throw new Error('Sharing is not supported by this browser.')
+        window.prompt('Copy result link', url)
       }
     } catch (shareError) {
       if (shareError instanceof DOMException && shareError.name === 'AbortError') return
@@ -464,7 +484,9 @@ function ResultsContent() {
             <button
               type="button"
               className="il-outline"
-              onClick={() => downloadTestResult(reviewedResult ?? result)}
+              onClick={() => downloadResultImage(test.title, result.date, effectiveBandScore, result.timeSpent || 0,
+                analysis.summary.correctAnswers, analysis.summary.totalQuestions, analysis.summary.incorrectAnswers,
+                analysis.summary.skippedAnswers, reportSections)}
             >
               <Download size={16} />
               <UiText text="Download result" />
@@ -521,13 +543,13 @@ function ResultsContent() {
                   r="75"
                   pathLength="100"
                   strokeDasharray="100"
-                  strokeDashoffset={100 - (effectiveBandScore / 9) * 100}
+                  strokeDashoffset={100 - (displayBand / 9) * 100}
                   transform="rotate(-90 90 90)"
                 />
               </svg>
 
               <div>
-                <strong>{effectiveBandScore.toFixed(1)}</strong>
+                <strong>{displayBand.toFixed(1)}</strong>
                 <small>{uiCopy('IELTS band')}</small>
               </div>
             </div>

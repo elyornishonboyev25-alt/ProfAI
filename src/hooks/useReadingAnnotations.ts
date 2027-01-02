@@ -1,4 +1,4 @@
-import { useLayoutEffect, type RefObject } from 'react'
+import { useRef, useLayoutEffect, type RefObject } from 'react'
 import { accountStorageFor } from '@/utils/accountStorage'
 import { resolveTextQuote } from '@/utils/textRanges'
 
@@ -6,6 +6,7 @@ type Mark = { start: number; end: number; text: string; type: 'highlight' | 'not
 
 /** Store text coordinates, never HTML, so restored notes cannot inject markup. */
 export function useReadingAnnotations(shell: RefObject<HTMLDivElement>, key: string, owner: string, active: boolean) {
+  const persist = useRef<() => void>(() => {})
   useLayoutEffect(() => {
     if (!active || !shell.current) return
     const storage = accountStorageFor(owner)
@@ -114,9 +115,11 @@ export function useReadingAnnotations(shell: RefObject<HTMLDivElement>, key: str
       save()
       if (scrollTimer !== undefined) { window.clearTimeout(scrollTimer); saveScroll(); scrollTimer = undefined }
     }
+    persist.current = flush
     window.addEventListener('pagehide', flush)
     window.addEventListener('beforeunload', flush)
     return () => {
+      persist.current = () => {}
       // Consume pending edits before switching to another section.
       if (observer.takeRecords().length || saveTimer !== undefined) save()
       window.clearTimeout(saveTimer)
@@ -127,4 +130,5 @@ export function useReadingAnnotations(shell: RefObject<HTMLDivElement>, key: str
       window.removeEventListener('beforeunload', flush)
     }
   }, [shell, key, owner, active])
+  return () => persist.current()
 }

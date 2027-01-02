@@ -15,6 +15,19 @@ export function parseSectionParagraphs(section: Section): ParsedParagraph[] {
     }))
   }
 
+  // Imported papers store a flattened search field. Keep paragraphs from
+  // the actual passage, including the source's separate A–H labels.
+  if (section.sourcePassageHtml && /<p\b/i.test(section.sourcePassageHtml)) {
+    const paragraphs = section.sourcePassageHtml.split(/<\/p>/i).flatMap((raw, i) => {
+      const label = raw.match(/<p[^>]*>\s*<(?:b|strong)>([A-Z])<\/(?:b|strong)>/i)?.[1]
+      const text = raw.replace(/<p[^>]*>\s*<(?:b|strong)>[A-Z]<\/(?:b|strong)>/i, '')
+        .replace(/<br\s*\/?>/gi, '\n').replace(/<[^>]*>/g, '').replace(/&nbsp;/g, ' ')
+        .replace(/&#39;|&apos;/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, '&').trim()
+      return text ? [{ label: label || `TEXT-${i + 1}`, content: text }] : []
+    })
+    if (paragraphs.length) return paragraphs
+  }
+
   const content = section.content?.trim() ?? ''
   if (!content) return []
 

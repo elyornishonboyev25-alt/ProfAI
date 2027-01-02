@@ -169,11 +169,22 @@ export default function SharedResult() {
             {result.sectionSummaries.length > 0 ? (
               <div className="mt-6 space-y-3">
                 {result.sectionSummaries.map((section) => (
-                  <div key={section.title} className="rounded-2xl border border-ivy-100/80 bg-white/62 p-4">
+                  <div key={section.title + section.answers?.[0]?.number} className="rounded-2xl border border-ivy-100/80 bg-white/62 p-4">
                     <div className="flex items-center justify-between gap-3 text-sm">
                       <span className="font-black text-slate-800">{section.title}</span>
                       <span className="font-black text-ivy-600">{section.correctAnswers}/{section.totalQuestions} · {section.accuracy}%</span>
                     </div>
+                    {section.answers?.length ? <div className="mt-4 overflow-auto">
+                      <table className="w-full text-left text-sm">
+                        <thead><tr>{['#', 'Answer', 'Correct answer', 'Status'].map(label => <th key={label} className="p-2">{label}</th>)}</tr></thead>
+                        <tbody>{section.answers.map(answer => <tr className="border-t border-slate-200" key={answer.number}>
+                          <th className="p-2">{answer.number}</th>
+                          <td className="p-2 break-words">{answer.given || '—'}</td>
+                          <td className="p-2 break-words">{answer.key}</td>
+                          <td className={answer.status === 'correct' ? 'text-green-700' : answer.status === 'incorrect' ? 'text-red-700' : 'text-slate-600'}>{answer.status}</td>
+                        </tr>)}</tbody>
+                      </table>
+                    </div> : null}
                     <div className="mt-3 h-2 overflow-hidden rounded-full bg-ivy-100">
                       <div className="h-full rounded-full bg-gradient-to-r from-ivy-600 via-blue-500 to-orange-400" style={{ width: `${section.accuracy}%` }} />
                     </div>
@@ -195,8 +206,9 @@ export default function SharedResult() {
               ))}
             </div>
             <Link to="/login" className="mt-6 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-ivy-600 to-blue-600 px-5 text-sm font-black text-white shadow-[0_14px_30px_rgb(var(--ivy-primary-600-rgb)/0.26)] transition hover:-translate-y-0.5">
-              <UiText text={"Start your own journey"} /> <ArrowRight className="h-4 w-4" />
+              <UiText text={"Sign in"} /> <ArrowRight className="h-4 w-4" />
             </Link>
+            <Link to="/register" className="mt-3 block rounded-xl border border-blue-200 p-3 text-center font-bold text-blue-700"><UiText text={"Create account"} /></Link>
           </aside>
         </section>
       </div>

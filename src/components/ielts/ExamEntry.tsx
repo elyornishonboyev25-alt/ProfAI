@@ -65,7 +65,12 @@ export default function ExamEntry({ skill, title, minutes, busy, error, onExit, 
               {c('Simulation Mode')}
             </h2>
             <p>{timing}</p>
-            <button type="button" disabled={busy} onClick={() => onSelect('simulation')}>
+            <button type="button" disabled={busy} onClick={() => {
+              if (!document.fullscreenElement && document.fullscreenEnabled) {
+                void document.documentElement.requestFullscreen?.().catch(() => undefined)
+              }
+              onSelect('simulation')
+            }}>
               {parts ? c('Launch Final Simulation') : c('Start Simulation')}
             </button>
           </article>

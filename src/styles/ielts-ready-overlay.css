@@ -177,3 +177,42 @@
 .reading-shell .exam-entry h1 {
   font-size: clamp(22px, 3vw, 26px);
 }
+
+.exam-entry.ielts-start-screen {
+  min-height:100dvh; color:#10213e; font-family:inherit;
+  background:radial-gradient(ellipse at top right,#e0ecff,transparent 56%),linear-gradient(#f4f8ff,#fff);
+}
+.exam-entry.ielts-start-screen > header {
+  background:#ffffffdc; color:#14294c; border-bottom:1px solid #deE7f8;
+  padding:16px clamp(16px,4vw,64px);
+}
+.exam-entry.ielts-start-screen > header button {color:#1645c9; font-weight:650}
+.exam-entry.ielts-start-screen h1 {font-weight:800;line-height:1.18; letter-spacing:-.035em; font-family:inherit; font-size:clamp(26px,3vw,38px)}
+.exam-entry .exam-options {gap:20px; margin-top:28px}
+.exam-entry .exam-options article {
+  border-radius:20px; border-color:#d2def5; padding:clamp(20px,2.2vw,30px);
+  box-shadow:0 10px 28px #1e43840c; transition:border-color .18s;
+}
+.exam-entry .exam-options article:is(:hover,:focus-within) {border-color:#5486ff}
+.exam-entry .exam-options h2 {font:inherit; font-size:20px; font-weight:750; letter-spacing:-.025em}
+.exam-entry .exam-options h2 svg {width:42px;height:42px;padding:10px;border-radius:13px;background:#eef4ff;color:#1248ef}
+.exam-entry .exam-options p {margin:16px 0 26px}
+.exam-entry .exam-options article button {border-radius:12px; min-height:48px; background:#073bfc; color:white; border:1px solid #073bfc}
+.exam-entry .exam-options article:first-child button {background:#eef4ff;color:#133ed1;border-color:#cbdcfc}
+.exam-entry .exam-options button:hover {filter:brightness(.94)}
+.ielts-ready[role=dialog] {display:grid;place-items:center;background:#000c;padding:12px}
+.ielts-ready .ielts-ready__content {
+  width:min(780px,92vw); max-height:94dvh; overflow:auto; text-align:center; padding:clamp(20px,4vw,46px);
+  border:0;border-radius:16px;box-shadow:0 18px 60px #0003;color:#161616;
+}
+.ready-brand {color:#e51939;font:900 44px/1 Arial;letter-spacing:-2px}
+.ielts-ready .ielts-ready__identity {display:block;background:none;color:inherit;margin:22px 0 14px;padding:0}
+.ielts-ready__identity span,.ielts-ready .ielts-ready__icon {display:none}
+.ielts-ready .ielts-ready__identity p {font:bold 28px/1.2 Arial}
+.ready-chips {display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:20px}
+.ready-chips span {border-radius:24px;border:1px solid #cfcfcf;padding:6px 16px;font:bold 15px Arial}
+.ielts-ready .ielts-ready__instructions {text-align:left;max-width:640px;margin:auto;font-size:15px;color:#333}
+.ielts-ready__instructions p {display:list-item;margin-left:20px;list-style:disc}
+.ielts-ready .ielts-ready__prompt {border:0;margin:12px 0;padding:0}
+.ielts-ready .ielts-ready__start,.ielts-ready .ielts-ready__back {border:1px solid #888;border-radius:8px;padding:12px 26px;color:#222;text-decoration:none;font-weight:700}
+.ielts-ready .ielts-ready__start {background:#151515;color:white;border-color:#151515}

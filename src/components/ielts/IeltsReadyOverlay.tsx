@@ -1,3 +1,4 @@
+import { BrandLogo } from '../brand/BrandLogo'
 import { useId, useLayoutEffect, useRef, useState } from 'react'
 import { BookOpenText, Headphones, LoaderCircle, Mic, PenLine, Play } from 'lucide-react'
 import { useCopy } from '@/i18n/interface'
@@ -97,8 +98,9 @@ export default function IeltsReadyOverlay({ module, title, practice = false, tim
   }
   return <div ref={root} className="ielts-ready" role="dialog" aria-modal="true" aria-label={`${listening ? text.play : text.start} ${module}`} aria-describedby={description} data-ielts-ready={module}>
     <div className="ielts-ready__content">
-      <div className="ielts-ready__identity"><span>{module}</span><p>{title}</p></div>
-      <Icon className="ielts-ready__icon" strokeWidth={1.7} aria-hidden="true" />
+      <BrandLogo height={46} /><div className="ielts-ready__identity"><span>{module}</span><p>{title}</p></div>
+      <div className="ready-chips"><span>{module}</span><span>{practice ? 'Practice' : 'Simulation'}</span></div>
+      <Icon className="ielts-ready__icon"  strokeWidth={1.7} aria-hidden="true" />
       <div id={description} className="ielts-ready__instructions"><p>{text[module][0]}</p><p>{timed === false && (module === 'Reading' || module === 'Writing') ? text.untimed : text[module][practice ? 1 : 2]}</p></div>
       <p className="ielts-ready__prompt">{listening ? text.continuePlay : text.continueStart}</p>
       <button ref={action} type="button" className="ielts-ready__start" onClick={() => void begin()} disabled={busy || pending} aria-busy={busy || pending}>

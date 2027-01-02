@@ -50,7 +50,7 @@ export default function SplitScreen({
       return
     }
     leftPaneRef.current.style.width = `calc(${percent}% - 6px)`
-    rightPaneRef.current.style.width = `calc(${100 - percent}% - 6px)`
+    rightPaneRef.current.style.width = ''
   }
 
   useEffect(() => {
@@ -60,13 +60,10 @@ export default function SplitScreen({
   useEffect(() => {
     if (!isDragging) return undefined
 
+    const rect = containerRef.current?.getBoundingClientRect()
     let frame: number | undefined
     const handlePointerMove = (event: PointerEvent) => {
-      const container = containerRef.current
-      if (!container) return
-
-      const rect = container.getBoundingClientRect()
-      if (rect.width <= 0) return
+      if (!rect || rect.width <= 0) return
       const nextPercent = ((event.clientX - rect.left) / rect.width) * 100
       livePercentRef.current = clamp(nextPercent, MIN_LEFT_PERCENT, MAX_LEFT_PERCENT)
       if (frame === undefined) frame = window.requestAnimationFrame(() => {
@@ -121,7 +118,9 @@ export default function SplitScreen({
           aria-valuenow={Math.round(leftPercent)}
           aria-label={uiCopy("Resize split view")}
           onPointerDown={(event) => {
+            if (event.button !== 0) return
             event.preventDefault()
+            event.currentTarget.setPointerCapture?.(event.pointerId)
             livePercentRef.current = leftPercent
             setIsDragging(true)
           }}

@@ -9,6 +9,12 @@ import { asyncHandler } from '../utils/asyncHandler.js'
 const router = Router()
 
 const sectionSummarySchema = z.object({
+  answers: z.array(z.object({
+    number: z.string().max(40),
+    given: z.string().max(1000),
+    key: z.string().max(1000),
+    status: z.enum(['correct', 'incorrect', 'skipped']),
+  }).strict()).max(100).optional(),
   title: z.string().trim().min(1).max(100),
   correctAnswers: z.number().int().min(0).max(100),
   totalQuestions: z.number().int().min(1).max(100),

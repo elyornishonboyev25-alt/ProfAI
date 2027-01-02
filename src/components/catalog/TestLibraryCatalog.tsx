@@ -40,7 +40,7 @@ function normalizeSearch(value: string) {
 
 type Props = ComponentProps<typeof CompactIeltsCatalog>
 const icons = { listening: AudioLines, reading: BookOpenText, writing: PenLine, speaking: Mic2 }
-type Status = 'all' | 'new' | 'completed' | 'cambridge' | 'free' | 'active'
+type Status = 'all' | 'new' | 'completed' |  'free' | 'active'
 const bookmarkKey = 'ielts-library-bookmarks-v1'
 
 function readBookmarks(owner: string): string[] {
@@ -65,6 +65,7 @@ function PremiumCatalog({ search, resetSearch, ...props }: Props & { search: str
   const savedAttempts = useMemo(() => getIeltsInProcessAttempts(owner), [owner, revision])
   const [sort, setSort] = useState('newest')
   const [status, setStatus] = useState<Status>('all')
+  const [origin, setOrigin] = useState<'all' | 'cambridge' | 'real'>('all')
   const [cambridgeBook, setCambridgeBook] = useState(0)
   const [savedOnly, setSavedOnly] = useState(false)
   const Icon = icons[section]
@@ -87,7 +88,7 @@ function PremiumCatalog({ search, resetSearch, ...props }: Props & { search: str
     completed: uiCopy('Completed'),
     active: uiCopy('In Progress'),
     free: uiCopy('Free'),
-    cambridge: 'Cambridge',
+
   }
   const title = (row: CompactIeltsTestRow) =>
     row.cambridge && props.activeFilter === 'full'
@@ -117,7 +118,7 @@ function PremiumCatalog({ search, resetSearch, ...props }: Props & { search: str
         !row.assessmentPending &&
         !row.progressLabel
       )
-    if (filter === 'cambridge') return Boolean(row.cambridge)
+
     if (filter === 'completed') return Boolean(row.completed || row.practiceResults?.length)
     if (filter === 'active') return Boolean(resumeFor(row))
     if (filter === 'free') return row.available && isFreeStudyResource(`test:${section}:${row.id}`)
@@ -135,7 +136,8 @@ function PremiumCatalog({ search, resetSearch, ...props }: Props & { search: str
     .filter(
       (row) =>
         matchesStatus(row, status) &&
-        (status !== 'cambridge' || !cambridgeBook || row.cambridge?.book === cambridgeBook),
+        (origin === 'all' || (origin === 'cambridge') === Boolean(row.cambridge || /^Cambridge IELTS/.test(row.subtitle))) &&
+        (!cambridgeBook || row.cambridge?.book === cambridgeBook),
     )
     .sort((a, b) =>
       sort === 'newest'
@@ -174,6 +176,7 @@ function PremiumCatalog({ search, resetSearch, ...props }: Props & { search: str
 
   const reset = () => {
     setStatus('all')
+    setOrigin('all')
     setCambridgeBook(0)
     setSavedOnly(false)
     setSort('newest')
@@ -192,6 +195,12 @@ function PremiumCatalog({ search, resetSearch, ...props }: Props & { search: str
               {labels[id]}
             </button>
           ))}
+        </div>
+        <div className="il-status il-origin">
+          {(['all', 'cambridge', 'real'] as const).map(key =>
+            <button key={key} aria-pressed={origin === key} onClick={() => { setOrigin(key); setCambridgeBook(0) }}>
+              {key === 'all' ? text('All sources', 'Barcha manbalar', 'Все источники') : key === 'cambridge' ? 'Cambridge' : 'Real exam'}
+            </button>)}
         </div>
         {headerExtra}
         <CatalogFilterMenu
@@ -249,10 +258,10 @@ function PremiumCatalog({ search, resetSearch, ...props }: Props & { search: str
           {labels[status]} ×
         </button>
       )}
-      {status === 'cambridge' && (
+      {origin === 'cambridge' && (
         <CambridgeBookFilter rows={matchingRows} selectedBook={cambridgeBook} onSelect={setCambridgeBook} />
       )}
-      <LibraryPages
+      <LibraryPages size={15}
         items={visible}
         key={JSON.stringify([
           owner,
@@ -318,7 +327,7 @@ function PremiumCatalog({ search, resetSearch, ...props }: Props & { search: str
                             title={blocked ? uiCopy('Resume') : item.label || label}
                             onClick={() => launch(practiceRow, item.part)}>
                             <span>{label}</span>
-                            {item.label && <span>{item.label}</span>}
+                            {(item.label || section === 'reading') && <span>{item.label?.trim() || 'N/A'}</span>}
                             {blocked ? uiCopy('Resume') : <ArrowUpRight size={15} aria-hidden />}
                           </button>
                         )

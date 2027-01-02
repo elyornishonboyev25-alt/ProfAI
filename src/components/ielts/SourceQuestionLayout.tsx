@@ -1,8 +1,6 @@
-import { useCopy } from '@/i18n/interface'
 import { emphasizeAnswerLimits } from '@/utils/examInstructions'
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
-import { BookmarkIcon } from '@heroicons/react/24/outline'
 import DOMPurify from 'dompurify'
 import type { Question } from '@/types/ieltsTypes'
 import { formatCorrectAnswer } from '@/utils/readingReview'
@@ -12,6 +10,7 @@ import CambridgeSourcePanel from './CambridgeSourcePanel'
 import '@/styles/ielts-source-paper.css'
 
 type Props = {
+  renderReview?: (question: Question) => React.ReactNode
   html: string
   questions: Question[]
   answers: Record<string, unknown>
@@ -29,6 +28,71 @@ export function sanitizeSourcePaper(html: string) {
     FORBID_TAGS: ['script', 'iframe', 'object', 'embed', 'form', 'button', 'audio', 'video', 'link', 'style'],
     FORBID_ATTR: ['autofocus', 'form', 'formaction', 'srcset', 'style'],
   })
+}
+
+// Convert contiguous source prompts with identical choice sets without
+// rewriting prompts, saved answer IDs or the surrounding instructions.
+function buildChoiceTables(fragment: DocumentFragment) {
+  const choices = (row: Element) => {
+    const select = row.querySelector<HTMLSelectElement>('select[data-source-question]')
+    if (!select || select.hasAttribute('data-source-answer-index')) return []
+    return Array.from(select.options, option => option.value).filter(Boolean)
+  }
+  for (const first of fragment.querySelectorAll<HTMLElement>('.help-select-row,.tfng-row')) {
+    if (!fragment.contains(first)) continue
+    const labels = choices(first)
+    if (!labels.length || !labels.every(value => /^(?:[a-z]|[ivx]+|true|false|not given|yes|no)$/i.test(value))) continue
+    if (labels.some(label => /^(YES|TRUE|NOT GIVEN)$/i.test(label))) {
+      const select = first.querySelector<HTMLSelectElement>('select[data-source-question]')!
+      const options = document.createElement('div')
+      options.className = 'truth-options'
+      for (const value of labels) {
+        const label = document.createElement('label')
+        const input = document.createElement('input')
+        input.type = 'radio'
+        input.name = 'truth-' + select.dataset.sourceQuestion
+        input.value = value
+        input.dataset.sourceQuestion = select.dataset.sourceQuestion
+        label.append(input, value)
+        options.append(label)
+      }
+      select.replaceWith(options)
+      continue
+    }
+    const table = document.createElement('table')
+    table.className = 'choice-matrix'
+    const head = table.createTHead().insertRow()
+    for (const value of ['', ...labels]) {
+      const th = document.createElement('th')
+      th.scope = 'col'
+      th.textContent = value
+      head.append(th)
+    }
+    const body = table.createTBody()
+    first.before(table)
+    let prompt: Element | null = first
+    while (prompt?.matches('.help-select-row,.tfng-row') && choices(prompt).join('|') === labels.join('|')) {
+      const next: Element | null = prompt.nextElementSibling
+      const select = prompt.querySelector<HTMLSelectElement>('select[data-source-question]')!
+      const id = select.dataset.sourceQuestion!
+      const row = body.insertRow()
+      const cell = row.insertCell()
+      select.remove()
+      cell.append(...prompt.childNodes)
+      prompt.remove()
+      for (const value of labels) {
+        const label = document.createElement('label')
+        const input = document.createElement('input')
+        input.type = 'radio'
+        input.name = 'choice-' + id
+        input.value = value
+        input.dataset.sourceQuestion = id
+        label.append(input)
+        row.insertCell().append(label)
+      }
+      prompt = next
+    }
+  }
 }
 
 /** Preserve the source copy and tables while giving controls the shared exam presentation. */
@@ -73,6 +137,7 @@ function prepareSourcePaper(html: string, questions: Question[]) {
       } else control.remove()
     }
   }
+  buildChoiceTables(fragment)
   const seen = new Set<string>()
   for (const control of fragment.querySelectorAll<HTMLInputElement | HTMLSelectElement>('[data-source-question]')) {
     control.classList.add('source-answer-control')
@@ -84,11 +149,12 @@ function prepareSourcePaper(html: string, questions: Question[]) {
     if (seen.has(id)) continue
     seen.add(id)
     control.id = `question-card-${id}`
-    const flag = document.createElement('span')
-    flag.dataset.sourceFlag = id
-    flag.className = 'source-flag-mount'
-    if (row?.matches('.mc-question,.tfng-row,.help-select-row')) row.prepend(flag)
-    else control.after(flag)
+    const host = document.createElement('span')
+    host.dataset.reviewMount = id
+    host.dataset.annotationIgnore = 'true'
+    const parent = row?.matches('tr') ? row.querySelector('td') : row
+    if (parent) parent.append(host)
+    else control.after(host)
   }
   for (const table of fragment.querySelectorAll('table')) {
     const scroll = document.createElement('div')
@@ -102,18 +168,17 @@ function prepareSourcePaper(html: string, questions: Question[]) {
 }
 
 /** Keeps source tables, wording and original images while using ProfAI's answer state. */
-export default function SourceQuestionLayout({ html, questions, answers, onAnswer, onQuestionFocus, flaggedQuestionIds, onFlagQuestion, review = false, showCorrectAnswers = false, reviewQuestions }: Props) {
-  const { c: uiCopy } = useCopy()
+export default function SourceQuestionLayout({ renderReview, html, questions, answers, onAnswer, onQuestionFocus, flaggedQuestionIds, review = false, showCorrectAnswers = false, reviewQuestions }: Props) {
   const root = useRef<HTMLDivElement>(null)
   const layout = useMemo(() => prepareSourcePaper(html, questions), [html, questions])
   const safeHtml = layout.html
   const sourceMarkup = useMemo(() => ({ __html: safeHtml }), [safeHtml])
   const byId = useMemo(() => new Map(questions.map(q => [q.id, q])), [questions])
-  const [targets, setTargets] = useState<{ flags: HTMLElement[]; maps: HTMLElement[]; readingDiagrams: HTMLElement[]; cambridgePanels: HTMLElement[] }>({ flags: [], maps: [], readingDiagrams: [], cambridgePanels: [] })
+  const [targets, setTargets] = useState<{ reviews: HTMLElement[]; maps: HTMLElement[]; readingDiagrams: HTMLElement[]; cambridgePanels: HTMLElement[] }>({ reviews: [], maps: [], readingDiagrams: [], cambridgePanels: [] })
 
   useLayoutEffect(() => {
     setTargets({
-      flags: [...root.current!.querySelectorAll<HTMLElement>('[data-source-flag]')],
+      reviews: [...root.current!.querySelectorAll<HTMLElement>('[data-review-mount]')],
       maps: [...root.current!.querySelectorAll<HTMLElement>('[data-source-map-host]')],
       readingDiagrams: [...root.current!.querySelectorAll<HTMLElement>('[data-source-reading-diagram]')],
       cambridgePanels: [...root.current!.querySelectorAll<HTMLElement>('[data-cambridge-panel]')],
@@ -128,18 +193,19 @@ export default function SourceQuestionLayout({ html, questions, answers, onAnswe
       const question = byId.get(id)
       if (!question) continue
       const answer = answers[id]
-      control.disabled = review
+      if (control.disabled !== review) control.disabled = review
       const answerIndex = Number(control.dataset.sourceAnswerIndex ?? 0)
       const number = question.answerParts ? question.number : question.number + answerIndex
-      control.setAttribute('aria-label', `Question ${number}${question.answerParts ? ` (${answerIndex + 1}/${question.answerParts})` : ''}: ${question.text}`)
+      if (!control.hasAttribute('aria-label')) control.setAttribute('aria-label', `Question ${number}${question.answerParts ? ` (${answerIndex + 1}/${question.answerParts})` : ''}: ${question.text}${control.type === "radio" ? " · " + control.value : ""}`)
       if (control instanceof HTMLInputElement && (control.type === 'radio' || control.type === 'checkbox')) {
-        control.checked = Array.isArray(answer) ? answer.includes(control.value) : answer === control.value
+        const checked = Array.isArray(answer) ? answer.includes(control.value) : answer === control.value
+        if (control.checked !== checked) control.checked = checked
         const correct = Array.isArray(question.correctAnswer) ? question.correctAnswer : question.correctAnswer.split(' / ')
         const label = control.closest('label')
         if (label) {
           const state = review && showCorrectAnswers ? correct.includes(control.value) ? 'correct' : control.checked ? 'incorrect' : '' : control.checked ? 'selected' : ''
-          if (state) label.dataset.sourceOptionState = state
-          else delete label.dataset.sourceOptionState
+          if (state && label.dataset.sourceOptionState !== state) label.dataset.sourceOptionState = state
+          else if (!state) delete label.dataset.sourceOptionState
         }
       } else {
         const slot = control.dataset.sourceAnswerIndex
@@ -175,6 +241,8 @@ export default function SourceQuestionLayout({ html, questions, answers, onAnswe
       if (!(control instanceof HTMLInputElement || control instanceof window.HTMLSelectElement)) return
       const id = control.dataset.sourceQuestion
       if (!id || !byId.has(id)) return
+      if (event.type === 'change' && control instanceof HTMLInputElement && control.type !== 'radio' && control.type !== 'checkbox') return
+      if (event.type === 'input' && (control.type === 'radio' || control.type === 'checkbox' || control instanceof window.HTMLSelectElement)) return
       const slot = control.dataset.sourceAnswerIndex
       if (slot !== undefined) {
         const values: string[] = []
@@ -208,17 +276,13 @@ export default function SourceQuestionLayout({ html, questions, answers, onAnswe
     }
   }, [safeHtml, byId, onAnswer, onQuestionFocus, review])
 
-  const flag = (question: Question) => !review && onFlagQuestion ? <button type="button" className="source-question-flag"
-    aria-label={uiCopy("Flag question {{value1}}", { value1: String(question.number) })} aria-pressed={flaggedQuestionIds?.has(question.id) ?? false}
-    onClick={event => { event.stopPropagation(); onFlagQuestion(question.id) }}>
-    <BookmarkIcon className="h-4 w-4" />
-  </button> : null
+  const flag = () => null
 
   return <>
     <div ref={root} className="ielts-source-paper" data-review={review} data-show-correct={showCorrectAnswers} dangerouslySetInnerHTML={sourceMarkup} />
-    {targets.flags.map(target => {
-      const question = byId.get(target.dataset.sourceFlag!)
-      return question ? createPortal(flag(question), target, question.id) : null
+    {review && showCorrectAnswers && renderReview && targets.reviews.map(host => {
+      const question = byId.get(host.dataset.reviewMount!)
+      return question ? createPortal(renderReview(question), host, question.id) : null
     })}
     {targets.maps.map(target => {
       const descriptor = layout.maps.find(item => item.key === target.dataset.sourceMapHost)

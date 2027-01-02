@@ -21,7 +21,7 @@ const click = async (label: string) => {
   await act(async () => button.click())
 }
 async function part3() {
-  const tab = [...container.querySelectorAll('span')].find(el => el.textContent === 'Part 3')!
+  const tab = [...container.querySelectorAll('.reading-reference-part-label strong')].find(el => el.textContent === 'Part 3')!
   await act(async () => tab.click())
 }
 async function selectText() {
@@ -116,7 +116,7 @@ export async function run() {
         await act(async () => root.unmount())
       }
     }
-    console.log('PASS: all 30 Listening tests hide Ask AI, pause and seek in Simulation, including launches after saved Practice; Practice retains AI, pause and +/-5s; external seeking and speed changes are blocked only in Simulation')
+    console.log('PASS: all 30 Listening tests hide Ask AI, pause and seek in Simulation, including launches after saved Practice; Practice retains AI, pause and +/-10s; external seeking and speed changes are blocked only in Simulation')
 
     localStorage.clear()
     const root = createTestRoot()

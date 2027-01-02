@@ -11,11 +11,12 @@ async function main() {
   const directory = await mkdtemp(join(tmpdir(), 'profai-premium-ui-'))
   const dom = new JSDOM('<div id="root"></div>', { url: 'http://localhost:5173', pretendToBeVisual: true })
   try {
-    for (const key of ['window', 'document', 'HTMLElement', 'Element', 'Node', 'Event', 'SVGElement', 'getComputedStyle']) {
+    for (const key of ['window', 'document', 'location', 'sessionStorage', 'HTMLElement', 'Element', 'Node', 'Event', 'SVGElement', 'getComputedStyle']) {
       globalThis[key] = dom.window[key]
     }
     Object.defineProperty(globalThis, 'navigator', { value: dom.window.navigator, configurable: true })
     globalThis.localStorage = dom.window.localStorage
+    dom.window.HTMLElement.prototype.scrollIntoView = () => {}
     globalThis.IS_REACT_ACT_ENVIRONMENT = true
     globalThis.requestAnimationFrame = dom.window.requestAnimationFrame.bind(dom.window)
     globalThis.cancelAnimationFrame = dom.window.cancelAnimationFrame.bind(dom.window)
@@ -24,7 +25,7 @@ async function main() {
     const outfile = join(directory, 'suite.cjs')
     await build({
       entryPoints: ['scripts/tests/premium-ui.tsx'], bundle: true, platform: 'node', format: 'cjs',
-      outfile, tsconfig: 'tsconfig.json', define: { 'import.meta.env': '{}' }, external: ['node:assert/strict'],
+      loader: { '.css': 'empty', '.webp': 'dataurl' }, outfile, tsconfig: 'tsconfig.json', define: { 'import.meta.env': '{}' }, external: ['node:assert/strict'],
     })
     await createRequire(import.meta.url)(outfile).run()
   } finally {

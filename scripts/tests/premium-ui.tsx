@@ -1,23 +1,17 @@
 import React, { act } from 'react'
 import { createRoot } from 'react-dom/client'
-import { MemoryRouter } from 'react-router-dom'
+import { MemoryRouter, useLocation } from 'react-router-dom'
 import assert from 'node:assert/strict'
 import Premium from '../../src/pages/Premium'
-import { Sidebar } from '../../src/components/layout/Sidebar'
 import { useAuthStore } from '../../src/store/authStore'
-import { useCommunityTrial, useFeatureTrial } from '../../src/hooks/useFeatureTrial'
-import { isPremiumUser as clientPremium } from '../../src/utils/premiumAccess'
-import { isPremiumUser as serverPremium } from '../../backend/src/utils/premium'
+import { useBillingStore } from '../../src/features/billing/store'
+import { isPremiumUser } from '../../src/utils/premiumAccess'
 import type { AuthUser } from '../../src/types/platform'
 import i18n from '../../src/i18n'
 
-function TrialStatus() {
-  const practice = useFeatureTrial('writing')
-  const community = useCommunityTrial()
-  return <output data-testid="trial-status">{JSON.stringify({
-    practiceUnlimited: practice.remaining === Infinity && !practice.locked,
-    communityUnlimited: community.secondsRemaining === Infinity && !community.locked,
-  })}</output>
+function Query() {
+  const { search } = useLocation()
+  return <output id="query">{search}</output>
 }
 
 export async function run() {
@@ -28,39 +22,67 @@ export async function run() {
     nickname: 'ordinary-learner', role: 'USER', premium: false,
     xp: 0, level: 1, currentStreak: 0, onboardingCompleted: true,
   }
-  localStorage.setItem('profai:free-trial:v1', JSON.stringify({ [base.id]: { writing: 999, communitySeconds: 999999 } }))
-  await act(async () => root.render(
-    <MemoryRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
-      <Premium /><Sidebar onToggle={() => {}} /><TrialStatus />
-    </MemoryRouter>,
-  ))
+  let paid = false
+  let pending = false
+  let checkoutCount = 0
+  const id = 'test-order'
+  const url = 'https://my.click.uz/services/pay?merchant_id=1&service_id=2&transaction_param=' + id + '&amount=480000'
+  const originalFetch = globalThis.fetch
+  globalThis.fetch = async (input, options) => {
+    const path = new URL(String(input), 'http://localhost').pathname
+    if (path.endsWith('/billing/plans')) return Response.json({ providers: [{ code: 'CLICK', enabled: true }] })
+    if (path.endsWith('/billing/quote')) return Response.json({ token: 'test-quote', amountUzs: 480000 })
+    if (path.endsWith('/billing/checkout')) {
+      assert.deepEqual(JSON.parse(String(options?.body)), {
+        product: 'MAX_12', currency: 'UZS', provider: 'CLICK', quote: 'test-quote',
+      })
+      checkoutCount++
+      pending = true
+      return Response.json({ id, url })
+    }
+    if (path.endsWith('/billing/account')) return Response.json({
+      access: { active: paid, kind: paid ? 'UNLIMITED' : 'FREE', tier: paid ? 'MAX' : 'FREE', expiresAt: null },
+      subscriptions: [],
+      orders: pending ? [{
+        id, method: 'CLICK', plan: 'MAX_12', currency: 'UZS', amountMinor: 48000000,
+        status: paid ? 'APPROVED' : 'PENDING', checkoutUrl: url, createdAt: new Date().toISOString(),
+      }] : [],
+    })
+    return Response.json({})
+  }
   try {
-    for (const user of [null, base, { ...base, premium: true }]) {
-      await act(async () => useAuthStore.setState({ user }))
-      assert.ok(container.querySelector('a[href*="t.me/"]'), 'Guests and free users can view purchase options')
-      assert.equal(container.querySelector('#premium-status-title'), null)
-      assert.equal(container.querySelector('.liquid-upgrade-link')?.textContent, 'Upgrade')
-      assert.equal(container.querySelector('output')?.textContent, '{"practiceUnlimited":false,"communityUnlimited":false}')
-    }
-    for (const identity of [
-      { nickname: 'erkinov' }, { nickname: ' ERKINOV ' }, { nickname: 'erkinov7' },
-      { nickname: 'firdavs' }, { email: 'erkiinov09@gmail.com' }, { role: 'ADMIN' as const },
-    ]) {
-      const user = { ...base, ...identity }
-      assert.equal(clientPremium(user), true)
-      assert.equal(serverPremium(user), true)
-      await act(async () => useAuthStore.setState({ user }))
-      assert.equal(container.querySelector('#premium-status-title')?.textContent, 'Unlimited is active')
-      assert.equal(container.querySelector('a[href*="t.me/"]'), null, 'Premium owners are never asked to purchase again')
-      assert.equal(container.querySelector('.liquid-upgrade-link')?.textContent, 'Unlimited')
-      assert.equal(container.querySelector('output')?.textContent, '{"practiceUnlimited":true,"communityUnlimited":true}')
-    }
+    await act(async () => root.render(
+      <MemoryRouter initialEntries={['/premium?plan=MAX_12']} future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
+        <Premium /><Query />
+      </MemoryRouter>,
+    ))
+    assert.equal(container.querySelectorAll('.pm-plans button').length, 3)
+    assert.equal(container.querySelectorAll('.pm-plans button')[2].getAttribute('aria-pressed'), 'true')
+    const plans = container.querySelectorAll<HTMLButtonElement>('.pm-plans button')
+    await act(async () => plans[0].click())
+    assert.equal(container.querySelector('#query')?.textContent, '?plan=MAX_1')
+    await act(async () => plans[2].click())
+    assert.equal(container.querySelector('#query')?.textContent, '?plan=MAX_12')
+    await act(async () => useAuthStore.getState().setSession({ user: base, accessToken: 'test', refreshToken: 'test' }))
+    assert.equal(isPremiumUser(useAuthStore.getState().user), false)
+    await act(async () => container.querySelector<HTMLButtonElement>('.pm-pay button')!.click())
+    assert.equal(checkoutCount, 1)
+    assert.equal(container.querySelector('.billing-click-open')?.getAttribute('href'), 'https://t.me/IvyGoo_bot?start=pay_' + id)
+    assert.ok(Array.from(container.querySelectorAll('a')).some(a => a.href === url))
+    assert.equal(container.querySelector('.pm-pay'), null)
+    paid = true
+    await act(async () => useBillingStore.getState().refresh())
+    assert.equal(isPremiumUser(useAuthStore.getState().user), true)
+    assert.equal(container.querySelector('.billing-click-open'), null)
+    assert.equal(container.querySelector('.pm-plans'), null)
+    assert.ok(container.querySelector('.pm-body a[href="/dashboard?view=plan"]'))
     await act(async () => i18n.changeLanguage('uz'))
-    assert.equal(container.querySelector('#premium-status-title')?.textContent, 'Cheksiz tarif faol')
+    assert.match(container.textContent!, /Umrbod Premium faol/)
     await act(async () => i18n.changeLanguage('ru'))
-    assert.equal(container.querySelector('#premium-status-title')?.textContent, 'Безлимитный тариф активен')
-    console.log('Premium UI passed: active plan, purchase visibility, sidebar, exhausted trial bypass, identity matching and translations.')
+    assert.match(container.textContent!, /бессрочный Premium активен/)
+    console.log('Premium guest, selected plan, Click checkout, Telegram invoice, activation and languages passed.')
   } finally {
     await act(async () => root.unmount())
+    globalThis.fetch = originalFetch
   }
 }

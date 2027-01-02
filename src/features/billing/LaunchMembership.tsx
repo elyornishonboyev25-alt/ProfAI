@@ -29,12 +29,10 @@ const pendingStatuses = ['PENDING', 'PROCESSING', 'SUBMITTED']
 export default function LaunchMembership() {
   const t = useBillingText(),
     navigate = useNavigate(),
-    [params] = useSearchParams(),
+    [params, setParams] = useSearchParams(),
     user = useAuthStore((s) => s.user)
   const { wallet, refresh, userId, error: walletError } = useBillingStore()
-  const [selected, setSelected] = useState<BillingProduct | undefined>(
-    () => BILLING_PRODUCTS.find((p) => p.code === params.get('plan')) ?? BILLING_PRODUCTS[1],
-  )
+  const selected = BILLING_PRODUCTS.find((p) => p.code === params.get('plan')) ?? BILLING_PRODUCTS[1]
   const [retry, setRetry] = useState(0)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
@@ -42,7 +40,9 @@ export default function LaunchMembership() {
   const [createdOrder, setCreatedOrder] = useState<{ userId: string; order: BillingOrder } | null>(null)
   const checkoutPanel = useRef<HTMLDivElement>(null)
   const choose = (product: BillingProduct) => {
-    setSelected(product)
+    const next = new URLSearchParams(params)
+    next.set('plan', product.code)
+    setParams(next, { replace: true })
     requestAnimationFrame(() =>
       checkoutPanel.current?.scrollIntoView({
         behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',

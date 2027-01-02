@@ -1,23 +1,39 @@
 import crypto from 'node:crypto'
-import { z } from 'zod'
+import type { PrismaClient } from '@prisma/client'
 
-export const telegramLogin = z.object({
-  id: z.number().int().positive().safe(), auth_date: z.number().int(),
-  first_name: z.string().max(128), last_name: z.string().max(128).optional(),
-  username: z.string().max(64).optional(), photo_url: z.string().optional(),
-  hash: z.string().regex(/^[a-f0-9]{64}$/)
-}).strict()
+type Codes = Pick<PrismaClient, 'authVerificationCode'>
+const purpose = 'TELEGRAM_SIGN_IN'
+const digest = (code: string) =>
+  crypto
+    .createHash('sha256')
+    .update(purpose + ':' + code)
+    .digest('hex')
 
-// Telegram Login Widget uses a different signature format from Mini App initData.
-export function validTelegramLogin(login: z.infer<typeof telegramLogin>, token: string, now = Date.now()) {
-  const { hash, ...fields } = login
-  const age = now / 1000 - fields.auth_date
-  if (!token || age < -30 || age > 300) return false
-  const check = Object.entries(fields)
-    .map(([key, value]) => key + '=' + value)
-    .sort()
-    .join('\n')
-  const key = crypto.createHash('sha256').update(token).digest()
-  const signature = crypto.createHmac('sha256', key).update(check).digest()
-  return crypto.timingSafeEqual(signature, Buffer.from(hash, 'hex'))
+// Only a private bot message can issue a code. The browser cannot supply the chat ID.
+export async function issueTelegramCode(db: Codes, chatId: string) {
+  const code = crypto.randomBytes(6).toString('hex').toUpperCase()
+  const codeHash = digest(code)
+  await db.authVerificationCode.deleteMany({
+    where: { purpose, OR: [{ email: chatId }, { expiresAt: { lte: new Date() } }] },
+  })
+  await db.authVerificationCode.create({
+    data: {
+      id: codeHash,
+      purpose,
+      email: chatId,
+      codeHash,
+      expiresAt: new Date(Date.now() + 300000),
+    },
+  })
+  return code
+}
+
+export async function consumeTelegramCode(db: Codes, code: string) {
+  const id = digest(code.trim().toUpperCase())
+  const record = await db.authVerificationCode.findUnique({ where: { id } })
+  if (!record || record.purpose !== purpose) return null
+  const claimed = await db.authVerificationCode.deleteMany({
+    where: { id, purpose, expiresAt: { gt: new Date() }, consumedAt: null },
+  })
+  return claimed.count === 1 ? record.email : null
 }

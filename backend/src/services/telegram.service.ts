@@ -1,3 +1,4 @@
+import { issueTelegramCode } from '../utils/telegramLogin.js'
 import crypto from 'node:crypto'
 import { env } from '../config/env.js'
 import { prisma } from '../lib/prisma.js'
@@ -107,6 +108,14 @@ async function handleCommand(message: TgMessage) {
   const lang = await chatLang(chatId, user)
   const t = tr(lang)
   const text = (message.text ?? '').trim()
+  if (user && String(user.id) === chatId && message.chat.type === 'private' && /^\/start(?:@\w+)?\s+login$/i.test(text)) {
+    const code = await issueTelegramCode(prisma, chatId)
+    const note = botText(lang,
+      'Kodni faqat ivygoo.com saytiga kiriting. U 5 daqiqa amal qiladi. Hech kimga bermang.',
+      'Введите код только на ivygoo.com в течение 5 минут. Никому не сообщайте его.',
+      'Enter this code only on ivygoo.com within 5 minutes. Never share it.')
+    return send(chatId, 'IvyGoo · <code>' + code + '</code>\n\n' + note)
+  }
   if (user && /^\/group(?:@\w+)?$/i.test(text)) return showGroup(chatId, user, lang)
   if (user && /^\/(?:spin|promo)(?:@\w+)?$/i.test(text)) return sendDiscountMenu(chatId, user, lang)
   if (user && !text.startsWith('/') && await handleGroupText(chatId, user, text, lang)) return

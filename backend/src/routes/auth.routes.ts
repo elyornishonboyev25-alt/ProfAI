@@ -1,4 +1,4 @@
-import { telegramLogin, validTelegramLogin } from '../utils/telegramLogin.js'
+import { consumeTelegramCode } from '../utils/telegramLogin.js'
 import { resolveLevelFromXp } from '../config/levelConfig.js'
 import crypto from 'node:crypto'
 import { Router } from 'express'
@@ -540,21 +540,20 @@ router.post(
   }),
 )
 
-router.post('/telegram/web', authRateLimit, validateBody(telegramLogin), asyncHandler(async (req, res) => {
-  const fields = telegramLogin.parse(req.body)
-  if (!validTelegramLogin(fields, env.TELEGRAM_BOT_TOKEN.trim())) {
-    return res.status(401).json({ message: 'Please sign in with Telegram again.' })
-  }
-  const chatId = String(fields.id)
+router.post('/telegram/code', authRateLimit, validateBody(z.object({
+  code: z.string().trim().regex(/^[0-9a-f]{12}$/i)
+})), asyncHandler(async (req, res) => {
+  const chatId = await consumeTelegramCode(prisma, req.body.code)
+  if (!chatId) return res.status(401).json({ message: 'Invalid or expired code. Open the bot for a new code.' })
   const include = { profile: { select: { onboardingCompletedAt: true } } }
   const link = await prisma.telegramLink.findUnique({ where: { chatId }, include: { user: { include } } })
   // Keep a stable identity even if the bot notification link is later removed.
   const email = 'tg-' + chatId + '@telegram.invalid'
   const user = link?.user ?? await prisma.user.upsert({
     where: { email }, update: {}, include,
-    create: { email, fullName: [fields.first_name, fields.last_name].filter(Boolean).join(' '),
+    create: { email, fullName: 'IvyGoo learner',
       passwordHash: await hashPassword(crypto.randomBytes(32).toString('hex')),
-      telegramLink: { create: { chatId, username: fields.username } } }
+      telegramLink: { create: { chatId } } }
   })
   const tokens = await issueAuthTokens({ userId: user.id, role: user.role, ipAddress: req.ip, userAgent: req.headers['user-agent'], ...requestDevice(req), method: 'TELEGRAM' })
   return res.json({ user: await sanitizeUser(user), ...tokens })

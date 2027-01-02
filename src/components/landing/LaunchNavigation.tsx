@@ -1,134 +1,181 @@
+import { useState } from 'react'
+import { Link, NavLink } from 'react-router-dom'
+import { ArrowUpRight, Menu, X, ArrowRight, LogOut } from 'lucide-react'
+import { useTranslation } from 'react-i18next'
 import { apiClient } from '@/lib/apiClient'
-import { useRef, useState } from 'react'
 import { useAuthStore } from '@/store/authStore'
-import { Link } from 'react-router-dom'
-import { ArrowRight, ArrowUpRight, Menu, X } from 'lucide-react'
 import { BrandLogo } from '@/components/brand/BrandLogo'
 import LanguageSelector from '@/components/layout/LanguageSelector'
 import { useBillingText } from '@/features/billing/copy'
-
 import { isPremiumUser } from '@/utils/premiumAccess'
-export function LaunchHeader() {
-  const paid = useAuthStore((s) => isPremiumUser(s.user))
-  const signedIn = useAuthStore((s) => Boolean(s.user))
+import { BILLING_PRODUCTS } from '@/features/billing/catalog'
+
+function useNavigation() {
   const t = useBillingText()
-  const toggle = useRef<HTMLButtonElement>(null)
+  return [
+    ['/features', t('Features', 'Imkoniyatlar', 'Возможности')],
+    ['/materials', t('Materials', 'Materiallar', 'Материалы')],
+    ['/pricing', t('Pricing', 'Tariflar', 'Цены')],
+    ['/reviews', t('Reviews', 'Fikrlar', 'Отзывы')],
+    ['/faq', 'FAQ'],
+  ]
+}
+
+export function LaunchHeader() {
   const [menu, setMenu] = useState(false)
+  const nav = useNavigation(),
+    t = useBillingText(),
+    user = useAuthStore((s) => s.user)
+  const paid = isPremiumUser(user)
+  const sale = Math.min(...BILLING_PRODUCTS.map((product) => product.discount))
   return (
-    <header
-      className="launch-header"
-      onKeyDown={(event) => {
-        if (menu && event.key === 'Escape') {
-          setMenu(false)
-          toggle.current?.focus()
-        }
-      }}
-    >
-      <Link to="/" aria-label="IvyGoo home">
-        <BrandLogo height={40} />
-      </Link>
-      <nav
-        id="launch-navigation"
-        className={menu ? 'launch-nav is-open' : 'launch-nav'}
-        aria-label="Main navigation"
+    <>
+      {!paid && sale > 0 && (
+        <Link to="/pricing#plans" className="studioOffer">
+          {t('Save', 'Chegirma', 'Скидка')} {sale}% ·{' '}
+          {t('All Premium plans', 'Barcha Premium tariflarida', 'Все тарифы Premium')}{' '}
+          <b>
+            {t('View plans', 'Tariflar', 'Тарифы')} <ArrowRight size={15} />
+          </b>
+        </Link>
+      )}
+      <header
+        className="studioNav"
+        onKeyDown={(e) => {
+          if (e.key === 'Escape') setMenu(false)
+        }}
       >
-        <Link to="/about#voices" onClick={() => setMenu(false)}>
-          {t('Reviews', 'Fikrlar', 'Отзывы')}
+        <Link to={paid ? '/about' : '/'} aria-label="IvyGoo">
+          <BrandLogo height={36} />
         </Link>
-        <Link to="/about#about" onClick={() => setMenu(false)}>
-          {t('About IvyGoo', 'IvyGoo haqida', 'Об IvyGoo')}
-        </Link>
-        <Link to="/about#plans" onClick={() => setMenu(false)}>
-          {t('Plans', 'Tariflar', 'Тарифы')}
-        </Link>
-        <div className="launch-mobile-language">
+        <nav id="explore-nav" data-open={menu}>
+          {nav.map(([url, name]) => (
+            <NavLink key={url} to={url} onClick={() => setMenu(false)}>
+              {name}
+            </NavLink>
+          ))}
+          <div>
+            <LanguageSelector />
+          </div>
+        </nav>
+        <div>
           <LanguageSelector />
-        </div>
-      </nav>
-      <div className="launch-header-actions">
-        <LanguageSelector />
-        {signedIn ? (
-          <>
+          {user ? (
             <button
+              aria-label={t('Sign out', 'Chiqish', 'Выйти')}
               onClick={async () => {
                 const { refreshToken, clearSession } = useAuthStore.getState()
                 try {
                   await apiClient.post('/auth/logout', { refreshToken })
                 } catch {
-                  /* Also sign out locally when offline. */
+                  /* Local logout remains available offline. */
                 }
                 if (useAuthStore.getState().refreshToken === refreshToken) clearSession()
               }}
             >
-              {t('Sign out', 'Chiqish', 'Выйти')}
+              <LogOut size={18} />
             </button>
-            <Link to={paid ? '/dashboard' : '/#plans'} className="launch-primary">
-              {paid ? t('Dashboard', 'Bosh sahifa', 'Главная') : 'Premium'}
+          ) : (
+            <Link className="studioSign" to="/login">
+              {t('Sign in', 'Kirish', 'Войти')}
             </Link>
-          </>
-        ) : (
-          <>
-            <Link to="/login" className="launch-login-link">
-              {t('Log in', 'Kirish', 'Войти')}
-            </Link>
-            <Link to="/register" className="launch-primary">
-              {t('Start', 'Boshlash', 'Начать')}
-              <ArrowRight size={16} />
-            </Link>
-          </>
-        )}
-      </div>
-      <button
-        ref={toggle}
-        aria-controls="launch-navigation"
-        className="launch-menu-button"
-        aria-label={
-          menu
-            ? t('Close navigation', 'Menyuni yopish', 'Закрыть меню')
-            : t('Open navigation', 'Menyuni ochish', 'Открыть меню')
-        }
-        aria-expanded={menu}
-        onClick={() => setMenu(!menu)}
-      >
-        {menu ? <X /> : <Menu />}
-      </button>
-    </header>
+          )}
+          <Link className="studioButton" to={paid ? '/dashboard' : user ? '/pricing#plans' : '/register'}>
+            {paid
+              ? t('Dashboard', 'Kabinet', 'Кабинет')
+              : user
+                ? 'Premium'
+                : t('Sign up', 'Ro‘yxatdan o‘tish', 'Регистрация')}
+          </Link>
+          <button
+            className="studioMenu"
+            aria-expanded={menu}
+            aria-controls="explore-nav"
+            aria-label="Menu"
+            onClick={() => setMenu(!menu)}
+          >
+            {menu ? <X /> : <Menu />}
+          </button>
+        </div>
+      </header>
+    </>
   )
 }
+
 export function LaunchFooter() {
-  const paid = useAuthStore((s) => isPremiumUser(s.user))
-  const signedIn = useAuthStore((s) => Boolean(s.user))
-  const t = useBillingText()
+  const nav = useNavigation(),
+    t = useBillingText(),
+    { i18n } = useTranslation()
+  const user = useAuthStore((s) => s.user)
   return (
-    <footer className="launch-footer">
+    <footer className="studioFoot">
       <div>
-        <BrandLogo height={40} />
-        <p>IELTS. SAT. Your next chapter.</p>
-        <small>© {new Date().getFullYear()} IvyGoo</small>
+        <Link to="/">
+          <BrandLogo height={36} />
+        </Link>
+        <section>
+          <h3>IvyGoo</h3>
+          {nav.map(([path, title]) => (
+            <Link key={path} to={path}>
+              {title}
+            </Link>
+          ))}
+        </section>
+        <section>
+          <h3>{t('Practice', 'Mashqlar', 'Практика')}</h3>
+          <Link to="/materials#ielts">IELTS Academic</Link>
+          <Link to="/materials#sat">Digital SAT</Link>
+          <Link to="/features#reading">Reading</Link>
+          <Link to="/features#listening">Listening</Link>
+          <Link to="/features#feedback">Writing & Speaking</Link>
+        </section>
+        <section>
+          <h3>{t('Study tools', 'Vositalar', 'Инструменты')}</h3>
+          {['Vocabulary', 'Shadowing', 'Podcasts', 'Articles', 'AI Coach'].map((x) => (
+            <Link key={x} to={'/features#' + x.toLowerCase().replace(' ', '-')}>
+              {x}
+            </Link>
+          ))}
+        </section>
+        <section>
+          <h3>{t('Connect', 'Aloqa', 'Связь')}</h3>
+          <a href="https://dayx.uz/" target="_blank" rel="noopener noreferrer">
+            {t('Become a creator', 'Bloger bo‘ling', 'Стать автором')} ↗
+          </a>
+          <a href="https://t.me/nishonboyev7">{t('Support', 'Yordam', 'Поддержка')}</a>
+          <a href="https://t.me/IvyGoo_bot">
+            Telegram <ArrowUpRight size={14} />
+          </a>
+          {!user && <Link to="/login">{t('Sign in', 'Kirish', 'Войти')}</Link>}
+        </section>
+        <section>
+          <h3>{t('Language', 'Til', 'Язык')}</h3>
+          {[
+            ['en', 'English'],
+            ['uz', 'O‘zbekcha'],
+            ['ru', 'Русский'],
+          ].map(([lang, name]) => (
+            <button
+              key={lang}
+              aria-pressed={i18n.language.startsWith(lang)}
+              onClick={() => void i18n.changeLanguage(lang)}
+            >
+              {name}
+            </button>
+          ))}
+        </section>
       </div>
       <div>
-        <h4>{t('Practice', 'Mashqlar', 'Практика')}</h4>
-        <Link to="/about#about">IELTS</Link>
-        <Link to="/about#about">Digital SAT</Link>
-        {signedIn ? (
-          <Link to={paid ? '/dashboard' : '/#plans'}>
-            {paid ? t('Dashboard', 'Bosh sahifa', 'Главная') : 'Premium'}
-          </Link>
-        ) : (
-          <>
-            <Link to="/register">{t('Start preparation', 'Boshlash', 'Начать')}</Link>
-            <Link to="/login">{t('Log in', 'Kirish', 'Войти')}</Link>
-          </>
-        )}
-      </div>
-      <div>
-        <h4>IvyGoo</h4>
-        <Link to="/about#about">{t('About IvyGoo', 'IvyGoo haqida', 'Об IvyGoo')}</Link>
-        <Link to="/about#plans">{t('Plans', 'Tariflar', 'Тарифы')}</Link>
-        <Link to="/about#faq">FAQ</Link>
-        <a href="https://t.me/nishonboyev7" target="_blank" rel="noopener noreferrer">
-          {t('Support', 'Yordam', 'Поддержка')} <ArrowUpRight size={14} />
-        </a>
+        <span>
+          © {new Date().getFullYear()} IvyGoo ·{' '}
+          {t(
+            'Independent exam preparation. Scores are estimates.',
+            'Mustaqil tayyorgarlik platformasi. Ballar taxminiy.',
+            'Независимая подготовка. Баллы ориентировочные.',
+          )}
+        </span>
+        <Link to="/terms">{t('Terms', 'Shartlar', 'Условия')}</Link>
+        <Link to="/privacy">{t('Privacy', 'Maxfiylik', 'Приватность')}</Link>
       </div>
     </footer>
   )

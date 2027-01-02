@@ -1,8 +1,9 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useState } from 'react'
+import { Send } from 'lucide-react'
 import { Link, useLocation } from 'react-router-dom'
 import { BrandLogo } from '@/components/brand/BrandLogo'
 import LanguageSelector from '@/components/layout/LanguageSelector'
-import { apiClient } from '@/lib/apiClient'
+import { apiClient, ApiError } from '@/lib/apiClient'
 import GoogleAuthButton from '@/components/auth/GoogleAuthButton'
 import EmailCodeForm, { type EmailAuthSession } from '@/components/auth/EmailCodeForm'
 import { finishAccountAccess } from '@/lib/finishAccountAccess'
@@ -18,42 +19,78 @@ function destination() {
   return plan ? '/?plan=' + encodeURIComponent(plan) + '#plans' : '/#plans'
 }
 function TelegramButton() {
-  const root = useRef<HTMLDivElement>(null)
+  const t = useBillingText()
+  const [open, setOpen] = useState(false)
+  const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
-  useEffect(() => {
-    const host = root.current!
-    const telegram = window as Window & { ivyTelegram?: (data: unknown) => void }
-    telegram.ivyTelegram = async (data) => {
-      try {
-        const session = await apiClient.post<EmailAuthSession>('/auth/telegram/web', data, { auth: false })
-        await finishAccountAccess(session, destination(), 'telegram')
-      } catch (e) {
-        setError(e instanceof Error ? e.message : 'Telegram sign-in failed')
-      }
-    }
-    const script = document.createElement('script')
-    script.src = 'https://telegram.org/js/telegram-widget.js?22'
-    Object.assign(script.dataset, {
-      telegramLogin: 'IvyGoo_bot',
-      size: 'large',
-      radius: '20',
-      onauth: 'ivyTelegram(user)',
-    })
-    script.onerror = () => setError('Telegram unavailable. Try Google or Gmail.')
-    host.append(script)
-    return () => {
-      delete telegram.ivyTelegram
-      host.replaceChildren()
-    }
-  }, [])
   return (
-    <>
-      <div className="entry-tg" ref={root} />
-      {error && <small role="alert">{error}</small>}
-    </>
+    <div className="entryTelegram">
+      <a
+        href="https://t.me/IvyGoo_bot?start=login"
+        target="_blank"
+        rel="noopener noreferrer"
+        onClick={() => setOpen(true)}
+      >
+        <Send size={19} fill="currentColor" />
+        {t('Continue with Telegram', 'Telegram orqali kirish', 'Войти через Telegram')}
+      </a>
+      {open && (
+        <form
+          onSubmit={async (e) => {
+            e.preventDefault()
+            if (busy) return
+            const code = String(new FormData(e.currentTarget).get('code')).trim()
+            setBusy(true)
+            setError('')
+            try {
+              const session = await apiClient.post<EmailAuthSession>(
+                '/auth/telegram/code',
+                { code },
+                { auth: false },
+              )
+              await finishAccountAccess(session, destination(), 'telegram')
+            } catch (e) {
+              setError(
+                e instanceof ApiError && e.status === 401
+                  ? t(
+                      'Invalid or expired code. Press Start for a new code.',
+                      'Kod xato yoki muddati tugagan. Yangi kod uchun Start bosing.',
+                      'Код неверный или истёк. Нажмите Start для нового кода.',
+                    )
+                  : e instanceof Error
+                    ? e.message
+                    : t('Try again', 'Qayta urining', 'Попробуйте ещё раз'),
+              )
+            } finally {
+              setBusy(false)
+            }
+          }}
+        >
+          <label htmlFor="tg-login">
+            {t(
+              'Press Start in @IvyGoo_bot and paste the code here within 5 minutes.',
+              '@IvyGoo_bot ichida Start bosing. Kelgan kodni 5 daqiqa ichida shu yerga kiriting.',
+              'Нажмите Start в @IvyGoo_bot и введите код в течение 5 минут.',
+            )}
+          </label>
+          <div>
+            <input
+              id="tg-login"
+              autoComplete="one-time-code"
+              name="code"
+              required
+              pattern="[0-9a-fA-F]{12}"
+              maxLength={12}
+              placeholder={t('12-character code', '12 belgili kod', 'Код из 12 символов')}
+            />
+            <button disabled={busy}>{busy ? '…' : t('Verify', 'Tasdiqlash', 'Войти')}</button>
+          </div>
+          {error && <small role="alert">{error}</small>}
+        </form>
+      )}
+    </div>
   )
 }
-
 export default function Login() {
   const t = useBillingText(),
     location = useLocation()
@@ -120,16 +157,12 @@ export default function Login() {
           <br />
           <u>{t('One study plan.', 'Bitta reja.', 'Один план.')}</u>
         </h2>
-        <div key={String(join)}>
-          <small>IELTS Academic　 /　 Digital SAT</small>
-          <strong>7.5　 /　 1480</strong>
-          <figure>
-            {[27, 42, 38, 52, 60, 76, 71, 95].map((h) => (
-              <i key={h} style={{ height: h + '%' }} />
-            ))}
-          </figure>
-        </div>
-        <span>IvyGoo Premium　 ·　 {t('Sample progress', 'Natija namunasi', 'Пример прогресса')}</span>
+        <img
+          key={String(join)}
+          src={join ? '/showcase/vocabulary.webp' : '/showcase/sat-mocks.webp'}
+          alt={join ? 'IvyGoo Vocabulary' : 'IvyGoo Digital SAT'}
+        />
+        <span>IvyGoo Premium　 ·　 IELTS + Digital SAT</span>
       </aside>
     </main>
   )

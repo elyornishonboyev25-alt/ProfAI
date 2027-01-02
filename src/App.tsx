@@ -21,7 +21,7 @@ import Footer from '@/components/Footer'
 import ProtectedRoute from '@/components/auth/ProtectedRoute'
 import OwnerRoute from '@/components/auth/OwnerRoute'
 import AccountUsageBoundary from '@/components/auth/AccountUsageBoundary'
-import { isPublicAccountRoute } from '@/utils/accountAccess'
+import { isPublicAccountRoute, tourPaths } from '@/utils/accountAccess'
 import { isRetiredPagePath } from '../shared/retiredPages.mjs'
 import PremiumRoute from '@/components/auth/PremiumRoute'
 import SATBrowserExitGuard from '@/components/sat/SATBrowserExitGuard'
@@ -54,7 +54,7 @@ import '@/styles/responsive-workspace.css'
 const AchievementCelebration = lazy(() => import('@/components/achievements/AchievementCelebration'))
 const TalkOverlay = lazy(() => import('@/components/ai/TalkOverlay'))
 const NovaStudyDock = lazy(() => import('@/components/ai/NovaStudyDock'))
-const PlatformTour = lazy(() => import('@/pages/PlatformTour'))
+
 const Landing = lazy(() => import('@/pages/Landing'))
 const Dashboard = lazy(() => import('@/pages/Dashboard'))
 const OwnerDashboard = lazy(() => import('@/pages/OwnerDashboard'))
@@ -242,7 +242,7 @@ function App() {
   const isLearningCenterMode = pathname === '/learning-center' || pathname.startsWith('/learning-center/')
   const isGuestDiagnostic = pathname === '/diagnostic'
   const isWelcome = pathname.startsWith('/welcome')
-  const isGuestExperience = isGuestLanding || isGuestDiagnostic || ['/platform', '/about', '/privacy', '/terms'].includes(pathname) || pathname.startsWith('/tools/') || (!user && pathname === '/free-tools') || isWelcome
+  const isGuestExperience = tourPaths.includes(pathname) || isGuestLanding || isGuestDiagnostic || ['/platform', '/about', '/privacy', '/terms'].includes(pathname) || pathname.startsWith('/tools/') || (!user && pathname === '/free-tools') || isWelcome
   const isVocabularyMode = pathname === '/vocabulary' || pathname.startsWith('/vocabulary/')
   const isLeaderboardMode = pathname === '/leaderboard'
   const isProfileStandalone = pathname === '/profile'
@@ -403,7 +403,7 @@ function App() {
     return <Navigate to="/login" replace state={{ from: { pathname, search: location.search, hash: location.hash } }} />
   }
   if (isAuthPage && user && accessToken) return <Navigate to={paid ? '/dashboard' : '/' + location.search + '#plans'} replace />
-  if (!paid && !['/', '/about', '/privacy', '/terms', '/login', '/register', '/premium'].includes(pathname)
+  if (!paid && !tourPaths.includes(pathname) && !['/platform','/', '/about', '/privacy', '/terms', '/login', '/register', '/premium'].includes(pathname)
     && !pathname.startsWith('/shared/') && !pathname.startsWith('/u/')) {
     return <Navigate to="/#plans" replace />
   }
@@ -412,7 +412,7 @@ function App() {
   }
 
   return (
-    <div data-warm-workspace={!isTestMode && !isExamModeActive ? "true" : undefined} data-material={isWritingReview || (!isTestMode && !isFocusContentMode && !isExamModeActive) ? 'silver-glass' : undefined} className={`app-shell ${isWritingReview ? 'app-shell-writing-review' : ''} relative min-h-screen text-[#1E293B] selection:bg-ivy-100 ${pathname === '/dashboard' || (pathname === '/' && paid) ? 'app-shell-dashboard' : ''} ${pathname === '/account' || isGuestLanding ? 'app-shell-sticky-content' : ''} ${isAiTutorMode ? 'app-shell-ai-tutor' : ''} ${isCommunityPeopleMode ? 'app-shell-community-people' : ''}`}>
+    <div data-warm-workspace={!isTestMode && !isExamModeActive ? "true" : undefined} data-material={isWritingReview || (!isTestMode && !isFocusContentMode && !isExamModeActive) ? 'silver-glass' : undefined} className={`app-shell ${isWritingReview ? 'app-shell-writing-review' : ''} relative min-h-screen text-[#1E293B] selection:bg-ivy-100 ${pathname === '/dashboard' || (pathname === '/' && paid) ? 'app-shell-dashboard' : ''} ${pathname === '/account' || isGuestLanding || tourPaths.includes(pathname) || pathname === '/about' ? 'app-shell-sticky-content' : ''} ${isAiTutorMode ? 'app-shell-ai-tutor' : ''} ${isCommunityPeopleMode ? 'app-shell-community-people' : ''}`}>
       {showAmbientBackground ? <AnimatedBackground /> : null}
       <ToastViewport />
       <XpNotification deferActivityRewards={isTestMode || isExamModeActive} />
@@ -459,7 +459,8 @@ function App() {
                       <Route path="/journey-plan" element={<Navigate to="/dashboard?view=plan" replace />} />
                       <Route path="/owner" element={<ProtectedRoute><OwnerRoute><AnimatedRoute><OwnerDashboard /></AnimatedRoute></OwnerRoute></ProtectedRoute>} />
                       <Route path="/partner" element={<Navigate to="/premium" replace />} />
-                      <Route path="/platform" element={<AnimatedRoute><PlatformTour /></AnimatedRoute>} />
+                      <Route path="/platform" element={<Navigate replace to="/features" />} />
+                      {tourPaths.map(path => <Route key={path} path={path} element={<AnimatedRoute><Landing /></AnimatedRoute>} />)}
                       <Route path="/about" element={<AnimatedRoute><Landing /></AnimatedRoute>} />
                       <Route path="/free-tools" element={<AnimatedRoute><FreeToolsPage /></AnimatedRoute>} />
                       <Route path="/tools/ielts-band" element={<IeltsBandCalculator />} />

@@ -1,8 +1,10 @@
 type ReturnLocation = { pathname?: string; search?: string; hash?: string }
 
 // Check public routes before mounting any workspace shell or content.
+export const tourPaths = ['/features', '/materials', '/pricing', '/faq', '/reviews']
+
 export function isPublicAccountRoute(pathname: string) {
-  return ['/', '/platform', '/about', '/privacy', '/terms', '/free-tools', '/login', '/register', '/premium', '/learning-center', '/diagnostic'].includes(pathname)
+  return tourPaths.includes(pathname) || ['/', '/platform', '/about', '/privacy', '/terms', '/free-tools', '/login', '/register', '/premium', '/learning-center', '/diagnostic'].includes(pathname)
     || /^\/tools\/(?:ielts-band|listening-band|reading-band)$/.test(pathname)
     || pathname.startsWith('/shared/')
     || pathname.startsWith('/speaker/')

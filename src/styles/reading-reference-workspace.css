@@ -250,3 +250,7 @@
 }
 .exam-annotation-layer .exam-annotation-toolbar.ielts-text-tools button:hover {background:#eee}
 .exam-annotation-layer .exam-annotation-toolbar.ielts-text-tools button svg {width:18px; height:18px; color:inherit}
+@media (min-width: 768px) {
+  .reading-reference-header .reading-reference-candidate > span:first-child {font-size:16px; font-weight:700; color:inherit}
+  .reading-reference-header .reading-reference-candidate strong {font-size:12px; font-weight:400}
+}

@@ -19,7 +19,7 @@ export function ReadingExamHeader({ timer, audioStatus, review, showAnswers, ful
   }, [])
   return <header className="reading-toolbar reading-reference-header">
     <button type="button" className="reading-reference-brand" onClick={onExit} aria-label={c('Exit')} title={c('Back')}>IELTS</button>
-    <div className="reading-reference-candidate"><span>{c('Name')}</span><strong title={name}>{name || c('Test taker')}</strong>{audioStatus}</div>
+    <div className="reading-reference-candidate"><span>Test taker ID</span><strong title={name}>{name || c('Test taker')}</strong>{audioStatus}</div>
     {review ? <span className="reading-reference-review">{c('Review')}</span> : timer}
     <div className="reading-reference-tools">
       <span className="reading-reference-connection" role="status" aria-label={online ? c('Online') : c('Offline')} title={online ? c('Online') : c('Offline')} data-online={online}><WifiIcon aria-hidden="true" /></span>

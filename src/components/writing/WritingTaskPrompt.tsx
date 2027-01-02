@@ -79,7 +79,7 @@ export default function WritingTaskPrompt({ task }: { task: WritingTask }) {
     return [...pieces, text.slice(cursor)]
   }
   return <article ref={root} className="writing-exam-card writing-prompt-card">
-    {paragraphs.map((text, i) => text && <p key={i} className={i === 1 || i === 2 ? 'exam-statement' : ''}>
+    {paragraphs.map((text, i) => text && <p key={i} className={i === 1 || i === 2 || !essay ? 'exam-statement' : ''}>
       {renderText(text, paragraphs.slice(0, i).join('').length)}</p>)}
     {selection && tools && <AnnotationToolbar className="ielts-text-tools flex" anchor={selection.anchor}
       aria-label={c('Text tools')} onClose={() => setSelection(undefined)}>

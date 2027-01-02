@@ -11,7 +11,7 @@ const bundle = join(directory, 'waveform.cjs')
 try {
   await build({ entryPoints: ['src/utils/listeningWaveform.ts'], outfile: bundle, bundle: true, platform: 'node', format: 'cjs' })
   const { listeningWaveformUrl } = createRequire(import.meta.url)(bundle)
-  const tracked = execFileSync('git', ['ls-tree', '-r', '--name-only', 'HEAD', 'public/audio/cambridge-ielts', 'public/audio/ielts-listening'], { encoding: 'utf8' }).trim().split('\n').filter(path => /\.(mp3|m4a)$/.test(path))
+  const tracked = execFileSync('git', ['ls-tree', '-r', '--name-only', 'HEAD', 'public/audio/cambridge-ielts', 'public/audio/ielts-listening', 'public/audio/academic-practice'], { encoding: 'utf8' }).trim().split('\n').filter(path => /\.(mp3|m4a)$/.test(path))
   const telegram = JSON.parse(await readFile('src/data/telegramIeltsPapers.json', 'utf8'))
   const sources = [...tracked.map(path => '/' + path.replace(/^public\//, '')), ...telegram.listening.map(test => test.continuousAudioUrl).filter(url => url?.startsWith('https://audio.jukehost.co.uk/'))]
   for (const source of sources) {

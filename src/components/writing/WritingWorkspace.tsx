@@ -61,7 +61,7 @@ export default function WritingWorkspace({ title, tasks, activeIndex, onTaskChan
   useEffect(() => {
     setMobilePanel('question')
     setPanel(undefined)
-    deskRef.current?.querySelector('.writing-question-pane')?.scrollTo(0,0)
+    deskRef.current?.querySelector('.writing-question-pane')?.scrollTo?.(0,0)
   }, [activeIndex])
   const changeTask = (index: number) => {
     onTaskChange?.(index)

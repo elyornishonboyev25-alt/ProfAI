@@ -16,7 +16,7 @@ parser.add_argument('--workers', type=int, default=4)
 parser.add_argument('--force', action='store_true')
 args = parser.parse_args()
 root = pathlib.Path(__file__).resolve().parent.parent
-paths = subprocess.check_output(['git', 'ls-tree', '-r', '--name-only', 'HEAD', 'public/audio/cambridge-ielts', 'public/audio/ielts-listening'], cwd=root, text=True).splitlines()
+paths = subprocess.check_output(['git', 'ls-tree', '-r', '--name-only', 'HEAD', 'public/audio/cambridge-ielts', 'public/audio/ielts-listening', 'public/audio/academic-practice'], cwd=root, text=True).splitlines()
 jobs = [(path.removeprefix('public'), path, None) for path in paths if path.endswith(('.mp3', '.m4a'))]
 telegram = json.loads((root / 'src/data/telegramIeltsPapers.json').read_text(encoding='utf-8'))
 for paper in telegram['listening']:

@@ -3,7 +3,7 @@ export type ListeningWaveform = { version: 1; source: string; sha256: string; du
 export function listeningWaveformUrl(source: string): string | null {
   try {
     const url = new URL(source, 'https://ivygoo.com')
-    if (/^\/audio\/(?:cambridge-ielts|ielts-listening)\/[\w-]+\.(mp3|m4a)$/.test(url.pathname)) {
+    if (/^\/audio\/(?:cambridge-ielts|ielts-listening|academic-practice)\/[\w-]+\.(mp3|m4a)$/.test(url.pathname)) {
       return url.pathname.replace('/audio/', '/waveforms/listening/').replace(/\.(mp3|m4a)$/, '.json') + url.search
     }
     if (url.hostname === 'audio.jukehost.co.uk' && /^\/[\w-]+$/.test(url.pathname)) return `/waveforms/listening/jukehost${url.pathname}.json`

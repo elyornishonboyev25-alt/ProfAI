@@ -87,7 +87,8 @@ export async function run() {
     assert.equal(document.body.textContent?.includes(evaluation.improvedVersion!), false, 'Saved Writing hides legacy rewrites')
     assert.ok(document.querySelector('svg[data-supplied-writing-diagram]'))
     for (const detail of suppliedDetails[index] ?? []) assert.ok(document.querySelector('svg[data-supplied-writing-diagram]')?.textContent?.includes(detail), `Saved review ${index} source detail: ${detail}`)
-    assert.equal(document.body.textContent?.includes(task.promptLead!), false)
+    assert.equal(document.querySelector('.ink-paper p')?.textContent, 'Task 1: ' + task.prompt, 'Show the saved question once above the response')
+    assert.equal(document.body.textContent?.split(task.prompt).length, 2, 'Do not repeat the prompt')
     assert.ok(document.body.textContent?.includes('My saved response'))
     console.log(`PASS: Full Test ${index}: resumed test, SVG details, enlargement, Task 2 navigation, saved Analyze review`)
   }
@@ -115,7 +116,8 @@ export async function run() {
   const essay = getWritingFullTestById('writing-full-30')!.tasks[1]
   saveWritingAnalysis(undefined, essay.id, essay.title, 'task2', 260, 2400, true, 'My essay', evaluation, undefined, essay)
   await render(<WritingResultModal entry={getWritingAnalysisHistory()[0]} onClose={() => {}} />)
-  assert.equal(document.body.textContent?.includes(essay.promptQuestion!), false)
+  assert.equal(document.querySelector('.ink-paper p')?.textContent, 'Task 2: ' + essay.prompt, 'Show the saved question once above the response')
+  assert.equal(document.body.textContent?.split(essay.prompt).length, 2, 'Do not repeat the prompt')
   assert.equal(document.querySelector<HTMLAnchorElement>('a[href="' + essay.source!.url + '"]'), null, 'Source references stay out of the review UI')
   console.log('PASS: saved Task 2 review shows the original answer without a repeated prompt or source links')
   // Existing attempts without snapshots remain readable.

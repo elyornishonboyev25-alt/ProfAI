@@ -61,9 +61,9 @@ export async function consumeQuota(userId: string, feature: AccessFeature) {
 async function refundQuota(userId: string, feature: AccessFeature, period: string) {
   await prisma.featureUsage.updateMany({ where: { userId, feature, period, count: { gt: 0 } }, data: { count: { decrement: 1 } } })
 }
-// Every plan, including Free, may reach AI endpoints; each request is metered by withStudyAccess.
+
 export async function requireStudyAccess(userId: string) {
-  await prisma.user.findUniqueOrThrow({ where: { id: userId }, select: { id: true } })
+  if (!(await accountOverview(userId)).access.active) throw new BillingError('PREMIUM_REQUIRED', 'Activate Premium to start studying.', 403)
 }
 export async function requireClassPlan(userId: string) {
   if (!(await accountOverview(userId)).canJoinClass) throw new BillingError('CLASS_PLAN_REQUIRED', 'Joining classes requires an active IvyGoo Premium plan.', 403)

@@ -1,3 +1,6 @@
+import { isPremiumUser } from '@/utils/premiumAccess'
+import { useAccountAccess } from '@/features/billing/useAccountAccess'
+import { useBillingStore } from '@/features/billing/store'
 import { storedPaperPath } from '@/utils/academicRoutes'
 import '@/styles/study-density.css'
 import StudySidebar from '@/components/layout/StudySidebar'
@@ -219,14 +222,22 @@ function App() {
   const pathname = location.pathname
   const isWritingReview = useIsWritingReviewShell(pathname)
   const user = useAuthStore((state: AuthState) => state.user)
-  const accountData = useAccountDataSync(user?.id)
+  const access = useAccountAccess()
+  const paid = Boolean(user && access?.active && access.kind !== 'TRIAL')
+  const accountData = useAccountDataSync(paid ? user?.id : undefined)
+  useEffect(() => {
+    if (!user?.id) return
+    const refresh = () => { void useBillingStore.getState().refresh() }
+    window.addEventListener('focus', refresh)
+    return () => window.removeEventListener('focus', refresh)
+  }, [user?.id])
   const hydrated = useAuthStore((state: AuthState) => state.hydrated)
   const telegramBooting = useTelegramApp()
   const accessToken = useAuthStore((state: AuthState) => state.accessToken)
   const updateUserProgress = useAuthStore((state: AuthState) => state.updateUserProgress)
   const isExamModeActive = useAiAssistantStore((state) => state.isExamModeActive)
 
-  const isGuestLanding = pathname === '/' && hydrated && !user
+  const isGuestLanding = pathname === '/' && hydrated && !paid
   const isAuthPage = pathname === '/login' || pathname === '/register'
   const isLearningCenterMode = pathname === '/learning-center' || pathname.startsWith('/learning-center/')
   const isGuestDiagnostic = pathname === '/diagnostic'
@@ -243,7 +254,7 @@ function App() {
     pathname === '/dashboard' ||
     pathname === '/practice' || pathname === '/explore' ||
     pathname === '/free-tools' ||
-    (pathname === '/' && Boolean(user)) ||
+    (pathname === '/' && paid) ||
     pathname.startsWith('/mock') ||
     pathname === '/speaking-community' ||
     pathname.startsWith('/speaker/') ||
@@ -307,10 +318,10 @@ function App() {
   // intentionally keep their standalone layouts.
   const isChallengeMap = /^\/sat\/hard-questions\/?$/.test(pathname) && !new URLSearchParams(location.search).get('q')
   const hasWritingReport = useHasWritingReport(pathname)
-  const hasCrystalHeader = hasWritingReport || isLeaderboardMode || /^\/sat\/(in-process|calculator)\/?$/.test(pathname) || /^\/sat\/results\/[^/]+\/?$/.test(pathname) || /^\/results\/[^/]+\/?$/.test(pathname) || /^\/profile\/?$/.test(pathname) || isChallengeMap || (/^\/sat\/(mocks|question-bank)\/?$/.test(pathname) && !new URLSearchParams(location.search).get('review')) || isTestLibrary || /^\/dashboard\/?$/.test(pathname) || (pathname === '/' && Boolean(user))
-  const sidebar = !isExamModeActive && (hasWritingReport || (
+  const hasCrystalHeader = hasWritingReport || isLeaderboardMode || /^\/sat\/(in-process|calculator)\/?$/.test(pathname) || /^\/sat\/results\/[^/]+\/?$/.test(pathname) || /^\/results\/[^/]+\/?$/.test(pathname) || /^\/profile\/?$/.test(pathname) || isChallengeMap || (/^\/sat\/(mocks|question-bank)\/?$/.test(pathname) && !new URLSearchParams(location.search).get('review')) || isTestLibrary || /^\/dashboard\/?$/.test(pathname) || (pathname === '/' && paid)
+  const sidebar = paid && !isExamModeActive && (hasWritingReport || (
     (!isTestMode || pathname.startsWith('/results/')) &&
-    ((pathname === '/' && Boolean(user)) || isStudyDestination(pathname))
+    ((pathname === '/' && paid) || isStudyDestination(pathname))
   ))
   const practicePage = /^\/(practice|vocabulary|podcast|articles|shadowing-lab|ai-tutor|sat|ielts)(\/|$)/.test(pathname)
   const showStudyHeader =
@@ -391,13 +402,17 @@ function App() {
   if ((!user || !accessToken) && !isPublicAccountRoute(pathname)) {
     return <Navigate to="/login" replace state={{ from: { pathname, search: location.search, hash: location.hash } }} />
   }
-  if (user && accessToken && isAuthPage) return <Navigate to="/dashboard" replace />
+  if (isAuthPage && user && accessToken) return <Navigate to={paid ? '/dashboard' : '/' + location.search + '#plans'} replace />
+  if (!paid && !['/', '/about', '/privacy', '/terms', '/login', '/register', '/premium'].includes(pathname)
+    && !pathname.startsWith('/shared/') && !pathname.startsWith('/u/')) {
+    return <Navigate to="/#plans" replace />
+  }
   if (user && accessToken && (pathname === '/onboarding' || pathname === '/focus')) {
     return <Navigate to="/dashboard" replace />
   }
 
   return (
-    <div data-warm-workspace={!isTestMode && !isExamModeActive ? "true" : undefined} data-material={isWritingReview || (!isTestMode && !isFocusContentMode && !isExamModeActive) ? 'silver-glass' : undefined} className={`app-shell ${isWritingReview ? 'app-shell-writing-review' : ''} relative min-h-screen text-[#1E293B] selection:bg-ivy-100 ${pathname === '/dashboard' || (pathname === '/' && user) ? 'app-shell-dashboard' : ''} ${pathname === '/account' || isGuestLanding ? 'app-shell-sticky-content' : ''} ${isAiTutorMode ? 'app-shell-ai-tutor' : ''} ${isCommunityPeopleMode ? 'app-shell-community-people' : ''}`}>
+    <div data-warm-workspace={!isTestMode && !isExamModeActive ? "true" : undefined} data-material={isWritingReview || (!isTestMode && !isFocusContentMode && !isExamModeActive) ? 'silver-glass' : undefined} className={`app-shell ${isWritingReview ? 'app-shell-writing-review' : ''} relative min-h-screen text-[#1E293B] selection:bg-ivy-100 ${pathname === '/dashboard' || (pathname === '/' && paid) ? 'app-shell-dashboard' : ''} ${pathname === '/account' || isGuestLanding ? 'app-shell-sticky-content' : ''} ${isAiTutorMode ? 'app-shell-ai-tutor' : ''} ${isCommunityPeopleMode ? 'app-shell-community-people' : ''}`}>
       {showAmbientBackground ? <AnimatedBackground /> : null}
       <ToastViewport />
       <XpNotification deferActivityRewards={isTestMode || isExamModeActive} />
@@ -436,7 +451,7 @@ function App() {
               <ErrorBoundary key={`${user?.id ?? 'guest'}:${preserveSelectionPage ? pathname : location.key}`} resetKey={accountData.revision}>
                 <Suspense fallback={<RouteLoader />}>
                     <BillingBoundary>{!accountData.ready ? <RouteLoader /> : <Routes location={{ ...location, pathname: storedPaperPath(location.pathname) }}>
-                      <Route path="/" element={<AnimatedRoute dashboardEntrance={Boolean(user)}>{user ? <Dashboard /> : <Landing />}</AnimatedRoute>} />
+                      <Route path="/" element={<AnimatedRoute dashboardEntrance={paid}>{paid ? <Dashboard /> : <Landing />}</AnimatedRoute>} />
                       <Route path="/diagnostic" element={<Navigate to="/register" replace />} />
                       <Route path="/practice" element={<AnimatedRoute><StudyHub /></AnimatedRoute>} />
                       <Route path="/explore" element={<AnimatedRoute><StudyHub explore /></AnimatedRoute>} />
@@ -775,7 +790,7 @@ export default function VerifiedApp() {
   const { pathname } = useLocation()
   const user = useAuthStore(state => state.user)
   useEffect(() => {
-    const page = pathname === '/dashboard' || (pathname === '/' && user) ? Dashboard
+    const page = pathname === '/dashboard' || (pathname === '/' && isPremiumUser(user)) ? Dashboard
       : /^\/ielts\/(?:tests|(?:listening|reading|writing|speaking)\/tests)$/.test(pathname) ? IELTSTestLibrary
       : pathname === '/ielts' ? IELTS
       : /^\/sat\/(?:mocks|math|reading-writing)$/.test(pathname) ? SATSection

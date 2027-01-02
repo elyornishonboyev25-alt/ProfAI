@@ -5,6 +5,8 @@ import { acquireSessionUsage, deviceSignals } from '../services/authActivity.ser
 import { recordLearningVisit } from '../services/activityStreak.service.js'
 
 export async function requireAuth(req: Request, res: Response, next: NextFunction) {
+  // Nested study routers can also be mounted behind authentication at app level.
+  if (req.user) return next()
   const authHeader = req.headers.authorization
   if (!authHeader || !authHeader.startsWith('Bearer ')) {
     return res.status(401).json({ message: 'Authentication required.' })

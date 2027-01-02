@@ -1,1 +1,1 @@
-export { default } from './StartOnboarding'
+export { default } from './Login'

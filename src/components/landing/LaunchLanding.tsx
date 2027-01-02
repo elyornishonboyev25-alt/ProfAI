@@ -1,22 +1,13 @@
-import ScoreHero from './ScoreHero'
-import { useEffect } from 'react'
-import { Link, useLocation, useNavigate } from 'react-router-dom'
-import {
-  ArrowRight,
-  ArrowUpRight,
-  ChevronDown,
-  CircleHelp,
-} from 'lucide-react'
+import { PremiumTour, Prices } from './PremiumTour'
+import './tour.css'
+import { useEffect, useState } from 'react'
+import { Link, useLocation } from 'react-router-dom'
+import { ArrowRight, ArrowUpRight, ChevronDown, CircleHelp } from 'lucide-react'
 import Testimonials from './Testimonials'
 import { LaunchHeader, LaunchFooter } from './LaunchNavigation'
-import LaunchPreview from './LaunchPreview'
-import FreeToolsGrid from '@/components/tools/FreeToolsGrid'
-import StudyAtlas from './StudyAtlas'
-import LaunchPlans from '@/features/billing/LaunchPlans'
 import { useBillingText } from '@/features/billing/copy'
 import '@/styles/launch.css'
 import '@/styles/landing-arena.css'
-import './score-hero.css'
 const faq = [
   [
     'What exactly do I get with Premium?',
@@ -28,7 +19,7 @@ const faq = [
   ],
   [
     'Can I try a test before paying?',
-    'Yes. Create an account, choose your exam and try one eligible test for free. Premium opens the full test library.',
+    'Try the interactive samples above. Full tests and Study Plan require Premium.',
   ],
   [
     'What happens when my plan expires?',
@@ -62,7 +53,7 @@ const faqUz = [
   ],
   [
     'Xarid qilishdan oldin sinab ko‘rsam bo‘ladimi?',
-    'Ha. Akkaunt ochib, imtihoningizni tanlang va bitta testni bepul ishlang. Barcha testlarni Premium orqali ochasiz.',
+    'Yuqoridagi namunalarni sinab ko‘ring. To‘liq testlar va Study Plan Premium bilan ochiladi.',
   ],
   [
     'Premium muddati tugasa nima bo‘ladi?',
@@ -94,10 +85,7 @@ const faqRu = [
     'Как оцениваются Writing и Speaking?',
     'ИИ проверяет ответы по критериям IELTS, выставляет примерный балл и предлагает улучшения. Сохранённые работы можно пересматривать.',
   ],
-  [
-    'Можно попробовать до оплаты?',
-    'Да. Создайте аккаунт, выберите экзамен и пройдите один тест бесплатно. Premium открывает весь каталог.',
-  ],
+  ['Можно попробовать до оплаты?', 'Попробуйте примеры выше. Полные тесты и Study Plan доступны с Premium.'],
   [
     'Что происходит после окончания Premium?',
     'Сохранённые результаты остаются в аккаунте. Продлите Premium для доступа к платным тестам и Live AI.',
@@ -120,37 +108,49 @@ const faqRu = [
   ],
 ]
 export default function LaunchLanding() {
+  const [open, setOpen] = useState(-1)
   const t = useBillingText(),
-    navigate = useNavigate(),
     { hash } = useLocation()
   useEffect(() => {
     if (hash)
       requestAnimationFrame(() =>
-        document.getElementById(hash.slice(1))?.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })
+        document
+          .getElementById(
+            hash === '#plans' &&
+              /^MAX_(1|3|12)$/.test(new URLSearchParams(window.location.search).get('plan') ?? '')
+              ? new URLSearchParams(window.location.search).get('plan')!
+              : hash.slice(1),
+          )
+          ?.scrollIntoView({
+            behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+          }),
       )
   }, [hash])
   useEffect(() => {
-    if (CSS.supports('animation-timeline: view()') || !('IntersectionObserver' in window)
-      || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-    const observer = new IntersectionObserver(entries => {
+    if (
+      !('IntersectionObserver' in window) ||
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    )
+      return
+    const observer = new IntersectionObserver((entries) => {
       for (const { target, isIntersecting } of entries) {
         if (!isIntersecting) continue
-        target.classList.add('studio-entering')
+        target.classList.add('tourVisible')
         observer.unobserve(target)
       }
     })
-    document.querySelectorAll('.ivy-landing .launch-browser, .ivy-landing .launch-price-card, .ivy-landing .launch-faq details')
-      .forEach(element => observer.observe(element))
+    document
+      .querySelectorAll(
+        '.tourGrid > div > *, .offers article, .tourFaq',
+      )
+      .forEach((element) => observer.observe(element))
     return () => observer.disconnect()
   }, [])
   return (
     <div className="launch-page ivy-landing">
       <LaunchHeader />
       <main>
-        <ScoreHero />
-        <StudyAtlas />
-        <LaunchPreview />
-        <section className="launch-section tools-invitation"><span>YOUR EVERYDAY STUDY KIT</span><h2>Small habits.<br/>Extraordinary progress.</h2><p>Shadowing, podcasts, vocabulary and score calculators. Find your next daily practice.</p><Link to="/free-tools" className="launch-primary">Explore free tools <ArrowRight size={18}/></Link></section>
+        <PremiumTour />
         <section id="voices" className="launch-section">
           <Testimonials />
         </section>
@@ -160,18 +160,18 @@ export default function LaunchLanding() {
               {t(
                 'Choose the plan that fits your goal.',
                 'Maqsadingizga mos tarifni tanlang.',
-                'Выберите тариф для вашей цели.'
+                'Выберите тариф для вашей цели.',
               )}
             </h2>
             <p>
               {t(
-                'Welcome prices apply for 10 minutes after you claim your bonus.',
-                'Bonus olingach, individual chegirmali narxlar 10 daqiqa amal qiladi.',
-                'Цены со скидкой действуют 10 минут после получения бонуса.'
+                'One payment for both exams. No automatic renewal.',
+                'Ikkala imtihon uchun bitta to‘lov. Avtomatik uzaytirilmaydi.',
+                'Один платёж за оба экзамена. Без автопродления.',
               )}
             </p>
           </div>
-          <LaunchPlans onChoose={(product) => navigate('/register', { state: { from: { pathname: '/premium', search: `?plan=${product.code}` } } })} />
+          <Prices />
         </section>
         <section id="faq" className="launch-section launch-faq">
           <div>
@@ -180,7 +180,7 @@ export default function LaunchLanding() {
               {t(
                 'Questions before you begin?',
                 'Boshlashdan oldin savollaringiz bormi?',
-                'Есть вопросы перед стартом?'
+                'Есть вопросы перед стартом?',
               )}
             </h2>
             <a
@@ -195,15 +195,17 @@ export default function LaunchLanding() {
           </div>
           <div>
             {(t('en', 'uz', 'ru') === 'uz' ? faqUz : t('en', 'uz', 'ru') === 'ru' ? faqRu : faq).map(
-              ([q, a]) => (
-                <details key={q}>
-                  <summary>
+              ([q, a], index) => (
+                <div key={q} className="tourFaq">
+                  <button aria-expanded={open === index} onClick={() => setOpen(open === index ? -1 : index)}>
                     {q}
                     <ChevronDown size={19} />
-                  </summary>
-                  <p>{a}</p>
-                </details>
-              )
+                  </button>
+                  <div aria-hidden={open !== index}>
+                    <p>{a}</p>
+                  </div>
+                </div>
+              ),
             )}
           </div>
         </section>
@@ -211,7 +213,7 @@ export default function LaunchLanding() {
           <h2>
             {t('Make your next step count.', 'Keyingi qadamingizni boshlang.', 'Сделайте следующий шаг.')}
           </h2>
-          <Link to="/register" className="launch-primary">
+          <Link to="#plans" className="launch-primary">
             {t('Start preparation', 'Tayyorgarlikni boshlash', 'Начать подготовку')}
             <ArrowRight size={18} />
           </Link>

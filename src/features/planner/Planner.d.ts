@@ -13,7 +13,7 @@ export function Journey(props: {
   initial: Partial<Goals>
   save: (plan: SavedPlan) => void
   user: boolean
-  children: ReactNode
+  children?: ReactNode
   busy: boolean
   error: string
 }): JSX.Element

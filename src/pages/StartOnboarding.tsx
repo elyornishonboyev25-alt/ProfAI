@@ -1,15 +1,10 @@
 import { useState } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
 import { Journey, type SavedPlan } from '@/features/planner/Planner'
-import EmailCodeForm, { type EmailAuthSession } from '@/components/auth/EmailCodeForm'
-import GoogleAuthButton from '@/components/auth/GoogleAuthButton'
 import { useAuthStore } from '@/store/authStore'
 import { apiClient } from '@/lib/apiClient'
-import { finishAccountAccess } from '@/lib/finishAccountAccess'
 
-import { accountReturnPath } from '@/utils/accountAccess'
 import '@/styles/launch.css'
-import '@/styles/gmail-access.css'
 import './welcome-setup.css'
 
 type Exam = 'IELTS' | 'SAT' | 'BOTH'
@@ -81,43 +76,13 @@ export default function StartOnboarding() {
     try {
       await apiClient.post('/billing/welcome/goals', payload)
       clearWelcomeDraft()
-      navigate(location.state?.editing ? '/dashboard' : '/welcome', { replace: true })
+      navigate('/dashboard?view=plan', { replace: true })
     } catch (e) {
       setError(e instanceof Error ? e.message : 'Please try again.')
     } finally {
       setSaving(false)
     }
   }
-  const finish = async (payload: EmailAuthSession, method = 'email_code') => {
-    if (payload.isNewUser === false && (!goal.exam || !goal.timeframe)) {
-      clearWelcomeDraft()
-      await finishAccountAccess(payload, accountReturnPath(location.state?.from), method)
-      return
-    }
-    try {
-      sessionStorage.setItem(`${draftKey}:owner`, payload.user.id)
-      const requested = new URLSearchParams(location.state?.from?.search ?? '').get('plan')
-      if (requested && /^MAX_(?:1|3|12)$/.test(requested))
-        sessionStorage.setItem('ivygoo:welcome-selected-plan', requested)
-      else sessionStorage.removeItem('ivygoo:welcome-selected-plan')
-    } catch {
-      // Storage can be unavailable in private browsing.
-    }
-    const destination = payload.isNewUser === false ? accountReturnPath(location.state?.from) : '/welcome'
-    await finishAccountAccess(payload, destination, method, async () => {
-      await apiClient.post('/billing/welcome/goals', goal)
-      clearWelcomeDraft()
-    })
-  }
-  const google = async (idToken: string) => {
-    const payload = await apiClient.post<EmailAuthSession>(
-      '/auth/google',
-      { idToken, allowCreate: true },
-      { auth: false },
-    )
-    await finish(payload, 'google')
-  }
-
   const exam = ['IELTS', 'SAT', 'BOTH'].indexOf(location.state?.exam)
   const initial = location.state?.goals
   const draft = goal.plan
@@ -141,10 +106,6 @@ export default function StartOnboarding() {
       save={save}
       busy={saving}
       error={error}
-    >
-      <EmailCodeForm intent="create-account" onAuthenticated={finish} />
-      <div className="divider">or</div>
-      <GoogleAuthButton mode="signup" onCredential={google} promptOnMount={false} />
-    </Journey>
+    />
   )
 }

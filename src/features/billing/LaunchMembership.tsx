@@ -85,7 +85,7 @@ export default function LaunchMembership() {
     if (!selected || busy || current || lifetime || (user && (!providerReady || !account || walletError)))
       return
     if (!user) {
-      navigate('/register', { state: { from: { pathname: '/premium', search: `?plan=${selected.code}` } } })
+      navigate('/register?plan=' + selected.code)
       return
     }
     setBusy(true)
@@ -172,17 +172,12 @@ export default function LaunchMembership() {
       </div>
       <main className="pm-body">
         <div className="pm-nav">
-          <Link to={user ? '/explore' : '/'}>
+          <Link to={account?.access?.active ? '/explore' : '/#plans'}>
             <ArrowLeft />
-            {user
+            {account?.access?.active
               ? t('Back to Explore', 'Bo‘limlarga qaytish', 'К разделам')
               : t('Home', 'Asosiy', 'Главная')}
           </Link>
-          {(!user || params.has('welcome')) && (
-            <Link to={user ? '/welcome/free' : '/register'}>
-              {t('Continue free', 'Bepul davom etish', 'Продолжить бесплатно')}
-            </Link>
-          )}
         </div>
         <h1>
           IvyGoo Premium <img src={crown} alt="" />
@@ -216,6 +211,11 @@ export default function LaunchMembership() {
                   'Ваш бессрочный Premium активен.',
                 )}
           </p>
+        )}
+        {account?.access?.active && (
+          <Link className="launch-primary" to="/dashboard?view=plan">
+            {t('Open Study Plan', 'Study Plan’ni ochish', 'Открыть план')} <ArrowRight size={17} />
+          </Link>
         )}
         {!lifetime && !current && (
           <>

@@ -1,34 +1,40 @@
+import { apiClient } from '@/lib/apiClient'
 import { useRef, useState } from 'react'
 import { useAuthStore } from '@/store/authStore'
 import { Link } from 'react-router-dom'
-import {
-  ArrowRight,
-  ArrowUpRight,
-  Menu,
-  X,
-} from 'lucide-react'
+import { ArrowRight, ArrowUpRight, Menu, X } from 'lucide-react'
 import { BrandLogo } from '@/components/brand/BrandLogo'
 import LanguageSelector from '@/components/layout/LanguageSelector'
 import { useBillingText } from '@/features/billing/copy'
 
-import { FREE_TOOLS as tools } from '@/components/tools/FreeToolsGrid'
+import { isPremiumUser } from '@/utils/premiumAccess'
 export function LaunchHeader() {
+  const paid = useAuthStore((s) => isPremiumUser(s.user))
   const signedIn = useAuthStore((s) => Boolean(s.user))
   const t = useBillingText()
   const toggle = useRef<HTMLButtonElement>(null)
   const [menu, setMenu] = useState(false)
   return (
-    <header className="launch-header" onKeyDown={(event) => {
-      if (menu && event.key === 'Escape') {
-        setMenu(false)
-        toggle.current?.focus()
-      }
-    }}>
+    <header
+      className="launch-header"
+      onKeyDown={(event) => {
+        if (menu && event.key === 'Escape') {
+          setMenu(false)
+          toggle.current?.focus()
+        }
+      }}
+    >
       <Link to="/" aria-label="IvyGoo home">
         <BrandLogo height={40} />
       </Link>
-      <nav id="launch-navigation" className={menu ? 'launch-nav is-open' : 'launch-nav'} aria-label="Main navigation">
-        <Link to="/free-tools" onClick={() => setMenu(false)}>{t('Free Tools', 'Bepul vositalar', 'Инструменты')}</Link>
+      <nav
+        id="launch-navigation"
+        className={menu ? 'launch-nav is-open' : 'launch-nav'}
+        aria-label="Main navigation"
+      >
+        <Link to="/about#voices" onClick={() => setMenu(false)}>
+          {t('Reviews', 'Fikrlar', 'Отзывы')}
+        </Link>
         <Link to="/about#about" onClick={() => setMenu(false)}>
           {t('About IvyGoo', 'IvyGoo haqida', 'Об IvyGoo')}
         </Link>
@@ -42,7 +48,24 @@ export function LaunchHeader() {
       <div className="launch-header-actions">
         <LanguageSelector />
         {signedIn ? (
-          <Link to="/dashboard" className="launch-primary">{t('Dashboard', 'Bosh sahifa', 'Главная')}</Link>
+          <>
+            <button
+              onClick={async () => {
+                const { refreshToken, clearSession } = useAuthStore.getState()
+                try {
+                  await apiClient.post('/auth/logout', { refreshToken })
+                } catch {
+                  /* Also sign out locally when offline. */
+                }
+                if (useAuthStore.getState().refreshToken === refreshToken) clearSession()
+              }}
+            >
+              {t('Sign out', 'Chiqish', 'Выйти')}
+            </button>
+            <Link to={paid ? '/dashboard' : '/#plans'} className="launch-primary">
+              {paid ? t('Dashboard', 'Bosh sahifa', 'Главная') : 'Premium'}
+            </Link>
+          </>
         ) : (
           <>
             <Link to="/login" className="launch-login-link">
@@ -59,7 +82,11 @@ export function LaunchHeader() {
         ref={toggle}
         aria-controls="launch-navigation"
         className="launch-menu-button"
-        aria-label={menu ? t('Close navigation', 'Menyuni yopish', 'Закрыть меню') : t('Open navigation', 'Menyuni ochish', 'Открыть меню')}
+        aria-label={
+          menu
+            ? t('Close navigation', 'Menyuni yopish', 'Закрыть меню')
+            : t('Open navigation', 'Menyuni ochish', 'Открыть меню')
+        }
         aria-expanded={menu}
         onClick={() => setMenu(!menu)}
       >
@@ -69,6 +96,7 @@ export function LaunchHeader() {
   )
 }
 export function LaunchFooter() {
+  const paid = useAuthStore((s) => isPremiumUser(s.user))
   const signedIn = useAuthStore((s) => Boolean(s.user))
   const t = useBillingText()
   return (
@@ -79,41 +107,27 @@ export function LaunchFooter() {
         <small>© {new Date().getFullYear()} IvyGoo</small>
       </div>
       <div>
-        <h4>{t('Practice','Mashqlar','Практика')}</h4>
-        <Link to="/ielts">IELTS</Link>
-        <Link to="/sat">Digital SAT</Link>
+        <h4>{t('Practice', 'Mashqlar', 'Практика')}</h4>
+        <Link to="/about#about">IELTS</Link>
+        <Link to="/about#about">Digital SAT</Link>
         {signedIn ? (
-          <Link to="/dashboard">{t('Dashboard', 'Bosh sahifa', 'Главная')}</Link>
+          <Link to={paid ? '/dashboard' : '/#plans'}>
+            {paid ? t('Dashboard', 'Bosh sahifa', 'Главная') : 'Premium'}
+          </Link>
         ) : (
           <>
-            <Link to="/register">{t('Start preparation','Boshlash','Начать')}</Link>
-            <Link to="/login">{t('Log in','Kirish','Войти')}</Link>
+            <Link to="/register">{t('Start preparation', 'Boshlash', 'Начать')}</Link>
+            <Link to="/login">{t('Log in', 'Kirish', 'Войти')}</Link>
           </>
         )}
       </div>
       <div>
-        <h4>{t('Free tools','Bepul vositalar','Инструменты')}</h4>
-        {tools.slice(0, 6).map((tool) => (
-          <Link key={tool.path} to={tool.path}>
-            {tool.title}
-          </Link>
-        ))}
-      </div>
-      <div>
-        <h4>{t('Calculators','Kalkulyatorlar','Калькуляторы')}</h4>
-        {tools.slice(6).map((tool) => (
-          <Link key={tool.path} to={tool.path}>
-            {tool.title}
-          </Link>
-        ))}
-      </div>
-      <div>
         <h4>IvyGoo</h4>
-        <Link to="/about#about">{t('About IvyGoo','IvyGoo haqida','Об IvyGoo')}</Link>
-        <Link to="/about#plans">{t('Plans','Tariflar','Тарифы')}</Link>
+        <Link to="/about#about">{t('About IvyGoo', 'IvyGoo haqida', 'Об IvyGoo')}</Link>
+        <Link to="/about#plans">{t('Plans', 'Tariflar', 'Тарифы')}</Link>
         <Link to="/about#faq">FAQ</Link>
         <a href="https://t.me/nishonboyev7" target="_blank" rel="noopener noreferrer">
-          {t('Support','Yordam','Поддержка')} <ArrowUpRight size={14} />
+          {t('Support', 'Yordam', 'Поддержка')} <ArrowUpRight size={14} />
         </a>
       </div>
     </footer>

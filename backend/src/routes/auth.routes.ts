@@ -1,3 +1,4 @@
+import { telegramLogin, validTelegramLogin } from '../utils/telegramLogin.js'
 import { resolveLevelFromXp } from '../config/levelConfig.js'
 import crypto from 'node:crypto'
 import { Router } from 'express'
@@ -538,6 +539,26 @@ router.post(
     return res.status(201).json({ user: await sanitizeUser(user), ...tokens })
   }),
 )
+
+router.post('/telegram/web', authRateLimit, validateBody(telegramLogin), asyncHandler(async (req, res) => {
+  const fields = telegramLogin.parse(req.body)
+  if (!validTelegramLogin(fields, env.TELEGRAM_BOT_TOKEN.trim())) {
+    return res.status(401).json({ message: 'Please sign in with Telegram again.' })
+  }
+  const chatId = String(fields.id)
+  const include = { profile: { select: { onboardingCompletedAt: true } } }
+  const link = await prisma.telegramLink.findUnique({ where: { chatId }, include: { user: { include } } })
+  // Keep a stable identity even if the bot notification link is later removed.
+  const email = 'tg-' + chatId + '@telegram.invalid'
+  const user = link?.user ?? await prisma.user.upsert({
+    where: { email }, update: {}, include,
+    create: { email, fullName: [fields.first_name, fields.last_name].filter(Boolean).join(' '),
+      passwordHash: await hashPassword(crypto.randomBytes(32).toString('hex')),
+      telegramLink: { create: { chatId, username: fields.username } } }
+  })
+  const tokens = await issueAuthTokens({ userId: user.id, role: user.role, ipAddress: req.ip, userAgent: req.headers['user-agent'], ...requestDevice(req), method: 'TELEGRAM' })
+  return res.json({ user: await sanitizeUser(user), ...tokens })
+}))
 
 router.post('/telegram', authRateLimit, validateBody(z.object({ initData: z.string().min(10).max(4096) })), asyncHandler(async (req, res) => {
   const identity = verifyInitData(req.body.initData, Date.now(), 5 * 60)

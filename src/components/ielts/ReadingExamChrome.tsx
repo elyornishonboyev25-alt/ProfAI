@@ -4,8 +4,8 @@ import { useAuthStore } from '@/store/authStore'
 import { useCopy } from '@/i18n/interface'
 import type { SectionMeta } from '@/components/QuestionNavigation'
 
-export function ReadingExamHeader({ timer, audioStatus, review, showAnswers, fullscreen, fullscreenSupported = true, notesOpen, onRetake, onExit, onFullscreen, onSettings, onNotes, onReview, onToggleAnswers }: {
-  timer: ReactNode; audioStatus?: ReactNode; review: boolean; showAnswers: boolean; fullscreen: boolean; fullscreenSupported?: boolean; notesOpen: boolean; onRetake?: () => void
+export function ReadingExamHeader({ player, timer, audioStatus, review, showAnswers, fullscreen, fullscreenSupported = true, notesOpen, onRetake, onExit, onFullscreen, onSettings, onNotes, onReview, onToggleAnswers }: {
+  player?: ReactNode; timer: ReactNode; audioStatus?: ReactNode; review: boolean; showAnswers: boolean; fullscreen: boolean; fullscreenSupported?: boolean; notesOpen: boolean; onRetake?: () => void
   onExit: () => void; onFullscreen: () => void; onSettings: () => void; onNotes: () => void; onReview: () => void; onToggleAnswers: () => void
 }) {
   const { c } = useCopy()
@@ -20,6 +20,7 @@ export function ReadingExamHeader({ timer, audioStatus, review, showAnswers, ful
   return <header className="reading-toolbar reading-reference-header">
     <button type="button" className="reading-reference-brand" onClick={onExit} aria-label={c('Exit')} title={c('Back')}>IELTS</button>
     <div className="reading-reference-candidate"><span>Test taker ID</span><strong title={name}>{name || c('Test taker')}</strong>{audioStatus}</div>
+    {player}
     {review ? <span className="reading-reference-review">{c('Review')}</span> : timer}
     <div className="reading-reference-tools">
       <span className="reading-reference-connection" role="status" aria-label={online ? c('Online') : c('Offline')} title={online ? c('Online') : c('Offline')} data-online={online}><WifiIcon aria-hidden="true" /></span>

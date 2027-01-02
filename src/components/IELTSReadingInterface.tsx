@@ -3984,7 +3984,6 @@ export default function IELTSReadingInterface({
         id="listening-questions-pane" data-reading-markable="1" key={currentSection.id} onClick={handleMarkPaneClick} className="listening-questions-pane reading-pane reading-content reading-question-typography h-full overflow-y-auto bg-gradient-to-b from-white via-ivy-50/20 to-white font-sans scrollbar-thin scrollbar-thumb-ivy-200"
       >
         <div className="listening-reference-content mx-auto w-full max-w-7xl px-4 py-5 sm:px-6 lg:px-10">
-          {(testMode === 'practice' || isReviewMode || audioError) && renderListeningAudioPanel()}
           {/* Questions (single column) — highlight/note enabled like the Reading panel */}
           <div
             className="listening-exam-paper space-y-6 pb-28"
@@ -6420,6 +6419,7 @@ export default function IELTSReadingInterface({
       ) : renderStartScreen() : (
         <>
           <ReadingExamHeader
+            player={isListening && (testMode === 'practice' || isReviewMode || audioError) ? renderListeningAudioPanel() : null}
             review={isReviewMode} showAnswers={reviewShowCorrectAnswers} fullscreen={isFullscreen} fullscreenSupported={fullscreenSupported} notesOpen={showNotes} onRetake={onRetake}
             onExit={handleExitTest} onFullscreen={toggleFullscreen}
             onSettings={() => { setOptionsPage('menu'); setShowOptionsModal(true) }}

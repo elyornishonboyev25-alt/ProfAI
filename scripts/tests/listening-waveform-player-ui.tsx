@@ -66,8 +66,8 @@ export async function run() {
       assert.equal(audio.currentTime, 10, 'Rapid keyboard seeks use the native playback position')
       await change(slider, '40')
       assert.equal(audio.currentTime, 40)
-      await click('Back 5 seconds'); assert.equal(audio.currentTime, 35)
-      await click('Forward 5 seconds'); assert.equal(audio.currentTime, 40)
+      await click('Back 10 seconds'); assert.equal(audio.currentTime, 30)
+      await click('Forward 10 seconds'); assert.equal(audio.currentTime, 40)
       await click('Pause'); assert.equal(audio.paused, true)
       await click('Resume'); assert.equal(audio.paused, false)
       await change(container.querySelector<HTMLSelectElement>('[aria-label="Playback speed"]')!, '1.5')
@@ -107,7 +107,7 @@ export async function run() {
     await act(async () => audio.pause())
     assert.ok(playCount > before, 'Exam resumes a pause from external media controls')
     assert.equal(container.querySelector('.listening-review-countdown'), null)
-    console.log('PASS waveform player: real waveform, seek, ±5s, speed, volume, mute, A–B loop, review replay, exam locks and final-audio countdown')
+    console.log('PASS waveform player: real waveform, seek, ±10s, speed, volume, mute, A–B loop, review replay, exam locks and final-audio countdown')
   } finally {
     await act(async () => root.unmount())
     globalThis.fetch = originalFetch; globalThis.setTimeout = originalTimeout

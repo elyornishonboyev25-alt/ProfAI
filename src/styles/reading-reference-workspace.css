@@ -130,12 +130,6 @@
 .reading-shell.reading-reference-workspace .listening-flow-chart { align-items: flex-start; max-width: 650px; }
 .reading-shell.reading-reference-workspace .listening-flow-box { border: 1px solid #111; border-radius: 0; background: var(--exam-paper); padding: 8px; text-align: left; }
 .reading-shell.reading-reference-workspace .listening-flow-arrow { align-self: center; color: var(--exam-ink); font-size: 30px; font-weight: 900; }
-.reading-shell.reading-reference-workspace section.listening-reference-player { margin: 0 0 22px; padding: 12px; border: 1px solid var(--exam-line); border-radius: 3px; background: var(--exam-banner); box-shadow: none; }
-.listening-reference-player > div:first-child > div:first-child { display: none; }
-.listening-reference-player button { border-radius: 3px; box-shadow: none; }
-.reading-shell.reading-reference-workspace .listening-reference-player [aria-label] > button { border-radius: 3px; background: var(--exam-paper); color: var(--exam-ink); border: 1px solid #888; }
-.reading-shell.reading-reference-workspace .listening-reference-player [aria-label] > button:nth-child(2) { background: #111; color: #fff; }
-.listening-reference-player > div:nth-child(2) { margin-top: 8px; }
 /* Keep the live player's seeking, speed, looping and volume in the reference chrome. */
 .reading-shell.reading-reference-workspace .listening-reference-player .listening-studio { --lw-ink: var(--exam-ink); --lw-muted: #666; --lw-accent: var(--exam-ink); --lw-border: #bbb; margin: 0 0 22px; padding: 12px; border: 1px solid var(--exam-line); border-radius: 3px; background: var(--exam-banner); color: var(--exam-ink); box-shadow: none; }
 .reading-reference-workspace .listening-studio__icon { display: none; }
@@ -146,7 +140,6 @@
 .reading-reference-workspace .listening-studio__playhead { background: #111; box-shadow: none; }
 .reading-reference-workspace .listening-studio__selection { fill: #398dcc22; }
 .reading-shell.reading-reference-workspace .listening-studio__controls button { border: 1px solid #888; border-radius: 3px; background: var(--exam-paper); color: var(--exam-ink); box-shadow: none; }
-.reading-shell.reading-reference-workspace .listening-studio__controls button.listening-studio__main { width: 46px; height: 42px; background: #111; color: #fff; }
 .reading-reference-workspace .listening-studio__speed select, .reading-reference-workspace .listening-studio__speed option { background: var(--exam-paper); color: var(--exam-ink); border-radius: 3px; }
 .reading-reference-workspace .listening-studio__volume { accent-color: #444; }
 .reading-reference-workspace .listening-studio .listening-part-downloads { border-color: var(--exam-line); background: var(--exam-paper); color: var(--exam-ink); }
@@ -253,4 +246,54 @@
 @media (min-width: 768px) {
   .reading-reference-header .reading-reference-candidate > span:first-child {font-size:16px; font-weight:700; color:inherit}
   .reading-reference-header .reading-reference-candidate strong {font-size:12px; font-weight:400}
+}
+
+/* Keep transport visible while scrolling through Listening questions. */
+.reading-shell.reading-reference-workspace .reading-reference-header:has(.audio-bar) {
+  position: relative; overflow: visible; gap: 14px;
+}
+.listening-reference-player { align-self: center; flex: 1 1 500px; min-width: 360px; max-width: 520px; margin-inline: auto; }
+.audio-row { display: flex; align-items: center; gap: 6px; color: var(--exam-ink); white-space: nowrap; font: 12px/1 Arial, sans-serif; font-variant-numeric: tabular-nums; }
+.audio-row button, .audio-row select {
+  display: grid; place-items: center; position: relative; flex: none; border: none; padding: 0;
+  width: 32px; height: 32px; border-radius: 50%; background: transparent; color: inherit; cursor: pointer;
+}
+.audio-row select { appearance: none; width: 46px; text-align: center; border-radius: 16px; font: bold 12px Arial, sans-serif; }
+.audio-row select option { background: var(--exam-paper); color: var(--exam-ink); }
+.audio-row :is(button,select):hover, .audio-row button[aria-expanded=true] { background: #8882; }
+.audio-row .listening-studio__main { background: var(--exam-ink); color: var(--exam-paper); }
+.audio-row .listening-studio__main:hover { background: var(--exam-ink); opacity: .83; }
+.audio-row .listening-studio__skip span { position: absolute; top: 12px; font: bold 9px Arial,sans-serif; }
+.audio-row :disabled { opacity: .4; cursor: default; }
+.audio-row :focus-visible { outline: 2px solid #3487df; outline-offset: 2px; }
+.audio-row .audio-position {
+  appearance: none; flex: 1; min-width: 28px; height: 32px; margin: 0 4px; padding: 0; border: none;
+  cursor: pointer; background: transparent center / 100% 3px no-repeat; color: inherit;
+}
+.audio-position::-webkit-slider-thumb { appearance: none; width: 11px; height: 11px; border-radius: 50%; background: currentColor; }
+.audio-position::-moz-range-thumb { width: 11px; height: 11px; border: none; border-radius: 50%; background: currentColor; }
+.audio-elapsed { opacity: .78; }
+.audio-bar .listening-studio[hidden] { display: none; }
+.reading-shell.reading-reference-workspace .audio-bar .listening-studio, .audio-bar .audio-alert {
+  position: absolute; top: 100%; left: 50%; transform: translateX(-50%); width: min(620px, 96%);
+  max-height: 65dvh; overflow: auto; background: var(--exam-paper); border-radius: 10px;
+  box-shadow: 0 8px 28px #12213d26; padding: 16px; margin: 0;
+}
+.audio-bar .audio-alert { color: #b91c1c; padding: 6px; text-align: center; }
+.audio-bar .listening-studio__controls { display: flex; flex-wrap: wrap; justify-content: space-between; }
+@media (max-width: 1130px) {
+  .reading-shell.reading-reference-workspace .reading-reference-header:has(.audio-bar) { flex-wrap: wrap; gap: 6px; }
+  .listening-reference-player { order: 5; flex-basis: 100%; min-width: 0; }
+}
+@media (max-width: 540px) {
+  .reading-reference-header:has(.audio-bar) .reading-reference-candidate { display: none; }
+  .audio-row { gap: 1px; font-size: 11px; }
+  .audio-row select { width: 40px; }
+  .audio-bar .listening-studio__controls { justify-content: center; }
+}
+.reading-reference-header .audio-row :is(button, select) { min-height: 32px; height: 32px; }
+.reading-reference-header .audio-row .listening-studio__skip span { inset: 2px 0 0; display: grid; place-items: center; }
+@media (max-width: 365px) {
+  .reading-reference-header:has(.audio-bar) .reading-reference-brand { font-size: 22px; }
+  .reading-reference-header:has(.audio-bar) .reading-reference-listening-clock > svg { display: none; }
 }
